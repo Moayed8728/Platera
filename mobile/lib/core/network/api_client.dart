@@ -19,6 +19,11 @@ final apiClientProvider = Provider<Dio>((ref) {
 final apiReadinessProvider = FutureProvider.autoDispose<bool>((ref) async {
   final result = await ref
       .watch(apiClientProvider)
-      .get<Map<String, dynamic>>('/api/v1/health/ready');
-  return result.data?['status'] == 'up';
+      .get<Map<String, dynamic>>(
+        '/api/v1/health/ready',
+        options: Options(
+          validateStatus: (status) => status == 200 || status == 503,
+        ),
+      );
+  return result.statusCode == 200 && result.data?['status'] == 'up';
 });

@@ -72,6 +72,36 @@ void main() {
     expect(find.text('No matching products are available.'), findsOneWidget);
   });
 
+  testWidgets('customer can move between listing pages', (tester) async {
+    final container = ProviderContainer(
+      overrides: [
+        marketplaceRepositoryProvider.overrideWithValue(_PagedRepository()),
+      ],
+    );
+    addTearDown(container.dispose);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: const PlateraApp(),
+      ),
+    );
+    container.read(sessionProvider.notifier).acceptVerifiedRole('CUSTOMER');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Paged Store'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Page 1 of 2'), findsOneWidget);
+    expect(find.text('Page one product'), findsOneWidget);
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    expect(find.text('Page 2 of 2'), findsOneWidget);
+    expect(find.text('Page two product'), findsOneWidget);
+
+    await tester.tap(find.text('Previous'));
+    await tester.pumpAndSettle();
+    expect(find.text('Page one product'), findsOneWidget);
+  });
+
   testWidgets('store loading and failure states are visible and retryable', (
     tester,
   ) async {
@@ -122,4 +152,51 @@ class _FailingMarketplaceRepository implements MarketplaceRepository {
   @override
   Future<MarketplaceListing> listing(String listingId) =>
       Future.error(StateError('synthetic service failure'));
+}
+
+class _PagedRepository implements MarketplaceRepository {
+  static const _storeId = '11111111-1111-4111-8111-111111111111';
+  static const _firstId = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1';
+  static const _secondId = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa2';
+
+  MarketplaceListing _listing(int page) => MarketplaceListing(
+    id: page == 0 ? _firstId : _secondId,
+    storeId: _storeId,
+    productId: 'cccccccc-cccc-4ccc-8ccc-cccccccccccc',
+    name: page == 0 ? 'Page one product' : 'Page two product',
+    originalPrice: '10.00',
+    discountedPrice: '5.00',
+    expiresAt: DateTime.utc(2030),
+    packageQuantity: '1',
+    packageUnit: 'EACH',
+    availablePackages: 1,
+  );
+
+  @override
+  Future<CatalogPage<MarketplaceStore>> stores({
+    int page = 0,
+    int size = 20,
+  }) async => const CatalogPage(
+    items: [
+      MarketplaceStore(id: _storeId, name: 'Paged Store', city: 'Johor Bahru'),
+    ],
+    page: 0,
+    size: 1,
+    total: 1,
+  );
+
+  @override
+  Future<CatalogPage<MarketplaceListing>> listings({
+    required String storeId,
+    int page = 0,
+    int size = 20,
+    String? query,
+    String? maxPrice,
+    ListingSort? sort,
+  }) async =>
+      CatalogPage(items: [_listing(page)], page: page, size: 1, total: 2);
+
+  @override
+  Future<MarketplaceListing> listing(String listingId) async =>
+      _listing(listingId == _firstId ? 0 : 1);
 }

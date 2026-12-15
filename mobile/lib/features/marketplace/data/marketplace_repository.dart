@@ -41,6 +41,7 @@ final storesProvider =
 
 typedef ListingQuery = ({
   String storeId,
+  int page,
   String query,
   String maxPrice,
   ListingSort? sort,
@@ -52,6 +53,7 @@ final listingsProvider = FutureProvider.autoDispose
           .watch(marketplaceRepositoryProvider)
           .listings(
             storeId: query.storeId,
+            page: query.page,
             query: query.query.isEmpty ? null : query.query,
             maxPrice: query.maxPrice.isEmpty ? null : query.maxPrice,
             sort: query.sort,

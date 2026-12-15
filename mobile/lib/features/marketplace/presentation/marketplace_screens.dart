@@ -70,6 +70,7 @@ class _MarketplaceListingsScreenState
   String _query = '';
   String _maxPrice = '';
   ListingSort? _sort;
+  int _page = 0;
 
   @override
   void dispose() {
@@ -82,6 +83,7 @@ class _MarketplaceListingsScreenState
   Widget build(BuildContext context) {
     final query = (
       storeId: widget.storeId,
+      page: _page,
       query: _query,
       maxPrice: _maxPrice,
       sort: _sort,
@@ -107,7 +109,10 @@ class _MarketplaceListingsScreenState
                     labelText: 'Search products',
                     prefixIcon: Icon(Icons.search),
                   ),
-                  onSubmitted: (value) => setState(() => _query = value.trim()),
+                  onSubmitted: (value) => setState(() {
+                    _query = value.trim();
+                    _page = 0;
+                  }),
                 ),
                 const SizedBox(height: AppSpacing.small),
                 Row(
@@ -123,8 +128,10 @@ class _MarketplaceListingsScreenState
                           labelText: 'Maximum price (MYR)',
                           prefixText: 'RM ',
                         ),
-                        onSubmitted: (value) =>
-                            setState(() => _maxPrice = value.trim()),
+                        onSubmitted: (value) => setState(() {
+                          _maxPrice = value.trim();
+                          _page = 0;
+                        }),
                       ),
                     ),
                     const SizedBox(width: AppSpacing.small),
@@ -156,6 +163,7 @@ class _MarketplaceListingsScreenState
                             'expiry' => ListingSort.expiryAscending,
                             _ => null,
                           };
+                          _page = 0;
                         }),
                       ),
                     ),
@@ -176,20 +184,57 @@ class _MarketplaceListingsScreenState
                   ? const EmptyState(
                       message: 'No matching products are available.',
                     )
-                  : ListView.builder(
-                      padding: const EdgeInsets.all(AppSpacing.medium),
-                      itemCount: page.items.length,
-                      itemBuilder: (context, index) {
-                        final listing = page.items[index];
-                        return ProductCard(
-                          name: listing.name,
-                          packageLabel:
-                              '${listing.packageLabel} · ${listing.availablePackages} available',
-                          priceLabel: 'RM ${listing.discountedPrice}',
-                          onTap: () =>
-                              context.push('/customer/listings/${listing.id}'),
-                        );
-                      },
+                  : Column(
+                      children: [
+                        Expanded(
+                          child: ListView.builder(
+                            padding: const EdgeInsets.all(AppSpacing.medium),
+                            itemCount: page.items.length,
+                            itemBuilder: (context, index) {
+                              final listing = page.items[index];
+                              return ProductCard(
+                                name: listing.name,
+                                packageLabel:
+                                    '${listing.packageLabel} · ${listing.availablePackages} available',
+                                priceLabel: 'RM ${listing.discountedPrice}',
+                                onTap: () => context.push(
+                                  '/customer/listings/${listing.id}',
+                                ),
+                              );
+                            },
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: AppSpacing.medium,
+                            vertical: AppSpacing.small,
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              TextButton(
+                                onPressed: page.page == 0
+                                    ? null
+                                    : () =>
+                                          setState(() => _page = page.page - 1),
+                                child: const Text('Previous'),
+                              ),
+                              Text(
+                                'Page ${page.page + 1} of '
+                                '${(page.total + page.size - 1) ~/ page.size}',
+                              ),
+                              TextButton(
+                                onPressed:
+                                    (page.page + 1) * page.size >= page.total
+                                    ? null
+                                    : () =>
+                                          setState(() => _page = page.page + 1),
+                                child: const Text('Next'),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
                     ),
             ),
           ),

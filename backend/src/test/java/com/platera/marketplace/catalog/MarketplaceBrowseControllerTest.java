@@ -2,6 +2,7 @@ package com.platera.marketplace.catalog;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.ArgumentMatchers.isNull;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -90,5 +91,22 @@ class MarketplaceBrowseControllerTest {
                 .thenReturn(Optional.empty());
         mvc.perform(get("/api/v1/stores/{storeId}/listings", STORE_ID))
                 .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void passesPaginationParametersThroughToTheCatalogPort() throws Exception {
+        var listing = new CatalogReadPort.Listing(LISTING_ID, STORE_ID, UUID.randomUUID(),
+                "Jasmine rice", new BigDecimal("8.50"), new BigDecimal("5.50"),
+                Instant.parse("2030-01-01T00:00:00Z"), new BigDecimal("1"), "G", 7);
+        when(catalog.findListings(eq(STORE_ID), eq(1), eq(2), isNull(), isNull(), isNull()))
+                .thenReturn(Optional.of(new CatalogReadPort.Page<>(List.of(listing), 1, 2, 3)));
+
+        mvc.perform(get("/api/v1/stores/{storeId}/listings", STORE_ID)
+                        .queryParam("page", "1")
+                        .queryParam("size", "2"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.page").value(1))
+                .andExpect(jsonPath("$.size").value(2))
+                .andExpect(jsonPath("$.total").value(3));
     }
 }

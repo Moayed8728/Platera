@@ -31,6 +31,23 @@ In Flutter, Create account has an "I want to buy" / "I run a store" choice, and 
 
 **Development accounts.** With the `dev` profile, `db/dev/R__administration_demo_accounts.sql` gives these synthetic accounts the password `platera-demo-2026`: `admin@example.invalid`, `customer@example.invalid`, `merchant@example.invalid` and `market@example.invalid` (approved owners of the two synthetic stores) and `pending.merchant@example.invalid`. They are never loaded outside `dev`.
 
+## Implemented in ADM-002 (moderation, audit, overview, admin app)
+
+| Operation | Behaviour |
+|---|---|
+| `GET /api/v1/admin/listings?moderation=HIDDEN&page=0&size=20` | Admin only. Listings with product, store, merchant email, price (Money string), expiry, merchant `active` flag and `moderation`; soonest expiry first. Omit `moderation` for all |
+| `PATCH /api/v1/admin/listings/{listingId}/moderation` | Admin only. Body `{"status":"VISIBLE"\|"HIDDEN","reason":"..."}`. `200` Decision, `404 LISTING_NOT_FOUND`, `409 MODERATION_UNCHANGED`. The row is locked while it changes |
+| `GET /api/v1/admin/audit?page=0&size=20` | Admin only. Decisions newest first: actor, action (`MERCHANT_APPROVED`, `MERCHANT_REJECTED`, `LISTING_HIDDEN`, `LISTING_SHOWN`), subject, reason, time |
+| `GET /api/v1/admin/overview` | Admin only. Counts of customers, merchants by approval, admins, disabled accounts and visible/hidden listings. No personal data |
+
+**Catalog visibility (shared with Merchant).** `MerchantCatalog` marks an offer `INACTIVE` unless the listing, store and product are active, the listing is `VISIBLE`, and the owning merchant is `ACTIVE` and `APPROVED`. Public store lists show approved, active merchants only. Merchants control `listing.active`; administrators control `listing.moderation_status`; neither can override the other.
+
+**Audit.** Migration V6 adds `admin_audit_event`. Every merchant decision and moderation change writes one row in the same transaction as the change (the audit write requires an open transaction). A database trigger rejects `UPDATE` and `DELETE`, so rows are append-only. Decisions made before V6 were copied in.
+
+**Admin app.** Admins land on a workspace with four tabs: Overview (counts), Stores (waiting/approved/rejected, approve or reject with a reason), Listings (all/visible/hidden, hide or show with a reason) and Activity (the audit log). Every decision asks for a reason; conflicts such as another admin deciding first are shown as messages.
+
+**Statistics.** The contract's `/api/v1/admin/statistics` reports orders. Orders do not exist yet (MKT-002, INT-001), so it is not implemented; the overview covers accounts and listings until then.
+
 ## Using identity from another module
 
 Read the caller in a controller with `@AuthenticationPrincipal AuthenticatedUser user` (`com.platera.administration.auth`). It holds the account `id`, current `role` and `approvedMerchant`. Enforce ownership of your own resources with `user.id()`; never trust a user or role sent in a request body. Routes are denied by default: add your matcher, for example `.requestMatchers("/api/v1/cart/**").hasRole("CUSTOMER")`, to `core/config/SecurityConfiguration` in your PR for review.
@@ -49,7 +66,7 @@ Shared session changes in `mobile/lib/core/`:
 
 ## Pending
 
-- Product moderation, an audit log beyond the stored decision, admin user list and the Flutter admin screens.
+- Order statistics (`/api/v1/admin/statistics`) once orders exist; admin user list and disabling accounts from the app.
 - Linking an approved merchant to the stores they own (the merchant endpoints must still check store ownership).
 - Admin account provisioning process: none exists yet outside the `dev` demo accounts.
 - Sign-in rate limiting or lockout is not implemented.

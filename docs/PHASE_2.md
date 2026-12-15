@@ -13,4 +13,6 @@ Moayed Mohamed owns Cognitive (COG) and is the acting Merchant (MER) owner until
 
 Use GitHub Issues while Projects access is unavailable. The current CLI credential lacks `read:project`. Make MER and COG changes in separate branches and pull requests. Finish each required review and CI pass before merging. Compose validation must use isolated project names and databases. Phase 1 Chrome changes are tracked independently in [PR #1](https://github.com/Moayed8728/Platera/pull/1).
 
+The proposal copy was located during Phase 2. It calls for Vue/Laravel, a basic keyword baseline and different numeric targets. Record the lecturer's decision for the design milestone. [Proposal alignment](references/PROPOSAL_ALIGNMENT.md)
+
 Before Phase 3, verify owner-approved store identities, merchant approval and reservation boundaries, pickup capacity, recommendation basket inputs, the contract against the live Python service, and Marketplace/Administration test evidence. A role guard is a navigation tool. Java owns production authentication, authorization, inventory and order state.

@@ -1,6 +1,6 @@
 # Academic references
 
-The supplied `SCSE3103_Cognitive_Computing_Project_Instruction_ver1.0.docx` is the lecturer's assessment brief and includes the marking rubric in §7. A local reference copy is in this folder and is excluded from Git until the lecturer or repository owner verifies sharing permission. Ask the project lead for sanctioned copies of the approved proposal, team charter and feedback. None were supplied for foundation work.
+The supplied `SCSE3103_Cognitive_Computing_Project_Instruction_ver1.0.docx` is the lecturer's assessment brief and includes the marking rubric in §7. A local reference copy is in this folder and is excluded from Git until the lecturer or repository owner verifies sharing permission. A proposal and charter were located during Phase 2 in the course folder. Approval status and lecturer feedback remain unverified. See [proposal alignment](PROPOSAL_ALIGNMENT.md) for the technical discrepancies.
 
 | Assessed stage | Course weight | Brief deadline |
 |---|---|---|

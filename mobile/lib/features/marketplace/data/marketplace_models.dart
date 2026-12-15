@@ -1,0 +1,86 @@
+class CatalogPage<T> {
+  const CatalogPage({
+    required this.items,
+    required this.page,
+    required this.size,
+    required this.total,
+  });
+
+  final List<T> items;
+  final int page;
+  final int size;
+  final int total;
+
+  factory CatalogPage.fromJson(
+    Map<String, dynamic> json,
+    T Function(Map<String, dynamic>) parseItem,
+  ) => CatalogPage(
+    items: (json['items'] as List<dynamic>)
+        .map((item) => parseItem(item as Map<String, dynamic>))
+        .toList(growable: false),
+    page: json['page'] as int,
+    size: json['size'] as int,
+    total: json['total'] as int,
+  );
+}
+
+class MarketplaceStore {
+  const MarketplaceStore({
+    required this.id,
+    required this.name,
+    required this.city,
+  });
+
+  final String id;
+  final String name;
+  final String city;
+
+  factory MarketplaceStore.fromJson(Map<String, dynamic> json) =>
+      MarketplaceStore(
+        id: json['id'] as String,
+        name: json['name'] as String,
+        city: json['city'] as String,
+      );
+}
+
+class MarketplaceListing {
+  const MarketplaceListing({
+    required this.id,
+    required this.storeId,
+    required this.productId,
+    required this.name,
+    required this.originalPrice,
+    required this.discountedPrice,
+    required this.expiresAt,
+    required this.packageQuantity,
+    required this.packageUnit,
+    required this.availablePackages,
+  });
+
+  final String id;
+  final String storeId;
+  final String productId;
+  final String name;
+  final String originalPrice;
+  final String discountedPrice;
+  final DateTime expiresAt;
+  final String packageQuantity;
+  final String packageUnit;
+  final int availablePackages;
+
+  String get packageLabel => '$packageQuantity $packageUnit';
+
+  factory MarketplaceListing.fromJson(Map<String, dynamic> json) =>
+      MarketplaceListing(
+        id: json['id'] as String,
+        storeId: json['storeId'] as String,
+        productId: json['productId'] as String,
+        name: json['name'] as String,
+        originalPrice: json['originalPrice'] as String,
+        discountedPrice: json['discountedPrice'] as String,
+        expiresAt: DateTime.parse(json['expiresAt'] as String),
+        packageQuantity: json['packageQuantity'] as String,
+        packageUnit: json['packageUnit'] as String,
+        availablePackages: json['availablePackages'] as int,
+      );
+}

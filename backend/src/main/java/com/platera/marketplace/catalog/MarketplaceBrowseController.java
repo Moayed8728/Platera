@@ -1,0 +1,113 @@
+package com.platera.marketplace.catalog;
+
+import jakarta.validation.ConstraintViolationException;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.time.Instant;
+import java.util.List;
+import java.util.UUID;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+/** Public read-only browsing endpoints, enabled after catalog integration is configured. */
+@RestController
+@RequestMapping("/api/v1")
+@Validated
+@ConditionalOnProperty(name = "platera.marketplace.catalog.enabled", havingValue = "true")
+public class MarketplaceBrowseController {
+    private final CatalogReadPort catalog;
+
+    public MarketplaceBrowseController(CatalogReadPort catalog) {
+        this.catalog = catalog;
+    }
+
+    @GetMapping("/stores")
+    public PageResponse<StoreResponse> stores(
+            @RequestParam(defaultValue = "0") @Min(0) int page,
+            @RequestParam(defaultValue = "20") @Min(1) @Max(100) int size) {
+        var result = catalog.findStores(page, size);
+        return new PageResponse<>(result.items().stream().map(StoreResponse::from).toList(),
+                result.page(), result.size(), result.total());
+    }
+
+    @GetMapping("/stores/{storeId}/listings")
+    public ResponseEntity<PageResponse<ListingResponse>> listings(
+            @PathVariable UUID storeId,
+            @RequestParam(defaultValue = "0") @Min(0) int page,
+            @RequestParam(defaultValue = "20") @Min(1) @Max(100) int size,
+            @RequestParam(required = false) @Size(max = 100) String q,
+            @RequestParam(required = false)
+                    @Pattern(regexp = "^(0|[1-9][0-9]{0,9})\\.[0-9]{2}$")
+                    String maxPrice,
+            @RequestParam(required = false)
+                    @Pattern(regexp = "^(PRICE_ASC|EXPIRY_ASC)$")
+                    String sort) {
+        var result = catalog.findListings(storeId, page, size, q,
+                maxPrice == null ? null : new BigDecimal(maxPrice),
+                sort == null ? null : CatalogReadPort.Sort.valueOf(sort));
+        return result.map(found -> ResponseEntity.ok(new PageResponse<>(
+                        found.items().stream().map(ListingResponse::from).toList(),
+                        found.page(), found.size(), found.total())))
+                .orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
+    @GetMapping("/listings/{listingId}")
+    public ResponseEntity<ListingResponse> listing(@PathVariable UUID listingId) {
+        return catalog.findListing(listingId)
+                .map(ListingResponse::from)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
+    @ExceptionHandler(ConstraintViolationException.class)
+    public ResponseEntity<Void> invalidBrowseParameters() {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
+    }
+
+    public record PageResponse<T>(List<T> items, int page, int size, long total) {
+        public PageResponse {
+            items = List.copyOf(items);
+        }
+    }
+
+    public record StoreResponse(UUID id, String name, String city) {
+        static StoreResponse from(CatalogReadPort.Store store) {
+            return new StoreResponse(store.id(), store.name(), store.city());
+        }
+    }
+
+    public record ListingResponse(
+            UUID id,
+            UUID storeId,
+            UUID productId,
+            String name,
+            String originalPrice,
+            String discountedPrice,
+            Instant expiresAt,
+            String packageQuantity,
+            String packageUnit,
+            int availablePackages) {
+        static ListingResponse from(CatalogReadPort.Listing listing) {
+            return new ListingResponse(listing.id(), listing.storeId(), listing.productId(),
+                    listing.name(), money(listing.originalPrice()), money(listing.discountedPrice()),
+                    listing.expiresAt(), listing.packageQuantity().stripTrailingZeros().toPlainString(),
+                    listing.packageUnit(), listing.availablePackages());
+        }
+
+        private static String money(BigDecimal value) {
+            return value.setScale(2, RoundingMode.UNNECESSARY).toPlainString();
+        }
+    }
+}

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/marketplace/marketplace_routes.dart';
 import '../network/api_client.dart';
 import '../session/session.dart';
 import '../theme/app_theme.dart';
@@ -31,11 +32,13 @@ final routerProvider = Provider<GoRouter>((ref) {
         const Scaffold(body: Center(child: Text('Page unavailable'))),
     routes: [
       GoRoute(path: '/', builder: (_, _) => const WelcomeScreen()),
+      ...marketplaceRoutes(),
       for (final role in UserRole.values)
-        GoRoute(
-          path: role.home,
-          builder: (_, _) => RoleHome(role: role),
-        ),
+        if (role != UserRole.customer)
+          GoRoute(
+            path: role.home,
+            builder: (_, _) => RoleHome(role: role),
+          ),
     ],
   );
   ref.onDispose(() {

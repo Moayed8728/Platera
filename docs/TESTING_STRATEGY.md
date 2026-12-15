@@ -9,4 +9,49 @@
 
 The Backend job supplies an isolated PostgreSQL service for integration tests using `PLATERA_TEST_DB_URL`, `PLATERA_TEST_DB_USER` and `PLATERA_TEST_DB_PASSWORD`. When running locally, provide a disposable test database and never point the tests at shared or production data.
 
+## Local Phase 2 Java integration
+
+The skipped PostgreSQL and snapshot suites require all of the following:
+
+- Java 21 and Maven 3.9.16 or the Maven Wrapper.
+- PostgreSQL 17 on a disposable test port.
+- A running local FastAPI instance on a test port.
+- `PLATERA_TEST_DB_URL`, `PLATERA_TEST_DB_USER` and `PLATERA_TEST_DB_PASSWORD`.
+- `PLATERA_TEST_COGNITIVE_URL` and `PLATERA_TEST_COGNITIVE_TOKEN`.
+
+Start an isolated database, using a port not used by Compose:
+
+```powershell
+docker run --detach --name platera-phase2-verification `
+  -e POSTGRES_DB=platera_test `
+  -e POSTGRES_USER=postgres `
+  -e POSTGRES_PASSWORD=postgres `
+  -p 127.0.0.1:54329:5432 postgres:17.10-alpine
+docker exec platera-phase2-verification pg_isready -U postgres -d platera_test
+```
+
+Start FastAPI with a local test-only token:
+
+```powershell
+Set-Location ai-service
+$env:COGNITIVE_SERVICE_TOKEN="local-test-token-for-phase-two-snapshot"
+uv run --locked uvicorn app.main:create_app --factory --host 127.0.0.1 --port 18219
+```
+
+In another terminal, set the Java 21 toolchain and run the complete Maven suite:
+
+```powershell
+$env:JAVA_HOME="<Java 21 installation>"
+$env:Path="$env:JAVA_HOME\bin;$env:Path"
+Set-Location backend
+$env:PLATERA_TEST_DB_URL="jdbc:postgresql://127.0.0.1:54329/platera_test"
+$env:PLATERA_TEST_DB_USER="postgres"
+$env:PLATERA_TEST_DB_PASSWORD="postgres"
+$env:PLATERA_TEST_COGNITIVE_URL="http://127.0.0.1:18219"
+$env:PLATERA_TEST_COGNITIVE_TOKEN="local-test-token-for-phase-two-snapshot"
+.\mvnw.cmd -B -ntp clean verify
+```
+
+The applicable PostgreSQL suites are `KnowledgePostgresTest`, `MerchantCatalogPostgresTest` and the live `PhaseTwoSnapshotIntegrationTest`. Do not configure these suites against the development Compose database or a production database.
+
 All PRs run all Foundation jobs. This ensures changes under `docs/contracts/` trigger checks across applications. Unit tests use mocks within a module or at an approved boundary. Transaction and migration tests must exercise PostgreSQL. Use fixed clocks, synthetic data and explicit expected facts. Follow the [README](../README.md) to reproduce results.

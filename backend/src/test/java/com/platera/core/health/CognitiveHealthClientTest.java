@@ -3,6 +3,7 @@ package com.platera.core.health;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.platera.core.config.CognitiveHttpClient;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 import java.io.IOException;
@@ -65,8 +66,8 @@ class CognitiveHealthClientTest {
 
     private CognitiveHealthClient client(Duration timeout) {
         var url = URI.create("http://127.0.0.1:" + server.getAddress().getPort());
-        var settings = new CognitiveHealthClient.Settings(url, TOKEN, timeout);
-        return new CognitiveHealthClient(settings, RestClient.builder());
+        var settings = new CognitiveHttpClient.Settings(url, TOKEN, timeout);
+        return new CognitiveHealthClient(new CognitiveHttpClient(settings, RestClient.builder()));
     }
 
     private void respond(HttpExchange exchange, int status, String json) throws IOException {

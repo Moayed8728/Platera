@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 
 Uri apiBaseUrl() {
   const configured = String.fromEnvironment('PLATERA_API_BASE_URL');
-  final fallback = defaultTargetPlatform == TargetPlatform.android
+  final fallback = !kIsWeb && defaultTargetPlatform == TargetPlatform.android
       ? 'http://10.0.2.2:8080'
       : 'http://127.0.0.1:8080';
   final url = Uri.tryParse(

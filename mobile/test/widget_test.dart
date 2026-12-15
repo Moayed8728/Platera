@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:platera/core/network/api_client.dart';
@@ -22,6 +23,37 @@ void main() {
     await tester.tap(find.widgetWithText(FilledButton, 'Check connection'));
     await tester.pumpAndSettle();
     expect(find.text('Services online'), findsOneWidget);
+  });
+
+  testWidgets('a readiness 503 shows services unavailable', (tester) async {
+    final client = Dio();
+    addTearDown(client.close);
+    client.interceptors.add(
+      InterceptorsWrapper(
+        onRequest: (request, handler) {
+          expect(request.validateStatus(503), isTrue);
+          handler.resolve(
+            Response<Map<String, dynamic>>(
+              requestOptions: request,
+              statusCode: 503,
+              data: {'status': 'down'},
+            ),
+          );
+        },
+      ),
+    );
+    await startApp(
+      tester,
+      extra: [apiClientProvider.overrideWithValue(client)],
+    );
+    final link = find.text('Check service connection');
+    await tester.ensureVisible(link);
+    await tester.tap(link);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.widgetWithText(FilledButton, 'Check connection'));
+    await tester.pumpAndSettle();
+    expect(find.text('Services unavailable'), findsOneWidget);
   });
 
   test('redirects follow the verified session', () {

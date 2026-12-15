@@ -48,7 +48,10 @@ final apiReadinessProvider = FutureProvider.autoDispose<bool>((ref) async {
       .watch(apiClientProvider)
       .get<Map<String, dynamic>>(
         '/api/v1/health/ready',
-        options: Options(extra: {skipAuthExtra: true}),
+        options: Options(
+          extra: {skipAuthExtra: true},
+          validateStatus: (status) => status == 200 || status == 503,
+        ),
       );
-  return result.data?['status'] == 'up';
+  return result.statusCode == 200 && result.data?['status'] == 'up';
 });

@@ -15,7 +15,7 @@ Omar Elnamla owns registration, login, credentials, JWT validation, role gates, 
 
 **Tokens.** HS256 signed with `PLATERA_JWT_SECRET` (at least 32 bytes; startup fails otherwise). Claims: `iss=platera-api`, `aud=platera-mobile`, `sub=<account UUID>`, `iat`, `exp`, `jti`. The token holds no role or email. Java verifies algorithm, signature, issuer, audience, expiry (30 s clock skew) and a UUID subject, then loads the account on every request: disabled or deleted accounts get `401` immediately, and role changes apply to existing tokens. There is no refresh token; the client signs in again on expiry. Revocation before expiry is by disabling the account.
 
-**Account status.** `app_user.status` is `ACTIVE` or `DISABLED` (migration V2). Accounts with no `password_hash`, such as the synthetic seed merchant, cannot sign in.
+**Account status.** `app_user.status` is `ACTIVE` or `DISABLED` (migration V4). Accounts with no `password_hash`, such as the synthetic seed merchant, cannot sign in.
 
 ## Implemented in ADM-002 (merchant approval)
 
@@ -25,11 +25,11 @@ Omar Elnamla owns registration, login, credentials, JWT validation, role gates, 
 | `GET /api/v1/admin/merchants?approval=PENDING&page=0&size=20` | Admin only. `MerchantPage`, oldest registration first. `approval` is `PENDING`, `APPROVED` or `REJECTED` |
 | `PATCH /api/v1/admin/merchants/{userId}/approval` | Admin only. Body `{"status":"APPROVED"\|"REJECTED","reason":"..."}` (reason 1–500 characters, shown to the merchant and kept for audit). `200` Decision, `404 MERCHANT_NOT_FOUND` if the user is not a merchant, `409 ALREADY_DECIDED` if it is not pending |
 
-Merchant profiles carry `merchantApproval`. `/api/v1/merchant/**` requires the `MERCHANT_APPROVED` authority, which only approved merchants get; pending or rejected merchants receive `403`. Because the account is reloaded on each request, an approval applies to existing tokens at once. The decision row is locked while it is written, so two administrators cannot both decide the same application. Migration V3 adds the approval columns; existing merchants were marked `APPROVED`.
+Merchant profiles carry `merchantApproval`. `/api/v1/merchant/**` requires the `MERCHANT_APPROVED` authority, which only approved merchants get; pending or rejected merchants receive `403`. Because the account is reloaded on each request, an approval applies to existing tokens at once. The decision row is locked while it is written, so two administrators cannot both decide the same application. Migration V5 adds the approval columns; existing merchants were marked `APPROVED`. Merchants created later by SQL fixtures without an approval value read as `PENDING`.
 
 In Flutter, Create account has an "I want to buy" / "I run a store" choice, and merchant homes show a pending or rejected notice.
 
-**Development accounts.** With the `dev` profile, `db/dev/R__administration_demo_accounts.sql` gives these synthetic accounts the password `platera-demo-2026`: `admin@example.invalid`, `customer@example.invalid`, `merchant@example.invalid` (approved) and `pending.merchant@example.invalid`. They are never loaded outside `dev`.
+**Development accounts.** With the `dev` profile, `db/dev/R__administration_demo_accounts.sql` gives these synthetic accounts the password `platera-demo-2026`: `admin@example.invalid`, `customer@example.invalid`, `merchant@example.invalid` and `market@example.invalid` (approved owners of the two synthetic stores) and `pending.merchant@example.invalid`. They are never loaded outside `dev`.
 
 ## Using identity from another module
 

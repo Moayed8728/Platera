@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -17,6 +18,34 @@ void main() {
     await tester.tap(find.widgetWithText(FilledButton, 'Check connection'));
     await tester.pumpAndSettle();
     expect(find.text('Services online'), findsOneWidget);
+  });
+
+  testWidgets('a readiness 503 shows services unavailable', (tester) async {
+    final client = Dio();
+    addTearDown(client.close);
+    client.interceptors.add(
+      InterceptorsWrapper(
+        onRequest: (request, handler) {
+          expect(request.validateStatus(503), isTrue);
+          handler.resolve(
+            Response<Map<String, dynamic>>(
+              requestOptions: request,
+              statusCode: 503,
+              data: {'status': 'down'},
+            ),
+          );
+        },
+      ),
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [apiClientProvider.overrideWithValue(client)],
+        child: const PlateraApp(),
+      ),
+    );
+    await tester.tap(find.widgetWithText(FilledButton, 'Check connection'));
+    await tester.pumpAndSettle();
+    expect(find.text('Services unavailable'), findsOneWidget);
   });
 
   testWidgets('role routes reject guests and redirect incompatible roles', (

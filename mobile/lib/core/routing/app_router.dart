@@ -62,56 +62,63 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
     return Scaffold(
       appBar: AppBar(title: const Text('PLATERA')),
       body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.all(AppSpacing.large),
-          children: [
-            Text(
-              'Surplus food, ready for pickup',
-              style: theme.textTheme.headlineMedium,
-            ),
-            const SizedBox(height: AppSpacing.medium),
-            const Text(
-              'PLATERA helps you plan meals with discounted ingredients from local stores.',
-            ),
-            const SizedBox(height: AppSpacing.large),
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(AppSpacing.medium),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Text(
-                      'Service connection',
-                      style: theme.textTheme.titleMedium,
-                    ),
-                    const SizedBox(height: AppSpacing.small),
-                    if (connection != null)
-                      connection.when(
-                        loading: () => const LoadingState(),
-                        data: (ready) => Text(
-                          ready ? 'Services online' : 'Services unavailable',
-                        ),
-                        error: (_, _) =>
-                            const Text('Could not reach the service.'),
-                      ),
-                    const SizedBox(height: AppSpacing.small),
-                    FilledButton(
-                      onPressed: connection?.isLoading == true
-                          ? null
-                          : () {
-                              if (_checking) {
-                                ref.invalidate(apiReadinessProvider);
-                              } else {
-                                setState(() => _checking = true);
-                              }
-                            },
-                      child: const Text('Check connection'),
-                    ),
-                  ],
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 640),
+            child: ListView(
+              padding: const EdgeInsets.all(AppSpacing.large),
+              children: [
+                Text(
+                  'Surplus food, ready for pickup',
+                  style: theme.textTheme.headlineMedium,
                 ),
-              ),
+                const SizedBox(height: AppSpacing.medium),
+                const Text(
+                  'PLATERA helps you plan meals with discounted ingredients from local stores.',
+                ),
+                const SizedBox(height: AppSpacing.large),
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(AppSpacing.medium),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(
+                          'Service connection',
+                          style: theme.textTheme.titleMedium,
+                        ),
+                        const SizedBox(height: AppSpacing.small),
+                        if (connection != null)
+                          connection.when(
+                            loading: () => const LoadingState(),
+                            data: (ready) => Text(
+                              ready
+                                  ? 'Services online'
+                                  : 'Services unavailable',
+                            ),
+                            error: (_, _) =>
+                                const Text('Could not reach the service.'),
+                          ),
+                        const SizedBox(height: AppSpacing.small),
+                        FilledButton(
+                          onPressed: connection?.isLoading == true
+                              ? null
+                              : () {
+                                  if (_checking) {
+                                    ref.invalidate(apiReadinessProvider);
+                                  } else {
+                                    setState(() => _checking = true);
+                                  }
+                                },
+                          child: const Text('Check connection'),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );

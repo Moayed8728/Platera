@@ -1,5 +1,11 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+
+import '../network/api_client.dart';
 
 enum UserRole {
   customer('CUSTOMER', '/customer'),
@@ -9,37 +15,211 @@ enum UserRole {
   const UserRole(this.apiValue, this.home);
   final String apiValue;
   final String home;
+
+  static UserRole fromApi(String value) =>
+      UserRole.values.singleWhere((role) => role.apiValue == value);
 }
 
-final sessionProvider = NotifierProvider<SessionController, UserRole?>(
+/// Approval of a merchant account by an administrator.
+enum MerchantApproval {
+  pending('PENDING'),
+  approved('APPROVED'),
+  rejected('REJECTED');
+
+  const MerchantApproval(this.apiValue);
+  final String apiValue;
+
+  static MerchantApproval fromApi(String value) =>
+      MerchantApproval.values.singleWhere((state) => state.apiValue == value);
+}
+
+/// Profile returned by Java. The role is decided by the backend, never by the app.
+class AccountProfile {
+  const AccountProfile({
+    required this.id,
+    required this.email,
+    required this.role,
+    this.merchantApproval,
+  });
+
+  factory AccountProfile.fromJson(Object? json) {
+    if (json is! Map ||
+        json['id'] is! String ||
+        json['email'] is! String ||
+        json['role'] is! String) {
+      throw const FormatException('Unexpected profile response');
+    }
+    final approval = json['merchantApproval'];
+    try {
+      return AccountProfile(
+        id: json['id'] as String,
+        email: json['email'] as String,
+        role: UserRole.fromApi(json['role'] as String),
+        merchantApproval: approval is String
+            ? MerchantApproval.fromApi(approval)
+            : null,
+      );
+    } on StateError {
+      throw const FormatException('Unknown role or approval');
+    }
+  }
+
+  final String id;
+  final String email;
+  final UserRole role;
+
+  /// Present only for merchants.
+  final MerchantApproval? merchantApproval;
+
+  /// Merchant tools are shown only to approved merchants; Java enforces the same rule.
+  bool get isApprovedMerchant =>
+      role == UserRole.merchant &&
+      merchantApproval == MerchantApproval.approved;
+}
+
+enum SessionStatus { restoring, signedOut, signedIn }
+
+class SessionState {
+  const SessionState._(this.status, this.profile);
+
+  const SessionState.restoring() : this._(SessionStatus.restoring, null);
+  const SessionState.signedOut() : this._(SessionStatus.signedOut, null);
+  const SessionState.signedIn(AccountProfile profile)
+    : this._(SessionStatus.signedIn, profile);
+
+  final SessionStatus status;
+  final AccountProfile? profile;
+
+  UserRole? get role => profile?.role;
+}
+
+final sessionProvider = NotifierProvider<SessionController, SessionState>(
   SessionController.new,
 );
 
-class SessionController extends Notifier<UserRole?> {
-  @override
-  UserRole? build() => null;
+/// Owns the signed-in state. The access token lives only in [TokenStore];
+/// the profile is always recovered from Java.
+class SessionController extends Notifier<SessionState> {
+  Timer? _expiry;
 
-  void acceptVerifiedRole(String role) {
-    state = UserRole.values.singleWhere((value) => value.apiValue == role);
+  @override
+  SessionState build() {
+    ref.onDispose(() => _expiry?.cancel());
+    Future.microtask(_restore);
+    return const SessionState.restoring();
+  }
+
+  Future<void> _restore() async {
+    final store = ref.read(tokenStoreProvider);
+    final token = await store.read();
+    if (!ref.mounted) return;
+    if (token == null || _isExpired(token)) {
+      if (token != null) await store.clear();
+      if (ref.mounted) state = const SessionState.signedOut();
+      return;
+    }
+    try {
+      final profile = await ref.read(profileFetcherProvider)(token);
+      if (!ref.mounted) return;
+      _scheduleExpiry(token);
+      state = SessionState.signedIn(profile);
+    } on DioException catch (failure) {
+      final status = failure.response?.statusCode;
+      if (status == 401 || status == 403) await store.clear();
+      if (ref.mounted) state = const SessionState.signedOut();
+    } on FormatException {
+      await store.clear();
+      if (ref.mounted) state = const SessionState.signedOut();
+    }
+  }
+
+  /// Called after a successful login with the token and profile from Java.
+  Future<void> signIn(String token, AccountProfile profile) async {
+    await ref.read(tokenStoreProvider).write(token);
+    _scheduleExpiry(token);
+    state = SessionState.signedIn(profile);
   }
 
   Future<void> signOut() async {
-    state = null;
+    _expiry?.cancel();
+    state = const SessionState.signedOut();
     await ref.read(tokenStoreProvider).clear();
+  }
+
+  /// The token expired or Java rejected it.
+  Future<void> expire() async {
+    if (state.status == SessionStatus.signedIn) await signOut();
+  }
+
+  void _scheduleExpiry(String token) {
+    _expiry?.cancel();
+    final expiresAt = _expiresAt(token);
+    if (expiresAt == null) return;
+    final remaining = expiresAt.difference(DateTime.now());
+    _expiry = Timer(remaining.isNegative ? Duration.zero : remaining, expire);
+  }
+
+  static bool _isExpired(String token) {
+    final expiresAt = _expiresAt(token);
+    return expiresAt != null && !expiresAt.isAfter(DateTime.now());
+  }
+
+  /// Reads `exp` only to schedule a local sign-out. Java still verifies every token.
+  static DateTime? _expiresAt(String token) {
+    try {
+      final parts = token.split('.');
+      if (parts.length != 3) return null;
+      final payload = jsonDecode(
+        utf8.decode(base64Url.decode(base64Url.normalize(parts[1]))),
+      );
+      final exp = payload is Map ? payload['exp'] : null;
+      return exp is int
+          ? DateTime.fromMillisecondsSinceEpoch(exp * 1000, isUtc: true)
+          : null;
+    } on FormatException {
+      return null;
+    }
   }
 }
 
+/// Loads the current profile for a stored token. Overridden in tests.
+final profileFetcherProvider =
+    Provider<Future<AccountProfile> Function(String token)>((ref) {
+      return (token) async {
+        final response = await ref
+            .read(apiClientProvider)
+            .get<Object?>(
+              '/api/v1/users/me',
+              options: Options(
+                headers: {'Authorization': 'Bearer $token'},
+                extra: {skipAuthExtra: true},
+              ),
+            );
+        return AccountProfile.fromJson(response.data);
+      };
+    });
+
 final tokenStoreProvider = Provider<TokenStore>(
-  (ref) => TokenStore(const FlutterSecureStorage()),
+  (ref) => const SecureTokenStore(FlutterSecureStorage()),
 );
 
-class TokenStore {
-  const TokenStore(this._storage);
+abstract interface class TokenStore {
+  Future<String?> read();
+  Future<void> write(String token);
+  Future<void> clear();
+}
+
+/// Keeps the access token in OS-protected storage (Keychain / Keystore).
+class SecureTokenStore implements TokenStore {
+  const SecureTokenStore(this._storage);
 
   static const _key = 'platera_access_token';
   final FlutterSecureStorage _storage;
 
+  @override
   Future<String?> read() => _storage.read(key: _key);
+  @override
   Future<void> write(String token) => _storage.write(key: _key, value: token);
+  @override
   Future<void> clear() => _storage.delete(key: _key);
 }

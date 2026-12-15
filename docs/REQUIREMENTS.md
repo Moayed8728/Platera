@@ -1,6 +1,6 @@
 # Requirements and academic traceability
 
-The [course brief](references/README.md) governs academic claims. [prompt.md](../prompt.md) gives the team's technical direction. The approved proposal, charter, lecturer comments and course-specific AI-use policy were unavailable. Compare them before freezing the assessed design.
+The [course brief](references/README.md) governs academic claims. [prompt.md](../prompt.md) gives the team's technical direction. A local proposal and charter were found in `ERROR-503.docx`. Lecturer approval, feedback and the course-specific AI-use policy remain unverified. See [proposal alignment](references/PROPOSAL_ALIGNMENT.md).
 
 | ID | Confirmed course requirement | Evidence and planned tasks |
 |---|---|---|
@@ -15,8 +15,8 @@ The [course brief](references/README.md) governs academic claims. [prompt.md](..
 
 **Proposed enhancements.** Merchant statistics, sustainability reporting and a demo backup recording. The roadmap prioritises the cognitive and pickup workflow. Numerical evaluation targets are proposals recorded in [EVALUATION_PLAN.md](EVALUATION_PLAN.md).
 
-**Assumptions.** MYR only, synthetic development data, deterministic reasoning before ML, one storefront per basket and no live commerce dependencies. The course brief explicitly allows a mobile UI. The team prompt mentions a possible earlier web proposal. A conflict with an approved proposal remains unverified. If the approved proposal requires web, ask Dr. Sim whether the Flutter change needs approval and record it before representing the design as approved.
+**Assumptions.** MYR only, synthetic development data, deterministic reasoning before ML, one storefront per basket and no live commerce dependencies. The course brief allows a mobile UI. The proposal specifies a responsive Vue/Tailwind interface and Laravel backend. Confirm the Flutter/Spring Boot direction and Chrome demonstration with Dr. Sim.
 
-**Pending.** Obtain the approved proposal and charter, confirm permitted AI use and disclosure, get owner review of candidate business contracts, decide merchant onboarding and moderation rules, verify approved evaluation targets and establish the deployment and release plan.
+**Pending.** Verify the approval status of the located proposal and charter, confirm permitted AI use and disclosure, get owner review of candidate business contracts, decide merchant onboarding and moderation rules, verify approved evaluation targets and establish the deployment and release plan.
 
 **Excluded from initial MVP.** Live payments, delivery, real merchant onboarding, supermarket integrations, mandatory paid AI/cloud services, blockchain and Kubernetes.

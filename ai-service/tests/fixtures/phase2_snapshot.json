@@ -1,0 +1,40 @@
+{
+  "referenceTime": "2027-01-10T00:00:00Z",
+  "text": "RM20 for a chicken and broccoli meal for two",
+  "recipes": [{
+    "id": "60000000-0000-4000-8000-000000000001",
+    "name": "Chicken and broccoli skillet",
+    "baseServings": 2,
+    "preparationMinutes": 25,
+    "provenance": "Original synthetic PLATERA development fixture",
+    "ingredients": [
+      {"ingredientId": "30000000-0000-4000-8000-000000000001", "quantity": "300.000", "unit": "G"},
+      {"ingredientId": "30000000-0000-4000-8000-000000000002", "quantity": "200.000", "unit": "G"}
+    ]
+  }],
+  "listings": [{
+    "id": "50000000-0000-4000-8000-000000000001",
+    "storeId": "20000000-0000-4000-8000-000000000001",
+    "productId": "40000000-0000-4000-8000-000000000001",
+    "ingredientId": "30000000-0000-4000-8000-000000000001",
+    "name": "Chicken breast, 400 g",
+    "packageQuantity": "400.000",
+    "packageUnit": "G",
+    "discountedPrice": "9.00",
+    "availablePackages": 4,
+    "expiresAt": "2030-01-20T12:00:00Z"
+  }],
+  "ingredients": [
+    {"id": "30000000-0000-4000-8000-000000000001", "name": "chicken breast", "aliases": ["chicken fillet"]},
+    {"id": "30000000-0000-4000-8000-000000000002", "name": "broccoli", "aliases": ["broccoli florets"]},
+    {"id": "30000000-0000-4000-8000-000000000003", "name": "cauliflower", "aliases": ["cauliflower florets"]}
+  ],
+  "substitutions": [{
+    "ingredientId": "30000000-0000-4000-8000-000000000002",
+    "replacementId": "30000000-0000-4000-8000-000000000003",
+    "unit": "G",
+    "ratio": "1.0000",
+    "condition": "Use only for the synthetic chicken and broccoli skillet with user approval.",
+    "rationale": "An equal mass of cauliflower florets is an optional texture variation for this example dish."
+  }]
+}

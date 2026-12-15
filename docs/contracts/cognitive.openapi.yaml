@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: PLATERA internal cognitive API
-  version: 0.1.0
+  version: 0.2.0
 paths:
   /health/live:
     get:
@@ -26,6 +26,42 @@ paths:
                 required: [detail]
                 properties:
                   detail: {const: Unauthorized}
+  /internal/v1/snapshots/validate:
+    post:
+      operationId: validateSnapshot
+      security:
+        - ServiceToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: './snapshot-validation.schema.yaml'}
+      responses:
+        '200':
+          description: Verified snapshot envelope. The receipt contains no recommendation results.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [status, recipes, listings, ingredients, substitutions]
+                properties:
+                  status: {const: validated}
+                  recipes: {type: integer, minimum: 0}
+                  listings: {type: integer, minimum: 0}
+                  ingredients: {type: integer, minimum: 0}
+                  substitutions: {type: integer, minimum: 0}
+        '401':
+          description: Missing or invalid service token.
+        '422':
+          description: Invalid snapshot.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [detail]
+                properties:
+                  detail: {const: Invalid snapshot}
 components:
   securitySchemes:
     ServiceToken:

@@ -1,0 +1,49 @@
+package com.platera.administration.web;
+
+import java.net.URI;
+import java.util.List;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ProblemDetail;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+/**
+ * Maps Administration errors to the shared problem schema: type, title, status, detail and code. Field errors list
+ * field names only; submitted values such as passwords are never echoed.
+ */
+@RestControllerAdvice(basePackages = "com.platera.administration")
+public class AdministrationProblemHandler {
+    private static final URI ABOUT_BLANK = URI.create("about:blank");
+
+    @ExceptionHandler(ProblemException.class)
+    ResponseEntity<ProblemDetail> handle(ProblemException problem) {
+        return respond(problem.status(), problem.code(), problem.getMessage());
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    ResponseEntity<ProblemDetail> handle(MethodArgumentNotValidException invalid) {
+        List<String> fields = invalid.getBindingResult().getFieldErrors().stream()
+                .map(error -> error.getField())
+                .distinct()
+                .sorted()
+                .toList();
+        var response = respond(HttpStatus.BAD_REQUEST, "VALIDATION_FAILED", "One or more fields are invalid.");
+        response.getBody().setProperty("fields", fields);
+        return response;
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    ResponseEntity<ProblemDetail> handle(HttpMessageNotReadableException unreadable) {
+        return respond(HttpStatus.BAD_REQUEST, "MALFORMED_REQUEST", "The request body could not be read.");
+    }
+
+    static ResponseEntity<ProblemDetail> respond(HttpStatus status, String code, String detail) {
+        var problem = ProblemDetail.forStatusAndDetail(status, detail);
+        problem.setType(ABOUT_BLANK);
+        problem.setProperty("code", code);
+        return ResponseEntity.status(status).body(problem);
+    }
+}

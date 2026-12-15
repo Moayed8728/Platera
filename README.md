@@ -15,7 +15,7 @@ docker compose up --build -d
 py -3.12 scripts/smoke_stack.py
 ```
 
-The one-time script generates local secrets in `.env` and refuses to overwrite that file. Use `.env.example` to see all settings. Java listens at `http://127.0.0.1:8080` by default. `/api/v1/health` checks Java liveness and `/api/v1/health/ready` checks PostgreSQL and the authenticated FastAPI hop. FastAPI and PostgreSQL use private Compose networks. Change `BACKEND_PORT` to avoid a conflict, then pass `--origin http://127.0.0.1:<port>` to the smoke script.
+The one-time script generates local secrets in `.env` and refuses to overwrite that file. Use `.env.example` to see all settings. A `.env` created before ADM-001 lacks `PLATERA_JWT_SECRET`; add a line `PLATERA_JWT_SECRET=` followed by at least 32 random characters, or delete `.env` and rerun the script. To run Java outside Compose, also set `PLATERA_JWT_SECRET`. Java listens at `http://127.0.0.1:8080` by default. `/api/v1/health` checks Java liveness and `/api/v1/health/ready` checks PostgreSQL and the authenticated FastAPI hop. FastAPI and PostgreSQL use private Compose networks. Change `BACKEND_PORT` to avoid a conflict, then pass `--origin http://127.0.0.1:<port>` to the smoke script.
 
 ```powershell
 Set-Location mobile

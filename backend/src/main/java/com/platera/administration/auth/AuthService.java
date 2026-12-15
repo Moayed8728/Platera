@@ -1,0 +1,91 @@
+package com.platera.administration.auth;
+
+import com.platera.administration.account.EmailAddresses;
+import com.platera.administration.account.UserAccount;
+import com.platera.administration.account.UserAccountRepository;
+import com.platera.administration.web.ProblemException;
+import java.nio.charset.StandardCharsets;
+import java.time.Clock;
+import java.util.UUID;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+/** Customer registration and password sign-in. */
+@Service
+public class AuthService {
+    static final int MAX_PASSWORD_BYTES = 72;
+
+    private final UserAccountRepository accounts;
+    private final PasswordEncoder passwords;
+    private final AccessTokenService tokens;
+    private final Clock clock;
+    /** Compared against when no usable account exists, so response time does not reveal registered emails. */
+    private final String unusedHash;
+
+    @Autowired
+    public AuthService(UserAccountRepository accounts, PasswordEncoder passwords, AccessTokenService tokens) {
+        this(accounts, passwords, tokens, Clock.systemUTC());
+    }
+
+    AuthService(UserAccountRepository accounts, PasswordEncoder passwords, AccessTokenService tokens, Clock clock) {
+        this.accounts = accounts;
+        this.passwords = passwords;
+        this.tokens = tokens;
+        this.clock = clock;
+        this.unusedHash = passwords.encode(UUID.randomUUID().toString());
+    }
+
+    @Transactional
+    public UserAccount registerCustomer(String email, String password) {
+        requirePasswordWithinLimit(password);
+        var normalized = EmailAddresses.normalize(email);
+        if (accounts.existsByEmail(normalized)) {
+            throw emailUnavailable();
+        }
+        var account = UserAccount.newCustomer(normalized, passwords.encode(password), clock.instant());
+        try {
+            return accounts.saveAndFlush(account);
+        } catch (DataIntegrityViolationException concurrentDuplicate) {
+            throw emailUnavailable();
+        }
+    }
+
+    @Transactional(readOnly = true)
+    public AuthDtos.Session signIn(String email, String password) {
+        var account = accounts.findByEmail(EmailAddresses.normalize(email)).orElse(null);
+        var withinLimit = password.getBytes(StandardCharsets.UTF_8).length <= MAX_PASSWORD_BYTES;
+        var hasHash = account != null && account.getPasswordHash() != null;
+        var matches = withinLimit && passwords.matches(password, hasHash ? account.getPasswordHash() : unusedHash);
+        if (!hasHash || !matches) {
+            throw new ProblemException(HttpStatus.UNAUTHORIZED, "INVALID_CREDENTIALS", "Email or password is incorrect.");
+        }
+        if (!account.isActive()) {
+            throw new ProblemException(HttpStatus.FORBIDDEN, "ACCOUNT_DISABLED", "This account is disabled.");
+        }
+        return AuthDtos.Session.of(tokens.issue(account), account);
+    }
+
+    @Transactional(readOnly = true)
+    public AuthDtos.Profile profile(AuthenticatedUser user) {
+        return accounts.findById(user.id())
+                .filter(UserAccount::isActive)
+                .map(AuthDtos.Profile::of)
+                .orElseThrow(() -> new ProblemException(
+                        HttpStatus.UNAUTHORIZED, "UNAUTHENTICATED", "Sign in to continue."));
+    }
+
+    private static void requirePasswordWithinLimit(String password) {
+        if (password.getBytes(StandardCharsets.UTF_8).length > MAX_PASSWORD_BYTES) {
+            throw new ProblemException(HttpStatus.BAD_REQUEST, "PASSWORD_TOO_LONG",
+                    "Passwords are limited to " + MAX_PASSWORD_BYTES + " bytes.");
+        }
+    }
+
+    private static ProblemException emailUnavailable() {
+        return new ProblemException(HttpStatus.CONFLICT, "EMAIL_UNAVAILABLE", "An account with this email already exists.");
+    }
+}

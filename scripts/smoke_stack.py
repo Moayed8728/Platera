@@ -42,7 +42,7 @@ def verify_seed():
         check=True, capture_output=True, text=True,
     )
     counts = result.stdout.splitlines()
-    if counts != ["3", "2", "3"]:
+    if counts != ["3", "3", "3"]:
         raise AssertionError(f"Unexpected listing, migration, or inventory counts: {counts}")
 
 

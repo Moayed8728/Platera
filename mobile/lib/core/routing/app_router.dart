@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/marketplace/marketplace_routes.dart';
 import '../../features/administration/administration_routes.dart';
 import '../../features/administration/presentation/admin_home.dart';
 import '../network/api_client.dart';

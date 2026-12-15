@@ -13,6 +13,23 @@ jobs:
     name: Backend
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17.10-alpine
+        env:
+          POSTGRES_DB: platera_test
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres -d platera_test"
+          --health-interval 3s
+          --health-timeout 3s
+          --health-retries 15
+    env:
+      PLATERA_TEST_DB_URL: jdbc:postgresql://127.0.0.1:5432/platera_test
+      PLATERA_TEST_DB_USER: postgres
+      PLATERA_TEST_DB_PASSWORD: postgres
     defaults:
       run:
         working-directory: backend

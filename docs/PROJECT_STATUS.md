@@ -7,7 +7,9 @@
 | Flutter | Shared Material 3 shell, Dio, Riverpod, GoRouter and secure-storage abstraction. Android debug build and widget checks verified |
 | Contracts | Public and internal health active. Business API, auth semantics and reasoning payloads awaiting owner review |
 | Academic | Course brief and rubric reviewed. Approved proposal, feedback, team charter and course-specific AI-use policy pending |
-| GitHub | No configured remote. Owner, visibility, collaborator handles and enforceable rules remain to be verified |
+| GitHub | Public shared repository is `Moayed8728/Platera`. Foundation is on main. [PR #1](https://github.com/Moayed8728/Platera/pull/1) has green checks and is awaiting review. Projects access requires `read:project`. |
 | Core business and evaluation | Module implementation, real cognitive benchmark runs and prototype evidence follow the roadmap |
+
+Phase 2 is underway. Moayed is acting Merchant owner alongside Cognitive. See [Phase 2 coordination](PHASE_2.md) for assigned issues and integration prerequisites.
 
 See the [foundation report](FOUNDATION_REPORT.md) for verification evidence and the [backlog](tasks/README.md) for owners and dependencies.

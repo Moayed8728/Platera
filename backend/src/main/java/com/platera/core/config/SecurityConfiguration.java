@@ -2,6 +2,7 @@ package com.platera.core.config;
 
 import com.platera.administration.account.Role;
 import com.platera.administration.auth.AccountJwtAuthenticationConverter;
+import com.platera.administration.auth.AuthenticatedUser;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -51,10 +52,13 @@ public class SecurityConfiguration {
                         .accessDeniedHandler(forbidden))
                 .authorizeHttpRequests(routes -> routes
                         .requestMatchers(HttpMethod.GET, "/api/v1/health", "/api/v1/health/ready").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/api/v1/auth/register", "/api/v1/auth/login").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/v1/auth/register", "/api/v1/auth/register/merchant",
+                                "/api/v1/auth/login").permitAll()
                         .requestMatchers("/error").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/users/me").authenticated()
                         .requestMatchers("/api/v1/admin/**").hasRole(Role.ADMIN.name())
+                        .requestMatchers("/api/v1/merchant/**")
+                                .hasAuthority(AuthenticatedUser.APPROVED_MERCHANT_AUTHORITY)
                         .anyRequest().denyAll())
                 .build();
     }

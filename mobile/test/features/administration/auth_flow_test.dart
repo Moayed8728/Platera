@@ -108,6 +108,56 @@ void main() {
     expect(tokens.token, 'token-for-new@example.com');
   });
 
+  testWidgets('store owners register as merchants awaiting approval', (
+    tester,
+  ) async {
+    final api = FakeAuthApi();
+    await startApp(tester, api: api);
+    await openCreateAccount(tester);
+
+    await tester.tap(find.text('I run a store'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('checked by the PLATERA team'), findsOneWidget);
+
+    await enter(tester, 'Email', 'shop@example.com');
+    await enter(tester, 'Password', password);
+    await enter(tester, 'Confirm password', password);
+    await tapButton(tester, 'Create account');
+
+    expect(api.accounts['shop@example.com']!.$2, UserRole.merchant);
+    expect(find.text('Merchant dashboard'), findsOneWidget);
+    expect(find.text('Your store is waiting for approval'), findsOneWidget);
+  });
+
+  test(
+    'profile parsing reads merchant approval and rejects unknown values',
+    () {
+      final merchant = AccountProfile.fromJson({
+        'id': 'a',
+        'email': 'm@example.com',
+        'role': 'MERCHANT',
+        'merchantApproval': 'APPROVED',
+      });
+      expect(merchant.isApprovedMerchant, isTrue);
+      final customer = AccountProfile.fromJson({
+        'id': 'b',
+        'email': 'c@example.com',
+        'role': 'CUSTOMER',
+      });
+      expect(customer.merchantApproval, isNull);
+      expect(customer.isApprovedMerchant, isFalse);
+      expect(
+        () => AccountProfile.fromJson({
+          'id': 'c',
+          'email': 'x@example.com',
+          'role': 'MERCHANT',
+          'merchantApproval': 'MAYBE',
+        }),
+        throwsFormatException,
+      );
+    },
+  );
+
   testWidgets('duplicate email is shown on the email field', (tester) async {
     final api = FakeAuthApi()
       ..accounts['taken@example.com'] = (password, UserRole.customer);

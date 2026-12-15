@@ -26,6 +26,7 @@ public class AccountJwtAuthenticationConverter implements Converter<Jwt, Abstrac
         var account = accounts.findById(UUID.fromString(jwt.getSubject()))
                 .filter(UserAccount::isActive)
                 .orElseThrow(() -> new BadCredentialsException("Account unavailable"));
-        return new AccountAuthentication(new AuthenticatedUser(account.getId(), account.getRole()), jwt);
+        var user = new AuthenticatedUser(account.getId(), account.getRole(), account.isApprovedMerchant());
+        return new AccountAuthentication(user, jwt);
     }
 }

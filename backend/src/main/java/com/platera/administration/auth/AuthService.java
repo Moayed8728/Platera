@@ -41,12 +41,22 @@ public class AuthService {
 
     @Transactional
     public UserAccount registerCustomer(String email, String password) {
+        return register(email, password, UserAccount::newCustomer);
+    }
+
+    /** Creates a MERCHANT awaiting administrator approval; it gains merchant capability only once approved. */
+    @Transactional
+    public UserAccount registerMerchant(String email, String password) {
+        return register(email, password, UserAccount::newPendingMerchant);
+    }
+
+    private UserAccount register(String email, String password, NewAccount factory) {
         requirePasswordWithinLimit(password);
         var normalized = EmailAddresses.normalize(email);
         if (accounts.existsByEmail(normalized)) {
             throw emailUnavailable();
         }
-        var account = UserAccount.newCustomer(normalized, passwords.encode(password), clock.instant());
+        var account = factory.create(normalized, passwords.encode(password), clock.instant());
         try {
             return accounts.saveAndFlush(account);
         } catch (DataIntegrityViolationException concurrentDuplicate) {
@@ -83,6 +93,11 @@ public class AuthService {
             throw new ProblemException(HttpStatus.BAD_REQUEST, "PASSWORD_TOO_LONG",
                     "Passwords are limited to " + MAX_PASSWORD_BYTES + " bytes.");
         }
+    }
+
+    @FunctionalInterface
+    private interface NewAccount {
+        UserAccount create(String normalizedEmail, String passwordHash, java.time.Instant now);
     }
 
     private static ProblemException emailUnavailable() {

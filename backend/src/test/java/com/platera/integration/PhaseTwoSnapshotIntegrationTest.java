@@ -37,6 +37,7 @@ class PhaseTwoSnapshotIntegrationTest {
         registry.add("spring.datasource.password", () -> System.getenv("PLATERA_TEST_DB_PASSWORD"));
         registry.add("platera.cognitive.url", () -> System.getenv("PLATERA_TEST_COGNITIVE_URL"));
         registry.add("platera.cognitive.token", () -> System.getenv("PLATERA_TEST_COGNITIVE_TOKEN"));
+        registry.add("platera.security.jwt.secret", () -> "test-only-jwt-secret-0123456789abcdef");
     }
 
     @Test

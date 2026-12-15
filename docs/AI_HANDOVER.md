@@ -2,6 +2,8 @@
 
 The repository holds task context, decisions, contracts and tests. Codex reads `AGENTS.md`, Claude imports it through `CLAUDE.md`, and other agents read the same file explicitly. Record significant decisions in ADRs and task progress in issues and PRs. For unpublished work or when the issue lacks context, add a task-specific handover under `docs/handovers/`.
 
+For Phase 2, recover the active owner and dependency order from [Phase 2 coordination](PHASE_2.md). Preserve Garrah's academic contribution record and keep MER and COG handovers independent.
+
 ## Start task prompt
 
 > I am [NAME], responsible for [MODULE] in PLATERA. Execute task [TASK ID and GitHub issue number if available]. Read AGENTS.md, the matching task and module docs, requirements, architecture, contracts and existing tests. Verify my ownership, task dependencies and clean working scope. Follow DEVELOPMENT_WORKFLOW.md. I authorize ordinary terminal, testing, Git and GitHub CLI operations for this task, including safe branch sync, commits, feature-branch push and PR creation when the remote and access are verified. Coordinate shared contract and schema changes. Report actual verification, blockers and outstanding decisions. Wait for authorization and required human reviews and CI before merging.

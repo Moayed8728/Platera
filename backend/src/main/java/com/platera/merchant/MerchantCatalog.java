@@ -27,7 +27,9 @@ public class MerchantCatalog {
                    p.package_quantity, p.package_unit, l.original_price, l.discounted_price, l.expires_at,
                    COALESCE(i.on_hand, 0) AS on_hand, COALESCE(i.reserved, 0) AS reserved,
                    CASE
-                       WHEN NOT l.active OR NOT s.active OR NOT p.active OR owner.role <> 'MERCHANT' THEN 'INACTIVE'
+                       WHEN NOT l.active OR NOT s.active OR NOT p.active OR owner.role <> 'MERCHANT'
+                            OR owner.status <> 'ACTIVE' OR owner.merchant_approval IS DISTINCT FROM 'APPROVED'
+                            OR l.moderation_status <> 'VISIBLE' THEN 'INACTIVE'
                        WHEN l.expires_at <= :at THEN 'EXPIRED'
                        WHEN i.listing_id IS NULL THEN 'NO_INVENTORY'
                        WHEN i.on_hand = i.reserved THEN 'OUT_OF_STOCK'
@@ -46,7 +48,8 @@ public class MerchantCatalog {
     }
 
     public List<Store> activeStores() {
-        return jdbc.sql(STORES + " WHERE s.active ORDER BY s.name, s.id")
+        return jdbc.sql(STORES + " WHERE s.active AND owner.status = 'ACTIVE' AND owner.merchant_approval = 'APPROVED'"
+                        + " ORDER BY s.name, s.id")
                 .query(MerchantCatalog::mapStore).list();
     }
 

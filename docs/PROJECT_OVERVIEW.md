@@ -6,7 +6,8 @@ PLATERA serves customers planning meals, merchants listing simulated surplus foo
 |---|---|
 | Moayed Mohamed | Project lead, architecture and cognitive computing |
 | Omar Qaid | Marketplace and ordering |
-| Garrah Thabit | Merchant, catalog and inventory |
+| Garrah Thabit | Original Merchant owner and academic team member |
+| Moayed Mohamed (acting) | Merchant, catalog and inventory during Garrah's absence |
 | Omar Elnamla | Identity and administration |
 
 Demo data is synthetic. The pilot assumes Johor Bahru and MYR. See [requirements](REQUIREMENTS.md) for the academic and operational scope.

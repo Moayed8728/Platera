@@ -17,3 +17,9 @@ platera:
     url: ${COGNITIVE_SERVICE_URL:http://127.0.0.1:8000}
     token: ${COGNITIVE_SERVICE_TOKEN:}
     timeout: 2s
+  security:
+    jwt:
+      secret: ${PLATERA_JWT_SECRET:}
+      issuer: platera-api
+      audience: platera-mobile
+      access-token-ttl: 15m

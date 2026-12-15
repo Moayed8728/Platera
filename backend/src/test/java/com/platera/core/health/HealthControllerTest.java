@@ -2,6 +2,7 @@ package com.platera.core.health;
 
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -65,5 +66,11 @@ class HealthControllerTest {
     @Test
     void businessRoutesAreClosedDuringFoundation() throws Exception {
         mvc.perform(get("/api/v1/users/me")).andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void frontendOriginIsNotEnabledByDefault() throws Exception {
+        mvc.perform(get("/api/v1/health").header("Origin", "http://localhost:7357"))
+                .andExpect(header().doesNotExist("Access-Control-Allow-Origin"));
     }
 }

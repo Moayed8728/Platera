@@ -22,6 +22,25 @@ paths:
               schema: {$ref: '#/components/schemas/Profile'}
         '400': {$ref: '#/components/responses/Problem'}
         '409': {$ref: '#/components/responses/Problem'}
+  /api/v1/auth/register/merchant:
+    post:
+      operationId: registerMerchant
+      x-required-role: guest
+      security: []
+      description: Creates a MERCHANT account in PENDING approval. Merchant endpoints stay closed until an administrator approves it.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Registration'}
+      responses:
+        '201':
+          description: Successful registerMerchant operation.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Profile'}
+        '400': {$ref: '#/components/responses/Problem'}
+        '409': {$ref: '#/components/responses/Problem'}
   /api/v1/auth/login:
     post:
       operationId: login
@@ -484,6 +503,24 @@ paths:
         '401': {$ref: '#/components/responses/Problem'}
         '403': {$ref: '#/components/responses/Problem'}
         '400': {$ref: '#/components/responses/Problem'}
+  /api/v1/admin/merchants:
+    get:
+      operationId: listMerchants
+      x-required-role: admin
+      security: [{Bearer: []}]
+      parameters:
+        - {name: approval, in: query, schema: {$ref: '#/components/schemas/MerchantApproval', default: PENDING}}
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: Successful listMerchants operation, oldest registration first.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/MerchantPage'}
+        '400': {$ref: '#/components/responses/Problem'}
+        '401': {$ref: '#/components/responses/Problem'}
+        '403': {$ref: '#/components/responses/Problem'}
   /api/v1/admin/merchants/{userId}/approval:
     parameters:
       - name: userId
@@ -603,6 +640,29 @@ components:
         id: {$ref: '#/components/schemas/Id'}
         email: {"type":"string","format":"email"}
         role: {$ref: '#/components/schemas/Role'}
+        merchantApproval: {$ref: '#/components/schemas/MerchantApproval'}
+    MerchantApproval:
+      type: string
+      enum: [PENDING, APPROVED, REJECTED]
+      description: Present on merchant profiles only.
+    MerchantSummary:
+      type: object
+      required: [id, email, approval, registeredAt]
+      properties:
+        id: {$ref: '#/components/schemas/Id'}
+        email: {"type":"string","format":"email"}
+        approval: {$ref: '#/components/schemas/MerchantApproval'}
+        registeredAt: {$ref: '#/components/schemas/Timestamp'}
+        decisionReason: {"type":"string","maxLength":500}
+        decidedAt: {$ref: '#/components/schemas/Timestamp'}
+    MerchantPage:
+      type: object
+      required: [items, page, size, total]
+      properties:
+        items: {type: array, items: {$ref: '#/components/schemas/MerchantSummary'}}
+        page: {"type":"integer","minimum":0}
+        size: {"type":"integer","minimum":1,"maximum":100}
+        total: {"type":"integer","minimum":0}
     Session:
       type: object
       required: [accessToken, tokenType, expiresIn, profile]

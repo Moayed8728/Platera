@@ -9,7 +9,7 @@ Omar Elnamla owns registration, login, credentials, JWT validation, role gates, 
 | `POST /api/v1/auth/register` | Creates a `CUSTOMER` only; any client-sent role is ignored. Email is trimmed and lowercased. Password 10–72 characters and at most 72 UTF-8 bytes. `201` Profile, `400 VALIDATION_FAILED`/`PASSWORD_TOO_LONG`/`MALFORMED_REQUEST`, `409 EMAIL_UNAVAILABLE` |
 | `POST /api/v1/auth/login` | `200` Session with a 15-minute bearer token. `401 INVALID_CREDENTIALS` for an unknown email, wrong password or an account without a password (same answer, comparable timing). `403 ACCOUNT_DISABLED` only after a correct password |
 | `GET /api/v1/users/me` | Profile of the signed-in account, role read from the database |
-| `/api/v1/admin/**` | Requires `ADMIN`. Endpoints arrive in ADM-002 |
+| `/api/v1/admin/**` | Requires `ADMIN` |
 
 **Passwords.** Spring Security delegating encoder; new hashes are BCrypt with a `{bcrypt}` prefix so the algorithm can be upgraded later. Plaintext passwords are never stored, logged or echoed in errors.
 
@@ -17,9 +17,23 @@ Omar Elnamla owns registration, login, credentials, JWT validation, role gates, 
 
 **Account status.** `app_user.status` is `ACTIVE` or `DISABLED` (migration V2). Accounts with no `password_hash`, such as the synthetic seed merchant, cannot sign in.
 
+## Implemented in ADM-002 (merchant approval)
+
+| Operation | Behaviour |
+|---|---|
+| `POST /api/v1/auth/register/merchant` | Same rules as customer registration; creates a `MERCHANT` with `merchantApproval: PENDING` |
+| `GET /api/v1/admin/merchants?approval=PENDING&page=0&size=20` | Admin only. `MerchantPage`, oldest registration first. `approval` is `PENDING`, `APPROVED` or `REJECTED` |
+| `PATCH /api/v1/admin/merchants/{userId}/approval` | Admin only. Body `{"status":"APPROVED"\|"REJECTED","reason":"..."}` (reason 1–500 characters, shown to the merchant and kept for audit). `200` Decision, `404 MERCHANT_NOT_FOUND` if the user is not a merchant, `409 ALREADY_DECIDED` if it is not pending |
+
+Merchant profiles carry `merchantApproval`. `/api/v1/merchant/**` requires the `MERCHANT_APPROVED` authority, which only approved merchants get; pending or rejected merchants receive `403`. Because the account is reloaded on each request, an approval applies to existing tokens at once. The decision row is locked while it is written, so two administrators cannot both decide the same application. Migration V3 adds the approval columns; existing merchants were marked `APPROVED`.
+
+In Flutter, Create account has an "I want to buy" / "I run a store" choice, and merchant homes show a pending or rejected notice.
+
+**Development accounts.** With the `dev` profile, `db/dev/R__administration_demo_accounts.sql` gives these synthetic accounts the password `platera-demo-2026`: `admin@example.invalid`, `customer@example.invalid`, `merchant@example.invalid` (approved) and `pending.merchant@example.invalid`. They are never loaded outside `dev`.
+
 ## Using identity from another module
 
-Read the caller in a controller with `@AuthenticationPrincipal AuthenticatedUser user` (`com.platera.administration.auth`). It holds the account `id` and current `role`. Enforce ownership of your own resources with `user.id()`; never trust a user or role sent in a request body. Routes are denied by default: add your matcher, for example `.requestMatchers("/api/v1/cart/**").hasRole("CUSTOMER")`, to `core/config/SecurityConfiguration` in your PR for review.
+Read the caller in a controller with `@AuthenticationPrincipal AuthenticatedUser user` (`com.platera.administration.auth`). It holds the account `id`, current `role` and `approvedMerchant`. Enforce ownership of your own resources with `user.id()`; never trust a user or role sent in a request body. Routes are denied by default: add your matcher, for example `.requestMatchers("/api/v1/cart/**").hasRole("CUSTOMER")`, to `core/config/SecurityConfiguration` in your PR for review.
 
 In `@WebMvcTest` slices, annotate the test with `@WebSecurityTestConfiguration` (test sources, `com.platera.core.config`) to load the real security chain with a mocked account repository.
 
@@ -35,6 +49,7 @@ Shared session changes in `mobile/lib/core/`:
 
 ## Pending
 
-- Merchant registration and approval, product moderation, audit log and admin UI (ADM-002). The handbook's Phase 2 merchant registration conflicts with the current contract (customer-only public registration); resolve with the lead before building it.
-- Admin account provisioning process: none exists yet. Development admins are inserted directly in a local database.
+- Product moderation, an audit log beyond the stored decision, admin user list and the Flutter admin screens.
+- Linking an approved merchant to the stores they own (the merchant endpoints must still check store ownership).
+- Admin account provisioning process: none exists yet outside the `dev` demo accounts.
 - Sign-in rate limiting or lockout is not implemented.

@@ -25,7 +25,12 @@ final authApiProvider = Provider<AuthApi>(
 );
 
 abstract interface class AuthApi {
-  Future<AccountProfile> register(String email, String password);
+  /// Creates a customer, or with [storeOwner] a merchant awaiting approval.
+  Future<AccountProfile> register(
+    String email,
+    String password, {
+    bool storeOwner = false,
+  });
   Future<SignedIn> signIn(String email, String password);
 }
 
@@ -36,10 +41,14 @@ class DioAuthApi implements AuthApi {
   static final _public = Options(extra: {skipAuthExtra: true});
 
   @override
-  Future<AccountProfile> register(String email, String password) async {
+  Future<AccountProfile> register(
+    String email,
+    String password, {
+    bool storeOwner = false,
+  }) async {
     final response = await _send(
       () => _client.post<Object?>(
-        '/api/v1/auth/register',
+        storeOwner ? '/api/v1/auth/register/merchant' : '/api/v1/auth/register',
         data: {'email': email, 'password': password},
         options: _public,
       ),

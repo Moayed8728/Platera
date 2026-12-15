@@ -160,7 +160,22 @@ class RoleHome extends ConsumerWidget {
       UserRole.merchant => 'Merchant dashboard',
       UserRole.admin => 'Administration',
     };
-    final email = ref.watch(sessionProvider).profile?.email;
+    final profile = ref.watch(sessionProvider).profile;
+    final email = profile?.email;
+    final approvalNotice = switch (profile?.merchantApproval) {
+      MerchantApproval.pending => (
+        Icons.hourglass_top,
+        'Your store is waiting for approval',
+        'The PLATERA team is checking your store. You can list food once '
+            'it is approved.',
+      ),
+      MerchantApproval.rejected => (
+        Icons.block,
+        'Your store was not approved',
+        'Contact PLATERA support if you think this is a mistake.',
+      ),
+      _ => null,
+    };
     return Scaffold(
       appBar: AppBar(
         title: Text(title),
@@ -183,6 +198,20 @@ class RoleHome extends ConsumerWidget {
                   leading: CircleAvatar(child: Text(email[0].toUpperCase())),
                   title: Text(email),
                   subtitle: Text('Signed in as ${role.apiValue.toLowerCase()}'),
+                ),
+              ),
+            ),
+          if (approvalNotice != null)
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.medium,
+              ),
+              child: Card(
+                color: Theme.of(context).colorScheme.secondaryContainer,
+                child: ListTile(
+                  leading: Icon(approvalNotice.$1),
+                  title: Text(approvalNotice.$2),
+                  subtitle: Text(approvalNotice.$3),
                 ),
               ),
             ),

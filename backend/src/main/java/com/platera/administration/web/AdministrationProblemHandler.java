@@ -9,6 +9,8 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.HandlerMethodValidationException;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 /**
  * Maps Administration errors to the shared problem schema: type, title, status, detail and code. Field errors list
@@ -33,6 +35,11 @@ public class AdministrationProblemHandler {
         var response = respond(HttpStatus.BAD_REQUEST, "VALIDATION_FAILED", "One or more fields are invalid.");
         response.getBody().setProperty("fields", fields);
         return response;
+    }
+
+    @ExceptionHandler({HandlerMethodValidationException.class, MethodArgumentTypeMismatchException.class})
+    ResponseEntity<ProblemDetail> handleParameters(Exception invalid) {
+        return respond(HttpStatus.BAD_REQUEST, "VALIDATION_FAILED", "One or more parameters are invalid.");
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)

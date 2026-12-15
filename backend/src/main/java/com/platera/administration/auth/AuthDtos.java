@@ -1,5 +1,7 @@
 package com.platera.administration.auth;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.platera.administration.account.MerchantApproval;
 import com.platera.administration.account.Role;
 import com.platera.administration.account.UserAccount;
 import jakarta.validation.constraints.Email;
@@ -29,9 +31,11 @@ public final class AuthDtos {
         }
     }
 
-    public record Profile(UUID id, String email, Role role) {
+    /** {@code merchantApproval} is present only for merchants: PENDING, APPROVED or REJECTED. */
+    public record Profile(
+            UUID id, String email, Role role, @JsonInclude(JsonInclude.Include.NON_NULL) MerchantApproval merchantApproval) {
         static Profile of(UserAccount account) {
-            return new Profile(account.getId(), account.getEmail(), account.getRole());
+            return new Profile(account.getId(), account.getEmail(), account.getRole(), account.getMerchantApproval());
         }
     }
 

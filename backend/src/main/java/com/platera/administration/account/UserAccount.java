@@ -34,6 +34,19 @@ public class UserAccount {
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "merchant_approval")
+    private MerchantApproval merchantApproval;
+
+    @Column(name = "merchant_decision_reason")
+    private String merchantDecisionReason;
+
+    @Column(name = "merchant_decided_at")
+    private Instant merchantDecidedAt;
+
+    @Column(name = "merchant_decided_by")
+    private UUID merchantDecidedBy;
+
     protected UserAccount() {}
 
     private UserAccount(UUID id, String email, Role role, String passwordHash, Instant createdAt) {
@@ -45,9 +58,53 @@ public class UserAccount {
         this.createdAt = Objects.requireNonNull(createdAt);
     }
 
-    /** Public registration only ever creates customers. Privileged roles need an approved provisioning process. */
+    /** Customer self-registration. */
     public static UserAccount newCustomer(String normalizedEmail, String passwordHash, Instant now) {
         return new UserAccount(UUID.randomUUID(), normalizedEmail, Role.CUSTOMER, passwordHash, now);
+    }
+
+    /** Merchant self-registration: the account can sign in but has no merchant capability until approved. */
+    public static UserAccount newPendingMerchant(String normalizedEmail, String passwordHash, Instant now) {
+        var account = new UserAccount(UUID.randomUUID(), normalizedEmail, Role.MERCHANT, passwordHash, now);
+        account.merchantApproval = MerchantApproval.PENDING;
+        return account;
+    }
+
+    /**
+     * Records an administrator's decision. Only pending merchants can be decided; a decision is final here and
+     * changing it later needs a separate, audited operation.
+     */
+    public void decideMerchantApproval(MerchantApproval decision, String reason, UUID adminId, Instant now) {
+        if (decision == MerchantApproval.PENDING) {
+            throw new IllegalArgumentException("A decision must approve or reject");
+        }
+        if (getMerchantApproval() != MerchantApproval.PENDING) {
+            throw new IllegalStateException("Only pending merchants can be decided");
+        }
+        this.merchantApproval = decision;
+        this.merchantDecisionReason = Objects.requireNonNull(reason);
+        this.merchantDecidedBy = Objects.requireNonNull(adminId);
+        this.merchantDecidedAt = Objects.requireNonNull(now);
+    }
+
+    /** Approval state for merchants; {@code null} for customers and administrators. */
+    public MerchantApproval getMerchantApproval() {
+        if (role != Role.MERCHANT) {
+            return null;
+        }
+        return merchantApproval == null ? MerchantApproval.PENDING : merchantApproval;
+    }
+
+    public boolean isApprovedMerchant() {
+        return getMerchantApproval() == MerchantApproval.APPROVED;
+    }
+
+    public String getMerchantDecisionReason() {
+        return merchantDecisionReason;
+    }
+
+    public Instant getMerchantDecidedAt() {
+        return merchantDecidedAt;
     }
 
     public UUID getId() {

@@ -14,6 +14,7 @@ $contents = @(
     'POSTGRES_USER=platera'
     "POSTGRES_PASSWORD=$(New-LocalSecret)"
     "COGNITIVE_SERVICE_TOKEN=$(New-LocalSecret)"
+    "PLATERA_JWT_SECRET=$(New-LocalSecret)"
     'BACKEND_PORT=8080'
 ) -join [Environment]::NewLine
 

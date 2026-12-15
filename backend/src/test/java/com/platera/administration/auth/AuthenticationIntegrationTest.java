@@ -8,58 +8,15 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import com.jayway.jsonpath.JsonPath;
-import io.zonky.test.db.postgres.embedded.EmbeddedPostgres;
-import java.io.IOException;
-import java.io.UncheckedIOException;
+import com.platera.administration.PostgresIntegrationTest;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.DynamicPropertyRegistry;
-import org.springframework.test.context.DynamicPropertySource;
-import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.test.web.servlet.ResultActions;
 
-/**
- * Runs Flyway migrations (including the dev seed), Hibernate schema validation and the full HTTP security chain
- * against an embedded PostgreSQL 17 server. Every test uses its own email addresses.
- */
-@SpringBootTest
-@AutoConfigureMockMvc
-@ActiveProfiles("dev")
-class AuthenticationIntegrationTest {
-    static final String PASSWORD = "correct horse battery";
-    static final EmbeddedPostgres POSTGRES;
-
-    static {
-        try {
-            POSTGRES = EmbeddedPostgres.builder().start();
-        } catch (IOException failure) {
-            throw new UncheckedIOException(failure);
-        }
-    }
-
-    @DynamicPropertySource
-    static void database(DynamicPropertyRegistry registry) {
-        registry.add("spring.datasource.url", () -> POSTGRES.getJdbcUrl("postgres", "postgres"));
-        registry.add("spring.datasource.username", () -> "postgres");
-        registry.add("spring.datasource.password", () -> "");
-        registry.add("platera.security.jwt.secret", () -> "test-only-jwt-secret-0123456789abcdef");
-        registry.add("platera.cognitive.token", () -> "test-only-cognitive-token-0123456789");
-    }
-
-    @Autowired
-    MockMvc mvc;
-
-    @Autowired
-    JdbcTemplate jdbc;
-
+/** Registration, sign-in, profile and route protection against real PostgreSQL. */
+class AuthenticationIntegrationTest extends PostgresIntegrationTest {
     @Autowired
     PasswordEncoder passwords;
 
@@ -68,10 +25,22 @@ class AuthenticationIntegrationTest {
         var versions = jdbc.queryForList(
                 "SELECT coalesce(version, 'R') FROM flyway_schema_history WHERE success ORDER BY installed_rank",
                 String.class);
-        assertThat(versions).containsExactly("1", "2", "R");
+        assertThat(versions).containsExactly("1", "2", "3", "R", "R");
         assertThat(jdbc.queryForObject(
-                "SELECT status FROM app_user WHERE email = 'merchant@example.invalid'", String.class))
-                .isEqualTo("ACTIVE");
+                "SELECT status || ' ' || merchant_approval FROM app_user WHERE email = 'merchant@example.invalid'",
+                String.class))
+                .isEqualTo("ACTIVE APPROVED");
+    }
+
+    @Test
+    void demoAccountsCanSignInWithTheirRoles() throws Exception {
+        for (var account : new String[][] {
+                {"customer@example.invalid", "CUSTOMER"}, {"merchant@example.invalid", "MERCHANT"},
+                {"pending.merchant@example.invalid", "MERCHANT"}, {"admin@example.invalid", "ADMIN"}}) {
+            signIn(account[0], DEMO_PASSWORD)
+                    .andExpect(status().isOk())
+                    .andExpect(jsonPath("$.profile.role").value(account[1]));
+        }
     }
 
     @Test
@@ -136,6 +105,11 @@ class AuthenticationIntegrationTest {
     void signInReturnsBearerSessionAndProfileUsesIt() throws Exception {
         register("signin@example.invalid", PASSWORD).andExpect(status().isCreated());
 
+        signIn("SignIn@example.invalid", PASSWORD)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.tokenType").value("Bearer"))
+                .andExpect(jsonPath("$.expiresIn").value(900))
+                .andExpect(jsonPath("$.profile.merchantApproval").doesNotExist());
         var token = signInToken("SignIn@example.invalid", PASSWORD);
 
         mvc.perform(get("/api/v1/users/me").header("Authorization", "Bearer " + token))
@@ -157,8 +131,10 @@ class AuthenticationIntegrationTest {
     }
 
     @Test
-    void seededAccountWithoutPasswordCannotSignIn() throws Exception {
-        signIn("merchant@example.invalid", PASSWORD)
+    void accountWithoutPasswordCannotSignIn() throws Exception {
+        jdbc.update("INSERT INTO app_user (id, email, role) VALUES (?, 'no.password@example.invalid', 'CUSTOMER')",
+                UUID.randomUUID());
+        signIn("no.password@example.invalid", PASSWORD)
                 .andExpect(status().isUnauthorized())
                 .andExpect(jsonPath("$.code").value("INVALID_CREDENTIALS"));
     }
@@ -195,8 +171,8 @@ class AuthenticationIntegrationTest {
         register("plain.customer@example.invalid", PASSWORD).andExpect(status().isCreated());
         var customer = signInToken("plain.customer@example.invalid", PASSWORD);
         jdbc.update("INSERT INTO app_user (id, email, role, password_hash) VALUES (?, ?, 'ADMIN', ?)",
-                UUID.randomUUID(), "admin@example.invalid", passwords.encode(PASSWORD));
-        var admin = signInToken("admin@example.invalid", PASSWORD);
+                UUID.randomUUID(), "second.admin@example.invalid", passwords.encode(PASSWORD));
+        var admin = signInToken("second.admin@example.invalid", PASSWORD);
 
         mvc.perform(get("/api/v1/admin/statistics").header("Authorization", "Bearer " + customer))
                 .andExpect(status().isForbidden())
@@ -227,26 +203,4 @@ class AuthenticationIntegrationTest {
                 .andExpect(status().isForbidden());
     }
 
-    private ResultActions register(String email, String password) throws Exception {
-        return mvc.perform(post("/api/v1/auth/register").contentType(MediaType.APPLICATION_JSON)
-                .content(credentials(email, password)));
-    }
-
-    private ResultActions signIn(String email, String password) throws Exception {
-        return mvc.perform(post("/api/v1/auth/login").contentType(MediaType.APPLICATION_JSON)
-                .content(credentials(email, password)));
-    }
-
-    private String signInToken(String email, String password) throws Exception {
-        var body = signIn(email, password)
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.tokenType").value("Bearer"))
-                .andExpect(jsonPath("$.expiresIn").value(900))
-                .andReturn().getResponse().getContentAsString();
-        return JsonPath.read(body, "$.accessToken");
-    }
-
-    private static String credentials(String email, String password) {
-        return "{\"email\":\"" + email + "\",\"password\":\"" + password + "\"}";
-    }
 }

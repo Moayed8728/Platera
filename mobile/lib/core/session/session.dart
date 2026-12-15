@@ -20,12 +20,26 @@ enum UserRole {
       UserRole.values.singleWhere((role) => role.apiValue == value);
 }
 
+/// Approval of a merchant account by an administrator.
+enum MerchantApproval {
+  pending('PENDING'),
+  approved('APPROVED'),
+  rejected('REJECTED');
+
+  const MerchantApproval(this.apiValue);
+  final String apiValue;
+
+  static MerchantApproval fromApi(String value) =>
+      MerchantApproval.values.singleWhere((state) => state.apiValue == value);
+}
+
 /// Profile returned by Java. The role is decided by the backend, never by the app.
 class AccountProfile {
   const AccountProfile({
     required this.id,
     required this.email,
     required this.role,
+    this.merchantApproval,
   });
 
   factory AccountProfile.fromJson(Object? json) {
@@ -35,16 +49,32 @@ class AccountProfile {
         json['role'] is! String) {
       throw const FormatException('Unexpected profile response');
     }
-    return AccountProfile(
-      id: json['id'] as String,
-      email: json['email'] as String,
-      role: UserRole.fromApi(json['role'] as String),
-    );
+    final approval = json['merchantApproval'];
+    try {
+      return AccountProfile(
+        id: json['id'] as String,
+        email: json['email'] as String,
+        role: UserRole.fromApi(json['role'] as String),
+        merchantApproval: approval is String
+            ? MerchantApproval.fromApi(approval)
+            : null,
+      );
+    } on StateError {
+      throw const FormatException('Unknown role or approval');
+    }
   }
 
   final String id;
   final String email;
   final UserRole role;
+
+  /// Present only for merchants.
+  final MerchantApproval? merchantApproval;
+
+  /// Merchant tools are shown only to approved merchants; Java enforces the same rule.
+  bool get isApprovedMerchant =>
+      role == UserRole.merchant &&
+      merchantApproval == MerchantApproval.approved;
 }
 
 enum SessionStatus { restoring, signedOut, signedIn }

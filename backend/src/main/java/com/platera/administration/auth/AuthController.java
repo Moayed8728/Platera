@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
-/** {@code registerCustomer}, {@code login} and {@code getProfile} from the business contract. */
+/** {@code registerCustomer}, {@code registerMerchant}, {@code login} and {@code getProfile}. */
 @RestController
 public class AuthController {
     private final AuthService auth;
@@ -21,6 +21,12 @@ public class AuthController {
     @PostMapping("/api/v1/auth/register")
     ResponseEntity<AuthDtos.Profile> register(@Valid @RequestBody AuthDtos.Credentials credentials) {
         var account = auth.registerCustomer(credentials.email(), credentials.password());
+        return ResponseEntity.status(HttpStatus.CREATED).body(AuthDtos.Profile.of(account));
+    }
+
+    @PostMapping("/api/v1/auth/register/merchant")
+    ResponseEntity<AuthDtos.Profile> registerMerchant(@Valid @RequestBody AuthDtos.Credentials credentials) {
+        var account = auth.registerMerchant(credentials.email(), credentials.password());
         return ResponseEntity.status(HttpStatus.CREATED).body(AuthDtos.Profile.of(account));
     }
 

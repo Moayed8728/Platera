@@ -27,6 +27,7 @@ class _CreateAccountScreenState extends ConsumerState<CreateAccountScreen> {
   final _password = TextEditingController();
   final _confirm = TextEditingController();
   bool _busy = false;
+  bool _storeOwner = false;
   String? _error;
   String? _emailError;
   String? _passwordError;
@@ -61,7 +62,7 @@ class _CreateAccountScreenState extends ConsumerState<CreateAccountScreen> {
     final email = _email.text.trim();
     final api = ref.read(authApiProvider);
     try {
-      await api.register(email, _password.text);
+      await api.register(email, _password.text, storeOwner: _storeOwner);
       final signedIn = await api.signIn(email, _password.text);
       await ref
           .read(sessionProvider.notifier)
@@ -119,6 +120,34 @@ class _CreateAccountScreenState extends ConsumerState<CreateAccountScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                SegmentedButton<bool>(
+                  segments: const [
+                    ButtonSegment(
+                      value: false,
+                      label: Text('I want to buy'),
+                      icon: Icon(Icons.shopping_bag_outlined),
+                    ),
+                    ButtonSegment(
+                      value: true,
+                      label: Text('I run a store'),
+                      icon: Icon(Icons.storefront_outlined),
+                    ),
+                  ],
+                  selected: {_storeOwner},
+                  showSelectedIcon: false,
+                  onSelectionChanged: _busy
+                      ? null
+                      : (choice) => setState(() => _storeOwner = choice.first),
+                ),
+                if (_storeOwner) ...[
+                  const SizedBox(height: AppSpacing.small),
+                  Text(
+                    'Store accounts are checked by the PLATERA team before '
+                    'you can list food.',
+                    style: text.bodySmall,
+                  ),
+                ],
+                const SizedBox(height: AppSpacing.medium),
                 TextFormField(
                   controller: _email,
                   keyboardType: TextInputType.emailAddress,

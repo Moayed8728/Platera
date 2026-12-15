@@ -24,11 +24,18 @@ class FakeAuthApi implements AuthApi {
   int registrations = 0;
 
   @override
-  Future<AccountProfile> register(String email, String password) async {
+  Future<AccountProfile> register(
+    String email,
+    String password, {
+    bool storeOwner = false,
+  }) async {
     final key = email.toLowerCase();
     if (accounts.containsKey(key)) throw const AuthFailure('EMAIL_UNAVAILABLE');
     registrations++;
-    accounts[key] = (password, UserRole.customer);
+    accounts[key] = (
+      password,
+      storeOwner ? UserRole.merchant : UserRole.customer,
+    );
     return profile(key);
   }
 
@@ -46,6 +53,9 @@ class FakeAuthApi implements AuthApi {
     id: '00000000-0000-4000-8000-000000000001',
     email: email,
     role: accounts[email]!.$2,
+    merchantApproval: accounts[email]!.$2 == UserRole.merchant
+        ? MerchantApproval.pending
+        : null,
   );
 }
 

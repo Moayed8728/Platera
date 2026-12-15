@@ -547,6 +547,55 @@ paths:
         '404': {$ref: '#/components/responses/Problem'}
         '400': {$ref: '#/components/responses/Problem'}
         '409': {$ref: '#/components/responses/Problem'}
+  /api/v1/admin/listings:
+    get:
+      operationId: listModeratedListings
+      x-required-role: admin
+      security: [{Bearer: []}]
+      parameters:
+        - {name: moderation, in: query, description: Omit to list every listing., schema: {$ref: '#/components/schemas/Moderation'}}
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: Successful listModeratedListings operation, soonest expiry first.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AdminListingPage'}
+        '400': {$ref: '#/components/responses/Problem'}
+        '401': {$ref: '#/components/responses/Problem'}
+        '403': {$ref: '#/components/responses/Problem'}
+  /api/v1/admin/audit:
+    get:
+      operationId: listAuditEvents
+      x-required-role: admin
+      security: [{Bearer: []}]
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: Successful listAuditEvents operation, newest first. Rows are append-only.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AuditPage'}
+        '400': {$ref: '#/components/responses/Problem'}
+        '401': {$ref: '#/components/responses/Problem'}
+        '403': {$ref: '#/components/responses/Problem'}
+  /api/v1/admin/overview:
+    get:
+      operationId: getAdminOverview
+      x-required-role: admin
+      security: [{Bearer: []}]
+      responses:
+        '200':
+          description: Successful getAdminOverview operation. Counts only, no personal data.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AdminOverview'}
+        '400': {$ref: '#/components/responses/Problem'}
+        '401': {$ref: '#/components/responses/Problem'}
+        '403': {$ref: '#/components/responses/Problem'}
   /api/v1/admin/listings/{listingId}/moderation:
     parameters:
       - name: listingId
@@ -839,8 +888,65 @@ components:
       type: object
       required: [status, reason]
       properties:
-        status: {"type":"string","enum":["VISIBLE","HIDDEN"]}
+        status: {$ref: '#/components/schemas/Moderation'}
         reason: {"type":"string","minLength":1,"maxLength":500}
+    Moderation:
+      type: string
+      enum: [VISIBLE, HIDDEN]
+      description: Administrator visibility of a listing. The catalog shows a listing only when it is VISIBLE, active for the merchant, and the merchant is ACTIVE and APPROVED.
+    AdminListing:
+      type: object
+      required: [id, productName, storeId, storeName, merchantEmail, discountedPrice, expiresAt, merchantActive, moderation]
+      properties:
+        id: {$ref: '#/components/schemas/Id'}
+        productName: {"type":"string"}
+        storeId: {$ref: '#/components/schemas/Id'}
+        storeName: {"type":"string"}
+        merchantEmail: {"type":"string","format":"email"}
+        discountedPrice: {$ref: '#/components/schemas/Money'}
+        expiresAt: {$ref: '#/components/schemas/Timestamp'}
+        merchantActive: {"type":"boolean"}
+        moderation: {$ref: '#/components/schemas/Moderation'}
+    AdminListingPage:
+      type: object
+      required: [items, page, size, total]
+      properties:
+        items: {type: array, items: {$ref: '#/components/schemas/AdminListing'}}
+        page: {"type":"integer","minimum":0}
+        size: {"type":"integer","minimum":1,"maximum":100}
+        total: {"type":"integer","minimum":0}
+    AuditEvent:
+      type: object
+      required: [id, actorId, actorEmail, action, subjectType, subjectId, reason, occurredAt]
+      properties:
+        id: {$ref: '#/components/schemas/Id'}
+        actorId: {$ref: '#/components/schemas/Id'}
+        actorEmail: {"type":"string","format":"email"}
+        action: {"type":"string","enum":["MERCHANT_APPROVED","MERCHANT_REJECTED","LISTING_HIDDEN","LISTING_SHOWN"]}
+        subjectType: {"type":"string","enum":["MERCHANT","LISTING"]}
+        subjectId: {$ref: '#/components/schemas/Id'}
+        reason: {"type":"string","minLength":1,"maxLength":500}
+        occurredAt: {$ref: '#/components/schemas/Timestamp'}
+    AuditPage:
+      type: object
+      required: [items, page, size, total]
+      properties:
+        items: {type: array, items: {$ref: '#/components/schemas/AuditEvent'}}
+        page: {"type":"integer","minimum":0}
+        size: {"type":"integer","minimum":1,"maximum":100}
+        total: {"type":"integer","minimum":0}
+    AdminOverview:
+      type: object
+      required: [customers, merchantsApproved, merchantsPending, merchantsRejected, admins, disabledAccounts, listingsVisible, listingsHidden]
+      properties:
+        customers: {"type":"integer","minimum":0}
+        merchantsApproved: {"type":"integer","minimum":0}
+        merchantsPending: {"type":"integer","minimum":0}
+        merchantsRejected: {"type":"integer","minimum":0}
+        admins: {"type":"integer","minimum":0}
+        disabledAccounts: {"type":"integer","minimum":0}
+        listingsVisible: {"type":"integer","minimum":0}
+        listingsHidden: {"type":"integer","minimum":0}
     Decision:
       type: object
       required: [subjectId, updatedAt, status]

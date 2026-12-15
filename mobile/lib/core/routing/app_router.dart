@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/administration/administration_routes.dart';
+import '../../features/administration/presentation/admin_home.dart';
 import '../network/api_client.dart';
 import '../session/session.dart';
 import '../theme/app_theme.dart';
@@ -31,7 +32,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       for (final role in UserRole.values)
         GoRoute(
           path: role.home,
-          builder: (_, _) => RoleHome(role: role),
+          builder: (_, _) =>
+              role == UserRole.admin ? const AdminHome() : RoleHome(role: role),
         ),
     ],
   );

@@ -2,10 +2,14 @@ package com.platera.administration.merchant;
 
 import com.platera.administration.account.MerchantApproval;
 import com.platera.administration.account.UserAccountRepository;
+import com.platera.administration.audit.AuditLog;
+import com.platera.administration.audit.AuditLog.Action;
+import com.platera.administration.audit.AuditLog.SubjectType;
 import com.platera.administration.auth.AuthenticatedUser;
 import com.platera.administration.merchant.MerchantApprovalDtos.ApprovalChange;
 import com.platera.administration.merchant.MerchantApprovalDtos.Decision;
 import com.platera.administration.merchant.MerchantApprovalDtos.MerchantPage;
+import com.platera.administration.merchant.MerchantApprovalDtos.Outcome;
 import com.platera.administration.merchant.MerchantApprovalDtos.MerchantSummary;
 import com.platera.administration.web.ProblemException;
 import java.time.Clock;
@@ -23,15 +27,17 @@ public class MerchantApprovalService {
     private static final Sort OLDEST_FIRST = Sort.by("createdAt", "id");
 
     private final UserAccountRepository accounts;
+    private final AuditLog audit;
     private final Clock clock;
 
     @Autowired
-    public MerchantApprovalService(UserAccountRepository accounts) {
-        this(accounts, Clock.systemUTC());
+    public MerchantApprovalService(UserAccountRepository accounts, AuditLog audit) {
+        this(accounts, audit, Clock.systemUTC());
     }
 
-    MerchantApprovalService(UserAccountRepository accounts, Clock clock) {
+    MerchantApprovalService(UserAccountRepository accounts, AuditLog audit, Clock clock) {
         this.accounts = accounts;
+        this.audit = audit;
         this.clock = clock;
     }
 
@@ -54,6 +60,9 @@ public class MerchantApprovalService {
         }
         var now = clock.instant();
         merchant.decideMerchantApproval(change.status().toApproval(), change.reason(), admin.id(), now);
+        audit.record(admin.id(),
+                change.status() == Outcome.APPROVED ? Action.MERCHANT_APPROVED : Action.MERCHANT_REJECTED,
+                SubjectType.MERCHANT, merchant.getId(), change.reason(), now);
         return new Decision(merchant.getId(), now, change.status().name());
     }
 }

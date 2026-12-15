@@ -1,46 +1,62 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:platera/core/network/api_client.dart';
 import 'package:platera/core/routing/app_router.dart';
 import 'package:platera/core/session/session.dart';
-import 'package:platera/main.dart';
+
+import 'support/fakes.dart';
 
 void main() {
-  testWidgets('guest can check API readiness', (tester) async {
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [apiReadinessProvider.overrideWith((ref) async => true)],
-        child: const PlateraApp(),
-      ),
+  testWidgets('guest can check API readiness from the sign-in screen', (
+    tester,
+  ) async {
+    await startApp(
+      tester,
+      extra: [apiReadinessProvider.overrideWith((ref) async => true)],
     );
+    final link = find.text('Check service connection');
+    await tester.ensureVisible(link);
+    await tester.tap(link);
+    await tester.pumpAndSettle();
+
     await tester.tap(find.widgetWithText(FilledButton, 'Check connection'));
     await tester.pumpAndSettle();
     expect(find.text('Services online'), findsOneWidget);
   });
 
-  testWidgets('role routes reject guests and redirect incompatible roles', (
-    tester,
-  ) async {
-    final container = ProviderContainer();
-    addTearDown(container.dispose);
-    await tester.pumpWidget(
-      UncontrolledProviderScope(
-        container: container,
-        child: const PlateraApp(),
+  test('redirects follow the verified session', () {
+    const customer = AccountProfile(
+      id: '00000000-0000-4000-8000-000000000001',
+      email: 'c@example.com',
+      role: UserRole.customer,
+    );
+    const restoring = SessionState.restoring();
+    const signedOut = SessionState.signedOut();
+    const signedIn = SessionState.signedIn(customer);
+
+    expect(redirectFor(restoring, '/admin'), '/loading');
+    expect(redirectFor(signedOut, '/admin'), '/sign-in');
+    expect(redirectFor(signedOut, '/create-account'), isNull);
+    expect(redirectFor(signedIn, '/sign-in'), '/customer');
+    expect(redirectFor(signedIn, '/admin'), '/customer');
+    expect(redirectFor(signedIn, '/customer'), isNull);
+  });
+
+  testWidgets('a merchant cannot open the admin area', (tester) async {
+    final container = await startApp(
+      tester,
+      tokens: MemoryTokenStore('merchant-token'),
+      fetchProfile: (_) async => const AccountProfile(
+        id: '00000000-0000-4000-8000-000000000003',
+        email: 'm@example.com',
+        role: UserRole.merchant,
       ),
     );
-    final router = container.read(routerProvider);
-    router.go('/admin');
-    await tester.pumpAndSettle();
-    expect(find.text('Service connection'), findsOneWidget);
-
-    container.read(sessionProvider.notifier).acceptVerifiedRole('MERCHANT');
-    await tester.pumpAndSettle();
     expect(find.text('Merchant dashboard'), findsOneWidget);
 
-    router.go('/admin');
+    container.read(routerProvider).go('/admin');
     await tester.pumpAndSettle();
+
     expect(find.text('Merchant dashboard'), findsOneWidget);
     expect(find.text('Administration'), findsNothing);
   });

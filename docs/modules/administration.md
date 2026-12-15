@@ -23,9 +23,18 @@ Read the caller in a controller with `@AuthenticationPrincipal AuthenticatedUser
 
 In `@WebMvcTest` slices, annotate the test with `@WebSecurityTestConfiguration` (test sources, `com.platera.core.config`) to load the real security chain with a mocked account repository.
 
+## Implemented in ADM-001 (Flutter)
+
+Screens live in `mobile/lib/features/administration/`: **Sign in** (first screen for signed-out users, with a "Create account" button) and **Create account** (email, password with strength meter, confirm password). Registering signs the user straight in. Backend problem codes become field messages, such as "An account with this email already exists".
+
+Shared session changes in `mobile/lib/core/`:
+
+- `session.dart`: `SessionState` is `restoring`, `signedOut` or `signedIn(profile)`. On start the app reads the stored token and asks `GET /users/me`; a `401`/`403` deletes the token, a network failure keeps it. A timer signs the user out when the token's `exp` passes. Only the token is stored, in `flutter_secure_storage`.
+- `api_client.dart`: an interceptor attaches `Authorization: Bearer` to every request except those marked `skipAuthExtra`, and signs the user out when Java answers `401`.
+- `app_router.dart`: signed-out users can open only `/sign-in`, `/create-account` and `/connection`; signed-in users are kept inside their role's home. Role homes show the account and a Sign out button.
+
 ## Pending
 
-- Flutter sign-up, sign-in, secure token storage, session restore, logout and expiry handling (ADM-001, second PR; needs the Flutter SDK locally).
 - Merchant registration and approval, product moderation, audit log and admin UI (ADM-002). The handbook's Phase 2 merchant registration conflicts with the current contract (customer-only public registration); resolve with the lead before building it.
 - Admin account provisioning process: none exists yet. Development admins are inserted directly in a local database.
 - Sign-in rate limiting or lockout is not implemented.

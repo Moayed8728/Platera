@@ -55,3 +55,11 @@ $env:PLATERA_TEST_COGNITIVE_TOKEN="local-test-token-for-phase-two-snapshot"
 The applicable PostgreSQL suites are `KnowledgePostgresTest`, `MerchantCatalogPostgresTest` and the live `PhaseTwoSnapshotIntegrationTest`. Do not configure these suites against the development Compose database or a production database.
 
 All PRs run all Foundation jobs. This ensures changes under `docs/contracts/` trigger checks across applications. Unit tests use mocks within a module or at an approved boundary. Transaction and migration tests must exercise PostgreSQL. Use fixed clocks, synthetic data and explicit expected facts. Follow the [README](../README.md) to reproduce results.
+
+## Marketplace recovery
+
+Run the complete Java suite, including MarketplaceFoundationsTest, MerchantMarketplaceAdapterTest and MarketplaceIntegrationTest. The latter uses the existing isolated embedded PostgreSQL fixture and rollback per test; KnowledgePostgresTest, MerchantCatalogPostgresTest and PhaseTwoSnapshotIntegrationTest additionally require the external disposable services above. Keep all real security filters enabled. Integration tests use a fixed catalog clock and verify moderation, approval, expiry, missing stock, standard problems and non-mutating basket/pickup handoffs.
+
+Flutter tests explicitly inject catalog fixtures and synthetic token/profile services. Normal debug builds use live Java; optional preview uses `--dart-define=PLATERA_MARKETPLACE_FIXTURES=true` and is forbidden outside debug. Never use fixtures as silent fallback from live failures.
+
+After Compose normal/outage/recovery smoke, run `uv --directory ai-service run --locked python ../scripts/validate_browse_contract.py --origin http://127.0.0.1:<isolated-port>` from the root. It validates actual browse/error responses against OpenAPI and checks real dev login/profile, denied writes/admin access and allowed/rejected CORS origins. It must target a disposable dev-profile stack with synthetic accounts; no development database reset is required.

@@ -3,29 +3,49 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_theme.dart';
+import '../../../core/session/session.dart';
 import '../../../core/widgets/shared_widgets.dart';
 import '../data/marketplace_models.dart';
 import '../data/marketplace_repository.dart';
 
-class MarketplaceHomeScreen extends ConsumerWidget {
+class MarketplaceHomeScreen extends ConsumerStatefulWidget {
   const MarketplaceHomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final stores = ref.watch(storesProvider);
+  ConsumerState<MarketplaceHomeScreen> createState() =>
+      _MarketplaceHomeScreenState();
+}
+
+class _MarketplaceHomeScreenState extends ConsumerState<MarketplaceHomeScreen> {
+  int _page = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final stores = ref.watch(storePageProvider(_page));
+    final profile = ref.watch(sessionProvider).profile;
     return Scaffold(
-      appBar: AppBar(title: const Text('Marketplace')),
+      appBar: AppBar(
+        title: const Text('Marketplace'),
+        actions: [
+          IconButton(
+            onPressed: () => ref.read(sessionProvider.notifier).signOut(),
+            icon: const Icon(Icons.logout),
+            tooltip: 'Sign out',
+          ),
+        ],
+      ),
       body: stores.when(
         loading: () => const Center(child: LoadingState()),
         error: (_, _) => ErrorState(
           message: 'Stores could not be loaded.',
-          retry: () => ref.invalidate(storesProvider),
+          retry: () => ref.invalidate(storePageProvider(_page)),
         ),
         data: (page) => page.items.isEmpty
             ? const EmptyState(message: 'No stores are available yet.')
             : ListView(
                 padding: const EdgeInsets.all(AppSpacing.medium),
                 children: [
+                  if (profile != null) Text(profile.email),
                   Text(
                     'Surplus food near you',
                     style: Theme.of(context).textTheme.headlineSmall,
@@ -45,6 +65,25 @@ class MarketplaceHomeScreen extends ConsumerWidget {
                           '/customer/stores/${store.id}/listings',
                         ),
                       ),
+                    ),
+                  if (page.total > page.size || page.page > 0)
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        TextButton(
+                          onPressed: page.page == 0
+                              ? null
+                              : () => setState(() => _page--),
+                          child: const Text('Previous stores'),
+                        ),
+                        Text('Store page ${page.page + 1}'),
+                        TextButton(
+                          onPressed: (page.page + 1) * page.size >= page.total
+                              ? null
+                              : () => setState(() => _page++),
+                          child: const Text('Next stores'),
+                        ),
+                      ],
                     ),
                 ],
               ),
@@ -69,6 +108,7 @@ class _MarketplaceListingsScreenState
   final _priceController = TextEditingController();
   String _query = '';
   String _maxPrice = '';
+  String? _priceError;
   ListingSort? _sort;
   int _page = 0;
 
@@ -124,13 +164,19 @@ class _MarketplaceListingsScreenState
                           decimal: true,
                         ),
                         textInputAction: TextInputAction.done,
-                        decoration: const InputDecoration(
+                        decoration: InputDecoration(
                           labelText: 'Maximum price (MYR)',
                           prefixText: 'RM ',
+                          errorText: _priceError,
                         ),
                         onSubmitted: (value) => setState(() {
-                          _maxPrice = value.trim();
-                          _page = 0;
+                          try {
+                            _maxPrice = normalizeMaximumPrice(value);
+                            _priceError = null;
+                            _page = 0;
+                          } on FormatException catch (error) {
+                            _priceError = error.message;
+                          }
                         }),
                       ),
                     ),
@@ -144,10 +190,7 @@ class _MarketplaceListingsScreenState
                         },
                         decoration: const InputDecoration(labelText: 'Sort by'),
                         items: const [
-                          DropdownMenuItem(
-                            value: '',
-                            child: Text('Recommended'),
-                          ),
+                          DropdownMenuItem(value: '', child: Text('Name')),
                           DropdownMenuItem(
                             value: 'price',
                             child: Text('Lowest price'),

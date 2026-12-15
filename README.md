@@ -1,6 +1,6 @@
 # PLATERA
 
-PLATERA is a SCSE3103 Cognitive Computing project for planning meals with discounted surplus food in Johor Bahru. The foundation runs a Flutter client, a Spring MVC API, PostgreSQL and an internal FastAPI service. The current app checks service readiness. The feature roadmap covers meal reasoning, catalog, pickup checkout and administration.
+PLATERA is a SCSE3103 Cognitive Computing project for planning meals with discounted surplus food in Johor Bahru. It runs a Flutter client, a Spring MVC API, PostgreSQL and an internal FastAPI service. Phase 2 includes identity, customer catalog browsing, cart/order domain foundations, pickup/basket handoff contracts, Merchant catalog reads and authenticated Cognitive snapshot validation. Transactional pickup checkout and advanced meal reasoning remain later work. See the [recovery acceptance record](docs/PHASE_2_RECOVERY.md) for review status and boundaries.
 
 ## Run locally on Windows
 
@@ -37,6 +37,8 @@ flutter run -d chrome --web-hostname 127.0.0.1 --web-port 7357
 ```
 
 Open **Check connection** to test the live Java API from Chrome. The development backend accepts browser requests to health endpoints from port `7357` on localhost. If you change `BACKEND_PORT`, pass `--dart-define=PLATERA_API_BASE_URL=http://127.0.0.1:<port>` to Flutter. [Flutter web development](https://docs.flutter.dev/platform-integration/web/building)
+
+Phase 2 recovery adds live customer browsing through Java after sign-in; local development CORS also covers the authenticated API from these two loopback browser origins. Catalog fixtures are no longer automatic in debug. For an explicit synthetic preview, add `--dart-define=PLATERA_MARKETPLACE_FIXTURES=true` (debug only). Fixtures never replace an unsuccessful live request. See [recovery contracts and scope](docs/PHASE_2_RECOVERY.md).
 
 ## Verify individual applications
 

@@ -1,27 +1,21 @@
-# Replace the commented handles with confirmed GitHub users or teams with write access.
-# Use a lead or eligible backup reviewer wherever the module owner is the PR author.
-# * @PROJECT_LEAD @BACKUP_REVIEWER
-# /backend/src/main/java/com/platera/cognitive/ @COGNITIVE_OWNER @BACKUP_REVIEWER
-# /backend/src/test/java/com/platera/cognitive/ @COGNITIVE_OWNER @BACKUP_REVIEWER
-# /mobile/lib/features/cognitive/ @COGNITIVE_OWNER @BACKUP_REVIEWER
-# /mobile/test/features/cognitive/ @COGNITIVE_OWNER @BACKUP_REVIEWER
-# /ai-service/ @COGNITIVE_OWNER @BACKUP_REVIEWER
-# /docs/modules/cognitive.md @COGNITIVE_OWNER @BACKUP_REVIEWER
-# /backend/src/main/java/com/platera/marketplace/ @MARKETPLACE_OWNER @PROJECT_LEAD
-# /backend/src/test/java/com/platera/marketplace/ @MARKETPLACE_OWNER @PROJECT_LEAD
-# /mobile/lib/features/marketplace/ @MARKETPLACE_OWNER @PROJECT_LEAD
-# /mobile/test/features/marketplace/ @MARKETPLACE_OWNER @PROJECT_LEAD
-# /docs/modules/marketplace.md @MARKETPLACE_OWNER @PROJECT_LEAD
-# /backend/src/main/java/com/platera/merchant/ @MERCHANT_OWNER @PROJECT_LEAD
-# /backend/src/test/java/com/platera/merchant/ @MERCHANT_OWNER @PROJECT_LEAD
-# /mobile/lib/features/merchant/ @MERCHANT_OWNER @PROJECT_LEAD
-# /mobile/test/features/merchant/ @MERCHANT_OWNER @PROJECT_LEAD
-# /docs/modules/merchant.md @MERCHANT_OWNER @PROJECT_LEAD
-# /backend/src/main/java/com/platera/administration/ @ADMINISTRATION_OWNER @PROJECT_LEAD
-# /backend/src/test/java/com/platera/administration/ @ADMINISTRATION_OWNER @PROJECT_LEAD
-# /mobile/lib/features/administration/ @ADMINISTRATION_OWNER @PROJECT_LEAD
-# /mobile/test/features/administration/ @ADMINISTRATION_OWNER @PROJECT_LEAD
-# /docs/modules/administration.md @ADMINISTRATION_OWNER @PROJECT_LEAD
-# /docs/contracts/ @PROJECT_LEAD @BACKUP_REVIEWER
-# /backend/src/main/resources/db/ @PROJECT_LEAD @BACKUP_REVIEWER
-# /.github/ @PROJECT_LEAD @BACKUP_REVIEWER
+# Verified collaborators. An author's own approval never satisfies independent review.
+* @Moayed8728 @OmarElnamla
+/backend/src/main/java/com/platera/marketplace/ @Oshrjabi @Moayed8728
+/backend/src/test/java/com/platera/marketplace/ @Oshrjabi @Moayed8728
+/mobile/lib/features/marketplace/ @Oshrjabi @Moayed8728
+/mobile/test/features/marketplace/ @Oshrjabi @Moayed8728
+/docs/modules/marketplace.md @Oshrjabi @Moayed8728
+/backend/src/main/java/com/platera/administration/ @OmarElnamla @Moayed8728
+/backend/src/test/java/com/platera/administration/ @OmarElnamla @Moayed8728
+/mobile/lib/features/administration/ @OmarElnamla @Moayed8728
+/mobile/test/features/administration/ @OmarElnamla @Moayed8728
+/docs/modules/administration.md @OmarElnamla @Moayed8728
+/mobile/lib/core/routing/ @Oshrjabi @OmarElnamla @Moayed8728
+/mobile/lib/core/session/ @OmarElnamla @Moayed8728
+/mobile/lib/core/network/ @OmarElnamla @Moayed8728
+/backend/src/main/java/com/platera/core/config/ @OmarElnamla @Moayed8728
+/backend/src/main/java/com/platera/integration/ @Moayed8728 @Oshrjabi @OmarElnamla
+/backend/src/test/java/com/platera/integration/ @Moayed8728 @Oshrjabi @OmarElnamla
+/docs/contracts/ @Moayed8728 @Oshrjabi @OmarElnamla
+/backend/src/main/resources/db/ @Moayed8728 @OmarElnamla
+/.github/ @Moayed8728 @OmarElnamla

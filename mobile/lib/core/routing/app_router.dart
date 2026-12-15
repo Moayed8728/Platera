@@ -30,12 +30,15 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, _) => const WelcomeScreen(),
       ),
       ...administrationRoutes,
+      ...marketplaceRoutes(),
       for (final role in UserRole.values)
-        GoRoute(
-          path: role.home,
-          builder: (_, _) =>
-              role == UserRole.admin ? const AdminHome() : RoleHome(role: role),
-        ),
+        if (role != UserRole.customer)
+          GoRoute(
+            path: role.home,
+            builder: (_, _) => role == UserRole.admin
+                ? const AdminHome()
+                : RoleHome(role: role),
+          ),
     ],
   );
   ref.onDispose(() {

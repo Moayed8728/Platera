@@ -1,5 +1,7 @@
 # Phase 2 coordination
 
+The [Phase 2 recovery decision and contracts](PHASE_2_RECOVERY.md) resolve issue #5's scope and coordinate corrections to PR #16. Cart/order foundations and pickup/basket contracts are Phase 2 requirements; persisted checkout and reasoning remain later work. Keep #5, #6 and #7 open until final reviewed acceptance.
+
 Moayed Mohamed owns Cognitive (COG) and is the acting Merchant (MER) owner until further notice. Garrah Thabit remains the original Merchant owner and a member of the academic team. Preserve his contribution record. Omar Qaid owns Marketplace and Omar Elnamla owns Administration. Plan around three active developers without changing the assessed team membership or presentation requirements.
 
 | Scope | GitHub tracking | Review and integration |

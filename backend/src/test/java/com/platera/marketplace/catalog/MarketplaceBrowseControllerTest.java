@@ -7,22 +7,23 @@ import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import org.springframework.dao.DataAccessResourceFailureException;
 
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import com.platera.core.config.WebSecurityTestConfiguration;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
-@WebMvcTest(value = MarketplaceBrowseController.class,
-        properties = "platera.marketplace.catalog.enabled=true")
-@AutoConfigureMockMvc(addFilters = false)
+@WebMvcTest(MarketplaceBrowseController.class)
+@WebSecurityTestConfiguration
 class MarketplaceBrowseControllerTest {
     private static final UUID STORE_ID = UUID.fromString("11111111-1111-4111-8111-111111111111");
     private static final UUID LISTING_ID = UUID.fromString("aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1");
@@ -32,6 +33,9 @@ class MarketplaceBrowseControllerTest {
 
     @MockitoBean
     CatalogReadPort catalog;
+
+    @MockitoBean
+    PickupReadPort pickup;
 
     @Test
     void listsStoresAsAReadOnlyPage() throws Exception {
@@ -82,7 +86,19 @@ class MarketplaceBrowseControllerTest {
     void returnsNotFoundForMissingListing() throws Exception {
         when(catalog.findListing(any())).thenReturn(Optional.empty());
         mvc.perform(get("/api/v1/listings/{listingId}", LISTING_ID))
-                .andExpect(status().isNotFound());
+                .andExpect(status().isNotFound())
+                .andExpect(content().contentTypeCompatibleWith("application/problem+json"))
+                .andExpect(jsonPath("$.code").value("LISTING_NOT_FOUND"));
+    }
+
+    @Test
+    void databaseFailureIsSafeUnavailableProblem() throws Exception {
+        when(catalog.findStores(0, 20)).thenThrow(new DataAccessResourceFailureException("synthetic database detail"));
+        mvc.perform(get("/api/v1/stores"))
+                .andExpect(status().isServiceUnavailable())
+                .andExpect(content().contentTypeCompatibleWith("application/problem+json"))
+                .andExpect(jsonPath("$.code").value("CATALOG_UNAVAILABLE"))
+                .andExpect(jsonPath("$.detail").value("The catalog is temporarily unavailable."));
     }
 
     @Test

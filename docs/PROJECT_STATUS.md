@@ -1,5 +1,7 @@
 # Project status
 
+Current recovery: the PR #16 post-merge audit found Marketplace FAIL and Phase 2 NOT READY. The corrective branch implements the [recovery scope/contracts](PHASE_2_RECOVERY.md); final verification and independent review control acceptance. The tables below retain foundation-era context and must not be read as current Phase 2 sign-off. Issues #5/#6/#7 remain open.
+
 | Area | State |
 |---|---|
 | Project and AI collaboration | Foundation docs, module ownership, workflows, task definitions and handover available locally |

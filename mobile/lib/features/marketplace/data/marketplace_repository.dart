@@ -30,14 +30,38 @@ abstract interface class MarketplaceRepository {
 }
 
 final marketplaceRepositoryProvider = Provider<MarketplaceRepository>((ref) {
-  if (kDebugMode) return SyntheticMarketplaceRepository();
+  const fixtures = bool.fromEnvironment('PLATERA_MARKETPLACE_FIXTURES');
+  if (fixtures) {
+    if (!kDebugMode) {
+      throw StateError(
+        'Marketplace fixtures are only supported in debug builds.',
+      );
+    }
+    return SyntheticMarketplaceRepository();
+  }
   return DioMarketplaceRepository(ref.watch(apiClientProvider));
 });
 
-final storesProvider =
-    FutureProvider.autoDispose<CatalogPage<MarketplaceStore>>(
-      (ref) => ref.watch(marketplaceRepositoryProvider).stores(),
+final storePageProvider = FutureProvider.autoDispose
+    .family<CatalogPage<MarketplaceStore>, int>(
+      (ref, page) =>
+          ref.watch(marketplaceRepositoryProvider).stores(page: page),
     );
+
+/// Decimal text on the wire; normalize human input without floating-point money.
+String normalizeMaximumPrice(String value) {
+  final text = value.trim();
+  if (text.isEmpty) return '';
+  if (!RegExp(r'^(0|[1-9][0-9]{0,9})(\.[0-9]{1,2})?$').hasMatch(text)) {
+    throw const FormatException(
+      'Enter a non-negative price with up to two decimal places.',
+    );
+  }
+  final parts = text.split('.');
+  return '${parts[0]}.${(parts.length == 1 ? '' : parts[1]).padRight(2, '0')}';
+}
+
+int _cents(String price) => int.parse(price.replaceAll('.', ''));
 
 typedef ListingQuery = ({
   String storeId,
@@ -145,7 +169,7 @@ class SyntheticMarketplaceRepository implements MarketplaceRepository {
       'Jasmine rice',
       '8.50',
       '5.50',
-      '1',
+      '1000',
       'G',
       7,
     ),
@@ -183,7 +207,7 @@ class SyntheticMarketplaceRepository implements MarketplaceRepository {
   ) => MarketplaceListing(
     id: id,
     storeId: storeId,
-    productId: 'cccccccc-cccc-4ccc-8ccc-cccccccccccc',
+    productId: id.replaceFirst(id.substring(0, 8), 'cccccccc'),
     name: name,
     originalPrice: original,
     discountedPrice: price,
@@ -198,7 +222,12 @@ class SyntheticMarketplaceRepository implements MarketplaceRepository {
     int page = 0,
     int size = 20,
   }) async {
-    return _page(_stores, page, size);
+    final stores = [..._stores]
+      ..sort((a, b) {
+        final name = a.name.compareTo(b.name);
+        return name != 0 ? name : a.id.compareTo(b.id);
+      });
+    return _page(stores, page, size);
   }
 
   @override
@@ -210,6 +239,12 @@ class SyntheticMarketplaceRepository implements MarketplaceRepository {
     String? maxPrice,
     ListingSort? sort,
   }) async {
+    if (!_stores.any((store) => store.id == storeId)) {
+      throw StateError('Store not found');
+    }
+    if (query != null && query.length > 100) {
+      throw const FormatException('Search is limited to 100 characters.');
+    }
     var results = _listings.where((item) => item.storeId == storeId).toList();
     if (query != null && query.trim().isNotEmpty) {
       results = results
@@ -220,22 +255,26 @@ class SyntheticMarketplaceRepository implements MarketplaceRepository {
           .toList();
     }
     if (maxPrice != null) {
-      final limit = double.tryParse(maxPrice);
-      if (limit != null) {
-        results = results
-            .where((item) => double.parse(item.discountedPrice) <= limit)
-            .toList();
+      if (!RegExp(r'^(0|[1-9][0-9]{0,9})\.[0-9]{2}$').hasMatch(maxPrice)) {
+        throw const FormatException(
+          'Maximum price must use two decimal places.',
+        );
       }
+      final limit = _cents(maxPrice);
+      results = results
+          .where((item) => _cents(item.discountedPrice) <= limit)
+          .toList();
     }
-    if (sort == ListingSort.priceAscending) {
-      results.sort(
-        (a, b) =>
-            double.parse(a.discountedPrice)
-                .compareTo(double.parse(b.discountedPrice)),
-      );
-    } else if (sort == ListingSort.expiryAscending) {
-      results.sort((a, b) => a.expiresAt.compareTo(b.expiresAt));
-    }
+    results.sort((a, b) {
+      final comparison = switch (sort) {
+        ListingSort.priceAscending => _cents(
+          a.discountedPrice,
+        ).compareTo(_cents(b.discountedPrice)),
+        ListingSort.expiryAscending => a.expiresAt.compareTo(b.expiresAt),
+        null => a.name.toLowerCase().compareTo(b.name.toLowerCase()),
+      };
+      return comparison != 0 ? comparison : a.id.compareTo(b.id);
+    });
     return _page(results, page, size);
   }
 
@@ -244,6 +283,9 @@ class SyntheticMarketplaceRepository implements MarketplaceRepository {
       _listings.firstWhere((item) => item.id == listingId);
 
   static CatalogPage<T> _page<T>(List<T> values, int page, int size) {
+    if (page < 0 || size < 1 || size > 100) {
+      throw const FormatException('Invalid page bounds.');
+    }
     final start = page * size;
     final end = (start + size).clamp(0, values.length);
     return CatalogPage(

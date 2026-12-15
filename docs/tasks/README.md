@@ -26,7 +26,7 @@ Each task ID is a project identifier. See [Phase 2 issue links and assignments](
 
 | Task | Owner and priority | Objective and scope | Dependencies | Acceptance and tests | Risk |
 |---|---|---|---|---|---|
-| MKT-001 | Omar Qaid, P0 | Build browse list and detail with approved/mock catalog interface. Marketplace Java and Flutter, mirrored tests and module docs | CORE-001, candidate catalog fields for fixtures; MER-001 before live integration | UI renders loading, empty, failure and products; deterministic paging/filter tests; no additional inventory persistence | Catalog projection drift |
+| MKT-001 | Omar Qaid, P0 | Browse list/detail, cart and order foundation models/invariants, pickup and Cognitive basket receiving contracts, customer navigation and tests. [Recovery scope decision](../PHASE_2_RECOVERY.md) and GitHub #5 control | CORE-001, MER-001 for live catalog; ADM-001 for integrated identity/security | Working customer routes; loading/empty/failure/products; deterministic paging/filter/sort; one-store whole-package immutable models; validated read-only handoffs; no inventory persistence or checkout writers | Catalog projection drift and stale basket values |
 | MKT-002 | Omar Qaid, P0 | Build one-store cart, checkout and history with approved Merchant interface. Marketplace-owned files and reviewed migrations | MKT-001, ADM-001, MER-002 | Enforce ownership, package counts, current pricing and idempotency; surface pickup and cancellation rules in tests | Concurrent checkout and duplicate requests |
 
 ## Merchant

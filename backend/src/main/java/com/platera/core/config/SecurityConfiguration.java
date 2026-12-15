@@ -61,6 +61,8 @@ public class SecurityConfiguration {
                         .accessDeniedHandler(forbidden))
                 .authorizeHttpRequests(routes -> routes
                         .requestMatchers(HttpMethod.GET, HEALTH, READINESS).permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/stores", "/api/v1/stores/*/listings",
+                                "/api/v1/stores/*/pickup-slots", "/api/v1/listings/*").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/auth/register", "/api/v1/auth/register/merchant",
                                 "/api/v1/auth/login").permitAll()
                         .requestMatchers("/error").permitAll()
@@ -82,6 +84,11 @@ public class SecurityConfiguration {
         var source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration(HEALTH, configuration);
         source.registerCorsConfiguration(READINESS, configuration);
+        var business = new CorsConfiguration(configuration);
+        business.setAllowedMethods(List.of("GET", "POST", "PATCH", "OPTIONS"));
+        business.setAllowedHeaders(List.of("Authorization", "Content-Type"));
+        business.setAllowCredentials(false);
+        source.registerCorsConfiguration("/api/v1/**", business);
         return source;
     }
 

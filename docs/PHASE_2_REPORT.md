@@ -1,5 +1,7 @@
 # PLATERA Phase 2 development report
 
+Historical implementation report: the sections below describe earlier Phase 2 work and test counts, not current acceptance. PR #16 subsequently failed its post-merge audit. See [recovery scope and contracts](PHASE_2_RECOVERY.md) and the corrective verification record before drawing a readiness conclusion.
+
 ## A. Executive summary
 
 Merchant catalog and read-only pickup foundations, Cognitive knowledge and authenticated snapshot validation, and the PostgreSQL-to-Java-to-FastAPI exchange are implemented and locally verified. Phase 2 remains open pending branch reviews and the Marketplace and Administration foundations. No live customer or merchant business route was opened in this work.

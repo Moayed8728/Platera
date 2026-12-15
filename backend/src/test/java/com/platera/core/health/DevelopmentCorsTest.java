@@ -47,12 +47,32 @@ class DevelopmentCorsTest {
     }
 
     @Test
-    void businessRoutesDoNotGrantBrowserAccess() throws Exception {
+    void localBrowserCanPreflightButStillNeedsAuthentication() throws Exception {
         mvc.perform(options("/api/v1/users/me")
                         .header("Origin", CHROME_ORIGIN)
                         .header("Access-Control-Request-Method", "GET"))
-                .andExpect(header().doesNotExist("Access-Control-Allow-Origin"));
+                .andExpect(header().string("Access-Control-Allow-Origin", CHROME_ORIGIN));
         mvc.perform(get("/api/v1/users/me").header("Origin", CHROME_ORIGIN))
                 .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void permitsExplicitLocalLoginPreflightAndRejectsUntrustedOriginsAndHeaders() throws Exception {
+        mvc.perform(options("/api/v1/auth/login")
+                        .header("Origin", CHROME_ORIGIN)
+                        .header("Access-Control-Request-Method", "POST")
+                        .header("Access-Control-Request-Headers", "content-type"))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Access-Control-Allow-Origin", CHROME_ORIGIN))
+                .andExpect(header().doesNotExist("Access-Control-Allow-Credentials"));
+        mvc.perform(options("/api/v1/auth/login")
+                        .header("Origin", "https://untrusted.invalid")
+                        .header("Access-Control-Request-Method", "POST"))
+                .andExpect(status().isForbidden());
+        mvc.perform(options("/api/v1/auth/login")
+                        .header("Origin", CHROME_ORIGIN)
+                        .header("Access-Control-Request-Method", "POST")
+                        .header("Access-Control-Request-Headers", "x-untrusted"))
+                .andExpect(status().isForbidden());
     }
 }

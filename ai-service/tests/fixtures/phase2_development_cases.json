@@ -1,0 +1,54 @@
+{
+  "purpose": "Synthetic development annotations for Phase 3. These labels are not benchmark results.",
+  "referenceTime": "2027-01-10T00:00:00Z",
+  "cases": [
+    {
+      "id": "dev-alias-and-package",
+      "text": "Cook chicken fillet with broccoli florets for two for RM18.",
+      "expectedFields": {"budget": "18.00", "servings": 2},
+      "expectedMatches": {"chicken fillet": "chicken breast", "broccoli florets": "broccoli"},
+      "catalogCondition": "One 400 g chicken package at RM9.00 and one 250 g broccoli package at RM4.50 are available.",
+      "expectedFeasibility": "FEASIBLE"
+    },
+    {
+      "id": "dev-budget-too-low",
+      "text": "RM8 for chicken and broccoli for two, please.",
+      "expectedFields": {"budget": "8.00", "servings": 2},
+      "expectedMatches": {"chicken": "chicken breast", "broccoli": "broccoli"},
+      "catalogCondition": "Same packages as dev-alias-and-package, with no cheaper eligible options.",
+      "expectedFeasibility": "INFEASIBLE"
+    },
+    {
+      "id": "dev-package-scaling",
+      "text": "Chicken and broccoli for four on a budget of RM20.",
+      "expectedFields": {"budget": "20.00", "servings": 4},
+      "expectedMatches": {"chicken": "chicken breast", "broccoli": "broccoli"},
+      "catalogCondition": "Two 400 g chicken packages and two 250 g broccoli packages are required at a combined RM27.00.",
+      "expectedFeasibility": "INFEASIBLE"
+    },
+    {
+      "id": "dev-expired",
+      "text": "I have RM28 for two people and want chicken with broccoli.",
+      "expectedFields": {"budget": "28.00", "servings": 2},
+      "expectedMatches": {"chicken": "chicken breast", "broccoli": "broccoli"},
+      "catalogCondition": "All broccoli offers are expired or fully reserved; no substitution has been accepted.",
+      "expectedFeasibility": "INFEASIBLE"
+    },
+    {
+      "id": "dev-conflicting-preferences",
+      "text": "Vegetarian only, but include chicken breast for three, under RM30.",
+      "expectedFields": {"budget": "30.00", "servings": 3, "dietaryRestrictions": ["vegetarian"]},
+      "expectedMatches": {"chicken breast": "chicken breast"},
+      "catalogCondition": "The dish contains chicken and hard constraints remain in force.",
+      "expectedFeasibility": "NEEDS_CLARIFICATION"
+    },
+    {
+      "id": "dev-substitution-fixture",
+      "text": "Chicken for two under RM22; cauliflower is okay instead of broccoli.",
+      "expectedFields": {"budget": "22.00", "servings": 2},
+      "expectedMatches": {"chicken": "chicken breast", "cauliflower": "cauliflower", "broccoli": "broccoli"},
+      "catalogCondition": "The synthetic store has chicken and cauliflower, and the customer approved the fixture's substitution.",
+      "expectedFeasibility": "FEASIBLE"
+    }
+  ]
+}

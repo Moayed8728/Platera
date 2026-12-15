@@ -31,9 +31,14 @@ def wait_for_status(origin, endpoint, status, payload):
 
 def verify_seed():
     query = (
-        "SELECT count(*) FROM listing; "
-        "SELECT count(*) FROM flyway_schema_history WHERE success AND type = 'SQL'; "
-        "SELECT count(*) FROM inventory WHERE on_hand >= reserved;"
+        "SELECT count(*) FROM listing WHERE id BETWEEN "
+        "'50000000-0000-4000-8000-000000000001' AND '50000000-0000-4000-8000-000000000003'; "
+        "SELECT count(*) FROM flyway_schema_history WHERE success AND "
+        "script IN ('V1__identity_catalog_and_recipe_knowledge.sql', "
+        "'R__synthetic_johor_bahru_catalog.sql'); "
+        "SELECT count(*) FROM inventory WHERE listing_id BETWEEN "
+        "'50000000-0000-4000-8000-000000000001' AND '50000000-0000-4000-8000-000000000003' "
+        "AND on_hand >= reserved;"
     )
     result = subprocess.run(
         ["docker", "compose", "exec", "-T", "database", "sh", "-ec",
@@ -42,7 +47,7 @@ def verify_seed():
         check=True, capture_output=True, text=True,
     )
     counts = result.stdout.splitlines()
-    if counts != ["3", "5", "3"]:
+    if counts != ["3", "2", "3"]:
         raise AssertionError(f"Unexpected listing, migration, or inventory counts: {counts}")
 
 

@@ -3,7 +3,7 @@
 | Contract | Status |
 |---|---|
 | [Public health](contracts/public.openapi.yaml) | Implemented |
-| [Cognitive health](contracts/cognitive.openapi.yaml) | Implemented |
+| [Cognitive health and snapshot validation](contracts/cognitive.openapi.yaml) | Implemented on the COG-004 branch |
 | [Public business](contracts/business-draft.openapi.yaml) | Proposed for module review |
 | [Internal reasoning](contracts/reasoning-draft.openapi.yaml) | Proposed for module review |
 
@@ -20,4 +20,4 @@ The account role comes from the Java data store. Registration has no role field:
 - **Merchant → Marketplace/Cognitive.** Available listing projections provide listing, store and ingredient IDs, balance, package amount/unit, price and expiry. Checkout uses merchant-owned `reserve`, `release` and `collect` operations in the caller's Java transaction. Include an order UUID for auditability and duplicate protection. Inventory mutations are module methods inside Java.
 - **Marketplace → Merchant/Admin.** Merchant fulfillment changes the authoritative Marketplace order through a scoped interface. Reports use read-only projections, with administrator operations audited when implemented.
 - **Cognitive → Marketplace.** Recommendations return listing IDs and whole-package counts. The cart module revalidates the selection, checks prices and confirms the basket with the customer.
-- **Java → Python.** Java sends a bounded snapshot. Python returns the identifiers and reasoning evidence it used. Empty feasible sets and requests needing clarification have explicit outcomes. Java returns a structured unavailable response when Python fails. Timeout and auth handling exist for the health probe.
+- **Java → Python.** Java sends a bounded snapshot. Python returns the identifiers and reasoning evidence it used. Empty feasible sets and requests needing clarification have explicit outcomes. Java returns a structured unavailable response when Python fails. The Phase 2 private validation endpoint returns an acknowledgement with collection counts. The normal recommendation operation remains a draft. Java clients share timeouts and service authentication for health and validation.

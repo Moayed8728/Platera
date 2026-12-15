@@ -18,12 +18,25 @@ py -3.12 scripts/smoke_stack.py
 The one-time script generates local secrets in `.env` and refuses to overwrite that file. Use `.env.example` to see all settings. A `.env` created before ADM-001 lacks `PLATERA_JWT_SECRET`; add a line `PLATERA_JWT_SECRET=` followed by at least 32 random characters, or delete `.env` and rerun the script. To run Java outside Compose, also set `PLATERA_JWT_SECRET`. Java listens at `http://127.0.0.1:8080` by default. `/api/v1/health` checks Java liveness and `/api/v1/health/ready` checks PostgreSQL and the authenticated FastAPI hop. FastAPI and PostgreSQL use private Compose networks. Change `BACKEND_PORT` to avoid a conflict, then pass `--origin http://127.0.0.1:<port>` to the smoke script.
 
 ```powershell
-Set-Location mobile
-flutter pub get --enforce-lockfile
-flutter run --dart-define=PLATERA_API_BASE_URL=http://10.0.2.2:8080
+.\scripts\Run-Android.ps1
 ```
 
+The launcher starts or reuses the `Medium_Phone` emulator, waits for Android to finish booting, then passes its current device ID to Flutter. Use `flutter emulators` to list virtual devices and pass `-Avd <name>` to choose a different one. Pass `-ApiPort <port>` if you changed `BACKEND_PORT`.
+
 An Android emulator uses `10.0.2.2` for the host loopback. For a USB-connected Android device, run `adb reverse tcp:8080 tcp:8080` and set the origin to `http://127.0.0.1:8080`. Debug allows local HTTP. Profile and release require an HTTPS origin. The iOS simulator can use host loopback. A physical iOS device requires a reachable HTTPS endpoint. [Android emulator networking](https://developer.android.com/studio/run/emulator-networking-address)
+
+## Test in Chrome
+
+If PLATERA is already running at [http://127.0.0.1:7357/](http://127.0.0.1:7357/), reuse that tab. A second Flutter session on the same port fails with Windows socket error `10048`. For a fresh session, quit the running `flutter run` with `q` in its terminal first.
+
+With the Compose stack running and port `7357` free, use the following from the repository root:
+
+```powershell
+Set-Location mobile
+flutter run -d chrome --web-hostname 127.0.0.1 --web-port 7357
+```
+
+Open **Check connection** to test the live Java API from Chrome. The development backend accepts browser requests to health endpoints from port `7357` on localhost. If you change `BACKEND_PORT`, pass `--dart-define=PLATERA_API_BASE_URL=http://127.0.0.1:<port>` to Flutter. [Flutter web development](https://docs.flutter.dev/platform-integration/web/building)
 
 ## Verify individual applications
 

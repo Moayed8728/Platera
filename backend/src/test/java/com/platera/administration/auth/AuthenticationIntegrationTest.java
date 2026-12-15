@@ -25,7 +25,7 @@ class AuthenticationIntegrationTest extends PostgresIntegrationTest {
         var versions = jdbc.queryForList(
                 "SELECT coalesce(version, 'R') FROM flyway_schema_history WHERE success ORDER BY installed_rank",
                 String.class);
-        assertThat(versions).containsExactly("1", "2", "3", "R", "R");
+        assertThat(versions).containsExactly("1", "2", "3", "4", "5", "R", "R", "R", "R");
         assertThat(jdbc.queryForObject(
                 "SELECT status || ' ' || merchant_approval FROM app_user WHERE email = 'merchant@example.invalid'",
                 String.class))
@@ -36,6 +36,7 @@ class AuthenticationIntegrationTest extends PostgresIntegrationTest {
     void demoAccountsCanSignInWithTheirRoles() throws Exception {
         for (var account : new String[][] {
                 {"customer@example.invalid", "CUSTOMER"}, {"merchant@example.invalid", "MERCHANT"},
+                {"market@example.invalid", "MERCHANT"},
                 {"pending.merchant@example.invalid", "MERCHANT"}, {"admin@example.invalid", "ADMIN"}}) {
             signIn(account[0], DEMO_PASSWORD)
                     .andExpect(status().isOk())

@@ -1,0 +1,21 @@
+package com.platera.administration.auth;
+
+import com.platera.administration.account.Role;
+import java.util.Objects;
+import java.util.UUID;
+
+/**
+ * Trusted identity contract for every module. Obtain it with
+ * {@code @AuthenticationPrincipal AuthenticatedUser user} in a controller. The id and role were loaded from the
+ * database for this request after the token was verified; each module still enforces ownership of its own resources.
+ */
+public record AuthenticatedUser(UUID id, Role role) {
+    public AuthenticatedUser {
+        Objects.requireNonNull(id);
+        Objects.requireNonNull(role);
+    }
+
+    public boolean hasRole(Role expected) {
+        return role == expected;
+    }
+}

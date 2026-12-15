@@ -4,7 +4,7 @@ Java owns PostgreSQL. The initial Flyway migration creates shared identity, a me
 
 | Table | Owner | Keys and invariants |
 |---|---|---|
-| app_user | Administration | UUID PK, normalised unique email, customer/merchant/admin role, creation timestamp |
+| app_user | Administration | UUID PK, normalised unique email, customer/merchant/admin role, creation timestamp. V2 adds nullable `password_hash` (no hash means no sign-in) and `status` ACTIVE/DISABLED |
 | store | Merchant | UUID PK, merchant FK, index by merchant, name and city |
 | ingredient | Cognitive | UUID PK, lowercase unique canonical name |
 | product | Merchant | UUID PK, indexed optional ingredient FK, positive package quantity and unit, whole EACH packages |

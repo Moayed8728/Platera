@@ -54,6 +54,8 @@ Read the caller in a controller with `@AuthenticationPrincipal AuthenticatedUser
 
 In `@WebMvcTest` slices, annotate the test with `@WebSecurityTestConfiguration` (test sources, `com.platera.core.config`) to load the real security chain with a mocked account repository.
 
+Phase 2 recovery permits guest GET browsing for stores, store listings, listing detail and pickup pages, matching the draft's guest policy. Other business routes remain denied unless explicitly authorized; malformed supplied bearer tokens are still rejected. The customer Flutter home now uses Marketplace routes and retains verified-session redirects and logout. Development CORS permits the two documented port-7357 loopback origins, explicit methods and Authorization/Content-Type without cookies; tests verify preflight does not bypass authentication. Omar Elnamla owns security/session files and reviews the [recovery contract](../PHASE_2_RECOVERY.md) with the affected owners. No public cart/checkout/order or stock writer is added.
+
 ## Implemented in ADM-001 (Flutter)
 
 Screens live in `mobile/lib/features/administration/`: **Sign in** (first screen for signed-out users, with a "Create account" button) and **Create account** (email, password with strength meter, confirm password). Registering signs the user straight in. Backend problem codes become field messages, such as "An account with this email already exists".

@@ -91,6 +91,7 @@ public class MerchantCatalog {
                 FROM pickup_slot slot JOIN store s ON s.id = slot.store_id
                 JOIN app_user owner ON owner.id = s.merchant_id AND owner.role = 'MERCHANT'
                 WHERE s.id = :store AND s.active AND slot.starts_at > :at
+                  AND owner.status = 'ACTIVE' AND owner.merchant_approval = 'APPROVED'
                 ORDER BY slot.starts_at, slot.id
                 """).param("store", storeId).param("at", at.atOffset(ZoneOffset.UTC))
                 .query((row, index) -> new PickupSlot(row.getObject("id", UUID.class),

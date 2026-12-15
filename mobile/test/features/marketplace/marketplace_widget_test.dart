@@ -8,12 +8,36 @@ import 'package:platera/features/marketplace/data/marketplace_models.dart';
 import 'package:platera/features/marketplace/data/marketplace_repository.dart';
 import 'package:platera/features/marketplace/presentation/marketplace_screens.dart';
 import 'package:platera/main.dart';
+import 'package:platera/core/routing/app_router.dart';
+
+import '../../support/fakes.dart';
+
+Future<void> signInCustomer(
+  WidgetTester tester,
+  ProviderContainer container,
+) async {
+  await tester.pumpAndSettle();
+  await container
+      .read(sessionProvider.notifier)
+      .signIn(
+        'synthetic-token',
+        const AccountProfile(
+          id: '00000000-0000-4000-8000-000000000001',
+          email: 'customer@example.invalid',
+          role: UserRole.customer,
+        ),
+      );
+  await tester.pumpAndSettle();
+}
 
 void main() {
   testWidgets('customer browses, filters and opens a listing', (tester) async {
     final repository = SyntheticMarketplaceRepository();
     final container = ProviderContainer(
-      overrides: [marketplaceRepositoryProvider.overrideWithValue(repository)],
+      overrides: [
+        marketplaceRepositoryProvider.overrideWithValue(repository),
+        tokenStoreProvider.overrideWithValue(MemoryTokenStore()),
+      ],
     );
     addTearDown(container.dispose);
     await tester.pumpWidget(
@@ -22,7 +46,7 @@ void main() {
         child: const PlateraApp(),
       ),
     );
-    container.read(sessionProvider.notifier).acceptVerifiedRole('CUSTOMER');
+    await signInCustomer(tester, container);
     await tester.pumpAndSettle();
     expect(find.text('Taman Surplus Grocer'), findsOneWidget);
 
@@ -50,7 +74,10 @@ void main() {
   testWidgets('an empty browse result is explained', (tester) async {
     final repository = SyntheticMarketplaceRepository();
     final container = ProviderContainer(
-      overrides: [marketplaceRepositoryProvider.overrideWithValue(repository)],
+      overrides: [
+        marketplaceRepositoryProvider.overrideWithValue(repository),
+        tokenStoreProvider.overrideWithValue(MemoryTokenStore()),
+      ],
     );
     addTearDown(container.dispose);
     await tester.pumpWidget(
@@ -59,7 +86,7 @@ void main() {
         child: const PlateraApp(),
       ),
     );
-    container.read(sessionProvider.notifier).acceptVerifiedRole('CUSTOMER');
+    await signInCustomer(tester, container);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Taman Surplus Grocer'));
     await tester.pumpAndSettle();
@@ -75,6 +102,7 @@ void main() {
   testWidgets('customer can move between listing pages', (tester) async {
     final container = ProviderContainer(
       overrides: [
+        tokenStoreProvider.overrideWithValue(MemoryTokenStore()),
         marketplaceRepositoryProvider.overrideWithValue(_PagedRepository()),
       ],
     );
@@ -85,7 +113,7 @@ void main() {
         child: const PlateraApp(),
       ),
     );
-    container.read(sessionProvider.notifier).acceptVerifiedRole('CUSTOMER');
+    await signInCustomer(tester, container);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Paged Store'));
     await tester.pumpAndSettle();
@@ -109,6 +137,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          tokenStoreProvider.overrideWithValue(MemoryTokenStore()),
           marketplaceRepositoryProvider.overrideWithValue(repository),
         ],
         child: const MaterialApp(home: MarketplaceHomeScreen()),
@@ -122,6 +151,88 @@ void main() {
     await tester.pumpAndSettle();
     expect(repository.storeCalls, 2);
   });
+
+  testWidgets(
+    'restored customer filters prices, sees details failure, and stays out of admin',
+    (tester) async {
+      final container = await startApp(
+        tester,
+        tokens: MemoryTokenStore('restored-customer'),
+        fetchProfile: (_) async => const AccountProfile(
+          id: '00000000-0000-4000-8000-000000000001',
+          email: 'customer@example.invalid',
+          role: UserRole.customer,
+        ),
+      );
+      expect(find.text('Taman Surplus Grocer'), findsOneWidget);
+      container.read(routerProvider).go('/admin');
+      await tester.pumpAndSettle();
+      expect(find.text('Taman Surplus Grocer'), findsOneWidget);
+      await tester.tap(find.text('Taman Surplus Grocer'));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.widgetWithText(TextField, 'Maximum price (MYR)'),
+        '5.5',
+      );
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+      expect(find.text('Chicken breast'), findsNothing);
+      expect(find.text('Jasmine rice'), findsOneWidget);
+      await tester.enterText(
+        find.widgetWithText(TextField, 'Maximum price (MYR)'),
+        'NaN',
+      );
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+      expect(find.textContaining('non-negative price'), findsOneWidget);
+      expect(find.text('Jasmine rice'), findsOneWidget);
+      container.read(routerProvider).go('/customer/listings/missing');
+      await tester.pumpAndSettle();
+      expect(find.text('Product details could not be loaded.'), findsOneWidget);
+      await tester.tap(find.text('Try again'));
+      await tester.pumpAndSettle();
+      expect(find.text('Product details could not be loaded.'), findsOneWidget);
+    },
+  );
+
+  testWidgets('store discovery can reach subsequent pages', (tester) async {
+    await startApp(
+      tester,
+      tokens: MemoryTokenStore('restored-customer'),
+      fetchProfile: (_) async => const AccountProfile(
+        id: '00000000-0000-4000-8000-000000000001',
+        email: 'customer@example.invalid',
+        role: UserRole.customer,
+      ),
+      marketplace: _PagedStoreRepository(),
+    );
+    expect(find.text('Store 1'), findsOneWidget);
+    await tester.tap(find.text('Next stores'));
+    await tester.pumpAndSettle();
+    expect(find.text('Store 2'), findsOneWidget);
+    await tester.tap(find.text('Previous stores'));
+    await tester.pumpAndSettle();
+    expect(find.text('Store 1'), findsOneWidget);
+  });
+}
+
+class _PagedStoreRepository extends SyntheticMarketplaceRepository {
+  @override
+  Future<CatalogPage<MarketplaceStore>> stores({
+    int page = 0,
+    int size = 20,
+  }) async => CatalogPage(
+    items: [
+      MarketplaceStore(
+        id: '11111111-1111-4111-8111-111111111111',
+        name: 'Store ${page + 1}',
+        city: 'Johor Bahru',
+      ),
+    ],
+    page: page,
+    size: 1,
+    total: 2,
+  );
 }
 
 class _FailingMarketplaceRepository implements MarketplaceRepository {

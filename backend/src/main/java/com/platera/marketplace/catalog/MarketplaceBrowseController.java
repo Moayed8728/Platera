@@ -1,6 +1,6 @@
 package com.platera.marketplace.catalog;
 
-import jakarta.validation.ConstraintViolationException;
+import com.platera.marketplace.MarketplaceProblem;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.Pattern;
@@ -10,27 +10,26 @@ import java.math.RoundingMode;
 import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-/** Public read-only browsing endpoints, enabled after catalog integration is configured. */
+/** Public read-only browsing backed by Merchant's authoritative projections. */
 @RestController
 @RequestMapping("/api/v1")
 @Validated
-@ConditionalOnProperty(name = "platera.marketplace.catalog.enabled", havingValue = "true")
 public class MarketplaceBrowseController {
     private final CatalogReadPort catalog;
+    private final PickupReadPort pickup;
 
-    public MarketplaceBrowseController(CatalogReadPort catalog) {
+    public MarketplaceBrowseController(CatalogReadPort catalog, PickupReadPort pickup) {
         this.catalog = catalog;
+        this.pickup = pickup;
     }
 
     @GetMapping("/stores")
@@ -60,7 +59,7 @@ public class MarketplaceBrowseController {
         return result.map(found -> ResponseEntity.ok(new PageResponse<>(
                         found.items().stream().map(ListingResponse::from).toList(),
                         found.page(), found.size(), found.total())))
-                .orElseGet(() -> ResponseEntity.notFound().build());
+                .orElseThrow(() -> new MarketplaceProblem(HttpStatus.NOT_FOUND, "STORE_NOT_FOUND", "Store not found."));
     }
 
     @GetMapping("/listings/{listingId}")
@@ -68,12 +67,18 @@ public class MarketplaceBrowseController {
         return catalog.findListing(listingId)
                 .map(ListingResponse::from)
                 .map(ResponseEntity::ok)
-                .orElseGet(() -> ResponseEntity.notFound().build());
+                .orElseThrow(() -> new MarketplaceProblem(HttpStatus.NOT_FOUND, "LISTING_NOT_FOUND", "Listing not found."));
     }
 
-    @ExceptionHandler(ConstraintViolationException.class)
-    public ResponseEntity<Void> invalidBrowseParameters() {
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
+    @GetMapping("/stores/{storeId}/pickup-slots")
+    public PageResponse<PickupReadPort.Slot> pickupSlots(@PathVariable UUID storeId,
+            @RequestParam(defaultValue = "0") @Min(0) int page,
+            @RequestParam(defaultValue = "20") @Min(1) @Max(100) int size) {
+        var slots = pickup.findPickupSlots(storeId).orElseThrow(() ->
+                new MarketplaceProblem(HttpStatus.NOT_FOUND, "STORE_NOT_FOUND", "Store not found."));
+        long start = (long) page * size;
+        return new PageResponse<>(start >= slots.size() ? List.of()
+                : slots.subList((int) start, (int) Math.min(start + size, slots.size())), page, size, slots.size());
     }
 
     public record PageResponse<T>(List<T> items, int page, int size, long total) {

@@ -7,6 +7,8 @@
 | [Public business](contracts/business-draft.openapi.yaml) | Proposed for module review |
 | [Internal reasoning](contracts/reasoning-draft.openapi.yaml) | Proposed for module review |
 
+The [recovery contract](PHASE_2_RECOVERY.md) records the implemented browse subset, guest GET authorization, standard errors, deterministic pagination/filtering and internal basket/pickup boundaries. `BasketCandidate` has a shared Java/Flutter/schema fixture. This is not blanket approval or activation of the remaining draft endpoints. Affected-owner review is required before merging the corrective implementation.
+
 Public paths use `/api/v1`. The internal service uses `/internal/v1` and Java's `X-Service-Token` header. Android uses only the public API. API DTOs, Pydantic models and Dart models should follow the approved checked-in OpenAPI. Changes need compatible rollout or a version bump and affected owners' review. See [database conventions](DATABASE.md) for UUIDs, timestamps, money and quantities. Proposed list endpoints use zero-based pages, size 1–100, deterministic sort with UUID tie-breaks and documented filters. Missing resources or resources outside a caller's ownership return 404. Shared error response uses `application/problem+json` with a stable code and no internal error details. Use 400 for malformed or invalid input, 401 for invalid credentials or missing token, 403 for denied role, 409 for conflicting state or price and 503 for unavailable dependencies.
 
 ## Authentication and permissions

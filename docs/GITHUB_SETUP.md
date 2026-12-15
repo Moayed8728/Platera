@@ -1,6 +1,6 @@
 # GitHub setup and initial publication
 
-There is no configured repository remote. The project owner must choose the destination, visibility and collaborator handles. Review `git status`, `git ls-files` and the academic sharing permissions before publishing. The course brief's local reference copy and `.env` are ignored. Initial publication is a one-time main bootstrap, followed by feature branches and pull requests.
+The verified shared repository is `Moayed8728/Platera`. The initial publication instructions below also apply to new repositories. The project owner must choose the destination, visibility and collaborator handles. Review `git status`, `git ls-files` and the academic sharing permissions before publishing. The course brief's local reference copy and `.env` are ignored. Initial publication is a one-time main bootstrap, followed by feature branches and pull requests.
 
 In PowerShell from the repository root, after the local foundation commit exists:
 

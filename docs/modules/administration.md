@@ -1,3 +1,72 @@
 # Administration and identity
 
 Omar Elnamla owns registration, login, credentials, JWT validation, role gates, merchant approval and moderation, administrator UI and reporting. Start with [ADM-001](../tasks/README.md#administration). Coordinate security configuration, Flyway and Flutter session changes with the lead. Admin account provisioning, analytics and activity retention need explicit review.
+
+## Implemented in ADM-001 (backend)
+
+| Operation | Behaviour |
+|---|---|
+| `POST /api/v1/auth/register` | Creates a `CUSTOMER` only; any client-sent role is ignored. Email is trimmed and lowercased. Password 10–72 characters and at most 72 UTF-8 bytes. `201` Profile, `400 VALIDATION_FAILED`/`PASSWORD_TOO_LONG`/`MALFORMED_REQUEST`, `409 EMAIL_UNAVAILABLE` |
+| `POST /api/v1/auth/login` | `200` Session with a 15-minute bearer token. `401 INVALID_CREDENTIALS` for an unknown email, wrong password or an account without a password (same answer, comparable timing). `403 ACCOUNT_DISABLED` only after a correct password |
+| `GET /api/v1/users/me` | Profile of the signed-in account, role read from the database |
+| `/api/v1/admin/**` | Requires `ADMIN` |
+
+**Passwords.** Spring Security delegating encoder; new hashes are BCrypt with a `{bcrypt}` prefix so the algorithm can be upgraded later. Plaintext passwords are never stored, logged or echoed in errors.
+
+**Tokens.** HS256 signed with `PLATERA_JWT_SECRET` (at least 32 bytes; startup fails otherwise). Claims: `iss=platera-api`, `aud=platera-mobile`, `sub=<account UUID>`, `iat`, `exp`, `jti`. The token holds no role or email. Java verifies algorithm, signature, issuer, audience, expiry (30 s clock skew) and a UUID subject, then loads the account on every request: disabled or deleted accounts get `401` immediately, and role changes apply to existing tokens. There is no refresh token; the client signs in again on expiry. Revocation before expiry is by disabling the account.
+
+**Account status.** `app_user.status` is `ACTIVE` or `DISABLED` (migration V4). Accounts with no `password_hash`, such as the synthetic seed merchant, cannot sign in.
+
+## Implemented in ADM-002 (merchant approval)
+
+| Operation | Behaviour |
+|---|---|
+| `POST /api/v1/auth/register/merchant` | Same rules as customer registration; creates a `MERCHANT` with `merchantApproval: PENDING` |
+| `GET /api/v1/admin/merchants?approval=PENDING&page=0&size=20` | Admin only. `MerchantPage`, oldest registration first. `approval` is `PENDING`, `APPROVED` or `REJECTED` |
+| `PATCH /api/v1/admin/merchants/{userId}/approval` | Admin only. Body `{"status":"APPROVED"\|"REJECTED","reason":"..."}` (reason 1–500 characters, shown to the merchant and kept for audit). `200` Decision, `404 MERCHANT_NOT_FOUND` if the user is not a merchant, `409 ALREADY_DECIDED` if it is not pending |
+
+Merchant profiles carry `merchantApproval`. `/api/v1/merchant/**` requires the `MERCHANT_APPROVED` authority, which only approved merchants get; pending or rejected merchants receive `403`. Because the account is reloaded on each request, an approval applies to existing tokens at once. The decision row is locked while it is written, so two administrators cannot both decide the same application. Migration V5 adds the approval columns; existing merchants were marked `APPROVED`. Merchants created later by SQL fixtures without an approval value read as `PENDING`.
+
+In Flutter, Create account has an "I want to buy" / "I run a store" choice, and merchant homes show a pending or rejected notice.
+
+**Development accounts.** With the `dev` profile, `db/dev/R__administration_demo_accounts.sql` gives these synthetic accounts the password `platera-demo-2026`: `admin@example.invalid`, `customer@example.invalid`, `merchant@example.invalid` and `market@example.invalid` (approved owners of the two synthetic stores) and `pending.merchant@example.invalid`. They are never loaded outside `dev`.
+
+## Implemented in ADM-002 (moderation, audit, overview, admin app)
+
+| Operation | Behaviour |
+|---|---|
+| `GET /api/v1/admin/listings?moderation=HIDDEN&page=0&size=20` | Admin only. Listings with product, store, merchant email, price (Money string), expiry, merchant `active` flag and `moderation`; soonest expiry first. Omit `moderation` for all |
+| `PATCH /api/v1/admin/listings/{listingId}/moderation` | Admin only. Body `{"status":"VISIBLE"\|"HIDDEN","reason":"..."}`. `200` Decision, `404 LISTING_NOT_FOUND`, `409 MODERATION_UNCHANGED`. The row is locked while it changes |
+| `GET /api/v1/admin/audit?page=0&size=20` | Admin only. Decisions newest first: actor, action (`MERCHANT_APPROVED`, `MERCHANT_REJECTED`, `LISTING_HIDDEN`, `LISTING_SHOWN`), subject, reason, time |
+| `GET /api/v1/admin/overview` | Admin only. Counts of customers, merchants by approval, admins, disabled accounts and visible/hidden listings. No personal data |
+
+**Catalog visibility (shared with Merchant).** `MerchantCatalog` marks an offer `INACTIVE` unless the listing, store and product are active, the listing is `VISIBLE`, and the owning merchant is `ACTIVE` and `APPROVED`. Public store lists show approved, active merchants only. Merchants control `listing.active`; administrators control `listing.moderation_status`; neither can override the other.
+
+**Audit.** Migration V6 adds `admin_audit_event`. Every merchant decision and moderation change writes one row in the same transaction as the change (the audit write requires an open transaction). A database trigger rejects `UPDATE` and `DELETE`, so rows are append-only. Decisions made before V6 were copied in.
+
+**Admin app.** Admins land on a workspace with four tabs: Overview (counts), Stores (waiting/approved/rejected, approve or reject with a reason), Listings (all/visible/hidden, hide or show with a reason) and Activity (the audit log). Every decision asks for a reason; conflicts such as another admin deciding first are shown as messages.
+
+**Statistics.** The contract's `/api/v1/admin/statistics` reports orders. Orders do not exist yet (MKT-002, INT-001), so it is not implemented; the overview covers accounts and listings until then.
+
+## Using identity from another module
+
+Read the caller in a controller with `@AuthenticationPrincipal AuthenticatedUser user` (`com.platera.administration.auth`). It holds the account `id`, current `role` and `approvedMerchant`. Enforce ownership of your own resources with `user.id()`; never trust a user or role sent in a request body. Routes are denied by default: add your matcher, for example `.requestMatchers("/api/v1/cart/**").hasRole("CUSTOMER")`, to `core/config/SecurityConfiguration` in your PR for review.
+
+In `@WebMvcTest` slices, annotate the test with `@WebSecurityTestConfiguration` (test sources, `com.platera.core.config`) to load the real security chain with a mocked account repository.
+
+## Implemented in ADM-001 (Flutter)
+
+Screens live in `mobile/lib/features/administration/`: **Sign in** (first screen for signed-out users, with a "Create account" button) and **Create account** (email, password with strength meter, confirm password). Registering signs the user straight in. Backend problem codes become field messages, such as "An account with this email already exists".
+
+Shared session changes in `mobile/lib/core/`:
+
+- `session.dart`: `SessionState` is `restoring`, `signedOut` or `signedIn(profile)`. On start the app reads the stored token and asks `GET /users/me`; a `401`/`403` deletes the token, a network failure keeps it. A timer signs the user out when the token's `exp` passes. Only the token is stored, in `flutter_secure_storage`.
+- `api_client.dart`: an interceptor attaches `Authorization: Bearer` to every request except those marked `skipAuthExtra`, and signs the user out when Java answers `401`.
+- `app_router.dart`: signed-out users can open only `/sign-in`, `/create-account` and `/connection`; signed-in users are kept inside their role's home. Role homes show the account and a Sign out button.
+
+## Pending
+
+- Order statistics (`/api/v1/admin/statistics`) once orders exist; admin user list and disabling accounts from the app.
+- Linking an approved merchant to the stores they own (the merchant endpoints must still check store ownership).
+- Admin account provisioning process: none exists yet outside the `dev` demo accounts.
+- Sign-in rate limiting or lockout is not implemented.

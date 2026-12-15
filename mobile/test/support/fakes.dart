@@ -1,0 +1,93 @@
+import 'package:dio/dio.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:platera/core/session/session.dart';
+import 'package:platera/features/administration/data/auth_api.dart';
+import 'package:platera/main.dart';
+
+class MemoryTokenStore implements TokenStore {
+  MemoryTokenStore([this.token]);
+  String? token;
+
+  @override
+  Future<String?> read() async => token;
+  @override
+  Future<void> write(String value) async => token = value;
+  @override
+  Future<void> clear() async => token = null;
+}
+
+/// In-memory stand-in for the Java auth API with one known password per email.
+class FakeAuthApi implements AuthApi {
+  final accounts = <String, (String password, UserRole role)>{};
+  int registrations = 0;
+
+  @override
+  Future<AccountProfile> register(
+    String email,
+    String password, {
+    bool storeOwner = false,
+  }) async {
+    final key = email.toLowerCase();
+    if (accounts.containsKey(key)) throw const AuthFailure('EMAIL_UNAVAILABLE');
+    registrations++;
+    accounts[key] = (
+      password,
+      storeOwner ? UserRole.merchant : UserRole.customer,
+    );
+    return profile(key);
+  }
+
+  @override
+  Future<SignedIn> signIn(String email, String password) async {
+    final key = email.toLowerCase();
+    final account = accounts[key];
+    if (account == null || account.$1 != password) {
+      throw const AuthFailure('INVALID_CREDENTIALS');
+    }
+    return SignedIn(accessToken: 'token-for-$key', profile: profile(key));
+  }
+
+  AccountProfile profile(String email) => AccountProfile(
+    id: '00000000-0000-4000-8000-000000000001',
+    email: email,
+    role: accounts[email]!.$2,
+    merchantApproval: accounts[email]!.$2 == UserRole.merchant
+        ? MerchantApproval.pending
+        : null,
+  );
+}
+
+/// Starts the app with fakes and lets the session restore finish.
+Future<ProviderContainer> startApp(
+  WidgetTester tester, {
+  MemoryTokenStore? tokens,
+  FakeAuthApi? api,
+  Future<AccountProfile> Function(String token)? fetchProfile,
+  List<Override> extra = const [],
+}) async {
+  final container = ProviderContainer(
+    overrides: [
+      ...extra,
+      tokenStoreProvider.overrideWithValue(tokens ?? MemoryTokenStore()),
+      authApiProvider.overrideWithValue(api ?? FakeAuthApi()),
+      profileFetcherProvider.overrideWithValue(
+        fetchProfile ??
+            (_) async => throw DioException(
+              requestOptions: RequestOptions(),
+              response: Response(
+                requestOptions: RequestOptions(),
+                statusCode: 401,
+              ),
+            ),
+      ),
+    ],
+  );
+  addTearDown(container.dispose);
+  await tester.pumpWidget(
+    UncontrolledProviderScope(container: container, child: const PlateraApp()),
+  );
+  await tester.pumpAndSettle();
+  return container;
+}

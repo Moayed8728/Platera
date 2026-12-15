@@ -2,22 +2,22 @@ package com.platera.core.health;
 
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import com.platera.core.config.SecurityConfiguration;
+import com.platera.core.config.WebSecurityTestConfiguration;
 import java.sql.Connection;
 import javax.sql.DataSource;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
-import org.springframework.context.annotation.Import;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 @WebMvcTest(HealthController.class)
-@Import(SecurityConfiguration.class)
+@WebSecurityTestConfiguration
 class HealthControllerTest {
     @Autowired
     MockMvc mvc;
@@ -65,5 +65,11 @@ class HealthControllerTest {
     @Test
     void businessRoutesAreClosedDuringFoundation() throws Exception {
         mvc.perform(get("/api/v1/users/me")).andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void frontendOriginIsNotEnabledByDefault() throws Exception {
+        mvc.perform(get("/api/v1/health").header("Origin", "http://localhost:7357"))
+                .andExpect(header().doesNotExist("Access-Control-Allow-Origin"));
     }
 }

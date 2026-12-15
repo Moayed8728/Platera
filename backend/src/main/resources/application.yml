@@ -1,0 +1,19 @@
+spring:
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    clean-disabled: true
+  datasource:
+    hikari:
+      connection-timeout: 1500
+server:
+  error:
+    include-message: never
+    include-stacktrace: never
+platera:
+  cognitive:
+    url: ${COGNITIVE_SERVICE_URL:http://127.0.0.1:8000}
+    token: ${COGNITIVE_SERVICE_TOKEN:}
+    timeout: 2s

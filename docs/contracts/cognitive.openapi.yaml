@@ -1,0 +1,44 @@
+openapi: 3.1.0
+info:
+  title: PLATERA internal cognitive API
+  version: 0.1.0
+paths:
+  /health/live:
+    get:
+      operationId: cognitiveLiveness
+      responses:
+        '200':
+          $ref: '#/components/responses/Up'
+  /internal/v1/health:
+    get:
+      operationId: cognitiveHealth
+      security:
+        - ServiceToken: []
+      responses:
+        '200':
+          $ref: '#/components/responses/Up'
+        '401':
+          description: Missing or invalid service token.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [detail]
+                properties:
+                  detail: {const: Unauthorized}
+components:
+  securitySchemes:
+    ServiceToken:
+      type: apiKey
+      in: header
+      name: X-Service-Token
+  responses:
+    Up:
+      description: The cognitive service is running.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [status]
+            properties:
+              status: {const: up}

@@ -1,0 +1,51 @@
+name: platera
+services:
+  database:
+    image: postgres:17.10-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-platera}
+      POSTGRES_USER: ${POSTGRES_USER:-platera}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+    networks: [data]
+  ai-service:
+    build: ./ai-service
+    environment:
+      COGNITIVE_SERVICE_TOKEN: ${COGNITIVE_SERVICE_TOKEN:?Set COGNITIVE_SERVICE_TOKEN in .env}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/live', timeout=2)"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+    networks: [cognitive]
+  backend:
+    build: ./backend
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://database:5432/${POSTGRES_DB:-platera}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-platera}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      SPRING_PROFILES_ACTIVE: dev
+      COGNITIVE_SERVICE_URL: http://ai-service:8000
+      COGNITIVE_SERVICE_TOKEN: ${COGNITIVE_SERVICE_TOKEN:?Set COGNITIVE_SERVICE_TOKEN in .env}
+    depends_on:
+      database:
+        condition: service_healthy
+      ai-service:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-8080}:8080"
+    networks: [data, cognitive, ingress]
+networks:
+  data:
+    internal: true
+  cognitive:
+    internal: true
+  ingress:
+volumes:
+  database:

@@ -1,0 +1,41 @@
+openapi: 3.1.0
+info:
+  title: PLATERA public API
+  version: 0.1.0
+paths:
+  /api/v1/health:
+    get:
+      operationId: publicLiveness
+      responses:
+        '200':
+          description: The Java service is running.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Up'
+  /api/v1/health/ready:
+    get:
+      operationId: publicReadiness
+      responses:
+        '200':
+          description: Java can reach PostgreSQL and the authenticated cognitive health endpoint.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Up'
+        '503':
+          description: A dependency is unavailable.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status: {const: down}
+components:
+  schemas:
+    Up:
+      type: object
+      required: [status]
+      properties:
+        status: {const: up}

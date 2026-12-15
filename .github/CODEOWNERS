@@ -1,0 +1,27 @@
+# Replace the commented handles with confirmed GitHub users or teams with write access.
+# Use a lead or eligible backup reviewer wherever the module owner is the PR author.
+# * @PROJECT_LEAD @BACKUP_REVIEWER
+# /backend/src/main/java/com/platera/cognitive/ @COGNITIVE_OWNER @BACKUP_REVIEWER
+# /backend/src/test/java/com/platera/cognitive/ @COGNITIVE_OWNER @BACKUP_REVIEWER
+# /mobile/lib/features/cognitive/ @COGNITIVE_OWNER @BACKUP_REVIEWER
+# /mobile/test/features/cognitive/ @COGNITIVE_OWNER @BACKUP_REVIEWER
+# /ai-service/ @COGNITIVE_OWNER @BACKUP_REVIEWER
+# /docs/modules/cognitive.md @COGNITIVE_OWNER @BACKUP_REVIEWER
+# /backend/src/main/java/com/platera/marketplace/ @MARKETPLACE_OWNER @PROJECT_LEAD
+# /backend/src/test/java/com/platera/marketplace/ @MARKETPLACE_OWNER @PROJECT_LEAD
+# /mobile/lib/features/marketplace/ @MARKETPLACE_OWNER @PROJECT_LEAD
+# /mobile/test/features/marketplace/ @MARKETPLACE_OWNER @PROJECT_LEAD
+# /docs/modules/marketplace.md @MARKETPLACE_OWNER @PROJECT_LEAD
+# /backend/src/main/java/com/platera/merchant/ @MERCHANT_OWNER @PROJECT_LEAD
+# /backend/src/test/java/com/platera/merchant/ @MERCHANT_OWNER @PROJECT_LEAD
+# /mobile/lib/features/merchant/ @MERCHANT_OWNER @PROJECT_LEAD
+# /mobile/test/features/merchant/ @MERCHANT_OWNER @PROJECT_LEAD
+# /docs/modules/merchant.md @MERCHANT_OWNER @PROJECT_LEAD
+# /backend/src/main/java/com/platera/administration/ @ADMINISTRATION_OWNER @PROJECT_LEAD
+# /backend/src/test/java/com/platera/administration/ @ADMINISTRATION_OWNER @PROJECT_LEAD
+# /mobile/lib/features/administration/ @ADMINISTRATION_OWNER @PROJECT_LEAD
+# /mobile/test/features/administration/ @ADMINISTRATION_OWNER @PROJECT_LEAD
+# /docs/modules/administration.md @ADMINISTRATION_OWNER @PROJECT_LEAD
+# /docs/contracts/ @PROJECT_LEAD @BACKUP_REVIEWER
+# /backend/src/main/resources/db/ @PROJECT_LEAD @BACKUP_REVIEWER
+# /.github/ @PROJECT_LEAD @BACKUP_REVIEWER

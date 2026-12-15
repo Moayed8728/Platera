@@ -1,0 +1,10 @@
+[
+  {
+    "id": "B02",
+    "fields": {"budget": "15.00", "servings": 2},
+    "matches": {"chicken": "chicken breast", "broccoli": "broccoli"},
+    "outcome": "RECOMMENDED",
+    "topRecipeId": "chicken-broccoli-skillet",
+    "basket": {"packages": {"chicken": 1, "broccoli": 1}, "total": "13.50"}
+  }
+]

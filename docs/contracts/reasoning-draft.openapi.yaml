@@ -1,0 +1,98 @@
+openapi: 3.1.0
+info:
+  title: PLATERA candidate internal reasoning API
+  version: 0.1.0-draft
+  description: Proposed fields requiring owner review before implementation.
+security:
+  - ServiceToken: []
+paths:
+  /internal/v1/recommendations:
+    post:
+      operationId: computeRecommendations
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Snapshot'}
+      responses:
+        '200':
+          description: Candidate baskets and their reasoning evidence. Java verifies the result.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Result'}
+        '401':
+          $ref: './cognitive.openapi.yaml#/paths/~1internal~1v1~1health/get/responses/401'
+        '422':
+          description: Invalid snapshot.
+components:
+  securitySchemes:
+    ServiceToken: {type: apiKey, in: header, name: X-Service-Token}
+  schemas:
+    Id: {$ref: './business-draft.openapi.yaml#/components/schemas/Id'}
+    Snapshot:
+      type: object
+      required: [referenceTime, text, recipes, listings, ingredients, substitutions]
+      properties:
+        referenceTime: {type: string, format: date-time}
+        text: {type: string, minLength: 1, maxLength: 500}
+        recipes:
+          type: array
+          maxItems: 200
+          items: {$ref: './business-draft.openapi.yaml#/components/schemas/Recipe'}
+        listings:
+          type: array
+          maxItems: 1000
+          items:
+            allOf:
+              - $ref: './business-draft.openapi.yaml#/components/schemas/Listing'
+              - type: object
+                required: [ingredientId]
+                properties:
+                  ingredientId: {$ref: '#/components/schemas/Id'}
+        ingredients:
+          type: array
+          maxItems: 500
+          items:
+            type: object
+            required: [id, name, aliases]
+            properties:
+              id: {$ref: '#/components/schemas/Id'}
+              name: {type: string}
+              aliases: {type: array, items: {type: string}}
+        substitutions:
+          type: array
+          maxItems: 500
+          items: {$ref: './business-draft.openapi.yaml#/components/schemas/Substitution'}
+    Result:
+      type: object
+      required: [outcome, parsed, candidates]
+      properties:
+        outcome: {type: string, enum: [RECOMMENDED, NO_FEASIBLE_RECIPE, NEEDS_CLARIFICATION]}
+        parsed:
+          type: object
+          properties:
+            budget: {$ref: './business-draft.openapi.yaml#/components/schemas/Money'}
+            servings: {type: integer, minimum: 1}
+            exclusions: {type: array, items: {type: string}}
+            preferences: {type: array, items: {type: string}}
+            dietaryRestrictions: {type: array, items: {type: string}}
+        candidates:
+          type: array
+          maxItems: 10
+          items:
+            allOf:
+              - $ref: './business-draft.openapi.yaml#/components/schemas/Recommendation'
+              - type: object
+                required: [evidence]
+                properties:
+                  evidence:
+                    type: array
+                    items:
+                      type: object
+                      required: [ingredientId, listingId, method, suppliedQuantity, unit]
+                      properties:
+                        ingredientId: {$ref: '#/components/schemas/Id'}
+                        listingId: {$ref: '#/components/schemas/Id'}
+                        method: {type: string, enum: [EXACT, FUZZY, SUBSTITUTION]}
+                        suppliedQuantity: {$ref: './business-draft.openapi.yaml#/components/schemas/Quantity'}
+                        unit: {$ref: './business-draft.openapi.yaml#/components/schemas/Unit'}

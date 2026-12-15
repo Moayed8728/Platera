@@ -6,11 +6,11 @@ Merchant catalog and read-only pickup foundations, Cognitive knowledge and authe
 
 ## B. Phase 1 verification
 
-Verified the Chrome-preview branch with 12 Java tests, 10 Python/OpenAPI tests, three Flutter tests, Flutter analysis, Compose configuration and the Compose smoke check with Python stopped and restarted. PR #1 also has four successful GitHub checks and awaits review. The initial fixed local PostgreSQL test port was unavailable. Using a Docker-assigned port resolved the local test setup. The approved proposal and lecturer AI-use policy were unavailable.
+Verified the Chrome-preview branch with 12 Java tests, 10 Python/OpenAPI tests, three Flutter tests, Flutter analysis, Compose configuration and the Compose smoke check with Python stopped and restarted. PR #1 also has four successful GitHub checks and awaits review. The initial fixed local PostgreSQL test port was unavailable. Using a Docker-assigned port resolved the local test setup. A local proposal and charter were located after the technical checks. Lecturer approval and the AI-use policy remain unverified. The responsive Vue/Tailwind and Laravel proposal differs from the Flutter and Spring direction, and the testing baseline and targets also differ. [Proposal alignment](references/PROPOSAL_ALIGNMENT.md)
 
 ## C. Team ownership
 
-Moayed Mohamed owns Cognitive and acts as the Merchant owner until further notice. Omar Qaid owns Marketplace and Omar Elnamla owns Administration. Garrah Thabit remains the original Merchant owner and a member of the academic team. CORE-002 updates ownership, module documentation, handovers, workflow, tasks and the remaining roadmap. See [Phase 2 coordination](PHASE_2.md).
+Moayed Mohamed owns Cognitive and acts as the Merchant owner until further notice. Omar Qaid owns Marketplace and Omar Elnamla owns Administration. Garrah Thabit remains the original Merchant owner and a member of the academic team. CORE-002 updates ownership, module documentation, handovers, workflow, tasks and the remaining roadmap. It records the approval decision needed for the revised stack and the confirmed active GitHub repository. See [Phase 2 coordination](PHASE_2.md).
 
 ## D. Merchant progress
 
@@ -34,14 +34,14 @@ V2 extends stores and products and adds pickup capacity. V3 adds ingredient alia
 - `uv run --locked pytest -q` verified FastAPI, OpenAPI and the synthetic fixtures.
 - `flutter pub get --enforce-lockfile`, `dart format`, `flutter analyze` and `flutter test --no-pub --reporter expanded` verified both Flutter feature branches.
 - The integrated Java suite passed 19 tests including two live tests with `PLATERA_TEST_COGNITIVE_*` set to a local FastAPI process. A valid snapshot preserved listing price, units and inventory, and Python rejected an unknown ingredient UUID. Tests verified migration V1–V3 and repeatable fixture compatibility.
-- Ran `docker compose config --quiet`, `docker compose up --build -d`, `scripts/smoke_stack.py --exercise-failure` on the Phase 1 checkout and the isolated integrated stack. Workflow lint and Git whitespace checks were also run. The combined checkout passed nine Flutter tests. All four jobs passed for integration commit `fd253b9`, including the live-service tests on a GitHub runner. [Integration CI run](https://github.com/Moayed8728/Platera/actions/runs/49601977978)
+- Ran `docker compose config --quiet`, `docker compose up --build -d`, `scripts/smoke_stack.py --exercise-failure` on the Phase 1 checkout and the isolated integrated stack. Workflow lint and Git whitespace checks were also run. The combined checkout passed nine Flutter tests. All four jobs passed for integration commit `fd253b9`, including the live-service tests on a GitHub runner. The Cognitive PR Compose check initially failed to fetch the Maven wrapper from Maven Central and passed on rerun. [Integration CI run](https://github.com/Moayed8728/Platera/actions/runs/49601977978)
 - Real admin login, production authorization, customer cart/checkout and cognitive evaluation were unavailable for testing because those feature implementations are pending. No recipe suitability or benchmark claims were made.
 
 ## I. GitHub status
 
 | Task | Branch and PR |
 |---|---|
-| CORE-002 [#2](https://github.com/Moayed8728/Platera/issues/2) | `feature/core-CORE-002` · `d06af62` · [PR #8](https://github.com/Moayed8728/Platera/pull/8) |
+| CORE-002 [#2](https://github.com/Moayed8728/Platera/issues/2) | `feature/core-CORE-002` · `d06af62`, `c3267dc` · [PR #8](https://github.com/Moayed8728/Platera/pull/8) |
 | MER-001 [#3](https://github.com/Moayed8728/Platera/issues/3) | `feature/merchant-MER-001` · `26c95c7` · [PR #9](https://github.com/Moayed8728/Platera/pull/9) |
 | COG-004 [#4](https://github.com/Moayed8728/Platera/issues/4) | `feature/cognitive-COG-004` · `f291a4c`, `f9ae187` · [PR #10](https://github.com/Moayed8728/Platera/pull/10) |
 | MKT-001 [#5](https://github.com/Moayed8728/Platera/issues/5) | Assigned to Omar Qaid on GitHub |

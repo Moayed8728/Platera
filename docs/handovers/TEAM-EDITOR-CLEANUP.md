@@ -1,6 +1,6 @@
 # Team editor diagnostics and Git attribution
 
-Date: 2026-12-18. Requested by the project owner. Branch: `fix/team-editor-cleanup`, based on shared `origin/main` at `6848e0f`. Scope: the seven editor diagnostics shown by the owner and automatic AI co-author credits. Administration and core ownership remain unchanged; affected-owner review is required for the shared dependency/configuration changes.
+Date: 2026-12-18. Requested by the project owner. Branch: `fix/team-editor-cleanup`; review PR [#18](https://github.com/Moayed8728/Platera/pull/18). Originally based on `6848e0f`, with the owner's approved attribution cleanup now based on shared main `df43118`. Scope: the seven editor diagnostics shown by the owner and automatic AI co-author credits. Administration and core ownership remain unchanged; affected-owner review is required for the shared dependency/configuration changes.
 
 ## Changes
 
@@ -32,10 +32,22 @@ Test services use the separate `platera-team-check` Compose project, its own nam
 
 ## Historical credits and team safety
 
-GitHub collaborators are the three human teammates; neither AI identity appears in that access roster. The current remote main has one Copilot co-author trailer (`913b32d`). Claude trailers exist in obsolete local history; the earlier local reconciliation commit `c70e7ea` preserves that history. This feature branch deliberately starts from remote main and does not merge that obsolete history back. Do not push the old local main to restore obsolete credits.
+GitHub collaborators and the contributors API list the three human teammates. Neither AI identity has collaborator access. The original remote main had one Copilot co-author trailer (`913b32d`); Claude trailers existed in obsolete local history preserved by the earlier reconciliation commit `c70e7ea`. This feature branch starts from shared main and does not merge that obsolete history back.
 
-A separate bare repository at `../Platera-Attribution-Review.git` holds a proposed metadata-only history cleanup: main `6848e0f` becomes `df43118`, six commit IDs change, and every corresponding file tree is identical. No history rewrite has been pushed. Removing existing co-author trailers requires explicit owner approval to rewrite the shared branch and coordinate teammate resynchronization, overriding the normal prohibition on force-pushing shared history. GitHub may retain cached contributor icons after a rewrite. A normal pull request cannot remove existing ancestor commit messages.
+The owner explicitly approved option 2, rewriting main and the PR branch to remove existing bot credits. The prepared cleanup was verified in `../Platera-Attribution-Review.git`, then pushed atomically using exact old-head force-with-lease guards: main `6848e0f` became `df43118`, and feature `ec6e2de` became `7d5b1cb`. Six main commit IDs plus the feature commit changed. Every corresponding file tree, human author/committer and timestamp is identical. The integration branch was unchanged. No bot co-author trailers remain reachable from the rewritten shared heads. GitHub may retain cached sidebar icons after the metadata is removed.
 
-Before any approved rewrite, fetch and recheck all remote heads, retain a local bundle backup, regenerate the cleanup against the final reviewed feature head as well as main, and verify trees and human authorship. Teammates must save local work and start clean branches from the updated remote; replay only their unmerged commits. They must not merge an old main back into the rewritten history. No teammate worktree has been reset or rewritten.
+Verified full-history bundle backups exist at `../Platera-Attribution-Before.bundle` and `../Platera-Attribution-Before-feature.bundle`. Local rollback branches are `backup/pre-attribution-main-20261218` and `backup/pre-attribution-editor-20261218`; do not push them. This checkout's main and feature refs were synced to the new remote with an empty working tree. Other module worktrees were left intact.
+
+### Teammate resynchronization
+
+Save any uncommitted work on the existing task branch first. Keep a local backup, fetch, then start a fresh task branch from the rewritten shared main:
+
+```sh
+git branch backup/before-attribution-cleanup
+git fetch --prune origin
+git switch -c feature/your-next-task-synced origin/main
+```
+
+Choose unused branch names and replace `your-next-task-synced` with the actual task. Replay only your own genuinely unmerged task commits with `git cherry-pick <commit>` after checking their diffs. Do not merge an old main or a backup branch into the new history; that would restore the removed credits. For a checkout with unfamiliar divergence, use a fresh clone and preserve the old directory until its work is accounted for. This is a one-time history migration, not a normal `git pull` update. No teammate worktree has been reset or rewritten.
 
 AI-use disclosure: OpenAI Codex investigated the reported diagnostics, implemented these changes and ran the listed checks under the owner's authorization. Human review and the course-specific AI-use policy/disclosure requirements remain as documented in the academic references.

@@ -7,7 +7,10 @@
 *.jks
 *.keystore
 .idea/
-.vscode/
+.vscode/*
+!.vscode/settings.json
+.claude/*
+!.claude/settings.json
 target/
 .venv/
 __pycache__/

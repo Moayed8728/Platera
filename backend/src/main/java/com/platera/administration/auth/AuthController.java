@@ -7,10 +7,12 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /** {@code registerCustomer}, {@code registerMerchant}, {@code login} and {@code getProfile}. */
 @RestController
+@RequestMapping("/api/v1")
 public class AuthController {
     private final AuthService auth;
 
@@ -18,24 +20,24 @@ public class AuthController {
         this.auth = auth;
     }
 
-    @PostMapping("/api/v1/auth/register")
+    @PostMapping("/auth/register")
     ResponseEntity<AuthDtos.Profile> register(@Valid @RequestBody AuthDtos.Credentials credentials) {
         var account = auth.registerCustomer(credentials.email(), credentials.password());
         return ResponseEntity.status(HttpStatus.CREATED).body(AuthDtos.Profile.of(account));
     }
 
-    @PostMapping("/api/v1/auth/register/merchant")
+    @PostMapping("/auth/register/merchant")
     ResponseEntity<AuthDtos.Profile> registerMerchant(@Valid @RequestBody AuthDtos.Credentials credentials) {
         var account = auth.registerMerchant(credentials.email(), credentials.password());
         return ResponseEntity.status(HttpStatus.CREATED).body(AuthDtos.Profile.of(account));
     }
 
-    @PostMapping("/api/v1/auth/login")
+    @PostMapping("/auth/login")
     AuthDtos.Session login(@Valid @RequestBody AuthDtos.Credentials credentials) {
         return auth.signIn(credentials.email(), credentials.password());
     }
 
-    @GetMapping("/api/v1/users/me")
+    @GetMapping("/users/me")
     AuthDtos.Profile profile(@AuthenticationPrincipal AuthenticatedUser user) {
         return auth.profile(user);
     }

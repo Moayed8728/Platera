@@ -55,7 +55,7 @@ Compose keeps database state in a local named volume. `docker compose down` stop
 
 | Component | Baseline |
 |---|---|
-| Java / Spring Boot / Maven | 21 / 4.1.3 / 3.9.16, Wrapper 3.3.4 |
+| Java / Spring Boot / Maven | 21 / 4.2.1 / 3.9.16, Wrapper 3.3.4 |
 | PostgreSQL | 17.10 Alpine |
 | Python / uv | 3.12 / 0.12.10 |
 | FastAPI / Pydantic / RapidFuzz / Uvicorn | 0.136.3 / 2.13.4 / 3.14.5 / 0.49.0 |

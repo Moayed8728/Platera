@@ -1,4 +1,8 @@
 spring:
+  web:
+    error:
+      include-message: never
+      include-stacktrace: never
   jpa:
     open-in-view: false
     hibernate:
@@ -8,10 +12,6 @@ spring:
   datasource:
     hikari:
       connection-timeout: 1500
-server:
-  error:
-    include-message: never
-    include-stacktrace: never
 platera:
   cognitive:
     url: ${COGNITIVE_SERVICE_URL:http://127.0.0.1:8000}

@@ -1,6 +1,7 @@
 package com.platera.administration.merchant;
 
 import com.platera.administration.account.MerchantApproval;
+import com.platera.administration.account.UserAccount;
 import com.platera.administration.account.UserAccountRepository;
 import com.platera.administration.audit.AuditLog;
 import com.platera.administration.audit.AuditLog.Action;
@@ -16,6 +17,7 @@ import java.time.Clock;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.core.TypedPropertyPath;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -24,7 +26,8 @@ import org.springframework.transaction.annotation.Transactional;
 /** Administrator review of merchant applications. Callers are already verified as ADMIN by the security chain. */
 @Service
 public class MerchantApprovalService {
-    private static final Sort OLDEST_FIRST = Sort.by("createdAt", "id");
+    private static final Sort OLDEST_FIRST = Sort.by(
+            TypedPropertyPath.path(UserAccount::getCreatedAt), TypedPropertyPath.path(UserAccount::getId));
 
     private final UserAccountRepository accounts;
     private final AuditLog audit;

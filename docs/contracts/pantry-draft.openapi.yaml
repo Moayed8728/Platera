@@ -2,8 +2,10 @@ openapi: 3.1.0
 info:
   title: PLATERA proposed persistent pantry API
   version: 0.1.0-draft
+  x-platera-status: accepted-phase2-baseline-with-core005-activation-prerequisites
   description: >-
-    CORE-004 review candidate only. No endpoint, table or permission is enabled.
+    Accepted Phase 2 pantry baseline; CORE-005 activation decisions remain.
+    No endpoint, table or permission is enabled.
     Java derives household ownership from the verified customer identity.
     Python receives confirmed snapshots only and never persists pantry data.
 security:

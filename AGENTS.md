@@ -8,7 +8,7 @@ Work within the assigned scope. Preserve user changes and reuse current code. Co
 
 Run affected checks and inspect the full diff. Record commands and actual outcomes, contract and schema changes, missing checks and decisions. See the [workflow](docs/DEVELOPMENT_WORKFLOW.md) and [handover prompts](docs/AI_HANDOVER.md). Routine Git and GitHub operations require the user's task authorization. Protect main with human review and required CI. Ask the project owner before altering remote permissions, publishing protected material or merging, and preserve uncommitted work.
 
-The [course brief summary](docs/references/README.md) describes assessed requirements. Confirm the instructor's AI policy and disclose permitted AI use under the course rules. A lecturer-approved proposal or later written direction controls academic scope when available.
+The [course brief summary](docs/references/README.md) describes assessed requirements. Follow the lecturer permission confirmed by the project lead and disclose permitted AI use under the course rules; record any later restrictions. A lecturer-approved proposal or later written direction controls academic scope.
 
 Git authorship belongs to the responsible human contributors. Do not add Claude, Copilot or other AI tools as commit authors, co-authors or pull-request authors. Record permitted AI assistance in task handovers and assessed disclosures instead. Preserve legitimate human co-author credits. Do not rewrite published history to change attribution without the project owner's explicit approval and a team migration plan.
 

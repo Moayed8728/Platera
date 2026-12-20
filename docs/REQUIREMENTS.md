@@ -15,7 +15,7 @@ The [course brief](references/README.md) governs academic claims. [prompt.md](..
 
 **Proposed enhancements.** Merchant statistics, sustainability reporting and a demo backup recording. The roadmap prioritises the cognitive and pickup workflow. Numerical evaluation targets are proposals recorded in [EVALUATION_PLAN.md](EVALUATION_PLAN.md).
 
-**Assumptions.** MYR only, synthetic development data, deterministic baselines retained alongside planned neural methods, one storefront per basket and no live commerce dependencies. The course brief allows a mobile UI. The proposal specifies a responsive Vue/Tailwind interface and Laravel backend. Confirm the Flutter/Spring Boot direction and Chrome demonstration with Dr. Sim.
+**Assumptions.** MYR only, synthetic development data, deterministic baselines retained alongside planned neural methods, one storefront per basket and no live commerce dependencies. The course brief allows a mobile UI. The older proposal specifies Vue/Tailwind and Laravel; the project lead confirmed approval of Flutter/Spring Boot/V3 on 20 December. Demonstration/submission format still follows official course instructions.
 
 **Pending.** Retain the confirmed scope/AI-use approval and required disclosures, obtain owner review of remaining draft and V3 contracts, review production provisioning and future onboarding/moderation changes beyond the merged Administration foundation, verify evaluation targets and establish deployment/release decisions.
 

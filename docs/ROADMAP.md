@@ -1,6 +1,6 @@
 # Roadmap
 
-V3 team schedule from the project lead's 20 December brief. These are internal phase windows, not revised official academic deadlines. The course brief gives design submission **21 December 2026** and prototype/report/presentation **21 January 2027**; lecturer approval, AI policy and final submission details remain unverified. Earlier foundation phases 0–1 and merged Phase 2 history are preserved in the reports.
+V3 team schedule from the project lead's 20 December brief. These are internal phase windows, not revised official academic deadlines. The course brief gives design submission **21 December 2026** and prototype/report/presentation **21 January 2027**. Moayed confirmed lecturer approval of Flutter/Spring Boot/V3 and permitted AI assistance on 20 December; keep disclosures and follow official submission instructions. Earlier foundation phases 0–1 and merged Phase 2 history are preserved in the reports.
 
 | Phase / internal dates | Work and ownership | Exit evidence |
 |---|---|---|

@@ -1,5 +1,7 @@
 # PLATERA Phase 2 development report
 
+Current status update, 20 December 2026: this is a historical report. Recovery PR #17 and cleanup PR #18 are now merged; Garrah is the active Merchant owner. Use [current status](PROJECT_STATUS.md), [ownership](MODULE_OWNERSHIP.md) and [readiness](PHASE_2.md) for present instructions. Original implementation/test records below are preserved.
+
 Historical implementation report: the sections below describe earlier Phase 2 work and test counts, not current acceptance. PR #16 subsequently failed its post-merge audit. See [recovery scope and contracts](PHASE_2_RECOVERY.md) and the corrective verification record before drawing a readiness conclusion.
 
 ## A. Executive summary

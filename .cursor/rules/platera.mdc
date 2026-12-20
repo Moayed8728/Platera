@@ -1,0 +1,9 @@
+---
+description: Shared PLATERA requirements, ownership and review workflow
+alwaysApply: true
+---
+
+Read and follow root AGENTS.md, the common instruction source for Codex, Claude Code and Cursor.
+Read docs/REQUIREMENTS.md, docs/ARCHITECTURE.md, docs/MODULE_OWNERSHIP.md, docs/API_CONTRACTS.md, docs/PHASE_2.md and the assigned task/module before editing.
+Follow docs/DEVELOPMENT_WORKFLOW.md and docs/AI_HANDOVER.md for synchronization, conflicts, tests and handovers. Flutter changes also follow docs/UI_UX_DESIGN_SYSTEM.md.
+Do not introduce separate agent-specific requirements. Record decisions in the repository and GitHub so another developer's agent can resume them.

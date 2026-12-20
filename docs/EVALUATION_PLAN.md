@@ -22,3 +22,28 @@ Use [synthetic benchmark v0.1](evaluation/scenarios.json) with original fixture 
 | Reliability and speed | Count invalid input, service failure, stock and expiry failures; report p50/p95 latency on one documented machine. |
 
 Treat allergy constraints as hard and disclose uncertainty if the metadata is incomplete. Make no food-safety or medical assurances based on package names or fuzzy matching. Limit logs to redacted cases or IDs and restore the service after dependency tests.
+
+
+## V3 training and experimental protocol
+
+Moayed owns methods, training and integrated evaluation; Elnamla independently labels/finalizes test data and runs baseline/CNN support experiments; Qaid runs assigned search benchmarks; Garrah supplies authoritative catalog metadata and mutation scenarios. No measured V3 result exists. The current small scenario fixture is a smoke/development benchmark, not sufficient scientific evidence for the added requirements.
+
+Freeze independent train/validation/test manifests **before tuning**. Matching splits must group canonical products/ingredients and near-duplicate names to prevent identity leakage; document any unavoidable overlap. Include positive, ordinary negative and misleading-name hard negative pairs. Images split by original capture/source/session before augmentation; never put augmented variants across splits. Reserve unknown/out-of-scope images separately. Adaptation uses separate user/task simulation seeds and held-out episodes; distinguish actual consented feedback from simulation. Keep evaluation labels hidden from training/tuning, with independent reviewers resolving disagreements.
+
+For each dataset record original/licensed source, licence/permission, collection/generation method, synthetic assumptions, class/label counts, exclusion rules, split hashes, annotator agreement and known biases. No private household photos, student personal details or scraped unlicensed image sets in Git. Record whether files are external artifacts and how to reconstruct them without paid services.
+
+Training artifacts include dataset/split/feature versions, seed(s), environment/lockfile, hardware, architecture, optimizer, learning rate/batch/epochs, class balance, preprocessing, stopping/threshold rule, checkpoint checksum and inference replay command. Train-only fitting/augmentation; use validation for tuning/thresholds and evaluate the frozen test once per declared experimental protocol. Save actual train/validation losses; never draw plausible curves in place of measurements. Report variability across feasible repeated seeds and limitations of small samples.
+
+| Experiment | Controlled comparison | Metrics / correctness oracle |
+|---|---|---|
+| Ingredient matching | Keyword, exact/alias, RapidFuzz, logistic regression, shallow ANN, deep ReLU MLP with sigmoid/BCE/backprop | Accuracy, precision/recall/F1, class counts/confusion matrix, misleading-name false positives, loss and p50/p95 inference latency |
+| Camera | Majority/simple feature or linear classifier versus custom CNN on same fixed image splits | Macro-F1, per-class recall/confusion, train/validation loss, unknown rejection/false acceptance, calibration and latency |
+| Search | Exhaustive small oracle, greedy, justified A*/branch-and-bound under identical constraints/hardware | Feasibility, exact budget/stock/pantry compliance, runtime, explored states, pruning and gap to oracle; report timeouts and optimality assumptions |
+| Ranking | Weighted-score baseline versus frozen fuzzy memberships/rules | Blinded preference/suitability rubric, coverage/convenience and hard-constraint compliance; sensitivity to membership breakpoints |
+| Symbolic ablation | Same neural candidates with/without rule validation (offline only; unsafe arm never served) | Invalid/allergy-unknown/unsupported substitution rate, feasible recall, explanation evidence accuracy |
+| Multi-day | Independent daily recommendations versus joint two/three-day planning | Combined cost, stock/pantry conservation, package/ingredient reuse and leftover quantity; waste proxy, not measured real food waste |
+| Adaptation | Static scoring versus consent-aware incremental/bandit method on paired episodes | Preference satisfaction, regret only against a defined oracle/reward, cold start, reset and user isolation; label simulated rewards |
+| Repair | Original plan under controlled price/stock/expiry/requirements mutations | Recovery success per feasible case, changed entries/packages, time and hard compliance; oracle minimum-change comparison on small instances |
+| Counterfactuals | Declared feasible/infeasible requests and bounded allowed relaxations | Revalidated feasibility, exact MYR delta, minimal-change correctness against exhaustive oracle; never relax allergies/safety |
+
+Ablate neural matching, rules, fuzzy ranking and adaptation individually where sample size permits. Use paired cases and identical clocks/catalog snapshots. Report denominators, uncertainty, failed/incomplete runs and hardware, not only averages. Separate prototype targets from observed results and lecturer-approved targets. Existing `score_evaluation.py` supports its current scenario format only; V3 metrics need reviewed extensions/versioned predictions rather than fabricated fields or results. No experimental baseline disables production hard constraints.

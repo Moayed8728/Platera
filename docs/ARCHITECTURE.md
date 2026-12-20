@@ -33,3 +33,10 @@ sequenceDiagram
 Planned cognitive flow: extract fields and flag ambiguity, retrieve candidate recipes from the knowledge layer, match exact aliases before fuzzy scoring, evaluate curated substitutions, convert compatible units, optimise whole-package quantities within a single store, filter by budget and inventory, rank feasible results, and emit explanations and evidence. Compare against an exact-match baseline. Java independently revalidates basket references, price, expiry and stock at conversion to cart and at checkout. Recommendations never reserve stock. A user confirms the basket before checkout.
 
 Use FastAPI health only inside Compose. Production design requires private networking and HTTPS with secret rotation. Treat ingredient and allergy uncertainty as a reason to withhold a recommendation or ask for clarification. Keep raw requests out of logs by default. [Evaluation plan](EVALUATION_PLAN.md)
+
+
+## V3 direction
+
+The existing modular monolith/private Python architecture remains authoritative. [V3 cognitive specification](AI_ARCHITECTURE_V3.md) extends the earlier exact/fuzzy baseline flow with custom ANN/DNN/CNN, explicit symbolic rules, constrained search, fuzzy ranking, repair, counterfactuals, two/three-day planning and adaptive feedback. LangGraph is proposed orchestration, not a substitute for those algorithms. No new reasoning implementation or dependency is introduced by reconciliation.
+
+Java will also own persistent pantry, plans, feedback and consent/reset state; Python receives validated snapshots/state only. Pantry and plan entry points use the Java Cognitive boundary, customer UI is Marketplace-owned, and stock/order writers retain Merchant/Marketplace ownership. Model/rule versions and evidence accompany proposed results. Java rejects stale purchases and never silently edits confirmed orders. New schema/API names remain proposals in DATABASE.md/API_CONTRACTS.md until affected-owner approval.

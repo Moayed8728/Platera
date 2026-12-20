@@ -1,18 +1,16 @@
 # Roadmap
 
-Foundation phases below describe implementation work. Assessed stages and dates follow [the course brief](references/README.md).
+V3 team schedule from the project lead's 20 December brief. These are internal phase windows, not revised official academic deadlines. The course brief gives design submission **21 December 2026** and prototype/report/presentation **21 January 2027**. Moayed confirmed lecturer approval of Flutter/Spring Boot/V3 and permitted AI assistance on 20 December; keep disclosures and follow official submission instructions. Earlier foundation phases 0–1 and merged Phase 2 history are preserved in the reports.
 
-| Phase | Tasks and exit evidence |
-|---|---|
-| 0 — Collaboration foundation | CORE-001 first pass, requirements trace, ownership, AI handover and issue templates |
-| 1 — Technical foundation | CORE-001 stack starts, health integration, schema/seed, OpenAPI, CI and Flutter shell |
-| 2 — Identity and catalog | CORE-002, ADM-001, MER-001, COG-004, MKT-001 and INT-002. Agree auth roles and catalog fields before live integration. |
-| 3 — Module features | ADM-002, MER-002, COG-001, COG-002 and MKT-002. Ports and DTOs reviewed through contract-change issues |
-| 4 — Cross-module integration | COG-003, INT-001. Connect recommendation to cart, checkout to reservations and fulfillment to customer order view |
-| 5 — Cognitive evaluation | EVAL-001. Freeze test set, compare baseline and candidate, document failures and reruns |
-| 6 — Testing and usability | QA-001. Permission and order tests, Android usability, performance and regression checks |
-| 7 — Release and assessment | QA-002. Tagged release, final report, evidence package, presentation and live rehearsal |
+| Phase / internal dates | Work and ownership | Exit evidence |
+|---|---|---|
+| 2 · 20–21 Dec 2026 | Audit merged code/recovery, restore Garrah, reconcile V3 requirements/contracts/schema/evaluation, reference audit and shared Flutter specification; Moayed coordination with all owners | Reconciliation reviewed; current tests/CI; ownership and backlog; explicit unresolved gates in [Phase 2](PHASE_2.md). Do not declare complete while gates remain |
+| 3 · 22–31 Dec | Moayed NLU/ANN/DNN/CNN, knowledge/rules/search/fuzzy; Garrah merchant writers/capacity; Qaid marketplace/checkout and shared-system-led redesign; Elnamla remaining admin/security and independent data/baselines | Small reviewed component PRs, saved reproducible models and unit/contract/provider evidence. Shared UI-002 merges before parallel screens |
+| 4 · 1–7 Jan 2027 | Moayed cognitive orchestration, pantry/multi-day, repair, counterfactual and adaptation; Qaid customer cognitive flows; Garrah inventory/fulfillment integration; Elnamla consent/privacy | Java-only authoritative persistence, plan-to-basket-to-order E2E, stale/conflict/failure and concurrency tests |
+| 5 · 8–12 Jan | EVAL-001 comparative experiments and ablations with independent labels/support | Fixed split/versioned artifacts, actual metrics/confusions/loss/latency/oracle comparisons and failure analysis |
+| 6 · 13–16 Jan | QA-001 functional/security/performance/usability and model/UI refinements by owner | Regression/acceptance evidence, Android usability and responsible-AI limitations |
+| 7 · 17–21 Jan | QA-002 release/report/methodology/results/slides/demo/Q&A and individual contributions | Reviewed immutable release, reproducible evidence, four speakers, permitted AI-use disclosures |
 
-Moayed owns both MER and COG through the remaining phases. Prioritize Merchant backend dependencies and keep optional dashboards and analytics behind the working cognitive prototype. See [Phase 2 coordination](PHASE_2.md).
+No V3 cognitive requirement is silently optional: bounded first implementations use 6–10 single-ingredient image classes, small trainable networks, two/three-day plans, bounded search and a lightweight learning policy. Freeze contracts and independent splits early. Training data/licences, model quality, UI references and limited calendar time are major risks. Escalate missed windows with a revised plan for human/lecturer decision rather than removing a requirement or inventing results.
 
-The demo critical path is CORE-001 → MER-001 and ADM-001 → COG-002 and MKT-002 → COG-003 and INT-001 → EVAL-001/QA-001 → QA-002. Complete the design review before the 21 December 2026 submission. The brief dates the prototype, final report and live presentation on 21 January 2027. The design proof of concept can show foundation connectivity and must describe the gap to working cognitive reasoning.
+Dependency/merge graph and readiness are authoritative in [PHASE_2.md](PHASE_2.md); exact tasks in [V3 backlog](tasks/V3.md). Four owners work simultaneously inside their boundaries. Backend/model unit work can proceed with approved doubles while schema/UI gates are pending; live consumers and screen redesign wait for their specific prerequisites.

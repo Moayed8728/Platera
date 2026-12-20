@@ -1,5 +1,7 @@
 # Phase 2 recovery and acceptance record
 
+Current status update, 20 December 2026: PR #17 is merged and #6 is closed; #5/#7 remain open. This record preserves recovery-era decisions/evidence. Current ownership (including Garrah’s return) and gates are in [ownership](MODULE_OWNERSHIP.md) and [Phase 2](PHASE_2.md).
+
 ## Decision and scope
 
 Project lead Moayed Mohamed accepted the post-merge audit of PR #16 at `245fee5`: Marketplace FAIL, Phase 2 NOT READY. He authorized corrective implementation across modules on a new branch and a review PR, without reverting PR #16, rewriting history, weakening security or starting Phase 3.

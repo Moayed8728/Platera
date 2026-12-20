@@ -19,3 +19,50 @@
 /docs/contracts/ @Moayed8728 @Oshrjabi @OmarElnamla
 /backend/src/main/resources/db/ @Moayed8728 @OmarElnamla
 /.github/ @Moayed8728 @OmarElnamla
+
+
+# Current coordinating owners; last matching rule wins. See docs/MODULE_OWNERSHIP.md.
+# Multiple reviewers/consumer sign-offs remain a manual PR requirement.
+# Coordinator plus a verified alternate reviewer avoids self-approval dead ends.
+# The single implementation coordinator is defined in MODULE_OWNERSHIP.md.
+/ai-service/ @Moayed8728 @OmarElnamla
+/backend/src/main/java/com/platera/cognitive/ @Moayed8728 @OmarElnamla
+/backend/src/test/java/com/platera/cognitive/ @Moayed8728 @OmarElnamla
+/docs/modules/cognitive.md @Moayed8728 @OmarElnamla
+# Customer cognitive interfaces belong to Marketplace, not engine implementation.
+/mobile/lib/features/cognitive/ @Oshrjabi @Moayed8728
+/mobile/test/features/cognitive/ @Oshrjabi @Moayed8728
+# Garrah is Merchant owner; his GitHub login/access is pending verification.
+# These verified accounts coordinate review only until his account can be added.
+/backend/src/main/java/com/platera/merchant/ @Moayed8728 @Oshrjabi
+/backend/src/test/java/com/platera/merchant/ @Moayed8728 @Oshrjabi
+/mobile/lib/features/merchant/ @Moayed8728 @Oshrjabi
+/mobile/test/features/merchant/ @Moayed8728 @Oshrjabi
+/docs/modules/merchant.md @Moayed8728 @Oshrjabi
+/mobile/lib/core/routing/ @Oshrjabi @Moayed8728
+/mobile/lib/main.dart @Oshrjabi @Moayed8728
+/mobile/test/widget_test.dart @Oshrjabi @Moayed8728
+/mobile/lib/core/theme/ @Oshrjabi @Moayed8728
+/mobile/lib/core/widgets/ @Oshrjabi @Moayed8728
+/docs/UI_UX_DESIGN_SYSTEM.md @Oshrjabi @Moayed8728
+/docs/BARAKAH_DESIGN_REFERENCE.md @Oshrjabi @Moayed8728
+/mobile/lib/core/session/ @OmarElnamla @Moayed8728
+/mobile/lib/core/network/ @OmarElnamla @Moayed8728
+/mobile/test/support/ @OmarElnamla @Moayed8728
+/backend/src/main/java/com/platera/core/config/SecurityConfiguration.java @OmarElnamla @Moayed8728
+/backend/src/test/java/com/platera/core/config/WebSecurityTestConfiguration.java @OmarElnamla @Moayed8728
+/backend/src/test/java/com/platera/core/health/DevelopmentCorsTest.java @OmarElnamla @Moayed8728
+/backend/pom.xml @Moayed8728 @OmarElnamla
+/backend/.mvn/ @Moayed8728 @OmarElnamla
+/ai-service/pyproject.toml @Moayed8728 @OmarElnamla
+/ai-service/uv.lock @Moayed8728 @OmarElnamla
+/mobile/pubspec.yaml @Moayed8728 @OmarElnamla
+/mobile/pubspec.lock @Moayed8728 @OmarElnamla
+/mobile/android/ @Moayed8728 @OmarElnamla
+/mobile/ios/ @Moayed8728 @OmarElnamla
+/backend/src/main/resources/db/ @Moayed8728 @OmarElnamla
+/docs/DATABASE.md @Moayed8728 @OmarElnamla
+/docs/contracts/ @Moayed8728 @OmarElnamla
+/docs/API_CONTRACTS.md @Moayed8728 @OmarElnamla
+/docs/evaluation/ @Moayed8728 @OmarElnamla
+/.cursor/ @Moayed8728 @OmarElnamla

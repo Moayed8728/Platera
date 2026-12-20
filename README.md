@@ -1,5 +1,7 @@
 # PLATERA
 
+**Adaptive Neuro-Symbolic Cognitive Intelligence for Surplus Food Rescue.** V3 is the team-approved development direction; advanced models and reasoning remain planned. Start with [current status](docs/PROJECT_STATUS.md), [four-member ownership](docs/MODULE_OWNERSHIP.md), [Phase 2 readiness](docs/PHASE_2.md) and [shared UI specification](docs/UI_UX_DESIGN_SYSTEM.md).
+
 PLATERA is a SCSE3103 Cognitive Computing project for planning meals with discounted surplus food in Johor Bahru. It runs a Flutter client, a Spring MVC API, PostgreSQL and an internal FastAPI service. Phase 2 includes identity, customer catalog browsing, cart/order domain foundations, pickup/basket handoff contracts, Merchant catalog reads and authenticated Cognitive snapshot validation. Transactional pickup checkout and advanced meal reasoning remain later work. See the [recovery acceptance record](docs/PHASE_2_RECOVERY.md) for review status and boundaries.
 
 ## Run locally on Windows

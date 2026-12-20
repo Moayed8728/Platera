@@ -1,17 +1,18 @@
 # Project status
 
-Current recovery: the PR #16 post-merge audit found Marketplace FAIL and Phase 2 NOT READY. The corrective branch implements the [recovery scope/contracts](PHASE_2_RECOVERY.md); final verification and independent review control acceptance. The tables below retain foundation-era context and must not be read as current Phase 2 sign-off. Issues #5/#6/#7 remain open.
+As of 20 December 2026. This page supersedes foundation-era status summaries; historical reports retain their original results. Baseline main: `6e696f3f98b48a3c22932cc76e490990ab3741cc`; recovery #17 and cleanup #18 are merged. Baseline [CI](https://github.com/Moayed8728/Platera/actions/runs/50259015108) has all four Foundation jobs passing. Current reconciliation's checks/head/review are recorded separately in [handover](handovers/PHASE2-V3.md).
 
-| Area | State |
+| Area | Observed implementation / state |
 |---|---|
-| Project and AI collaboration | Foundation docs, module ownership, workflows, task definitions and handover available locally |
-| Java, Python and PostgreSQL | Foundation implemented and verified locally with Compose, migration/seed tests and outage recovery |
-| Flutter | Shared Material 3 shell, Dio, Riverpod, GoRouter and secure-storage abstraction. Android debug build and widget checks verified |
-| Contracts | Public and internal health active. Business API, auth semantics and reasoning payloads awaiting owner review |
-| Academic | Course brief and rubric reviewed. A proposal and charter were located. Lecturer approval, feedback, stack alignment and the course-specific AI-use policy remain pending. [Proposal alignment](references/PROPOSAL_ALIGNMENT.md) |
-| GitHub | Public shared repository is `Moayed8728/Platera`. Foundation is on main. [PR #1](https://github.com/Moayed8728/Platera/pull/1) has green checks and is awaiting review. Projects access requires `read:project`. |
-| Core business and evaluation | Module implementation, real cognitive benchmark runs and prototype evidence follow the roadmap |
+| Identity/Administration | Merged Java signup/login/current profile, role checks, merchant registration/approval, listing moderation, audit/overview and Flutter auth/admin screens. Provisioning/rate limiting and order statistics remain unfinished |
+| Merchant | Merged catalog/store/listing/pickup read projections, eligibility and package/price/expiry rules, V2 fixtures. ReservationOperations is a candidate interface, **no production writer** |
+| Marketplace | Merged live browse, exact-price/filter/sort/page, immutable cart/order models and validated non-persistent basket/pickup handoffs. Persisted cart/checkout/orders and inventory transactions remain planned |
+| Cognitive | Merged curated recipe/ingredient/alias/substitution data, Java snapshot assembly and authenticated Python health/validation; Flutter DTO/result widget foundation. No live recommendation engine, trained ANN/DNN/CNN or V3 benchmark results |
+| Flutter shared | Material 3 seed/theme/spacing, basic shared states/card, Dio/Riverpod/GoRouter/session abstraction. V3 design/navigation is proposed; substantial screen redesign not started |
+| Database | V1–V6 merged; V3-feature entities proposed only. No new SQL or version allocation in reconciliation |
+| V3 scope | NLU/neural/CNN/knowledge/search/fuzzy/repair/counterfactual/multi-day/pantry/adaptation/orchestration planned in requirements/architecture/tasks; not implemented by reconciliation |
+| Four owners | Moayed Cognitive/lead; Qaid Marketplace/customer cognitive UI/shared Flutter; Garrah Merchant; Elnamla Administration/security/evaluation support |
+| GitHub | Verified repo Moayed8728/Platera; #2/#3/#4/#6 closed; #5/#7 open. New task links in V3 register. Owner intentionally deferred Garrah’s GitHub addition and chose to leave main protection settings unchanged. Manual independent review/current CI gates remain required |
+| Academic | Project lead confirmed lecturer approval of Flutter/Spring Boot/V3 and permitted AI assistance on 20 December, with no additional restrictions reported. Keep assessed disclosures and official dates. Separate V3 handbook not supplied |
 
-Phase 2 is underway. Moayed is acting Merchant owner alongside Cognitive. See [Phase 2 coordination](PHASE_2.md) for assigned issues and integration prerequisites.
-
-See the [foundation report](FOUNDATION_REPORT.md) for verification evidence and the [backlog](tasks/README.md) for owners and dependencies.
+Phase 2 remains **under reconciliation, not complete**. [Readiness](PHASE_2.md) lists explicit gates for contracts, shared UI, account access, independent review/CI and academic approval. Preserve working code and closed issues; do not restart foundations or treat planned documentation as acceptance evidence.

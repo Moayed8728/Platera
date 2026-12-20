@@ -1,4 +1,6 @@
-# Initial backlog
+# Task index and preserved foundation backlog
+
+Current additions and full task definitions are in [V3 backlog](V3.md). Existing IDs and closed GitHub issues are preserved. MER-001/COG-004/ADM-001 foundations are merged; do not restart their first-task prompts. Use current status/acceptance and the next V3 task. The old rows below retain original task scope; V3 splits supersede their broad implementation sequencing.
 
 Each task ID is a project identifier. See [Phase 2 issue links and assignments](../PHASE_2.md). Shared file or schema changes require a scoped approval. Deliverables include implementation and reproducible evidence for each acceptance criterion.
 
@@ -18,7 +20,7 @@ Each task ID is a project identifier. See [Phase 2 issue links and assignments](
 |---|---|---|---|---|---|
 | COG-001 | Moayed, P0 | Extract budget, servings, exclusions and preferences. `ai-service/app/`, `ai-service/tests/`, cognitive module docs | CORE-001 local foundation | Deterministic parsed fields on annotated prompts, invalid input and ambiguity tests; report missing fields explicitly | Normalisation and conflicting constraints |
 | COG-002 | Moayed, P0 | Recipe representation, reverse discovery, exact/fuzzy matching, substitutions, optimisation and ranking. Cognitive-owned backend/Python/test paths | COG-001, reviewed MER-001 snapshot shape | Compare exact baseline. Enforce quantity, dietary, expiry, availability and budget rules. Deterministic explanation evidence | False matches and unsafe inference |
-| COG-003 | Moayed, P0 | Java recommendations, response verification and Flutter assistant and basket. Cognitive-owned files and coordinated contract | COG-002, ADM-001, MER-001, MKT-002 | IDs and totals revalidated, 503 fallback, no reservation, valid basket handoff in integration test | Stale catalog and dependency loss |
+| COG-003 | Moayed, P0 | Java recommendations and response verification; Omar Qaid implements Flutter assistant/basket interfaces through MKT-004. Cognitive-owned files and coordinated contract | COG-002, ADM-001, MER-001, MKT-002 | IDs and totals revalidated, 503 fallback, no reservation, valid basket handoff in integration test | Stale catalog and dependency loss |
 
 | COG-004 | Moayed, P0 | Phase 2 recipe and ingredient knowledge, private typed snapshots and transport. Cognitive Java, Python, tests and Flutter feature DTOs | CORE-002; MER-001 before applying V3 on shared environments | Deterministic curated fixtures, typed cross-language payloads, invalid request and timeout tests | Snapshot compatibility and migration order |
 
@@ -33,8 +35,8 @@ Each task ID is a project identifier. See [Phase 2 issue links and assignments](
 
 | Task | Owner and priority | Objective and scope | Dependencies | Acceptance and tests | Risk |
 |---|---|---|---|---|---|
-| MER-001 | Moayed Mohamed (acting), P0 | Available-listing query and store projection. Merchant Java, Flutter feature, mirrored tests and module docs | CORE-001 schema, coordinated public and Java snapshot review | Only active, unexpired listings with available packages; UTC/decimal/unit mapping verified using Postgres and fixed time | Expiry boundary and availability races |
-| MER-002 | Moayed Mohamed (acting), P0 | Owned listing edits, capacity, reservation/release/collection and incoming orders. Merchant scope and approved migrations | MER-001, ADM-001, shared order lifecycle review | Ownership and overbooking tests, atomic inventory mutations and one window per reservation | Order-state orchestration and deadlocks |
+| MER-001 | Garrah Thabit, P0 | Available-listing query and store projection. Merchant Java, Flutter feature, mirrored tests and module docs | CORE-001 schema, coordinated public and Java snapshot review | Only active, unexpired listings with available packages; UTC/decimal/unit mapping verified using Postgres and fixed time | Expiry boundary and availability races |
+| MER-002 | Garrah Thabit, P0 | Owned listing edits, capacity, reservation/release/collection and incoming orders. Merchant scope and approved migrations | MER-001, ADM-001, shared order lifecycle review | Ownership and overbooking tests, atomic inventory mutations and one window per reservation | Order-state orchestration and deadlocks |
 
 ## Administration
 
@@ -53,9 +55,9 @@ Each task ID is a project identifier. See [Phase 2 issue links and assignments](
 
 > I am Omar Qaid, marketplace owner. Execute MKT-001 from docs/tasks/README.md. Read AGENTS.md, marketplace docs and candidate catalog contract. Build browse list and detail against a deterministic catalog test double pending MER-001. Keep changes in the Marketplace Java and Flutter features, matching tests and module docs. Cover loading, empty, failure and product/filter states. Use routine task-scoped terminal and Git operations, report actual test results and await review before merging.
 
-**Moayed Mohamed — Merchant**
+**Garrah Thabit — Merchant**
 
-> I am Moayed Mohamed, acting Merchant owner. Execute MER-001 from docs/tasks/README.md. Read AGENTS.md, database, merchant docs and catalog contract. Coordinate catalogue projection fields with Marketplace and Cognitive, then implement an available-listing projection against the seeded schema with expiry, availability, UTC and decimal tests. Limit changes to Merchant Java and Flutter features, tests and module docs. Use routine task-scoped terminal and Git operations, report actual tests and await review before merging.
+> I am Garrah Thabit, active Merchant owner. Execute MER-001 from docs/tasks/README.md. Read AGENTS.md, database, merchant docs and catalog contract. Coordinate catalogue projection fields with Marketplace and Cognitive, then implement an available-listing projection against the seeded schema with expiry, availability, UTC and decimal tests. Limit changes to Merchant Java and Flutter features, tests and module docs. Use routine task-scoped terminal and Git operations, report actual tests and await review before merging.
 
 **Omar Elnamla**
 

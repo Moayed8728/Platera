@@ -1,0 +1,53 @@
+{
+  "manual": {
+    "ingredientId": "30000000-0000-4000-8000-000000000001",
+    "quantity": "300.000",
+    "unit": "G",
+    "source": "MANUAL",
+    "confirmed": true,
+    "expiresAt": null
+  },
+  "camera": {
+    "ingredientId": "30000000-0000-4000-8000-000000000002",
+    "quantity": "200",
+    "unit": "G",
+    "source": "CAMERA_CONFIRMED",
+    "confirmed": true,
+    "recognitionId": "90000000-0000-4000-8000-000000000001"
+  },
+  "entry": {
+    "id": "80000000-0000-4000-8000-000000000001",
+    "version": 4,
+    "ingredientId": "30000000-0000-4000-8000-000000000001",
+    "quantity": "300.000",
+    "unit": "G",
+    "source": "MANUAL",
+    "confirmed": true,
+    "expiresAt": null,
+    "updatedAt": "2027-01-10T00:00:00Z"
+  },
+  "correction": {
+    "expectedVersion": 4,
+    "ingredientId": "30000000-0000-4000-8000-000000000001",
+    "quantity": "275.500",
+    "unit": "G",
+    "source": "MANUAL",
+    "confirmed": true
+  },
+  "consumption": {"expectedVersion": 4, "quantity": "50.000", "confirmed": true},
+  "receipt": {
+    "eventId": "a0000000-0000-4000-8000-000000000001",
+    "entryId": "80000000-0000-4000-8000-000000000001",
+    "version": 5,
+    "remainingQuantity": "250.000",
+    "exhausted": false
+  },
+  "exhaustedReceipt": {
+    "eventId": "a0000000-0000-4000-8000-000000000002",
+    "entryId": "80000000-0000-4000-8000-000000000001",
+    "version": 6,
+    "remainingQuantity": "0.000",
+    "exhausted": true
+  },
+  "emptyPage": {"items": [], "page": 0, "size": 20, "total": 0}
+}

@@ -1,6 +1,6 @@
 # Shared Flutter design system and navigation specification
 
-Status: **Phase 2 proposed specification; approval and component implementation are gates before parallel screen redesign**. Owner: Omar Qaid. Moayed reviews cognitive integration; Garrah and Elnamla review operational reuse; Elnamla approves role/session behavior. [Reference audit](BARAKAH_DESIGN_REFERENCE.md) separates observed Barakah patterns from this original PLATERA design. No feature screen or working router is rewritten in reconciliation.
+Status: **Phase 2 planning baseline accepted on 20 December 2026 through the project owner’s report of completed team review.** UI-002 shared component implementation remains the gate before parallel screen redesign; this is not a claim that those components/screens are finished. Owner: Omar Qaid. Moayed reviews cognitive integration; Garrah and Elnamla review operational reuse; Elnamla approves role/session behavior. [Reference audit](BARAKAH_DESIGN_REFERENCE.md) separates observed Barakah patterns from this original PLATERA design. No feature screen or working router is rewritten in reconciliation.
 
 ## Existing foundation and proposed tokens
 
@@ -80,4 +80,4 @@ Back returns to the parent within the same role; switching tabs should preserve 
 
 ## Approval and implementation order
 
-UI-001 reference audit/full navigation and tokens reviewed by all affected owners → UI-002 shared foundations/gallery and route registration conventions → small owner-specific screen PRs (MKT-003/MER-003/ADM-003) → COG-003/MKT-004 live integration. No parallel shared-infrastructure rewrite. Missing Barakah references block claims of reference fidelity, not independent backend/model work. All new route paths/component APIs above remain proposed until UI-001 approval is recorded in GitHub. UI-002 must merge before substantial screen redesign begins.
+UI-001 reference audit/full navigation and tokens reviewed by all affected owners → UI-002 shared foundations/gallery and route registration conventions → small owner-specific screen PRs (MKT-003/MER-003/ADM-003) → COG-003/MKT-004 live integration. No parallel shared-infrastructure rewrite. Missing Barakah references block claims of reference fidelity, not independent backend/model work. UI-001 planning approval is recorded by the project lead in the Phase 2 acceptance; new route registrations/component implementations still require the reviewed UI-002 PR and role/session regressions. UI-002 must merge before substantial screen redesign begins.

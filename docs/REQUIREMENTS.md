@@ -1,6 +1,6 @@
 # Requirements and academic traceability
 
-The [course brief](references/README.md) governs academic claims. [prompt.md](../prompt.md) gives the team's technical direction. A local proposal and charter were found in `ERROR-503.docx`. Lecturer approval, feedback and the course-specific AI-use policy remain unverified. See [proposal alignment](references/PROPOSAL_ALIGNMENT.md).
+The [course brief](references/README.md) governs academic claims. [prompt.md](../prompt.md) gives the team's technical direction. A local proposal and charter were found in `ERROR-503.docx`. On 20 December 2026 Moayed confirmed lecturer approval of the Flutter/Spring Boot/V3 scope and permitted AI assistance, with no additional restrictions reported. This approval status is recorded from the responsible project lead; original correspondence is not published here. Preserve assessed AI-use disclosures and verify any later lecturer direction. See [proposal alignment](references/PROPOSAL_ALIGNMENT.md).
 
 | ID | Confirmed course requirement | Evidence and planned tasks |
 |---|---|---|
@@ -17,14 +17,14 @@ The [course brief](references/README.md) governs academic claims. [prompt.md](..
 
 **Assumptions.** MYR only, synthetic development data, deterministic baselines retained alongside planned neural methods, one storefront per basket and no live commerce dependencies. The course brief allows a mobile UI. The proposal specifies a responsive Vue/Tailwind interface and Laravel backend. Confirm the Flutter/Spring Boot direction and Chrome demonstration with Dr. Sim.
 
-**Pending.** Verify proposal/charter approval and permitted AI use/disclosure, obtain owner review of remaining draft and V3 contracts, review production provisioning and future onboarding/moderation changes beyond the merged Administration foundation, verify evaluation targets and establish deployment/release decisions.
+**Pending.** Retain the confirmed scope/AI-use approval and required disclosures, obtain owner review of remaining draft and V3 contracts, review production provisioning and future onboarding/moderation changes beyond the merged Administration foundation, verify evaluation targets and establish deployment/release decisions.
 
 **Excluded from initial MVP.** Live payments, delivery, real merchant onboarding, supermarket integrations, mandatory paid AI/cloud services, blockchain and Kubernetes.
 
 
 ## V3 team-approved requirements — 20 December 2026
 
-**PLATERA — Adaptive Neuro-Symbolic Cognitive Intelligence for Surplus Food Rescue.** The project lead's supplied Phase 2/V3 brief is the current team direction. It strengthens the marketplace rather than replacing any existing feature. All items below are planned requirements, not claims of implementation, lecturer approval or research novelty. The separately mentioned Team Development Handbook V3.0 was not supplied/found; reconcile it when available. The [architecture](ARCHITECTURE.md), [AI specification](AI_ARCHITECTURE_V3.md), [evaluation](EVALUATION_PLAN.md), [design system](UI_UX_DESIGN_SYSTEM.md) and [task index](tasks/README.md) operationalize this scope. Historical prompt.md is background where consistent with these current requirements.
+**PLATERA — Adaptive Neuro-Symbolic Cognitive Intelligence for Surplus Food Rescue.** The project lead's supplied Phase 2/V3 brief is the current team direction. It strengthens the marketplace rather than replacing any existing feature. All items below are planned requirements, not claims of implementation or research novelty. Lecturer approval and permitted AI use were confirmed by the project lead on 20 December; no independent transcript of lecturer correspondence is claimed. The separately mentioned Team Development Handbook V3.0 was not supplied/found; reconcile it when available. The [architecture](ARCHITECTURE.md), [AI specification](AI_ARCHITECTURE_V3.md), [evaluation](EVALUATION_PLAN.md), [design system](UI_UX_DESIGN_SYSTEM.md) and [task index](tasks/README.md) operationalize this scope. Historical prompt.md is background where consistent with these current requirements.
 
 | ID | Required V3 behavior | Implementation owner / customer interface |
 |---|---|---|
@@ -55,4 +55,4 @@ The [course brief](references/README.md) governs academic claims. [prompt.md](..
 | 6 Deep Learning | Multilayer ReLU MLP and symbolic validation ablation | Validation/test performance and leakage controls |
 | 7 Convolutional Neural Networks | Conv/pooling image classifier, preprocessing/augmentation, unknown threshold | Confusion matrix, macro-F1, rejection and latency |
 
-These are planned demonstrations of course topics. Obtain written lecturer scope/stack/AI-policy confirmation; do not replace official dates or claim completed academic achievements from planning documents.
+These are planned demonstrations of course topics. Scope/stack/AI-use approval is confirmed by the project lead; retain disclosure and contribution evidence and record any later lecturer restrictions. Do not replace official dates or claim completed academic achievements from planning documents.

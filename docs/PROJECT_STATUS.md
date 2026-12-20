@@ -12,7 +12,7 @@ As of 20 December 2026. This page supersedes foundation-era status summaries; hi
 | Database | V1–V6 merged; V3-feature entities proposed only. No new SQL or version allocation in reconciliation |
 | V3 scope | NLU/neural/CNN/knowledge/search/fuzzy/repair/counterfactual/multi-day/pantry/adaptation/orchestration planned in requirements/architecture/tasks; not implemented by reconciliation |
 | Four owners | Moayed Cognitive/lead; Qaid Marketplace/customer cognitive UI/shared Flutter; Garrah Merchant; Elnamla Administration/security/evaluation support |
-| GitHub | Verified repo Moayed8728/Platera; #2/#3/#4/#6 closed; #5/#7 open. New task links in V3 register. Garrah login/access unverified. Main protection absent/rulesets empty at audit |
-| Academic | Official brief reviewed earlier; proposal stack differs. Lecturer approval of stack/V3, AI-use permission/disclosure and final deadlines require written confirmation; V3 handbook missing |
+| GitHub | Verified repo Moayed8728/Platera; #2/#3/#4/#6 closed; #5/#7 open. New task links in V3 register. Owner intentionally deferred Garrah’s GitHub addition and chose to leave main protection settings unchanged. Manual independent review/current CI gates remain required |
+| Academic | Project lead confirmed lecturer approval of Flutter/Spring Boot/V3 and permitted AI assistance on 20 December, with no additional restrictions reported. Keep assessed disclosures and official dates. Separate V3 handbook not supplied |
 
 Phase 2 remains **under reconciliation, not complete**. [Readiness](PHASE_2.md) lists explicit gates for contracts, shared UI, account access, independent review/CI and academic approval. Preserve working code and closed issues; do not restart foundations or treat planned documentation as acceptance evidence.

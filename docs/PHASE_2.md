@@ -50,15 +50,17 @@ Moayed sequences contracts/fixtures first, migration reservations/SQL in numeric
 
 | Gate | Status and required next evidence |
 |---|---|
-| Four-member scope and ownership | Restored in repository; Garrah's verified GitHub account/access still missing. New MER issues remain unassigned with Garrah named in body |
+| Four-member scope and ownership | Restored. Owner explicitly deferred Garrah’s GitHub addition on 20 December because he may work locally on this laptop; #35/#38 stay unassigned with Garrah named. Account setup is not a Phase 2 blocker |
 | Merged Phase 2 recovery | Code/CI merged and passing on baseline; #5/#7 final acceptance remains open |
 | V3 requirements/AI/evaluation architecture | Documented planning; independent human review of this PR pending; no model training/results claimed |
 | Shared UI and navigation | Single proposed specification and coordinator established; UI-001 owner approval and UI-002 component/gallery implementation pending. Parallel screen redesign **blocked** |
 | Barakah fidelity evidence | Official home marketing preview inspected; full auth/checkout/pickup/profile/navigation runtime references missing |
 | Contract/schema approval | V3 operation/entity proposals recorded; CORE-004 producer/consumer/privacy approval and numeric migration allocation pending. Live V3 consumers **blocked** |
 | Test doubles and merge ordering | Existing doubles documented; new V3 fixtures need approved contracts before use |
-| Independent review and CI enforcement | Main protection API returns unprotected; rulesets empty. Owner must authorize/configure enforcement separately. Manual gates mandatory in meantime |
-| Academic scope/AI permission | Written lecturer approval of revised stack/V3 and permitted AI-use policy/disclosure outstanding; separate handbook not supplied |
+| Independent review and CI enforcement | Main protection absent/rulesets empty. On 20 December the owner explicitly chose to leave settings unchanged. Automated enforcement is deferred; independent review, four current-head checks and an up-to-date branch remain mandatory manual merge gates |
+| Academic scope/AI permission | Project lead confirmed lecturer approval of Flutter/Spring Boot/V3 and permitted AI assistance on 20 December; no additional restrictions reported. Keep assessed disclosures. Separate handbook not supplied/not claimed reviewed |
 | Final reconciliation acceptance | PR independent review and exact-head CI pending until verified; no automatic Phase 2 completion or Phase 3 implementation |
+
+UI-002 is a **Phase 3 implementation task**, not an additional Phase 2 completion requirement. Phase 2 reviews the existing Flutter foundation and obtains UI-001 specification approval; UI-002 merge gates subsequent parallel screen redesign. No future migration needs a version until a reviewed schema task is ready to reserve one.
 
 Assessment: **conditionally ready for four-owner independent backend/model/unit work after task/contract approvals; not ready for unrestricted parallel screen redesign or live V3 integration. Phase 2 is not declared complete.** This assignment stops at reconciliation. Each owner starts next from the [V3 task register](tasks/V3.md), not from private conversation.

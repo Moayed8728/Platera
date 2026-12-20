@@ -1,6 +1,6 @@
 # Working on PLATERA
 
-PLATERA V3 is **Adaptive Neuro-Symbolic Cognitive Intelligence for Surplus Food Rescue**. Team-approved scope is in [requirements](docs/REQUIREMENTS.md); lecturer approval and the AI-use policy remain unverified. Historical prompts/reports do not override current requirements, ownership and contracts.
+PLATERA V3 is **Adaptive Neuro-Symbolic Cognitive Intelligence for Surplus Food Rescue**. Current scope is in [requirements](docs/REQUIREMENTS.md). On 20 December 2026 the project lead confirmed lecturer approval of Flutter/Spring Boot/V3 and permitted AI assistance, with no additional restrictions reported. Keep the required human review, contribution evidence and assessed AI-use disclosures. Historical prompts/reports do not override current requirements, ownership and contracts.
 
 Read [README](README.md), [requirements](docs/REQUIREMENTS.md), [architecture](docs/ARCHITECTURE.md), [ownership](docs/MODULE_OWNERSHIP.md), the assigned module page and applicable [contracts](docs/API_CONTRACTS.md). Review [project status](docs/PROJECT_STATUS.md), the task, dependencies, tests and current Git branch/diff. Verify the repository and task identity before authenticated operations. Use [local task definitions](docs/tasks/README.md) until their GitHub issues exist.
 

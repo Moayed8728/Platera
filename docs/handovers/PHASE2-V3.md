@@ -77,3 +77,14 @@ The calendar is tight for four owners, especially labelled image data, models an
 | Omar Elnamla | Lead [EVAL-002 #40](https://github.com/Moayed8728/Platera/issues/40) independent labels/splits/baselines with Moayed; review CORE-004 privacy/session/security and UI navigation; continue ADM-003 #39 without duplicating completed admin features |
 
 AI-use disclosure: OpenAI Codex inspected the repository/references, drafted coordination/architecture/evaluation/UI/task documentation, reconciled GitHub backlog and ran the listed checks under Moayed's authorization. Moayed and affected human owners must independently review correctness and disclose permitted assistance in assessed materials under the instructor's policy. AI tools receive no Git authorship or co-author credit.
+
+
+## Owner decisions recorded after reconciliation delivery — 20 December 2026
+
+Moayed confirmed lecturer approval of the Flutter/Spring Boot/V3 scope and permitted AI assistance, with no additional restrictions reported. This is responsible-project-lead confirmation, not an invented quotation or independent review of original correspondence. Preserve course disclosures, human contribution evidence and any later lecturer direction. Earlier unverified statements above describe the initial audit; current status is now updated.
+
+The owner explicitly deferred adding Garrah to GitHub because he may work on this laptop. Garrah remains full Merchant owner; #35/#38 stay intentionally unassigned. Local work uses his task branch/worktree and responsible-human authorship/contribution record. No invitation, permission change, guessed account or substitute ownership is needed. GitHub setup is no longer a Phase 2 gate; verify an account only if one is later added.
+
+UI-002 component implementation belongs to Phase 3. Phase 2 requires reviewed foundations and an agreed UI-001 specification, not completion of that later implementation. The separate missing handbook remains an evidence gap; no claim is made to have reviewed it. Independent PR/affected-owner review, CORE-004/UI-001 approval and #5/#7 acceptance remain open. Main protection changes and any merge still need the owner’s specific approval under AGENTS.md. Runtime services were left running.
+
+The owner reviewed the concrete main-protection proposal and explicitly chose **leave settings unchanged for now**. No protection/ruleset/permission change was made. This is an accepted deferral, not pending authorization to apply the rule. Independent review, current four-job CI and latest-main synchronization still gate merges manually. Do not apply the saved proposal later without a new explicit instruction. No merge has been authorized by this decision.

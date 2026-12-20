@@ -1,0 +1,209 @@
+openapi: 3.1.0
+info:
+  title: PLATERA proposed persistent pantry API
+  version: 0.1.0-draft
+  description: >-
+    CORE-004 review candidate only. No endpoint, table or permission is enabled.
+    Java derives household ownership from the verified customer identity.
+    Python receives confirmed snapshots only and never persists pantry data.
+security:
+  - Bearer: []
+paths:
+  /api/v1/pantry:
+    get:
+      operationId: listOwnPantry
+      x-required-role: CUSTOMER
+      parameters:
+        - $ref: './business-draft.openapi.yaml#/components/parameters/Page'
+        - $ref: './business-draft.openapi.yaml#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: Own entries, sorted by ingredient ID then entry ID; empty is valid.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/PantryPage'}
+        '400': {$ref: '#/components/responses/Problem'}
+        '401': {$ref: '#/components/responses/Problem'}
+        '403': {$ref: '#/components/responses/Problem'}
+        '503': {$ref: '#/components/responses/Problem'}
+    post:
+      operationId: addConfirmedPantryEntry
+      x-required-role: CUSTOMER
+      parameters:
+        - $ref: './business-draft.openapi.yaml#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/PantryEntryInput'}
+      responses:
+        '201':
+          description: Confirmed entry created; identical key/payload retries replay this result.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/PantryEntry'}
+        '400': {$ref: '#/components/responses/Problem'}
+        '401': {$ref: '#/components/responses/Problem'}
+        '403': {$ref: '#/components/responses/Problem'}
+        '409': {$ref: '#/components/responses/Problem'}
+        '503': {$ref: '#/components/responses/Problem'}
+  /api/v1/pantry/{entryId}:
+    parameters:
+      - name: entryId
+        in: path
+        required: true
+        schema: {$ref: './business-draft.openapi.yaml#/components/schemas/Id'}
+    patch:
+      operationId: correctOwnPantryEntry
+      x-required-role: CUSTOMER
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/PantryCorrection'}
+      responses:
+        '200':
+          description: Fully reconfirmed identity/amount/source; version increments once.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/PantryEntry'}
+        '400': {$ref: '#/components/responses/Problem'}
+        '401': {$ref: '#/components/responses/Problem'}
+        '403': {$ref: '#/components/responses/Problem'}
+        '404': {$ref: '#/components/responses/Problem'}
+        '409': {$ref: '#/components/responses/Problem'}
+        '503': {$ref: '#/components/responses/Problem'}
+    delete:
+      operationId: removeOwnPantryEntry
+      x-required-role: CUSTOMER
+      parameters:
+        - name: expectedVersion
+          in: query
+          required: true
+          schema: {type: integer, minimum: 1}
+      responses:
+        '204': {description: Entry removed. No response body.}
+        '400': {$ref: '#/components/responses/Problem'}
+        '401': {$ref: '#/components/responses/Problem'}
+        '403': {$ref: '#/components/responses/Problem'}
+        '404': {$ref: '#/components/responses/Problem'}
+        '409': {$ref: '#/components/responses/Problem'}
+        '503': {$ref: '#/components/responses/Problem'}
+  /api/v1/pantry/{entryId}/consumptions:
+    post:
+      operationId: confirmOwnPantryConsumption
+      x-required-role: CUSTOMER
+      parameters:
+        - name: entryId
+          in: path
+          required: true
+          schema: {$ref: './business-draft.openapi.yaml#/components/schemas/Id'}
+        - $ref: './business-draft.openapi.yaml#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/PantryConsumption'}
+      responses:
+        '200':
+          description: Atomic confirmed deduction; identical key/payload retries replay receipt.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/PantryConsumptionReceipt'}
+        '400': {$ref: '#/components/responses/Problem'}
+        '401': {$ref: '#/components/responses/Problem'}
+        '403': {$ref: '#/components/responses/Problem'}
+        '404': {$ref: '#/components/responses/Problem'}
+        '409': {$ref: '#/components/responses/Problem'}
+        '503': {$ref: '#/components/responses/Problem'}
+components:
+  securitySchemes:
+    Bearer: {type: http, scheme: bearer, bearerFormat: JWT}
+  responses:
+    Problem:
+      $ref: './business-draft.openapi.yaml#/components/responses/Problem'
+  schemas:
+    PositiveQuantity:
+      allOf:
+        - $ref: './business-draft.openapi.yaml#/components/schemas/Quantity'
+        - not: {pattern: '^0(\.0{1,3})?$'}
+    PantryEntryInput:
+      type: object
+      required: [ingredientId, quantity, unit, source, confirmed]
+      allOf:
+        - $ref: '#/components/schemas/PantryOpenFields'
+      unevaluatedProperties: false
+    PantryCorrection:
+      description: Complete reconfirmation, not a partial merge patch. Omitted expiry becomes unknown.
+      type: object
+      required: [ingredientId, quantity, unit, source, confirmed, expectedVersion]
+      allOf:
+        - $ref: '#/components/schemas/PantryOpenFields'
+      properties:
+        expectedVersion: {type: integer, minimum: 1}
+      unevaluatedProperties: false
+    PantryOpenFields:
+      description: Input property semantics reused without closing extension properties.
+      type: object
+      properties:
+        ingredientId: {$ref: './business-draft.openapi.yaml#/components/schemas/Id'}
+        quantity: {$ref: '#/components/schemas/PositiveQuantity'}
+        unit: {$ref: './business-draft.openapi.yaml#/components/schemas/Unit'}
+        expiresAt:
+          anyOf:
+            - {$ref: './business-draft.openapi.yaml#/components/schemas/Timestamp'}
+            - {type: 'null'}
+        source: {type: string, enum: [MANUAL, CAMERA_CONFIRMED]}
+        confirmed: {type: boolean, const: true}
+        recognitionId: {$ref: './business-draft.openapi.yaml#/components/schemas/Id'}
+      allOf:
+        - if:
+            properties: {source: {const: CAMERA_CONFIRMED}}
+            required: [source]
+          then: {required: [recognitionId]}
+          else: {not: {required: [recognitionId]}}
+    PantryEntry:
+      type: object
+      required: [id, version, ingredientId, quantity, unit, source, confirmed, updatedAt]
+      allOf:
+        - $ref: '#/components/schemas/PantryOpenFields'
+      properties:
+        id: {$ref: './business-draft.openapi.yaml#/components/schemas/Id'}
+        version: {type: integer, minimum: 1}
+        updatedAt: {$ref: './business-draft.openapi.yaml#/components/schemas/Timestamp'}
+      unevaluatedProperties: false
+    PantryPage:
+      type: object
+      additionalProperties: false
+      required: [items, page, size, total]
+      properties:
+        items: {type: array, maxItems: 100, items: {$ref: '#/components/schemas/PantryEntry'}}
+        page: {type: integer, minimum: 0}
+        size: {type: integer, minimum: 1, maximum: 100}
+        total: {type: integer, minimum: 0}
+    PantryConsumption:
+      type: object
+      additionalProperties: false
+      required: [expectedVersion, quantity, confirmed]
+      properties:
+        expectedVersion: {type: integer, minimum: 1}
+        quantity: {$ref: '#/components/schemas/PositiveQuantity'}
+        confirmed: {type: boolean, const: true}
+    PantryConsumptionReceipt:
+      type: object
+      additionalProperties: false
+      required: [eventId, entryId, version, remainingQuantity, exhausted]
+      properties:
+        eventId: {$ref: './business-draft.openapi.yaml#/components/schemas/Id'}
+        entryId: {$ref: './business-draft.openapi.yaml#/components/schemas/Id'}
+        version: {type: integer, minimum: 2}
+        remainingQuantity: {$ref: './business-draft.openapi.yaml#/components/schemas/Quantity'}
+        exhausted: {type: boolean}
+      allOf:
+        - if:
+            properties: {exhausted: {const: true}}
+            required: [exhausted]
+          then:
+            properties: {remainingQuantity: {pattern: '^0(\.0{1,3})?$'}}
+          else:
+            properties: {remainingQuantity: {$ref: '#/components/schemas/PositiveQuantity'}}

@@ -63,3 +63,21 @@ Run the complete Java suite, including MarketplaceFoundationsTest, MerchantMarke
 Flutter tests explicitly inject catalog fixtures and synthetic token/profile services. Normal debug builds use live Java; optional preview uses `--dart-define=PLATERA_MARKETPLACE_FIXTURES=true` and is forbidden outside debug. Never use fixtures as silent fallback from live failures.
 
 After Compose normal/outage/recovery smoke, run `uv --directory ai-service run --locked python ../scripts/validate_browse_contract.py --origin http://127.0.0.1:<isolated-port>` from the root. It validates actual browse/error responses against OpenAPI and checks real dev login/profile, denied writes/admin access and allowed/rejected CORS origins. It must target a disposable dev-profile stack with synthetic accounts; no development database reset is required.
+
+
+## Approved test doubles for parallel work
+
+| Boundary | Approved existing double/fixture | Owner and limits |
+|---|---|---|
+| Flutter customer catalog | `SyntheticMarketplaceRepository` in `features/marketplace/data/marketplace_repository.dart`; injected providers and repository/widget tests | Qaid. Explicit test injection or debug-only flag; live Dio remains default. Exercise loading/empty/error/paging/filter/price states; never silently replace live failures |
+| Flutter session/identity | `mobile/test/support/fakes.dart` plus existing auth test fakes | Elnamla. Synthetic token/profile storage and transport only; no alternate production login/security/session implementation |
+| Java catalog/pickup | Mockito `CatalogReadPort`/`PickupReadPort` in module unit tests; production `MerchantMarketplaceAdapter` reused in integration tests | Qaid consumes, Garrah owns facts. Fixed clock and synthetic IDs; double cannot prove stock transactions |
+| Cognitive snapshot | `ai-service/tests/fixtures/phase2_snapshot.json` and annotated `phase2_development_cases.json` | Moayed. Development/schema fixtures only, not held-out benchmark outcomes |
+| Recommendation basket | `docs/contracts/fixtures/basket-candidate.json` with Java/Flutter/Python contract checks | Moayed coordinator, Qaid/Garrah consumers. Internal read-only handoff; no writer or checkout guarantee |
+| Python failure transport | Existing health/snapshot HTTP mocks in Java client tests; real authenticated service in integration suites | Moayed. Cover timeout, bad receipt, invalid schema and unavailable responses |
+| Reservation writer (not implemented) | Candidate `ReservationOperations` mocked only in module tests after agreed lifecycle; no production bean/test controller posing as a writer | Garrah producer, Qaid consumer. Real atomicity/idempotency/concurrency requires MER-002 PostgreSQL tests |
+| New V3 plans/camera/feedback | Proposed versioned synthetic success/unknown/clarification/infeasible/stale/error fixtures approved in CORE-004 before use | Moayed + Qaid + Elnamla. Explicit provider injection in tests/gallery only; no unreviewed new live API or duplicate service |
+
+Extend an existing fixture/double at its approved boundary, with coordinator review, instead of copying it into each module. Match checked-in schema and semantic invariants, including error/status values and exact money/units. Keep fixtures original and synthetic. Test doubles enable independent development; provider/consumer contract checks and real integration are still merge gates. Never use mock results as model accuracy or live inventory evidence.
+
+After any merge conflict, rerun the affected behavior suites and every shared route/session/contract/PostgreSQL integration path touched by the resolution. Record changed files, preserved behaviors, reviewers and actual regression outcomes. All four Foundation jobs remain mandatory on the final synchronized PR head.

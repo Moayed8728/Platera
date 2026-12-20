@@ -46,7 +46,7 @@ In Flutter, Create account has an "I want to buy" / "I run a store" choice, and 
 
 **Admin app.** Admins land on a workspace with four tabs: Overview (counts), Stores (waiting/approved/rejected, approve or reject with a reason), Listings (all/visible/hidden, hide or show with a reason) and Activity (the audit log). Every decision asks for a reason; conflicts such as another admin deciding first are shown as messages.
 
-**Statistics.** The contract's `/api/v1/admin/statistics` reports orders. Orders do not exist yet (MKT-002, INT-001), so it is not implemented; the overview covers accounts and listings until then.
+**Statistics.** The contract's `/api/v1/admin/statistics` reports orders. Persisted orders do not exist yet (MKT-002, INT-001), so it is not implemented; the overview covers accounts and listings until then. Marketplace already has non-persistent order domain foundations.
 
 ## Using identity from another module
 
@@ -72,3 +72,7 @@ Shared session changes in `mobile/lib/core/`:
 - Linking an approved merchant to the stores they own (the merchant endpoints must still check store ownership).
 - Admin account provisioning process: none exists yet outside the `dev` demo accounts.
 - Sign-in rate limiting or lockout is not implemented.
+
+## V3 delivery boundary
+
+Elnamla also owns independent dataset labelling, logistic/simple image baseline experiment support, CNN held-out evaluation and responsible-AI/privacy verification under Moayed’s common protocol. Share experiment scripts/results through scoped tasks; do not build a second cognitive engine. New pantry/feedback/image APIs require user-isolation, consent/reset and image-retention review. Shared UI consumes Qaid’s design system; Elnamla retains session/security ownership.

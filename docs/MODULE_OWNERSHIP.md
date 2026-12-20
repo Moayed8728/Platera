@@ -1,13 +1,35 @@
-# Module ownership
+# Module and shared-file ownership
 
-| Module | Owner | Primary Java and Flutter scope | Other scope |
+Effective 20 December 2026: four active developers. Garrah Thabit resumes full Merchant ownership. Previous acting-owner arrangements are historical. Names assign human accountability; agents follow their developer's task scope.
+
+| Module | Designated owner | Implementation scope | Required coordination |
 |---|---|---|---|
-| Cognitive (COG) | Moayed Mohamed | `com/platera/cognitive`, `mobile/lib/features/cognitive` | `ai-service/`, recipe knowledge, recommendation history, tests, [module](modules/cognitive.md) |
-| Marketplace (MKT) | Omar Qaid | `com/platera/marketplace`, `mobile/lib/features/marketplace` | Cart, order and customer pickup orchestration, tests, [module](modules/marketplace.md) |
-| Merchant (MER) | Moayed Mohamed (acting); Garrah Thabit (original) | `com/platera/merchant`, `mobile/lib/features/merchant` | Stores, listings, products, inventory and slots, tests, [module](modules/merchant.md) |
-| Administration (ADM) | Omar Elnamla | `com/platera/administration`, `mobile/lib/features/administration` | Users, credentials, roles, approval, moderation, reporting, tests, [module](modules/administration.md) |
-| Core and integration | Moayed Mohamed; affected owners review | `com/platera/core`, `mobile/lib/core` | Root config, dependencies, migrations, contracts, workflows, schema conventions and shared verification |
+| Cognitive (COG) | Moayed Mohamed | `ai-service/`; Java `cognitive/`; knowledge, custom ANN/DNN/CNN, inference, search, fuzzy ranking, orchestration, AI contracts and evaluation methodology; `docs/modules/cognitive.md` | Garrah validates catalog semantics; Omar Qaid consumes results; Elnamla reviews privacy and independent evaluation |
+| Marketplace (MKT) | Omar Qaid | Java `marketplace/`; Flutter `features/marketplace/` **and `features/cognitive/`**; customer browsing, request/camera/pantry/planning/repair/feedback screens, cart, checkout and orders; `docs/modules/marketplace.md` | Moayed owns algorithms and Java cognitive APIs; Garrah owns stock; Elnamla owns identity |
+| Merchant (MER) | Garrah Thabit | Java `merchant/`; Flutter `features/merchant/`; stores/products/listings, discounts, package/expiry metadata, reservation/release/collection, pickup capacity and fulfillment; `docs/modules/merchant.md` | Marketplace owns orders; ADM owns approval/moderation; COG reviews ingredient mapping |
+| Administration (ADM) | Omar Elnamla | Java `administration/`; Flutter `features/administration/`; authentication, approval, moderation, audit, analytics, independent labels, baseline experiments and CNN evaluation support; `docs/modules/administration.md` | Moayed coordinates evaluation protocol; no duplicate cognitive inference service |
 
-Moayed may develop both Merchant and Cognitive on separate task branches. Garrah remains an academic team member. Marketplace and Administration ownership are unchanged. See [Phase 2 coordination](PHASE_2.md).
+Java paths are under `backend/src/main/java/com/platera/`; tests mirror packages under `backend/src/test/java/com/platera/`. Flutter tests mirror features under `mobile/test/features/`. Owners own corresponding tests and module docs. Existing cognitive Flutter DTOs/views are reused under Omar Qaid's UI ownership, with Moayed reviewing contract semantics. No second assistant frontend.
 
-Java paths are under `backend/src/main/java` and tests mirror packages under `backend/src/test/java`. Flutter tests mirror `mobile/lib` under `mobile/test`. A module owns its endpoints and documentation. Migrations, routing, shared dependencies and API changes are coordinated with the lead. Merchant owns stock even when Marketplace requests a reservation. Marketplace owns the order even when Merchant fulfills it. Administration consumes existing reporting interfaces. See the [backlog](tasks/README.md) for narrower issue scope.
+## One owner per shared area
+
+| Exact paths / area | Single coordinating owner | Required affected reviewers |
+|---|---|---|
+| `mobile/lib/core/routing/`, `mobile/lib/main.dart`, `mobile/test/widget_test.dart` | Omar Qaid | Elnamla for role/session redirects; Moayed for integration; destination feature owner |
+| `mobile/lib/core/theme/`, `mobile/lib/core/widgets/`, shared UI assets, `docs/UI_UX_DESIGN_SYSTEM.md`, `docs/BARAKAH_DESIGN_REFERENCE.md` | Omar Qaid | Merchant/Admin for operational reuse; Moayed for cognitive entry points |
+| `mobile/lib/core/session/`, `mobile/lib/core/network/`, `mobile/test/support/fakes.dart`; Java `core/config/SecurityConfiguration.java`, shared security test configuration and CORS tests | Omar Elnamla | Qaid for navigation/client effects; Moayed for trust boundaries |
+| Remaining `core/`, Java `integration/` and integration tests, Compose, Dockerfiles, scripts, CI and `.github/` | Moayed Mohamed | Every affected owner; Elnamla for security |
+| Dependency manifests/locks and toolchains: `backend/pom.xml`, `backend/.mvn/`, `ai-service/pyproject.toml`, `ai-service/uv.lock`, `mobile/pubspec.*`, Android/iOS build files | Moayed Mohamed | Relevant module/language owner; Qaid for Flutter dependencies |
+| `backend/src/main/resources/db/migration/`, `db/dev/`, `docs/DATABASE.md` | Moayed Mohamed, migration allocator | Table/domain owner and FK/transaction consumers |
+| `docs/contracts/`, `docs/API_CONTRACTS.md`, shared Java/Python/Dart DTO semantics, `docs/evaluation/` fixture formats | Moayed Mohamed, contract coordinator | Producers and consumers; Elnamla for auth/privacy; independent reviewer when Moayed authors |
+| Root guidance, requirements, architecture, roadmap, status, task index, academic alignment | Moayed Mohamed | All affected owners; module pages remain module-owned |
+
+Ownership means one coordinator serializes changes, not that others can never contribute. Before another developer edits a shared file, the issue must name exact files, temporary implementer, reviewers, dependent PRs and merge order. No blanket transfer. Reuse or wait for an existing shared PR rather than implementing it again. Features consume shared components without forking the infrastructure.
+
+The most specific row applies: security/session overrides generic core; dependency/migration rules override module directories. Unlisted shared files belong to Moayed until explicitly assigned. Cross-module edits need destination owner and lead agreement recorded before work.
+
+## GitHub identity and review
+
+Verified on 20 December: `Moayed8728` = Moayed, `Oshrjabi` = Omar Qaid (issue profile), `OmarElnamla` = Omar Elnamla. The collaborators/assignees API has no verified Garrah account. Record **Garrah Thabit** as Merchant owner; leave new Merchant issues unassigned until his login/access is verified. Do not guess or assign Moayed as substitute. Preserve closed issues' historical assignees and human contribution records.
+
+CODEOWNERS uses verified accounts only and names alternate reviewers so the coordinator's own PR can receive independent code-owner review. These are review permissions, not multiple implementation coordinators. Merchant paths temporarily request Moayed and affected reviewers without transferring Garrah's ownership. GitHub can accept one eligible code-owner approval rather than all names on a line: explicitly obtain every required affected-owner review in the PR. Authors cannot supply independent approval. CODEOWNERS alone does not enforce protection; see [readiness](PHASE_2.md).

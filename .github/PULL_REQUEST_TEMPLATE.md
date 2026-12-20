@@ -21,3 +21,10 @@ Exact commands and outcomes. Attach screenshots for relevant UI changes and iden
 - [ ] Security and failure paths are covered.
 - [ ] Tests and CI evidence are recorded.
 - [ ] An eligible teammate has reviewed the implementation and all conversations are resolved.
+
+- [ ] PR is one independently reviewable change with phase, owner, allowed files and dependency links.
+- [ ] Latest main is integrated; prerequisites merged; final-head CI is current.
+- [ ] Shared-file coordinator and affected producer/consumer approvals are recorded.
+- [ ] Migration version is allocated in the ledger; compatibility/rollout documented.
+- [ ] Conflict resolutions preserve both branches' accepted behavior; affected regressions rerun.
+- [ ] Cross-module decisions and next steps are in repository/GitHub handovers.

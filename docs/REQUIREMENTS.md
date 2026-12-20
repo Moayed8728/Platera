@@ -15,8 +15,44 @@ The [course brief](references/README.md) governs academic claims. [prompt.md](..
 
 **Proposed enhancements.** Merchant statistics, sustainability reporting and a demo backup recording. The roadmap prioritises the cognitive and pickup workflow. Numerical evaluation targets are proposals recorded in [EVALUATION_PLAN.md](EVALUATION_PLAN.md).
 
-**Assumptions.** MYR only, synthetic development data, deterministic reasoning before ML, one storefront per basket and no live commerce dependencies. The course brief allows a mobile UI. The proposal specifies a responsive Vue/Tailwind interface and Laravel backend. Confirm the Flutter/Spring Boot direction and Chrome demonstration with Dr. Sim.
+**Assumptions.** MYR only, synthetic development data, deterministic baselines retained alongside planned neural methods, one storefront per basket and no live commerce dependencies. The course brief allows a mobile UI. The proposal specifies a responsive Vue/Tailwind interface and Laravel backend. Confirm the Flutter/Spring Boot direction and Chrome demonstration with Dr. Sim.
 
-**Pending.** Verify the approval status of the located proposal and charter, confirm permitted AI use and disclosure, get owner review of candidate business contracts, decide merchant onboarding and moderation rules, verify approved evaluation targets and establish the deployment and release plan.
+**Pending.** Verify proposal/charter approval and permitted AI use/disclosure, obtain owner review of remaining draft and V3 contracts, review production provisioning and future onboarding/moderation changes beyond the merged Administration foundation, verify evaluation targets and establish deployment/release decisions.
 
 **Excluded from initial MVP.** Live payments, delivery, real merchant onboarding, supermarket integrations, mandatory paid AI/cloud services, blockchain and Kubernetes.
+
+
+## V3 team-approved requirements — 20 December 2026
+
+**PLATERA — Adaptive Neuro-Symbolic Cognitive Intelligence for Surplus Food Rescue.** The project lead's supplied Phase 2/V3 brief is the current team direction. It strengthens the marketplace rather than replacing any existing feature. All items below are planned requirements, not claims of implementation, lecturer approval or research novelty. The separately mentioned Team Development Handbook V3.0 was not supplied/found; reconcile it when available. The [architecture](ARCHITECTURE.md), [AI specification](AI_ARCHITECTURE_V3.md), [evaluation](EVALUATION_PLAN.md), [design system](UI_UX_DESIGN_SYSTEM.md) and [task index](tasks/README.md) operationalize this scope. Historical prompt.md is background where consistent with these current requirements.
+
+| ID | Required V3 behavior | Implementation owner / customer interface |
+|---|---|---|
+| V3-01 | Extract budget, servings, desired meals, preferred/excluded ingredients, diet, allergies, cooking time, confirmed pantry and planning days. Distinguish hard constraints/preferences; clarify ambiguous or contradictory input. | Moayed / Qaid |
+| V3-02 | Custom supervised ingredient/product matcher: labelled positives/negatives, misleading names, reproducible features, logistic regression, shallow ANN and deep MLP; retain keyword, exact/alias and RapidFuzz baselines. | Moayed; Elnamla independent labels/baseline support |
+| V3-03 | Custom CNN camera: one ingredient per image, 6–10 initial classes, independent splits, augmentation, calibrated confidence/unknown handling and user confirmation. No visual safety/freshness inference. | Moayed / Qaid; Elnamla independent test support |
+| V3-04 | Explicit recipe/ingredient/product/alias/category/substitution/quantity/unit/diet compatibility knowledge, traversal, inference rules and evidence. Validate neural candidates against knowledge and hard constraints. | Moayed; Garrah supplies authoritative catalog metadata |
+| V3-05 | Compare exhaustive small-instance oracle, greedy and justified heuristic/constrained search (A* where suitable, branch-and-bound). Prune safely; enforce whole packages, one store, budget, stock and ingredient reuse; document optimality assumptions. | Moayed; Qaid assigned benchmarking |
+| V3-06 | Fuzzy ranking over affordability, preparation time, preferences, coverage, convenience and surplus use; membership/rules, inference, aggregation and defuzzification. Weighted scores remain baseline. Hard constraints are never fuzzy. | Moayed |
+| V3-07 | Repair stale plans after price/stock/expiry/requirements changes, preserve feasible original choices and explain meaningful changes. Never silently alter confirmed purchases. | Moayed / Qaid; Garrah catalog-change scenarios |
+| V3-08 | Evidence-supported what-if alternatives: justified budget increase, substitutions, servings, recipes or confirmed pantry. Never relax allergies or non-negotiable constraints. | Moayed / Qaid |
+| V3-09 | Initial two/three-day planner with combined budget, whole packages, stock/pantry conservation, ingredient reuse, leftovers and known expiry/storage limits. | Moayed / Qaid |
+| V3-10 | Java-owned persistent user pantry: confirmed identity/quantity/unit, optional expiry, manual correction, CNN-assisted confirmation and explicit consumption confirmation. | Moayed Java cognitive boundary / Qaid UI; Elnamla privacy review |
+| V3-11 | Lightweight per-user adaptation (contextual bandit or justified incremental method), accepts/rejects/corrections/preferences, cold start, consent/reset; compare static preferences. Label simulated feedback explicitly. | Moayed / Qaid; Elnamla privacy/evaluation |
+| V3-12 | Proposed LangGraph workflow of perception, neural matching, retrieval, symbolic inference, search, fuzzy evaluation, validation, explanation, repair, counterfactuals and adaptation. Algorithms remain explicit implementations. | Moayed |
+| V3-13 | One Barakah-inspired original Flutter design system/navigation specification before parallel screens; retain working signup/login/role routing/browse. Integrate camera, pantry, planner, explanation, substitutions, repair, what-if, basket and feedback into shopping. | Qaid shared UI/customer; Garrah Merchant; Elnamla ADM |
+| V3-14 | Preserve all marketplace/auth/admin/merchant features: discounted listings, reverse recipes, substitutions, budget baskets, cart/checkout, pickup and fulfillment. Java owns commercial transactions; Flutter calls Java only; Python has no DB access. | All four within ownership boundaries |
+
+## Syllabus traceability
+
+| Chapter | Planned evidence | Measurable outcome |
+|---|---|---|
+| 1 Computer and Intelligence | Task/environment definition, keyword baseline, bounded intelligent behavior | Baseline comparison, failures and limitations |
+| 2 Knowledge, Reasoning and Decision Making | Typed knowledge, explicit rules, exhaustive/greedy/A*/branch-and-bound assumptions | Rule validity, feasibility, explored states and oracle gap |
+| 3 Machine Learning | Labelled pairs, features, logistic regression and adaptive learning | Independent precision/recall/F1, static/adaptive comparison |
+| 4 Cognitive Computing | Perception-to-action workflow, explanations, repair and counterfactuals | Recovery/minimal-change correctness, human explanation rubric |
+| 5 Artificial Neural Networks | Single hidden layer, sigmoid output, backpropagation/BCE | Reproducible weights, loss curves and held-out matching |
+| 6 Deep Learning | Multilayer ReLU MLP and symbolic validation ablation | Validation/test performance and leakage controls |
+| 7 Convolutional Neural Networks | Conv/pooling image classifier, preprocessing/augmentation, unknown threshold | Confusion matrix, macro-F1, rejection and latency |
+
+These are planned demonstrations of course topics. Obtain written lecturer scope/stack/AI-policy confirmation; do not replace official dates or claim completed academic achievements from planning documents.

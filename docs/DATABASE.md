@@ -16,8 +16,46 @@ Java owns PostgreSQL. The initial Flyway migration creates shared identity, a me
 
 Restrictive foreign keys preserve referenced records and support eventual archival. Administration must verify the store owner is an approved merchant. Catalog availability is active plus unexpired plus positive `on_hand - reserved`. Use UTC timestamps for storage and display pickup times in `Asia/Kuala_Lumpur`. Values are decimal or integer. Money uses Java `BigDecimal`, PostgreSQL `numeric(12,2)`, currency MYR and decimal text on JSON. Quantities use grams, millilitres or count. Convert within one unit family with documented factors. Mass-to-volume conversions require an explicit ingredient-specific basis. When scaling recipes, round packages up to whole counts. Fractional recipe counts may scale to whole purchase units.
 
-**Next migrations.** Administration owns credentials, approval and audit data. Marketplace owns cart, order, order-line price snapshots and checkout idempotency. Merchant owns pickup slot capacity and inventory state. Cognitive owns curated aliases, substitutions and recommendation history subject to retention review. Add these as the relevant task and transaction contract are accepted.
+**Domain schema ownership.** Administration credentials/approval/audit are implemented in V4–V6, Merchant catalog/pickup reads in V1–V2, and Cognitive aliases/substitutions in V3. Future Marketplace schema covers cart, orders, order-line price snapshots and checkout idempotency; Merchant adds reservation/capacity mutation state; Cognitive adds history and V3 entities after retention review. New migrations require accepted task/transaction contracts and allocation below.
 
 **Proposed transaction.** Marketplace creates a single-store order in one transaction. Merchant locks candidate inventory rows in stable ID order or reserves via conditional updates and checks expiry, price, availability and capacity while locked. Persist the order and reservation atomically. Repeated idempotency keys return the existing order for identical requests and conflict otherwise. `PLACED → READY_FOR_PICKUP → COLLECTED`; approved cancellation from `PLACED` releases stock and slot capacity once. Collection decreases on-hand and reserved exactly once. Validate eligibility and ownership server-side. Verify transitions and concurrency with PostgreSQL integration tests in INT-001.
 
 **Migration policy.** Flyway validates migration history and Hibernate schema. Request the next version from the project lead and record it on the issue before writing a migration. Apply versioned migrations in monotonically increasing order. Fix deployed SQL with a new migration. Keep `db/dev/R__synthetic_johor_bahru_catalog.sql` repeatable, idempotent and isolated to the dev profile. Existing seed rows are retained on repeat execution. Use a fresh local volume for an exact fixture reset. Keep dev databases independent from production. The fixture includes two saleable packages with MYR 13.50 combined cost, and a cheaper expired listing to verify expiry filtering. Dates are fixed and simulation evaluation uses an explicit clock.
+
+
+## Migration coordination and ledger
+
+Moayed is the sole allocator/merge coordinator; domain owners author reviewed SQL. Existing versions are immutable. No V3-feature migration is written or version reserved by this reconciliation.
+
+| Version | Existing file / domain | Status |
+|---|---|---|
+| V1 | `identity_catalog_and_recipe_knowledge` / shared | Merged foundation |
+| V2 | `merchant_catalog_and_pickup_foundation` / Merchant | Merged |
+| V3 | `curated_ingredient_knowledge` / Cognitive | Merged |
+| V4 | `administration_credentials` / Administration | Merged |
+| V5 | `merchant_approval` / Administration | Merged |
+| V6 | `administration_moderation_and_audit` / Administration | Merged |
+| Next | Unallocated; scan current main **and open PRs** before assigning | No claim to V7 until the ledger reservation is merged |
+
+Allocation protocol: open a schema task with table/FK/transaction owners; allocator checks main/open branches/PRs and merges a tiny ledger reservation naming version, issue, owner, intended file and dependency. Only then write `V<number>__description.sql`. Do not allocate versions independently or use per-developer counters. If two tasks race, neither SQL PR merges until the allocator reconciles the ledger. Gaps are acceptable; a canceled reservation stays recorded and is not recycled. Merge/apply in monotonically increasing order with Flyway out-of-order disabled. A lower pending version blocks higher schema merges; dependent tasks can use approved doubles meanwhile.
+
+Never edit/renumber an applied migration or clear/repair Flyway history to hide a mismatch. A never-applied local draft may be renumbered only by allocator agreement with every consumer. Once applied in a shared environment, fix with a new migration. Future migration PRs must provide duplicate-version, fresh V1→head, previous-main upgrade, repeatability and application schema-validation evidence. Existing CI exercises fresh migrations/repeatability; a dedicated previous-main upgrade gate and committed duplicate-version check have not been added by this documentation task. Use expand/backfill/consumer rollout/contract for incompatible schema changes; do not promise destructive rollback. Record SQL decisions in the task and handover.
+
+## V3 schema proposals
+
+These are conceptual entities/relationships, not approved table names or migrations. Existing `ingredient`, `recipe`, `recipe_ingredient`, aliases/substitution knowledge, `app_user`, catalog/inventory and `pickup_slot` are reused. Inspect existing DTOs and pending order schema before choosing names/FKs.
+
+| Proposed entity | Java domain owner | Relationships / validation / privacy |
+|---|---|---|
+| Pantry entry and consumption event | Cognitive (Moayed), ADM privacy review | User FK + canonical ingredient FK, positive quantity/unit, optional expiry, confirmation source, optimistic version; consumption decremented once by confirmed idempotent event. No inferred quantity from image |
+| Meal plan and daily entries | Cognitive | User FK, plan version, days 2–3, recipe/serving entries and snapshot/reference time. Separate recipe needs, package purchases, pantry allocation and leftovers to prevent double counting |
+| Recommendation history and evidence | Cognitive | User/plan links, constraint snapshot, immutable basket/evidence summary, model/rule versions, created/expiry times; not an order. Redact or omit raw request text by default |
+| Recommendation feedback | Cognitive, ADM consent review | Own-user recommendation FK, unique event token, accepted/rejected/correction type and minimal structured values. No simulated event presented as customer behavior |
+| Preference/learning state | Cognitive | User FK, consent/reset version, model/policy version and bounded parameters; user reset deletes learned state; no effect on identity or hard constraints |
+| Model version metadata | Cognitive | Artifact checksum, dataset/split/feature version, training configuration/seed and evaluation link; weights in versioned artifacts, not large SQL blobs |
+| Recognition request metadata | Cognitive, ADM privacy | Optional minimal request/model/outcome metadata; transient image bytes, no default image storage or image added to Git/logs |
+| Catalog freshness / revalidation | Merchant data; Cognitive plan references | Prefer Java-created bounded snapshot digest/reference time initially; define version semantics before event/outbox tables. Any event writer remains in Java and in its domain transaction |
+
+Suggested dependency order (no version numbers allocated): reviewed contracts/ownership → order/reservation schema agreed by Qaid/Garrah → pantry/model metadata → plans/history/evidence referencing these → feedback/consent state → optional durable catalog-change mechanism if justified. Independent schema changes still merge in allocator order. Use UUID keys, UTC instants, exact decimals and explicit unit constraints throughout; user-scoped indexes and ownership checks are mandatory.
+
+Retention periods, deletion/anonymization behavior, allergy/preference sensitivity and evidence access require Elnamla/Moayed approval in CORE-004 before persistence. Account deletion must not destroy commercial/audit invariants; separate minimal audit metadata from erasable personal learning state. Python never queries these tables. No new table/column/FK is introduced here.

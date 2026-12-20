@@ -1,6 +1,6 @@
 # Merchant and inventory
 
-Moayed Mohamed is acting owner until further notice. Garrah Thabit is the original owner and remains a member of the academic team. Track delivery in [MER-001](https://github.com/Moayed8728/Platera/issues/3).
+Garrah Thabit is the active, full Merchant owner from 20 December 2026. Moayed coordinates shared architecture and integration without taking over Merchant implementation. [MER-001](https://github.com/Moayed8728/Platera/issues/3) is the merged read foundation; next delivery is [MER-002](https://github.com/Moayed8728/Platera/issues/35).
 
 `MerchantCatalog` provides Java read projections for stores, products, listings, stock and pickup slots. Marketplace and Cognitive can consume this one authoritative projection after review. A listing is eligible when store, product and listing are active, the owner has role MERCHANT, the expiry is strictly after the caller's `Instant` and on-hand packages exceed reservations. Missing inventory and expired offers are explicit. Payment amounts are `BigDecimal`; discount amount is original minus discounted price. Units are G, ML and EACH with positive quantities and whole EACH packages. Normalize kilograms and liters into grams and milliliters before writing. Cross-family conversions need a supported ingredient-specific rule. An expiry date alone provides no evidence of food safety.
 
@@ -11,3 +11,7 @@ V2 adds optional store description/pickup instructions, product description/cate
 Flutter has a typed catalog model for the draft payload. The shared role router supplies the merchant navigation entry point. Connect the model to shared Dio after the catalog REST and authenticated merchant rules are reviewed. Seed-backed tests use the fixed clock 2027-01-10.
 
 Phase 2 recovery adds `integration/MerchantMarketplaceAdapter`, owned by Moayed with Marketplace/Administration review. It maps existing Merchant projections into read-only Marketplace pages, preserving ACTIVE/APPROVED owner and VISIBLE moderation checks for list and detail. Pickup reads enforce active/approved ownership; the adapter excludes full windows. Marketplace `PickupHandoff` creates the existing candidate Reservation request but never invokes reserve/release/collect. See [the exact recovery contracts](../PHASE_2_RECOVERY.md). No inventory writer or migration is added.
+
+## V3 delivery boundary
+
+Garrah next implements owned store/product/listing edits, package/discount/expiry validation, pickup capacity and reservation/release/collection behind the existing port. Marketplace owns the enclosing order transaction. Supply misleading-name metadata and price/stock/expiry-change scenarios to Cognitive evaluation. Use shared UI components; router/theme changes go through Qaid and migrations through Moayed. No independent order persistence.

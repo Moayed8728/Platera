@@ -1,5 +1,7 @@
 # Phase 2 corrective verification
 
+Current status update, 20 December 2026: recovery PR #17 is merged. Counts and branch statements below are historical verification evidence. Use [current reconciliation](handovers/PHASE2-V3.md) for new runs and [readiness](PHASE_2.md) for current acceptance.
+
 Date: 2026-12-16 (Asia/Singapore). Recovery branch: `fix/phase2-recovery`, based on remote `d2f7ca4`, whose tree matches audited `245fee5`. Scope and decisions: [recovery record](PHASE_2_RECOVERY.md). Tracking: [#5](https://github.com/Moayed8728/Platera/issues/5), [#6](https://github.com/Moayed8728/Platera/issues/6), [#7](https://github.com/Moayed8728/Platera/issues/7), correcting [PR #16](https://github.com/Moayed8728/Platera/pull/16).
 
 ## Outcome and limits

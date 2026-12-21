@@ -27,7 +27,7 @@ import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
 
 /** Password hashing and HS256 access-token signing and verification. */
 @Configuration(proxyBeanMethods = false)
-@EnableConfigurationProperties(JwtProperties.class)
+@EnableConfigurationProperties({JwtProperties.class, LoginThrottleProperties.class})
 public class AuthenticationConfiguration {
     static final MacAlgorithm ALGORITHM = MacAlgorithm.HS256;
     static final Duration CLOCK_SKEW = Duration.ofSeconds(30);

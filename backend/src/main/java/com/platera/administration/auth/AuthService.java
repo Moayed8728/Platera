@@ -22,19 +22,23 @@ public class AuthService {
     private final UserAccountRepository accounts;
     private final PasswordEncoder passwords;
     private final AccessTokenService tokens;
+    private final LoginThrottle throttle;
     private final Clock clock;
     /** Compared against when no usable account exists, so response time does not reveal registered emails. */
     private final String unusedHash;
 
     @Autowired
-    public AuthService(UserAccountRepository accounts, PasswordEncoder passwords, AccessTokenService tokens) {
-        this(accounts, passwords, tokens, Clock.systemUTC());
+    public AuthService(UserAccountRepository accounts, PasswordEncoder passwords, AccessTokenService tokens,
+            LoginThrottle throttle) {
+        this(accounts, passwords, tokens, throttle, Clock.systemUTC());
     }
 
-    AuthService(UserAccountRepository accounts, PasswordEncoder passwords, AccessTokenService tokens, Clock clock) {
+    AuthService(UserAccountRepository accounts, PasswordEncoder passwords, AccessTokenService tokens,
+            LoginThrottle throttle, Clock clock) {
         this.accounts = accounts;
         this.passwords = passwords;
         this.tokens = tokens;
+        this.throttle = throttle;
         this.clock = clock;
         this.unusedHash = passwords.encode(UUID.randomUUID().toString());
     }
@@ -64,15 +68,24 @@ public class AuthService {
         }
     }
 
+    /**
+     * Throttled per normalised email, registered or not: a locked key gets {@code 429} before any password check, so
+     * the lockout neither reveals whether the account exists nor costs a BCrypt comparison.
+     */
     @Transactional(readOnly = true)
     public AuthDtos.Session signIn(String email, String password) {
-        var account = accounts.findByEmail(EmailAddresses.normalize(email)).orElse(null);
+        var normalized = EmailAddresses.normalize(email);
+        var throttleKey = "sign-in:" + normalized;
+        throttle.check(throttleKey);
+        var account = accounts.findByEmail(normalized).orElse(null);
         var withinLimit = password.getBytes(StandardCharsets.UTF_8).length <= MAX_PASSWORD_BYTES;
         var hasHash = account != null && account.getPasswordHash() != null;
         var matches = withinLimit && passwords.matches(password, hasHash ? account.getPasswordHash() : unusedHash);
         if (!hasHash || !matches) {
+            throttle.recordFailure(throttleKey);
             throw new ProblemException(HttpStatus.UNAUTHORIZED, "INVALID_CREDENTIALS", "Email or password is incorrect.");
         }
+        throttle.recordSuccess(throttleKey);
         if (!account.isActive()) {
             throw new ProblemException(HttpStatus.FORBIDDEN, "ACCOUNT_DISABLED", "This account is disabled.");
         }

@@ -2,6 +2,8 @@
 
 Current additions and full task definitions are in [V3 backlog](V3.md). Existing IDs and closed GitHub issues are preserved. MER-001/COG-004/ADM-001 foundations are merged; do not restart their first-task prompts. Use current status/acceptance and the next V3 task. The old rows below retain original task scope; V3 splits supersede their broad implementation sequencing.
 
+Current delivery policy (21 December): implementers and their agents test, commit and push a scoped branch, then hand its name/link, commit, related issues and full/partial acceptance to the lead. Agents stop there. The human lead handles PRs, reviewers, merging and issue/milestone closure. Any older PR/merge instruction below describes the human integration stage and does not authorize an agent to manage it.
+
 Each task ID is a project identifier. See [Phase 2 issue links and assignments](../PHASE_2.md). Shared file or schema changes require a scoped approval. Deliverables include implementation and reproducible evidence for each acceptance criterion.
 
 ## Core and integration
@@ -49,16 +51,16 @@ Each task ID is a project identifier. See [Phase 2 issue links and assignments](
 
 **Moayed Mohamed**
 
-> I am Moayed Mohamed, cognitive owner. Execute COG-001 from docs/tasks/README.md. Read AGENTS.md and the cognitive module, contracts, requirements and evaluation plan. Build deterministic request-field extraction with labelled fixtures for budget, servings, ingredients and ambiguity. Stay in ai-service/app, ai-service/tests and cognitive documentation. Use the existing project workflow and authorized task-scoped terminal and Git operations. Verify acceptance and report actual results. Coordinate any contract change and await review before merging.
+> I am Moayed Mohamed, cognitive owner. Execute COG-001 from docs/tasks/README.md. Read AGENTS.md and the cognitive module, contracts, requirements and evaluation plan. Build deterministic request-field extraction with labelled fixtures for budget, servings, ingredients and ambiguity. Stay in ai-service/app, ai-service/tests and cognitive documentation. Use the existing project workflow and authorized task-scoped terminal and Git operations. Verify acceptance and report actual results. Coordinate any contract change and hand the tested, pushed branch, related issue IDs and actual results to the project lead. The agent stops at handoff.
 
 **Omar Qaid**
 
-> I am Omar Qaid, marketplace owner. Execute MKT-001 from docs/tasks/README.md. Read AGENTS.md, marketplace docs and candidate catalog contract. Build browse list and detail against a deterministic catalog test double pending MER-001. Keep changes in the Marketplace Java and Flutter features, matching tests and module docs. Cover loading, empty, failure and product/filter states. Use routine task-scoped terminal and Git operations, report actual test results and await review before merging.
+> I am Omar Qaid, marketplace owner. Execute MKT-001 from docs/tasks/README.md. Read AGENTS.md, marketplace docs and candidate catalog contract. Build browse list and detail against a deterministic catalog test double pending MER-001. Keep changes in the Marketplace Java and Flutter features, matching tests and module docs. Cover loading, empty, failure and product/filter states. Use routine task-scoped terminal and Git operations, report actual test results and hand the tested, pushed branch, related issue IDs and actual results to the project lead. The agent stops at handoff.
 
 **Garrah Thabit — Merchant**
 
-> I am Garrah Thabit, active Merchant owner. Execute MER-001 from docs/tasks/README.md. Read AGENTS.md, database, merchant docs and catalog contract. Coordinate catalogue projection fields with Marketplace and Cognitive, then implement an available-listing projection against the seeded schema with expiry, availability, UTC and decimal tests. Limit changes to Merchant Java and Flutter features, tests and module docs. Use routine task-scoped terminal and Git operations, report actual tests and await review before merging.
+> I am Garrah Thabit, active Merchant owner. Execute MER-001 from docs/tasks/README.md. Read AGENTS.md, database, merchant docs and catalog contract. Coordinate catalogue projection fields with Marketplace and Cognitive, then implement an available-listing projection against the seeded schema with expiry, availability, UTC and decimal tests. Limit changes to Merchant Java and Flutter features, tests and module docs. Use routine task-scoped terminal and Git operations, report actual tests and hand the tested, pushed branch, related issue IDs and actual results to the project lead. The agent stops at handoff.
 
 **Omar Elnamla**
 
-> I am Omar Elnamla, administration owner. Execute ADM-001 from docs/tasks/README.md. Read AGENTS.md, administration docs, database and candidate auth contract. Review role and JWT rules with the lead, then implement signup, hashed credentials, login, verified profile and Flutter token lifecycle. Stay in Administration Java and Flutter features, matching tests and module docs. Coordinate core security, routing and Flyway changes before editing shared paths. Use routine task-scoped terminal and Git operations, verify the security checks and await review before merging.
+> I am Omar Elnamla, administration owner. Execute ADM-001 from docs/tasks/README.md. Read AGENTS.md, administration docs, database and candidate auth contract. Review role and JWT rules with the lead, then implement signup, hashed credentials, login, verified profile and Flutter token lifecycle. Stay in Administration Java and Flutter features, matching tests and module docs. Coordinate core security, routing and Flyway changes before editing shared paths. Use routine task-scoped terminal and Git operations, verify the security checks and hand the tested, pushed branch, related issue IDs and actual results to the project lead. The agent stops at handoff.

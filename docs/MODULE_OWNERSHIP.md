@@ -2,6 +2,8 @@
 
 Effective 20 December 2026: four active developers. Garrah Thabit resumes full Merchant ownership. Previous acting-owner arrangements are historical. Names assign human accountability; agents follow their developer's task scope.
 
+Delivery responsibility from 21 December applies equally to all four collaborators and every coding agent: implement/test/commit/push a scoped branch and report related issues, remaining criteria and full/partial coverage to the project lead. The lead or explicitly designated human handles PRs, review coordination, merging and issue/milestone closure. This changes delivery duties, not the module/shared-file ownership below; agents stop at branch handoff. See [workflow](DEVELOPMENT_WORKFLOW.md).
+
 | Module | Designated owner | Implementation scope | Required coordination |
 |---|---|---|---|
 | Cognitive (COG) | Moayed Mohamed | `ai-service/`; Java `cognitive/`; knowledge, custom ANN/DNN/CNN, inference, search, fuzzy ranking, orchestration, AI contracts and evaluation methodology; `docs/modules/cognitive.md` | Garrah validates catalog semantics; Omar Qaid consumes results; Elnamla reviews privacy and independent evaluation |

@@ -1,0 +1,198 @@
+{"pairId":"condensed-milk#1|condensed-milk","split":"test","mentionId":"condensed-milk#1","mention":"sweetened condensed milk","candidateId":"condensed-milk","candidate":"sweetened condensed milk","label":1,"negativeType":null}
+{"pairId":"condensed-milk#1|evaporated-milk","split":"test","mentionId":"condensed-milk#1","mention":"sweetened condensed milk","candidateId":"evaporated-milk","candidate":"evaporated milk","label":0,"negativeType":"hard"}
+{"pairId":"condensed-milk#1|fresh-milk","split":"test","mentionId":"condensed-milk#1","mention":"sweetened condensed milk","candidateId":"fresh-milk","candidate":"fresh milk","label":0,"negativeType":"hard"}
+{"pairId":"condensed-milk#1|garlic","split":"test","mentionId":"condensed-milk#1","mention":"sweetened condensed milk","candidateId":"garlic","candidate":"garlic","label":0,"negativeType":"ordinary"}
+{"pairId":"condensed-milk#1|spring-onion","split":"test","mentionId":"condensed-milk#1","mention":"sweetened condensed milk","candidateId":"spring-onion","candidate":"spring onion","label":0,"negativeType":"ordinary"}
+{"pairId":"condensed-milk#2|condensed-milk","split":"test","mentionId":"condensed-milk#2","mention":"condensed milk","candidateId":"condensed-milk","candidate":"sweetened condensed milk","label":1,"negativeType":null}
+{"pairId":"condensed-milk#2|evaporated-milk","split":"test","mentionId":"condensed-milk#2","mention":"condensed milk","candidateId":"evaporated-milk","candidate":"evaporated milk","label":0,"negativeType":"hard"}
+{"pairId":"condensed-milk#2|fresh-milk","split":"test","mentionId":"condensed-milk#2","mention":"condensed milk","candidateId":"fresh-milk","candidate":"fresh milk","label":0,"negativeType":"hard"}
+{"pairId":"condensed-milk#2|shallot","split":"test","mentionId":"condensed-milk#2","mention":"condensed milk","candidateId":"shallot","candidate":"shallot","label":0,"negativeType":"ordinary"}
+{"pairId":"condensed-milk#2|garlic","split":"test","mentionId":"condensed-milk#2","mention":"condensed milk","candidateId":"garlic","candidate":"garlic","label":0,"negativeType":"ordinary"}
+{"pairId":"condensed-milk#3|condensed-milk","split":"test","mentionId":"condensed-milk#3","mention":"susu pekat manis","candidateId":"condensed-milk","candidate":"sweetened condensed milk","label":1,"negativeType":null}
+{"pairId":"condensed-milk#3|evaporated-milk","split":"test","mentionId":"condensed-milk#3","mention":"susu pekat manis","candidateId":"evaporated-milk","candidate":"evaporated milk","label":0,"negativeType":"hard"}
+{"pairId":"condensed-milk#3|fresh-milk","split":"test","mentionId":"condensed-milk#3","mention":"susu pekat manis","candidateId":"fresh-milk","candidate":"fresh milk","label":0,"negativeType":"hard"}
+{"pairId":"condensed-milk#3|red-onion","split":"test","mentionId":"condensed-milk#3","mention":"susu pekat manis","candidateId":"red-onion","candidate":"red onion","label":0,"negativeType":"ordinary"}
+{"pairId":"condensed-milk#3|spinach","split":"test","mentionId":"condensed-milk#3","mention":"susu pekat manis","candidateId":"spinach","candidate":"spinach","label":0,"negativeType":"ordinary"}
+{"pairId":"condensed-milk#4|condensed-milk","split":"test","mentionId":"condensed-milk#4","mention":"condenced milk","candidateId":"condensed-milk","candidate":"sweetened condensed milk","label":1,"negativeType":null}
+{"pairId":"condensed-milk#4|evaporated-milk","split":"test","mentionId":"condensed-milk#4","mention":"condenced milk","candidateId":"evaporated-milk","candidate":"evaporated milk","label":0,"negativeType":"hard"}
+{"pairId":"condensed-milk#4|fresh-milk","split":"test","mentionId":"condensed-milk#4","mention":"condenced milk","candidateId":"fresh-milk","candidate":"fresh milk","label":0,"negativeType":"hard"}
+{"pairId":"condensed-milk#4|lettuce","split":"test","mentionId":"condensed-milk#4","mention":"condenced milk","candidateId":"lettuce","candidate":"lettuce","label":0,"negativeType":"ordinary"}
+{"pairId":"condensed-milk#4|spring-onion","split":"test","mentionId":"condensed-milk#4","mention":"condenced milk","candidateId":"spring-onion","candidate":"spring onion","label":0,"negativeType":"ordinary"}
+{"pairId":"evaporated-milk#1|evaporated-milk","split":"test","mentionId":"evaporated-milk#1","mention":"evaporated milk","candidateId":"evaporated-milk","candidate":"evaporated milk","label":1,"negativeType":null}
+{"pairId":"evaporated-milk#1|condensed-milk","split":"test","mentionId":"evaporated-milk#1","mention":"evaporated milk","candidateId":"condensed-milk","candidate":"sweetened condensed milk","label":0,"negativeType":"hard"}
+{"pairId":"evaporated-milk#1|fresh-milk","split":"test","mentionId":"evaporated-milk#1","mention":"evaporated milk","candidateId":"fresh-milk","candidate":"fresh milk","label":0,"negativeType":"hard"}
+{"pairId":"evaporated-milk#1|water-spinach","split":"test","mentionId":"evaporated-milk#1","mention":"evaporated milk","candidateId":"water-spinach","candidate":"water spinach","label":0,"negativeType":"ordinary"}
+{"pairId":"evaporated-milk#1|shallot","split":"test","mentionId":"evaporated-milk#1","mention":"evaporated milk","candidateId":"shallot","candidate":"shallot","label":0,"negativeType":"ordinary"}
+{"pairId":"evaporated-milk#2|evaporated-milk","split":"test","mentionId":"evaporated-milk#2","mention":"susu cair","candidateId":"evaporated-milk","candidate":"evaporated milk","label":1,"negativeType":null}
+{"pairId":"evaporated-milk#2|condensed-milk","split":"test","mentionId":"evaporated-milk#2","mention":"susu cair","candidateId":"condensed-milk","candidate":"sweetened condensed milk","label":0,"negativeType":"hard"}
+{"pairId":"evaporated-milk#2|fresh-milk","split":"test","mentionId":"evaporated-milk#2","mention":"susu cair","candidateId":"fresh-milk","candidate":"fresh milk","label":0,"negativeType":"hard"}
+{"pairId":"evaporated-milk#2|spring-onion","split":"test","mentionId":"evaporated-milk#2","mention":"susu cair","candidateId":"spring-onion","candidate":"spring onion","label":0,"negativeType":"ordinary"}
+{"pairId":"evaporated-milk#2|lettuce","split":"test","mentionId":"evaporated-milk#2","mention":"susu cair","candidateId":"lettuce","candidate":"lettuce","label":0,"negativeType":"ordinary"}
+{"pairId":"evaporated-milk#3|evaporated-milk","split":"test","mentionId":"evaporated-milk#3","mention":"evaporated creamer, tin","candidateId":"evaporated-milk","candidate":"evaporated milk","label":1,"negativeType":null}
+{"pairId":"evaporated-milk#3|condensed-milk","split":"test","mentionId":"evaporated-milk#3","mention":"evaporated creamer, tin","candidateId":"condensed-milk","candidate":"sweetened condensed milk","label":0,"negativeType":"hard"}
+{"pairId":"evaporated-milk#3|fresh-milk","split":"test","mentionId":"evaporated-milk#3","mention":"evaporated creamer, tin","candidateId":"fresh-milk","candidate":"fresh milk","label":0,"negativeType":"hard"}
+{"pairId":"evaporated-milk#3|spring-onion","split":"test","mentionId":"evaporated-milk#3","mention":"evaporated creamer, tin","candidateId":"spring-onion","candidate":"spring onion","label":0,"negativeType":"ordinary"}
+{"pairId":"evaporated-milk#3|shallot","split":"test","mentionId":"evaporated-milk#3","mention":"evaporated creamer, tin","candidateId":"shallot","candidate":"shallot","label":0,"negativeType":"ordinary"}
+{"pairId":"fresh-milk#1|fresh-milk","split":"test","mentionId":"fresh-milk#1","mention":"fresh milk","candidateId":"fresh-milk","candidate":"fresh milk","label":1,"negativeType":null}
+{"pairId":"fresh-milk#1|condensed-milk","split":"test","mentionId":"fresh-milk#1","mention":"fresh milk","candidateId":"condensed-milk","candidate":"sweetened condensed milk","label":0,"negativeType":"hard"}
+{"pairId":"fresh-milk#1|evaporated-milk","split":"test","mentionId":"fresh-milk#1","mention":"fresh milk","candidateId":"evaporated-milk","candidate":"evaporated milk","label":0,"negativeType":"hard"}
+{"pairId":"fresh-milk#1|lettuce","split":"test","mentionId":"fresh-milk#1","mention":"fresh milk","candidateId":"lettuce","candidate":"lettuce","label":0,"negativeType":"ordinary"}
+{"pairId":"fresh-milk#1|shallot","split":"test","mentionId":"fresh-milk#1","mention":"fresh milk","candidateId":"shallot","candidate":"shallot","label":0,"negativeType":"ordinary"}
+{"pairId":"fresh-milk#2|fresh-milk","split":"test","mentionId":"fresh-milk#2","mention":"full cream milk","candidateId":"fresh-milk","candidate":"fresh milk","label":1,"negativeType":null}
+{"pairId":"fresh-milk#2|condensed-milk","split":"test","mentionId":"fresh-milk#2","mention":"full cream milk","candidateId":"condensed-milk","candidate":"sweetened condensed milk","label":0,"negativeType":"hard"}
+{"pairId":"fresh-milk#2|evaporated-milk","split":"test","mentionId":"fresh-milk#2","mention":"full cream milk","candidateId":"evaporated-milk","candidate":"evaporated milk","label":0,"negativeType":"hard"}
+{"pairId":"fresh-milk#2|spring-onion","split":"test","mentionId":"fresh-milk#2","mention":"full cream milk","candidateId":"spring-onion","candidate":"spring onion","label":0,"negativeType":"ordinary"}
+{"pairId":"fresh-milk#2|lettuce","split":"test","mentionId":"fresh-milk#2","mention":"full cream milk","candidateId":"lettuce","candidate":"lettuce","label":0,"negativeType":"ordinary"}
+{"pairId":"fresh-milk#3|fresh-milk","split":"test","mentionId":"fresh-milk#3","mention":"Milk, 1 L","candidateId":"fresh-milk","candidate":"fresh milk","label":1,"negativeType":null}
+{"pairId":"fresh-milk#3|condensed-milk","split":"test","mentionId":"fresh-milk#3","mention":"Milk, 1 L","candidateId":"condensed-milk","candidate":"sweetened condensed milk","label":0,"negativeType":"hard"}
+{"pairId":"fresh-milk#3|evaporated-milk","split":"test","mentionId":"fresh-milk#3","mention":"Milk, 1 L","candidateId":"evaporated-milk","candidate":"evaporated milk","label":0,"negativeType":"hard"}
+{"pairId":"fresh-milk#3|spinach","split":"test","mentionId":"fresh-milk#3","mention":"Milk, 1 L","candidateId":"spinach","candidate":"spinach","label":0,"negativeType":"ordinary"}
+{"pairId":"fresh-milk#3|water-spinach","split":"test","mentionId":"fresh-milk#3","mention":"Milk, 1 L","candidateId":"water-spinach","candidate":"water spinach","label":0,"negativeType":"ordinary"}
+{"pairId":"fresh-milk#4|fresh-milk","split":"test","mentionId":"fresh-milk#4","mention":"fresh mlik","candidateId":"fresh-milk","candidate":"fresh milk","label":1,"negativeType":null}
+{"pairId":"fresh-milk#4|condensed-milk","split":"test","mentionId":"fresh-milk#4","mention":"fresh mlik","candidateId":"condensed-milk","candidate":"sweetened condensed milk","label":0,"negativeType":"hard"}
+{"pairId":"fresh-milk#4|evaporated-milk","split":"test","mentionId":"fresh-milk#4","mention":"fresh mlik","candidateId":"evaporated-milk","candidate":"evaporated milk","label":0,"negativeType":"hard"}
+{"pairId":"fresh-milk#4|red-onion","split":"test","mentionId":"fresh-milk#4","mention":"fresh mlik","candidateId":"red-onion","candidate":"red onion","label":0,"negativeType":"ordinary"}
+{"pairId":"fresh-milk#4|garlic","split":"test","mentionId":"fresh-milk#4","mention":"fresh mlik","candidateId":"garlic","candidate":"garlic","label":0,"negativeType":"ordinary"}
+{"pairId":"garlic#1|garlic","split":"test","mentionId":"garlic#1","mention":"garlic","candidateId":"garlic","candidate":"garlic","label":1,"negativeType":null}
+{"pairId":"garlic#1|red-onion","split":"test","mentionId":"garlic#1","mention":"garlic","candidateId":"red-onion","candidate":"red onion","label":0,"negativeType":"hard"}
+{"pairId":"garlic#1|shallot","split":"test","mentionId":"garlic#1","mention":"garlic","candidateId":"shallot","candidate":"shallot","label":0,"negativeType":"hard"}
+{"pairId":"garlic#1|spring-onion","split":"test","mentionId":"garlic#1","mention":"garlic","candidateId":"spring-onion","candidate":"spring onion","label":0,"negativeType":"hard"}
+{"pairId":"garlic#1|condensed-milk","split":"test","mentionId":"garlic#1","mention":"garlic","candidateId":"condensed-milk","candidate":"sweetened condensed milk","label":0,"negativeType":"ordinary"}
+{"pairId":"garlic#1|lettuce","split":"test","mentionId":"garlic#1","mention":"garlic","candidateId":"lettuce","candidate":"lettuce","label":0,"negativeType":"ordinary"}
+{"pairId":"garlic#2|garlic","split":"test","mentionId":"garlic#2","mention":"bawang putih","candidateId":"garlic","candidate":"garlic","label":1,"negativeType":null}
+{"pairId":"garlic#2|red-onion","split":"test","mentionId":"garlic#2","mention":"bawang putih","candidateId":"red-onion","candidate":"red onion","label":0,"negativeType":"hard"}
+{"pairId":"garlic#2|shallot","split":"test","mentionId":"garlic#2","mention":"bawang putih","candidateId":"shallot","candidate":"shallot","label":0,"negativeType":"hard"}
+{"pairId":"garlic#2|spring-onion","split":"test","mentionId":"garlic#2","mention":"bawang putih","candidateId":"spring-onion","candidate":"spring onion","label":0,"negativeType":"hard"}
+{"pairId":"garlic#2|evaporated-milk","split":"test","mentionId":"garlic#2","mention":"bawang putih","candidateId":"evaporated-milk","candidate":"evaporated milk","label":0,"negativeType":"ordinary"}
+{"pairId":"garlic#2|condensed-milk","split":"test","mentionId":"garlic#2","mention":"bawang putih","candidateId":"condensed-milk","candidate":"sweetened condensed milk","label":0,"negativeType":"ordinary"}
+{"pairId":"garlic#3|garlic","split":"test","mentionId":"garlic#3","mention":"garlic cloves","candidateId":"garlic","candidate":"garlic","label":1,"negativeType":null}
+{"pairId":"garlic#3|red-onion","split":"test","mentionId":"garlic#3","mention":"garlic cloves","candidateId":"red-onion","candidate":"red onion","label":0,"negativeType":"hard"}
+{"pairId":"garlic#3|shallot","split":"test","mentionId":"garlic#3","mention":"garlic cloves","candidateId":"shallot","candidate":"shallot","label":0,"negativeType":"hard"}
+{"pairId":"garlic#3|spring-onion","split":"test","mentionId":"garlic#3","mention":"garlic cloves","candidateId":"spring-onion","candidate":"spring onion","label":0,"negativeType":"hard"}
+{"pairId":"garlic#3|evaporated-milk","split":"test","mentionId":"garlic#3","mention":"garlic cloves","candidateId":"evaporated-milk","candidate":"evaporated milk","label":0,"negativeType":"ordinary"}
+{"pairId":"garlic#3|spinach","split":"test","mentionId":"garlic#3","mention":"garlic cloves","candidateId":"spinach","candidate":"spinach","label":0,"negativeType":"ordinary"}
+{"pairId":"garlic#4|garlic","split":"test","mentionId":"garlic#4","mention":"garlik","candidateId":"garlic","candidate":"garlic","label":1,"negativeType":null}
+{"pairId":"garlic#4|red-onion","split":"test","mentionId":"garlic#4","mention":"garlik","candidateId":"red-onion","candidate":"red onion","label":0,"negativeType":"hard"}
+{"pairId":"garlic#4|shallot","split":"test","mentionId":"garlic#4","mention":"garlik","candidateId":"shallot","candidate":"shallot","label":0,"negativeType":"hard"}
+{"pairId":"garlic#4|spring-onion","split":"test","mentionId":"garlic#4","mention":"garlik","candidateId":"spring-onion","candidate":"spring onion","label":0,"negativeType":"hard"}
+{"pairId":"garlic#4|spinach","split":"test","mentionId":"garlic#4","mention":"garlik","candidateId":"spinach","candidate":"spinach","label":0,"negativeType":"ordinary"}
+{"pairId":"garlic#4|lettuce","split":"test","mentionId":"garlic#4","mention":"garlik","candidateId":"lettuce","candidate":"lettuce","label":0,"negativeType":"ordinary"}
+{"pairId":"lettuce#1|lettuce","split":"test","mentionId":"lettuce#1","mention":"lettuce","candidateId":"lettuce","candidate":"lettuce","label":1,"negativeType":null}
+{"pairId":"lettuce#1|spinach","split":"test","mentionId":"lettuce#1","mention":"lettuce","candidateId":"spinach","candidate":"spinach","label":0,"negativeType":"hard"}
+{"pairId":"lettuce#1|water-spinach","split":"test","mentionId":"lettuce#1","mention":"lettuce","candidateId":"water-spinach","candidate":"water spinach","label":0,"negativeType":"hard"}
+{"pairId":"lettuce#1|condensed-milk","split":"test","mentionId":"lettuce#1","mention":"lettuce","candidateId":"condensed-milk","candidate":"sweetened condensed milk","label":0,"negativeType":"ordinary"}
+{"pairId":"lettuce#1|shallot","split":"test","mentionId":"lettuce#1","mention":"lettuce","candidateId":"shallot","candidate":"shallot","label":0,"negativeType":"ordinary"}
+{"pairId":"lettuce#2|lettuce","split":"test","mentionId":"lettuce#2","mention":"daun salad","candidateId":"lettuce","candidate":"lettuce","label":1,"negativeType":null}
+{"pairId":"lettuce#2|spinach","split":"test","mentionId":"lettuce#2","mention":"daun salad","candidateId":"spinach","candidate":"spinach","label":0,"negativeType":"hard"}
+{"pairId":"lettuce#2|water-spinach","split":"test","mentionId":"lettuce#2","mention":"daun salad","candidateId":"water-spinach","candidate":"water spinach","label":0,"negativeType":"hard"}
+{"pairId":"lettuce#2|evaporated-milk","split":"test","mentionId":"lettuce#2","mention":"daun salad","candidateId":"evaporated-milk","candidate":"evaporated milk","label":0,"negativeType":"ordinary"}
+{"pairId":"lettuce#2|spring-onion","split":"test","mentionId":"lettuce#2","mention":"daun salad","candidateId":"spring-onion","candidate":"spring onion","label":0,"negativeType":"ordinary"}
+{"pairId":"lettuce#3|lettuce","split":"test","mentionId":"lettuce#3","mention":"iceberg lettuce","candidateId":"lettuce","candidate":"lettuce","label":1,"negativeType":null}
+{"pairId":"lettuce#3|spinach","split":"test","mentionId":"lettuce#3","mention":"iceberg lettuce","candidateId":"spinach","candidate":"spinach","label":0,"negativeType":"hard"}
+{"pairId":"lettuce#3|water-spinach","split":"test","mentionId":"lettuce#3","mention":"iceberg lettuce","candidateId":"water-spinach","candidate":"water spinach","label":0,"negativeType":"hard"}
+{"pairId":"lettuce#3|garlic","split":"test","mentionId":"lettuce#3","mention":"iceberg lettuce","candidateId":"garlic","candidate":"garlic","label":0,"negativeType":"ordinary"}
+{"pairId":"lettuce#3|shallot","split":"test","mentionId":"lettuce#3","mention":"iceberg lettuce","candidateId":"shallot","candidate":"shallot","label":0,"negativeType":"ordinary"}
+{"pairId":"red-onion#1|red-onion","split":"test","mentionId":"red-onion#1","mention":"red onion","candidateId":"red-onion","candidate":"red onion","label":1,"negativeType":null}
+{"pairId":"red-onion#1|garlic","split":"test","mentionId":"red-onion#1","mention":"red onion","candidateId":"garlic","candidate":"garlic","label":0,"negativeType":"hard"}
+{"pairId":"red-onion#1|shallot","split":"test","mentionId":"red-onion#1","mention":"red onion","candidateId":"shallot","candidate":"shallot","label":0,"negativeType":"hard"}
+{"pairId":"red-onion#1|spring-onion","split":"test","mentionId":"red-onion#1","mention":"red onion","candidateId":"spring-onion","candidate":"spring onion","label":0,"negativeType":"hard"}
+{"pairId":"red-onion#1|water-spinach","split":"test","mentionId":"red-onion#1","mention":"red onion","candidateId":"water-spinach","candidate":"water spinach","label":0,"negativeType":"ordinary"}
+{"pairId":"red-onion#1|condensed-milk","split":"test","mentionId":"red-onion#1","mention":"red onion","candidateId":"condensed-milk","candidate":"sweetened condensed milk","label":0,"negativeType":"ordinary"}
+{"pairId":"red-onion#2|red-onion","split":"test","mentionId":"red-onion#2","mention":"bawang besar","candidateId":"red-onion","candidate":"red onion","label":1,"negativeType":null}
+{"pairId":"red-onion#2|garlic","split":"test","mentionId":"red-onion#2","mention":"bawang besar","candidateId":"garlic","candidate":"garlic","label":0,"negativeType":"hard"}
+{"pairId":"red-onion#2|shallot","split":"test","mentionId":"red-onion#2","mention":"bawang besar","candidateId":"shallot","candidate":"shallot","label":0,"negativeType":"hard"}
+{"pairId":"red-onion#2|spring-onion","split":"test","mentionId":"red-onion#2","mention":"bawang besar","candidateId":"spring-onion","candidate":"spring onion","label":0,"negativeType":"hard"}
+{"pairId":"red-onion#2|water-spinach","split":"test","mentionId":"red-onion#2","mention":"bawang besar","candidateId":"water-spinach","candidate":"water spinach","label":0,"negativeType":"ordinary"}
+{"pairId":"red-onion#2|evaporated-milk","split":"test","mentionId":"red-onion#2","mention":"bawang besar","candidateId":"evaporated-milk","candidate":"evaporated milk","label":0,"negativeType":"ordinary"}
+{"pairId":"red-onion#3|red-onion","split":"test","mentionId":"red-onion#3","mention":"red onions","candidateId":"red-onion","candidate":"red onion","label":1,"negativeType":null}
+{"pairId":"red-onion#3|garlic","split":"test","mentionId":"red-onion#3","mention":"red onions","candidateId":"garlic","candidate":"garlic","label":0,"negativeType":"hard"}
+{"pairId":"red-onion#3|shallot","split":"test","mentionId":"red-onion#3","mention":"red onions","candidateId":"shallot","candidate":"shallot","label":0,"negativeType":"hard"}
+{"pairId":"red-onion#3|spring-onion","split":"test","mentionId":"red-onion#3","mention":"red onions","candidateId":"spring-onion","candidate":"spring onion","label":0,"negativeType":"hard"}
+{"pairId":"red-onion#3|fresh-milk","split":"test","mentionId":"red-onion#3","mention":"red onions","candidateId":"fresh-milk","candidate":"fresh milk","label":0,"negativeType":"ordinary"}
+{"pairId":"red-onion#3|spinach","split":"test","mentionId":"red-onion#3","mention":"red onions","candidateId":"spinach","candidate":"spinach","label":0,"negativeType":"ordinary"}
+{"pairId":"red-onion#4|red-onion","split":"test","mentionId":"red-onion#4","mention":"red onoin","candidateId":"red-onion","candidate":"red onion","label":1,"negativeType":null}
+{"pairId":"red-onion#4|garlic","split":"test","mentionId":"red-onion#4","mention":"red onoin","candidateId":"garlic","candidate":"garlic","label":0,"negativeType":"hard"}
+{"pairId":"red-onion#4|shallot","split":"test","mentionId":"red-onion#4","mention":"red onoin","candidateId":"shallot","candidate":"shallot","label":0,"negativeType":"hard"}
+{"pairId":"red-onion#4|spring-onion","split":"test","mentionId":"red-onion#4","mention":"red onoin","candidateId":"spring-onion","candidate":"spring onion","label":0,"negativeType":"hard"}
+{"pairId":"red-onion#4|evaporated-milk","split":"test","mentionId":"red-onion#4","mention":"red onoin","candidateId":"evaporated-milk","candidate":"evaporated milk","label":0,"negativeType":"ordinary"}
+{"pairId":"red-onion#4|water-spinach","split":"test","mentionId":"red-onion#4","mention":"red onoin","candidateId":"water-spinach","candidate":"water spinach","label":0,"negativeType":"ordinary"}
+{"pairId":"shallot#1|shallot","split":"test","mentionId":"shallot#1","mention":"shallot","candidateId":"shallot","candidate":"shallot","label":1,"negativeType":null}
+{"pairId":"shallot#1|garlic","split":"test","mentionId":"shallot#1","mention":"shallot","candidateId":"garlic","candidate":"garlic","label":0,"negativeType":"hard"}
+{"pairId":"shallot#1|red-onion","split":"test","mentionId":"shallot#1","mention":"shallot","candidateId":"red-onion","candidate":"red onion","label":0,"negativeType":"hard"}
+{"pairId":"shallot#1|spring-onion","split":"test","mentionId":"shallot#1","mention":"shallot","candidateId":"spring-onion","candidate":"spring onion","label":0,"negativeType":"hard"}
+{"pairId":"shallot#1|condensed-milk","split":"test","mentionId":"shallot#1","mention":"shallot","candidateId":"condensed-milk","candidate":"sweetened condensed milk","label":0,"negativeType":"ordinary"}
+{"pairId":"shallot#1|evaporated-milk","split":"test","mentionId":"shallot#1","mention":"shallot","candidateId":"evaporated-milk","candidate":"evaporated milk","label":0,"negativeType":"ordinary"}
+{"pairId":"shallot#2|shallot","split":"test","mentionId":"shallot#2","mention":"bawang merah","candidateId":"shallot","candidate":"shallot","label":1,"negativeType":null}
+{"pairId":"shallot#2|garlic","split":"test","mentionId":"shallot#2","mention":"bawang merah","candidateId":"garlic","candidate":"garlic","label":0,"negativeType":"hard"}
+{"pairId":"shallot#2|red-onion","split":"test","mentionId":"shallot#2","mention":"bawang merah","candidateId":"red-onion","candidate":"red onion","label":0,"negativeType":"hard"}
+{"pairId":"shallot#2|spring-onion","split":"test","mentionId":"shallot#2","mention":"bawang merah","candidateId":"spring-onion","candidate":"spring onion","label":0,"negativeType":"hard"}
+{"pairId":"shallot#2|fresh-milk","split":"test","mentionId":"shallot#2","mention":"bawang merah","candidateId":"fresh-milk","candidate":"fresh milk","label":0,"negativeType":"ordinary"}
+{"pairId":"shallot#2|condensed-milk","split":"test","mentionId":"shallot#2","mention":"bawang merah","candidateId":"condensed-milk","candidate":"sweetened condensed milk","label":0,"negativeType":"ordinary"}
+{"pairId":"shallot#3|shallot","split":"test","mentionId":"shallot#3","mention":"small red shallots","candidateId":"shallot","candidate":"shallot","label":1,"negativeType":null}
+{"pairId":"shallot#3|garlic","split":"test","mentionId":"shallot#3","mention":"small red shallots","candidateId":"garlic","candidate":"garlic","label":0,"negativeType":"hard"}
+{"pairId":"shallot#3|red-onion","split":"test","mentionId":"shallot#3","mention":"small red shallots","candidateId":"red-onion","candidate":"red onion","label":0,"negativeType":"hard"}
+{"pairId":"shallot#3|spring-onion","split":"test","mentionId":"shallot#3","mention":"small red shallots","candidateId":"spring-onion","candidate":"spring onion","label":0,"negativeType":"hard"}
+{"pairId":"shallot#3|water-spinach","split":"test","mentionId":"shallot#3","mention":"small red shallots","candidateId":"water-spinach","candidate":"water spinach","label":0,"negativeType":"ordinary"}
+{"pairId":"shallot#3|evaporated-milk","split":"test","mentionId":"shallot#3","mention":"small red shallots","candidateId":"evaporated-milk","candidate":"evaporated milk","label":0,"negativeType":"ordinary"}
+{"pairId":"spinach#1|spinach","split":"test","mentionId":"spinach#1","mention":"spinach","candidateId":"spinach","candidate":"spinach","label":1,"negativeType":null}
+{"pairId":"spinach#1|lettuce","split":"test","mentionId":"spinach#1","mention":"spinach","candidateId":"lettuce","candidate":"lettuce","label":0,"negativeType":"hard"}
+{"pairId":"spinach#1|water-spinach","split":"test","mentionId":"spinach#1","mention":"spinach","candidateId":"water-spinach","candidate":"water spinach","label":0,"negativeType":"hard"}
+{"pairId":"spinach#1|garlic","split":"test","mentionId":"spinach#1","mention":"spinach","candidateId":"garlic","candidate":"garlic","label":0,"negativeType":"ordinary"}
+{"pairId":"spinach#1|fresh-milk","split":"test","mentionId":"spinach#1","mention":"spinach","candidateId":"fresh-milk","candidate":"fresh milk","label":0,"negativeType":"ordinary"}
+{"pairId":"spinach#2|spinach","split":"test","mentionId":"spinach#2","mention":"bayam","candidateId":"spinach","candidate":"spinach","label":1,"negativeType":null}
+{"pairId":"spinach#2|lettuce","split":"test","mentionId":"spinach#2","mention":"bayam","candidateId":"lettuce","candidate":"lettuce","label":0,"negativeType":"hard"}
+{"pairId":"spinach#2|water-spinach","split":"test","mentionId":"spinach#2","mention":"bayam","candidateId":"water-spinach","candidate":"water spinach","label":0,"negativeType":"hard"}
+{"pairId":"spinach#2|fresh-milk","split":"test","mentionId":"spinach#2","mention":"bayam","candidateId":"fresh-milk","candidate":"fresh milk","label":0,"negativeType":"ordinary"}
+{"pairId":"spinach#2|spring-onion","split":"test","mentionId":"spinach#2","mention":"bayam","candidateId":"spring-onion","candidate":"spring onion","label":0,"negativeType":"ordinary"}
+{"pairId":"spinach#3|spinach","split":"test","mentionId":"spinach#3","mention":"baby spinach leaves","candidateId":"spinach","candidate":"spinach","label":1,"negativeType":null}
+{"pairId":"spinach#3|lettuce","split":"test","mentionId":"spinach#3","mention":"baby spinach leaves","candidateId":"lettuce","candidate":"lettuce","label":0,"negativeType":"hard"}
+{"pairId":"spinach#3|water-spinach","split":"test","mentionId":"spinach#3","mention":"baby spinach leaves","candidateId":"water-spinach","candidate":"water spinach","label":0,"negativeType":"hard"}
+{"pairId":"spinach#3|condensed-milk","split":"test","mentionId":"spinach#3","mention":"baby spinach leaves","candidateId":"condensed-milk","candidate":"sweetened condensed milk","label":0,"negativeType":"ordinary"}
+{"pairId":"spinach#3|shallot","split":"test","mentionId":"spinach#3","mention":"baby spinach leaves","candidateId":"shallot","candidate":"shallot","label":0,"negativeType":"ordinary"}
+{"pairId":"spinach#4|spinach","split":"test","mentionId":"spinach#4","mention":"spinnach","candidateId":"spinach","candidate":"spinach","label":1,"negativeType":null}
+{"pairId":"spinach#4|lettuce","split":"test","mentionId":"spinach#4","mention":"spinnach","candidateId":"lettuce","candidate":"lettuce","label":0,"negativeType":"hard"}
+{"pairId":"spinach#4|water-spinach","split":"test","mentionId":"spinach#4","mention":"spinnach","candidateId":"water-spinach","candidate":"water spinach","label":0,"negativeType":"hard"}
+{"pairId":"spinach#4|shallot","split":"test","mentionId":"spinach#4","mention":"spinnach","candidateId":"shallot","candidate":"shallot","label":0,"negativeType":"ordinary"}
+{"pairId":"spinach#4|fresh-milk","split":"test","mentionId":"spinach#4","mention":"spinnach","candidateId":"fresh-milk","candidate":"fresh milk","label":0,"negativeType":"ordinary"}
+{"pairId":"spring-onion#1|spring-onion","split":"test","mentionId":"spring-onion#1","mention":"spring onion","candidateId":"spring-onion","candidate":"spring onion","label":1,"negativeType":null}
+{"pairId":"spring-onion#1|garlic","split":"test","mentionId":"spring-onion#1","mention":"spring onion","candidateId":"garlic","candidate":"garlic","label":0,"negativeType":"hard"}
+{"pairId":"spring-onion#1|red-onion","split":"test","mentionId":"spring-onion#1","mention":"spring onion","candidateId":"red-onion","candidate":"red onion","label":0,"negativeType":"hard"}
+{"pairId":"spring-onion#1|shallot","split":"test","mentionId":"spring-onion#1","mention":"spring onion","candidateId":"shallot","candidate":"shallot","label":0,"negativeType":"hard"}
+{"pairId":"spring-onion#1|evaporated-milk","split":"test","mentionId":"spring-onion#1","mention":"spring onion","candidateId":"evaporated-milk","candidate":"evaporated milk","label":0,"negativeType":"ordinary"}
+{"pairId":"spring-onion#1|spinach","split":"test","mentionId":"spring-onion#1","mention":"spring onion","candidateId":"spinach","candidate":"spinach","label":0,"negativeType":"ordinary"}
+{"pairId":"spring-onion#2|spring-onion","split":"test","mentionId":"spring-onion#2","mention":"daun bawang","candidateId":"spring-onion","candidate":"spring onion","label":1,"negativeType":null}
+{"pairId":"spring-onion#2|garlic","split":"test","mentionId":"spring-onion#2","mention":"daun bawang","candidateId":"garlic","candidate":"garlic","label":0,"negativeType":"hard"}
+{"pairId":"spring-onion#2|red-onion","split":"test","mentionId":"spring-onion#2","mention":"daun bawang","candidateId":"red-onion","candidate":"red onion","label":0,"negativeType":"hard"}
+{"pairId":"spring-onion#2|shallot","split":"test","mentionId":"spring-onion#2","mention":"daun bawang","candidateId":"shallot","candidate":"shallot","label":0,"negativeType":"hard"}
+{"pairId":"spring-onion#2|condensed-milk","split":"test","mentionId":"spring-onion#2","mention":"daun bawang","candidateId":"condensed-milk","candidate":"sweetened condensed milk","label":0,"negativeType":"ordinary"}
+{"pairId":"spring-onion#2|evaporated-milk","split":"test","mentionId":"spring-onion#2","mention":"daun bawang","candidateId":"evaporated-milk","candidate":"evaporated milk","label":0,"negativeType":"ordinary"}
+{"pairId":"spring-onion#3|spring-onion","split":"test","mentionId":"spring-onion#3","mention":"scallions","candidateId":"spring-onion","candidate":"spring onion","label":1,"negativeType":null}
+{"pairId":"spring-onion#3|garlic","split":"test","mentionId":"spring-onion#3","mention":"scallions","candidateId":"garlic","candidate":"garlic","label":0,"negativeType":"hard"}
+{"pairId":"spring-onion#3|red-onion","split":"test","mentionId":"spring-onion#3","mention":"scallions","candidateId":"red-onion","candidate":"red onion","label":0,"negativeType":"hard"}
+{"pairId":"spring-onion#3|shallot","split":"test","mentionId":"spring-onion#3","mention":"scallions","candidateId":"shallot","candidate":"shallot","label":0,"negativeType":"hard"}
+{"pairId":"spring-onion#3|fresh-milk","split":"test","mentionId":"spring-onion#3","mention":"scallions","candidateId":"fresh-milk","candidate":"fresh milk","label":0,"negativeType":"ordinary"}
+{"pairId":"spring-onion#3|lettuce","split":"test","mentionId":"spring-onion#3","mention":"scallions","candidateId":"lettuce","candidate":"lettuce","label":0,"negativeType":"ordinary"}
+{"pairId":"unknown-vague#1|water-spinach","split":"test","mentionId":"unknown-vague#1","mention":"something for dinner","candidateId":"water-spinach","candidate":"water spinach","label":0,"negativeType":"unknown"}
+{"pairId":"unknown-vague#1|condensed-milk","split":"test","mentionId":"unknown-vague#1","mention":"something for dinner","candidateId":"condensed-milk","candidate":"sweetened condensed milk","label":0,"negativeType":"unknown"}
+{"pairId":"unknown-vague#1|lettuce","split":"test","mentionId":"unknown-vague#1","mention":"something for dinner","candidateId":"lettuce","candidate":"lettuce","label":0,"negativeType":"unknown"}
+{"pairId":"unknown-vague#2|evaporated-milk","split":"test","mentionId":"unknown-vague#2","mention":"the usual","candidateId":"evaporated-milk","candidate":"evaporated milk","label":0,"negativeType":"unknown"}
+{"pairId":"unknown-vague#2|water-spinach","split":"test","mentionId":"unknown-vague#2","mention":"the usual","candidateId":"water-spinach","candidate":"water spinach","label":0,"negativeType":"unknown"}
+{"pairId":"unknown-vague#2|shallot","split":"test","mentionId":"unknown-vague#2","mention":"the usual","candidateId":"shallot","candidate":"shallot","label":0,"negativeType":"unknown"}
+{"pairId":"unknown-vague#3|lettuce","split":"test","mentionId":"unknown-vague#3","mention":"healthy stuff","candidateId":"lettuce","candidate":"lettuce","label":0,"negativeType":"unknown"}
+{"pairId":"unknown-vague#3|fresh-milk","split":"test","mentionId":"unknown-vague#3","mention":"healthy stuff","candidateId":"fresh-milk","candidate":"fresh milk","label":0,"negativeType":"unknown"}
+{"pairId":"unknown-vague#3|shallot","split":"test","mentionId":"unknown-vague#3","mention":"healthy stuff","candidateId":"shallot","candidate":"shallot","label":0,"negativeType":"unknown"}
+{"pairId":"water-spinach#1|water-spinach","split":"test","mentionId":"water-spinach#1","mention":"water spinach","candidateId":"water-spinach","candidate":"water spinach","label":1,"negativeType":null}
+{"pairId":"water-spinach#1|lettuce","split":"test","mentionId":"water-spinach#1","mention":"water spinach","candidateId":"lettuce","candidate":"lettuce","label":0,"negativeType":"hard"}
+{"pairId":"water-spinach#1|spinach","split":"test","mentionId":"water-spinach#1","mention":"water spinach","candidateId":"spinach","candidate":"spinach","label":0,"negativeType":"hard"}
+{"pairId":"water-spinach#1|spring-onion","split":"test","mentionId":"water-spinach#1","mention":"water spinach","candidateId":"spring-onion","candidate":"spring onion","label":0,"negativeType":"ordinary"}
+{"pairId":"water-spinach#1|red-onion","split":"test","mentionId":"water-spinach#1","mention":"water spinach","candidateId":"red-onion","candidate":"red onion","label":0,"negativeType":"ordinary"}
+{"pairId":"water-spinach#2|water-spinach","split":"test","mentionId":"water-spinach#2","mention":"kangkung","candidateId":"water-spinach","candidate":"water spinach","label":1,"negativeType":null}
+{"pairId":"water-spinach#2|lettuce","split":"test","mentionId":"water-spinach#2","mention":"kangkung","candidateId":"lettuce","candidate":"lettuce","label":0,"negativeType":"hard"}
+{"pairId":"water-spinach#2|spinach","split":"test","mentionId":"water-spinach#2","mention":"kangkung","candidateId":"spinach","candidate":"spinach","label":0,"negativeType":"hard"}
+{"pairId":"water-spinach#2|spring-onion","split":"test","mentionId":"water-spinach#2","mention":"kangkung","candidateId":"spring-onion","candidate":"spring onion","label":0,"negativeType":"ordinary"}
+{"pairId":"water-spinach#2|condensed-milk","split":"test","mentionId":"water-spinach#2","mention":"kangkung","candidateId":"condensed-milk","candidate":"sweetened condensed milk","label":0,"negativeType":"ordinary"}
+{"pairId":"water-spinach#3|water-spinach","split":"test","mentionId":"water-spinach#3","mention":"morning glory greens","candidateId":"water-spinach","candidate":"water spinach","label":1,"negativeType":null}
+{"pairId":"water-spinach#3|lettuce","split":"test","mentionId":"water-spinach#3","mention":"morning glory greens","candidateId":"lettuce","candidate":"lettuce","label":0,"negativeType":"hard"}
+{"pairId":"water-spinach#3|spinach","split":"test","mentionId":"water-spinach#3","mention":"morning glory greens","candidateId":"spinach","candidate":"spinach","label":0,"negativeType":"hard"}
+{"pairId":"water-spinach#3|evaporated-milk","split":"test","mentionId":"water-spinach#3","mention":"morning glory greens","candidateId":"evaporated-milk","candidate":"evaporated milk","label":0,"negativeType":"ordinary"}
+{"pairId":"water-spinach#3|shallot","split":"test","mentionId":"water-spinach#3","mention":"morning glory greens","candidateId":"shallot","candidate":"shallot","label":0,"negativeType":"ordinary"}

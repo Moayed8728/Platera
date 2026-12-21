@@ -1,5 +1,20 @@
 # Testing strategy
 
+## Docker Maven bootstrap
+
+`backend/.mvn/bootstrap-maven.sh` bootstraps the pinned wrapper distribution in the Linux image before copying the POM. It uses visible downloader diagnostics, at most three 120-second attempts and 5/10-second backoff. Dependency resolution, packaging and tests are separate steps; the helper does not retry them. Wrapper URL, checksum verification and service/toolchain versions are unchanged. Permanent failure still fails the build.
+
+`python3 scripts/test_maven_bootstrap.py` runs four network-free regression cases on Linux: immediate success, recovery after one failed download, bounded permanent failure and timeout-status propagation. Compose CI runs the same checks. On Windows, from the repository root:
+
+```powershell
+$sourcePath = (Get-Location).Path
+docker run --rm --mount "type=bind,source=$sourcePath,target=/src,readonly" -w /src python:3.12-slim python scripts/test_maven_bootstrap.py
+```
+
+For bootstrap/download regressions, validate an uncached image build as well; a cached successful layer cannot exercise distribution download. Use a separate image/Compose project, port and database volume for health/outage/live-contract smoke so normal development services and data remain running.
+
+## Application checks
+
 | Layer | Foundation evidence | Feature coverage to add |
 |---|---|---|
 | Java | JUnit, Mockito, MVC security/readiness, authenticated HTTP hop and timeout | Service and repository tests, JWT and ownership checks, validation, catalog expiry, checkout concurrency and idempotency |

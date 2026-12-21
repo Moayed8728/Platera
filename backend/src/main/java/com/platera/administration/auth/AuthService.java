@@ -101,6 +101,35 @@ public class AuthService {
                         HttpStatus.UNAUTHORIZED, "UNAUTHENTICATED", "Sign in to continue."));
     }
 
+    /**
+     * Changes the signed-in user's password after checking the current one. Wrong current passwords are throttled per
+     * account, so a stolen access token cannot be used to guess the password. Existing tokens stay valid until they
+     * expire (at most the access-token lifetime); see ADR 0004.
+     */
+    @Transactional
+    public void changePassword(AuthenticatedUser user, String currentPassword, String newPassword) {
+        requirePasswordWithinLimit(newPassword);
+        var throttleKey = "password-change:" + user.id();
+        throttle.check(throttleKey);
+        var account = accounts.findByIdForUpdate(user.id())
+                .filter(UserAccount::isActive)
+                .orElseThrow(() -> new ProblemException(
+                        HttpStatus.UNAUTHORIZED, "UNAUTHENTICATED", "Sign in to continue."));
+        var withinLimit = currentPassword.getBytes(StandardCharsets.UTF_8).length <= MAX_PASSWORD_BYTES;
+        var hasHash = account.getPasswordHash() != null;
+        if (!withinLimit || !hasHash || !passwords.matches(currentPassword, account.getPasswordHash())) {
+            throttle.recordFailure(throttleKey);
+            throw new ProblemException(HttpStatus.BAD_REQUEST, "CURRENT_PASSWORD_INCORRECT",
+                    "The current password is incorrect.");
+        }
+        throttle.recordSuccess(throttleKey);
+        if (passwords.matches(newPassword, account.getPasswordHash())) {
+            throw new ProblemException(HttpStatus.BAD_REQUEST, "PASSWORD_UNCHANGED",
+                    "Choose a password different from the current one.");
+        }
+        account.changePasswordHash(passwords.encode(newPassword));
+    }
+
     private static void requirePasswordWithinLimit(String password) {
         if (password.getBytes(StandardCharsets.UTF_8).length > MAX_PASSWORD_BYTES) {
             throw new ProblemException(HttpStatus.BAD_REQUEST, "PASSWORD_TOO_LONG",

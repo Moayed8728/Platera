@@ -1,5 +1,7 @@
 # GitHub setup and initial publication
 
+Current delivery responsibility (21 December 2026): all implementing collaborators/agents deliver tested, committed, pushed task branches with issue coverage to the project lead; the lead or explicitly designated human manages PRs, reviews, merges and issue/milestone closure. Agents stop after branch handoff. The setup/publication/PR commands below are human-lead procedures, not standing agent authorization. The owner's earlier decision to leave branch-protection settings and Garrah's GitHub addition unchanged still applies.
+
 The verified shared repository is `Moayed8728/Platera`. The initial publication instructions below also apply to new repositories. The project owner must choose the destination, visibility and collaborator handles. Review `git status`, `git ls-files` and the academic sharing permissions before publishing. The course brief's local reference copy and `.env` are ignored. Initial publication is a one-time main bootstrap, followed by feature branches and pull requests.
 
 In PowerShell from the repository root, after the local foundation commit exists:

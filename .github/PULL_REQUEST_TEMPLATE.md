@@ -1,5 +1,7 @@
 ## Task and module
 
+For the human project lead or a human explicitly designated by the lead: use the implementer's pushed branch and handoff to complete this PR. Implementing agents stop at branch delivery and do not create/update this PR, coordinate reviewers, merge or close issues.
+
 Task ID, owner and module. Link the GitHub issue with `Closes #` when all criteria are met.
 
 ## Summary and scope

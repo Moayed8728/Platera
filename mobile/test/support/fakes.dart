@@ -50,6 +50,20 @@ class FakeAuthApi implements AuthApi {
     return SignedIn(accessToken: 'token-for-$key', profile: profile(key));
   }
 
+  /// Password of the signed-in user for [changePassword].
+  String currentPassword = 'current password 1';
+  final passwordChanges = <String>[];
+
+  @override
+  Future<void> changePassword(String current, String next) async {
+    if (current != currentPassword) {
+      throw const AuthFailure('CURRENT_PASSWORD_INCORRECT');
+    }
+    if (next == currentPassword) throw const AuthFailure('PASSWORD_UNCHANGED');
+    currentPassword = next;
+    passwordChanges.add(next);
+  }
+
   AccountProfile profile(String email) => AccountProfile(
     id: '00000000-0000-4000-8000-000000000001',
     email: email,

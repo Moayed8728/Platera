@@ -97,6 +97,39 @@ class AuditEntry {
   final DateTime occurredAt;
 }
 
+/// One account in the administrator directory. Java never sends password
+/// hashes or tokens.
+class AdminUser {
+  const AdminUser({
+    required this.id,
+    required this.email,
+    required this.role,
+    required this.active,
+    required this.createdAt,
+    this.merchantApproval,
+  });
+
+  factory AdminUser.fromJson(Map<String, Object?> json) => AdminUser(
+    id: json['id']! as String,
+    email: json['email']! as String,
+    role: UserRole.fromApi(json['role']! as String),
+    active: json['status'] == 'ACTIVE',
+    createdAt: DateTime.parse(json['createdAt']! as String),
+    merchantApproval: json['merchantApproval'] is String
+        ? MerchantApproval.fromApi(json['merchantApproval']! as String)
+        : null,
+  );
+
+  final String id;
+  final String email;
+  final UserRole role;
+  final bool active;
+  final DateTime createdAt;
+
+  /// Only for merchants.
+  final MerchantApproval? merchantApproval;
+}
+
 class AdminOverview {
   const AdminOverview(this.counts);
 
@@ -133,6 +166,10 @@ abstract interface class AdminApi {
     required String reason,
   });
   Future<List<AuditEntry>> audit();
+
+  /// Newest accounts first. [query] matches part of the email; [role] null
+  /// lists every role.
+  Future<List<AdminUser>> users({String query = '', UserRole? role});
 }
 
 class DioAdminApi implements AdminApi {
@@ -205,6 +242,22 @@ class DioAdminApi implements AdminApi {
     ),
     AuditEntry.fromJson,
   );
+
+  @override
+  Future<List<AdminUser>> users({String query = '', UserRole? role}) async =>
+      _items(
+        await _map(
+          () => _client.get<Object?>(
+            '/api/v1/admin/users',
+            queryParameters: {
+              'size': 100,
+              if (query.trim().isNotEmpty) 'q': query.trim(),
+              if (role != null) 'role': role.apiValue,
+            },
+          ),
+        ),
+        AdminUser.fromJson,
+      );
 
   static List<T> _items<T>(
     Map<String, Object?> page,

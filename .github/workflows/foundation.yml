@@ -115,6 +115,8 @@ jobs:
           python-version: '3.12'
       - name: Generate isolated credentials
         run: pwsh -NoProfile -File scripts/New-DevEnv.ps1
+      - name: Verify Maven bootstrap retry policy
+        run: python scripts/test_maven_bootstrap.py
       - run: docker compose config --quiet
       - run: docker compose up --build -d
       - run: python scripts/smoke_stack.py --exercise-failure

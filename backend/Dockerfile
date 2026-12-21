@@ -3,8 +3,9 @@ WORKDIR /workspace
 COPY .mvn/ .mvn/
 RUN apt-get update && apt-get install -y --no-install-recommends unzip && rm -rf /var/lib/apt/lists/*
 COPY --chmod=0755 mvnw ./
+RUN sh .mvn/bootstrap-maven.sh
 COPY pom.xml ./
-RUN ./mvnw -B dependency:go-offline
+RUN ./mvnw -B -ntp dependency:go-offline
 COPY src/ src/
 RUN ./mvnw -B -DskipTests package
 

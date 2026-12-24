@@ -66,12 +66,29 @@ Shared session changes in `mobile/lib/core/`:
 - `api_client.dart`: an interceptor attaches `Authorization: Bearer` to every request except those marked `skipAuthExtra`, and signs the user out when Java answers `401`.
 - `app_router.dart`: signed-out users can open only `/sign-in`, `/create-account` and `/connection`; signed-in users are kept inside their role's home. Role homes show the account and a Sign out button.
 
+## Implemented in ADM-003 (security, accounts, password change)
+
+Decisions and limits are in [ADR 0004](../decisions/0004-administration-security-and-privacy.md). These endpoints await Moayed's contract review and independent human review.
+
+| Operation | Behaviour |
+|---|---|
+| `POST /api/v1/auth/login` (changed) | After 5 wrong passwords for one email within 15 minutes, that email gets `429 TOO_MANY_ATTEMPTS` with `Retry-After` for 15 minutes, even with the right password. Unknown emails behave the same. A correct password clears the count |
+| `POST /api/v1/users/me/password` | Signed-in users. Body `{"currentPassword":"...","newPassword":"..."}`. `204`; `400 CURRENT_PASSWORD_INCORRECT`, `PASSWORD_UNCHANGED`, `PASSWORD_TOO_LONG` or `VALIDATION_FAILED`; `429 TOO_MANY_ATTEMPTS` after 5 wrong current passwords. Role, status and approval cannot be changed. Other tokens stay valid until they expire |
+| `GET /api/v1/admin/users?role=&status=&q=&page=0&size=20` | Admin only. `UserPage` of `{id, email, role, status, merchantApproval?, createdAt}`, newest first. `q` matches part of the email, case-insensitively (at most 254 characters; `%` and `_` are literal) |
+| `GET /api/v1/admin/users/{userId}` | Admin only. Adds `hasPassword`, `merchantDecisionReason` and `merchantDecidedAt`. `404 USER_NOT_FOUND`. Never returns password hashes or tokens |
+
+Throttle state is in memory per instance and is configured under `platera.security.login-throttle`. Hashed keys only; emails are never logged.
+
+In Flutter, the admin workspace has an **Accounts** tab (email search, role filter, waiting/rejected/disabled markers) and a key icon that opens **Change password**. `ChangePasswordScreen.open(context)` needs no shared route, so the customer and merchant homes can link to it once their owners agree. Sign-in explains `TOO_MANY_ATTEMPTS`.
+
 ## Pending
 
-- Order statistics (`/api/v1/admin/statistics`) once orders exist; admin user list and disabling accounts from the app.
+- Order statistics (`/api/v1/admin/statistics`) once orders exist (MKT-002, INT-001). Nothing is estimated before then.
+- Disabling and enabling accounts from the app: needs a migration so the audit log accepts account actions ([ADR 0004](../decisions/0004-administration-security-and-privacy.md) proposal 4).
+- Revoking other tokens when a password changes (ADR 0004 proposal 5).
 - Linking an approved merchant to the stores they own (the merchant endpoints must still check store ownership).
-- Admin account provisioning process: none exists yet outside the `dev` demo accounts.
-- Sign-in rate limiting or lockout is not implemented.
+- Change password links from customer and merchant homes (Qaid and Garrah screens).
+- Administrator provisioning outside `dev` follows the manual process in ADR 0004 decision 6; there is no endpoint.
 
 ## V3 delivery boundary
 

@@ -155,6 +155,31 @@ class AdminReviewIntegrationTest extends PostgresIntegrationTest {
         assertThat(((Number) JsonPath.read(body, "$.admins")).longValue()).isGreaterThanOrEqualTo(1);
     }
 
+    @Test
+    void overviewCountsOnlyWhatCustomersCanBuy() throws Exception {
+        long stores = overviewCount("storesActive");
+        long available = overviewCount("listingsAvailable");
+
+        listingOfNewMerchant("overview.pending@example.invalid", "PENDING");
+        assertThat(overviewCount("storesActive")).isEqualTo(stores);
+        assertThat(overviewCount("listingsAvailable")).isEqualTo(available);
+
+        var listing = listingOfNewMerchant("overview.approved@example.invalid", "APPROVED");
+        assertThat(overviewCount("storesActive")).isEqualTo(stores + 1);
+        assertThat(overviewCount("listingsAvailable")).isEqualTo(available + 1);
+
+        moderate(listing, "HIDDEN", "Not for sale").andExpect(status().isOk());
+        assertThat(overviewCount("storesActive")).isEqualTo(stores + 1);
+        assertThat(overviewCount("listingsAvailable")).isEqualTo(available);
+    }
+
+    private long overviewCount(String field) throws Exception {
+        var body = mvc.perform(get("/api/v1/admin/overview").header(HttpHeaders.AUTHORIZATION, bearer(admin)))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        return ((Number) JsonPath.read(body, "$." + field)).longValue();
+    }
+
     private ResultActions moderate(UUID listing, String status, String reason) throws Exception {
         return mvc.perform(patch("/api/v1/admin/listings/{id}/moderation", listing)
                 .header(HttpHeaders.AUTHORIZATION, bearer(admin))

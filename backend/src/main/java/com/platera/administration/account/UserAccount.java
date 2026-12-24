@@ -87,6 +87,14 @@ public class UserAccount {
         this.merchantDecidedAt = Objects.requireNonNull(now);
     }
 
+    /** Replaces the password hash. The caller has already verified the current password. */
+    public void changePasswordHash(String newPasswordHash) {
+        if (passwordHash == null) {
+            throw new IllegalStateException("Accounts without a password cannot change it");
+        }
+        this.passwordHash = Objects.requireNonNull(newPasswordHash);
+    }
+
     /** Approval state for merchants; {@code null} for customers and administrators. */
     public MerchantApproval getMerchantApproval() {
         if (role != Role.MERCHANT) {

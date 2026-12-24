@@ -23,3 +23,8 @@ platera:
       issuer: platera-api
       audience: platera-mobile
       access-token-ttl: 15m
+    login-throttle:
+      max-failures: 5
+      window: 15m
+      lockout: 15m
+      max-tracked-keys: 10000

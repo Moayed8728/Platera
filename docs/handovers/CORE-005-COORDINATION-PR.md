@@ -40,9 +40,10 @@ scope, including later-phase policies. Phase 4 implementation is outside this de
 
 Local verification on main baseline `fa458de`: `python -m pytest -q` from `ai-service`
 with the locked runtime environment passed **105 tests**, including existing OpenAPI/basket
-and new checkout/profile/status validation cases. `git diff --check` passed. The branch has no
-new provider, SQL, Flutter routing or security filter to exercise in integration. The four PR
-jobs and real PostgreSQL mutation scenarios remain separate acceptance steps.
+and new checkout/profile/status validation cases. `git diff --check` passed. Isolated Compose build,
+Java/Python readiness, PostgreSQL migrations/seed, Python outage/recovery and live browse/OpenAPI,
+identity, authorization and CORS checks passed. New write endpoints are contract-only, so real
+PostgreSQL mutation scenarios and the four final-head PR jobs remain separate acceptance steps.
 
 #47 stays open. Coordination decisions and immediate Phase 3 implementation interfaces are
 accepted. The camera wire is checked in. Later-phase recommendation/plan/feedback wire schemas, remaining persistence

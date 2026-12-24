@@ -28,6 +28,31 @@ class FakeAdminApi implements AdminApi {
     ),
   ];
   final audits = <AuditEntry>[];
+  final accounts = <AdminUser>[
+    AdminUser(
+      id: 'u1',
+      email: 'shopper@example.com',
+      role: UserRole.customer,
+      active: true,
+      createdAt: DateTime.utc(2026, 12, 1),
+    ),
+    AdminUser(
+      id: 'u2',
+      email: 'fresh.shop@example.com',
+      role: UserRole.merchant,
+      active: true,
+      createdAt: DateTime.utc(2026, 12, 10),
+      merchantApproval: MerchantApproval.pending,
+    ),
+    AdminUser(
+      id: 'u3',
+      email: 'gone@example.com',
+      role: UserRole.customer,
+      active: false,
+      createdAt: DateTime.utc(2026, 11, 2),
+    ),
+  ];
+  final userQueries = <(String, UserRole?)>[];
   AdminFailure? failNextDecision;
 
   @override
@@ -92,6 +117,15 @@ class FakeAdminApi implements AdminApi {
 
   @override
   Future<List<AuditEntry>> audit() async => audits.reversed.toList();
+
+  @override
+  Future<List<AdminUser>> users({String query = '', UserRole? role}) async {
+    userQueries.add((query, role));
+    return accounts
+        .where((u) => u.email.contains(query.toLowerCase()))
+        .where((u) => role == null || u.role == role)
+        .toList();
+  }
 
   void _log(String action, String subject, String reason) => audits.add(
     AuditEntry(
@@ -207,6 +241,35 @@ void main() {
     ]);
   });
 
+  testWidgets('accounts can be searched and filtered by role', (tester) async {
+    final admin = await openAdmin(tester);
+    await openTab(tester, 'Accounts');
+
+    expect(find.text('shopper@example.com'), findsOneWidget);
+    expect(find.textContaining('Store · Waiting'), findsOneWidget);
+    expect(find.textContaining('Disabled'), findsOneWidget);
+
+    await tester.tap(
+      find.descendant(
+        of: find.byWidgetPredicate((widget) => widget is SegmentedButton),
+        matching: find.text('Stores'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('shopper@example.com'), findsNothing);
+    expect(find.text('fresh.shop@example.com'), findsOneWidget);
+    expect(admin.userQueries.last, ('', UserRole.merchant));
+
+    await tester.enterText(
+      find.widgetWithText(TextField, 'Search by email'),
+      'nobody',
+    );
+    await tester.testTextInput.receiveAction(TextInputAction.search);
+    await tester.pumpAndSettle();
+    expect(find.text('No accounts match.'), findsOneWidget);
+    expect(admin.userQueries.last, ('nobody', UserRole.merchant));
+  });
+
   test('admin data parses Java responses', () {
     final listing = ModeratedListing.fromJson({
       'id': 'l',
@@ -221,6 +284,25 @@ void main() {
     });
     expect(listing.hidden, isTrue);
     expect(listing.price, '4.50');
+    final merchant = AdminUser.fromJson({
+      'id': 'u',
+      'email': 'shop@example.com',
+      'role': 'MERCHANT',
+      'status': 'DISABLED',
+      'merchantApproval': 'REJECTED',
+      'createdAt': '2026-12-01T00:00:00Z',
+    });
+    expect(merchant.role, UserRole.merchant);
+    expect(merchant.active, isFalse);
+    expect(merchant.merchantApproval, MerchantApproval.rejected);
+    final customer = AdminUser.fromJson({
+      'id': 'c',
+      'email': 'c@example.com',
+      'role': 'CUSTOMER',
+      'status': 'ACTIVE',
+      'createdAt': '2026-12-01T00:00:00Z',
+    });
+    expect(customer.merchantApproval, isNull);
     final overview = AdminOverview.fromJson({'customers': 3, 'admins': 1});
     expect(overview['customers'], 3);
     expect(overview['listingsHidden'], 0);

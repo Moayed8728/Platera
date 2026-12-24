@@ -15,3 +15,21 @@ Phase 2 recovery adds `integration/MerchantMarketplaceAdapter`, owned by Moayed 
 ## V3 delivery boundary
 
 Garrah next implements owned store/product/listing edits, package/discount/expiry validation, pickup capacity and reservation/release/collection behind the existing port. Marketplace owns the enclosing order transaction. Supply misleading-name metadata and price/stock/expiry-change scenarios to Cognitive evaluation. Use shared UI components; router/theme changes go through Qaid and migrations through Moayed. No independent order persistence.
+
+## Phase 3 independent domain work — MER-002
+
+`merchant/domain/InventoryBalance` implements immutable whole-package reserve, release, collection and absolute physical recount calculations. It preserves `0 <= reserved <= onHand`; recounts cannot displace reservations. `merchant/domain/PickupCapacity` implements one-place booking/cancellation and capacity changes that preserve bookings. Boundary checks reject overdraw, overbooking, nonpositive mutation counts and integer overflow cases before producing a new value.
+
+These values have no Spring bean, endpoint, persistence or order identity. They do not provide authorization, concurrency control or idempotency. Future writers must read locked authoritative rows and persist stock, pickup, reservation receipts and Marketplace orders in the same Java transaction. Cancellation releases one pickup place; collection's pickup accounting awaits the reviewed lifecycle decision. Domain tests alone do not verify simultaneous purchasing.
+
+Phase 2 is accepted, but live writers still require the affected CORE-005 #47 packet, Qaid's transaction approval and Moayed's migration allocation. UI-002 #22 has now merged through PR #58 and closed; MER-003 #38 live operational screens still need the relevant Merchant contracts/providers and are outside this assigned increment. See [the partial MER-002 handover](../handovers/MER-002-DOMAIN.md) for audit, checks, remaining criteria and local setup.
+
+## Store, product and listing validation increment
+
+`StoreDetails` validates required name/city and optional description/pickup instructions using existing V1/V2 character limits. `ProductDetails` validates name, optional description/category and exact positive numeric(12,3) package quantities, reusing MerchantCatalog.Unit (G/ML/EACH) and enforcing whole EACH quantities. `CatalogConstraints` shares text/decimal checks: outer ASCII-space trimming, Unicode character counts, nonblank/NUL-safe text and exact numeric bounds without silent rounding. Optional absent text remains null; supplied blank text is rejected.
+
+`ListingTerms` validates exact positive numeric(12,2) MYR prices and a discounted price strictly below original. Discount amount and percentage are derived; percentage uses DECIMAL128 for repeating fractions, without changing the monetary values. Its requireUnexpiredAt method enforces expiry strictly after the supplied Instant. It reads no system clock and does not replace MerchantCatalog's full approval/moderation/activation/stock eligibility. Representing historical terms does not authorize offering them for sale.
+
+The current product schema has no verified dietary/allergen evidence, so ProductDetails explicitly reports UNKNOWN for both. Names, descriptions and categories never become safety evidence. These are isolated values, not entities, API DTOs, Spring beans or persistence; InventoryBalance, PickupCapacity and their 14 original tests remain unchanged.
+
+The [contract proposal](../handovers/MER-002-CONTRACT-PROPOSAL.md) is **PROPOSAL, NOT APPROVED**. It covers owned catalog/inventory/pickup operations, conceptual receipts, replay/rollback and a candidate cross-module lock hierarchy, with numbered decisions for Moayed, Qaid and Elnamla. In particular, the shared product table has no merchant ownership field; one referencing listing cannot authorize a shared product edit. No shared contract, SQL allocation, endpoint, writer or Flutter screen is added. Garrah's scoped implementation and documentation were prepared with Codex assistance and require human review/assessed disclosure. #35 remains partially addressed.

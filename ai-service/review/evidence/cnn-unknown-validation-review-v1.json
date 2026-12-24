@@ -1,0 +1,18 @@
+{
+  "status": "REVIEW_ONLY",
+  "source": "https://data.mendeley.com/datasets/chv7dmvtfm/1",
+  "licence": "CC BY 4.0",
+  "sourceEntries": 2052,
+  "uniqueImages": 2033,
+  "crossKnownDirectMatches": 99,
+  "quarantinedImages": 262,
+  "retainedBySourceClass": {
+    "Onion": 1014,
+    "Chilli": 757
+  },
+  "retainedGroups": 1333,
+  "manifestSha256": "7bb3eb81d9f8c4376681175453f4555885cf3a230e3e98ffe74688c1905f0898",
+  "confirmedCaptureSessions": 0,
+  "approvedForCalibration": false,
+  "protectedTestScored": false
+}

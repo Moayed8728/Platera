@@ -4,6 +4,7 @@ import json
 import pytest
 
 import mendeley_development as protocol
+from calibrate_mendeley_rejection import choose_threshold
 
 
 def test_approved_memberships_are_verified_without_opening_test_images(tmp_path, monkeypatch):
@@ -29,3 +30,11 @@ def test_approved_memberships_are_verified_without_opening_test_images(tmp_path,
     (tmp_path / "memberships.json").write_text(json.dumps(partitions))
     with pytest.raises(ValueError, match="approved membership"):
         protocol.load(tmp_path, images)
+
+
+def test_group_threshold_rejects_a_pool_with_saturated_unknown_scores():
+    known = [(.99, True), (.90, True), (.81, False)]
+    result = choose_threshold(known, {"first": .85, "second": .87}, 0)
+    assert result["knownCorrectAccepted"] == 2
+    assert result["knownIncorrectAccepted"] == result["unknownGroupsAccepted"] == 0
+    assert choose_threshold(known, {"saturated": 1.0}, 0)["outcome"] == "ABSTAIN_ALL"

@@ -68,6 +68,8 @@ public class SecurityConfiguration {
                         .requestMatchers("/error").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/users/me").authenticated()
                         .requestMatchers(HttpMethod.POST, "/api/v1/users/me/password").authenticated()
+                        .requestMatchers("/api/v1/cart", "/api/v1/checkout/**", "/api/v1/orders/**")
+                                .authenticated()
                         .requestMatchers("/api/v1/admin/**").hasRole(Role.ADMIN.name())
                         .requestMatchers("/api/v1/merchant/**")
                                 .hasAuthority(AuthenticatedUser.APPROVED_MERCHANT_AUTHORITY)
@@ -89,6 +91,16 @@ public class SecurityConfiguration {
         business.setAllowedMethods(List.of("GET", "POST", "PATCH", "OPTIONS"));
         business.setAllowedHeaders(List.of("Authorization", "Content-Type"));
         business.setAllowCredentials(false);
+        var cart = new CorsConfiguration(business);
+        cart.setAllowedMethods(List.of("GET", "PUT", "OPTIONS"));
+        source.registerCorsConfiguration("/api/v1/cart", cart);
+        var checkout = new CorsConfiguration(business);
+        checkout.setAllowedMethods(List.of("POST", "OPTIONS"));
+        source.registerCorsConfiguration("/api/v1/checkout/intents", checkout);
+        var checkoutCommit = new CorsConfiguration(checkout);
+        checkoutCommit.setAllowedHeaders(List.of("Authorization", "Content-Type", "Idempotency-Key"));
+        source.registerCorsConfiguration("/api/v1/checkout", checkoutCommit);
+        source.registerCorsConfiguration("/api/v1/orders/*/cancel", checkout);
         source.registerCorsConfiguration("/api/v1/**", business);
         return source;
     }

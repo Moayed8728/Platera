@@ -30,6 +30,7 @@ public interface CatalogReadPort {
             UUID id,
             UUID storeId,
             UUID productId,
+            UUID ingredientId,
             String name,
             BigDecimal originalPrice,
             BigDecimal discountedPrice,

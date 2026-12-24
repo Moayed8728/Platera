@@ -72,7 +72,7 @@ public class MerchantMarketplaceAdapter implements CatalogReadPort, PickupReadPo
     }
 
     private static Listing listing(MerchantCatalog.Offer offer) {
-        return new Listing(offer.listingId(), offer.storeId(), offer.productId(), offer.name(),
+        return new Listing(offer.listingId(), offer.storeId(), offer.productId(), offer.ingredientId(), offer.name(),
                 offer.originalPrice(), offer.discountedPrice(), offer.expiresAt(), offer.packageQuantity(),
                 offer.packageUnit().name(), offer.availablePackages());
     }

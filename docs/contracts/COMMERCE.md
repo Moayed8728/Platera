@@ -10,7 +10,9 @@ Qaid owns the customer's persistent cart, checkout intent, order lifecycle and r
 One cart belongs to the authenticated customer and contains a single store's unique listing IDs
 with positive whole package counts. Java generates an opaque UUID revision and replaces it on
 every committed cart content change. `POST /api/v1/checkout/intents` binds the current nonempty
-cart revision, store and customer to an intent valid for 24 hours. Issuing an intent has no stock
+cart revision, store, current per-line package prices and customer to an intent valid for 24 hours.
+Freeze the expected prices as part of the intent so offsetting price changes with an unchanged
+grand total still produce `PRICE_CHANGED`. Issuing an intent has no stock
 effect. `POST /api/v1/checkout` takes `intentId`, `pickupSlotId`, two-place MYR `expectedTotal` and
 UUID `Idempotency-Key`. Java checks the revision, exact line prices/total, owner, eligibility, expiry,
 quantities and pickup capacity while holding the transaction locks. A changed cart must obtain a

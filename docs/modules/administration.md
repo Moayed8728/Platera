@@ -81,6 +81,23 @@ Throttle state is in memory per instance and is configured under `platera.securi
 
 In Flutter, the admin workspace has an **Accounts** tab (email search, role filter, waiting/rejected/disabled markers) and a key icon that opens **Change password**. `ChangePasswordScreen.open(context)` needs no shared route, so the customer and merchant homes can link to it once their owners agree. Sign-in explains `TOO_MANY_ATTEMPTS`.
 
+## Implemented in ADM-003 (admin app on shared components, overview metrics)
+
+**Lists.** Stores, Listings, Accounts and Activity load 50 rows at a time with **Load more**. Before this, the app showed the first 100 rows and gave no sign that there were more. Rows are keyed by id, so a row that moves to a later page is not shown twice.
+
+**Accounts.** Search uses the shared `SearchFilterField`. **Disabled only** uses the existing `status` filter. Tapping an account opens read-only details from `GET /api/v1/admin/users/{userId}`.
+
+**Layout.** Windows at least 840 logical pixels wide use a navigation rail; narrower ones keep the bottom bar. Filters wrap, and widget tests cover every tab at 320 pixels wide with 200% text.
+
+**Overview.** `GET /api/v1/admin/overview` has two additional counts:
+
+| Field | Calculation |
+|---|---|
+| `storesActive` | Size of `MerchantCatalog.activeStores()`: active stores whose owner is `ACTIVE` and `APPROVED` |
+| `listingsAvailable` | Size of `MerchantCatalog.availableOffers(now)`: listings a customer can buy now (active, visible, not expired, in stock) |
+
+Both are counted live from Merchant's own rules, not estimated. `listingsVisible` only means that administrators have not hidden the listing; it includes expired and sold-out ones. Orders, customer savings and sustainability figures are not shown, because no orders exist yet.
+
 ## Pending
 
 - Order statistics (`/api/v1/admin/statistics`) once orders exist (MKT-002, INT-001). Nothing is estimated before then.

@@ -1,0 +1,9 @@
+{
+  "purpose": "Original synthetic development grammar checks, not independent evaluation",
+  "cases": 40,
+  "annotatedFields": 144,
+  "exactFields": 144,
+  "latencyCalls": 400,
+  "medianMs": 0.27054999999999996,
+  "p95Ms": 0.4549
+}

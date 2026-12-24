@@ -131,7 +131,7 @@ def test_decimal_pantry_and_conflicting_quantities(knowledge):
 
 @pytest.mark.parametrize("text", [
     "RM10 for two; 20", "RM10 for two; avoid broccoli and cashews",
-    "RM10 for two; no allergies", "RM10 for two; 2 meals",
+    "RM10 for two; no allergies; allergic to broccoli", "RM10 for two; two meals per person",
     "RM10 for two; -2 days", "RM10 for two; under -5 minutes",
 ])
 def test_unresolved_input_never_reports_parsed(text, knowledge):

@@ -72,7 +72,7 @@ def test_greedy_can_be_more_expensive_without_false_optimality():
     source["recipes"][0]["ingredients"] = [dict(source["recipes"][0]["ingredients"][0], quantity="1.000")]
     source["listings"][0].update(packageQuantity="1000.000", discountedPrice="3.00")
     source["listings"].append(dict(source["listings"][0], id="50000000-0000-4000-8000-000000000002",
-                                    packageQuantity="2.000", discountedPrice="1.00"))
+                                    productId="40000000-0000-4000-8000-000000000002",packageQuantity="2.000", discountedPrice="1.00"))
     graph = KnowledgeGraph(Snapshot.model_validate(source))
     derived = graph.derive(next(iter(graph.recipes)), 2)
     assert search_basket(graph, derived, 1000, method="greedy").cost_cents == 300
@@ -138,6 +138,7 @@ def test_small_random_oracle_uses_independent_integer_enumeration():
             prices.append(price)
             stocks.append(stock)
             offers.append(dict(source["listings"][0], id=f"50000000-0000-4000-8000-{index + 1:012d}",
+                               productId=f"40000000-0000-4000-8000-{index + 1:012d}",
                                packageQuantity=str(quantity), discountedPrice=f"{price}.00", availablePackages=stock))
         source["listings"] = offers
         graph = KnowledgeGraph(Snapshot.model_validate(source))

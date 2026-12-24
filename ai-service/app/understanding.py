@@ -35,18 +35,22 @@ class UnderstoodRequest(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
     outcome: Literal["PARSED", "NEEDS_CLARIFICATION", "INVALID_INPUT"] = "NEEDS_CLARIFICATION"
-    parser_version: str = "english-rules-v1"
+    parser_version: str = "english-rules-v2"
     budget: str | None = None
     servings: int | None = None
     meal_types: list[str] = Field(default_factory=list)
     preferred_ingredients: list[str] = Field(default_factory=list)
+    required_ingredients: list[str] = Field(default_factory=list)
     excluded_ingredients: list[str] = Field(default_factory=list)
     dietary_requirements: list[str] = Field(default_factory=list)
     allergies: list[str] = Field(default_factory=list)
+    allergy_statement: Literal["UNPROVIDED", "USER_STATED_NONE", "REPORTED", "UNRESOLVED", "CONFLICT"] = "UNPROVIDED"
+    meal_count: int | None = None
     preparation_minutes: int | None = None
     pantry: list[PantryAmount] = Field(default_factory=list)
     planning_days: int | None = None
     evidence: list[Observation] = Field(default_factory=list)
+    unresolved_mentions: list[Observation] = Field(default_factory=list)
     clarifications: list[Clarification] = Field(default_factory=list)
 
 
@@ -54,6 +58,17 @@ _NUMBERS = {name: str(n) for n, name in enumerate(
     ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten")
 )}
 _NUMBER = r"(?:-?\d+(?:\.\d+)?|zero|one|two|three|four|five|six|seven|eight|nine|ten)"
+_ALLOWED = set((
+    "i have a an the for on of to and with but please cook want include prefer "
+    "without exclude avoid no allergic allergy allergies contains pantry "
+    "budget rm myr under only people persons serving servings serves day days minute minutes "
+    "min mins hour hours hr hrs kg g ml l each piece pieces gram grams kilogram kilograms "
+    "millilitre millilitres milliliter milliliters litre litres liter liters breakfast lunch dinner snack "
+    "vegetarian vegan halal prep preparation time planning plan in at most up maximum within meal meals "
+    "must required use known"
+).split()) | set(_NUMBERS)
+_UNIT = r"(?:kilograms?|kg|grams?|g|millilit(?:re|er)s?|ml|lit(?:re|er)s?|l|each|pieces?)"
+_NO_ALLERGIES = r"\bno (?:known )?allergies\b(?=\s*(?:$|[;,.!?\n]))"
 
 
 def understand_request(text: object, ingredients: list[Ingredient]) -> UnderstoodRequest:
@@ -110,14 +125,17 @@ def understand_request(text: object, ingredients: list[Ingredient]) -> Understoo
             setattr(result, field, values.pop())
 
     scalar("budget", r"\b(?:rm|myr)\s*(?P<number>-?\d+(?:\.\d+)?)(?!\d|[.,]\d)", 9999999999, money=True)
-    scalar("servings", rf"\bfor\s+(?P<number>{_NUMBER})(?:\s+(?:people|persons|servings))?\b(?!\s*(?:days?|minutes?|hours?|meals?)\b)", 100)
-    scalar("planning_days", rf"(?<![\w.-])(?P<number>{_NUMBER})\s*days?\b", 3)
-    scalar("preparation_minutes", rf"(?<![\w.-])(?P<number>{_NUMBER})\s*(?P<unit>minutes?|mins?|hours?|hrs?)\b", 1440,
+    serving_prefix = rf"(?:(?:\bfor|\bserves)\s+|\bservings?\s*:\s*|\b(?={_NUMBER}\s+(?:people|persons|servings)\b))"
+    scalar("servings", rf"{serving_prefix}(?P<number>{_NUMBER})(?:\s+(?:people|persons|servings))?\b(?!\s*-?\s*(?:days?|minutes?|mins?|hours?|hrs?|meals?)\b)", 100)
+    scalar("planning_days", rf"(?<![\w.-])(?P<number>{_NUMBER})\s*-?\s*days?\b", 3)
+    scalar("meal_count", rf"(?<![\w.-])(?P<number>{_NUMBER})\s*meals?\b", 9)
+    scalar("preparation_minutes", rf"(?<![\w.-])(?P<number>{_NUMBER})\s*-?\s*(?P<unit>minutes?|mins?|hours?|hrs?)\b", 1440,
            multiplier=lambda m: 60 if m.group("unit").startswith(("h",)) else 1)
 
     for field, marker in (("budget", r"\b(?:rm|myr|budget)"),
                           ("servings", r"\b(?:people|persons|servings)\b"),
                           ("planning_days", r"\bdays?\b"),
+                          ("meal_count", r"\bmeals\b"),
                           ("preparation_minutes", r"\b(?:minutes?|mins?|hours?|hrs?|quick)\b")):
         if re.search(marker, source) and not any(e.field == field for e in result.evidence):
             clarify(field, "UNKNOWN")
@@ -139,6 +157,7 @@ def understand_request(text: object, ingredients: list[Ingredient]) -> Understoo
             offset = clause_match.start() + segment_match.start()
             markers = list(re.finditer(
                 r"\b(?P<allergy>allergic to|allergy to|allergies include)|"
+                r"\b(?P<required>must include|must use|required)\b|"
                 r"\b(?P<exclude>without|exclude|avoid|no)\b|"
                 r"\b(?P<pantry>i have|pantry contains|pantry:)|"
                 r"\b(?P<prefer>prefer|include|with|want|cook|but include)\b", segment))
@@ -151,15 +170,25 @@ def understand_request(text: object, ingredients: list[Ingredient]) -> Understoo
                 name = next(iter(canonical))
                 prefix = [m for m in markers if m.end() <= match.start()]
                 mode = prefix[-1].lastgroup if prefix else inherited_mode
-                field = {"allergy": "allergies", "exclude": "excluded_ingredients", "pantry": "pantry"}.get(mode, "preferred_ingredients")
+                field = {"allergy": "allergies", "exclude": "excluded_ingredients", "pantry": "pantry", "required": "required_ingredients"}.get(mode, "preferred_ingredients")
                 if field == "pantry":
                     before_start = prefix[-1].end() if prefix else 0
                     before = segment[before_start:match.start()]
-                    quantity = re.search(rf"(?P<n>{_NUMBER})\s*(?P<u>kg|g|ml|l|each)\s*$", before)
+                    quantity = re.search(rf"(?P<n>{_NUMBER})\s*(?P<u>{_UNIT})\s*$", before)
+                    quantity_start = offset + before_start + quantity.start() if quantity else None
+                    quantity_end = offset + match.start() if quantity else None
+                    if quantity is None:
+                        quantity = re.match(rf"\s*[:(]?\s*(?P<n>{_NUMBER})\s*(?P<u>{_UNIT})\b", segment[match.end():])
+                        if quantity:
+                            quantity_start = offset + match.end()
+                            quantity_end = quantity_start + quantity.end()
                     amount = PantryAmount(ingredient=name)
                     if quantity:
                         value = number(quantity.group("n"))
-                        unit = quantity.group("u")
+                        raw_unit = quantity.group("u")
+                        unit = ("kg" if raw_unit.startswith("kilogram") else "g" if raw_unit.startswith("gram")
+                                else "ml" if raw_unit.startswith("millilit") else "l" if raw_unit.startswith("lit")
+                                else "each" if raw_unit.startswith("piece") else raw_unit)
                         value *= 1000 if unit in {"kg", "l"} else 1
                         if value <= 0 or value > 999999999 or value != value.quantize(Decimal("0.001")):
                             clarify("pantry", "INVALID")
@@ -167,7 +196,7 @@ def understand_request(text: object, ingredients: list[Ingredient]) -> Understoo
                             amount.quantity = format(value.quantize(Decimal("0.001")), "f").rstrip("0").rstrip(".")
                             amount.unit = {"kg": "G", "g": "G", "l": "ML", "ml": "ML", "each": "EACH"}[unit]
                             evidence("pantry_quantity", amount.quantity, "HARD",
-                                     offset + before_start + quantity.start(), offset + match.start())
+                                     quantity_start, quantity_end)
                     else:
                         clarify("pantry", "UNKNOWN")
                     if amount not in result.pantry:
@@ -177,10 +206,25 @@ def understand_request(text: object, ingredients: list[Ingredient]) -> Understoo
                 elif name not in getattr(result, field):
                     getattr(result, field).append(name)
                 evidence(field, name, "SOFT" if field == "preferred_ingredients" else "HARD", offset + match.start(), offset + match.end())
-            if markers and not matches and any(m.lastgroup in {"exclude", "allergy", "pantry", "prefer"} for m in markers):
+            stated_none = re.search(_NO_ALLERGIES, segment)
+            if markers and not matches and not stated_none and any(m.lastgroup in {"exclude", "allergy", "pantry", "prefer", "required"} for m in markers):
                 # 'I have RM28' is a budget statement, not a pantry declaration.
                 if not re.search(r"\bi have\s+(?:rm|myr)\s*\d", segment):
                     clarify("ingredients", "UNKNOWN")
+            # Preserve unresolved hard text for clarification rather than silently
+            # losing an unfamiliar allergen or mandatory ingredient.
+            scoped = [(m.lastgroup, m.end(), markers[i+1].start() if i+1 < len(markers) else len(segment)) for i,m in enumerate(markers)]
+            if not markers and inherited_mode in {"allergy", "exclude", "pantry", "required"}:
+                scoped = [(inherited_mode, 0, len(segment))]
+            for mode, start, end in scoped:
+                if mode not in {"allergy", "exclude", "pantry", "required"} or (stated_none and start <= stated_none.end()):
+                    continue
+                chunk = segment[start:end]
+                residue = ingredient_pattern.sub(" ", chunk) if ingredient_pattern else chunk
+                if any(word not in _ALLOWED for word in re.findall(r"[^\W\d_]+", residue)):
+                    field = {"allergy":"allergies", "exclude":"excluded_ingredients", "pantry":"pantry", "required":"required_ingredients"}[mode]
+                    result.unresolved_mentions.append(Observation(field=field, value=chunk.strip(), strength="HARD", start=offset+start, end=offset+end))
+                    clarify(field, "UNKNOWN")
             if markers:
                 inherited_mode = markers[-1].lastgroup
 
@@ -195,10 +239,11 @@ def understand_request(text: object, ingredients: list[Ingredient]) -> Understoo
             result.dietary_requirements.append(value)
         evidence("dietary_requirements", value, "HARD", *match.span())
 
-    if set(result.preferred_ingredients) & (set(result.excluded_ingredients) | set(result.allergies)):
+    requested_ingredients = set(result.preferred_ingredients) | set(result.required_ingredients)
+    if requested_ingredients & (set(result.excluded_ingredients) | set(result.allergies)):
         clarify("ingredients", "CONFLICT")
     # This is a conservative language conflict signal, not dietary certification.
-    if result.dietary_requirements and result.preferred_ingredients:
+    if result.dietary_requirements and requested_ingredients:
         clarify("dietary_requirements", "UNKNOWN")
     if any(p.ingredient in result.allergies + result.excluded_ingredients for p in result.pantry):
         clarify("pantry", "CONFLICT")
@@ -207,7 +252,7 @@ def understand_request(text: object, ingredients: list[Ingredient]) -> Understoo
     if re.search(r"\b(?:ignore|override|system|execute|instruction|shell|prompt)\b", source):
         clarify("text", "UNSUPPORTED")
     # Do not claim complete understanding for unrecognized restrictions or prose.
-    if re.search(r"\b(?:allerg|diet|intoleran|exclude|avoid|without|prefer|pantry)\w*", source):
+    if re.search(r"\b(?:allerg|diet|intoleran|exclude|avoid|without|prefer|pantry)\w*", source) and not re.search(_NO_ALLERGIES, source):
         if not any(e.field in {"allergies", "dietary_requirements", "excluded_ingredients", "preferred_ingredients", "pantry"} for e in result.evidence):
             clarify("text", "UNKNOWN")
     residual_chars = list(source)
@@ -216,15 +261,22 @@ def understand_request(text: object, ingredients: list[Ingredient]) -> Understoo
     residual = "".join(residual_chars)
     residual = ingredient_pattern.sub(" ", residual) if ingredient_pattern else residual
     residual = re.sub(r"\b(?:gluten-free|dairy-free)\b", " ", residual)
-    allowed = set((
-        "i have a an the for on of to and with but please cook want include prefer "
-        "without exclude avoid no allergic allergy allergies contains pantry "
-        "budget rm myr under only people persons servings day days minute minutes "
-        "min mins hour hours hr hrs kg g ml l each breakfast lunch dinner snack "
-        "vegetarian vegan halal preparation time planning in at most up maximum"
-    ).split()) | set(_NUMBERS)
-    if re.search(r"\d", residual) or any(word not in allowed for word in re.findall(r"[^\W\d_]+", residual)):
+    if re.search(r"\d", residual) or any(word not in _ALLOWED for word in re.findall(r"[^\W\d_]+", residual)):
         clarify("text", "UNKNOWN")
+    none_statement = re.search(_NO_ALLERGIES, source)
+    reports_allergy = bool(result.allergies) or any(item.field == "allergies" for item in result.unresolved_mentions)
+    if none_statement and reports_allergy:
+        result.allergy_statement = "CONFLICT"
+        clarify("allergies", "CONFLICT")
+    elif none_statement:
+        result.allergy_statement = "USER_STATED_NONE"
+        evidence("allergy_statement", "USER_STATED_NONE", "HARD", *none_statement.span())
+    elif any(item.field == "allergies" for item in result.unresolved_mentions):
+        result.allergy_statement = "UNRESOLVED"
+    elif result.allergies:
+        result.allergy_statement = "REPORTED"
+    elif re.search(r"\ballerg", source):
+        result.allergy_statement = "UNRESOLVED"
     for field in ("budget", "servings"):
         if getattr(result, field) is None and not any(c.field == field for c in result.clarifications):
             clarify(field, "MISSING")

@@ -260,6 +260,8 @@ def search_basket(graph: KnowledgeGraph, derivation: Derivation, budget_cents: i
             if method == "branch_and_bound" and best and state.cost > best.cost:
                 continue
             if state.index == len(derivation.requirements):
+                if not constraints.required <= {item.ingredient for item in state.allocations}:
+                    continue
                 if best is None or _goal_order(state) < _goal_order(best):
                     best = state
                 if method == "astar":
@@ -335,6 +337,8 @@ def validate_basket(graph, derivation, result, budget_cents, constraints=Constra
         consumed[key] = consumed.get(key, Fraction(0)) + allocation.quantity
         if supply[key] < 0:
             raise ValueError("Ingredient conservation violated")
+    if not constraints.required <= {item.ingredient for item in result.allocations}:
+        raise ValueError("Mandatory ingredient is missing")
     if len({(b.ingredient, b.unit) for b in result.balances}) != len(result.balances):
         raise ValueError("Repeated balance")
     if {(b.ingredient, b.unit) for b in result.balances} != supply.keys():

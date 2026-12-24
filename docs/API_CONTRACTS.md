@@ -4,7 +4,7 @@
 |---|---|
 | [Public health](contracts/public.openapi.yaml) | Implemented |
 | [Cognitive health and snapshot validation](contracts/cognitive.openapi.yaml) | Implemented and merged via PR #10 |
-| [Public business](contracts/business-draft.openapi.yaml) | Browse/auth/admin subset implemented; remaining operations proposed |
+| [Public business](contracts/business-draft.openapi.yaml) | Browse/auth/admin subset implemented. Checkout, profile and status contracts accepted with providers pending. Other operations remain draft |
 | [Internal reasoning](contracts/reasoning-draft.openapi.yaml) | Proposed for module review |
 | [Persistent pantry](contracts/pantry-draft.openapi.yaml) | Phase 2 pantry baseline accepted via owner-reported team review; schema/fixtures tested; retention/persistence activation decisions in CORE-005 #47; no runtime endpoint |
 
@@ -73,3 +73,9 @@ Schema tests check examples, boundaries, UUID/time formats, closed request prope
 ## Final acceptance boundary
 
 The project lead reported completed team review and authorized Phase 2 completion/merges on 20 December. This accepts the proposal register, compatibility/ownership/migration policy and tested pantry baseline. No formal GitHub review submissions or named reviewer signatures are invented. CORE-005 #47 owns every remaining detailed schema/privacy/rollout/persistence decision before live operation activation, including the still-unspecified pantry replay-retention duration. Legacy draft endpoints are not opened or blanket-approved by phase acceptance.
+
+CORE-005 accepted checkout semantics and provider ownership are defined in [Commerce](contracts/COMMERCE.md). The [implementation handoff](handovers/CORE-005-COORDINATION-PR.md) records the reported approvals, migration sequencing and review gates.
+
+[Ingredient recognition OpenAPI](contracts/recognition.openapi.yaml) specifies accepted D11–D13 public/private byte bounds and confirmation DTOs. Runtime activation belongs to Phase 4.
+
+D15–D17 use opt-in `contractVersion: 2` in the business recommendation operation and the [private reasoning contract](contracts/reasoning-draft.openapi.yaml). Legacy text-only requests keep the legacy outcome shape. V2 carries snapshot versions, reviewed facts, hard/soft evidence and bounded outcomes. A non-recommended outcome carries no purchasable basket. Java independently validates and hands an explicitly confirmed basket to Marketplace when the later provider is activated.

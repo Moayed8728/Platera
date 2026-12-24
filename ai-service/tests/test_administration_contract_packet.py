@@ -40,5 +40,61 @@ def test_password_and_throttle_paths_are_documented_without_writer_activation():
     assert paths["/api/v1/auth/login"]["post"]["responses"]["429"]["$ref"].endswith("/Throttled")
     assert "204" in paths["/api/v1/users/me/password"]["post"]["responses"]
     assert "/api/v1/admin/users/{userId}" in paths
-    assert "/api/v1/admin/users/{userId}/status" not in paths
-    assert "patch" not in paths["/api/v1/users/me"]
+    for path in ("/api/v1/admin/users/{userId}/status", "/api/v1/users/me"):
+        assert paths[path]["patch"]["x-implementation-status"] == "accepted-contract-pending-provider"
+
+
+def test_profile_and_status_mutations_reject_privileged_and_blank_fields():
+    validate("Profile", {key: BASE[key] for key in ("id", "email", "role")})
+    validate("ProfileChange", {"displayName": None})
+    validate("ProfileChange", {"displayName": "PLATERA test customer"})
+    for payload in ({}, {"displayName": "  "}, {"displayName": "a\0b"}, {"displayName": None, "role": "ADMIN"}):
+        with pytest.raises(ValidationError):
+            validate("ProfileChange", payload)
+    validate("AccountStatusChange", {"status": "DISABLED", "reason": "Synthetic moderation case"})
+    with pytest.raises(ValidationError):
+        validate("AccountStatusChange", {"status": "DISABLED", "reason": " "})
+
+
+def test_checkout_intent_contract_cannot_accept_forged_owner_or_legacy_checkout():
+    intent = {"id": BASE["id"], "cartRevision": BASE["id"], "expiresAt": "2026-12-26T00:00:00Z"}
+    validate("CheckoutIntent", intent)
+    legacy = {"pickupSlotId": BASE["id"], "expectedTotal": "12.50"}
+    request = legacy | {"intentId": intent["id"]}
+    validate("Checkout", request)
+    for invalid in (legacy, request | {"customerId": BASE["id"]}, request | {"expectedTotal": 12.5}):
+        with pytest.raises(ValidationError):
+            validate("Checkout", invalid)
+    checkout = SPEC["paths"]["/api/v1/checkout"]["post"]
+    assert set(checkout["responses"]) >= {"200", "201", "404", "409", "410", "503"}
+    assert checkout["parameters"] == [{"$ref": "#/components/parameters/IdempotencyKey"}]
+
+
+def test_recognition_contract_requires_explicit_quantity_and_excludes_safety_claims():
+    camera = yaml.safe_load((Path(__file__).parents[2] / "docs/contracts/recognition.openapi.yaml").read_text())
+    schema = lambda name: Draft202012Validator({"$ref": f"#/components/schemas/{name}", "components": camera["components"]},
+                                               format_checker=FormatChecker())
+    unknown = {"recognitionId": BASE["id"], "ingredientId": None, "label": None, "outcome": "UNKNOWN",
+               "confidence": .3, "modelVersion": "contract-fixture", "requiresConfirmation": True, "expiresAt": "2026-12-25T00:10:00Z"}
+    schema("Recognition").validate(unknown)
+    for invalid in (unknown | {"ingredientId": BASE["id"]}, unknown | {"allergySafe": True}, unknown | {"quantity": "1"}):
+        with pytest.raises(ValidationError):
+            schema("Recognition").validate(invalid)
+    confirmed = {"ingredientId": BASE["id"], "quantity": "2", "unit": "EACH", "userConfirmed": True}
+    schema("Confirmation").validate(confirmed)
+    with pytest.raises(ValidationError):
+        schema("Confirmation").validate(confirmed | {"quantity": "0.5"})
+
+
+def test_recommendation_versions_distinguish_legacy_and_cannot_expose_incomplete_basket():
+    validate("MealRequest", {"text": "Dinner for two"})
+    validate("MealRequestV2", {"contractVersion": 2, "text": "Dinner for two"})
+    with pytest.raises(ValidationError):
+        validate("MealRequest", {"contractVersion": 2, "text": "Dinner for two"})
+    payload = {"contractVersion": 2, "snapshotId": BASE["id"], "ruleVersion": "test-v2", "outcome": "INCOMPLETE",
+               "parsed": {"allergyStatement": "UNPROVIDED", "observations": []}, "clarifications": [], "results": []}
+    validate("RecommendationsV2", payload)
+    with pytest.raises(ValidationError):
+        validate("RecommendationsV2", payload | {"outcome": "RECOMMENDED"})
+    with pytest.raises(ValidationError):
+        validate("Recommendations", payload)

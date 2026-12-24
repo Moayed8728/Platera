@@ -74,6 +74,26 @@ paths:
               schema: {$ref: '#/components/schemas/Profile'}
         '401': {$ref: '#/components/responses/Problem'}
         '403': {$ref: '#/components/responses/Problem'}
+    patch:
+      operationId: updateOwnProfile
+      x-required-role: signed
+      x-implementation-status: accepted-contract-pending-provider
+      security: [{Bearer: []}]
+      description: Updates the caller's display name. An empty object is rejected with 400 and leaves the profile unchanged. Explicit null clears the name. The server trims outer Unicode whitespace and rejects blank or NUL-containing names.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ProfileChange'}
+      responses:
+        '200':
+          description: Current profile after applying the update.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Profile'}
+        '400': {$ref: '#/components/responses/Problem'}
+        '401': {$ref: '#/components/responses/Problem'}
+        '403': {$ref: '#/components/responses/Problem'}
   /api/v1/users/me/password:
     post:
       operationId: changeOwnPassword
@@ -307,10 +327,28 @@ paths:
         '403': {$ref: '#/components/responses/Problem'}
         '400': {$ref: '#/components/responses/Problem'}
         '409': {$ref: '#/components/responses/Problem'}
+  /api/v1/checkout/intents:
+    post:
+      operationId: createCheckoutIntent
+      x-required-role: customer
+      x-implementation-status: accepted-contract-pending-provider
+      security: [{Bearer: []}]
+      description: Creates an intent bound to the authenticated customer and current nonempty cart revision. The intent expires after 24 hours and reserves no stock or pickup capacity.
+      responses:
+        '201':
+          description: Checkout intent created.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/CheckoutIntent'}
+        '401': {$ref: '#/components/responses/Problem'}
+        '403': {$ref: '#/components/responses/Problem'}
+        '409': {$ref: '#/components/responses/Problem'}
   /api/v1/checkout:
     post:
       operationId: checkout
       x-required-role: customer
+      x-implementation-status: accepted-contract-pending-provider
+      description: Commits one order and its stock and pickup reservation atomically. During receipt retention an identical replay returns the existing order in its current state. A changed payload under the same scoped key or consumed intent conflicts.
       security: [{Bearer: []}]
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
@@ -321,14 +359,22 @@ paths:
             schema: {$ref: '#/components/schemas/Checkout'}
       responses:
         '201':
-          description: Successful checkout operation.
+          description: First successful commit.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Order'}
+        '200':
+          description: Successful replay returning the existing order in its current state.
           content:
             application/json:
               schema: {$ref: '#/components/schemas/Order'}
         '401': {$ref: '#/components/responses/Problem'}
         '403': {$ref: '#/components/responses/Problem'}
         '400': {$ref: '#/components/responses/Problem'}
+        '404': {$ref: '#/components/responses/Problem'}
         '409': {$ref: '#/components/responses/Problem'}
+        '410': {$ref: '#/components/responses/Problem'}
+        '503': {$ref: '#/components/responses/Problem'}
   /api/v1/orders:
     get:
       operationId: listOrders
@@ -458,19 +504,23 @@ paths:
   /api/v1/recommendations:
     post:
       operationId: recommend
+      x-implementation-status: accepted-contract-phase-4-provider
+      description: A text-only request keeps the legacy response. Explicit contractVersion 2 opts into typed evidence and INCOMPLETE. Java independently validates every returned basket against the current snapshot before showing it. Any basket action requires customer confirmation and Marketplace revalidation.
       x-required-role: customer
       security: [{Bearer: []}]
       requestBody:
         required: true
         content:
           application/json:
-            schema: {$ref: '#/components/schemas/MealRequest'}
+            schema:
+              oneOf: [{$ref: '#/components/schemas/MealRequest'}, {$ref: '#/components/schemas/MealRequestV2'}]
       responses:
         '200':
           description: Successful recommend operation.
           content:
             application/json:
-              schema: {$ref: '#/components/schemas/Recommendations'}
+              schema:
+                oneOf: [{$ref: '#/components/schemas/Recommendations'}, {$ref: '#/components/schemas/RecommendationsV2'}]
         '401': {$ref: '#/components/responses/Problem'}
         '403': {$ref: '#/components/responses/Problem'}
         '400': {$ref: '#/components/responses/Problem'}
@@ -550,6 +600,31 @@ paths:
         '401': {$ref: '#/components/responses/Problem'}
         '403': {$ref: '#/components/responses/Problem'}
         '404': {$ref: '#/components/responses/Problem'}
+  /api/v1/admin/users/{userId}/status:
+    patch:
+      operationId: setAdminUserStatus
+      x-required-role: admin
+      x-implementation-status: accepted-contract-pending-provider
+      security: [{Bearer: []}]
+      parameters:
+        - {name: userId, in: path, required: true, schema: {$ref: '#/components/schemas/Id'}}
+      description: Changes account status and appends its audit event in the same transaction. Disable revokes existing sessions. Conflicts are SELF_CHANGE, STATUS_UNCHANGED and LAST_ADMIN.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/AccountStatusChange'}
+      responses:
+        '200':
+          description: Current account directory detail after the change.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AdminUserDetail'}
+        '400': {$ref: '#/components/responses/Problem'}
+        '401': {$ref: '#/components/responses/Problem'}
+        '403': {$ref: '#/components/responses/Problem'}
+        '404': {$ref: '#/components/responses/Problem'}
+        '409': {$ref: '#/components/responses/Problem'}
   /api/v1/admin/merchants:
     get:
       operationId: listMerchants
@@ -789,6 +864,25 @@ components:
         email: {"type":"string","format":"email"}
         role: {$ref: '#/components/schemas/Role'}
         merchantApproval: {$ref: '#/components/schemas/MerchantApproval'}
+        displayName: {$ref: '#/components/schemas/DisplayName'}
+    DisplayName:
+      type: [string, 'null']
+      minLength: 1
+      maxLength: 80
+      pattern: '^(?![\s\S]*\u0000)(?=[\s\S]*\S)[\s\S]+$'
+    ProfileChange:
+      type: object
+      additionalProperties: false
+      required: [displayName]
+      properties:
+        displayName: {$ref: '#/components/schemas/DisplayName'}
+    AccountStatusChange:
+      type: object
+      additionalProperties: false
+      required: [status, reason]
+      properties:
+        status: {enum: [ACTIVE, DISABLED]}
+        reason: {type: string, minLength: 1, maxLength: 500, pattern: '^(?![\s\S]*\u0000)(?=[\s\S]*\S)[\s\S]+$'}
     MerchantApproval:
       type: string
       enum: [PENDING, APPROVED, REJECTED]
@@ -907,15 +1001,26 @@ components:
         total: {$ref: '#/components/schemas/Money'}
     Cart:
       type: object
-      required: [items, total, currency]
+      required: [items, total, currency, revision]
       properties:
         items: {type: array, items: {$ref: '#/components/schemas/Line'}}
         total: {$ref: '#/components/schemas/Money'}
         currency: {"const":"MYR"}
+        revision: {$ref: '#/components/schemas/Id'}
+    CheckoutIntent:
+      type: object
+      additionalProperties: false
+      required: [id, cartRevision, expiresAt]
+      properties:
+        id: {$ref: '#/components/schemas/Id'}
+        cartRevision: {$ref: '#/components/schemas/Id'}
+        expiresAt: {$ref: '#/components/schemas/Timestamp'}
     Checkout:
       type: object
-      required: [pickupSlotId, expectedTotal]
+      additionalProperties: false
+      required: [intentId, pickupSlotId, expectedTotal]
       properties:
+        intentId: {$ref: '#/components/schemas/Id'}
         pickupSlotId: {$ref: '#/components/schemas/Id'}
         expectedTotal: {$ref: '#/components/schemas/Money'}
     OrderStatus:
@@ -955,8 +1060,39 @@ components:
     MealRequest:
       type: object
       required: [text]
+      not: {required: [contractVersion]}
       properties:
         text: {"type":"string","minLength":1,"maxLength":500}
+    MealRequestV2:
+      type: object
+      additionalProperties: false
+      required: [contractVersion, text]
+      properties:
+        contractVersion: {const: 2}
+        text: {type: string, minLength: 1, maxLength: 500}
+        confirmedInputs: {$ref: '#/components/schemas/ConfirmedInputs'}
+    ConfirmedInputs:
+      type: object
+      additionalProperties: false
+      properties:
+        pantry:
+          type: array
+          maxItems: 100
+          items: {$ref: '#/components/schemas/IngredientAmount'}
+        substitutions:
+          type: array
+          maxItems: 50
+          items:
+            type: object
+            additionalProperties: false
+            required: [recipeId, ingredientId, replacementId, condition, snapshotId, confirmed]
+            properties:
+              recipeId: {$ref: '#/components/schemas/Id'}
+              ingredientId: {$ref: '#/components/schemas/Id'}
+              replacementId: {$ref: '#/components/schemas/Id'}
+              snapshotId: {$ref: '#/components/schemas/Id'}
+              condition: {type: string, minLength: 1, maxLength: 500}
+              confirmed: {const: true}
     Recommendation:
       type: object
       required: [recipeId, storeId, items, total, explanation]
@@ -969,9 +1105,82 @@ components:
     Recommendations:
       type: object
       required: [outcome, results]
+      not: {required: [contractVersion]}
       properties:
         outcome: {"type":"string","enum":["RECOMMENDED","NO_FEASIBLE_RECIPE","NEEDS_CLARIFICATION"]}
         results: {type: array, items: {$ref: '#/components/schemas/Recommendation'}}
+    RecommendationsV2:
+      type: object
+      additionalProperties: false
+      required: [contractVersion, snapshotId, ruleVersion, outcome, parsed, clarifications, results]
+      properties:
+        contractVersion: {const: 2}
+        snapshotId: {$ref: '#/components/schemas/Id'}
+        ruleVersion: {type: string, minLength: 1, maxLength: 80}
+        modelVersion: {type: [string, 'null'], minLength: 1, maxLength: 80}
+        pantryVersion: {type: [string, 'null'], minLength: 1, maxLength: 80}
+        planVersion: {type: [string, 'null'], minLength: 1, maxLength: 80}
+        outcome: {enum: [RECOMMENDED, NO_FEASIBLE_RECIPE, NEEDS_CLARIFICATION, INCOMPLETE]}
+        parsed: {$ref: '#/components/schemas/ParsedRequestV2'}
+        clarifications:
+          type: array
+          maxItems: 25
+          items: {type: string, minLength: 1, maxLength: 80}
+        results:
+          type: array
+          maxItems: 10
+          items: {$ref: '#/components/schemas/RecommendationV2'}
+      if: {properties: {outcome: {const: RECOMMENDED}}}
+      then: {properties: {results: {minItems: 1}}}
+      else: {properties: {results: {maxItems: 0}}}
+    ParsedRequestV2:
+      type: object
+      additionalProperties: false
+      required: [allergyStatement, observations]
+      properties:
+        allergyStatement: {enum: [UNPROVIDED, USER_STATED_NONE, REPORTED, UNRESOLVED, CONFLICT]}
+        budget: {$ref: '#/components/schemas/Money'}
+        servings: {type: integer, minimum: 1, maximum: 100}
+        requiredIngredientIds: {type: array, maxItems: 100, uniqueItems: true, items: {$ref: '#/components/schemas/Id'}}
+        preferredIngredientIds: {type: array, maxItems: 100, uniqueItems: true, items: {$ref: '#/components/schemas/Id'}}
+        excludedIngredientIds: {type: array, maxItems: 100, uniqueItems: true, items: {$ref: '#/components/schemas/Id'}}
+        observations:
+          type: array
+          maxItems: 100
+          items:
+            type: object
+            additionalProperties: false
+            required: [field, strength, origin]
+            properties:
+              field: {type: string, minLength: 1, maxLength: 80}
+              strength: {enum: [HARD, SOFT]}
+              origin: {enum: [TEXT, USER_CONFIRMATION, VALIDATED_SNAPSHOT]}
+              span:
+                description: Half-open input character offsets. Java validates bounds against the request.
+                type: array
+                minItems: 2
+                maxItems: 2
+                items: {type: integer, minimum: 0, maximum: 500}
+    RecommendationV2:
+      allOf:
+        - $ref: '#/components/schemas/Recommendation'
+        - type: object
+          required: [allocationEvidence, requiresConfirmation]
+          properties:
+            requiresConfirmation: {const: true}
+            allocationEvidence:
+              type: array
+              maxItems: 100
+              items:
+                type: object
+                additionalProperties: false
+                required: [ingredientId, listingId, suppliedQuantity, unit, method]
+                properties:
+                  ingredientId: {$ref: '#/components/schemas/Id'}
+                  listingId: {$ref: '#/components/schemas/Id'}
+                  suppliedQuantity: {$ref: '#/components/schemas/Quantity'}
+                  unit: {$ref: '#/components/schemas/Unit'}
+                  method: {enum: [EXACT, FUZZY, NEURAL, SUBSTITUTION]}
     Substitution:
       type: object
       required: [ingredientId, replacementId, rationale]

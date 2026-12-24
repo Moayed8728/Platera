@@ -204,4 +204,48 @@ class AuthenticationIntegrationTest extends PostgresIntegrationTest {
                 .andExpect(status().isForbidden());
     }
 
+    @Test
+    void repeatedWrongPasswordsLockTheEmailEvenForTheRightPassword() throws Exception {
+        register("throttled@example.invalid", PASSWORD).andExpect(status().isCreated());
+        for (int attempt = 0; attempt < 5; attempt++) {
+            signIn("throttled@example.invalid", "wrong password " + attempt)
+                    .andExpect(status().isUnauthorized())
+                    .andExpect(jsonPath("$.code").value("INVALID_CREDENTIALS"));
+        }
+
+        signIn("Throttled@Example.invalid", PASSWORD)
+                .andExpect(status().isTooManyRequests())
+                .andExpect(header().string("Retry-After", org.hamcrest.Matchers.matchesPattern("[1-9][0-9]*")))
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
+                .andExpect(jsonPath("$.code").value("TOO_MANY_ATTEMPTS"))
+                .andExpect(content().string(org.hamcrest.Matchers.not(
+                        org.hamcrest.Matchers.containsString("throttled@example.invalid"))));
+
+        register("unthrottled@example.invalid", PASSWORD).andExpect(status().isCreated());
+        signIn("unthrottled@example.invalid", PASSWORD).andExpect(status().isOk());
+    }
+
+    @Test
+    void unknownEmailsAreThrottledLikeRegisteredOnes() throws Exception {
+        for (int attempt = 0; attempt < 5; attempt++) {
+            signIn("ghost@example.invalid", PASSWORD).andExpect(status().isUnauthorized());
+        }
+        signIn("ghost@example.invalid", PASSWORD)
+                .andExpect(status().isTooManyRequests())
+                .andExpect(jsonPath("$.code").value("TOO_MANY_ATTEMPTS"));
+    }
+
+    @Test
+    void successfulSignInResetsTheFailureCount() throws Exception {
+        register("forgetful@example.invalid", PASSWORD).andExpect(status().isCreated());
+        for (int attempt = 0; attempt < 4; attempt++) {
+            signIn("forgetful@example.invalid", "wrong password!").andExpect(status().isUnauthorized());
+        }
+        signIn("forgetful@example.invalid", PASSWORD).andExpect(status().isOk());
+        for (int attempt = 0; attempt < 4; attempt++) {
+            signIn("forgetful@example.invalid", "wrong password!").andExpect(status().isUnauthorized());
+        }
+        signIn("forgetful@example.invalid", PASSWORD).andExpect(status().isOk());
+    }
+
 }

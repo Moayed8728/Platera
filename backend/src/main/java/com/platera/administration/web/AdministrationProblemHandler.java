@@ -1,7 +1,9 @@
 package com.platera.administration.web;
 
+import com.platera.administration.auth.LoginThrottle;
 import java.net.URI;
 import java.util.List;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
@@ -23,6 +25,14 @@ public class AdministrationProblemHandler {
     @ExceptionHandler(ProblemException.class)
     ResponseEntity<ProblemDetail> handle(ProblemException problem) {
         return respond(problem.status(), problem.code(), problem.getMessage());
+    }
+
+    @ExceptionHandler(LoginThrottle.LoginThrottledException.class)
+    ResponseEntity<ProblemDetail> handle(LoginThrottle.LoginThrottledException throttled) {
+        var problem = respond(throttled.status(), throttled.code(), throttled.getMessage()).getBody();
+        return ResponseEntity.status(throttled.status())
+                .header(HttpHeaders.RETRY_AFTER, Long.toString(throttled.retryAfterSeconds()))
+                .body(problem);
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)

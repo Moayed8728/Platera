@@ -22,19 +22,23 @@ public class AuthService {
     private final UserAccountRepository accounts;
     private final PasswordEncoder passwords;
     private final AccessTokenService tokens;
+    private final LoginThrottle throttle;
     private final Clock clock;
     /** Compared against when no usable account exists, so response time does not reveal registered emails. */
     private final String unusedHash;
 
     @Autowired
-    public AuthService(UserAccountRepository accounts, PasswordEncoder passwords, AccessTokenService tokens) {
-        this(accounts, passwords, tokens, Clock.systemUTC());
+    public AuthService(UserAccountRepository accounts, PasswordEncoder passwords, AccessTokenService tokens,
+            LoginThrottle throttle) {
+        this(accounts, passwords, tokens, throttle, Clock.systemUTC());
     }
 
-    AuthService(UserAccountRepository accounts, PasswordEncoder passwords, AccessTokenService tokens, Clock clock) {
+    AuthService(UserAccountRepository accounts, PasswordEncoder passwords, AccessTokenService tokens,
+            LoginThrottle throttle, Clock clock) {
         this.accounts = accounts;
         this.passwords = passwords;
         this.tokens = tokens;
+        this.throttle = throttle;
         this.clock = clock;
         this.unusedHash = passwords.encode(UUID.randomUUID().toString());
     }
@@ -64,15 +68,24 @@ public class AuthService {
         }
     }
 
+    /**
+     * Throttled per normalised email, registered or not: a locked key gets {@code 429} before any password check, so
+     * the lockout neither reveals whether the account exists nor costs a BCrypt comparison.
+     */
     @Transactional(readOnly = true)
     public AuthDtos.Session signIn(String email, String password) {
-        var account = accounts.findByEmail(EmailAddresses.normalize(email)).orElse(null);
+        var normalized = EmailAddresses.normalize(email);
+        var throttleKey = "sign-in:" + normalized;
+        throttle.check(throttleKey);
+        var account = accounts.findByEmail(normalized).orElse(null);
         var withinLimit = password.getBytes(StandardCharsets.UTF_8).length <= MAX_PASSWORD_BYTES;
         var hasHash = account != null && account.getPasswordHash() != null;
         var matches = withinLimit && passwords.matches(password, hasHash ? account.getPasswordHash() : unusedHash);
         if (!hasHash || !matches) {
+            throttle.recordFailure(throttleKey);
             throw new ProblemException(HttpStatus.UNAUTHORIZED, "INVALID_CREDENTIALS", "Email or password is incorrect.");
         }
+        throttle.recordSuccess(throttleKey);
         if (!account.isActive()) {
             throw new ProblemException(HttpStatus.FORBIDDEN, "ACCOUNT_DISABLED", "This account is disabled.");
         }
@@ -86,6 +99,35 @@ public class AuthService {
                 .map(AuthDtos.Profile::of)
                 .orElseThrow(() -> new ProblemException(
                         HttpStatus.UNAUTHORIZED, "UNAUTHENTICATED", "Sign in to continue."));
+    }
+
+    /**
+     * Changes the signed-in user's password after checking the current one. Wrong current passwords are throttled per
+     * account, so a stolen access token cannot be used to guess the password. Existing tokens stay valid until they
+     * expire (at most the access-token lifetime); see ADR 0004.
+     */
+    @Transactional
+    public void changePassword(AuthenticatedUser user, String currentPassword, String newPassword) {
+        requirePasswordWithinLimit(newPassword);
+        var throttleKey = "password-change:" + user.id();
+        throttle.check(throttleKey);
+        var account = accounts.findByIdForUpdate(user.id())
+                .filter(UserAccount::isActive)
+                .orElseThrow(() -> new ProblemException(
+                        HttpStatus.UNAUTHORIZED, "UNAUTHENTICATED", "Sign in to continue."));
+        var withinLimit = currentPassword.getBytes(StandardCharsets.UTF_8).length <= MAX_PASSWORD_BYTES;
+        var hasHash = account.getPasswordHash() != null;
+        if (!withinLimit || !hasHash || !passwords.matches(currentPassword, account.getPasswordHash())) {
+            throttle.recordFailure(throttleKey);
+            throw new ProblemException(HttpStatus.BAD_REQUEST, "CURRENT_PASSWORD_INCORRECT",
+                    "The current password is incorrect.");
+        }
+        throttle.recordSuccess(throttleKey);
+        if (passwords.matches(newPassword, account.getPasswordHash())) {
+            throw new ProblemException(HttpStatus.BAD_REQUEST, "PASSWORD_UNCHANGED",
+                    "Choose a password different from the current one.");
+        }
+        account.changePasswordHash(passwords.encode(newPassword));
     }
 
     private static void requirePasswordWithinLimit(String password) {

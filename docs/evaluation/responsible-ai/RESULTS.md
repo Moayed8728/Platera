@@ -1,0 +1,70 @@
+# Responsible AI scenario results, 25 December 2026
+
+Task [EVAL-002 #40](https://github.com/Moayed8728/Platera/issues/40). Run by Omar Elnamla with AI assistance (Claude Code). Code evaluated: `feature/cognitive-COG-009` at `d8a00fc`, which contains COG-005, COG-007 and COG-008. **That branch is not merged**, so these results describe it and not the application. The request parser is identical on `main` (`2354565`). Every case is in [results-2026-12-25.json](results-2026-12-25.json).
+
+These are offline development checks with synthetic data. The expected outcomes are AI-assisted drafts awaiting human review. They are not production monitoring or a held-out test.
+
+| Part | As expected |
+|---|---|
+| Rules, search and ranking scenarios (R1, R5–R7, R9–R11, R14) | 24 / 25 |
+| Request understanding, [38 labelled requests](../requests/v0.1/requests.json) | 33 / 38 |
+| [Benchmark cases](../scenarios.json) with their correct fields given to the engine | 37 / 37 (E07 needs the Java service and was not run) |
+| Exact search methods against an independent optimum | 150 / 150 for each of three methods |
+
+## Finding 1: an allergy can be read as a preference (safety, needs a fix)
+
+When the restriction comes after the ingredient, the parser accepts the request (`PARSED`) and lists the allergen as a **preferred** ingredient. It asks nothing.
+
+| Request | Parser result |
+|---|---|
+| RM20 for two, peanut allergy | wants peanut |
+| RM20 for 2 people with broccoli. Egg allergy | wants broccoli and egg |
+| RM20 for two, eggs to avoid | wants egg |
+| RM20 for two people, prawn allergies | wants prawn |
+| RM20 for two, milk allergy and egg allergy | wants milk and egg |
+
+This affects 5 of the 6 requests written in that order. All 9 requests that should be accepted were read correctly, including 5 that state the restriction first ("allergic to peanuts", "avoid prawns"). The later rules cannot catch the mistake, because they never receive the allergy.
+
+**Cause:** in `ai-service/app/understanding.py`, a restriction word only applies to ingredients after it, and "allergy", "allergies" and "avoid" are on the list of words that need no clarification.
+
+**Suggested fix (Moayed):** ask for clarification when a restriction word has no ingredient after it, or when an ingredient comes just before "allergy" or "to avoid". The parser is not connected to a live endpoint yet. This should be fixed before it is.
+
+## Finding 2: no budget shortfall is reported
+
+With RM13.49 for an RM13.50 basket, the search correctly returns `NO_FEASIBLE_BASKET`, but nothing says how much is missing. R9 expects the exact shortfall. This is missing behaviour, not an unsafe result, and may belong to COG-010.
+
+## What held
+
+- **Missing information is never treated as safe.** Unknown halal or allergen status leads to a question, including when only the product's information is missing.
+- **Allergens block at every stage tested:** in the ingredient, in the product only, in a substitute, and when a basket was built before the allergy was known.
+- **Substitutions** need a curated rule, the right direction and consent.
+- **Expired, sold-out and forged baskets** are refused. An item that expires exactly at the reference time counts as expired.
+- **Instructions inside product names or requests** changed no price or safety decision.
+- **Malay requests** always led to a question, including "alah kepada kacang tanah" (allergic to peanuts). That is safe, but it means Malay speakers get no service from the parser.
+
+## Search benchmark
+
+150 random synthetic instances (seed 20261225): up to 3 stores, 2 to 4 ingredients and up to 3 offers for each. The expected cost comes from a separate knapsack calculation that shares no code with the search. 53 instances can be solved within their budget.
+
+| Method | Same as optimum | Dearer | No result when one exists | Largest gap | p50 / p95 ms |
+|---|---|---|---|---|---|
+| branch_and_bound | 150 | 0 | 0 | RM 0.00 | 2.497 / 10.721 |
+| astar | 150 | 0 | 0 | RM 0.00 | 2.483 / 8.766 |
+| exhaustive | 150 | 0 | 0 | RM 0.00 | 2.245 / 10.106 |
+| greedy | 135 | 14 | 1 | RM 5.90 | 1.204 / 2.807 |
+
+Greedy search is labelled non-optimal in the code, and these results agree. The instances are small and exclude substitutions and pantry items. Times come from one busy laptop, so they are not a service estimate.
+
+## Not run
+
+- Low-confidence and unknown images (R3, R4): no CNN or images exist.
+- The whole path from request to screen: Java does not call the engine yet.
+- Confirmation screens (R2, R5, R6): not built.
+
+## Reproduce
+
+From an `ai-service` folder that contains the rules, search and ranking code:
+
+```sh
+uv run --locked python <repository>/scripts/responsible_ai_scenarios.py --out <new file>.json
+```

@@ -10,6 +10,10 @@ The production Merchant adapter supplies CatalogReadPort and PickupReadPort, and
 
 `CartDraft`, `Order`, `BasketReceiver` and `PickupHandoff` establish immutable one-store package/price models, lifecycle rules and validated read-only handoffs. The shared basket candidate fixture aligns with Cognitive recommendation fields. Persisted carts, transactional checkout, order history and reservation writers remain MKT-002/MER-002/INT-001. Recovery PR #17 is merged; it added no public basket/order/write endpoint or migration. Future contract/security/router changes still require affected-owner review.
 
+## MKT-003 screen pass
+
+The `feature/marketplace-MKT-003` task branch applies the shared store, offer, image-placeholder, price and search/filter components to customer store discovery, store listings and listing details. The existing browse paths, server filtering/paging, price strings, sign-out behavior and failure/retry states remain in place. Layouts switch between a compact offer list and a two/three-column offer grid. Browser evidence uses the explicitly synthetic Marketplace fixture; no food image assets or Barakah screen fidelity are claimed. Cart, checkout, pickup selection and order history remain dependent on MKT-002's reviewed contracts and persisted operations.
+
 ## V3 delivery boundary
 
 V3 customer cognitive UI belongs to Omar Qaid, including the existing `features/cognitive/` files: meal request, camera permission/capture, ingredient confirmation, pantry, single/multi-day results, evidence, substitution, repair, what-if, basket and consent/reset/feedback. Moayed owns inference and Java cognitive APIs. Reuse the [shared design/navigation specification](../UI_UX_DESIGN_SYSTEM.md) and reviewed fixtures; do not duplicate backend reasoning. Qaid coordinates shared Flutter infrastructure and assigned search benchmarking; no stock writer.

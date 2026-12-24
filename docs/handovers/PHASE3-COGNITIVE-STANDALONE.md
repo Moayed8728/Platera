@@ -27,6 +27,22 @@ Each component has its own COG handover. Aggregate is a review/test convenience,
 substitute for independent review or automatic issue closure. No PR, reviewer, merge or issue
 operation is performed by this handoff; normal human delivery policy applies.
 
+Synchronized pushed review heads (all contain main `d6a89d6`):
+
+| Branch link | Commit |
+|---|---|
+| [COG-005](https://github.com/Moayed8728/Platera/tree/feature/cognitive-COG-005) | `e6ccbcd7a333e39b8ba4ae4d9be47ae874666a4c` |
+| [COG-007](https://github.com/Moayed8728/Platera/tree/feature/cognitive-COG-007) | `4b1385cde2ca82807ca6d685ddfdd3388f4cde0e` |
+| [COG-008](https://github.com/Moayed8728/Platera/tree/feature/cognitive-COG-008) | `1bb5451c21f7639a29792cc8ccb001fb16068c73` |
+| [COG-009](https://github.com/Moayed8728/Platera/tree/feature/cognitive-COG-009) | `661471ef8bbb9d19c925837ce215aa3a8aedf51d` |
+| [COG-006](https://github.com/Moayed8728/Platera/tree/feature/cognitive-COG-006) | `ab933eff3d882c30270cbad8c6b9235ceeba8cde` |
+| [COG-001 refinements](https://github.com/Moayed8728/Platera/tree/feature/cognitive-COG-001-refinements) | `590c304852d99ba6b0a9ef0b641df8237c38bd0f` |
+| [Administration coordination](https://github.com/Moayed8728/Platera/tree/docs/core-CORE-005-adm-coordination) | `334f8bd6c44d036aa7fc9d208a293233f168c8c6` |
+
+Aggregate correction commit `14a80d7` and subsequent ancestry-only merges retain the exact
+verified implementation tree. The final aggregate delivery commit includes this handover;
+its hash is reported to the lead after push rather than embedding a self-referential hash here.
+
 ## Model and algorithm evidence
 
 The lead-approved v0.2 family splits provide 707 train and 209 validation pairs. Train-only
@@ -80,6 +96,15 @@ status honestly; older experiments remain dated rather than silently overwritten
   aggregate 241 includes its three additional contract checks and new main tests.
 - Backend `mvnw.cmd -B -ntp clean verify` with isolated PostgreSQL 17 / authenticated FastAPI
   integration environment: **152 tests, zero failures/errors/skips; BUILD SUCCESS**.
+- Isolated Compose project `platera-cog-final`: `config --quiet`, `up --build -d`,
+  `scripts/smoke_stack.py --origin http://127.0.0.1:18087 --exercise-failure` and
+  `scripts/validate_browse_contract.py --origin http://127.0.0.1:18087`: **passed**. Confirmed
+  health, migrations/seed, authenticated readiness, fail-closed Python outage/recovery and live
+  browse/identity/authorization/development-CORS contracts. This exercises existing live APIs,
+  not an unimplemented live recommendation endpoint.
+- Maven bootstrap helper: native Windows invocation could not locate POSIX `sh` (four setup
+  errors); reran unchanged `scripts/test_maven_bootstrap.py` in the built Linux Python image
+  with read-only repository mount: **4 passed**. No application change was needed.
 
 Full authored diff and whitespace checks are inspected before commit/push; model artifacts are
 verified by checksum/dimension/finite-value/native-vs-export checks. DATA_CONTRACTS had one

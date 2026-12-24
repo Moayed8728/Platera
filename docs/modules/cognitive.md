@@ -10,6 +10,39 @@ The authored [snapshot fixture](../../ai-service/tests/fixtures/phase2_snapshot.
 
 Phase 2 recovery establishes Marketplace's internal `BasketReceiver.Candidate(storeId, items, total)` and the matching Flutter BasketCandidate. Project only these fields from a recommendation; listing IDs and positive whole package counts are authoritative references to be checked again by Java. Java re-reads visibility/stock/expiry and current totals, rejects changed values and returns an immutable CartDraft without reservation or persistence. The [shared fixture](../contracts/fixtures/basket-candidate.json) is verified across Java, Flutter and schema tests. This supplies the receiving foundation; it does not activate recommendation generation or COG-001–003. [Recovery contracts](../PHASE_2_RECOVERY.md)
 
+## Phase 3 request baseline — 25 December 2026
+
+COG-001 #23 introduces the offline pure function `app.understanding.understand_request(text, ingredients)`.
+It consumes the existing validated `Ingredient` knowledge and aliases; it does not load a new vocabulary,
+call services, log text or persist anything. This is an internal algorithm representation, not an approved
+wire DTO. Live Java/Python/Flutter consumers still require the relevant CORE-005 #47 contract packet.
+
+The bounded English rules extract exact MYR budget, servings, meal types, preferences, exclusions,
+diet requirements, ingredient allergies, preparation minutes, confirmed pantry quantities and planning
+days. Observations include source character spans and HARD/SOFT labels. Budget, servings, exclusions,
+allergies, diets, time, pantry facts and days are hard facts; meal types and ingredient preferences are soft.
+Missing budget/servings require clarification. Other omitted fields remain unprovided; an empty allergy
+list never certifies that a customer has no allergies. Pantry facts are customer statements awaiting Java
+validation, not persisted lots or evidence of safe food.
+
+`PARSED` means the supported syntax was extracted, not that a recipe is feasible or safe. Unknown words,
+ambiguous aliases, incomplete quantities, conflicting scalar values and unsupported alternatives/negation
+lead to explicit clarification reason codes. Contradictory observations remain in evidence and never
+override one another. Diet plus ingredient preferences conservatively requires clarification because this
+baseline has no authoritative diet compatibility metadata. It does not infer food safety from names.
+
+Supported development bounds: 500 characters, positive budgets up to MYR 9,999,999,999.00 with at most
+two decimal places, 1–100 servings, 1–3 planning days, integral preparation minutes up to 1440, and positive
+pantry amounts up to 999,999,999 in G/ML/EACH with at most three normalized decimal places. KG/L normalize
+to G/ML using exact decimals. Pantry quantities may be fractional; commerce package counts are separate.
+These offline bounds require contract review before serving users. English number words zero–ten are
+recognized for counts; money uses digits. Ranges, substitutions, unknown aliases, unsupported languages
+and unrestricted prose deliberately need clarification. No trained model or LLM is used.
+
+See [COG-001 handoff](../handovers/COG-001.md) for development results, limitations, reproduction and
+pending independent evaluation/review. No ANN/DNN/CNN, search, fuzzy inference or Phase 4 workflow is
+claimed by this implementation.
+
 ## V3 delivery boundary
 
 V3-01–12 are planned in [AI architecture](../AI_ARCHITECTURE_V3.md). Moayed implements the Python engine and Java cognitive boundary, including proposed Java-owned pantry/plans/history/feedback. No Flutter route/theme fork or direct Python database access. Phase 3 begins with dataset/feature baselines, neural training, rules/search/fuzzy components; later integration follows the roadmap.

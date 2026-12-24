@@ -5,6 +5,8 @@ import '../../../core/session/session.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/shared_widgets.dart';
 import '../data/admin_api.dart';
+import 'account_detail_sheet.dart';
+import 'admin_lists.dart';
 import 'change_password_screen.dart';
 
 /// Administrator workspace: overview, store approvals, listing moderation, the
@@ -28,8 +30,19 @@ class _AdminHomeState extends ConsumerState<AdminHome> {
     'Activity',
   ];
 
+  static const _destinations = [
+    (Icons.dashboard_outlined, Icons.dashboard, 'Overview'),
+    (Icons.storefront_outlined, Icons.storefront, 'Stores'),
+    (Icons.inventory_2_outlined, Icons.inventory_2, 'Listings'),
+    (Icons.people_outline, Icons.people, 'Accounts'),
+    (Icons.history, Icons.history, 'Activity'),
+  ];
+
+  void _select(int index) => setState(() => _tab = index);
+
   @override
   Widget build(BuildContext context) {
+    final wide = MediaQuery.sizeOf(context).width >= 840;
     return Scaffold(
       appBar: AppBar(
         title: Text(_titles[_tab]),
@@ -47,133 +60,59 @@ class _AdminHomeState extends ConsumerState<AdminHome> {
         ],
       ),
       body: SafeArea(
-        child: switch (_tab) {
-          0 => const _OverviewTab(),
-          1 => const _StoresTab(),
-          2 => const _ListingsTab(),
-          3 => const _UsersTab(),
-          _ => const _ActivityTab(),
-        },
-      ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _tab,
-        onDestinationSelected: (index) => setState(() => _tab = index),
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.dashboard_outlined),
-            selectedIcon: Icon(Icons.dashboard),
-            label: 'Overview',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.storefront_outlined),
-            selectedIcon: Icon(Icons.storefront),
-            label: 'Stores',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.inventory_2_outlined),
-            selectedIcon: Icon(Icons.inventory_2),
-            label: 'Listings',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.people_outline),
-            selectedIcon: Icon(Icons.people),
-            label: 'Accounts',
-          ),
-          NavigationDestination(icon: Icon(Icons.history), label: 'Activity'),
-        ],
-      ),
-    );
-  }
-}
-
-/// Loads [load] and shows loading, error, empty and data states, with
-/// pull-to-refresh. [reload] lets children refresh after a change.
-class _Loader<T> extends StatefulWidget {
-  const _Loader({
-    required this.load,
-    required this.builder,
-    this.isEmpty,
-    this.emptyMessage = 'Nothing here yet.',
-    super.key,
-  });
-
-  final Future<T> Function() load;
-  final Widget Function(BuildContext context, T data, VoidCallback reload)
-  builder;
-  final bool Function(T data)? isEmpty;
-  final String emptyMessage;
-
-  @override
-  State<_Loader<T>> createState() => _LoaderState<T>();
-}
-
-class _LoaderState<T> extends State<_Loader<T>> {
-  late Future<T> _future = widget.load();
-
-  @override
-  void didUpdateWidget(covariant _Loader<T> old) {
-    super.didUpdateWidget(old);
-    if (old.key != widget.key) _future = widget.load();
-  }
-
-  void _reload() {
-    if (!mounted) return;
-    setState(() {
-      _future = widget.load();
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return FutureBuilder<T>(
-      future: _future,
-      builder: (context, snapshot) {
-        if (snapshot.connectionState != ConnectionState.done) {
-          return const Align(
-            alignment: Alignment.topCenter,
-            child: LoadingState(),
-          );
-        }
-        if (snapshot.hasError) {
-          return Center(
-            child: ErrorState(
-              message: _message(snapshot.error),
-              retry: _reload,
+        child: Row(
+          children: [
+            if (wide)
+              NavigationRail(
+                scrollable: true,
+                labelType: NavigationRailLabelType.all,
+                selectedIndex: _tab,
+                onDestinationSelected: _select,
+                destinations: [
+                  for (final (icon, selected, label) in _destinations)
+                    NavigationRailDestination(
+                      icon: Icon(icon),
+                      selectedIcon: Icon(selected),
+                      label: Text(label),
+                    ),
+                ],
+              ),
+            // Keyed so that filters survive resizing across the breakpoint.
+            Expanded(
+              key: const ValueKey('admin-content'),
+              child: Align(
+                alignment: Alignment.topCenter,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 960),
+                  child: switch (_tab) {
+                    0 => const _OverviewTab(),
+                    1 => const _StoresTab(),
+                    2 => const _ListingsTab(),
+                    3 => const _UsersTab(),
+                    _ => const _ActivityTab(),
+                  },
+                ),
+              ),
             ),
-          );
-        }
-        final data = snapshot.data as T;
-        return RefreshIndicator(
-          onRefresh: () async {
-            _reload();
-            await _future.catchError((_) => data);
-          },
-          child: widget.isEmpty?.call(data) ?? false
-              ? ListView(children: [EmptyState(message: widget.emptyMessage)])
-              : widget.builder(context, data, _reload),
-        );
-      },
+          ],
+        ),
+      ),
+      bottomNavigationBar: wide
+          ? null
+          : NavigationBar(
+              selectedIndex: _tab,
+              onDestinationSelected: _select,
+              destinations: [
+                for (final (icon, selected, label) in _destinations)
+                  NavigationDestination(
+                    icon: Icon(icon),
+                    selectedIcon: Icon(selected),
+                    label: label,
+                  ),
+              ],
+            ),
     );
   }
-}
-
-String _message(Object? error) => switch (error) {
-  AdminFailure(code: 'NETWORK') =>
-    'Can\'t reach PLATERA. Check your connection.',
-  AdminFailure(code: 'ALREADY_DECIDED') =>
-    'Another administrator already decided this store.',
-  AdminFailure(code: 'MODERATION_UNCHANGED') =>
-    'This listing was already changed by someone else.',
-  AdminFailure(code: 'MERCHANT_NOT_FOUND' || 'LISTING_NOT_FOUND') =>
-    'This item no longer exists.',
-  _ => 'Something went wrong. Please try again.',
-};
-
-String _date(DateTime value) {
-  final local = value.toLocal();
-  String two(int n) => n.toString().padLeft(2, '0');
-  return '${local.year}-${two(local.month)}-${two(local.day)} '
-      '${two(local.hour)}:${two(local.minute)}';
 }
 
 /// Asks for the reason that is shown to the merchant and kept in the audit log.
@@ -269,19 +208,46 @@ Future<void> _apply(
     await change();
     messenger.showSnackBar(SnackBar(content: Text(done)));
   } on Object catch (error) {
-    messenger.showSnackBar(SnackBar(content: Text(_message(error))));
+    messenger.showSnackBar(SnackBar(content: Text(adminMessage(error))));
   }
   reload();
 }
 
-class _OverviewTab extends ConsumerWidget {
+class _OverviewTab extends ConsumerStatefulWidget {
   const _OverviewTab();
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    return _Loader<AdminOverview>(
-      load: ref.read(adminApiProvider).overview,
-      builder: (context, overview, _) {
+  ConsumerState<_OverviewTab> createState() => _OverviewTabState();
+}
+
+class _OverviewTabState extends ConsumerState<_OverviewTab> {
+  late Future<AdminOverview> _overview = _load();
+
+  Future<AdminOverview> _load() => ref.read(adminApiProvider).overview();
+
+  void _reload() => setState(() {
+    _overview = _load();
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<AdminOverview>(
+      future: _overview,
+      builder: (context, snapshot) {
+        if (snapshot.connectionState != ConnectionState.done) {
+          return const Align(
+            alignment: Alignment.topCenter,
+            child: LoadingState(),
+          );
+        }
+        if (snapshot.hasError) {
+          return ErrorState(
+            message: adminMessage(snapshot.error),
+            retry: _reload,
+          );
+        }
+        final overview = snapshot.requireData;
+        final scaler = MediaQuery.textScalerOf(context);
         final tiles = [
           ('Customers', overview['customers'], Icons.people_outline),
           (
@@ -291,6 +257,16 @@ class _OverviewTab extends ConsumerWidget {
           ),
           ('Stores waiting', overview['merchantsPending'], Icons.hourglass_top),
           ('Stores rejected', overview['merchantsRejected'], Icons.block),
+          (
+            'Active stores',
+            overview['storesActive'],
+            Icons.storefront_outlined,
+          ),
+          (
+            'Listings on sale',
+            overview['listingsAvailable'],
+            Icons.shopping_basket_outlined,
+          ),
           (
             'Listings visible',
             overview['listingsVisible'],
@@ -312,32 +288,50 @@ class _OverviewTab extends ConsumerWidget {
             Icons.person_off_outlined,
           ),
         ];
-        return GridView.extent(
-          maxCrossAxisExtent: 220,
-          childAspectRatio: 1.5,
-          padding: const EdgeInsets.all(AppSpacing.medium),
-          mainAxisSpacing: AppSpacing.small,
-          crossAxisSpacing: AppSpacing.small,
-          children: [
-            for (final (label, value, icon) in tiles)
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(AppSpacing.medium),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Icon(icon, color: Theme.of(context).colorScheme.primary),
-                      Text(
-                        '$value',
-                        style: Theme.of(context).textTheme.headlineSmall,
-                      ),
-                      Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
-                    ],
+        return RefreshIndicator(
+          onRefresh: () async {
+            _reload();
+            await _overview.then<void>((_) {}, onError: (_) {});
+          },
+          child: GridView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+              maxCrossAxisExtent: 220,
+              mainAxisSpacing: AppSpacing.small,
+              crossAxisSpacing: AppSpacing.small,
+              // Room for the icon, the count and a two-line label at any text size.
+              mainAxisExtent:
+                  72 + scaler.scale(24) * 4 / 3 + scaler.scale(14) * 20 / 7,
+            ),
+            padding: const EdgeInsets.all(AppSpacing.medium),
+            children: [
+              for (final (label, value, icon) in tiles)
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(AppSpacing.medium),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Icon(
+                          icon,
+                          color: Theme.of(context).colorScheme.primary,
+                        ),
+                        Text(
+                          '$value',
+                          style: Theme.of(context).textTheme.headlineSmall,
+                        ),
+                        Text(
+                          label,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-          ],
+            ],
+          ),
         );
       },
     );
@@ -360,73 +354,54 @@ class _StoresTabState extends ConsumerState<_StoresTab> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Padding(
-          padding: const EdgeInsets.all(AppSpacing.medium),
-          child: SegmentedButton<MerchantApproval>(
-            segments: const [
-              ButtonSegment(
-                value: MerchantApproval.pending,
-                label: Text('Waiting'),
-              ),
-              ButtonSegment(
-                value: MerchantApproval.approved,
-                label: Text('Approved'),
-              ),
-              ButtonSegment(
-                value: MerchantApproval.rejected,
-                label: Text('Rejected'),
-              ),
-            ],
-            selected: {_filter},
-            showSelectedIcon: false,
-            onSelectionChanged: (choice) =>
-                setState(() => _filter = choice.first),
-          ),
+        AdminFilterChips<MerchantApproval>(
+          options: const {
+            MerchantApproval.pending: 'Waiting',
+            MerchantApproval.approved: 'Approved',
+            MerchantApproval.rejected: 'Rejected',
+          },
+          selected: _filter,
+          onSelected: (choice) => setState(() => _filter = choice),
         ),
         Expanded(
-          child: _Loader<List<MerchantApplication>>(
+          child: AdminPagedList<MerchantApplication>(
             key: ValueKey(_filter),
-            load: () => api.merchants(_filter),
-            isEmpty: (items) => items.isEmpty,
+            load: (page) => api.merchants(_filter, page: page),
+            idOf: (item) => item.id,
             emptyMessage: _filter == MerchantApproval.pending
                 ? 'No stores are waiting for approval.'
                 : 'No stores here.',
-            builder: (context, items, reload) => ListView.separated(
-              itemCount: items.length,
-              separatorBuilder: (_, _) => const Divider(height: 1),
-              itemBuilder: (context, index) {
-                final store = items[index];
-                return ListTile(
-                  leading: CircleAvatar(
-                    child: Text(store.email[0].toUpperCase()),
-                  ),
-                  title: Text(store.email),
-                  subtitle: Text(
-                    store.decisionReason == null
-                        ? 'Registered ${_date(store.registeredAt)}'
-                        : 'Reason: ${store.decisionReason}',
-                  ),
-                  isThreeLine: false,
-                  trailing: store.approval == MerchantApproval.pending
-                      ? Wrap(
-                          spacing: 4,
-                          children: [
-                            IconButton.filledTonal(
-                              tooltip: 'Reject ${store.email}',
-                              icon: const Icon(Icons.close),
-                              onPressed: () => _decide(store, false, reload),
-                            ),
-                            IconButton.filled(
-                              tooltip: 'Approve ${store.email}',
-                              icon: const Icon(Icons.check),
-                              onPressed: () => _decide(store, true, reload),
-                            ),
-                          ],
-                        )
-                      : null,
-                );
-              },
-            ),
+            itemBuilder: (context, store, reload) {
+              return ListTile(
+                leading: CircleAvatar(
+                  child: Text(store.email[0].toUpperCase()),
+                ),
+                title: Text(store.email),
+                subtitle: Text(
+                  store.decisionReason == null
+                      ? 'Registered ${adminDate(store.registeredAt)}'
+                      : 'Reason: ${store.decisionReason}',
+                ),
+                isThreeLine: false,
+                trailing: store.approval == MerchantApproval.pending
+                    ? Wrap(
+                        spacing: 4,
+                        children: [
+                          IconButton.filledTonal(
+                            tooltip: 'Reject ${store.email}',
+                            icon: const Icon(Icons.close),
+                            onPressed: () => _decide(store, false, reload),
+                          ),
+                          IconButton.filled(
+                            tooltip: 'Approve ${store.email}',
+                            icon: const Icon(Icons.check),
+                            onPressed: () => _decide(store, true, reload),
+                          ),
+                        ],
+                      )
+                    : null,
+              );
+            },
           ),
         ),
       ],
@@ -474,67 +449,53 @@ class _ListingsTabState extends ConsumerState<_ListingsTab> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Padding(
-          padding: const EdgeInsets.all(AppSpacing.medium),
-          child: SegmentedButton<_ListingFilter>(
-            segments: const [
-              ButtonSegment(value: _ListingFilter.all, label: Text('All')),
-              ButtonSegment(
-                value: _ListingFilter.visible,
-                label: Text('Visible'),
-              ),
-              ButtonSegment(
-                value: _ListingFilter.hidden,
-                label: Text('Hidden'),
-              ),
-            ],
-            selected: {_filter},
-            showSelectedIcon: false,
-            onSelectionChanged: (choice) =>
-                setState(() => _filter = choice.first),
-          ),
+        AdminFilterChips<_ListingFilter>(
+          options: const {
+            _ListingFilter.all: 'All',
+            _ListingFilter.visible: 'Visible',
+            _ListingFilter.hidden: 'Hidden',
+          },
+          selected: _filter,
+          onSelected: (choice) => setState(() => _filter = choice),
         ),
         Expanded(
-          child: _Loader<List<ModeratedListing>>(
+          child: AdminPagedList<ModeratedListing>(
             key: ValueKey(_filter),
-            load: () => api.listings(
+            load: (page) => api.listings(
+              page: page,
               hidden: switch (_filter) {
                 _ListingFilter.all => null,
                 _ListingFilter.visible => false,
                 _ListingFilter.hidden => true,
               },
             ),
-            isEmpty: (items) => items.isEmpty,
+            idOf: (item) => item.id,
             emptyMessage: 'No listings here.',
-            builder: (context, items, reload) => ListView.separated(
-              itemCount: items.length,
-              separatorBuilder: (_, _) => const Divider(height: 1),
-              itemBuilder: (context, index) {
-                final listing = items[index];
-                return ListTile(
-                  leading: Icon(
-                    listing.hidden
-                        ? Icons.visibility_off_outlined
-                        : Icons.shopping_basket_outlined,
-                  ),
-                  title: Text(listing.productName),
-                  subtitle: Text(
-                    '${listing.storeName} · RM ${listing.price}'
-                    '${listing.hidden ? ' · Hidden' : ''}'
-                    '${listing.merchantActive ? '' : ' · Off by store'}',
-                  ),
-                  trailing: listing.hidden
-                      ? OutlinedButton(
-                          onPressed: () => _moderate(listing, false, reload),
-                          child: const Text('Show'),
-                        )
-                      : OutlinedButton(
-                          onPressed: () => _moderate(listing, true, reload),
-                          child: const Text('Hide'),
-                        ),
-                );
-              },
-            ),
+            itemBuilder: (context, listing, reload) {
+              return ListTile(
+                leading: Icon(
+                  listing.hidden
+                      ? Icons.visibility_off_outlined
+                      : Icons.shopping_basket_outlined,
+                ),
+                title: Text(listing.productName),
+                subtitle: Text(
+                  '${listing.storeName} · RM ${listing.price}'
+                  '${listing.hidden ? ' · Hidden' : ''}'
+                  '${listing.merchantActive ? '' : ' · Off by store'}\n'
+                  'Expires ${adminDate(listing.expiresAt)}',
+                ),
+                trailing: listing.hidden
+                    ? OutlinedButton(
+                        onPressed: () => _moderate(listing, false, reload),
+                        child: const Text('Show'),
+                      )
+                    : OutlinedButton(
+                        onPressed: () => _moderate(listing, true, reload),
+                        child: const Text('Hide'),
+                      ),
+              );
+            },
           ),
         ),
       ],
@@ -576,7 +537,7 @@ enum _RoleFilter {
   final UserRole? role;
 }
 
-/// Read-only account directory with email search and a role filter.
+/// Read-only account directory with email search, role and status filters.
 class _UsersTab extends ConsumerStatefulWidget {
   const _UsersTab();
 
@@ -587,13 +548,9 @@ class _UsersTab extends ConsumerStatefulWidget {
 class _UsersTabState extends ConsumerState<_UsersTab> {
   final _search = TextEditingController();
   String _query = '';
+  String? _queryError;
   _RoleFilter _role = _RoleFilter.all;
-
-  static const _roleLabels = {
-    UserRole.customer: 'Customer',
-    UserRole.merchant: 'Store',
-    UserRole.admin: 'Administrator',
-  };
+  bool _disabledOnly = false;
 
   @override
   void dispose() {
@@ -601,13 +558,22 @@ class _UsersTabState extends ConsumerState<_UsersTab> {
     super.dispose();
   }
 
+  void _submitSearch(String value) {
+    final query = value.trim();
+    setState(() {
+      // Java refuses longer searches.
+      _queryError = query.length > 254 ? 'Use at most 254 characters.' : null;
+      if (_queryError == null) _query = query;
+    });
+  }
+
   String _describe(AdminUser user) {
     final parts = [
-      _roleLabels[user.role]!,
+      adminRoleLabels[user.role]!,
       if (user.merchantApproval == MerchantApproval.pending) 'Waiting',
       if (user.merchantApproval == MerchantApproval.rejected) 'Rejected',
       if (!user.active) 'Disabled',
-      'Joined ${_date(user.createdAt)}',
+      'Joined ${adminDate(user.createdAt)}',
     ];
     return parts.join(' · ');
   }
@@ -625,58 +591,55 @@ class _UsersTabState extends ConsumerState<_UsersTab> {
             AppSpacing.medium,
             0,
           ),
-          child: TextField(
+          child: SearchFilterField(
             controller: _search,
-            textInputAction: TextInputAction.search,
-            maxLength: 254,
-            decoration: const InputDecoration(
-              labelText: 'Search by email',
-              prefixIcon: Icon(Icons.search),
-              counterText: '',
-            ),
-            onSubmitted: (value) => setState(() => _query = value.trim()),
+            hintText: 'Search by email',
+            errorText: _queryError,
+            onChanged: (value) {
+              if (value.isEmpty) _submitSearch(value);
+            },
+            onSubmitted: _submitSearch,
           ),
         ),
-        Padding(
-          padding: const EdgeInsets.all(AppSpacing.medium),
-          child: SegmentedButton<_RoleFilter>(
-            segments: const [
-              ButtonSegment(value: _RoleFilter.all, label: Text('All')),
-              ButtonSegment(
-                value: _RoleFilter.customer,
-                label: Text('Customers'),
-              ),
-              ButtonSegment(value: _RoleFilter.merchant, label: Text('Stores')),
-              ButtonSegment(value: _RoleFilter.admin, label: Text('Admins')),
-            ],
-            selected: {_role},
-            showSelectedIcon: false,
-            onSelectionChanged: (choice) =>
-                setState(() => _role = choice.first),
+        AdminFilterChips<_RoleFilter>(
+          options: const {
+            _RoleFilter.all: 'All',
+            _RoleFilter.customer: 'Customers',
+            _RoleFilter.merchant: 'Stores',
+            _RoleFilter.admin: 'Admins',
+          },
+          selected: _role,
+          onSelected: (choice) => setState(() => _role = choice),
+          trailing: FilterChip(
+            label: const Text('Disabled only'),
+            selected: _disabledOnly,
+            onSelected: (on) => setState(() => _disabledOnly = on),
           ),
         ),
         Expanded(
-          child: _Loader<List<AdminUser>>(
-            key: ValueKey((_query, _role)),
-            load: () => api.users(query: _query, role: _role.role),
-            isEmpty: (items) => items.isEmpty,
-            emptyMessage: 'No accounts match.',
-            builder: (context, items, _) => ListView.separated(
-              itemCount: items.length,
-              separatorBuilder: (_, _) => const Divider(height: 1),
-              itemBuilder: (context, index) {
-                final user = items[index];
-                return ListTile(
-                  leading: Icon(
-                    user.active
-                        ? Icons.person_outline
-                        : Icons.person_off_outlined,
-                  ),
-                  title: Text(user.email),
-                  subtitle: Text(_describe(user)),
-                );
-              },
+          child: AdminPagedList<AdminUser>(
+            key: ValueKey((_query, _role, _disabledOnly)),
+            load: (page) => api.users(
+              query: _query,
+              role: _role.role,
+              active: _disabledOnly ? false : null,
+              page: page,
             ),
+            idOf: (item) => item.id,
+            emptyMessage: 'No accounts match.',
+            itemBuilder: (context, user, _) {
+              return ListTile(
+                leading: Icon(
+                  user.active
+                      ? Icons.person_outline
+                      : Icons.person_off_outlined,
+                ),
+                title: Text(user.email),
+                subtitle: Text(_describe(user)),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => AccountDetailSheet.open(context, user.id),
+              );
+            },
           ),
         ),
       ],
@@ -696,27 +659,22 @@ class _ActivityTab extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return _Loader<List<AuditEntry>>(
-      load: ref.read(adminApiProvider).audit,
-      isEmpty: (items) => items.isEmpty,
+    return AdminPagedList<AuditEntry>(
+      load: (page) => ref.read(adminApiProvider).audit(page: page),
+      idOf: (item) => item.id,
       emptyMessage: 'No administrator decisions yet.',
-      builder: (context, items, _) => ListView.separated(
-        itemCount: items.length,
-        separatorBuilder: (_, _) => const Divider(height: 1),
-        itemBuilder: (context, index) {
-          final entry = items[index];
-          final (label, icon) =
-              _labels[entry.action] ?? (entry.action, Icons.info_outline);
-          return ListTile(
-            leading: Icon(icon),
-            title: Text(label),
-            subtitle: Text(
-              '${entry.reason}\n${entry.actorEmail} · ${_date(entry.occurredAt)}',
-            ),
-            isThreeLine: true,
-          );
-        },
-      ),
+      itemBuilder: (context, entry, _) {
+        final (label, icon) =
+            _labels[entry.action] ?? (entry.action, Icons.info_outline);
+        return ListTile(
+          leading: Icon(icon),
+          title: Text(label),
+          subtitle: Text(
+            '${entry.reason}\n${entry.actorEmail} · ${adminDate(entry.occurredAt)}',
+          ),
+          isThreeLine: true,
+        );
+      },
     );
   }
 }

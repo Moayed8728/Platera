@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://platera.example.invalid/contracts/phase3-review.schema.json",
+  "title": "PROPOSAL ONLY: CORE-005 safety and camera field review",
+  "description": "Synthetic review envelope only. No deployed endpoint accepts this envelope. Owner approval and full OpenAPI rollout remain required.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status", "safetyFact", "unknownRecognition", "proposedRecognition", "confirmation"],
+  "properties": {
+    "status": {"const": "PROPOSAL_NOT_APPROVED"},
+    "safetyFact": {"$ref": "#/$defs/SafetyFact"},
+    "unknownRecognition": {"$ref": "#/$defs/Recognition"},
+    "proposedRecognition": {"$ref": "#/$defs/Recognition"},
+    "confirmation": {"$ref": "#/$defs/Confirmation"}
+  },
+  "$defs": {
+    "Id": {"type": "string", "format": "uuid"},
+    "Tag": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,79}$"},
+    "Tags": {"type": "array", "maxItems": 50, "uniqueItems": true, "items": {"$ref": "#/$defs/Tag"}},
+    "SafetyFact": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "subjectId", "source", "reviewedAt", "metadataVersion", "dietsSupported", "dietsBlocked", "completeAllergens"],
+      "properties": {
+        "kind": {"enum": ["ingredient", "product"]},
+        "subjectId": {"$ref": "#/$defs/Id"},
+        "source": {"type": "string", "minLength": 1, "maxLength": 500},
+        "reviewedAt": {"type": "string", "format": "date-time"},
+        "metadataVersion": {"type": "string", "minLength": 1, "maxLength": 80},
+        "dietsSupported": {"$ref": "#/$defs/Tags"},
+        "dietsBlocked": {"$ref": "#/$defs/Tags"},
+        "completeAllergens": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/Tags"}]}
+      }
+    },
+    "Recognition": {
+      "type": "object", "additionalProperties": false,
+      "required": ["recognitionId", "outcome", "label", "ingredientId", "confidence", "modelVersion", "requiresConfirmation", "expiresAt"],
+      "properties": {
+        "recognitionId": {"$ref": "#/$defs/Id"},
+        "outcome": {"enum": ["UNKNOWN", "PREDICTED_REQUIRES_CONFIRMATION"]},
+        "label": {"type": ["string", "null"], "maxLength": 80},
+        "ingredientId": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/Id"}]},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "modelVersion": {"type": "string", "minLength": 1, "maxLength": 80},
+        "requiresConfirmation": {"const": true},
+        "expiresAt": {"type": "string", "format": "date-time"}
+      },
+      "allOf": [
+        {"if": {"properties": {"outcome": {"const": "UNKNOWN"}}}, "then": {"properties": {"label": {"type": "null"}, "ingredientId": {"type": "null"}}}},
+        {"if": {"properties": {"outcome": {"const": "PREDICTED_REQUIRES_CONFIRMATION"}}}, "then": {"properties": {"label": {"type": "string", "minLength": 1}}}}
+      ]
+    },
+    "Confirmation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["recognitionId", "ingredientId", "quantity", "unit", "userConfirmed"],
+      "properties": {
+        "recognitionId": {"$ref": "#/$defs/Id"},
+        "ingredientId": {"$ref": "#/$defs/Id"},
+        "quantity": {"type": "string", "pattern": "^(?=[0-9.]*[1-9])(?:0|[1-9][0-9]{0,8})(?:\\.[0-9]{1,3})?$"},
+        "unit": {"enum": ["G", "ML", "EACH"]},
+        "userConfirmed": {"const": true}
+      },
+      "allOf": [{"if": {"properties": {"unit": {"const": "EACH"}}}, "then": {"properties": {"quantity": {"pattern": "^[1-9][0-9]{0,8}$"}}}}]
+    }
+  }
+}

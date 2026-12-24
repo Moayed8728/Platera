@@ -45,4 +45,11 @@ claimed by this implementation.
 
 ## V3 delivery boundary
 
+Standalone Phase 3 increments after COG-001 are documented in [COG-005](../handovers/COG-005.md)
+(actual preliminary ANN/DNN training with loadable CPU exports) and
+[COG-007](../handovers/COG-007.md) (knowledge traversal, reverse discovery, quantity and symbolic
+constraint/substitution rules). These are independently reviewable branch deliveries; live APIs and
+authoritative supplemental safety metadata remain gated. Neither neural scores nor missing metadata
+can authorize dietary/allergen compatibility. No Phase 4 workflow is activated.
+
 V3-01–12 are planned in [AI architecture](../AI_ARCHITECTURE_V3.md). Moayed implements the Python engine and Java cognitive boundary, including proposed Java-owned pantry/plans/history/feedback. No Flutter route/theme fork or direct Python database access. Phase 3 begins with dataset/feature baselines, neural training, rules/search/fuzzy components; later integration follows the roadmap.

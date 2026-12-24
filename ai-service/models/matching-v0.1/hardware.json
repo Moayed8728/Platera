@@ -1,0 +1,27 @@
+{
+  "python": "3.12.7",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "torch": "2.11.0+cu128",
+  "cudaRuntime": "12.8",
+  "cudaAvailable": true,
+  "devices": {
+    "cpu": {
+      "tensorOperationPassed": true,
+      "trainingSteps": 30,
+      "medianWarmStepMs": 1.5098999720066786,
+      "finalLoss": 0.011623479425907135,
+      "peakGpuAllocatedBytes": 0
+    },
+    "cuda": {
+      "tensorOperationPassed": true,
+      "trainingSteps": 30,
+      "medianWarmStepMs": 2.0188000053167343,
+      "finalLoss": 0.014614634215831757,
+      "peakGpuAllocatedBytes": 18834432
+    }
+  },
+  "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+  "gpuBytes": 4294443008,
+  "peakProcessRamBytes": 1133228032,
+  "tabularTrainingDevice": "cpu"
+}

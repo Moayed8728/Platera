@@ -67,9 +67,8 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
     try {
       await ref.read(authApiProvider).changePassword(_current.text, _next.text);
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Password changed')));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Password changed')));
       Navigator.of(context).pop();
     } on AuthFailure catch (failure) {
       if (!mounted) return;

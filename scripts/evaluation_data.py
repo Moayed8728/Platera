@@ -265,11 +265,13 @@ def blind_sheet(dataset, annotator):
     """Mentions and vocabulary without any labels, in a label-independent order."""
     rows = sorted(items(dataset), key=lambda row: opaque_id(row["id"]))
     return {"annotator": annotator, "dataset": dataset["dataset"], "version": dataset["version"],
-            "instructions": "For each mention set labels[id] to one vocabulary id, or null when no vocabulary "
-                            "entry is the same ingredient. Do not consult dataset.json or other annotators.",
+            "instructions": "Follow docs/evaluation/matching/ANNOTATION_GUIDELINES.md. For each mention set "
+                            "labels[id] to one vocabulary id, or null when no vocabulary entry is the same "
+                            "ingredient; explain any uncertain choice in notes[id]. Do not consult dataset.json "
+                            "or other annotators.",
             "vocabulary": dict(sorted((cid, name) for cid, (_, name) in canonicals(dataset).items())),
             "mentions": [{"id": opaque_id(row["id"]), "text": row["text"]} for row in rows],
-            "labels": {}}
+            "labels": {}, "notes": {}}
 
 
 def current_labels(dataset):

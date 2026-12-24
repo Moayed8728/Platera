@@ -35,7 +35,17 @@ Moayed is the sole allocator/merge coordinator; domain owners author reviewed SQ
 | V4 | `administration_credentials` / Administration | Merged |
 | V5 | `merchant_approval` / Administration | Merged |
 | V6 | `administration_moderation_and_audit` / Administration | Merged |
-| Next | Unallocated; scan current main **and open PRs** before assigning | No claim to V7 until the ledger reservation is merged |
+| V7 | `V7__administration_account_controls_and_token_version.sql` / Omar Elnamla, ADM-003 follow-up under CORE-005 #47 | Reserved by allocator in this branch, **effective only when this ledger reservation is merged**; account audit actions + token-version support; SQL not authored here |
+| V8 | `V8__administration_profile_display_name.sql` / Omar Elnamla, ADM-003 follow-up under CORE-005 #47 | Reserved by allocator in this branch, **effective only after reservation merge and profile-field agreement**; optional display name proposal; SQL not authored here |
+| Next | Unallocated; rescan main and open branches/PRs before assigning | Do not claim V9 or reuse V7/V8; pending V7 blocks higher schema merges |
+
+25 December allocator packet: [Administration coordination](handovers/ADM-003-COORDINATION.md).
+The lead requested allocation to unblock Elnamla. Inspected main `5f94a4c`, all published branch
+heads and open PRs: V1–V6 only, no competing SQL/reservation found. This tiny ledger change
+reserves filenames/ownership without writing SQL or claiming it is already merged. Elnamla owns
+the actual migration/service/security tests; the lead merges this reservation first and obtains
+independent security review before enabling any writer. The packet describes exact invariants,
+dependency order and the remaining profile decision. No new table/column exists from this document.
 
 Allocation protocol: open a schema task with table/FK/transaction owners; allocator checks main/open branches/PRs and merges a tiny ledger reservation naming version, issue, owner, intended file and dependency. Only then write `V<number>__description.sql`. Do not allocate versions independently or use per-developer counters. If two tasks race, neither SQL PR merges until the allocator reconciles the ledger. Gaps are acceptable; a canceled reservation stays recorded and is not recycled. Merge/apply in monotonically increasing order with Flyway out-of-order disabled. A lower pending version blocks higher schema merges; dependent tasks can use approved doubles meanwhile.
 

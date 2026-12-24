@@ -1,5 +1,28 @@
 # Project status
 
+## Integration audit — 25 December 2026
+
+Latest inspected main: `8dd75829c110b91ceed1cfa68b5676fe9a343a26` (Merchant PR #59), after
+Administration #52–#57 and Qaid's shared UI #58. Cognitive branch `feature/cognitive-COG-001`
+retains parser commit `54c5d1d` and integrates that main in `9c76884` without conflicts.
+See the [integration verification record](handovers/PHASE3-INTEGRATION.md) for current checks,
+acceptance limits and PR/CI delivery. The Phase 2 snapshot below is historical.
+
+| Area | Actual integration scope |
+|---|---|
+| Administration | Login throttling, admin account directory, password changes and corresponding Flutter screens are merged. Audited account enable/disable, token revocation and order analytics remain incomplete |
+| Shared Flutter / Marketplace | UI-002 tokens, components, gallery and presentation-only customer shell are merged. Existing browse and immutable cart/order/handoff foundations remain; MKT-002 persistence/checkout and MKT-003 screen wiring are absent |
+| Merchant | Inventory/capacity arithmetic and store/product/listing validation are merged. Owned CRUD, persisted reservation/release/collection and operational screens remain absent; contract proposal is unapproved |
+| Cognitive | This branch adds bounded offline request extraction/clarification. Live Python remains health and snapshot validation. No trained ANN/DNN/CNN weights or production inference, advanced symbolic/search/fuzzy engine or live recommendation endpoint exists |
+| Database / trust | V1–V6 only. Java retains identity/catalog/commerce authority; Python has no database access; Flutter calls Java. No new integration migration or endpoint |
+| Readiness | Partial Phase 3 delivery, **not Phase 3 completion**. CORE-005 #47 contract/privacy decisions and outstanding component/commerce work still gate live integration. Some related issues are closed despite unmet source-level acceptance; issue state alone is not implementation evidence |
+
+The lead's 25 December integration request explicitly authorizes the agent to create/update this
+Cognitive PR and inspect CI. This task-specific exception does not authorize merging, approvals,
+reviewer requests or issue/milestone changes, and does not change the standing team delivery policy.
+
+## Historical Phase 2 status — 20 December 2026
+
 As of 20 December 2026. This page supersedes foundation-era status summaries; historical reports retain their original results. Baseline main: `6e696f3f98b48a3c22932cc76e490990ab3741cc`; recovery #17 and cleanup #18 are merged. Baseline [CI](https://github.com/Moayed8728/Platera/actions/runs/50259015108) has all four Foundation jobs passing. Current reconciliation's checks/head/review are recorded separately in [handover](handovers/PHASE2-V3.md).
 
 | Area | Observed implementation / state |

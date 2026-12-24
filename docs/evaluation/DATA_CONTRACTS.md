@@ -55,6 +55,12 @@ Task [EVAL-002 #40](https://github.com/Moayed8728/Platera/issues/40). Drafted 24
 |---|---|---|---|
 | Matching label definition, files, features, metrics | Moayed Mohamed | 25 December 2026 | Approved for preliminary ANN/DNN development using existing v0.2; independent label review remains required before assessed results |
 | Split protocol (family vs phrasing) | Moayed Mohamed | 25 December 2026 | Existing v0.2 family-grouped splits approved for preliminary training; no label/split changes or held-out tuning |
-| CNN classes and unknown policy | Moayed Mohamed | pending | — |
-| Image rights and storage | Moayed Mohamed / project lead | pending | — |
-| Catalog vocabulary | Garrah Thabit | pending | — |
+| CNN classes and unknown policy | Moayed Mohamed, lead coordination packet | 25 December 2026 | Retain the existing eight-class/unknown protocol for pipeline development and team collection; external source/subtype mapping and final independently frozen image data remain subject to review; no dataset acquisition/training approval implied |
+| Mendeley V1 six-class development protocol | Elnamla and Garrah, acceptance confirmed by Moayed | 25 December 2026 | Approved brinjal, carrot, garlic, ginger, potato and tomato and the 3,559/1,190/1,189 known-class partitions at [revision `481b45a`](https://github.com/Moayed8728/Platera/blob/481b45a/docs/handovers/PHASE3-CNN-LOCAL-REVIEW.md). Capture sessions remain unverified. Separate unknown validation/OOD and protected test scoring remain pending. |
+| Image rights and storage | Moayed Mohamed / project lead with Elnamla's reported review | 25 December 2026 | Approved local CC BY 4.0 Mendeley V1 acquisition and the reviewed six-class development subset. Image bytes stay out of Git. |
+| Six-class mapping | Garrah Thabit, acceptance confirmed by Moayed | 25 December 2026 | Approved meanings and proposed canonical mappings for the six classes at `481b45a`. This scope does not verify the remainder of the experimental matching vocabulary or add catalog rows. |
+
+Second annotator nomination: Omar Qaid, subject to availability/acceptance and an actually blinded
+annotation procedure; no acceptance or completed review is claimed. Elnamla supplies unlabeled forms,
+keeps model/gold outputs hidden, records agreement and coordinates adjudication with Moayed.
+See [lead coordination packet](../handovers/ADM-003-COORDINATION.md) for the exact remaining work.

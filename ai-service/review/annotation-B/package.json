@@ -1,0 +1,13 @@
+{
+  "dataset": "platera-ingredient-matching",
+  "version": "0.2.0",
+  "annotator": "B",
+  "mentions": 212,
+  "vocabulary": 48,
+  "batchSize": 30,
+  "batches": 8,
+  "status": "UNLABELLED_TEMPLATE_NOT_HUMAN_ANNOTATIONS",
+  "sourceDatasetSha256": "fb7e25cb368c1def2ebcbdd78505f4618f7e008a7ed2f032a13eda0fb0aa2062",
+  "guidelinesSha256": "c22887bb2015a644e15c71b287d032c713d6ffc920b203e95d1d58125cb913c8",
+  "approvalOrAcceptanceRecorded": false
+}

@@ -1,0 +1,54 @@
+{
+  "verifiedMain": "d6a89d6d6e1ecd09a5d93f2643893146c49c4fd0",
+  "branches": [
+    {
+      "branch": "feature/cognitive-COG-005",
+      "localHead": "e6ccbcd7a333e39b8ba4ae4d9be47ae874666a4c",
+      "remoteHead": "e6ccbcd7a333e39b8ba4ae4d9be47ae874666a4c",
+      "containsMain": true
+    },
+    {
+      "branch": "feature/cognitive-COG-007",
+      "localHead": "4b1385cde2ca82807ca6d685ddfdd3388f4cde0e",
+      "remoteHead": "4b1385cde2ca82807ca6d685ddfdd3388f4cde0e",
+      "containsMain": true
+    },
+    {
+      "branch": "feature/cognitive-COG-008",
+      "localHead": "1bb5451c21f7639a29792cc8ccb001fb16068c73",
+      "remoteHead": "1bb5451c21f7639a29792cc8ccb001fb16068c73",
+      "containsMain": true
+    },
+    {
+      "branch": "feature/cognitive-COG-009",
+      "localHead": "661471ef8bbb9d19c925837ce215aa3a8aedf51d",
+      "remoteHead": "661471ef8bbb9d19c925837ce215aa3a8aedf51d",
+      "containsMain": true
+    },
+    {
+      "branch": "feature/cognitive-COG-006",
+      "localHead": "ab933eff3d882c30270cbad8c6b9235ceeba8cde",
+      "remoteHead": "ab933eff3d882c30270cbad8c6b9235ceeba8cde",
+      "containsMain": true
+    },
+    {
+      "branch": "feature/cognitive-COG-001-refinements",
+      "localHead": "590c304852d99ba6b0a9ef0b641df8237c38bd0f",
+      "remoteHead": "590c304852d99ba6b0a9ef0b641df8237c38bd0f",
+      "containsMain": true
+    },
+    {
+      "branch": "docs/core-CORE-005-adm-coordination",
+      "localHead": "334f8bd6c44d036aa7fc9d208a293233f168c8c6",
+      "remoteHead": "334f8bd6c44d036aa7fc9d208a293233f168c8c6",
+      "containsMain": true
+    },
+    {
+      "branch": "feature/cognitive-phase3-standalone",
+      "localHead": "c582b49c1432180354232ea1dd05f05fe8452f52",
+      "remoteHead": "c582b49c1432180354232ea1dd05f05fe8452f52",
+      "containsMain": true
+    }
+  ],
+  "orderedCognitiveStackAncestryVerified": true
+}

@@ -45,6 +45,14 @@ claimed by this implementation.
 
 ## V3 delivery boundary
 
+The [current standalone delivery](../handovers/PHASE3-COGNITIVE-STANDALONE.md) supersedes
+the initial parser's implementation limits above: ANN/DNN preliminary models, CNN pipeline,
+symbolic knowledge/rules, constrained basket search, Mamdani ranking and bounded grammar
+refinements are implemented on scoped review branches. Synthetic snapshots establish component
+compatibility; they do not establish live Java/Flutter recommendation integration. The CNN has
+only synthetic pipeline evidence pending real-image dataset/class approval. Final held-out and
+independent human acceptance remain pending; Phase 4 has not started.
+
 Standalone Phase 3 increments after COG-001 are documented in [COG-005](../handovers/COG-005.md)
 (actual preliminary ANN/DNN training with loadable CPU exports) and
 [COG-007](../handovers/COG-007.md) (knowledge traversal, reverse discovery, quantity and symbolic

@@ -41,7 +41,9 @@ def test_fixture_exact_packages_price_and_balances(method):
 
 def test_budget_and_servings_enforce_whole_packages():
     graph, derived = graph_with_broccoli()
-    assert search_basket(graph, derived, 1349).outcome == "NO_FEASIBLE_BASKET"
+    failed = search_basket(graph, derived, 1349)
+    assert failed.outcome == "NO_FEASIBLE_BASKET"
+    assert failed.budget_shortfall_cents == 1 and not failed.lines and failed.cost_cents is None
     four = graph.derive(derived.recipe, 4)
     result = search_basket(graph, four, 2700)
     assert result.cost_cents == 2700

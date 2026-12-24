@@ -53,8 +53,13 @@ Task [EVAL-002 #40](https://github.com/Moayed8728/Platera/issues/40). Drafted 24
 
 | Item | Approver | Date | Decision |
 |---|---|---|---|
-| Matching label definition, files, features, metrics | Moayed Mohamed | pending | — |
-| Split protocol (family vs phrasing) | Moayed Mohamed | pending | — |
-| CNN classes and unknown policy | Moayed Mohamed | pending | — |
+| Matching label definition, files, features, metrics | Moayed Mohamed | 25 December 2026 | Approved for preliminary ANN/DNN development using existing v0.2; independent label review remains required before assessed results |
+| Split protocol (family vs phrasing) | Moayed Mohamed | 25 December 2026 | Existing v0.2 family-grouped splits approved for preliminary training; no label/split changes or held-out tuning |
+| CNN classes and unknown policy | Moayed Mohamed, lead coordination packet | 25 December 2026 | Retain the existing eight-class/unknown protocol for pipeline development and team collection; external source/subtype mapping and final independently frozen image data remain subject to review; no dataset acquisition/training approval implied |
 | Image rights and storage | Moayed Mohamed / project lead | pending | — |
 | Catalog vocabulary | Garrah Thabit | pending | — |
+
+Second annotator nomination: Omar Qaid, subject to availability/acceptance and an actually blinded
+annotation procedure; no acceptance or completed review is claimed. Elnamla supplies unlabeled forms,
+keeps model/gold outputs hidden, records agreement and coordinates adjudication with Moayed.
+See [lead coordination packet](../handovers/ADM-003-COORDINATION.md) for the exact remaining work.

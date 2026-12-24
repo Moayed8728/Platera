@@ -1,6 +1,6 @@
 # Shared Flutter design system and navigation specification
 
-Status: **Phase 2 planning baseline accepted on 20 December 2026 through the project owner’s report of completed team review.** UI-002 shared component implementation remains the gate before parallel screen redesign; this is not a claim that those components/screens are finished. Owner: Omar Qaid. Moayed reviews cognitive integration; Garrah and Elnamla review operational reuse; Elnamla approves role/session behavior. [Reference audit](BARAKAH_DESIGN_REFERENCE.md) separates observed Barakah patterns from this original PLATERA design. No feature screen or working router is rewritten in reconciliation.
+Status: **Phase 2 planning baseline accepted on 20 December 2026 through the project owner’s report of completed team review.** UI-002 shared components and gallery are delivered on `feature/ui-UI-002` pending lead review and integration. Parallel screen redesign remains gated on UI-002 integration. Owner: Omar Qaid. Moayed reviews cognitive integration; Garrah and Elnamla review operational reuse; Elnamla approves role/session behavior. [Reference audit](BARAKAH_DESIGN_REFERENCE.md) separates observed Barakah patterns from this original PLATERA design. Existing auth and role routes remain intact; no feature API or backend contract is introduced by the shared component work.
 
 ## Existing foundation and proposed tokens
 
@@ -16,6 +16,10 @@ Existing `app_theme.dart` uses Material 3, a seed `0xFF216346`, spacing 8/16/24,
 | Accessibility/motion | 48 logical px minimum targets, semantic image/action labels, keyboard/focus order, reduced motion; standard short Material transitions, no mandatory animation dependency |
 
 ## Component contract
+
+### UI-002 branch implementation candidate
+
+The scoped shared Flutter branch adds spacing/radius tokens, responsive store and offer cards, exact-text price presentation and validated discount badges, labelled search/filter controls, image placeholders/loading/error handling, retry/empty/busy/skeleton states, a customer navigation shell with a labelled cart action, confirmation dialog helper and a runnable synthetic component gallery. The gallery is available with `cd mobile; flutter run -d chrome -t tool/shared_component_gallery.dart`; its store/product content is explicitly synthetic and it has no API dependency. An actual 1280×2200 Chrome capture is saved at [docs/evidence/ui002-component-gallery.png](evidence/ui002-component-gallery.png). Existing `ProductCard` constructor calls remain supported. Components are presentation-only: feature owners provide validated values and callbacks. The shell is reusable but not wired into customer routes until the MKT-003 redesign follows the UI-002 integration gate. No screen fidelity claim is made for Barakah states absent from the reference audit.
 
 All shared implementations live in `mobile/lib/core/theme/` or `core/widgets/`; Qaid alone coordinates them. Feature widgets compose these components and own domain state. Pass typed values/callbacks; shared presentation does not fetch Java/Python, mutate stock or implement recommendations.
 

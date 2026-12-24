@@ -93,8 +93,18 @@ class CameraClassifier:
         self.rejection_pending = rejection_pending
 
     @classmethod
-    def load(cls,directory:Path,device="cpu"):
-        metadata=json.loads((directory/"manifest.json").read_text())
+    def load(cls,directory:Path,device="cpu",*,validation_candidate=False):
+        if validation_candidate and device != "cpu":
+            raise ValueError("Validation candidate was verified for CPU inference only")
+        name = "validation-manifest.json" if validation_candidate else "manifest.json"
+        metadata=json.loads((directory/name).read_text(encoding="utf-8"))
+        if validation_candidate:
+            if metadata.get("rejectionCalibration") != "VALIDATION_CANDIDATE":
+                raise ValueError("Manifest does not identify a validation candidate")
+            for filename, key in (("rejection-validation.json", "calibrationEvidenceSha256"),
+                                  ("rejection-cpu-replay.json", "cpuReplayEvidenceSha256")):
+                if hashlib.sha256((directory / filename).read_bytes()).hexdigest() != metadata[key]:
+                    raise ValueError("Validation candidate evidence checksum mismatch")
         if metadata["architecture"]!="platera-custom-cnn-v1" or metadata["imageSize"]!=IMAGE_SIZE:
             raise ValueError("Unsupported CNN architecture/preprocessing")
         path=directory/"cnn.pt"

@@ -86,7 +86,7 @@ def main():
               "unknownManifestSha256": digest, "unknownExamples": len(unknown),
               "knownValidationSha256": APPROVED_SPLITS["validation"][1], "testScored": False,
               "oodScored": False, "reviewRecord": approval["reviewRecord"], "maxGroupFalseAcceptance": cap}
-    args.out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    args.out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(report, indent=2))
 
 

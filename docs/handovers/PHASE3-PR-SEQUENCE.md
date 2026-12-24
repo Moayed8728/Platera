@@ -21,13 +21,13 @@ Branches deleted remotely before this audit include the merged CORE-005, NLP ref
 
 ## Review and merge order
 
-**1. Train and verify the six-class CNN and prepare rejection calibration**
+**1. Integrate six-class CNN validation and calibrated rejection candidate**
 
 [Create PR from `feature/cognitive-COG-006-mendeley` to `main`](https://github.com/Moayed8728/Platera/compare/main...feature/cognitive-COG-006-mendeley?expand=1)
 
-> Add the frozen six-class Mendeley CNN checkpoint, training curves, known-class validation and CPU verification. Prepare the audited unknown-validation pool, approval-gated threshold runner and fail-closed inference behavior. Preserve the ANN/DNN artifacts, test isolation and normal runtime dependencies. The model's 97.98% accuracy is known-class development validation. Refs #25, #40 and #42.
+> Add the frozen six-class Mendeley CNN checkpoint, known-class baseline comparison and CPU verification. Calibrate a validation-only rejection candidate under the approved 5% unknown-group cap. Preserve the ANN/DNN artifacts, default abstention, test isolation and normal runtime dependencies. Refs #25, #40 and #42.
 
-Elnamla independently reviews the model, data and calibration boundary. Garrah reviews class/catalog semantics and Qaid reviews confirmation behavior. The approved known-class training and the proposed unknown-validation pool are distinct decisions. Unknown-pool approval, actual rejection calibration, independent OOD/final held-out scoring and human annotation remain outstanding. Keep #25/#42 open as applicable.
+Elnamla independently reviews the model, data and calibration boundary. Garrah reviews class/catalog semantics and Qaid reviews confirmation behavior. The lead confirmed both owner approvals for the exact unknown-validation pool and cap. Calibration and CPU replay are recorded. Independent OOD/final held-out scoring and human annotation remain outstanding. Keep #25/#42 open as applicable.
 
 **2. Fix wrapped Administration filters and retain UI evidence**
 
@@ -39,5 +39,17 @@ Omar Elnamla owns this branch. An independent human reviews the change, with Qai
 
 ## Verification
 
-- The reconciled CNN branch passed 250 Python tests and 12 explicit CPU/CUDA pipeline and calibration-gate checks. The CPU replay used 50 known validation images, verified checkpoint restore and abstention, and rejected malformed bytes. No held-out or unknown prediction scoring ran. The CNN checkpoint matched its manifest checksum and all four ANN/DNN artifacts matched main byte for byte.
+- The reconciled CNN branch passed 250 Python tests and 13 explicit CPU/CUDA pipeline and calibration-gate checks. The frozen checkpoint ran approved known/unknown validation only. Single-image CPU replay met the 5% unknown-group cap at 66/1,333 and accepted 360/1,190 known examples with zero incorrect accepts. The opt-in manifest reopened, with the original checkpoint and default abstaining manifest byte-identical. All four ANN/DNN artifacts still match main. No held-out test or external OOD predictions ran.
 - The Administration trial merge passed Flutter analysis and all 66 Flutter tests. The only runtime diff was wrapped chip spacing. Both trial merges were conflict-free. Neither delta changes Java, SQL, the Compose topology or deployed OpenAPI contracts. GitHub recorded green Backend, Cognitive and OpenAPI, Mobile and Compose jobs for merged PRs #64–#66. New PRs require their own final-head runs.
+
+## Phase 3 handoff
+
+The Cognitive implementation and independently executable development evidence are ready for review.
+The CNN PR and final-head CI are still pending. Before formal Cognitive Phase 4 readiness, the
+team needs independent matching annotations, reviewed held-out matching/CNN evaluation, and
+an independent OOD set with documented capture grouping. Omar Elnamla owns the evaluation review,
+Qaid's blinded matching contribution requires personal acceptance and completion, and Garrah reviews
+catalog semantics where needed. Current annotations are blank and known/OOD test predictions remain
+sealed. Marketplace persistence/checkout, Merchant reservation/fulfillment and Administration
+V7/V8 provider work and acceptance remain with their owners. #47 remains open for its remaining
+contract/persistence and acceptance criteria. No Phase 4 provider or UI was started.

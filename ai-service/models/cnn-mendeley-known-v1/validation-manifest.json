@@ -1,0 +1,20 @@
+{
+  "architecture": "platera-custom-cnn-v1",
+  "imageSize": 128,
+  "classes": [
+    "brinjal",
+    "carrot",
+    "garlic",
+    "ginger",
+    "potato",
+    "tomato"
+  ],
+  "threshold": 0.9998183846473695,
+  "modelVersion": "mendeley-v1-validation-candidate-v1",
+  "rejectionCalibration": "VALIDATION_CANDIDATE",
+  "checkpointSha256": "c2d015984337da42145242ddb37272932061d943c4cf43cdeed17765d1c3d219",
+  "temperature": 1.2535803318023682,
+  "productionActivation": "WITHHELD",
+  "calibrationEvidenceSha256": "a9ee3cf78746b89d09358213286e57f191d536104a87448dffd6c382c8730ab2",
+  "cpuReplayEvidenceSha256": "5b5a4ab66f083b4912b7bf7fb1a0e981b9d7407e2319ac512f61fbcb0520382a"
+}

@@ -1,5 +1,9 @@
 # COG-006 Mendeley known-class development model
 
+The known-class results below were recorded before rejection calibration. The later
+[approved validation-only calibration](COG-006-UNKNOWN-VALIDATION.md) provides a separate,
+CPU-only candidate manifest. The original abstaining manifest and learned weights are preserved.
+
 Refs #25 and #40. On 25 December 2026, project lead Moayed confirmed Garrah Thabit's approval
 of the ingredient mappings and Omar Elnamla's approval of the prepared partitions at
 [review revision `481b45a`](https://github.com/Moayed8728/Platera/blob/481b45a/docs/handovers/PHASE3-CNN-LOCAL-REVIEW.md).
@@ -77,11 +81,25 @@ partition tests passed. The CUDA/CPU verification and actual training run comple
 The training report identifies the source tree used at training time. The subsequent scoped
 inference guard was verified with the same checkpoint bytes. `git diff --check` passed.
 
-PR sequence: review the [original scoped stack](https://github.com/Moayed8728/Platera/blob/481b45a/docs/handovers/PHASE3-PR-SEQUENCE.md),
-then review `feature/cognitive-COG-006-mendeley` against `feature/cognitive-COG-006` or against main
-after the pipeline lands. This follow-up and request-understanding refinements are sibling reviews
-after the pipeline and can proceed in either order. Elnamla independently reviews model/evaluation,
-Garrah reviews the mapped labels and Qaid reviews consumer confirmation semantics. The human lead
-opens the PR and requires four Foundation jobs. #25 remains partial pending protected final evaluation
-and rejection acceptance. #40 independent human annotation remains separate. Codex assistance was
-used for the training, code, verification and handover, with Moayed retaining human authorship.
+## Known-class comparison and acceptance
+
+The frozen train and validation memberships also support the existing EVAL-002 image baselines.
+The [baseline report](../../ai-service/models/cnn-mendeley-known-v1/known-baselines.json)
+records train-only fits, validation alpha selection, confusion tables and per-class metrics.
+The comparison uses argmax without rejection for every method. Unknown calibration is a separate
+evaluation and should not be compared directly to these accuracy values.
+
+| Method | Accuracy | Macro F1 |
+|---|---:|---:|
+| Majority | .1782 | .0504 |
+| Colour histogram + logistic | .8740 | .8748 |
+| Gradient histogram + logistic | .7513 | .7519 |
+| Original CNN on known argmax | .9798 | .9800 |
+
+Reproduce the comparisons with `mendeley_known_baselines.py --manifest <approved-split-folder> --images <verified-image-folder> --out <new-json>` in the locked training project. This runner opens train/validation images only. The held-out known test and a separate independent OOD set still require Elnamla's evaluation protocol. The high development score does not establish capture-session independence, real-world accuracy or production readiness.
+
+Review `feature/cognitive-COG-006-mendeley` against current `main`, as documented in the
+[remaining PR sequence](PHASE3-PR-SEQUENCE.md). Elnamla independently reviews model/evaluation,
+Garrah reviews mapped labels and Qaid reviews confirmation semantics. The human lead opens the PR
+and requires four Foundation jobs. This scope partially addresses #25, #40 and #42. Human matching
+labels remain separate. Codex assistance was used for training, code, verification and handoff.

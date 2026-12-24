@@ -52,13 +52,15 @@ void main() {
 
     await tester.tap(find.text('Taman Surplus Grocer'));
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Jasmine rice'),
+      240,
+      scrollable: find.byType(Scrollable).last,
+    );
     expect(find.text('Chicken breast'), findsOneWidget);
     expect(find.text('Jasmine rice'), findsOneWidget);
 
-    await tester.enterText(
-      find.widgetWithText(TextField, 'Search products'),
-      'rice',
-    );
+    await tester.enterText(find.byType(TextField).first, 'rice');
     await tester.testTextInput.receiveAction(TextInputAction.search);
     await tester.pumpAndSettle();
     expect(find.text('Jasmine rice'), findsOneWidget);
@@ -68,7 +70,13 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Product details'), findsOneWidget);
     expect(find.text('Was RM 8.50'), findsOneWidget);
-    expect(find.text('Available packages: 7'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Available packages'),
+      160,
+      scrollable: find.byType(Scrollable).last,
+    );
+    expect(find.text('Available packages'), findsOneWidget);
+    expect(find.text('7'), findsOneWidget);
   });
 
   testWidgets('an empty browse result is explained', (tester) async {
@@ -90,10 +98,12 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Taman Surplus Grocer'));
     await tester.pumpAndSettle();
-    await tester.enterText(
-      find.widgetWithText(TextField, 'Search products'),
-      'mango',
+    await tester.scrollUntilVisible(
+      find.byType(TextField).first,
+      160,
+      scrollable: find.byType(Scrollable).last,
     );
+    await tester.enterText(find.byType(TextField).first, 'mango');
     await tester.testTextInput.receiveAction(TextInputAction.search);
     await tester.pumpAndSettle();
     expect(find.text('No matching products are available.'), findsOneWidget);
@@ -170,22 +180,28 @@ void main() {
       expect(find.text('Taman Surplus Grocer'), findsOneWidget);
       await tester.tap(find.text('Taman Surplus Grocer'));
       await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Filters'));
+      await tester.pumpAndSettle();
       await tester.enterText(
         find.widgetWithText(TextField, 'Maximum price (MYR)'),
         '5.5',
       );
-      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.tap(find.text('Show results'));
       await tester.pumpAndSettle();
       expect(find.text('Chicken breast'), findsNothing);
       expect(find.text('Jasmine rice'), findsOneWidget);
+      await tester.tap(find.byTooltip('Filters, 1 active'));
+      await tester.pumpAndSettle();
       await tester.enterText(
         find.widgetWithText(TextField, 'Maximum price (MYR)'),
         'NaN',
       );
-      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.tap(find.text('Show results'));
       await tester.pumpAndSettle();
       expect(find.textContaining('non-negative price'), findsOneWidget);
       expect(find.text('Jasmine rice'), findsOneWidget);
+      await tester.tapAt(const Offset(12, 12));
+      await tester.pumpAndSettle();
       container.read(routerProvider).go('/customer/listings/missing');
       await tester.pumpAndSettle();
       expect(find.text('Product details could not be loaded.'), findsOneWidget);
@@ -207,9 +223,18 @@ void main() {
       marketplace: _PagedStoreRepository(),
     );
     expect(find.text('Store 1'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Next stores'),
+      180,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(find.text('Next stores'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Next stores'));
     await tester.pumpAndSettle();
     expect(find.text('Store 2'), findsOneWidget);
+    await tester.drag(find.byType(ListView).first, const Offset(0, -220));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Previous stores'));
     await tester.pumpAndSettle();
     expect(find.text('Store 1'), findsOneWidget);

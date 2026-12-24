@@ -1,0 +1,2917 @@
+{
+  "protocol": "cog-005-preliminary-family-v1",
+  "preliminary": true,
+  "approval": "Moayed authorized v0.2 family splits for preliminary training on 25 December 2026; independent labels pending",
+  "datasetVersion": "0.2.0",
+  "splitSha256": {
+    "train": "25ccb2109ddefe90802250ce890c7b8ad34f861ee93e3a79bc45d5913c60427f",
+    "validation": "9ea1978b7358ab8b1b82c6719208e0ee9e402e9f703117fb4eb0e23bbb4f6152",
+    "test": "54e7652ca273565118640b270b46a3560de8c7869eeb1118eb3a0137ff30c87b"
+  },
+  "pairFileSha256": {
+    "train": "b67bb8af7b7d35bc85b2e191772286e2633d8fa55e7abed71afb6d68c21b3966",
+    "validation": "1aac48339ca0f7cd85ec32f4d322077012028a68a25e05bb015930fac4727e07"
+  },
+  "config": {
+    "seed": 20261225,
+    "epochs": 300,
+    "batchSize": 32,
+    "learningRate": 0.001,
+    "weightDecay": 0.0001,
+    "patience": 20,
+    "minDelta": 1e-05,
+    "threads": 2,
+    "minimumMargin": 0.05,
+    "device": "cpu"
+  },
+  "testScored": false,
+  "featureVersion": "relational-11-extra-hash512-v1",
+  "environment": {
+    "python": "3.12.7",
+    "torch": "2.11.0+cu128",
+    "numpy": "2.5.5",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "gitHead": "2354565a363e50a8e1fdde1ab2483be905eea9eb",
+    "workingTreeDirty": true,
+    "sourceSha256": {
+      "ai-service\\training\\train_matching.py": "0fa12b85317b6c7f8022eef0a7f9fcd9d37cc6b01aa8e482d845966a305af2b4",
+      "ai-service\\app\\matching.py": "7d2aa1e667bbaee5de2de8415c316cc1377cad0f9767afb05ee45a466ade3d7b"
+    }
+  },
+  "models": {
+    "ann": {
+      "architecture": [
+        523,
+        32,
+        1
+      ],
+      "activation": "ReLU; sigmoid after final logit",
+      "loss": "BCEWithLogitsLoss; train positive weight = negatives / positives; unweighted validation BCE",
+      "trainingCurve": [
+        {
+          "epoch": 1,
+          "weightedTrainLoss": 1.1376968627266026,
+          "validationLoss": 0.6187201142311096
+        },
+        {
+          "epoch": 2,
+          "weightedTrainLoss": 0.9886640156849776,
+          "validationLoss": 0.6163194179534912
+        },
+        {
+          "epoch": 3,
+          "weightedTrainLoss": 0.8723347988796369,
+          "validationLoss": 0.6173081398010254
+        },
+        {
+          "epoch": 4,
+          "weightedTrainLoss": 0.7915549573331776,
+          "validationLoss": 0.5928166508674622
+        },
+        {
+          "epoch": 5,
+          "weightedTrainLoss": 0.7314165741247368,
+          "validationLoss": 0.5753101706504822
+        },
+        {
+          "epoch": 6,
+          "weightedTrainLoss": 0.6823315445908057,
+          "validationLoss": 0.5627282857894897
+        },
+        {
+          "epoch": 7,
+          "weightedTrainLoss": 0.6431749399430007,
+          "validationLoss": 0.5272483229637146
+        },
+        {
+          "epoch": 8,
+          "weightedTrainLoss": 0.6091832780770567,
+          "validationLoss": 0.5182960629463196
+        },
+        {
+          "epoch": 9,
+          "weightedTrainLoss": 0.5775202134626758,
+          "validationLoss": 0.5146226286888123
+        },
+        {
+          "epoch": 10,
+          "weightedTrainLoss": 0.5539278702486354,
+          "validationLoss": 0.501432478427887
+        },
+        {
+          "epoch": 11,
+          "weightedTrainLoss": 0.5360443602188305,
+          "validationLoss": 0.48750996589660645
+        },
+        {
+          "epoch": 12,
+          "weightedTrainLoss": 0.5195612064398077,
+          "validationLoss": 0.4864480495452881
+        },
+        {
+          "epoch": 13,
+          "weightedTrainLoss": 0.503689420589969,
+          "validationLoss": 0.4927346408367157
+        },
+        {
+          "epoch": 14,
+          "weightedTrainLoss": 0.4899206536030331,
+          "validationLoss": 0.47926977276802063
+        },
+        {
+          "epoch": 15,
+          "weightedTrainLoss": 0.4785422267236838,
+          "validationLoss": 0.4770449995994568
+        },
+        {
+          "epoch": 16,
+          "weightedTrainLoss": 0.4665679806867111,
+          "validationLoss": 0.4804835617542267
+        },
+        {
+          "epoch": 17,
+          "weightedTrainLoss": 0.4563264130197118,
+          "validationLoss": 0.4763025641441345
+        },
+        {
+          "epoch": 18,
+          "weightedTrainLoss": 0.44699992942380096,
+          "validationLoss": 0.48274967074394226
+        },
+        {
+          "epoch": 19,
+          "weightedTrainLoss": 0.43798058103675175,
+          "validationLoss": 0.4751051664352417
+        },
+        {
+          "epoch": 20,
+          "weightedTrainLoss": 0.432578616929695,
+          "validationLoss": 0.4675782024860382
+        },
+        {
+          "epoch": 21,
+          "weightedTrainLoss": 0.4249279495681698,
+          "validationLoss": 0.4610872268676758
+        },
+        {
+          "epoch": 22,
+          "weightedTrainLoss": 0.4202483403463512,
+          "validationLoss": 0.45186111330986023
+        },
+        {
+          "epoch": 23,
+          "weightedTrainLoss": 0.41394254332474173,
+          "validationLoss": 0.45328542590141296
+        },
+        {
+          "epoch": 24,
+          "weightedTrainLoss": 0.4063117091861439,
+          "validationLoss": 0.4546125531196594
+        },
+        {
+          "epoch": 25,
+          "weightedTrainLoss": 0.4018025079997628,
+          "validationLoss": 0.44867634773254395
+        },
+        {
+          "epoch": 26,
+          "weightedTrainLoss": 0.39728396566113117,
+          "validationLoss": 0.45324400067329407
+        },
+        {
+          "epoch": 27,
+          "weightedTrainLoss": 0.39118613726347473,
+          "validationLoss": 0.44835227727890015
+        },
+        {
+          "epoch": 28,
+          "weightedTrainLoss": 0.3891910285895751,
+          "validationLoss": 0.43660664558410645
+        },
+        {
+          "epoch": 29,
+          "weightedTrainLoss": 0.3848820561398205,
+          "validationLoss": 0.44661635160446167
+        },
+        {
+          "epoch": 30,
+          "weightedTrainLoss": 0.3810315769286945,
+          "validationLoss": 0.43310630321502686
+        },
+        {
+          "epoch": 31,
+          "weightedTrainLoss": 0.37386267884111474,
+          "validationLoss": 0.43905067443847656
+        },
+        {
+          "epoch": 32,
+          "weightedTrainLoss": 0.36989083078912494,
+          "validationLoss": 0.4436747133731842
+        },
+        {
+          "epoch": 33,
+          "weightedTrainLoss": 0.3666286016623404,
+          "validationLoss": 0.4438602924346924
+        },
+        {
+          "epoch": 34,
+          "weightedTrainLoss": 0.3640069544652564,
+          "validationLoss": 0.4424792230129242
+        },
+        {
+          "epoch": 35,
+          "weightedTrainLoss": 0.3585209711606297,
+          "validationLoss": 0.4456935226917267
+        },
+        {
+          "epoch": 36,
+          "weightedTrainLoss": 0.35779309491962824,
+          "validationLoss": 0.4421771466732025
+        },
+        {
+          "epoch": 37,
+          "weightedTrainLoss": 0.35615280763752616,
+          "validationLoss": 0.44827190041542053
+        },
+        {
+          "epoch": 38,
+          "weightedTrainLoss": 0.3501560988992748,
+          "validationLoss": 0.4470038115978241
+        },
+        {
+          "epoch": 39,
+          "weightedTrainLoss": 0.3499857046900915,
+          "validationLoss": 0.4385652542114258
+        },
+        {
+          "epoch": 40,
+          "weightedTrainLoss": 0.34602784937645453,
+          "validationLoss": 0.4453720152378082
+        },
+        {
+          "epoch": 41,
+          "weightedTrainLoss": 0.34279946053382193,
+          "validationLoss": 0.444242924451828
+        },
+        {
+          "epoch": 42,
+          "weightedTrainLoss": 0.3393004894509511,
+          "validationLoss": 0.44369593262672424
+        },
+        {
+          "epoch": 43,
+          "weightedTrainLoss": 0.3388577401218145,
+          "validationLoss": 0.4432053565979004
+        },
+        {
+          "epoch": 44,
+          "weightedTrainLoss": 0.33391924558636826,
+          "validationLoss": 0.4505334198474884
+        },
+        {
+          "epoch": 45,
+          "weightedTrainLoss": 0.3330613918065013,
+          "validationLoss": 0.44782015681266785
+        },
+        {
+          "epoch": 46,
+          "weightedTrainLoss": 0.32896522808783124,
+          "validationLoss": 0.4502331614494324
+        },
+        {
+          "epoch": 47,
+          "weightedTrainLoss": 0.3252190508348854,
+          "validationLoss": 0.4539072811603546
+        },
+        {
+          "epoch": 48,
+          "weightedTrainLoss": 0.32473144466334053,
+          "validationLoss": 0.45574134588241577
+        },
+        {
+          "epoch": 49,
+          "weightedTrainLoss": 0.323922021722861,
+          "validationLoss": 0.4613705575466156
+        },
+        {
+          "epoch": 50,
+          "weightedTrainLoss": 0.32032504479668883,
+          "validationLoss": 0.4770629107952118
+        }
+      ],
+      "bestEpoch": 30,
+      "bestValidationLoss": 0.43310630321502686,
+      "trainingDurationSeconds": 3.6652767000487074,
+      "threshold": 0.81,
+      "parameterCount": 16801,
+      "validation": {
+        "pair": {
+          "pairs": 209,
+          "accuracy": 0.9090909090909091,
+          "precision": 0.8823529411764706,
+          "recall": 0.46875,
+          "f1": 0.6122448979591837,
+          "confusion": {
+            "tp": 15,
+            "fp": 2,
+            "fn": 17,
+            "tn": 175
+          }
+        },
+        "mention": {
+          "mentions": 43,
+          "correct": 25,
+          "accuracy": 0.5813953488372093
+        },
+        "breakdown": {
+          "hard": {
+            "pairs": 80,
+            "accuracy": 0.9875,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "confusion": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0,
+              "tn": 79
+            }
+          },
+          "misleading": {
+            "pairs": 8,
+            "accuracy": 0.875,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "confusion": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0,
+              "tn": 7
+            }
+          },
+          "ordinary": {
+            "pairs": 80,
+            "accuracy": 1.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 80
+            }
+          },
+          "positive": {
+            "pairs": 32,
+            "accuracy": 0.46875,
+            "precision": 1.0,
+            "recall": 0.46875,
+            "f1": 0.6382978723404256,
+            "confusion": {
+              "tp": 15,
+              "fp": 0,
+              "fn": 17,
+              "tn": 0
+            }
+          },
+          "unknown": {
+            "pairs": 9,
+            "accuracy": 1.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 9
+            }
+          }
+        },
+        "failures": [
+          {
+            "pairId": "chicken-egg#1|chicken-egg",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.6408248523687458,
+            "negativeType": null
+          },
+          {
+            "pairId": "chicken-egg#2|chicken-egg",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.04674462315558543,
+            "negativeType": null
+          },
+          {
+            "pairId": "chicken-egg#3|chicken-egg",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.001450901807159973,
+            "negativeType": null
+          },
+          {
+            "pairId": "chicken-egg#4|chicken-egg",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.5529873930528898,
+            "negativeType": null
+          },
+          {
+            "pairId": "chicken-egg#5|chicken-egg",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.26305210560367165,
+            "negativeType": null
+          },
+          {
+            "pairId": "condensed-milk#3|condensed-milk",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.48320712106929914,
+            "negativeType": null
+          },
+          {
+            "pairId": "duck-egg#2|duck-egg",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.19162852592324928,
+            "negativeType": null
+          },
+          {
+            "pairId": "evaporated-milk#2|evaporated-milk",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.6225216837623841,
+            "negativeType": null
+          },
+          {
+            "pairId": "fresh-milk#2|fresh-milk",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.6687577862150453,
+            "negativeType": null
+          },
+          {
+            "pairId": "fresh-milk#3|fresh-milk",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.13466802196869102,
+            "negativeType": null
+          },
+          {
+            "pairId": "leafy-greens~decoy#1|spinach",
+            "label": 0,
+            "predicted": 1,
+            "score": 0.8473133055310101,
+            "negativeType": "misleading"
+          },
+          {
+            "pairId": "lettuce#2|lettuce",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.08024874603190557,
+            "negativeType": null
+          },
+          {
+            "pairId": "salted-egg#2|salted-egg",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.005583441597471402,
+            "negativeType": null
+          },
+          {
+            "pairId": "salted-egg#3|salted-egg",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.6952770090333428,
+            "negativeType": null
+          },
+          {
+            "pairId": "spinach#2|spinach",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.06270895262067995,
+            "negativeType": null
+          },
+          {
+            "pairId": "spinach#3|spinach",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.5639982919306493,
+            "negativeType": null
+          },
+          {
+            "pairId": "spinach#4|water-spinach",
+            "label": 0,
+            "predicted": 1,
+            "score": 0.8867145588590787,
+            "negativeType": "hard"
+          },
+          {
+            "pairId": "water-spinach#2|water-spinach",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.04168457474535547,
+            "negativeType": null
+          },
+          {
+            "pairId": "water-spinach#3|water-spinach",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.08298087440508142,
+            "negativeType": null
+          }
+        ],
+        "wrongMentions": [
+          {
+            "mentionId": "chicken-egg#1",
+            "mention": "eggs",
+            "gold": "chicken-egg",
+            "predicted": null,
+            "score": 0.762,
+            "correct": false
+          },
+          {
+            "mentionId": "chicken-egg#2",
+            "mention": "telur",
+            "gold": "chicken-egg",
+            "predicted": null,
+            "score": 0.2317,
+            "correct": false
+          },
+          {
+            "mentionId": "chicken-egg#3",
+            "mention": "Eggs, six pack",
+            "gold": "chicken-egg",
+            "predicted": null,
+            "score": 0.0027,
+            "correct": false
+          },
+          {
+            "mentionId": "chicken-egg#4",
+            "mention": "grade A eggs",
+            "gold": "chicken-egg",
+            "predicted": null,
+            "score": 0.7929,
+            "correct": false
+          },
+          {
+            "mentionId": "chicken-egg#5",
+            "mention": "egss",
+            "gold": "chicken-egg",
+            "predicted": null,
+            "score": 0.4719,
+            "correct": false
+          },
+          {
+            "mentionId": "condensed-milk#3",
+            "mention": "susu pekat manis",
+            "gold": "condensed-milk",
+            "predicted": null,
+            "score": 0.5168,
+            "correct": false
+          },
+          {
+            "mentionId": "duck-egg#2",
+            "mention": "telur itik",
+            "gold": "duck-egg",
+            "predicted": null,
+            "score": 0.3499,
+            "correct": false
+          },
+          {
+            "mentionId": "evaporated-milk#2",
+            "mention": "susu cair",
+            "gold": "evaporated-milk",
+            "predicted": null,
+            "score": 0.7016,
+            "correct": false
+          },
+          {
+            "mentionId": "fresh-milk#2",
+            "mention": "full cream milk",
+            "gold": "fresh-milk",
+            "predicted": null,
+            "score": 0.6688,
+            "correct": false
+          },
+          {
+            "mentionId": "fresh-milk#3",
+            "mention": "Milk, 1 L",
+            "gold": "fresh-milk",
+            "predicted": null,
+            "score": 0.1347,
+            "correct": false
+          },
+          {
+            "mentionId": "leafy-greens~decoy#1",
+            "mention": "spinach pasta",
+            "gold": null,
+            "predicted": "spinach",
+            "score": 0.8473,
+            "correct": false
+          },
+          {
+            "mentionId": "lettuce#2",
+            "mention": "daun salad",
+            "gold": "lettuce",
+            "predicted": null,
+            "score": 0.2751,
+            "correct": false
+          },
+          {
+            "mentionId": "salted-egg#2",
+            "mention": "telur masin",
+            "gold": "salted-egg",
+            "predicted": null,
+            "score": 0.0132,
+            "correct": false
+          },
+          {
+            "mentionId": "salted-egg#3",
+            "mention": "salted duck egg yolk",
+            "gold": "salted-egg",
+            "predicted": null,
+            "score": 0.7529,
+            "correct": false
+          },
+          {
+            "mentionId": "spinach#2",
+            "mention": "bayam",
+            "gold": "spinach",
+            "predicted": null,
+            "score": 0.1035,
+            "correct": false
+          },
+          {
+            "mentionId": "spinach#3",
+            "mention": "baby spinach leaves",
+            "gold": "spinach",
+            "predicted": null,
+            "score": 0.564,
+            "correct": false
+          },
+          {
+            "mentionId": "water-spinach#2",
+            "mention": "kangkung",
+            "gold": "water-spinach",
+            "predicted": null,
+            "score": 0.4902,
+            "correct": false
+          },
+          {
+            "mentionId": "water-spinach#3",
+            "mention": "morning glory greens",
+            "gold": "water-spinach",
+            "predicted": null,
+            "score": 0.3097,
+            "correct": false
+          }
+        ]
+      },
+      "jsonSha256": "319b47ecca80935520ff8fdca5f9bcbf4d39f35645ffbdec510bdf1c62f18f4c",
+      "checkpointSha256": "864c1b77c8fbd361aca335fdc3fc8d627b51535df3e3de809d450c3dad04cbb2",
+      "maxExportProbabilityError": 1.7730711071584082e-07,
+      "latencyPerPair": {
+        "p50_us": 2119.9,
+        "p95_us": 2930.9,
+        "samples": 209,
+        "backend": "dependency-light Python CPU JSON export"
+      }
+    },
+    "dnn": {
+      "architecture": [
+        523,
+        64,
+        32,
+        16,
+        1
+      ],
+      "activation": "ReLU; sigmoid after final logit",
+      "loss": "BCEWithLogitsLoss; train positive weight = negatives / positives; unweighted validation BCE",
+      "trainingCurve": [
+        {
+          "epoch": 1,
+          "weightedTrainLoss": 1.1802048254046784,
+          "validationLoss": 0.600196361541748
+        },
+        {
+          "epoch": 2,
+          "weightedTrainLoss": 1.0977034638760956,
+          "validationLoss": 0.5580905079841614
+        },
+        {
+          "epoch": 3,
+          "weightedTrainLoss": 0.8812607428140654,
+          "validationLoss": 0.5014491677284241
+        },
+        {
+          "epoch": 4,
+          "weightedTrainLoss": 0.6953164609689186,
+          "validationLoss": 0.5353354215621948
+        },
+        {
+          "epoch": 5,
+          "weightedTrainLoss": 0.5948053729078895,
+          "validationLoss": 0.4792868494987488
+        },
+        {
+          "epoch": 6,
+          "weightedTrainLoss": 0.5269522966640505,
+          "validationLoss": 0.5349643230438232
+        },
+        {
+          "epoch": 7,
+          "weightedTrainLoss": 0.4818021736438406,
+          "validationLoss": 0.4861139953136444
+        },
+        {
+          "epoch": 8,
+          "weightedTrainLoss": 0.45482003064944687,
+          "validationLoss": 0.46149173378944397
+        },
+        {
+          "epoch": 9,
+          "weightedTrainLoss": 0.4310497604047055,
+          "validationLoss": 0.5357151627540588
+        },
+        {
+          "epoch": 10,
+          "weightedTrainLoss": 0.40962079787018274,
+          "validationLoss": 0.41154035925865173
+        },
+        {
+          "epoch": 11,
+          "weightedTrainLoss": 0.4667578647295184,
+          "validationLoss": 0.6509131193161011
+        },
+        {
+          "epoch": 12,
+          "weightedTrainLoss": 0.4357281868481716,
+          "validationLoss": 0.5179306864738464
+        },
+        {
+          "epoch": 13,
+          "weightedTrainLoss": 0.3772681993676453,
+          "validationLoss": 0.48304280638694763
+        },
+        {
+          "epoch": 14,
+          "weightedTrainLoss": 0.3617074050357015,
+          "validationLoss": 0.510610818862915
+        },
+        {
+          "epoch": 15,
+          "weightedTrainLoss": 0.34557889410343334,
+          "validationLoss": 0.45663580298423767
+        },
+        {
+          "epoch": 16,
+          "weightedTrainLoss": 0.35759020732686747,
+          "validationLoss": 0.5473436117172241
+        },
+        {
+          "epoch": 17,
+          "weightedTrainLoss": 0.3294854188802925,
+          "validationLoss": 0.4711340665817261
+        },
+        {
+          "epoch": 18,
+          "weightedTrainLoss": 0.3423663159408192,
+          "validationLoss": 0.5038626790046692
+        },
+        {
+          "epoch": 19,
+          "weightedTrainLoss": 0.3188144393908084,
+          "validationLoss": 0.5259823203086853
+        },
+        {
+          "epoch": 20,
+          "weightedTrainLoss": 0.33923185124591837,
+          "validationLoss": 0.5089190006256104
+        },
+        {
+          "epoch": 21,
+          "weightedTrainLoss": 0.310449975720558,
+          "validationLoss": 0.5260554552078247
+        },
+        {
+          "epoch": 22,
+          "weightedTrainLoss": 0.3151746440304725,
+          "validationLoss": 0.5737804174423218
+        },
+        {
+          "epoch": 23,
+          "weightedTrainLoss": 0.3259361260682555,
+          "validationLoss": 0.5743694305419922
+        },
+        {
+          "epoch": 24,
+          "weightedTrainLoss": 0.3233491891344332,
+          "validationLoss": 0.5749688148498535
+        },
+        {
+          "epoch": 25,
+          "weightedTrainLoss": 0.3203696787905322,
+          "validationLoss": 0.5365804433822632
+        },
+        {
+          "epoch": 26,
+          "weightedTrainLoss": 0.33163127905914436,
+          "validationLoss": 0.5802956819534302
+        },
+        {
+          "epoch": 27,
+          "weightedTrainLoss": 0.3069981511950999,
+          "validationLoss": 0.5693022012710571
+        },
+        {
+          "epoch": 28,
+          "weightedTrainLoss": 0.3052336079591445,
+          "validationLoss": 0.588577151298523
+        },
+        {
+          "epoch": 29,
+          "weightedTrainLoss": 0.3022114876473304,
+          "validationLoss": 0.6126905083656311
+        },
+        {
+          "epoch": 30,
+          "weightedTrainLoss": 0.3343398869037628,
+          "validationLoss": 0.6555193066596985
+        }
+      ],
+      "bestEpoch": 10,
+      "bestValidationLoss": 0.41154035925865173,
+      "trainingDurationSeconds": 1.8684325000504032,
+      "threshold": 0.66,
+      "parameterCount": 36161,
+      "validation": {
+        "pair": {
+          "pairs": 209,
+          "accuracy": 0.8899521531100478,
+          "precision": 0.6956521739130435,
+          "recall": 0.5,
+          "f1": 0.5818181818181818,
+          "confusion": {
+            "tp": 16,
+            "fp": 7,
+            "fn": 16,
+            "tn": 170
+          }
+        },
+        "mention": {
+          "mentions": 43,
+          "correct": 25,
+          "accuracy": 0.5813953488372093
+        },
+        "breakdown": {
+          "hard": {
+            "pairs": 80,
+            "accuracy": 0.925,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "confusion": {
+              "tp": 0,
+              "fp": 6,
+              "fn": 0,
+              "tn": 74
+            }
+          },
+          "misleading": {
+            "pairs": 8,
+            "accuracy": 0.875,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "confusion": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0,
+              "tn": 7
+            }
+          },
+          "ordinary": {
+            "pairs": 80,
+            "accuracy": 1.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 80
+            }
+          },
+          "positive": {
+            "pairs": 32,
+            "accuracy": 0.5,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "confusion": {
+              "tp": 16,
+              "fp": 0,
+              "fn": 16,
+              "tn": 0
+            }
+          },
+          "unknown": {
+            "pairs": 9,
+            "accuracy": 1.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 9
+            }
+          }
+        },
+        "failures": [
+          {
+            "pairId": "chicken-egg#1|duck-egg",
+            "label": 0,
+            "predicted": 1,
+            "score": 0.8099317412740903,
+            "negativeType": "hard"
+          },
+          {
+            "pairId": "chicken-egg#1|salted-egg",
+            "label": 0,
+            "predicted": 1,
+            "score": 0.8124012062964002,
+            "negativeType": "hard"
+          },
+          {
+            "pairId": "chicken-egg#2|chicken-egg",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.09442261019904266,
+            "negativeType": null
+          },
+          {
+            "pairId": "chicken-egg#3|chicken-egg",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.0005525874103639326,
+            "negativeType": null
+          },
+          {
+            "pairId": "chicken-egg#4|chicken-egg",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.5808258563302028,
+            "negativeType": null
+          },
+          {
+            "pairId": "chicken-egg#4|duck-egg",
+            "label": 0,
+            "predicted": 1,
+            "score": 0.6940208032903029,
+            "negativeType": "hard"
+          },
+          {
+            "pairId": "chicken-egg#4|salted-egg",
+            "label": 0,
+            "predicted": 1,
+            "score": 0.8134168457998258,
+            "negativeType": "hard"
+          },
+          {
+            "pairId": "chicken-egg#5|chicken-egg",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.31442851248215453,
+            "negativeType": null
+          },
+          {
+            "pairId": "condensed-milk#3|condensed-milk",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.3169835420300403,
+            "negativeType": null
+          },
+          {
+            "pairId": "duck-egg#2|duck-egg",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.2671152093276855,
+            "negativeType": null
+          },
+          {
+            "pairId": "evaporated-milk#2|evaporated-milk",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.39544021105921645,
+            "negativeType": null
+          },
+          {
+            "pairId": "evaporated-milk#3|evaporated-milk",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.1531542820295148,
+            "negativeType": null
+          },
+          {
+            "pairId": "fresh-milk#3|fresh-milk",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.05923359046921737,
+            "negativeType": null
+          },
+          {
+            "pairId": "leafy-greens~decoy#1|spinach",
+            "label": 0,
+            "predicted": 1,
+            "score": 0.7474925093056571,
+            "negativeType": "misleading"
+          },
+          {
+            "pairId": "lettuce#2|lettuce",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.11052126007501596,
+            "negativeType": null
+          },
+          {
+            "pairId": "salted-egg#2|salted-egg",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.0017353505522879147,
+            "negativeType": null
+          },
+          {
+            "pairId": "salted-egg#3|salted-egg",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.07231035680377793,
+            "negativeType": null
+          },
+          {
+            "pairId": "spinach#1|water-spinach",
+            "label": 0,
+            "predicted": 1,
+            "score": 0.6938553326538083,
+            "negativeType": "hard"
+          },
+          {
+            "pairId": "spinach#2|spinach",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.11243768280539142,
+            "negativeType": null
+          },
+          {
+            "pairId": "spinach#3|spinach",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.3637606240862019,
+            "negativeType": null
+          },
+          {
+            "pairId": "spinach#4|water-spinach",
+            "label": 0,
+            "predicted": 1,
+            "score": 0.8997400369029933,
+            "negativeType": "hard"
+          },
+          {
+            "pairId": "water-spinach#2|water-spinach",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.0907870474723098,
+            "negativeType": null
+          },
+          {
+            "pairId": "water-spinach#3|water-spinach",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.1330994087421361,
+            "negativeType": null
+          }
+        ],
+        "wrongMentions": [
+          {
+            "mentionId": "chicken-egg#1",
+            "mention": "eggs",
+            "gold": "chicken-egg",
+            "predicted": "salted-egg",
+            "score": 0.8124,
+            "correct": false
+          },
+          {
+            "mentionId": "chicken-egg#2",
+            "mention": "telur",
+            "gold": "chicken-egg",
+            "predicted": null,
+            "score": 0.2732,
+            "correct": false
+          },
+          {
+            "mentionId": "chicken-egg#3",
+            "mention": "Eggs, six pack",
+            "gold": "chicken-egg",
+            "predicted": null,
+            "score": 0.0009,
+            "correct": false
+          },
+          {
+            "mentionId": "chicken-egg#4",
+            "mention": "grade A eggs",
+            "gold": "chicken-egg",
+            "predicted": "salted-egg",
+            "score": 0.8134,
+            "correct": false
+          },
+          {
+            "mentionId": "chicken-egg#5",
+            "mention": "egss",
+            "gold": "chicken-egg",
+            "predicted": null,
+            "score": 0.5346,
+            "correct": false
+          },
+          {
+            "mentionId": "condensed-milk#3",
+            "mention": "susu pekat manis",
+            "gold": "condensed-milk",
+            "predicted": null,
+            "score": 0.3521,
+            "correct": false
+          },
+          {
+            "mentionId": "duck-egg#2",
+            "mention": "telur itik",
+            "gold": "duck-egg",
+            "predicted": null,
+            "score": 0.4294,
+            "correct": false
+          },
+          {
+            "mentionId": "evaporated-milk#2",
+            "mention": "susu cair",
+            "gold": "evaporated-milk",
+            "predicted": null,
+            "score": 0.464,
+            "correct": false
+          },
+          {
+            "mentionId": "evaporated-milk#3",
+            "mention": "evaporated creamer, tin",
+            "gold": "evaporated-milk",
+            "predicted": null,
+            "score": 0.1532,
+            "correct": false
+          },
+          {
+            "mentionId": "fresh-milk#3",
+            "mention": "Milk, 1 L",
+            "gold": "fresh-milk",
+            "predicted": null,
+            "score": 0.0592,
+            "correct": false
+          },
+          {
+            "mentionId": "leafy-greens~decoy#1",
+            "mention": "spinach pasta",
+            "gold": null,
+            "predicted": "spinach",
+            "score": 0.7475,
+            "correct": false
+          },
+          {
+            "mentionId": "lettuce#2",
+            "mention": "daun salad",
+            "gold": "lettuce",
+            "predicted": null,
+            "score": 0.3212,
+            "correct": false
+          },
+          {
+            "mentionId": "salted-egg#2",
+            "mention": "telur masin",
+            "gold": "salted-egg",
+            "predicted": null,
+            "score": 0.0028,
+            "correct": false
+          },
+          {
+            "mentionId": "salted-egg#3",
+            "mention": "salted duck egg yolk",
+            "gold": "salted-egg",
+            "predicted": null,
+            "score": 0.6383,
+            "correct": false
+          },
+          {
+            "mentionId": "spinach#2",
+            "mention": "bayam",
+            "gold": "spinach",
+            "predicted": null,
+            "score": 0.1385,
+            "correct": false
+          },
+          {
+            "mentionId": "spinach#3",
+            "mention": "baby spinach leaves",
+            "gold": "spinach",
+            "predicted": null,
+            "score": 0.3638,
+            "correct": false
+          },
+          {
+            "mentionId": "water-spinach#2",
+            "mention": "kangkung",
+            "gold": "water-spinach",
+            "predicted": null,
+            "score": 0.5431,
+            "correct": false
+          },
+          {
+            "mentionId": "water-spinach#3",
+            "mention": "morning glory greens",
+            "gold": "water-spinach",
+            "predicted": null,
+            "score": 0.3757,
+            "correct": false
+          }
+        ]
+      },
+      "jsonSha256": "2407428f4f0d3ef0e38e1a69bdc50dc7f83483e55f4422d26ee725e7366c4f04",
+      "checkpointSha256": "8cc333c5db00078a7d2e01c0941b952bbe4c8a7f227877e402771667275697f9",
+      "maxExportProbabilityError": 1.06793957233009e-07,
+      "latencyPerPair": {
+        "p50_us": 5204.7,
+        "p95_us": 6664.5,
+        "samples": 209,
+        "backend": "dependency-light Python CPU JSON export"
+      }
+    }
+  },
+  "baselines": {
+    "exact": {
+      "threshold": 1.0,
+      "config": {},
+      "validation": {
+        "pair": {
+          "pairs": 209,
+          "accuracy": 0.8851674641148325,
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "confusion": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 24,
+            "tn": 177
+          }
+        },
+        "mention": {
+          "mentions": 43,
+          "correct": 19,
+          "accuracy": 0.4418604651162791
+        },
+        "breakdown": {
+          "hard": {
+            "pairs": 80,
+            "accuracy": 1.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 80
+            }
+          },
+          "misleading": {
+            "pairs": 8,
+            "accuracy": 1.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 8
+            }
+          },
+          "ordinary": {
+            "pairs": 80,
+            "accuracy": 1.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 80
+            }
+          },
+          "positive": {
+            "pairs": 32,
+            "accuracy": 0.25,
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4,
+            "confusion": {
+              "tp": 8,
+              "fp": 0,
+              "fn": 24,
+              "tn": 0
+            }
+          },
+          "unknown": {
+            "pairs": 9,
+            "accuracy": 1.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 9
+            }
+          }
+        },
+        "failures": [
+          {
+            "pairId": "chicken-egg#1|chicken-egg",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.0,
+            "negativeType": null
+          },
+          {
+            "pairId": "chicken-egg#2|chicken-egg",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.0,
+            "negativeType": null
+          },
+          {
+            "pairId": "chicken-egg#3|chicken-egg",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.0,
+            "negativeType": null
+          },
+          {
+            "pairId": "chicken-egg#4|chicken-egg",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.0,
+            "negativeType": null
+          },
+          {
+            "pairId": "chicken-egg#5|chicken-egg",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.0,
+            "negativeType": null
+          },
+          {
+            "pairId": "condensed-milk#2|condensed-milk",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.0,
+            "negativeType": null
+          },
+          {
+            "pairId": "condensed-milk#3|condensed-milk",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.0,
+            "negativeType": null
+          },
+          {
+            "pairId": "condensed-milk#4|condensed-milk",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.0,
+            "negativeType": null
+          },
+          {
+            "pairId": "duck-egg#2|duck-egg",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.0,
+            "negativeType": null
+          },
+          {
+            "pairId": "duck-egg#3|duck-egg",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.0,
+            "negativeType": null
+          },
+          {
+            "pairId": "evaporated-milk#2|evaporated-milk",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.0,
+            "negativeType": null
+          },
+          {
+            "pairId": "evaporated-milk#3|evaporated-milk",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.0,
+            "negativeType": null
+          },
+          {
+            "pairId": "fresh-milk#2|fresh-milk",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.0,
+            "negativeType": null
+          },
+          {
+            "pairId": "fresh-milk#3|fresh-milk",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.0,
+            "negativeType": null
+          },
+          {
+            "pairId": "fresh-milk#4|fresh-milk",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.0,
+            "negativeType": null
+          },
+          {
+            "pairId": "lettuce#2|lettuce",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.0,
+            "negativeType": null
+          },
+          {
+            "pairId": "lettuce#3|lettuce",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.0,
+            "negativeType": null
+          },
+          {
+            "pairId": "salted-egg#2|salted-egg",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.0,
+            "negativeType": null
+          },
+          {
+            "pairId": "salted-egg#3|salted-egg",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.0,
+            "negativeType": null
+          },
+          {
+            "pairId": "spinach#2|spinach",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.0,
+            "negativeType": null
+          },
+          {
+            "pairId": "spinach#3|spinach",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.0,
+            "negativeType": null
+          },
+          {
+            "pairId": "spinach#4|spinach",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.0,
+            "negativeType": null
+          },
+          {
+            "pairId": "water-spinach#2|water-spinach",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.0,
+            "negativeType": null
+          },
+          {
+            "pairId": "water-spinach#3|water-spinach",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.0,
+            "negativeType": null
+          }
+        ],
+        "wrongMentions": [
+          {
+            "mentionId": "chicken-egg#1",
+            "mention": "eggs",
+            "gold": "chicken-egg",
+            "predicted": null,
+            "score": 0.0,
+            "correct": false
+          },
+          {
+            "mentionId": "chicken-egg#2",
+            "mention": "telur",
+            "gold": "chicken-egg",
+            "predicted": null,
+            "score": 0.0,
+            "correct": false
+          },
+          {
+            "mentionId": "chicken-egg#3",
+            "mention": "Eggs, six pack",
+            "gold": "chicken-egg",
+            "predicted": null,
+            "score": 0.0,
+            "correct": false
+          },
+          {
+            "mentionId": "chicken-egg#4",
+            "mention": "grade A eggs",
+            "gold": "chicken-egg",
+            "predicted": null,
+            "score": 0.0,
+            "correct": false
+          },
+          {
+            "mentionId": "chicken-egg#5",
+            "mention": "egss",
+            "gold": "chicken-egg",
+            "predicted": null,
+            "score": 0.0,
+            "correct": false
+          },
+          {
+            "mentionId": "condensed-milk#2",
+            "mention": "condensed milk",
+            "gold": "condensed-milk",
+            "predicted": null,
+            "score": 0.0,
+            "correct": false
+          },
+          {
+            "mentionId": "condensed-milk#3",
+            "mention": "susu pekat manis",
+            "gold": "condensed-milk",
+            "predicted": null,
+            "score": 0.0,
+            "correct": false
+          },
+          {
+            "mentionId": "condensed-milk#4",
+            "mention": "condenced milk",
+            "gold": "condensed-milk",
+            "predicted": null,
+            "score": 0.0,
+            "correct": false
+          },
+          {
+            "mentionId": "duck-egg#2",
+            "mention": "telur itik",
+            "gold": "duck-egg",
+            "predicted": null,
+            "score": 0.0,
+            "correct": false
+          },
+          {
+            "mentionId": "duck-egg#3",
+            "mention": "duck eggs",
+            "gold": "duck-egg",
+            "predicted": null,
+            "score": 0.0,
+            "correct": false
+          },
+          {
+            "mentionId": "evaporated-milk#2",
+            "mention": "susu cair",
+            "gold": "evaporated-milk",
+            "predicted": null,
+            "score": 0.0,
+            "correct": false
+          },
+          {
+            "mentionId": "evaporated-milk#3",
+            "mention": "evaporated creamer, tin",
+            "gold": "evaporated-milk",
+            "predicted": null,
+            "score": 0.0,
+            "correct": false
+          },
+          {
+            "mentionId": "fresh-milk#2",
+            "mention": "full cream milk",
+            "gold": "fresh-milk",
+            "predicted": null,
+            "score": 0.0,
+            "correct": false
+          },
+          {
+            "mentionId": "fresh-milk#3",
+            "mention": "Milk, 1 L",
+            "gold": "fresh-milk",
+            "predicted": null,
+            "score": 0.0,
+            "correct": false
+          },
+          {
+            "mentionId": "fresh-milk#4",
+            "mention": "fresh mlik",
+            "gold": "fresh-milk",
+            "predicted": null,
+            "score": 0.0,
+            "correct": false
+          },
+          {
+            "mentionId": "lettuce#2",
+            "mention": "daun salad",
+            "gold": "lettuce",
+            "predicted": null,
+            "score": 0.0,
+            "correct": false
+          },
+          {
+            "mentionId": "lettuce#3",
+            "mention": "iceberg lettuce",
+            "gold": "lettuce",
+            "predicted": null,
+            "score": 0.0,
+            "correct": false
+          },
+          {
+            "mentionId": "salted-egg#2",
+            "mention": "telur masin",
+            "gold": "salted-egg",
+            "predicted": null,
+            "score": 0.0,
+            "correct": false
+          },
+          {
+            "mentionId": "salted-egg#3",
+            "mention": "salted duck egg yolk",
+            "gold": "salted-egg",
+            "predicted": null,
+            "score": 0.0,
+            "correct": false
+          },
+          {
+            "mentionId": "spinach#2",
+            "mention": "bayam",
+            "gold": "spinach",
+            "predicted": null,
+            "score": 0.0,
+            "correct": false
+          },
+          {
+            "mentionId": "spinach#3",
+            "mention": "baby spinach leaves",
+            "gold": "spinach",
+            "predicted": null,
+            "score": 0.0,
+            "correct": false
+          },
+          {
+            "mentionId": "spinach#4",
+            "mention": "spinnach",
+            "gold": "spinach",
+            "predicted": null,
+            "score": 0.0,
+            "correct": false
+          },
+          {
+            "mentionId": "water-spinach#2",
+            "mention": "kangkung",
+            "gold": "water-spinach",
+            "predicted": null,
+            "score": 0.0,
+            "correct": false
+          },
+          {
+            "mentionId": "water-spinach#3",
+            "mention": "morning glory greens",
+            "gold": "water-spinach",
+            "predicted": null,
+            "score": 0.0,
+            "correct": false
+          }
+        ]
+      }
+    },
+    "keyword": {
+      "threshold": 0.66,
+      "config": {},
+      "validation": {
+        "pair": {
+          "pairs": 209,
+          "accuracy": 0.8851674641148325,
+          "precision": 0.75,
+          "recall": 0.375,
+          "f1": 0.5,
+          "confusion": {
+            "tp": 12,
+            "fp": 4,
+            "fn": 20,
+            "tn": 173
+          }
+        },
+        "mention": {
+          "mentions": 43,
+          "correct": 21,
+          "accuracy": 0.4883720930232558
+        },
+        "breakdown": {
+          "hard": {
+            "pairs": 80,
+            "accuracy": 0.975,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "confusion": {
+              "tp": 0,
+              "fp": 2,
+              "fn": 0,
+              "tn": 78
+            }
+          },
+          "misleading": {
+            "pairs": 8,
+            "accuracy": 0.75,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "confusion": {
+              "tp": 0,
+              "fp": 2,
+              "fn": 0,
+              "tn": 6
+            }
+          },
+          "ordinary": {
+            "pairs": 80,
+            "accuracy": 1.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 80
+            }
+          },
+          "positive": {
+            "pairs": 32,
+            "accuracy": 0.375,
+            "precision": 1.0,
+            "recall": 0.375,
+            "f1": 0.5454545454545454,
+            "confusion": {
+              "tp": 12,
+              "fp": 0,
+              "fn": 20,
+              "tn": 0
+            }
+          },
+          "unknown": {
+            "pairs": 9,
+            "accuracy": 1.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 9
+            }
+          }
+        },
+        "failures": [
+          {
+            "pairId": "chicken-egg#1|chicken-egg",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.0,
+            "negativeType": null
+          },
+          {
+            "pairId": "chicken-egg#2|chicken-egg",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.0,
+            "negativeType": null
+          },
+          {
+            "pairId": "chicken-egg#3|chicken-egg",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.0,
+            "negativeType": null
+          },
+          {
+            "pairId": "chicken-egg#4|chicken-egg",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.0,
+            "negativeType": null
+          },
+          {
+            "pairId": "chicken-egg#5|chicken-egg",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.0,
+            "negativeType": null
+          },
+          {
+            "pairId": "condensed-milk#3|condensed-milk",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.0,
+            "negativeType": null
+          },
+          {
+            "pairId": "condensed-milk#4|condensed-milk",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.3333333333333333,
+            "negativeType": null
+          },
+          {
+            "pairId": "duck-egg#2|duck-egg",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.0,
+            "negativeType": null
+          },
+          {
+            "pairId": "duck-egg#3|duck-egg",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.5,
+            "negativeType": null
+          },
+          {
+            "pairId": "eggs~decoy#2|salted-egg",
+            "label": 0,
+            "predicted": 1,
+            "score": 1.0,
+            "negativeType": "misleading"
+          },
+          {
+            "pairId": "evaporated-milk#2|evaporated-milk",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.0,
+            "negativeType": null
+          },
+          {
+            "pairId": "evaporated-milk#3|evaporated-milk",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.5,
+            "negativeType": null
+          },
+          {
+            "pairId": "fresh-milk#2|fresh-milk",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.5,
+            "negativeType": null
+          },
+          {
+            "pairId": "fresh-milk#3|fresh-milk",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.5,
+            "negativeType": null
+          },
+          {
+            "pairId": "fresh-milk#4|fresh-milk",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.5,
+            "negativeType": null
+          },
+          {
+            "pairId": "leafy-greens~decoy#1|spinach",
+            "label": 0,
+            "predicted": 1,
+            "score": 1.0,
+            "negativeType": "misleading"
+          },
+          {
+            "pairId": "lettuce#2|lettuce",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.0,
+            "negativeType": null
+          },
+          {
+            "pairId": "salted-egg#2|salted-egg",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.0,
+            "negativeType": null
+          },
+          {
+            "pairId": "salted-egg#3|duck-egg",
+            "label": 0,
+            "predicted": 1,
+            "score": 1.0,
+            "negativeType": "hard"
+          },
+          {
+            "pairId": "spinach#2|spinach",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.0,
+            "negativeType": null
+          },
+          {
+            "pairId": "spinach#4|spinach",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.0,
+            "negativeType": null
+          },
+          {
+            "pairId": "water-spinach#1|spinach",
+            "label": 0,
+            "predicted": 1,
+            "score": 1.0,
+            "negativeType": "hard"
+          },
+          {
+            "pairId": "water-spinach#2|water-spinach",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.0,
+            "negativeType": null
+          },
+          {
+            "pairId": "water-spinach#3|water-spinach",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.0,
+            "negativeType": null
+          }
+        ],
+        "wrongMentions": [
+          {
+            "mentionId": "chicken-egg#1",
+            "mention": "eggs",
+            "gold": "chicken-egg",
+            "predicted": null,
+            "score": 0.0,
+            "correct": false
+          },
+          {
+            "mentionId": "chicken-egg#2",
+            "mention": "telur",
+            "gold": "chicken-egg",
+            "predicted": null,
+            "score": 0.0,
+            "correct": false
+          },
+          {
+            "mentionId": "chicken-egg#3",
+            "mention": "Eggs, six pack",
+            "gold": "chicken-egg",
+            "predicted": null,
+            "score": 0.0,
+            "correct": false
+          },
+          {
+            "mentionId": "chicken-egg#4",
+            "mention": "grade A eggs",
+            "gold": "chicken-egg",
+            "predicted": null,
+            "score": 0.0,
+            "correct": false
+          },
+          {
+            "mentionId": "chicken-egg#5",
+            "mention": "egss",
+            "gold": "chicken-egg",
+            "predicted": null,
+            "score": 0.0,
+            "correct": false
+          },
+          {
+            "mentionId": "condensed-milk#3",
+            "mention": "susu pekat manis",
+            "gold": "condensed-milk",
+            "predicted": null,
+            "score": 0.0,
+            "correct": false
+          },
+          {
+            "mentionId": "condensed-milk#4",
+            "mention": "condenced milk",
+            "gold": "condensed-milk",
+            "predicted": null,
+            "score": 0.5,
+            "correct": false
+          },
+          {
+            "mentionId": "duck-egg#2",
+            "mention": "telur itik",
+            "gold": "duck-egg",
+            "predicted": null,
+            "score": 0.0,
+            "correct": false
+          },
+          {
+            "mentionId": "duck-egg#3",
+            "mention": "duck eggs",
+            "gold": "duck-egg",
+            "predicted": null,
+            "score": 0.5,
+            "correct": false
+          },
+          {
+            "mentionId": "eggs~decoy#2",
+            "mention": "salted egg potato chips",
+            "gold": null,
+            "predicted": "salted-egg",
+            "score": 1.0,
+            "correct": false
+          },
+          {
+            "mentionId": "evaporated-milk#2",
+            "mention": "susu cair",
+            "gold": "evaporated-milk",
+            "predicted": null,
+            "score": 0.0,
+            "correct": false
+          },
+          {
+            "mentionId": "evaporated-milk#3",
+            "mention": "evaporated creamer, tin",
+            "gold": "evaporated-milk",
+            "predicted": null,
+            "score": 0.5,
+            "correct": false
+          },
+          {
+            "mentionId": "fresh-milk#2",
+            "mention": "full cream milk",
+            "gold": "fresh-milk",
+            "predicted": null,
+            "score": 0.5,
+            "correct": false
+          },
+          {
+            "mentionId": "fresh-milk#3",
+            "mention": "Milk, 1 L",
+            "gold": "fresh-milk",
+            "predicted": null,
+            "score": 0.5,
+            "correct": false
+          },
+          {
+            "mentionId": "fresh-milk#4",
+            "mention": "fresh mlik",
+            "gold": "fresh-milk",
+            "predicted": null,
+            "score": 0.5,
+            "correct": false
+          },
+          {
+            "mentionId": "leafy-greens~decoy#1",
+            "mention": "spinach pasta",
+            "gold": null,
+            "predicted": "spinach",
+            "score": 1.0,
+            "correct": false
+          },
+          {
+            "mentionId": "lettuce#2",
+            "mention": "daun salad",
+            "gold": "lettuce",
+            "predicted": null,
+            "score": 0.0,
+            "correct": false
+          },
+          {
+            "mentionId": "salted-egg#2",
+            "mention": "telur masin",
+            "gold": "salted-egg",
+            "predicted": null,
+            "score": 0.0,
+            "correct": false
+          },
+          {
+            "mentionId": "spinach#2",
+            "mention": "bayam",
+            "gold": "spinach",
+            "predicted": null,
+            "score": 0.0,
+            "correct": false
+          },
+          {
+            "mentionId": "spinach#4",
+            "mention": "spinnach",
+            "gold": "spinach",
+            "predicted": null,
+            "score": 0.0,
+            "correct": false
+          },
+          {
+            "mentionId": "water-spinach#2",
+            "mention": "kangkung",
+            "gold": "water-spinach",
+            "predicted": null,
+            "score": 0.0,
+            "correct": false
+          },
+          {
+            "mentionId": "water-spinach#3",
+            "mention": "morning glory greens",
+            "gold": "water-spinach",
+            "predicted": null,
+            "score": 0.0,
+            "correct": false
+          }
+        ]
+      }
+    },
+    "rapidfuzz": {
+      "threshold": 0.63,
+      "config": {
+        "scorer": "ratio",
+        "searched": [
+          "ratio",
+          "partial_ratio",
+          "token_sort_ratio",
+          "token_set_ratio",
+          "WRatio"
+        ]
+      },
+      "validation": {
+        "pair": {
+          "pairs": 209,
+          "accuracy": 0.9043062200956937,
+          "precision": 0.7727272727272727,
+          "recall": 0.53125,
+          "f1": 0.6296296296296297,
+          "confusion": {
+            "tp": 17,
+            "fp": 5,
+            "fn": 15,
+            "tn": 172
+          }
+        },
+        "mention": {
+          "mentions": 43,
+          "correct": 27,
+          "accuracy": 0.627906976744186
+        },
+        "breakdown": {
+          "hard": {
+            "pairs": 80,
+            "accuracy": 0.95,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "confusion": {
+              "tp": 0,
+              "fp": 4,
+              "fn": 0,
+              "tn": 76
+            }
+          },
+          "misleading": {
+            "pairs": 8,
+            "accuracy": 0.875,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "confusion": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0,
+              "tn": 7
+            }
+          },
+          "ordinary": {
+            "pairs": 80,
+            "accuracy": 1.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 80
+            }
+          },
+          "positive": {
+            "pairs": 32,
+            "accuracy": 0.53125,
+            "precision": 1.0,
+            "recall": 0.53125,
+            "f1": 0.6938775510204082,
+            "confusion": {
+              "tp": 17,
+              "fp": 0,
+              "fn": 15,
+              "tn": 0
+            }
+          },
+          "unknown": {
+            "pairs": 9,
+            "accuracy": 1.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 9
+            }
+          }
+        },
+        "failures": [
+          {
+            "pairId": "chicken-egg#1|chicken-egg",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.4,
+            "negativeType": null
+          },
+          {
+            "pairId": "chicken-egg#2|chicken-egg",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.125,
+            "negativeType": null
+          },
+          {
+            "pairId": "chicken-egg#3|chicken-egg",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.25,
+            "negativeType": null
+          },
+          {
+            "pairId": "chicken-egg#4|chicken-egg",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.43478260869565216,
+            "negativeType": null
+          },
+          {
+            "pairId": "chicken-egg#5|chicken-egg",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.2666666666666667,
+            "negativeType": null
+          },
+          {
+            "pairId": "condensed-milk#3|condensed-milk",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.30000000000000004,
+            "negativeType": null
+          },
+          {
+            "pairId": "duck-egg#1|chicken-egg",
+            "label": 0,
+            "predicted": 1,
+            "score": 0.631578947368421,
+            "negativeType": "hard"
+          },
+          {
+            "pairId": "duck-egg#2|duck-egg",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.2222222222222222,
+            "negativeType": null
+          },
+          {
+            "pairId": "evaporated-milk#2|evaporated-milk",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.16666666666666663,
+            "negativeType": null
+          },
+          {
+            "pairId": "fresh-milk#3|fresh-milk",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.4444444444444444,
+            "negativeType": null
+          },
+          {
+            "pairId": "leafy-greens~decoy#1|spinach",
+            "label": 0,
+            "predicted": 1,
+            "score": 0.7,
+            "negativeType": "misleading"
+          },
+          {
+            "pairId": "lettuce#2|lettuce",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.11764705882352944,
+            "negativeType": null
+          },
+          {
+            "pairId": "salted-egg#2|salted-egg",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.2857142857142857,
+            "negativeType": null
+          },
+          {
+            "pairId": "spinach#1|water-spinach",
+            "label": 0,
+            "predicted": 1,
+            "score": 0.7,
+            "negativeType": "hard"
+          },
+          {
+            "pairId": "spinach#2|spinach",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.16666666666666663,
+            "negativeType": null
+          },
+          {
+            "pairId": "spinach#3|spinach",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.5384615384615384,
+            "negativeType": null
+          },
+          {
+            "pairId": "spinach#4|water-spinach",
+            "label": 0,
+            "predicted": 1,
+            "score": 0.6666666666666667,
+            "negativeType": "hard"
+          },
+          {
+            "pairId": "water-spinach#1|spinach",
+            "label": 0,
+            "predicted": 1,
+            "score": 0.7,
+            "negativeType": "hard"
+          },
+          {
+            "pairId": "water-spinach#2|water-spinach",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.19047619047619047,
+            "negativeType": null
+          },
+          {
+            "pairId": "water-spinach#3|water-spinach",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.18181818181818177,
+            "negativeType": null
+          }
+        ],
+        "wrongMentions": [
+          {
+            "mentionId": "chicken-egg#1",
+            "mention": "eggs",
+            "gold": "chicken-egg",
+            "predicted": null,
+            "score": 0.5,
+            "correct": false
+          },
+          {
+            "mentionId": "chicken-egg#2",
+            "mention": "telur",
+            "gold": "chicken-egg",
+            "predicted": null,
+            "score": 0.3,
+            "correct": false
+          },
+          {
+            "mentionId": "chicken-egg#3",
+            "mention": "Eggs, six pack",
+            "gold": "chicken-egg",
+            "predicted": null,
+            "score": 0.2857,
+            "correct": false
+          },
+          {
+            "mentionId": "chicken-egg#4",
+            "mention": "grade A eggs",
+            "gold": "chicken-egg",
+            "predicted": null,
+            "score": 0.5455,
+            "correct": false
+          },
+          {
+            "mentionId": "chicken-egg#5",
+            "mention": "egss",
+            "gold": "chicken-egg",
+            "predicted": null,
+            "score": 0.3333,
+            "correct": false
+          },
+          {
+            "mentionId": "condensed-milk#3",
+            "mention": "susu pekat manis",
+            "gold": "condensed-milk",
+            "predicted": null,
+            "score": 0.3871,
+            "correct": false
+          },
+          {
+            "mentionId": "duck-egg#2",
+            "mention": "telur itik",
+            "gold": "duck-egg",
+            "predicted": null,
+            "score": 0.4,
+            "correct": false
+          },
+          {
+            "mentionId": "evaporated-milk#2",
+            "mention": "susu cair",
+            "gold": "evaporated-milk",
+            "predicted": null,
+            "score": 0.3158,
+            "correct": false
+          },
+          {
+            "mentionId": "fresh-milk#3",
+            "mention": "Milk, 1 L",
+            "gold": "fresh-milk",
+            "predicted": null,
+            "score": 0.4444,
+            "correct": false
+          },
+          {
+            "mentionId": "leafy-greens~decoy#1",
+            "mention": "spinach pasta",
+            "gold": null,
+            "predicted": "spinach",
+            "score": 0.7,
+            "correct": false
+          },
+          {
+            "mentionId": "lettuce#2",
+            "mention": "daun salad",
+            "gold": "lettuce",
+            "predicted": null,
+            "score": 0.3478,
+            "correct": false
+          },
+          {
+            "mentionId": "salted-egg#2",
+            "mention": "telur masin",
+            "gold": "salted-egg",
+            "predicted": null,
+            "score": 0.3846,
+            "correct": false
+          },
+          {
+            "mentionId": "spinach#2",
+            "mention": "bayam",
+            "gold": "spinach",
+            "predicted": null,
+            "score": 0.2222,
+            "correct": false
+          },
+          {
+            "mentionId": "spinach#3",
+            "mention": "baby spinach leaves",
+            "gold": "spinach",
+            "predicted": null,
+            "score": 0.5625,
+            "correct": false
+          },
+          {
+            "mentionId": "water-spinach#2",
+            "mention": "kangkung",
+            "gold": "water-spinach",
+            "predicted": null,
+            "score": 0.375,
+            "correct": false
+          },
+          {
+            "mentionId": "water-spinach#3",
+            "mention": "morning glory greens",
+            "gold": "water-spinach",
+            "predicted": null,
+            "score": 0.2222,
+            "correct": false
+          }
+        ]
+      }
+    },
+    "logistic_regression": {
+      "threshold": 0.59,
+      "config": {
+        "alpha": 10.0,
+        "searched_alpha": [
+          100.0,
+          10.0,
+          1.0,
+          0.1,
+          0.01
+        ],
+        "class_weight": "balanced",
+        "solver": "lbfgs",
+        "max_iter": 5000,
+        "random_state": 20261224,
+        "features": "11 relational + 512 hashed extra-token",
+        "fitted_on": "train only"
+      },
+      "validation": {
+        "pair": {
+          "pairs": 209,
+          "accuracy": 0.8995215311004785,
+          "precision": 0.72,
+          "recall": 0.5625,
+          "f1": 0.631578947368421,
+          "confusion": {
+            "tp": 18,
+            "fp": 7,
+            "fn": 14,
+            "tn": 170
+          }
+        },
+        "mention": {
+          "mentions": 43,
+          "correct": 27,
+          "accuracy": 0.627906976744186
+        },
+        "breakdown": {
+          "hard": {
+            "pairs": 80,
+            "accuracy": 0.9375,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "confusion": {
+              "tp": 0,
+              "fp": 5,
+              "fn": 0,
+              "tn": 75
+            }
+          },
+          "misleading": {
+            "pairs": 8,
+            "accuracy": 0.75,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "confusion": {
+              "tp": 0,
+              "fp": 2,
+              "fn": 0,
+              "tn": 6
+            }
+          },
+          "ordinary": {
+            "pairs": 80,
+            "accuracy": 1.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 80
+            }
+          },
+          "positive": {
+            "pairs": 32,
+            "accuracy": 0.5625,
+            "precision": 1.0,
+            "recall": 0.5625,
+            "f1": 0.72,
+            "confusion": {
+              "tp": 18,
+              "fp": 0,
+              "fn": 14,
+              "tn": 0
+            }
+          },
+          "unknown": {
+            "pairs": 9,
+            "accuracy": 1.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 9
+            }
+          }
+        },
+        "failures": [
+          {
+            "pairId": "chicken-egg#1|chicken-egg",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.4043666002800105,
+            "negativeType": null
+          },
+          {
+            "pairId": "chicken-egg#2|chicken-egg",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.18915225904222352,
+            "negativeType": null
+          },
+          {
+            "pairId": "chicken-egg#3|chicken-egg",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.24720583570563068,
+            "negativeType": null
+          },
+          {
+            "pairId": "chicken-egg#4|chicken-egg",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.3638681976870734,
+            "negativeType": null
+          },
+          {
+            "pairId": "chicken-egg#5|chicken-egg",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.28738140601699796,
+            "negativeType": null
+          },
+          {
+            "pairId": "condensed-milk#3|condensed-milk",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.29773566625907755,
+            "negativeType": null
+          },
+          {
+            "pairId": "duck-egg#1|chicken-egg",
+            "label": 0,
+            "predicted": 1,
+            "score": 0.6172264760218976,
+            "negativeType": "hard"
+          },
+          {
+            "pairId": "duck-egg#2|duck-egg",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.2787014939997287,
+            "negativeType": null
+          },
+          {
+            "pairId": "eggs~decoy#2|salted-egg",
+            "label": 0,
+            "predicted": 1,
+            "score": 0.6698122910529155,
+            "negativeType": "misleading"
+          },
+          {
+            "pairId": "evaporated-milk#2|evaporated-milk",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.27986061380339183,
+            "negativeType": null
+          },
+          {
+            "pairId": "fresh-milk#3|fresh-milk",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.5340292887135935,
+            "negativeType": null
+          },
+          {
+            "pairId": "leafy-greens~decoy#1|spinach",
+            "label": 0,
+            "predicted": 1,
+            "score": 0.7776045133550661,
+            "negativeType": "misleading"
+          },
+          {
+            "pairId": "leafy-greens~decoy#1|water-spinach",
+            "label": 0,
+            "predicted": 1,
+            "score": 0.6162903394034617,
+            "negativeType": "hard"
+          },
+          {
+            "pairId": "lettuce#2|lettuce",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.20469277350725473,
+            "negativeType": null
+          },
+          {
+            "pairId": "salted-egg#2|salted-egg",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.2586162637501113,
+            "negativeType": null
+          },
+          {
+            "pairId": "salted-egg#3|duck-egg",
+            "label": 0,
+            "predicted": 1,
+            "score": 0.7307972547018117,
+            "negativeType": "hard"
+          },
+          {
+            "pairId": "spinach#1|water-spinach",
+            "label": 0,
+            "predicted": 1,
+            "score": 0.7599828174313867,
+            "negativeType": "hard"
+          },
+          {
+            "pairId": "spinach#2|spinach",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.21377896858629772,
+            "negativeType": null
+          },
+          {
+            "pairId": "water-spinach#1|spinach",
+            "label": 0,
+            "predicted": 1,
+            "score": 0.7705343557364265,
+            "negativeType": "hard"
+          },
+          {
+            "pairId": "water-spinach#2|water-spinach",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.19004469388089282,
+            "negativeType": null
+          },
+          {
+            "pairId": "water-spinach#3|water-spinach",
+            "label": 1,
+            "predicted": 0,
+            "score": 0.2256681280251566,
+            "negativeType": null
+          }
+        ],
+        "wrongMentions": [
+          {
+            "mentionId": "chicken-egg#1",
+            "mention": "eggs",
+            "gold": "chicken-egg",
+            "predicted": null,
+            "score": 0.4785,
+            "correct": false
+          },
+          {
+            "mentionId": "chicken-egg#2",
+            "mention": "telur",
+            "gold": "chicken-egg",
+            "predicted": null,
+            "score": 0.2782,
+            "correct": false
+          },
+          {
+            "mentionId": "chicken-egg#3",
+            "mention": "Eggs, six pack",
+            "gold": "chicken-egg",
+            "predicted": null,
+            "score": 0.3087,
+            "correct": false
+          },
+          {
+            "mentionId": "chicken-egg#4",
+            "mention": "grade A eggs",
+            "gold": "chicken-egg",
+            "predicted": null,
+            "score": 0.4744,
+            "correct": false
+          },
+          {
+            "mentionId": "chicken-egg#5",
+            "mention": "egss",
+            "gold": "chicken-egg",
+            "predicted": null,
+            "score": 0.3476,
+            "correct": false
+          },
+          {
+            "mentionId": "condensed-milk#3",
+            "mention": "susu pekat manis",
+            "gold": "condensed-milk",
+            "predicted": null,
+            "score": 0.3429,
+            "correct": false
+          },
+          {
+            "mentionId": "duck-egg#2",
+            "mention": "telur itik",
+            "gold": "duck-egg",
+            "predicted": null,
+            "score": 0.3126,
+            "correct": false
+          },
+          {
+            "mentionId": "eggs~decoy#2",
+            "mention": "salted egg potato chips",
+            "gold": null,
+            "predicted": "salted-egg",
+            "score": 0.6698,
+            "correct": false
+          },
+          {
+            "mentionId": "evaporated-milk#2",
+            "mention": "susu cair",
+            "gold": "evaporated-milk",
+            "predicted": null,
+            "score": 0.3188,
+            "correct": false
+          },
+          {
+            "mentionId": "fresh-milk#3",
+            "mention": "Milk, 1 L",
+            "gold": "fresh-milk",
+            "predicted": null,
+            "score": 0.534,
+            "correct": false
+          },
+          {
+            "mentionId": "leafy-greens~decoy#1",
+            "mention": "spinach pasta",
+            "gold": null,
+            "predicted": "spinach",
+            "score": 0.7776,
+            "correct": false
+          },
+          {
+            "mentionId": "lettuce#2",
+            "mention": "daun salad",
+            "gold": "lettuce",
+            "predicted": null,
+            "score": 0.3132,
+            "correct": false
+          },
+          {
+            "mentionId": "salted-egg#2",
+            "mention": "telur masin",
+            "gold": "salted-egg",
+            "predicted": null,
+            "score": 0.3022,
+            "correct": false
+          },
+          {
+            "mentionId": "spinach#2",
+            "mention": "bayam",
+            "gold": "spinach",
+            "predicted": null,
+            "score": 0.2297,
+            "correct": false
+          },
+          {
+            "mentionId": "water-spinach#2",
+            "mention": "kangkung",
+            "gold": "water-spinach",
+            "predicted": null,
+            "score": 0.3557,
+            "correct": false
+          },
+          {
+            "mentionId": "water-spinach#3",
+            "mention": "morning glory greens",
+            "gold": "water-spinach",
+            "predicted": null,
+            "score": 0.3003,
+            "correct": false
+          }
+        ]
+      }
+    }
+  },
+  "selectedNeuralModel": "ann",
+  "bestConventionalBaseline": "logistic_regression",
+  "neuralBeatsBestBaseline": false,
+  "productionActivation": "WITHHELD: preliminary labels, independent review and symbolic safety gate pending",
+  "peakProcessRamBytes": 694026240
+}

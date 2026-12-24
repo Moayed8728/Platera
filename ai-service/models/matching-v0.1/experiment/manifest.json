@@ -1,0 +1,21 @@
+{
+  "protocol": "cog-005-preliminary-family-v1",
+  "selected": "ann",
+  "productionActivation": "WITHHELD: preliminary labels, independent review and symbolic safety gate pending",
+  "featureVersion": "relational-11-extra-hash512-v1",
+  "models": {
+    "ann": {
+      "json": "ann.json",
+      "sha256": "319b47ecca80935520ff8fdca5f9bcbf4d39f35645ffbdec510bdf1c62f18f4c",
+      "checkpoint": "ann.pt",
+      "checkpointSha256": "864c1b77c8fbd361aca335fdc3fc8d627b51535df3e3de809d450c3dad04cbb2"
+    },
+    "dnn": {
+      "json": "dnn.json",
+      "sha256": "2407428f4f0d3ef0e38e1a69bdc50dc7f83483e55f4422d26ee725e7366c4f04",
+      "checkpoint": "dnn.pt",
+      "checkpointSha256": "8cc333c5db00078a7d2e01c0941b952bbe4c8a7f227877e402771667275697f9"
+    }
+  },
+  "reportSha256": "569a7b2e9b56af67a53a1e0747d03662211e6dd1029d6bfa006fa8249b5a112b"
+}

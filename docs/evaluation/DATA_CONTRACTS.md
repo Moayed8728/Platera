@@ -53,8 +53,8 @@ Task [EVAL-002 #40](https://github.com/Moayed8728/Platera/issues/40). Drafted 24
 
 | Item | Approver | Date | Decision |
 |---|---|---|---|
-| Matching label definition, files, features, metrics | Moayed Mohamed | pending | — |
-| Split protocol (family vs phrasing) | Moayed Mohamed | pending | — |
+| Matching label definition, files, features, metrics | Moayed Mohamed | 25 December 2026 | Approved for preliminary ANN/DNN development using existing v0.2; independent label review remains required before assessed results |
+| Split protocol (family vs phrasing) | Moayed Mohamed | 25 December 2026 | Existing v0.2 family-grouped splits approved for preliminary training; no label/split changes or held-out tuning |
 | CNN classes and unknown policy | Moayed Mohamed | pending | — |
 | Image rights and storage | Moayed Mohamed / project lead | pending | — |
 | Catalog vocabulary | Garrah Thabit | pending | — |

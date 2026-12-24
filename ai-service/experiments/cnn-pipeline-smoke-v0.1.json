@@ -1,0 +1,219 @@
+{
+  "protocol": "cog-006-custom-cnn-v1",
+  "syntheticSmokeOnly": true,
+  "testScored": false,
+  "device": "cpu",
+  "imageSize": 128,
+  "batchSize": 4,
+  "workers": 0,
+  "seed": 20261225,
+  "mixedPrecision": false,
+  "architecture": "platera-custom-cnn-v1",
+  "parameters": 40552,
+  "trainingCurve": [
+    {
+      "epoch": 1,
+      "trainLoss": 2.0907771984736123,
+      "validationLoss": 2.0831929445266724
+    },
+    {
+      "epoch": 2,
+      "trainLoss": 2.080582102139791,
+      "validationLoss": 2.082016706466675
+    }
+  ],
+  "bestEpoch": 2,
+  "durationSeconds": 2.42500960000325,
+  "threshold": 1.0,
+  "temperature": 3.4506301879882812,
+  "peakProcessRamBytes": 627937280,
+  "peakGpuAllocatedBytes": 0,
+  "splitSha256": {
+    "train": "463f78fba08bd1024a33c8cf7009d529276d9658f7120dbdf6878fc0e6a90d4e",
+    "validation": "51a35d6f1a8c784f3c4e788dc79a61e02fe49457ea4da201e51dd4d5e86f3b8e",
+    "test": "e56c9aa72184fd5064fe4349dc9ef59b32929f2e2c232db6c32edbfed68a40ec",
+    "ood": "e1aa2012ecd53b23981c051bd13a9b03dcf20e4b033df7ee4a2736f5af6c710d"
+  },
+  "metrics": {
+    "validation": {
+      "images": 10,
+      "accuracy": 0.0,
+      "macroF1": 0.0,
+      "perClass": {
+        "broccoli": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "cauliflower": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "tomato": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "potato": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "red-onion": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "garlic": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "chicken-egg": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "fresh-red-chili": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        }
+      },
+      "confusion": {
+        "broccoli": {
+          "broccoli": 0,
+          "cauliflower": 0,
+          "tomato": 0,
+          "potato": 0,
+          "red-onion": 0,
+          "garlic": 0,
+          "chicken-egg": 0,
+          "fresh-red-chili": 0,
+          "unknown": 1
+        },
+        "cauliflower": {
+          "broccoli": 0,
+          "cauliflower": 0,
+          "tomato": 0,
+          "potato": 0,
+          "red-onion": 0,
+          "garlic": 0,
+          "chicken-egg": 0,
+          "fresh-red-chili": 0,
+          "unknown": 1
+        },
+        "tomato": {
+          "broccoli": 0,
+          "cauliflower": 0,
+          "tomato": 0,
+          "potato": 0,
+          "red-onion": 0,
+          "garlic": 0,
+          "chicken-egg": 0,
+          "fresh-red-chili": 0,
+          "unknown": 1
+        },
+        "potato": {
+          "broccoli": 0,
+          "cauliflower": 0,
+          "tomato": 0,
+          "potato": 0,
+          "red-onion": 0,
+          "garlic": 0,
+          "chicken-egg": 0,
+          "fresh-red-chili": 0,
+          "unknown": 1
+        },
+        "red-onion": {
+          "broccoli": 0,
+          "cauliflower": 0,
+          "tomato": 0,
+          "potato": 0,
+          "red-onion": 0,
+          "garlic": 0,
+          "chicken-egg": 0,
+          "fresh-red-chili": 0,
+          "unknown": 1
+        },
+        "garlic": {
+          "broccoli": 0,
+          "cauliflower": 0,
+          "tomato": 0,
+          "potato": 0,
+          "red-onion": 0,
+          "garlic": 0,
+          "chicken-egg": 0,
+          "fresh-red-chili": 0,
+          "unknown": 1
+        },
+        "chicken-egg": {
+          "broccoli": 0,
+          "cauliflower": 0,
+          "tomato": 0,
+          "potato": 0,
+          "red-onion": 0,
+          "garlic": 0,
+          "chicken-egg": 0,
+          "fresh-red-chili": 0,
+          "unknown": 1
+        },
+        "fresh-red-chili": {
+          "broccoli": 0,
+          "cauliflower": 0,
+          "tomato": 0,
+          "potato": 0,
+          "red-onion": 0,
+          "garlic": 0,
+          "chicken-egg": 0,
+          "fresh-red-chili": 0,
+          "unknown": 1
+        },
+        "unknown": {
+          "broccoli": 0,
+          "cauliflower": 0,
+          "tomato": 0,
+          "potato": 0,
+          "red-onion": 0,
+          "garlic": 0,
+          "chicken-egg": 0,
+          "fresh-red-chili": 0,
+          "unknown": 2
+        }
+      },
+      "rejection": {
+        "unknownImages": 2,
+        "correctRejection": 1.0,
+        "falseAcceptance": 0.0,
+        "knownWronglyRejected": 1.0
+      }
+    }
+  },
+  "environment": {
+    "python": "3.12.7",
+    "torch": "2.11.0+cu128",
+    "numpy": "2.5.5",
+    "gitHead": "84c7b3bc27fb0f0d275a3b9c5eefc75b135fc52c",
+    "workingTreeDirty": true,
+    "sourceSha256": {
+      "cnn.py": "60d890d0b0a0416822c1cffba0ee0e3740703b76bd002cd868b88b67f151c99b",
+      "train_cnn.py": "24d4eafc264a2e5a0fa4b1103b8a231d772d7b564576c2040800fefc7293c542"
+    }
+  },
+  "cudaPipelineSmoke": {
+    "available": true,
+    "batchSize": 16,
+    "loss": 2.0921125411987305,
+    "peakAllocatedBytes": 131380224
+  },
+  "purpose": "Pipeline checks on original generated noise only; not real ingredient classification evidence"
+}

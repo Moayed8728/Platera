@@ -47,3 +47,36 @@ allows at most 100 candidates per call; catalog retrieval must narrow candidates
 Actual preliminary evidence is in `../models/matching-v0.1/`. Native `.pt` files are generated
 by this pipeline and loaded only with `weights_only=True` in the trusted offline environment.
 Do not load arbitrary customer-supplied weights or start training during application startup.
+
+## CNN pipeline (real data still requires review)
+
+The custom 40,552-parameter eight-class network uses three Conv/ReLU/MaxPool blocks,
+fixed non-overlapping average pooling and two linear layers with training-only dropout.
+On-demand JPEG/PNG decode uses RGB, EXIF orientation, 128×128 resize and [-1,1] normalization.
+Only train applies random mirroring/brightness changes; no augmented files are stored.
+
+```powershell
+uv --directory ai-service/training run --locked python -m checks.cnn_pipeline --evidence ../../artifacts/cnn-smoke.json
+uv --directory ai-service/training run --locked python train_cnn.py --manifest <reviewed-manifest-directory> --images <external-image-root> --out ../../artifacts/cnn-run --device auto --batch-size 16
+```
+
+The pipeline reuses Elnamla's image-manifest validator, session splitter and near-duplicate audit;
+it additionally rejects paths escaping the image root and requires each known class in all splits,
+plus validation unknowns and held-out OOD examples. Current proposed labels/licences are
+enforced. The trainer uses Adam, cross-entropy, bounded epochs, early stopping and per-improvement
+checkpointing. A bounded scalar temperature fits known validation logits; unknown threshold fits
+known/unknown validation only. `--final` explicitly enables fixed-model test/OOD scoring.
+No downloads, network, database or private upload occurs. `auto` uses CUDA if available and
+otherwise CPU; on memory pressure rerun a new experiment with batch 8 or 4, or `--device cpu`.
+Mixed precision is disabled until a real-data hardware benchmark justifies it. Deterministic
+training remains enabled; fixed pooling avoids unsupported deterministic CUDA adaptive backward.
+
+`CameraClassifier.load` verifies architecture/checksum, loads tensor weights with `weights_only=True`
+and supports CPU. `predict` accepts bounded in-memory bytes only, has no retention/logging, and
+returns UNKNOWN or PREDICTED_REQUIRES_CONFIRMATION. It never emits quantities, allergens,
+freshness, expiry or safety. Recognition is not a confirmed pantry entry. Current size/pixel limits
+are offline development bounds, not an approved CORE-005 API packet or public endpoint.
+
+The smoke suite uses **generated random noise only**. Its two-epoch optimizer/load/rejection/CUDA
+checks are pipeline evidence, not a food classifier, real OOD result or production CNN artifact.
+No real-image CNN training is claimed before the [dataset review](../../../docs/handovers/COG-006-DATASET-REVIEW.md).

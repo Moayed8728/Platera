@@ -54,3 +54,22 @@ def test_default_run_never_scores_the_held_out_test_split(tmp_path):
     assert report["testScored"] is False
     assert set(report["methods"]) == {"exact", "keyword", "rapidfuzz", "logistic_regression"}
     assert all("test" not in entry for entry in report["methods"].values())
+
+
+def test_neural_models_cannot_be_scored_on_the_held_out_split(tmp_path):
+    with pytest.raises(SystemExit):
+        mb.main(["--neural", str(tmp_path), "--final"])
+
+
+def test_proposals_count_right_wrong_and_asked():
+    class Model:
+        def propose(self, mention, candidates):
+            chosen = {"x": "c1", "y": "c1", "z": None}[mention]
+            return type("Proposal", (), {"candidate_id": chosen})()
+
+    pairs = [{"mentionId": key, "mention": key, "candidateId": "c1", "candidate": "one", "label": label}
+             for key, label in (("x", 1), ("y", 0), ("z", 1))]
+    result = mb.proposals(Model(), pairs, {"x": "alias", "y": "decoy", "z": "alias"})
+    assert result["byKind"] == {"alias": {"right": 1, "wrong": 0, "asked": 1, "hasMatch": 2},
+                                "decoy": {"right": 0, "wrong": 1, "asked": 0, "hasMatch": 0}}
+    assert result["wrong"] == [{"mention": "y", "proposed": "c1", "gold": None}]

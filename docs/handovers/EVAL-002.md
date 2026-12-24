@@ -53,3 +53,18 @@ Issue coverage: **#40 partially covered. Do not close it.**
 2. After Moayed's approval and blind annotation by B, adjudicate, publish v0.3 if labels change, and rerun the baselines under a new protocol name.
 3. Collect images, then `image_data.py build`, freeze, run `image_baselines.py`, and only then score `--final`.
 4. When COG-005 predictions exist, add them to the results table using the same rules.
+
+## Follow-up: neural check and responsible AI run (25 December 2026)
+
+Branch `docs/EVAL-002-scenarios`, from `main` `2354565`. Prepared with AI assistance (Claude Code); the human owner reviews it. No application, model, label, contract or dependency file is changed.
+
+- [Responsible AI results](../evaluation/responsible-ai/RESULTS.md), the runner `scripts/responsible_ai_scenarios.py` and a draft [request set](../evaluation/requests/v0.1/requests.json) (38 cases, development only)
+- [Neural comparison on validation](../evaluation/matching/v0.2/results/RESULTS.md#comparison-with-neural-models-validation-only) through `scripts/matching_baselines.py --neural`
+- Script tests: 27 passed with numpy 2.5.5, scikit-learn 1.10.0 and Pillow 12.3.0. Remote CI has not been checked
+
+**For Moayed, in order**
+1. Fix the parser so that "peanut allergy" is not read as wanting peanuts. The code is on `main` but not live.
+2. Decide where the budget shortfall is reported.
+3. Malay matching needs curated aliases or different features, not a larger network.
+
+**Issue #40 remains partially covered.** Still open: Omar's label review, a second annotator and adjudication, catalog facts from Garrah, images, and the held-out neural test after label review. The search benchmark is generated from a seed. A held-out request set still has to be written by someone who has not seen these results.

@@ -84,16 +84,27 @@ class Recognition:
 
 
 class CameraClassifier:
-    def __init__(self,model,classes,threshold,version,device="cpu",temperature=1.0):
+    def __init__(self,model,classes,threshold,version,device="cpu",temperature=1.0,*,rejection_pending=False):
         if len(classes)!=len(set(classes)) or not 6<=len(classes)<=10 or not 0<=threshold<=1 or not 0.25<=temperature<=4:
             raise ValueError("Invalid camera model metadata")
         self.model=model.to(device).eval()
         self.classes,self.threshold,self.version,self.device=tuple(classes),threshold,version,device
         self.temperature=temperature
+        self.rejection_pending = rejection_pending
 
     @classmethod
-    def load(cls,directory:Path,device="cpu"):
-        metadata=json.loads((directory/"manifest.json").read_text())
+    def load(cls,directory:Path,device="cpu",*,validation_candidate=False):
+        if validation_candidate and device != "cpu":
+            raise ValueError("Validation candidate was verified for CPU inference only")
+        name = "validation-manifest.json" if validation_candidate else "manifest.json"
+        metadata=json.loads((directory/name).read_text(encoding="utf-8"))
+        if validation_candidate:
+            if metadata.get("rejectionCalibration") != "VALIDATION_CANDIDATE":
+                raise ValueError("Manifest does not identify a validation candidate")
+            for filename, key in (("rejection-validation.json", "calibrationEvidenceSha256"),
+                                  ("rejection-cpu-replay.json", "cpuReplayEvidenceSha256")):
+                if hashlib.sha256((directory / filename).read_bytes()).hexdigest() != metadata[key]:
+                    raise ValueError("Validation candidate evidence checksum mismatch")
         if metadata["architecture"]!="platera-custom-cnn-v1" or metadata["imageSize"]!=IMAGE_SIZE:
             raise ValueError("Unsupported CNN architecture/preprocessing")
         path=directory/"cnn.pt"
@@ -101,7 +112,8 @@ class CameraClassifier:
             raise ValueError("CNN checkpoint missing or checksum mismatch")
         model=IngredientCNN(len(metadata["classes"]))
         model.load_state_dict(torch.load(path,map_location="cpu",weights_only=True))
-        return cls(model,metadata["classes"],metadata["threshold"],metadata["modelVersion"],device,metadata["temperature"])
+        return cls(model,metadata["classes"],metadata["threshold"],metadata["modelVersion"],device,
+                   metadata["temperature"],rejection_pending=metadata.get("rejectionCalibration") == "PENDING")
 
     def predict(self,payload:bytes)->Recognition:
         # Bytes live only in the caller/local tensor; no files or logs are written.
@@ -111,5 +123,5 @@ class CameraClassifier:
             raise ValueError("Nonfinite camera model output")
         confidence,index=probability.max(0)
         value=confidence.item()
-        label=self.classes[index.item()] if value>=self.threshold else None
+        label=self.classes[index.item()] if not self.rejection_pending and value>=self.threshold else None
         return Recognition("PREDICTED_REQUIRES_CONFIRMATION" if label else "UNKNOWN",label,value,self.version)

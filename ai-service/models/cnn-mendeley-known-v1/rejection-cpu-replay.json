@@ -1,0 +1,17 @@
+{
+  "modelVersion": "mendeley-v1-validation-candidate-v1",
+  "threshold": 0.9998183846473695,
+  "knownImages": 1190,
+  "knownCorrectAccepted": 360,
+  "knownIncorrectAccepted": 0,
+  "unknownImages": 1771,
+  "unknownImagesAccepted": 69,
+  "unknownGroups": 1333,
+  "unknownGroupsAccepted": 66,
+  "empiricalGroupFalseAcceptance": 0.04951237809452363,
+  "maxGroupFalseAcceptance": 0.05,
+  "testScored": false,
+  "oodScored": false,
+  "cpuSingleImageReplay": true,
+  "passedCap": true
+}

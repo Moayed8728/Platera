@@ -22,6 +22,7 @@ import image_data as idata
 import image_baselines as ib
 from cnn import CameraClassifier,ImageRows,IngredientCNN,IMAGE_SIZE
 from hardware import peak_ram_bytes
+import mendeley_development
 
 
 def audit_manifest(directory,images):
@@ -92,12 +93,16 @@ def select_threshold(labels,probabilities,classes):
     return threshold
 
 
-def run(directory,images,out,epochs=50,batch_size=16,device="auto",final=False,synthetic_smoke=False):
+def run(directory,images,out,epochs=50,batch_size=16,device="auto",final=False,synthetic_smoke=False,
+        known_mendeley_development=False):
     if out.exists():
         raise ValueError("Refusing to overwrite CNN experiment evidence")
     if type(epochs) is not int or not 1<=epochs<=100 or batch_size not in (4,8,16):
         raise ValueError("CNN bounds: 1–100 epochs and batch 4/8/16")
-    grouped,splits,classes=audit_manifest(directory,images)
+    if known_mendeley_development and (final or synthetic_smoke):
+        raise ValueError("Known-class development does not support final or synthetic scoring")
+    loader = mendeley_development.load if known_mendeley_development else audit_manifest
+    grouped,splits,classes=loader(directory,images)
     out.mkdir(parents=True)
     random.seed(20261225)
     np.random.seed(20261225)
@@ -144,7 +149,8 @@ def run(directory,images,out,epochs=50,batch_size=16,device="auto",final=False,s
     calibration_logits=probabilities(model,known_validation,images,classes,device,batch_size,return_logits=True)
     temperature=fit_temperature(calibration_logits,[classes.index(row["label"]) for row in known_validation])
     validation_prob=probabilities(model,grouped["validation"],images,classes,device,batch_size,temperature)
-    threshold=select_threshold([row["label"] for row in grouped["validation"]],validation_prob,classes)
+    threshold = None if known_mendeley_development else select_threshold(
+        [row["label"] for row in grouped["validation"]],validation_prob,classes)
     report={"protocol":"cog-006-custom-cnn-v1","syntheticSmokeOnly":synthetic_smoke,
         "testScored":final,"device":device,"imageSize":IMAGE_SIZE,"batchSize":batch_size,"workers":0,
         "seed":20261225,"mixedPrecision":False,"architecture":"platera-custom-cnn-v1",
@@ -157,21 +163,41 @@ def run(directory,images,out,epochs=50,batch_size=16,device="auto",final=False,s
             "workingTreeDirty":bool(subprocess.check_output(["git","status","--porcelain"],cwd=ROOT,text=True).strip()),
             "sourceSha256":{name:hashlib.sha256((Path(__file__).parent/name).read_bytes()).hexdigest()
                             for name in ("cnn.py","train_cnn.py")}}}
+    if known_mendeley_development:
+        report.update(datasetApproval=splits["approval"], captureSessionsVerified=False, oodScored=False,
+                      splitClassCounts={name: info["classCounts"] for name, info in splits["splits"].items()},
+                      rejectionCalibration="PENDING independent unknown validation set")
     for split in (("validation","test","ood") if final else ("validation",)):
         probability=validation_prob if split=="validation" else probabilities(model,grouped[split],images,classes,device,batch_size,temperature)
-        guesses=[classes[max(range(len(row)),key=row.__getitem__)] if max(row)>=threshold else idata.UNKNOWN for row in probability]
+        guesses=[classes[max(range(len(row)),key=row.__getitem__)]
+                 if threshold is None or max(row)>=threshold else idata.UNKNOWN for row in probability]
         gold=[row["label"] for row in grouped[split]]
-        report["metrics"][split]={**ib.metrics(gold,guesses,classes),"rejection":ib.rejection(gold,guesses)}
+        report["metrics"][split]=ib.metrics(gold,guesses,classes)
+        if threshold is not None:
+            report["metrics"][split]["rejection"]=ib.rejection(gold,guesses)
     checksum=hashlib.sha256((out/"cnn.pt").read_bytes()).hexdigest()
-    metadata={"architecture":"platera-custom-cnn-v1","imageSize":IMAGE_SIZE,"classes":classes,"threshold":threshold,
-        "modelVersion":"custom-cnn-smoke-only" if synthetic_smoke else "custom-cnn-development-v1",
+    metadata={"architecture":"platera-custom-cnn-v1","imageSize":IMAGE_SIZE,"classes":classes,
+        "threshold":1.0 if threshold is None else threshold,
+        "modelVersion":"mendeley-v1-known-class-development" if known_mendeley_development else
+        "custom-cnn-smoke-only" if synthetic_smoke else "custom-cnn-development-v1",
+        "rejectionCalibration": "PENDING" if threshold is None else "VALIDATION_FITTED",
         "checkpointSha256":checksum,"temperature":temperature,"productionActivation":"WITHHELD pending permitted real data, independent validation, contracts and review"}
     (out/"manifest.json").write_text(json.dumps(metadata,indent=2)+"\n",encoding="utf-8",newline="\n")
-    (out/"report.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8",newline="\n")
     # Re-open the actual saved checkpoint on CPU, independently of the training device.
     restored=CameraClassifier.load(out,device="cpu")
     sample=grouped["validation"][0]
-    restored.predict((images/sample["file"]).read_bytes())
+    result = restored.predict((images/sample["file"]).read_bytes())
+    report["cpuCheckpointVerified"] = result.model_version == metadata["modelVersion"]
+    if known_mendeley_development:
+        cpu_scores = probabilities(restored.model, grouped["validation"][:batch_size], images, classes, "cpu",
+                                   batch_size, temperature)
+        error = max(abs(cpu - reference) for actual, expected in zip(cpu_scores, validation_prob, strict=False)
+                    for cpu, reference in zip(actual, expected, strict=True))
+        if error > 0.0001:
+            raise ValueError("CPU checkpoint probabilities disagree with the training device")
+        report["cpuValidationProbabilityMaxError"] = error
+        report["cpuInferenceSamples"] = len(cpu_scores)
+    (out/"report.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8",newline="\n")
     return report
 
 
@@ -184,6 +210,9 @@ if __name__=="__main__":
     parser.add_argument("--batch-size",type=int,default=16)
     parser.add_argument("--device",choices=("auto","cpu","cuda"),default="auto")
     parser.add_argument("--final",action="store_true")
+    parser.add_argument("--known-mendeley-development", action="store_true",
+                        help="Use only reviewed Mendeley known-class train/validation memberships")
     args=parser.parse_args()
-    report=run(args.manifest,args.images,args.out,args.epochs,args.batch_size,args.device,args.final)
+    report=run(args.manifest,args.images,args.out,args.epochs,args.batch_size,args.device,args.final,
+               known_mendeley_development=args.known_mendeley_development)
     print(json.dumps({key:report[key] for key in ("device","durationSeconds","bestEpoch","threshold","testScored")},indent=2))

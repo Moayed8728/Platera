@@ -2,7 +2,7 @@ openapi: 3.1.0
 info:
   title: PLATERA candidate internal reasoning API
   version: 0.1.0-draft
-  description: Proposed fields requiring owner review before implementation.
+  description: Accepted CORE-005 recommendation contract. The Java-to-Python provider is scheduled for Phase 4.
 security:
   - ServiceToken: []
 paths:
@@ -13,13 +13,15 @@ paths:
         required: true
         content:
           application/json:
-            schema: {$ref: '#/components/schemas/Snapshot'}
+            schema:
+              oneOf: [{$ref: '#/components/schemas/Snapshot'}, {$ref: '#/components/schemas/SnapshotV2'}]
       responses:
         '200':
           description: Candidate baskets and their reasoning evidence. Java verifies the result.
           content:
             application/json:
-              schema: {$ref: '#/components/schemas/Result'}
+              schema:
+                oneOf: [{$ref: '#/components/schemas/Result'}, {$ref: './business-draft.openapi.yaml#/components/schemas/RecommendationsV2'}]
         '401':
           $ref: './cognitive.openapi.yaml#/paths/~1internal~1v1~1health/get/responses/401'
         '422':
@@ -30,6 +32,42 @@ components:
   schemas:
     Id: {$ref: './business-draft.openapi.yaml#/components/schemas/Id'}
     Snapshot:
+      allOf:
+        - $ref: '#/components/schemas/SnapshotFields'
+        - not: {required: [contractVersion]}
+    SnapshotV2:
+      allOf:
+        - $ref: '#/components/schemas/SnapshotFields'
+        - type: object
+          required: [contractVersion, snapshotId, safetyFacts]
+          properties:
+            contractVersion: {const: 2}
+            snapshotId: {$ref: '#/components/schemas/Id'}
+            confirmedInputs: {$ref: './business-draft.openapi.yaml#/components/schemas/ConfirmedInputs'}
+            safetyFacts:
+              type: array
+              maxItems: 1500
+              items: {$ref: '#/components/schemas/ReviewedSafetyFact'}
+      unevaluatedProperties: false
+    ReviewedSafetyFact:
+      type: object
+      additionalProperties: false
+      required: [kind, subjectId, source, reviewedAt, metadataVersion, dietsSupported, dietsBlocked, completeAllergens]
+      properties:
+        kind: {enum: [ingredient, product]}
+        subjectId: {$ref: '#/components/schemas/Id'}
+        source: {type: string, minLength: 1, maxLength: 500}
+        reviewedAt: {type: string, format: date-time}
+        metadataVersion: {type: string, minLength: 1, maxLength: 80}
+        dietsSupported: {type: array, maxItems: 50, uniqueItems: true, items: {type: string, minLength: 1, maxLength: 80}}
+        dietsBlocked: {type: array, maxItems: 50, uniqueItems: true, items: {type: string, minLength: 1, maxLength: 80}}
+        completeAllergens:
+          description: Null is unknown. An empty array is an explicitly reviewed complete declaration.
+          type: [array, 'null']
+          maxItems: 50
+          uniqueItems: true
+          items: {type: string, minLength: 1, maxLength: 80}
+    SnapshotFields:
       type: object
       required: [referenceTime, text, recipes, listings, ingredients, substitutions]
       properties:
@@ -48,7 +86,8 @@ components:
               - type: object
                 required: [ingredientId]
                 properties:
-                  ingredientId: {$ref: '#/components/schemas/Id'}
+                  ingredientId:
+                    anyOf: [{$ref: '#/components/schemas/Id'}, {type: 'null'}]
         ingredients:
           type: array
           maxItems: 500
@@ -66,6 +105,7 @@ components:
     Result:
       type: object
       required: [outcome, parsed, candidates]
+      not: {required: [contractVersion]}
       properties:
         outcome: {type: string, enum: [RECOMMENDED, NO_FEASIBLE_RECIPE, NEEDS_CLARIFICATION]}
         parsed:

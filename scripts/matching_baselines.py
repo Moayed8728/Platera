@@ -16,6 +16,10 @@ per declared protocol, after the configuration is frozen.
     uv run --script scripts/matching_baselines.py                # validation only
     uv run --script scripts/matching_baselines.py --final --out docs/evaluation/matching/v0.2/results/baselines.json
 
+Frozen COG-005 models can be checked with the same evaluator, on validation only:
+
+    uv run --script scripts/matching_baselines.py --neural <checkout>/ai-service --out <file>.json
+
 The pinned environment is in matching_baselines.py.lock (not the ai-service lock).
 """
 import argparse
@@ -32,6 +36,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import evaluation_data as ed  # noqa: E402
 
 PROTOCOL = "eval-002-matching-baselines-v1"
+NEURAL_PROTOCOL = "eval-002-neural-validation-check-v1"
 SEED = 20261224
 THRESHOLDS = [round(step / 100, 2) for step in range(0, 101)]
 FUZZY_SCORERS = ("ratio", "partial_ratio", "token_sort_ratio", "token_set_ratio", "WRatio")
@@ -206,6 +211,43 @@ def logistic_method(train, validation):
             "score": lambda pair: float(model.predict_proba(np.array([pair_features(pair["mention"], pair["candidate"])]))[0, 1])}
 
 
+def neural_methods(service):
+    """Moayed's frozen exports with their own thresholds. Nothing is fitted or tuned here."""
+    sys.path.insert(0, str(service.resolve()))
+    from app.matching import NeuralMatcher
+    folder = service / "models" / "matching-v0.1" / "experiment"
+    manifest = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
+    methods = []
+    for name in ("ann", "dnn"):
+        checksum = manifest["models"][name]["sha256"]
+        model = NeuralMatcher.load(folder / f"{name}.json", checksum)
+        methods.append({"name": name, "threshold": model.threshold, "model": model,
+                        "config": {"modelVersion": model.model_version, "sha256": checksum,
+                                   "minimumMargin": model.minimum_margin},
+                        "score": lambda pair, model=model: model.score(pair["mention"], pair["candidate"])})
+    return methods
+
+
+def proposals(model, pairs, kinds):
+    """What the application would do per mention: propose the right item, a wrong one, or ask."""
+    mentions = {}
+    for pair in pairs:
+        row = mentions.setdefault(pair["mentionId"], {"mention": pair["mention"], "gold": None, "candidates": []})
+        row["candidates"].append((pair["candidateId"], pair["candidate"]))
+        if pair["label"]:
+            row["gold"] = pair["candidateId"]
+    counts, wrong = {}, []
+    for mention_id, row in sorted(mentions.items()):
+        chosen = model.propose(row["mention"], row["candidates"]).candidate_id
+        outcome = ("asked" if chosen is None else "right" if chosen == row["gold"] else "wrong")
+        group = counts.setdefault(kinds[mention_id], {"right": 0, "wrong": 0, "asked": 0, "hasMatch": 0})
+        group[outcome] += 1
+        group["hasMatch"] += row["gold"] is not None
+        if outcome == "wrong":
+            wrong.append({"mention": row["mention"], "proposed": chosen, "gold": row["gold"]})
+    return {"byKind": counts, "wrong": wrong}
+
+
 def evaluate(method, pairs, kinds):
     scores = [method["score"](pair) for pair in pairs]
     predictions = [s >= method["threshold"] for s in scores]
@@ -241,8 +283,11 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--dir", type=Path, default=ed.DEFAULT_DIR)
     parser.add_argument("--final", action="store_true", help="also score the held-out test split (declared final run)")
+    parser.add_argument("--neural", type=Path, help="ai-service checkout with frozen COG-005 models; validation only")
     parser.add_argument("--out", type=Path)
     args = parser.parse_args(argv)
+    if args.neural and args.final:
+        parser.error("Neural models stay off the test split until the labels are independently reviewed")
 
     dataset, manifest, pairs, _ = ed.outputs(args.dir)
     errors, _ = ed.audit(dataset, manifest, pairs)
@@ -253,7 +298,9 @@ def main(argv=None):
     methods = [string_method("exact", exact_score, train, validation),
                string_method("keyword", keyword_score, train, validation),
                fuzzy_method(train, validation), logistic_method(train, validation)]
-    report = {"protocol": PROTOCOL, "dataset": dataset["dataset"], "datasetVersion": dataset["version"],
+    if args.neural:
+        methods += neural_methods(args.neural)
+    report = {"protocol": NEURAL_PROTOCOL if args.neural else PROTOCOL, "dataset": dataset["dataset"], "datasetVersion": dataset["version"],
               "splitSha256": {s: manifest["splits"][s]["sha256"] for s in ed.SPLITS},
               "selection": "Thresholds (max validation F1, ties to higher threshold) and hyperparameters chosen on validation only; "
                            "logistic regression fitted on train only; test scored once with frozen configuration.",
@@ -261,6 +308,8 @@ def main(argv=None):
     for method in methods:
         entry = {"threshold": method["threshold"], "config": method["config"],
                  "validation": evaluate(method, validation, kinds)}
+        if "model" in method:
+            entry["proposals"] = proposals(method["model"], validation, kinds)
         if args.final:
             entry["test"] = evaluate(method, pairs["test"], kinds)
         report["methods"][method["name"]] = entry

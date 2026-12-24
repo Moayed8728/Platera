@@ -5,7 +5,7 @@
 **PR description:** Accept the shared checkout and Administration contracts so Marketplace,
 Merchant and Administration can implement their providers against one interface. Reserve V7 and
 conditional V8, define the checkout intent and replay responses, and document the shared transaction,
-ownership and lifecycle rules. Check in the accepted camera and versioned recommendation wire contracts for later activation.
+ownership and lifecycle rules. Check in the accepted camera and versioned recommendation wire contracts and prototype retention policy for later activation.
 Preserve existing deployed browse and account payloads. Refs #47,
 #34, #35, #39, #40 and #41.
 

@@ -47,6 +47,25 @@ migrations and security tests. The lead merges the ledger and obtains independen
 enabling the writers. Later commerce allocations depend on the agreed Marketplace/Merchant FK
 and SQL sequence described in the [commerce contract](contracts/COMMERCE.md).
 
+### CORE-005 retention and Phase 4 persistence boundaries
+
+The accepted D12 and D22–D23 policies are constraints on later provider designs.
+Phase 3 stores no recommendation or raw request history. Camera bytes and image metadata are
+transient, recognition receipts are memory-only for ten minutes, and raw images are excluded
+from training, telemetry and backup. Adaptive preference consent defaults off. Reset or opting
+out deletes learned state and cancels adaptation. Java owns the proposed pantry, plans, feedback,
+receipts, consent and learned-state records. Python receives validated snapshots without identity.
+
+The prototype retention values are 30 days for structured plan/history/feedback events,
+90 days since confirmation for inactive pantry entries with user notice, and 24 hours for pantry
+mutation receipts. A server-issued expiry/version rejects stale mutation replay after cleanup.
+Deleting an account purges personal cognitive records and invalidates caller access. Resolve
+active commerce orders before deletion. Prototype terminal orders retain their operational rows
+for 30 days and then minimize to non-user aggregates according to the Administration/Commerce
+retention implementation. Checkout retains consumed-intent uniqueness through the order's life.
+Append-only administrative audit records are separately retained for project life. The contract
+does not activate retention jobs or allocate pantry, plan, feedback or commerce migrations.
+
 Allocation protocol: open a schema task with table/FK/transaction owners; allocator checks main/open branches/PRs and merges a tiny ledger reservation naming version, issue, owner, intended file and dependency. Only then write `V<number>__description.sql`. Do not allocate versions independently or use per-developer counters. If two tasks race, neither SQL PR merges until the allocator reconciles the ledger. Gaps are acceptable; a canceled reservation stays recorded and is not recycled. Merge/apply in monotonically increasing order with Flyway out-of-order disabled. A lower pending version blocks higher schema merges; dependent tasks can use approved doubles meanwhile.
 
 Never edit/renumber an applied migration or clear/repair Flyway history to hide a mismatch. A never-applied local draft may be renumbered only by allocator agreement with every consumer. Once applied in a shared environment, fix with a new migration. Future migration PRs must provide duplicate-version, fresh V1→head, previous-main upgrade, repeatability and application schema-validation evidence. Existing CI exercises fresh migrations/repeatability; a dedicated previous-main upgrade gate and committed duplicate-version check have not been added by this documentation task. Use expand/backfill/consumer rollout/contract for incompatible schema changes; do not promise destructive rollback. Record SQL decisions in the task and handover.

@@ -1,0 +1,93 @@
+{
+  "dataset": "platera-ingredient-matching",
+  "version": "0.2.0",
+  "status": "DRAFT_PENDING_INDEPENDENT_REVIEW",
+  "synthetic": true,
+  "rights": "Original synthetic text written for PLATERA. No scraped, licensed third-party or personal data. Free to use within the project.",
+  "seed": "platera-eval-002-v0.2",
+  "targetFractions": {"train": 0.6, "validation": 0.2, "test": 0.2},
+  "annotation": {"annotator": "A", "method": "v0.1 labels plus v0.2 decoys and uncertainty notes, drafted with AI assistance for Omar Elnamla and pending his human review; an independent second annotator has not labelled this set yet.", "unit": "mention -> canonical ingredient id, or null when no vocabulary entry is the same ingredient (out-of-scope items and decoys)", "guidelines": "../ANNOTATION_GUIDELINES.md"},
+  "families": [
+    {"id": "chicken", "ingredients": [
+      {"id": "chicken-breast", "canonical": "chicken breast", "mentions": [["chicken breast", "canonical"], ["chicken fillet", "alias"], ["boneless chicken breast", "descriptive"], ["chiken breast", "misspelling"], ["Chicken breast, 400 g", "package"]]},
+      {"id": "chicken-thigh", "canonical": "chicken thigh", "mentions": [["chicken thigh", "canonical"], ["chicken thighs", "plural"], ["deboned chicken thigh", "descriptive"], ["chicken thig", "misspelling"]]},
+      {"id": "whole-chicken", "canonical": "whole chicken", "mentions": [["whole chicken", "canonical"], ["ayam", "local"], ["whole bird for roasting", "descriptive"]]},
+      {"id": "chicken-stock", "canonical": "chicken stock", "mentions": [["chicken stock", "canonical"], ["chicken broth", "alias"], ["stock cube, chicken flavour", "package", "A bouillon cube makes stock but is a different product form."], ["chicken stok", "misspelling"]]}
+    ], "decoys": [["chicken-flavoured instant noodles", "flavoured", "chicken-stock"], ["chicken nuggets", "category-difference", "chicken-breast"], ["plant-based chicken-style pieces", "unsupported-claim", "chicken-breast"]]},
+    {"id": "brassica", "ingredients": [
+      {"id": "broccoli", "canonical": "broccoli", "mentions": [["broccoli", "canonical"], ["broccoli florets", "alias"], ["brokoli", "local"], ["brocoli", "misspelling"], ["Broccoli, 250 g", "package"]]},
+      {"id": "cauliflower", "canonical": "cauliflower", "mentions": [["cauliflower", "canonical"], ["cauliflower florets", "alias"], ["kubis bunga", "local"], ["cauliflour", "misspelling"]]},
+      {"id": "cabbage", "canonical": "cabbage", "mentions": [["cabbage", "canonical"], ["round cabbage", "descriptive"], ["kobis", "local"], ["cabage", "misspelling"]]}
+    ], "decoys": [["broccoli and cheese soup mix", "category-difference", "broccoli"], ["cauliflower rice crackers", "misleading-name", "cauliflower"]]},
+    {"id": "dairy-milk", "ingredients": [
+      {"id": "fresh-milk", "canonical": "fresh milk", "mentions": [["fresh milk", "canonical"], ["full cream milk", "alias"], ["Milk, 1 L", "package"], ["fresh mlik", "misspelling"]]},
+      {"id": "condensed-milk", "canonical": "sweetened condensed milk", "mentions": [["sweetened condensed milk", "canonical"], ["condensed milk", "alias"], ["susu pekat manis", "local"], ["condenced milk", "misspelling"]]},
+      {"id": "evaporated-milk", "canonical": "evaporated milk", "mentions": [["evaporated milk", "canonical"], ["susu cair", "local"], ["evaporated creamer, tin", "package", "Many evaporated creamers are vegetable-fat blends, not evaporated milk; check the label."]]}
+    ], "decoys": [["milk chocolate bar", "misleading-name", "fresh-milk"], ["soy milk, unsweetened", "unsupported-claim", "fresh-milk"], ["milk tea powder, 3-in-1", "flavoured", "fresh-milk"]]},
+    {"id": "coconut", "ingredients": [
+      {"id": "coconut-milk", "canonical": "coconut milk", "mentions": [["coconut milk", "canonical"], ["santan", "local"], ["thick coconut cream", "descriptive"], ["cocunut milk", "misspelling"]]},
+      {"id": "grated-coconut", "canonical": "grated coconut", "mentions": [["grated coconut", "canonical"], ["kelapa parut", "local"], ["desiccated coconut", "alias"]]},
+      {"id": "coconut-oil", "canonical": "coconut oil", "mentions": [["coconut oil", "canonical"], ["minyak kelapa", "local"], ["virgin coconut oil, 500 ml", "package"]]}
+    ], "decoys": [["coconut cookies", "misleading-name", "grated-coconut"], ["coconut water", "category-difference", "coconut-milk"], ["coconut-scented cooking oil blend", "unsupported-claim", "coconut-oil"]]},
+    {"id": "eggs", "ingredients": [
+      {"id": "chicken-egg", "canonical": "chicken egg", "mentions": [["eggs", "alias"], ["telur", "local"], ["Eggs, six pack", "package"], ["grade A eggs", "descriptive"], ["egss", "misspelling"]]},
+      {"id": "duck-egg", "canonical": "duck egg", "mentions": [["duck egg", "canonical"], ["telur itik", "local"], ["duck eggs", "plural"]]},
+      {"id": "salted-egg", "canonical": "salted egg", "mentions": [["salted egg", "canonical"], ["telur masin", "local"], ["salted duck egg yolk", "descriptive"]]}
+    ], "decoys": [["egg tarts", "category-difference", "chicken-egg"], ["salted egg potato chips", "flavoured", "salted-egg"], ["egg substitute powder", "unsupported-claim", "chicken-egg"]]},
+    {"id": "rice", "ingredients": [
+      {"id": "white-rice", "canonical": "white rice", "mentions": [["white rice", "canonical"], ["beras", "local"], ["jasmine rice, 5 kg", "package"], ["white rcie", "misspelling"]]},
+      {"id": "brown-rice", "canonical": "brown rice", "mentions": [["brown rice", "canonical"], ["beras perang", "local"], ["wholegrain rice", "alias"]]},
+      {"id": "glutinous-rice", "canonical": "glutinous rice", "mentions": [["glutinous rice", "canonical"], ["pulut", "local"], ["sticky rice", "alias"], ["glutenous rice", "misspelling"]]},
+      {"id": "rice-flour", "canonical": "rice flour", "mentions": [["rice flour", "canonical"], ["tepung beras", "local"], ["rice flour, 500 g", "package"]]}
+    ], "decoys": [["rice crackers", "category-difference", "white-rice"], ["rice vinegar", "misleading-name", "white-rice"]]},
+    {"id": "noodles", "ingredients": [
+      {"id": "yellow-noodles", "canonical": "yellow noodles", "mentions": [["yellow noodles", "canonical"], ["mee kuning", "local"], ["fresh egg noodles", "alias"], ["yelow noodles", "misspelling"]]},
+      {"id": "rice-vermicelli", "canonical": "rice vermicelli", "mentions": [["rice vermicelli", "canonical"], ["bihun", "local"], ["thin rice noodles", "alias"]]},
+      {"id": "flat-rice-noodles", "canonical": "flat rice noodles", "mentions": [["flat rice noodles", "canonical"], ["kuey teow", "local"], ["kway teow", "spelling-variant"]]}
+    ], "decoys": [["instant noodles, curry flavour", "flavoured", "yellow-noodles"], ["glass noodles", "category-difference", "rice-vermicelli"]]},
+    {"id": "alliums", "ingredients": [
+      {"id": "red-onion", "canonical": "red onion", "mentions": [["red onion", "canonical"], ["bawang besar", "local"], ["red onions", "plural"], ["red onoin", "misspelling"], ["onion", "ambiguous", "Could mean red onion or shallot; red onion is the most common default."]]},
+      {"id": "shallot", "canonical": "shallot", "mentions": [["shallot", "canonical"], ["bawang merah", "local"], ["small red shallots", "descriptive"]]},
+      {"id": "spring-onion", "canonical": "spring onion", "mentions": [["spring onion", "canonical"], ["daun bawang", "local"], ["scallions", "alias"]]},
+      {"id": "garlic", "canonical": "garlic", "mentions": [["garlic", "canonical"], ["bawang putih", "local"], ["garlic cloves", "alias"], ["garlik", "misspelling"]]}
+    ], "decoys": [["onion rings snack", "flavoured", "red-onion"], ["garlic bread", "category-difference", "garlic"]]},
+    {"id": "chili", "ingredients": [
+      {"id": "fresh-red-chili", "canonical": "fresh red chili", "mentions": [["fresh red chili", "canonical"], ["cili merah", "local"], ["red chillies", "spelling-variant"], ["chilli", "ambiguous", "Could mean fresh or dried chili; fresh is the most common default."]]},
+      {"id": "dried-chili", "canonical": "dried chili", "mentions": [["dried chili", "canonical"], ["cili kering", "local"], ["dried chilli flakes", "descriptive"]]},
+      {"id": "chili-sauce", "canonical": "chili sauce", "mentions": [["chili sauce", "canonical"], ["sos cili", "local"], ["sweet chilli sauce, bottle", "package"]]}
+    ], "decoys": [["chili-flavoured crisps", "flavoured", "dried-chili"], ["sweet paprika powder", "unsupported-claim", "dried-chili"]]},
+    {"id": "soy", "ingredients": [
+      {"id": "light-soy-sauce", "canonical": "light soy sauce", "mentions": [["light soy sauce", "canonical"], ["kicap cair", "local"], ["soy sauce", "alias", "Unqualified 'soy sauce' usually means light soy sauce but can mean either."]]},
+      {"id": "dark-soy-sauce", "canonical": "dark soy sauce", "mentions": [["dark soy sauce", "canonical"], ["kicap pekat", "local"], ["thick soy sauce", "alias"]]},
+      {"id": "tofu", "canonical": "tofu", "mentions": [["tofu", "canonical"], ["tauhu", "local"], ["firm bean curd", "alias"], ["tofoo", "misspelling"]]},
+      {"id": "tempeh", "canonical": "tempeh", "mentions": [["tempeh", "canonical"], ["tempe", "local"], ["fermented soybean cake", "descriptive"]]}
+    ], "decoys": [["soy-flavoured rice crackers", "flavoured", "light-soy-sauce"], ["oyster sauce", "category-difference", "dark-soy-sauce"], ["tofu pudding dessert", "misleading-name", "tofu"]]},
+    {"id": "seafood", "ingredients": [
+      {"id": "mackerel", "canonical": "mackerel", "mentions": [["mackerel", "canonical"], ["ikan kembung", "local"], ["mackeral", "misspelling"]]},
+      {"id": "anchovies", "canonical": "dried anchovies", "mentions": [["dried anchovies", "canonical"], ["ikan bilis", "local"], ["anchovy", "alias", "Singular 'anchovy' may mean fresh fish, while the vocabulary entry is dried anchovies."]]},
+      {"id": "prawn", "canonical": "prawn", "mentions": [["prawn", "canonical"], ["udang", "local"], ["shrimp", "alias"], ["prawns, peeled", "package"]]},
+      {"id": "fish-ball", "canonical": "fish ball", "mentions": [["fish ball", "canonical"], ["bebola ikan", "local"], ["fishballs", "spelling-variant"]]}
+    ], "decoys": [["prawn crackers", "flavoured", "prawn"], ["fish sauce", "category-difference", "anchovies"], ["imitation crab sticks", "unsupported-claim", "prawn"]]},
+    {"id": "red-meat", "ingredients": [
+      {"id": "beef-mince", "canonical": "minced beef", "mentions": [["minced beef", "canonical"], ["daging kisar", "local"], ["ground beef", "alias"], ["beef mince", "alias"]]},
+      {"id": "beef-brisket", "canonical": "beef brisket", "mentions": [["beef brisket", "canonical"], ["brisket", "alias"], ["beef briskit", "misspelling"]]},
+      {"id": "lamb-shoulder", "canonical": "lamb shoulder", "mentions": [["lamb shoulder", "canonical"], ["daging kambing", "local"], ["mutton shoulder", "alias", "Mutton is older sheep; culinary substitute, not strictly the same ingredient."]]}
+    ], "decoys": [["beef jerky", "category-difference", "beef-brisket"], ["meatless burger patties", "unsupported-claim", "beef-mince"]]},
+    {"id": "leafy-greens", "ingredients": [
+      {"id": "spinach", "canonical": "spinach", "mentions": [["spinach", "canonical"], ["bayam", "local"], ["baby spinach leaves", "descriptive"], ["spinnach", "misspelling"]]},
+      {"id": "water-spinach", "canonical": "water spinach", "mentions": [["water spinach", "canonical"], ["kangkung", "local"], ["morning glory greens", "alias"]]},
+      {"id": "lettuce", "canonical": "lettuce", "mentions": [["lettuce", "canonical"], ["daun salad", "local"], ["iceberg lettuce", "descriptive"]]}
+    ], "decoys": [["spinach pasta", "misleading-name", "spinach"], ["salad dressing", "category-difference", "lettuce"]]},
+    {"id": "nightshade-tubers", "ingredients": [
+      {"id": "tomato", "canonical": "tomato", "mentions": [["tomato", "canonical"], ["tomatoes", "plural"], ["tomatos", "misspelling"]]},
+      {"id": "tomato-sauce", "canonical": "tomato sauce", "mentions": [["tomato sauce", "canonical"], ["sos tomato", "local"], ["ketchup", "alias", "Locally 'sos tomato' is ketchup-like; Western tomato sauce is a different product."]]},
+      {"id": "potato", "canonical": "potato", "mentions": [["potato", "canonical"], ["ubi kentang", "local"], ["potatoes, 1 kg", "package"]]},
+      {"id": "sweet-potato", "canonical": "sweet potato", "mentions": [["sweet potato", "canonical"], ["ubi keledek", "local"], ["sweet potatos", "misspelling"]]}
+    ], "decoys": [["tomato soup, canned", "category-difference", "tomato"], ["potato chips", "category-difference", "potato"], ["sweet potato fries, frozen", "category-difference", "sweet-potato"]]}
+  ],
+  "unknownGroups": [
+    {"id": "unknown-household", "mentions": [["dish soap", "out-of-scope"], ["paper towels", "out-of-scope"], ["laundry detergent", "out-of-scope"]]},
+    {"id": "unknown-unlisted-food", "mentions": [["durian paste", "out-of-scope"], ["saffron threads", "out-of-scope"], ["truffle oil", "out-of-scope"]]},
+    {"id": "unknown-vague", "mentions": [["something for dinner", "out-of-scope"], ["the usual", "out-of-scope"], ["healthy stuff", "out-of-scope"]]}
+  ]
+}

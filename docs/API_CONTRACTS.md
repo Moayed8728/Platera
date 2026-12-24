@@ -4,7 +4,7 @@
 |---|---|
 | [Public health](contracts/public.openapi.yaml) | Implemented |
 | [Cognitive health and snapshot validation](contracts/cognitive.openapi.yaml) | Implemented and merged via PR #10 |
-| [Public business](contracts/business-draft.openapi.yaml) | Browse/auth/admin subset implemented; remaining operations proposed |
+| [Public business](contracts/business-draft.openapi.yaml) | Browse/auth/admin subset implemented. Checkout, profile and status contracts accepted with providers pending. Other operations remain draft |
 | [Internal reasoning](contracts/reasoning-draft.openapi.yaml) | Proposed for module review |
 | [Persistent pantry](contracts/pantry-draft.openapi.yaml) | Phase 2 pantry baseline accepted via owner-reported team review; schema/fixtures tested; retention/persistence activation decisions in CORE-005 #47; no runtime endpoint |
 
@@ -14,7 +14,7 @@ Public paths use `/api/v1`. The internal service uses `/internal/v1` and Java's 
 
 ## Authentication and permissions
 
-Implemented in ADM-001 (backend): register, login and profile, with the rules below. ADM-002 adds merchant self-registration (pending until an administrator approves it), the admin merchant list and decision endpoints, listing moderation, the audit log and the admin overview. ADM-003 branches propose `429 TOO_MANY_ATTEMPTS` (with `Retry-After`) on login, `POST /users/me/password`, and the read-only `GET /admin/users` and `GET /admin/users/{userId}`. These are **proposed, pending Moayed's contract review**, and are not yet in `business-draft.openapi.yaml`. Details are in the [administration module](modules/administration.md) and [ADR 0004](decisions/0004-administration-security-and-privacy.md). Password length is limited to 72 UTF-8 bytes because BCrypt ignores longer input.
+Implemented in ADM-001 (backend): register, login and profile, with the rules below. ADM-002 adds merchant self-registration (pending until an administrator approves it), the admin merchant list and decision endpoints, listing moderation, the audit log and the admin overview. ADM-003 now implements `429 TOO_MANY_ATTEMPTS` (with `Retry-After`) on login, `POST /users/me/password`, and the read-only `GET /admin/users` and `GET /admin/users/{userId}`. The 25 December lead coordination packet reconciles these actual payloads and the merged `storesActive`/`listingsAvailable` counts in `business-draft.openapi.yaml`; its [handover](handovers/ADM-003-COORDINATION.md) records scope, compatibility and remaining independent security/consumer review. This is not approval or activation of the proposed account/profile writers. Details are in the [administration module](modules/administration.md) and [ADR 0004](decisions/0004-administration-security-and-privacy.md). Password length is limited to 72 UTF-8 bytes because BCrypt ignores longer input.
 
 The account role comes from the Java data store. Registration has no role field: `/auth/register` creates customers and `/auth/register/merchant` creates merchants awaiting approval. Privileged roles use an approved provisioning process. Approve merchants before exposing owned merchant operations. Admin permission alone never substitutes for store-specific merchant capability. Customers can read or cancel orders only under their account. JWT bearer access tokens require server verification of the configured algorithm, signature, issuer, audience, expiry and subject UUID. Return the current role in the profile. Proposed initial access expiry is 15 minutes, with sign-in on expiration. Passwords are hashed through Spring Security; verify password length and hashing parameters during ADM-001. Flutter persists only the access token in OS-protected storage, clears it on logout or invalidation and recovers session state from Java. Store and checkout permissions are recalculated in Java.
 
@@ -73,3 +73,9 @@ Schema tests check examples, boundaries, UUID/time formats, closed request prope
 ## Final acceptance boundary
 
 The project lead reported completed team review and authorized Phase 2 completion/merges on 20 December. This accepts the proposal register, compatibility/ownership/migration policy and tested pantry baseline. No formal GitHub review submissions or named reviewer signatures are invented. CORE-005 #47 owns every remaining detailed schema/privacy/rollout/persistence decision before live operation activation, including the still-unspecified pantry replay-retention duration. Legacy draft endpoints are not opened or blanket-approved by phase acceptance.
+
+CORE-005 accepted checkout semantics and provider ownership are defined in [Commerce](contracts/COMMERCE.md). The [implementation handoff](handovers/CORE-005-COORDINATION-PR.md) records the reported approvals, migration sequencing and review gates.
+
+[Ingredient recognition OpenAPI](contracts/recognition.openapi.yaml) specifies accepted D11–D13 public/private byte bounds and confirmation DTOs. Runtime activation belongs to Phase 4.
+
+D15–D17 use opt-in `contractVersion: 2` in the business recommendation operation and the [private reasoning contract](contracts/reasoning-draft.openapi.yaml). Legacy text-only requests keep the legacy outcome shape. V2 carries snapshot versions, reviewed facts, hard/soft evidence and bounded outcomes. A non-recommended outcome carries no purchasable basket. Java independently validates and hands an explicitly confirmed basket to Marketplace when the later provider is activated.

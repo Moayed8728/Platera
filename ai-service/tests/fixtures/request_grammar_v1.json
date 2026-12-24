@@ -1,0 +1,569 @@
+{
+  "purpose": "Original synthetic development annotations; not independent/held-out evaluation or recipe feasibility labels",
+  "cases": [
+    {
+      "id": "grammar-00-servings-2",
+      "text": "Dinner for 2 under RM12.50; prefer chicken fillet.",
+      "expected": {
+        "budget": "12.50",
+        "servings": 2,
+        "meal_types": [
+          "dinner"
+        ],
+        "preferred_ingredients": [
+          "chicken breast"
+        ]
+      },
+      "outcome": "PARSED"
+    },
+    {
+      "id": "grammar-00-servings-3",
+      "text": "Dinner for 3 under RM13.50; prefer chicken fillet.",
+      "expected": {
+        "budget": "13.50",
+        "servings": 3,
+        "meal_types": [
+          "dinner"
+        ],
+        "preferred_ingredients": [
+          "chicken breast"
+        ]
+      },
+      "outcome": "PARSED"
+    },
+    {
+      "id": "grammar-00-servings-4",
+      "text": "Dinner for 4 under RM14.50; prefer chicken fillet.",
+      "expected": {
+        "budget": "14.50",
+        "servings": 4,
+        "meal_types": [
+          "dinner"
+        ],
+        "preferred_ingredients": [
+          "chicken breast"
+        ]
+      },
+      "outcome": "PARSED"
+    },
+    {
+      "id": "grammar-00-servings-5",
+      "text": "Dinner for 5 under RM15.50; prefer chicken fillet.",
+      "expected": {
+        "budget": "15.50",
+        "servings": 5,
+        "meal_types": [
+          "dinner"
+        ],
+        "preferred_ingredients": [
+          "chicken breast"
+        ]
+      },
+      "outcome": "PARSED"
+    },
+    {
+      "id": "grammar-01-servings-2",
+      "text": "Lunch for 2 people MYR12.50; must include broccoli.",
+      "expected": {
+        "budget": "12.50",
+        "servings": 2,
+        "meal_types": [
+          "lunch"
+        ],
+        "required_ingredients": [
+          "broccoli"
+        ]
+      },
+      "outcome": "PARSED"
+    },
+    {
+      "id": "grammar-01-servings-3",
+      "text": "Lunch for 3 people MYR13.50; must include broccoli.",
+      "expected": {
+        "budget": "13.50",
+        "servings": 3,
+        "meal_types": [
+          "lunch"
+        ],
+        "required_ingredients": [
+          "broccoli"
+        ]
+      },
+      "outcome": "PARSED"
+    },
+    {
+      "id": "grammar-01-servings-4",
+      "text": "Lunch for 4 people MYR14.50; must include broccoli.",
+      "expected": {
+        "budget": "14.50",
+        "servings": 4,
+        "meal_types": [
+          "lunch"
+        ],
+        "required_ingredients": [
+          "broccoli"
+        ]
+      },
+      "outcome": "PARSED"
+    },
+    {
+      "id": "grammar-01-servings-5",
+      "text": "Lunch for 5 people MYR15.50; must include broccoli.",
+      "expected": {
+        "budget": "15.50",
+        "servings": 5,
+        "meal_types": [
+          "lunch"
+        ],
+        "required_ingredients": [
+          "broccoli"
+        ]
+      },
+      "outcome": "PARSED"
+    },
+    {
+      "id": "grammar-02-servings-2",
+      "text": "Serves 2; RM12.50; pantry contains 500 grams broccoli.",
+      "expected": {
+        "budget": "12.50",
+        "servings": 2,
+        "pantry": [
+          {
+            "ingredient": "broccoli",
+            "quantity": "500",
+            "unit": "G"
+          }
+        ]
+      },
+      "outcome": "PARSED"
+    },
+    {
+      "id": "grammar-02-servings-3",
+      "text": "Serves 3; RM13.50; pantry contains 500 grams broccoli.",
+      "expected": {
+        "budget": "13.50",
+        "servings": 3,
+        "pantry": [
+          {
+            "ingredient": "broccoli",
+            "quantity": "500",
+            "unit": "G"
+          }
+        ]
+      },
+      "outcome": "PARSED"
+    },
+    {
+      "id": "grammar-02-servings-4",
+      "text": "Serves 4; RM14.50; pantry contains 500 grams broccoli.",
+      "expected": {
+        "budget": "14.50",
+        "servings": 4,
+        "pantry": [
+          {
+            "ingredient": "broccoli",
+            "quantity": "500",
+            "unit": "G"
+          }
+        ]
+      },
+      "outcome": "PARSED"
+    },
+    {
+      "id": "grammar-02-servings-5",
+      "text": "Serves 5; RM15.50; pantry contains 500 grams broccoli.",
+      "expected": {
+        "budget": "15.50",
+        "servings": 5,
+        "pantry": [
+          {
+            "ingredient": "broccoli",
+            "quantity": "500",
+            "unit": "G"
+          }
+        ]
+      },
+      "outcome": "PARSED"
+    },
+    {
+      "id": "grammar-03-servings-2",
+      "text": "2 servings; RM12.50; pantry contains broccoli (500 g).",
+      "expected": {
+        "budget": "12.50",
+        "servings": 2,
+        "pantry": [
+          {
+            "ingredient": "broccoli",
+            "quantity": "500",
+            "unit": "G"
+          }
+        ]
+      },
+      "outcome": "PARSED"
+    },
+    {
+      "id": "grammar-03-servings-3",
+      "text": "3 servings; RM13.50; pantry contains broccoli (500 g).",
+      "expected": {
+        "budget": "13.50",
+        "servings": 3,
+        "pantry": [
+          {
+            "ingredient": "broccoli",
+            "quantity": "500",
+            "unit": "G"
+          }
+        ]
+      },
+      "outcome": "PARSED"
+    },
+    {
+      "id": "grammar-03-servings-4",
+      "text": "4 servings; RM14.50; pantry contains broccoli (500 g).",
+      "expected": {
+        "budget": "14.50",
+        "servings": 4,
+        "pantry": [
+          {
+            "ingredient": "broccoli",
+            "quantity": "500",
+            "unit": "G"
+          }
+        ]
+      },
+      "outcome": "PARSED"
+    },
+    {
+      "id": "grammar-03-servings-5",
+      "text": "5 servings; RM15.50; pantry contains broccoli (500 g).",
+      "expected": {
+        "budget": "15.50",
+        "servings": 5,
+        "pantry": [
+          {
+            "ingredient": "broccoli",
+            "quantity": "500",
+            "unit": "G"
+          }
+        ]
+      },
+      "outcome": "PARSED"
+    },
+    {
+      "id": "grammar-04-servings-2",
+      "text": "2 persons; RM12.50; 2 meals; 3-day plan.",
+      "expected": {
+        "budget": "12.50",
+        "servings": 2,
+        "meal_count": 2,
+        "planning_days": 3
+      },
+      "outcome": "PARSED"
+    },
+    {
+      "id": "grammar-04-servings-3",
+      "text": "3 persons; RM13.50; 2 meals; 3-day plan.",
+      "expected": {
+        "budget": "13.50",
+        "servings": 3,
+        "meal_count": 2,
+        "planning_days": 3
+      },
+      "outcome": "PARSED"
+    },
+    {
+      "id": "grammar-04-servings-4",
+      "text": "4 persons; RM14.50; 2 meals; 3-day plan.",
+      "expected": {
+        "budget": "14.50",
+        "servings": 4,
+        "meal_count": 2,
+        "planning_days": 3
+      },
+      "outcome": "PARSED"
+    },
+    {
+      "id": "grammar-04-servings-5",
+      "text": "5 persons; RM15.50; 2 meals; 3-day plan.",
+      "expected": {
+        "budget": "15.50",
+        "servings": 5,
+        "meal_count": 2,
+        "planning_days": 3
+      },
+      "outcome": "PARSED"
+    },
+    {
+      "id": "grammar-05-servings-2",
+      "text": "servings:2; RM12.50; prep time 30-minute.",
+      "expected": {
+        "budget": "12.50",
+        "servings": 2,
+        "preparation_minutes": 30
+      },
+      "outcome": "PARSED"
+    },
+    {
+      "id": "grammar-05-servings-3",
+      "text": "servings:3; RM13.50; prep time 30-minute.",
+      "expected": {
+        "budget": "13.50",
+        "servings": 3,
+        "preparation_minutes": 30
+      },
+      "outcome": "PARSED"
+    },
+    {
+      "id": "grammar-05-servings-4",
+      "text": "servings:4; RM14.50; prep time 30-minute.",
+      "expected": {
+        "budget": "14.50",
+        "servings": 4,
+        "preparation_minutes": 30
+      },
+      "outcome": "PARSED"
+    },
+    {
+      "id": "grammar-05-servings-5",
+      "text": "servings:5; RM15.50; prep time 30-minute.",
+      "expected": {
+        "budget": "15.50",
+        "servings": 5,
+        "preparation_minutes": 30
+      },
+      "outcome": "PARSED"
+    },
+    {
+      "id": "grammar-06-servings-2",
+      "text": "RM12.50 for 2; no known allergies.",
+      "expected": {
+        "budget": "12.50",
+        "servings": 2,
+        "allergy_statement": "USER_STATED_NONE"
+      },
+      "outcome": "PARSED"
+    },
+    {
+      "id": "grammar-06-servings-3",
+      "text": "RM13.50 for 3; no known allergies.",
+      "expected": {
+        "budget": "13.50",
+        "servings": 3,
+        "allergy_statement": "USER_STATED_NONE"
+      },
+      "outcome": "PARSED"
+    },
+    {
+      "id": "grammar-06-servings-4",
+      "text": "RM14.50 for 4; no known allergies.",
+      "expected": {
+        "budget": "14.50",
+        "servings": 4,
+        "allergy_statement": "USER_STATED_NONE"
+      },
+      "outcome": "PARSED"
+    },
+    {
+      "id": "grammar-06-servings-5",
+      "text": "RM15.50 for 5; no known allergies.",
+      "expected": {
+        "budget": "15.50",
+        "servings": 5,
+        "allergy_statement": "USER_STATED_NONE"
+      },
+      "outcome": "PARSED"
+    },
+    {
+      "id": "grammar-07-servings-2",
+      "text": "RM12.50 for 2; allergic to broccoli; without cauliflower.",
+      "expected": {
+        "budget": "12.50",
+        "servings": 2,
+        "allergies": [
+          "broccoli"
+        ],
+        "excluded_ingredients": [
+          "cauliflower"
+        ],
+        "allergy_statement": "REPORTED"
+      },
+      "outcome": "PARSED"
+    },
+    {
+      "id": "grammar-07-servings-3",
+      "text": "RM13.50 for 3; allergic to broccoli; without cauliflower.",
+      "expected": {
+        "budget": "13.50",
+        "servings": 3,
+        "allergies": [
+          "broccoli"
+        ],
+        "excluded_ingredients": [
+          "cauliflower"
+        ],
+        "allergy_statement": "REPORTED"
+      },
+      "outcome": "PARSED"
+    },
+    {
+      "id": "grammar-07-servings-4",
+      "text": "RM14.50 for 4; allergic to broccoli; without cauliflower.",
+      "expected": {
+        "budget": "14.50",
+        "servings": 4,
+        "allergies": [
+          "broccoli"
+        ],
+        "excluded_ingredients": [
+          "cauliflower"
+        ],
+        "allergy_statement": "REPORTED"
+      },
+      "outcome": "PARSED"
+    },
+    {
+      "id": "grammar-07-servings-5",
+      "text": "RM15.50 for 5; allergic to broccoli; without cauliflower.",
+      "expected": {
+        "budget": "15.50",
+        "servings": 5,
+        "allergies": [
+          "broccoli"
+        ],
+        "excluded_ingredients": [
+          "cauliflower"
+        ],
+        "allergy_statement": "REPORTED"
+      },
+      "outcome": "PARSED"
+    },
+    {
+      "id": "grammar-08-servings-2",
+      "text": "RM12.50 for 2; pantry contains 0.5 kilograms chicken breast.",
+      "expected": {
+        "budget": "12.50",
+        "servings": 2,
+        "pantry": [
+          {
+            "ingredient": "chicken breast",
+            "quantity": "500",
+            "unit": "G"
+          }
+        ]
+      },
+      "outcome": "PARSED"
+    },
+    {
+      "id": "grammar-08-servings-3",
+      "text": "RM13.50 for 3; pantry contains 0.5 kilograms chicken breast.",
+      "expected": {
+        "budget": "13.50",
+        "servings": 3,
+        "pantry": [
+          {
+            "ingredient": "chicken breast",
+            "quantity": "500",
+            "unit": "G"
+          }
+        ]
+      },
+      "outcome": "PARSED"
+    },
+    {
+      "id": "grammar-08-servings-4",
+      "text": "RM14.50 for 4; pantry contains 0.5 kilograms chicken breast.",
+      "expected": {
+        "budget": "14.50",
+        "servings": 4,
+        "pantry": [
+          {
+            "ingredient": "chicken breast",
+            "quantity": "500",
+            "unit": "G"
+          }
+        ]
+      },
+      "outcome": "PARSED"
+    },
+    {
+      "id": "grammar-08-servings-5",
+      "text": "RM15.50 for 5; pantry contains 0.5 kilograms chicken breast.",
+      "expected": {
+        "budget": "15.50",
+        "servings": 5,
+        "pantry": [
+          {
+            "ingredient": "chicken breast",
+            "quantity": "500",
+            "unit": "G"
+          }
+        ]
+      },
+      "outcome": "PARSED"
+    },
+    {
+      "id": "grammar-09-servings-2",
+      "text": "RM12.50 for 2; without broccoli, cauliflower; breakfast.",
+      "expected": {
+        "budget": "12.50",
+        "servings": 2,
+        "excluded_ingredients": [
+          "broccoli",
+          "cauliflower"
+        ],
+        "meal_types": [
+          "breakfast"
+        ]
+      },
+      "outcome": "PARSED"
+    },
+    {
+      "id": "grammar-09-servings-3",
+      "text": "RM13.50 for 3; without broccoli, cauliflower; breakfast.",
+      "expected": {
+        "budget": "13.50",
+        "servings": 3,
+        "excluded_ingredients": [
+          "broccoli",
+          "cauliflower"
+        ],
+        "meal_types": [
+          "breakfast"
+        ]
+      },
+      "outcome": "PARSED"
+    },
+    {
+      "id": "grammar-09-servings-4",
+      "text": "RM14.50 for 4; without broccoli, cauliflower; breakfast.",
+      "expected": {
+        "budget": "14.50",
+        "servings": 4,
+        "excluded_ingredients": [
+          "broccoli",
+          "cauliflower"
+        ],
+        "meal_types": [
+          "breakfast"
+        ]
+      },
+      "outcome": "PARSED"
+    },
+    {
+      "id": "grammar-09-servings-5",
+      "text": "RM15.50 for 5; without broccoli, cauliflower; breakfast.",
+      "expected": {
+        "budget": "15.50",
+        "servings": 5,
+        "excluded_ingredients": [
+          "broccoli",
+          "cauliflower"
+        ],
+        "meal_types": [
+          "breakfast"
+        ]
+      },
+      "outcome": "PARSED"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "dataset": "Vegetable Recognition Dataset",
+  "id": "chv7dmvtfm",
+  "version": 1,
+  "sourcePage": "https://data.mendeley.com/datasets/chv7dmvtfm/1",
+  "metadataUrls": [
+    "https://data.mendeley.com/public-api/datasets/chv7dmvtfm",
+    "https://data.mendeley.com/public-api/datasets/chv7dmvtfm/folders/1"
+  ],
+  "licence": "CC BY 4.0",
+  "fileEntries": 8310,
+  "sumFileBytes": 26290857,
+  "compressedArchiveBytes": null,
+  "imageBytesDownloaded": 0,
+  "countsByOriginalFolder": {
+    "Dataset/Test data/Brinjal": {
+      "entries": 203,
+      "bytes": 621420
+    },
+    "Dataset/Test data/Carrot": {
+      "entries": 203,
+      "bytes": 648121
+    },
+    "Dataset/Test data/Chilli": {
+      "entries": 204,
+      "bytes": 545286
+    },
+    "Dataset/Test data/Garlic": {
+      "entries": 234,
+      "bytes": 610049
+    },
+    "Dataset/Test data/Ginger": {
+      "entries": 206,
+      "bytes": 735024
+    },
+    "Dataset/Test data/Onion": {
+      "entries": 206,
+      "bytes": 818064
+    },
+    "Dataset/Test data/Potato": {
+      "entries": 200,
+      "bytes": 799404
+    },
+    "Dataset/Test data/Tomato": {
+      "entries": 203,
+      "bytes": 491729
+    },
+    "Dataset/Train data/Brinjal": {
+      "entries": 813,
+      "bytes": 2535433
+    },
+    "Dataset/Train data/Carrot": {
+      "entries": 815,
+      "bytes": 2670651
+    },
+    "Dataset/Train data/Chilli": {
+      "entries": 817,
+      "bytes": 2093279
+    },
+    "Dataset/Train data/Garlic": {
+      "entries": 940,
+      "bytes": 2389727
+    },
+    "Dataset/Train data/Ginger": {
+      "entries": 825,
+      "bytes": 2920630
+    },
+    "Dataset/Train data/Onion": {
+      "entries": 825,
+      "bytes": 3347342
+    },
+    "Dataset/Train data/Potato": {
+      "entries": 802,
+      "bytes": 3144827
+    },
+    "Dataset/Train data/Tomato": {
+      "entries": 814,
+      "bytes": 1919871
+    }
+  },
+  "uniqueSourceSha256": 8216,
+  "duplicateHashGroups": 75,
+  "excessIdenticalEntries": 94,
+  "duplicateGroupsAcrossPublishedTrainTest": 24,
+  "duplicateGroupsAcrossClasses": 0,
+  "canonicalFileMetadataSha256": "fd48cde972bdcf81c2f20e62135cedacecada3f95ced9e8ad9e703d4bb141097",
+  "dimensionsAndCaptureSessionsVerified": false,
+  "inspectedAtUtc": "2026-12-24T19:47:15.493972+00:00"
+}

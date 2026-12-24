@@ -1,0 +1,1172 @@
+{
+  "purpose": "Original synthetic development comparison, not independent assessed evaluation",
+  "seed": 20261225,
+  "astarHeuristic": "h=0 (uniform-cost search)",
+  "scope": "Single recipe/store, no dietary restriction; oracle enumerates all stock-bounded package count tuples",
+  "sourceSha256": {
+    "app/search.py": "886e57c03ba4407f1ab64ea616b207d7151bf577b5cbe2db36db3d69e49f0715",
+    "app/knowledge.py": "5bc4c00a40038058f5568af4f33cb7ad605d407ff152c90e7e460d88ba79d2f5"
+  },
+  "cases": [
+    {
+      "id": "synthetic-00",
+      "requiredGrams": 7,
+      "packageGrams": [
+        6,
+        2,
+        6
+      ],
+      "pricesCents": [
+        200,
+        500,
+        200
+      ],
+      "stock": [
+        3,
+        2,
+        3
+      ],
+      "oracleCostCents": 400,
+      "methods": {
+        "exhaustive": {
+          "outcome": "FOUND",
+          "costCents": 400,
+          "expandedStates": 7,
+          "packageStates": 16,
+          "seconds": 0.001282599987462163,
+          "optimal": true,
+          "oracleGapCents": 0
+        },
+        "greedy": {
+          "outcome": "FOUND",
+          "costCents": 400,
+          "expandedStates": 3,
+          "packageStates": 1,
+          "seconds": 0.0004631999181583524,
+          "optimal": false,
+          "oracleGapCents": 0
+        },
+        "astar": {
+          "outcome": "FOUND",
+          "costCents": 400,
+          "expandedStates": 3,
+          "packageStates": 16,
+          "seconds": 0.0006891998928040266,
+          "optimal": true,
+          "oracleGapCents": 0
+        },
+        "branch_and_bound": {
+          "outcome": "FOUND",
+          "costCents": 400,
+          "expandedStates": 7,
+          "packageStates": 16,
+          "seconds": 0.0008017999352887273,
+          "optimal": true,
+          "oracleGapCents": 0
+        }
+      }
+    },
+    {
+      "id": "synthetic-01",
+      "requiredGrams": 5,
+      "packageGrams": [
+        6,
+        4,
+        2
+      ],
+      "pricesCents": [
+        100,
+        700,
+        1000
+      ],
+      "stock": [
+        4,
+        1,
+        2
+      ],
+      "oracleCostCents": 100,
+      "methods": {
+        "exhaustive": {
+          "outcome": "FOUND",
+          "costCents": 100,
+          "expandedStates": 4,
+          "packageStates": 10,
+          "seconds": 0.0005434999475255609,
+          "optimal": true,
+          "oracleGapCents": 0
+        },
+        "greedy": {
+          "outcome": "FOUND",
+          "costCents": 100,
+          "expandedStates": 3,
+          "packageStates": 1,
+          "seconds": 0.0004327999195083976,
+          "optimal": false,
+          "oracleGapCents": 0
+        },
+        "astar": {
+          "outcome": "FOUND",
+          "costCents": 100,
+          "expandedStates": 3,
+          "packageStates": 10,
+          "seconds": 0.0006067999638617039,
+          "optimal": true,
+          "oracleGapCents": 0
+        },
+        "branch_and_bound": {
+          "outcome": "FOUND",
+          "costCents": 100,
+          "expandedStates": 4,
+          "packageStates": 10,
+          "seconds": 0.00079109997022897,
+          "optimal": true,
+          "oracleGapCents": 0
+        }
+      }
+    },
+    {
+      "id": "synthetic-02",
+      "requiredGrams": 4,
+      "packageGrams": [
+        3,
+        4,
+        1
+      ],
+      "pricesCents": [
+        700,
+        400,
+        1000
+      ],
+      "stock": [
+        3,
+        4,
+        2
+      ],
+      "oracleCostCents": 400,
+      "methods": {
+        "exhaustive": {
+          "outcome": "FOUND",
+          "costCents": 400,
+          "expandedStates": 5,
+          "packageStates": 11,
+          "seconds": 0.0006938999285921454,
+          "optimal": true,
+          "oracleGapCents": 0
+        },
+        "greedy": {
+          "outcome": "FOUND",
+          "costCents": 400,
+          "expandedStates": 3,
+          "packageStates": 1,
+          "seconds": 0.0003671000013127923,
+          "optimal": false,
+          "oracleGapCents": 0
+        },
+        "astar": {
+          "outcome": "FOUND",
+          "costCents": 400,
+          "expandedStates": 3,
+          "packageStates": 11,
+          "seconds": 0.0009036000119522214,
+          "optimal": true,
+          "oracleGapCents": 0
+        },
+        "branch_and_bound": {
+          "outcome": "FOUND",
+          "costCents": 400,
+          "expandedStates": 5,
+          "packageStates": 11,
+          "seconds": 0.0012193999718874693,
+          "optimal": true,
+          "oracleGapCents": 0
+        }
+      }
+    },
+    {
+      "id": "synthetic-03",
+      "requiredGrams": 8,
+      "packageGrams": [
+        2,
+        6,
+        2
+      ],
+      "pricesCents": [
+        1000,
+        800,
+        100
+      ],
+      "stock": [
+        3,
+        3,
+        4
+      ],
+      "oracleCostCents": 400,
+      "methods": {
+        "exhaustive": {
+          "outcome": "FOUND",
+          "costCents": 400,
+          "expandedStates": 11,
+          "packageStates": 30,
+          "seconds": 0.0012174999574199319,
+          "optimal": true,
+          "oracleGapCents": 0
+        },
+        "greedy": {
+          "outcome": "FOUND",
+          "costCents": 400,
+          "expandedStates": 3,
+          "packageStates": 1,
+          "seconds": 0.0004862000932916999,
+          "optimal": false,
+          "oracleGapCents": 0
+        },
+        "astar": {
+          "outcome": "FOUND",
+          "costCents": 400,
+          "expandedStates": 3,
+          "packageStates": 30,
+          "seconds": 0.0012509999796748161,
+          "optimal": true,
+          "oracleGapCents": 0
+        },
+        "branch_and_bound": {
+          "outcome": "FOUND",
+          "costCents": 400,
+          "expandedStates": 11,
+          "packageStates": 30,
+          "seconds": 0.002265600021928549,
+          "optimal": true,
+          "oracleGapCents": 0
+        }
+      }
+    },
+    {
+      "id": "synthetic-04",
+      "requiredGrams": 2,
+      "packageGrams": [
+        1,
+        2,
+        3
+      ],
+      "pricesCents": [
+        600,
+        900,
+        500
+      ],
+      "stock": [
+        3,
+        1,
+        2
+      ],
+      "oracleCostCents": 500,
+      "methods": {
+        "exhaustive": {
+          "outcome": "FOUND",
+          "costCents": 500,
+          "expandedStates": 5,
+          "packageStates": 8,
+          "seconds": 0.0006427000043913722,
+          "optimal": true,
+          "oracleGapCents": 0
+        },
+        "greedy": {
+          "outcome": "FOUND",
+          "costCents": 500,
+          "expandedStates": 3,
+          "packageStates": 1,
+          "seconds": 0.000522000016644597,
+          "optimal": false,
+          "oracleGapCents": 0
+        },
+        "astar": {
+          "outcome": "FOUND",
+          "costCents": 500,
+          "expandedStates": 3,
+          "packageStates": 8,
+          "seconds": 0.0006158000323921442,
+          "optimal": true,
+          "oracleGapCents": 0
+        },
+        "branch_and_bound": {
+          "outcome": "FOUND",
+          "costCents": 500,
+          "expandedStates": 5,
+          "packageStates": 8,
+          "seconds": 0.0008835000917315483,
+          "optimal": true,
+          "oracleGapCents": 0
+        }
+      }
+    },
+    {
+      "id": "synthetic-05",
+      "requiredGrams": 6,
+      "packageGrams": [
+        4,
+        2,
+        6
+      ],
+      "pricesCents": [
+        500,
+        300,
+        1000
+      ],
+      "stock": [
+        3,
+        1,
+        3
+      ],
+      "oracleCostCents": 800,
+      "methods": {
+        "exhaustive": {
+          "outcome": "FOUND",
+          "costCents": 800,
+          "expandedStates": 7,
+          "packageStates": 14,
+          "seconds": 0.0012644999660551548,
+          "optimal": true,
+          "oracleGapCents": 0
+        },
+        "greedy": {
+          "outcome": "FOUND",
+          "costCents": 1000,
+          "expandedStates": 3,
+          "packageStates": 1,
+          "seconds": 0.0007050998974591494,
+          "optimal": false,
+          "oracleGapCents": 200
+        },
+        "astar": {
+          "outcome": "FOUND",
+          "costCents": 800,
+          "expandedStates": 3,
+          "packageStates": 14,
+          "seconds": 0.0012101000174880028,
+          "optimal": true,
+          "oracleGapCents": 0
+        },
+        "branch_and_bound": {
+          "outcome": "FOUND",
+          "costCents": 800,
+          "expandedStates": 7,
+          "packageStates": 14,
+          "seconds": 0.0011051999172195792,
+          "optimal": true,
+          "oracleGapCents": 0
+        }
+      }
+    },
+    {
+      "id": "synthetic-06",
+      "requiredGrams": 1,
+      "packageGrams": [
+        3,
+        2,
+        6
+      ],
+      "pricesCents": [
+        800,
+        700,
+        400
+      ],
+      "stock": [
+        3,
+        3,
+        2
+      ],
+      "oracleCostCents": 400,
+      "methods": {
+        "exhaustive": {
+          "outcome": "FOUND",
+          "costCents": 400,
+          "expandedStates": 5,
+          "packageStates": 7,
+          "seconds": 0.0008371999720111489,
+          "optimal": true,
+          "oracleGapCents": 0
+        },
+        "greedy": {
+          "outcome": "FOUND",
+          "costCents": 400,
+          "expandedStates": 3,
+          "packageStates": 1,
+          "seconds": 0.0006244999822229147,
+          "optimal": false,
+          "oracleGapCents": 0
+        },
+        "astar": {
+          "outcome": "FOUND",
+          "costCents": 400,
+          "expandedStates": 3,
+          "packageStates": 7,
+          "seconds": 0.0004512999439612031,
+          "optimal": true,
+          "oracleGapCents": 0
+        },
+        "branch_and_bound": {
+          "outcome": "FOUND",
+          "costCents": 400,
+          "expandedStates": 5,
+          "packageStates": 7,
+          "seconds": 0.0005807999987155199,
+          "optimal": true,
+          "oracleGapCents": 0
+        }
+      }
+    },
+    {
+      "id": "synthetic-07",
+      "requiredGrams": 1,
+      "packageGrams": [
+        4,
+        6,
+        3
+      ],
+      "pricesCents": [
+        500,
+        300,
+        500
+      ],
+      "stock": [
+        1,
+        4,
+        4
+      ],
+      "oracleCostCents": 300,
+      "methods": {
+        "exhaustive": {
+          "outcome": "FOUND",
+          "costCents": 300,
+          "expandedStates": 5,
+          "packageStates": 7,
+          "seconds": 0.0009394000517204404,
+          "optimal": true,
+          "oracleGapCents": 0
+        },
+        "greedy": {
+          "outcome": "FOUND",
+          "costCents": 300,
+          "expandedStates": 3,
+          "packageStates": 1,
+          "seconds": 0.0006396999815478921,
+          "optimal": false,
+          "oracleGapCents": 0
+        },
+        "astar": {
+          "outcome": "FOUND",
+          "costCents": 300,
+          "expandedStates": 3,
+          "packageStates": 7,
+          "seconds": 0.0005591999506577849,
+          "optimal": true,
+          "oracleGapCents": 0
+        },
+        "branch_and_bound": {
+          "outcome": "FOUND",
+          "costCents": 300,
+          "expandedStates": 5,
+          "packageStates": 7,
+          "seconds": 0.0006202999502420425,
+          "optimal": true,
+          "oracleGapCents": 0
+        }
+      }
+    },
+    {
+      "id": "synthetic-08",
+      "requiredGrams": 2,
+      "packageGrams": [
+        4,
+        1,
+        3
+      ],
+      "pricesCents": [
+        300,
+        200,
+        900
+      ],
+      "stock": [
+        2,
+        2,
+        1
+      ],
+      "oracleCostCents": 300,
+      "methods": {
+        "exhaustive": {
+          "outcome": "FOUND",
+          "costCents": 300,
+          "expandedStates": 6,
+          "packageStates": 10,
+          "seconds": 0.0011254999553784728,
+          "optimal": true,
+          "oracleGapCents": 0
+        },
+        "greedy": {
+          "outcome": "FOUND",
+          "costCents": 300,
+          "expandedStates": 3,
+          "packageStates": 1,
+          "seconds": 0.00047279999125748873,
+          "optimal": false,
+          "oracleGapCents": 0
+        },
+        "astar": {
+          "outcome": "FOUND",
+          "costCents": 300,
+          "expandedStates": 3,
+          "packageStates": 10,
+          "seconds": 0.0006957000587135553,
+          "optimal": true,
+          "oracleGapCents": 0
+        },
+        "branch_and_bound": {
+          "outcome": "FOUND",
+          "costCents": 300,
+          "expandedStates": 6,
+          "packageStates": 10,
+          "seconds": 0.0007407000521197915,
+          "optimal": true,
+          "oracleGapCents": 0
+        }
+      }
+    },
+    {
+      "id": "synthetic-09",
+      "requiredGrams": 4,
+      "packageGrams": [
+        6,
+        5,
+        3
+      ],
+      "pricesCents": [
+        800,
+        100,
+        600
+      ],
+      "stock": [
+        1,
+        3,
+        3
+      ],
+      "oracleCostCents": 100,
+      "methods": {
+        "exhaustive": {
+          "outcome": "FOUND",
+          "costCents": 100,
+          "expandedStates": 5,
+          "packageStates": 8,
+          "seconds": 0.0005512000061571598,
+          "optimal": true,
+          "oracleGapCents": 0
+        },
+        "greedy": {
+          "outcome": "FOUND",
+          "costCents": 100,
+          "expandedStates": 3,
+          "packageStates": 1,
+          "seconds": 0.0004235999658703804,
+          "optimal": false,
+          "oracleGapCents": 0
+        },
+        "astar": {
+          "outcome": "FOUND",
+          "costCents": 100,
+          "expandedStates": 3,
+          "packageStates": 8,
+          "seconds": 0.0005207000067457557,
+          "optimal": true,
+          "oracleGapCents": 0
+        },
+        "branch_and_bound": {
+          "outcome": "FOUND",
+          "costCents": 100,
+          "expandedStates": 5,
+          "packageStates": 8,
+          "seconds": 0.0005671000108122826,
+          "optimal": true,
+          "oracleGapCents": 0
+        }
+      }
+    },
+    {
+      "id": "synthetic-10",
+      "requiredGrams": 7,
+      "packageGrams": [
+        5,
+        2,
+        4
+      ],
+      "pricesCents": [
+        400,
+        1000,
+        600
+      ],
+      "stock": [
+        1,
+        4,
+        3
+      ],
+      "oracleCostCents": 1000,
+      "methods": {
+        "exhaustive": {
+          "outcome": "FOUND",
+          "costCents": 1000,
+          "expandedStates": 7,
+          "packageStates": 18,
+          "seconds": 0.0006917000282555819,
+          "optimal": true,
+          "oracleGapCents": 0
+        },
+        "greedy": {
+          "outcome": "FOUND",
+          "costCents": 1000,
+          "expandedStates": 3,
+          "packageStates": 2,
+          "seconds": 0.00039160007145255804,
+          "optimal": false,
+          "oracleGapCents": 0
+        },
+        "astar": {
+          "outcome": "FOUND",
+          "costCents": 1000,
+          "expandedStates": 3,
+          "packageStates": 18,
+          "seconds": 0.0005948999896645546,
+          "optimal": true,
+          "oracleGapCents": 0
+        },
+        "branch_and_bound": {
+          "outcome": "FOUND",
+          "costCents": 1000,
+          "expandedStates": 7,
+          "packageStates": 18,
+          "seconds": 0.0007006999803707004,
+          "optimal": true,
+          "oracleGapCents": 0
+        }
+      }
+    },
+    {
+      "id": "synthetic-11",
+      "requiredGrams": 7,
+      "packageGrams": [
+        2,
+        2,
+        5
+      ],
+      "pricesCents": [
+        700,
+        1000,
+        600
+      ],
+      "stock": [
+        4,
+        4,
+        1
+      ],
+      "oracleCostCents": 1300,
+      "methods": {
+        "exhaustive": {
+          "outcome": "FOUND",
+          "costCents": 1300,
+          "expandedStates": 9,
+          "packageStates": 26,
+          "seconds": 0.0008558001136407256,
+          "optimal": true,
+          "oracleGapCents": 0
+        },
+        "greedy": {
+          "outcome": "FOUND",
+          "costCents": 1300,
+          "expandedStates": 3,
+          "packageStates": 2,
+          "seconds": 0.00046310003381222486,
+          "optimal": false,
+          "oracleGapCents": 0
+        },
+        "astar": {
+          "outcome": "FOUND",
+          "costCents": 1300,
+          "expandedStates": 3,
+          "packageStates": 26,
+          "seconds": 0.0007903000805526972,
+          "optimal": true,
+          "oracleGapCents": 0
+        },
+        "branch_and_bound": {
+          "outcome": "FOUND",
+          "costCents": 1300,
+          "expandedStates": 9,
+          "packageStates": 26,
+          "seconds": 0.0011086000595241785,
+          "optimal": true,
+          "oracleGapCents": 0
+        }
+      }
+    },
+    {
+      "id": "synthetic-12",
+      "requiredGrams": 3,
+      "packageGrams": [
+        4,
+        3,
+        1
+      ],
+      "pricesCents": [
+        300,
+        400,
+        100
+      ],
+      "stock": [
+        3,
+        1,
+        4
+      ],
+      "oracleCostCents": 300,
+      "methods": {
+        "exhaustive": {
+          "outcome": "FOUND",
+          "costCents": 300,
+          "expandedStates": 7,
+          "packageStates": 13,
+          "seconds": 0.0009151999838650227,
+          "optimal": true,
+          "oracleGapCents": 0
+        },
+        "greedy": {
+          "outcome": "FOUND",
+          "costCents": 300,
+          "expandedStates": 3,
+          "packageStates": 1,
+          "seconds": 0.0003608999541029334,
+          "optimal": false,
+          "oracleGapCents": 0
+        },
+        "astar": {
+          "outcome": "FOUND",
+          "costCents": 300,
+          "expandedStates": 3,
+          "packageStates": 13,
+          "seconds": 0.00040250003803521395,
+          "optimal": true,
+          "oracleGapCents": 0
+        },
+        "branch_and_bound": {
+          "outcome": "FOUND",
+          "costCents": 300,
+          "expandedStates": 7,
+          "packageStates": 13,
+          "seconds": 0.0004591000033542514,
+          "optimal": true,
+          "oracleGapCents": 0
+        }
+      }
+    },
+    {
+      "id": "synthetic-13",
+      "requiredGrams": 6,
+      "packageGrams": [
+        6,
+        5,
+        2
+      ],
+      "pricesCents": [
+        800,
+        700,
+        400
+      ],
+      "stock": [
+        1,
+        1,
+        2
+      ],
+      "oracleCostCents": 800,
+      "methods": {
+        "exhaustive": {
+          "outcome": "FOUND",
+          "costCents": 800,
+          "expandedStates": 4,
+          "packageStates": 10,
+          "seconds": 0.0005574000533670187,
+          "optimal": true,
+          "oracleGapCents": 0
+        },
+        "greedy": {
+          "outcome": "FOUND",
+          "costCents": 800,
+          "expandedStates": 3,
+          "packageStates": 1,
+          "seconds": 0.0003651999868452549,
+          "optimal": false,
+          "oracleGapCents": 0
+        },
+        "astar": {
+          "outcome": "FOUND",
+          "costCents": 800,
+          "expandedStates": 3,
+          "packageStates": 10,
+          "seconds": 0.000506900018081069,
+          "optimal": true,
+          "oracleGapCents": 0
+        },
+        "branch_and_bound": {
+          "outcome": "FOUND",
+          "costCents": 800,
+          "expandedStates": 4,
+          "packageStates": 10,
+          "seconds": 0.0005278999451547861,
+          "optimal": true,
+          "oracleGapCents": 0
+        }
+      }
+    },
+    {
+      "id": "synthetic-14",
+      "requiredGrams": 2,
+      "packageGrams": [
+        6,
+        4,
+        4
+      ],
+      "pricesCents": [
+        200,
+        400,
+        500
+      ],
+      "stock": [
+        4,
+        3,
+        3
+      ],
+      "oracleCostCents": 200,
+      "methods": {
+        "exhaustive": {
+          "outcome": "FOUND",
+          "costCents": 200,
+          "expandedStates": 5,
+          "packageStates": 7,
+          "seconds": 0.0005037999944761395,
+          "optimal": true,
+          "oracleGapCents": 0
+        },
+        "greedy": {
+          "outcome": "FOUND",
+          "costCents": 200,
+          "expandedStates": 3,
+          "packageStates": 1,
+          "seconds": 0.0004007000243291259,
+          "optimal": false,
+          "oracleGapCents": 0
+        },
+        "astar": {
+          "outcome": "FOUND",
+          "costCents": 200,
+          "expandedStates": 3,
+          "packageStates": 7,
+          "seconds": 0.0005376000190153718,
+          "optimal": true,
+          "oracleGapCents": 0
+        },
+        "branch_and_bound": {
+          "outcome": "FOUND",
+          "costCents": 200,
+          "expandedStates": 5,
+          "packageStates": 7,
+          "seconds": 0.0005298999603837729,
+          "optimal": true,
+          "oracleGapCents": 0
+        }
+      }
+    },
+    {
+      "id": "synthetic-15",
+      "requiredGrams": 2,
+      "packageGrams": [
+        1,
+        6,
+        3
+      ],
+      "pricesCents": [
+        100,
+        800,
+        700
+      ],
+      "stock": [
+        4,
+        1,
+        2
+      ],
+      "oracleCostCents": 200,
+      "methods": {
+        "exhaustive": {
+          "outcome": "FOUND",
+          "costCents": 200,
+          "expandedStates": 7,
+          "packageStates": 12,
+          "seconds": 0.0005960999988019466,
+          "optimal": true,
+          "oracleGapCents": 0
+        },
+        "greedy": {
+          "outcome": "FOUND",
+          "costCents": 200,
+          "expandedStates": 3,
+          "packageStates": 1,
+          "seconds": 0.0003271999303251505,
+          "optimal": false,
+          "oracleGapCents": 0
+        },
+        "astar": {
+          "outcome": "FOUND",
+          "costCents": 200,
+          "expandedStates": 3,
+          "packageStates": 12,
+          "seconds": 0.0006098999874666333,
+          "optimal": true,
+          "oracleGapCents": 0
+        },
+        "branch_and_bound": {
+          "outcome": "FOUND",
+          "costCents": 200,
+          "expandedStates": 7,
+          "packageStates": 12,
+          "seconds": 0.0006677999626845121,
+          "optimal": true,
+          "oracleGapCents": 0
+        }
+      }
+    },
+    {
+      "id": "synthetic-16",
+      "requiredGrams": 2,
+      "packageGrams": [
+        1,
+        4,
+        6
+      ],
+      "pricesCents": [
+        600,
+        200,
+        300
+      ],
+      "stock": [
+        4,
+        1,
+        2
+      ],
+      "oracleCostCents": 200,
+      "methods": {
+        "exhaustive": {
+          "outcome": "FOUND",
+          "costCents": 200,
+          "expandedStates": 5,
+          "packageStates": 8,
+          "seconds": 0.0005240000318735838,
+          "optimal": true,
+          "oracleGapCents": 0
+        },
+        "greedy": {
+          "outcome": "FOUND",
+          "costCents": 200,
+          "expandedStates": 3,
+          "packageStates": 1,
+          "seconds": 0.00036100007127970457,
+          "optimal": false,
+          "oracleGapCents": 0
+        },
+        "astar": {
+          "outcome": "FOUND",
+          "costCents": 200,
+          "expandedStates": 3,
+          "packageStates": 8,
+          "seconds": 0.00047229998745024204,
+          "optimal": true,
+          "oracleGapCents": 0
+        },
+        "branch_and_bound": {
+          "outcome": "FOUND",
+          "costCents": 200,
+          "expandedStates": 5,
+          "packageStates": 8,
+          "seconds": 0.0023821000941097736,
+          "optimal": true,
+          "oracleGapCents": 0
+        }
+      }
+    },
+    {
+      "id": "synthetic-17",
+      "requiredGrams": 2,
+      "packageGrams": [
+        6,
+        6,
+        4
+      ],
+      "pricesCents": [
+        600,
+        1000,
+        300
+      ],
+      "stock": [
+        4,
+        4,
+        3
+      ],
+      "oracleCostCents": 300,
+      "methods": {
+        "exhaustive": {
+          "outcome": "FOUND",
+          "costCents": 300,
+          "expandedStates": 5,
+          "packageStates": 7,
+          "seconds": 0.0005570000503212214,
+          "optimal": true,
+          "oracleGapCents": 0
+        },
+        "greedy": {
+          "outcome": "FOUND",
+          "costCents": 300,
+          "expandedStates": 3,
+          "packageStates": 1,
+          "seconds": 0.000685199978761375,
+          "optimal": false,
+          "oracleGapCents": 0
+        },
+        "astar": {
+          "outcome": "FOUND",
+          "costCents": 300,
+          "expandedStates": 3,
+          "packageStates": 7,
+          "seconds": 0.000462799915112555,
+          "optimal": true,
+          "oracleGapCents": 0
+        },
+        "branch_and_bound": {
+          "outcome": "FOUND",
+          "costCents": 300,
+          "expandedStates": 5,
+          "packageStates": 7,
+          "seconds": 0.000403700047172606,
+          "optimal": true,
+          "oracleGapCents": 0
+        }
+      }
+    },
+    {
+      "id": "synthetic-18",
+      "requiredGrams": 4,
+      "packageGrams": [
+        5,
+        6,
+        1
+      ],
+      "pricesCents": [
+        100,
+        400,
+        300
+      ],
+      "stock": [
+        4,
+        4,
+        2
+      ],
+      "oracleCostCents": 100,
+      "methods": {
+        "exhaustive": {
+          "outcome": "FOUND",
+          "costCents": 100,
+          "expandedStates": 4,
+          "packageStates": 8,
+          "seconds": 0.0005133999511599541,
+          "optimal": true,
+          "oracleGapCents": 0
+        },
+        "greedy": {
+          "outcome": "FOUND",
+          "costCents": 100,
+          "expandedStates": 3,
+          "packageStates": 1,
+          "seconds": 0.0003656999906525016,
+          "optimal": false,
+          "oracleGapCents": 0
+        },
+        "astar": {
+          "outcome": "FOUND",
+          "costCents": 100,
+          "expandedStates": 3,
+          "packageStates": 8,
+          "seconds": 0.00045930000487715006,
+          "optimal": true,
+          "oracleGapCents": 0
+        },
+        "branch_and_bound": {
+          "outcome": "FOUND",
+          "costCents": 100,
+          "expandedStates": 4,
+          "packageStates": 8,
+          "seconds": 0.0004759000148624182,
+          "optimal": true,
+          "oracleGapCents": 0
+        }
+      }
+    },
+    {
+      "id": "synthetic-19",
+      "requiredGrams": 2,
+      "packageGrams": [
+        5,
+        2,
+        4
+      ],
+      "pricesCents": [
+        700,
+        500,
+        1000
+      ],
+      "stock": [
+        4,
+        2,
+        4
+      ],
+      "oracleCostCents": 500,
+      "methods": {
+        "exhaustive": {
+          "outcome": "FOUND",
+          "costCents": 500,
+          "expandedStates": 5,
+          "packageStates": 7,
+          "seconds": 0.0005009999731555581,
+          "optimal": true,
+          "oracleGapCents": 0
+        },
+        "greedy": {
+          "outcome": "FOUND",
+          "costCents": 700,
+          "expandedStates": 3,
+          "packageStates": 1,
+          "seconds": 0.0003898999420925975,
+          "optimal": false,
+          "oracleGapCents": 200
+        },
+        "astar": {
+          "outcome": "FOUND",
+          "costCents": 500,
+          "expandedStates": 3,
+          "packageStates": 7,
+          "seconds": 0.0005234999116510153,
+          "optimal": true,
+          "oracleGapCents": 0
+        },
+        "branch_and_bound": {
+          "outcome": "FOUND",
+          "costCents": 500,
+          "expandedStates": 5,
+          "packageStates": 7,
+          "seconds": 0.0005031999899074435,
+          "optimal": true,
+          "oracleGapCents": 0
+        }
+      }
+    }
+  ]
+}

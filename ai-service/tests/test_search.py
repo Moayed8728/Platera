@@ -41,7 +41,9 @@ def test_fixture_exact_packages_price_and_balances(method):
 
 def test_budget_and_servings_enforce_whole_packages():
     graph, derived = graph_with_broccoli()
-    assert search_basket(graph, derived, 1349).outcome == "NO_FEASIBLE_BASKET"
+    failed = search_basket(graph, derived, 1349)
+    assert failed.outcome == "NO_FEASIBLE_BASKET"
+    assert failed.budget_shortfall_cents == 1 and not failed.lines and failed.cost_cents is None
     four = graph.derive(derived.recipe, 4)
     result = search_basket(graph, four, 2700)
     assert result.cost_cents == 2700
@@ -72,7 +74,7 @@ def test_greedy_can_be_more_expensive_without_false_optimality():
     source["recipes"][0]["ingredients"] = [dict(source["recipes"][0]["ingredients"][0], quantity="1.000")]
     source["listings"][0].update(packageQuantity="1000.000", discountedPrice="3.00")
     source["listings"].append(dict(source["listings"][0], id="50000000-0000-4000-8000-000000000002",
-                                    packageQuantity="2.000", discountedPrice="1.00"))
+                                    productId="40000000-0000-4000-8000-000000000002",packageQuantity="2.000", discountedPrice="1.00"))
     graph = KnowledgeGraph(Snapshot.model_validate(source))
     derived = graph.derive(next(iter(graph.recipes)), 2)
     assert search_basket(graph, derived, 1000, method="greedy").cost_cents == 300
@@ -138,6 +140,7 @@ def test_small_random_oracle_uses_independent_integer_enumeration():
             prices.append(price)
             stocks.append(stock)
             offers.append(dict(source["listings"][0], id=f"50000000-0000-4000-8000-{index + 1:012d}",
+                               productId=f"40000000-0000-4000-8000-{index + 1:012d}",
                                packageQuantity=str(quantity), discountedPrice=f"{price}.00", availablePackages=stock))
         source["listings"] = offers
         graph = KnowledgeGraph(Snapshot.model_validate(source))

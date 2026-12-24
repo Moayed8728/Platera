@@ -100,10 +100,10 @@ def metrics(rows, scores, threshold):
             "wrongMentions": [row for row in details if not row["correct"]]}
 
 
-def train_model(name, hidden, x_train, y_train, x_val, y_val, out):
-    random.seed(SEED)
-    np.random.seed(SEED)
-    torch.manual_seed(SEED)
+def train_model(name, hidden, x_train, y_train, x_val, y_val, out, *, seed=SEED, weight_decay=None):
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
     torch.use_deterministic_algorithms(True)
     modules = []
     size = FEATURE_COUNT
@@ -112,7 +112,8 @@ def train_model(name, hidden, x_train, y_train, x_val, y_val, out):
         size = width
     modules.append(torch.nn.Linear(size, 1))
     model = torch.nn.Sequential(*modules)
-    optimizer = torch.optim.Adam(model.parameters(), lr=CONFIG["learningRate"], weight_decay=CONFIG["weightDecay"])
+    optimizer = torch.optim.Adam(model.parameters(), lr=CONFIG["learningRate"],
+                                 weight_decay=CONFIG["weightDecay"] if weight_decay is None else weight_decay)
     positive = y_train.sum()
     criterion = torch.nn.BCEWithLogitsLoss(pos_weight=(len(y_train) - positive) / positive)
     best_loss, best_epoch, stale, curve = float("inf"), 0, 0, []

@@ -23,6 +23,7 @@ class Evidence:
 @dataclass(frozen=True)
 class Constraints:
     excluded: frozenset[UUID] = frozenset()
+    required: frozenset[UUID] = frozenset()
     diets: frozenset[str] = frozenset()
     allergies: frozenset[str] = frozenset()
     maximum_minutes: int | None = None
@@ -119,6 +120,12 @@ class KnowledgeGraph:
         self.ingredients = {item.id: item for item in self.snapshot.ingredients}
         self.recipes = {item.id: item for item in self.snapshot.recipes}
         self.offers = {item.id: item for item in self.snapshot.listings}
+        product_facts = {}
+        for offer in self.snapshot.listings:
+            facts = offer.ingredientId, Fraction(offer.packageQuantity), offer.packageUnit
+            if offer.productId in product_facts and product_facts[offer.productId] != facts:
+                raise ValueError("Contradictory authoritative product mapping/package facts")
+            product_facts[offer.productId] = facts
         self.aliases = {name.casefold(): item.id for item in self.snapshot.ingredients for name in (item.name, *item.aliases)}
         products = {item.productId for item in self.snapshot.listings}
         self.safety = {}
@@ -201,8 +208,8 @@ class KnowledgeGraph:
                consents: tuple[SubstitutionConsent, ...] = ()) -> Derivation:
         if recipe_id not in self.recipes or type(servings) is not int or not 1 <= servings <= 100:
             raise ValueError("Unknown recipe or unsupported serving count")
-        if not constraints.excluded <= self.ingredients.keys():
-            raise ValueError("Unknown excluded ingredient")
+        if not (constraints.excluded | constraints.required) <= self.ingredients.keys():
+            raise ValueError("Unknown required/excluded ingredient")
         recipe = self.recipes[recipe_id]
         evidence = [Evidence("K-RECIPE", str(recipe_id), "PASS", recipe.provenance)]
         blocked, unknown = False, False
@@ -243,6 +250,10 @@ class KnowledgeGraph:
                 unknown |= unresolved_option
                 blocked |= not unresolved_option
             requirements.append(DerivedRequirement(amount.ingredientId, tuple(options)))
+        possible = {option.ingredient for requirement in requirements for option in requirement.options}
+        if not constraints.required <= possible:
+            evidence.append(Evidence("K-REQUIRED", str(recipe_id), "BLOCK", "Mandatory ingredient is absent from all validated options"))
+            blocked = True
         outcome = "BLOCKED" if blocked else "NEEDS_CLARIFICATION" if unknown else "KNOWLEDGE_READY"
         return Derivation(recipe_id, servings, outcome, tuple(requirements), tuple(evidence))
 

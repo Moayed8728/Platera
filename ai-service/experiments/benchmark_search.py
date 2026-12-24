@@ -27,6 +27,7 @@ def run():
             prices.append(price * 100)
             stocks.append(stock)
             offers.append(dict(source["listings"][0], id=f"50000000-0000-4000-8000-{item + 1:012d}",
+                               productId=f"40000000-0000-4000-8000-{item + 1:012d}",
                                packageQuantity=str(quantity), discountedPrice=f"{price}.00", availablePackages=stock))
         source["listings"] = offers
         graph = KnowledgeGraph(Snapshot.model_validate(source))

@@ -47,6 +47,8 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
           'INVALID_CREDENTIALS' ||
           'VALIDATION_FAILED' => 'Email or password is incorrect.',
           'ACCOUNT_DISABLED' => 'This account has been disabled.',
+          'TOO_MANY_ATTEMPTS' =>
+            'Too many sign-in attempts. Wait a few minutes and try again.',
           'NETWORK' => 'Can\'t reach PLATERA. Check your connection.',
           _ => 'Something went wrong. Please try again.',
         },

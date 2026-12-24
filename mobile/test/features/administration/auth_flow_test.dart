@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:platera/core/session/session.dart';
+import 'package:platera/features/administration/data/auth_api.dart';
 
 import '../../support/fakes.dart';
 
@@ -68,6 +69,20 @@ void main() {
     expect(find.text('Email or password is incorrect.'), findsOneWidget);
     expect(find.text('Welcome back'), findsOneWidget);
     expect(tokens.token, isNull);
+  });
+
+  testWidgets('a throttled sign-in asks the user to wait', (tester) async {
+    await startApp(tester, api: _ThrottledAuthApi());
+
+    await enter(tester, 'Email', 'omar@example.com');
+    await enter(tester, 'Password', password);
+    await tapButton(tester, 'Sign in');
+
+    expect(
+      find.text('Too many sign-in attempts. Wait a few minutes and try again.'),
+      findsOneWidget,
+    );
+    expect(find.text('Welcome back'), findsOneWidget);
   });
 
   testWidgets('sign-in form checks empty and malformed input locally', (
@@ -233,4 +248,10 @@ void main() {
     expect(find.text('Welcome back'), findsOneWidget);
     expect(tokens.token, isNull);
   });
+}
+
+class _ThrottledAuthApi extends FakeAuthApi {
+  @override
+  Future<SignedIn> signIn(String email, String password) async =>
+      throw const AuthFailure('TOO_MANY_ATTEMPTS');
 }

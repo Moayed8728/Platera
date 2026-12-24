@@ -75,3 +75,5 @@ Schema tests check examples, boundaries, UUID/time formats, closed request prope
 The project lead reported completed team review and authorized Phase 2 completion/merges on 20 December. This accepts the proposal register, compatibility/ownership/migration policy and tested pantry baseline. No formal GitHub review submissions or named reviewer signatures are invented. CORE-005 #47 owns every remaining detailed schema/privacy/rollout/persistence decision before live operation activation, including the still-unspecified pantry replay-retention duration. Legacy draft endpoints are not opened or blanket-approved by phase acceptance.
 
 CORE-005 accepted checkout semantics and provider ownership are defined in [Commerce](contracts/COMMERCE.md). The [implementation handoff](handovers/CORE-005-COORDINATION-PR.md) records the reported approvals, migration sequencing and review gates.
+
+[Ingredient recognition OpenAPI](contracts/recognition.openapi.yaml) specifies accepted D11–D13 public/private byte bounds and confirmation DTOs. Runtime activation belongs to Phase 4.

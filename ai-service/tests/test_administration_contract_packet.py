@@ -68,3 +68,19 @@ def test_checkout_intent_contract_cannot_accept_forged_owner_or_legacy_checkout(
     checkout = SPEC["paths"]["/api/v1/checkout"]["post"]
     assert set(checkout["responses"]) >= {"200", "201", "404", "409", "410", "503"}
     assert checkout["parameters"] == [{"$ref": "#/components/parameters/IdempotencyKey"}]
+
+
+def test_recognition_contract_requires_explicit_quantity_and_excludes_safety_claims():
+    camera = yaml.safe_load((Path(__file__).parents[2] / "docs/contracts/recognition.openapi.yaml").read_text())
+    schema = lambda name: Draft202012Validator({"$ref": f"#/components/schemas/{name}", "components": camera["components"]},
+                                               format_checker=FormatChecker())
+    unknown = {"recognitionId": BASE["id"], "ingredientId": None, "label": None, "outcome": "UNKNOWN",
+               "confidence": .3, "modelVersion": "contract-fixture", "requiresConfirmation": True, "expiresAt": "2026-12-25T00:10:00Z"}
+    schema("Recognition").validate(unknown)
+    for invalid in (unknown | {"ingredientId": BASE["id"]}, unknown | {"allergySafe": True}, unknown | {"quantity": "1"}):
+        with pytest.raises(ValidationError):
+            schema("Recognition").validate(invalid)
+    confirmed = {"ingredientId": BASE["id"], "quantity": "2", "unit": "EACH", "userConfirmed": True}
+    schema("Confirmation").validate(confirmed)
+    with pytest.raises(ValidationError):
+        schema("Confirmation").validate(confirmed | {"quantity": "0.5"})

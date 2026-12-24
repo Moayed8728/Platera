@@ -84,3 +84,17 @@ def test_recognition_contract_requires_explicit_quantity_and_excludes_safety_cla
     schema("Confirmation").validate(confirmed)
     with pytest.raises(ValidationError):
         schema("Confirmation").validate(confirmed | {"quantity": "0.5"})
+
+
+def test_recommendation_versions_distinguish_legacy_and_cannot_expose_incomplete_basket():
+    validate("MealRequest", {"text": "Dinner for two"})
+    validate("MealRequestV2", {"contractVersion": 2, "text": "Dinner for two"})
+    with pytest.raises(ValidationError):
+        validate("MealRequest", {"contractVersion": 2, "text": "Dinner for two"})
+    payload = {"contractVersion": 2, "snapshotId": BASE["id"], "ruleVersion": "test-v2", "outcome": "INCOMPLETE",
+               "parsed": {"allergyStatement": "UNPROVIDED", "observations": []}, "clarifications": [], "results": []}
+    validate("RecommendationsV2", payload)
+    with pytest.raises(ValidationError):
+        validate("RecommendationsV2", payload | {"outcome": "RECOMMENDED"})
+    with pytest.raises(ValidationError):
+        validate("Recommendations", payload)

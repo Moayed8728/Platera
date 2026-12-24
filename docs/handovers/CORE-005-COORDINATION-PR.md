@@ -5,7 +5,7 @@
 **PR description:** Accept the shared checkout and Administration contracts so Marketplace,
 Merchant and Administration can implement their providers against one interface. Reserve V7 and
 conditional V8, define the checkout intent and replay responses, and document the shared transaction,
-ownership and lifecycle rules. Check in the accepted camera wire contract for later activation.
+ownership and lifecycle rules. Check in the accepted camera and versioned recommendation wire contracts for later activation.
 Preserve existing deployed browse and account payloads. Refs #47,
 #34, #35, #39, #40 and #41.
 
@@ -39,14 +39,14 @@ scope, including later-phase policies. Phase 4 implementation is outside this de
 - Require an independent human review and green Backend, Cognitive and OpenAPI, Mobile and Compose integration on the synchronized head. The lead opens/accepts the PR.
 
 Local verification on main baseline `fa458de`: `python -m pytest -q` from `ai-service`
-with the locked runtime environment passed **105 tests**, including existing OpenAPI/basket
+with the locked runtime environment passed **106 tests**, including existing OpenAPI/basket
 and new checkout/profile/status validation cases. `git diff --check` passed. Isolated Compose build,
 Java/Python readiness, PostgreSQL migrations/seed, Python outage/recovery and live browse/OpenAPI,
 identity, authorization and CORS checks passed. New write endpoints are contract-only, so real
 PostgreSQL mutation scenarios and the four final-head PR jobs remain separate acceptance steps.
 
 #47 stays open. Coordination decisions and immediate Phase 3 implementation interfaces are
-accepted. The camera wire is checked in. Later-phase recommendation/plan/feedback wire schemas, remaining persistence
+accepted. Camera and versioned recommendation schemas are checked in. Later-phase plan/feedback wire schemas, remaining persistence
 fixtures, deployed provider-consumer checks and independent final-head CI are still outstanding.
 No SQL or production endpoint is activated by this PR. Revert the contract changes before provider
 activation if needed, or coordinate a compatible rollout after activation.

@@ -77,3 +77,5 @@ The project lead reported completed team review and authorized Phase 2 completio
 CORE-005 accepted checkout semantics and provider ownership are defined in [Commerce](contracts/COMMERCE.md). The [implementation handoff](handovers/CORE-005-COORDINATION-PR.md) records the reported approvals, migration sequencing and review gates.
 
 [Ingredient recognition OpenAPI](contracts/recognition.openapi.yaml) specifies accepted D11–D13 public/private byte bounds and confirmation DTOs. Runtime activation belongs to Phase 4.
+
+D15–D17 use opt-in `contractVersion: 2` in the business recommendation operation and the [private reasoning contract](contracts/reasoning-draft.openapi.yaml). Legacy text-only requests keep the legacy outcome shape. V2 carries snapshot versions, reviewed facts, hard/soft evidence and bounded outcomes. A non-recommended outcome carries no purchasable basket. Java independently validates and hands an explicitly confirmed basket to Marketplace when the later provider is activated.

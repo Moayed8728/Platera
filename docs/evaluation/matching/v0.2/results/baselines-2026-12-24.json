@@ -1,0 +1,3129 @@
+{
+  "protocol": "eval-002-matching-baselines-v1",
+  "dataset": "platera-ingredient-matching",
+  "datasetVersion": "0.2.0",
+  "splitSha256": {
+    "train": "25ccb2109ddefe90802250ce890c7b8ad34f861ee93e3a79bc45d5913c60427f",
+    "validation": "9ea1978b7358ab8b1b82c6719208e0ee9e402e9f703117fb4eb0e23bbb4f6152",
+    "test": "54e7652ca273565118640b270b46a3560de8c7869eeb1118eb3a0137ff30c87b"
+  },
+  "selection": "Thresholds (max validation F1, ties to higher threshold) and hyperparameters chosen on validation only; logistic regression fitted on train only; test scored once with frozen configuration.",
+  "environment": {
+    "python": "3.12.15",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.10.0",
+    "rapidfuzz": "3.14.5",
+    "commit": "235fdd91cc28eb13488b84afed59b6a2e8742c6a",
+    "workingTreeDirty": false
+  },
+  "testScored": true,
+  "methods": {
+    "exact": {
+      "threshold": 1.0,
+      "config": {},
+      "validation": {
+        "pair": {
+          "pairs": 209,
+          "accuracy": 0.8851674641148325,
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "confusion": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 24,
+            "tn": 177
+          }
+        },
+        "mention": {
+          "mentions": 43,
+          "correct": 19,
+          "accuracy": 0.4418604651162791
+        },
+        "breakdown": {
+          "mentionKind=alias": {
+            "pairs": 20,
+            "accuracy": 0.8
+          },
+          "mentionKind=canonical": {
+            "pairs": 40,
+            "accuracy": 1.0
+          },
+          "mentionKind=category-difference": {
+            "pairs": 10,
+            "accuracy": 1.0
+          },
+          "mentionKind=descriptive": {
+            "pairs": 20,
+            "accuracy": 0.8
+          },
+          "mentionKind=flavoured": {
+            "pairs": 10,
+            "accuracy": 1.0
+          },
+          "mentionKind=local": {
+            "pairs": 40,
+            "accuracy": 0.8
+          },
+          "mentionKind=misleading-name": {
+            "pairs": 10,
+            "accuracy": 1.0
+          },
+          "mentionKind=misspelling": {
+            "pairs": 20,
+            "accuracy": 0.8
+          },
+          "mentionKind=out-of-scope": {
+            "pairs": 9,
+            "accuracy": 1.0
+          },
+          "mentionKind=package": {
+            "pairs": 15,
+            "accuracy": 0.8
+          },
+          "mentionKind=plural": {
+            "pairs": 5,
+            "accuracy": 0.8
+          },
+          "mentionKind=unsupported-claim": {
+            "pairs": 10,
+            "accuracy": 1.0
+          },
+          "negativeType=hard": {
+            "pairs": 80,
+            "accuracy": 1.0
+          },
+          "negativeType=misleading": {
+            "pairs": 8,
+            "accuracy": 1.0
+          },
+          "negativeType=ordinary": {
+            "pairs": 80,
+            "accuracy": 1.0
+          },
+          "negativeType=positive": {
+            "pairs": 32,
+            "accuracy": 0.25
+          },
+          "negativeType=unknown": {
+            "pairs": 9,
+            "accuracy": 1.0
+          }
+        },
+        "latencyPerPair": {
+          "p50_us": 2.0,
+          "p95_us": 2.6,
+          "samples": 1045
+        },
+        "failures": {
+          "falsePositives": [],
+          "falseNegatives": [
+            {
+              "mention": "eggs",
+              "candidate": "chicken egg",
+              "score": 0.0
+            },
+            {
+              "mention": "telur",
+              "candidate": "chicken egg",
+              "score": 0.0
+            },
+            {
+              "mention": "Eggs, six pack",
+              "candidate": "chicken egg",
+              "score": 0.0
+            },
+            {
+              "mention": "grade A eggs",
+              "candidate": "chicken egg",
+              "score": 0.0
+            },
+            {
+              "mention": "egss",
+              "candidate": "chicken egg",
+              "score": 0.0
+            },
+            {
+              "mention": "condensed milk",
+              "candidate": "sweetened condensed milk",
+              "score": 0.0
+            },
+            {
+              "mention": "susu pekat manis",
+              "candidate": "sweetened condensed milk",
+              "score": 0.0
+            },
+            {
+              "mention": "condenced milk",
+              "candidate": "sweetened condensed milk",
+              "score": 0.0
+            },
+            {
+              "mention": "telur itik",
+              "candidate": "duck egg",
+              "score": 0.0
+            },
+            {
+              "mention": "duck eggs",
+              "candidate": "duck egg",
+              "score": 0.0
+            },
+            {
+              "mention": "susu cair",
+              "candidate": "evaporated milk",
+              "score": 0.0
+            },
+            {
+              "mention": "evaporated creamer, tin",
+              "candidate": "evaporated milk",
+              "score": 0.0
+            },
+            {
+              "mention": "full cream milk",
+              "candidate": "fresh milk",
+              "score": 0.0
+            },
+            {
+              "mention": "Milk, 1 L",
+              "candidate": "fresh milk",
+              "score": 0.0
+            },
+            {
+              "mention": "fresh mlik",
+              "candidate": "fresh milk",
+              "score": 0.0
+            },
+            {
+              "mention": "daun salad",
+              "candidate": "lettuce",
+              "score": 0.0
+            },
+            {
+              "mention": "iceberg lettuce",
+              "candidate": "lettuce",
+              "score": 0.0
+            },
+            {
+              "mention": "telur masin",
+              "candidate": "salted egg",
+              "score": 0.0
+            },
+            {
+              "mention": "salted duck egg yolk",
+              "candidate": "salted egg",
+              "score": 0.0
+            },
+            {
+              "mention": "bayam",
+              "candidate": "spinach",
+              "score": 0.0
+            },
+            {
+              "mention": "baby spinach leaves",
+              "candidate": "spinach",
+              "score": 0.0
+            },
+            {
+              "mention": "spinnach",
+              "candidate": "spinach",
+              "score": 0.0
+            },
+            {
+              "mention": "kangkung",
+              "candidate": "water spinach",
+              "score": 0.0
+            },
+            {
+              "mention": "morning glory greens",
+              "candidate": "water spinach",
+              "score": 0.0
+            }
+          ],
+          "wrongMentions": [
+            {
+              "mentionId": "chicken-egg#1",
+              "mention": "eggs",
+              "gold": "chicken-egg",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "chicken-egg#2",
+              "mention": "telur",
+              "gold": "chicken-egg",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "chicken-egg#3",
+              "mention": "Eggs, six pack",
+              "gold": "chicken-egg",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "chicken-egg#4",
+              "mention": "grade A eggs",
+              "gold": "chicken-egg",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "chicken-egg#5",
+              "mention": "egss",
+              "gold": "chicken-egg",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "condensed-milk#2",
+              "mention": "condensed milk",
+              "gold": "condensed-milk",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "condensed-milk#3",
+              "mention": "susu pekat manis",
+              "gold": "condensed-milk",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "condensed-milk#4",
+              "mention": "condenced milk",
+              "gold": "condensed-milk",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "duck-egg#2",
+              "mention": "telur itik",
+              "gold": "duck-egg",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "duck-egg#3",
+              "mention": "duck eggs",
+              "gold": "duck-egg",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "evaporated-milk#2",
+              "mention": "susu cair",
+              "gold": "evaporated-milk",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "evaporated-milk#3",
+              "mention": "evaporated creamer, tin",
+              "gold": "evaporated-milk",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "fresh-milk#2",
+              "mention": "full cream milk",
+              "gold": "fresh-milk",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "fresh-milk#3",
+              "mention": "Milk, 1 L",
+              "gold": "fresh-milk",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "fresh-milk#4",
+              "mention": "fresh mlik",
+              "gold": "fresh-milk",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "lettuce#2",
+              "mention": "daun salad",
+              "gold": "lettuce",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "lettuce#3",
+              "mention": "iceberg lettuce",
+              "gold": "lettuce",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "salted-egg#2",
+              "mention": "telur masin",
+              "gold": "salted-egg",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "salted-egg#3",
+              "mention": "salted duck egg yolk",
+              "gold": "salted-egg",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "spinach#2",
+              "mention": "bayam",
+              "gold": "spinach",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "spinach#3",
+              "mention": "baby spinach leaves",
+              "gold": "spinach",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "spinach#4",
+              "mention": "spinnach",
+              "gold": "spinach",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "water-spinach#2",
+              "mention": "kangkung",
+              "gold": "water-spinach",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "water-spinach#3",
+              "mention": "morning glory greens",
+              "gold": "water-spinach",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            }
+          ]
+        }
+      },
+      "test": {
+        "pair": {
+          "pairs": 225,
+          "accuracy": 0.8933333333333333,
+          "precision": 1.0,
+          "recall": 0.29411764705882354,
+          "f1": 0.45454545454545453,
+          "confusion": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 24,
+            "tn": 191
+          }
+        },
+        "mention": {
+          "mentions": 43,
+          "correct": 19,
+          "accuracy": 0.4418604651162791
+        },
+        "breakdown": {
+          "mentionKind=alias": {
+            "pairs": 42,
+            "accuracy": 0.8095238095238095
+          },
+          "mentionKind=canonical": {
+            "pairs": 54,
+            "accuracy": 1.0
+          },
+          "mentionKind=category-difference": {
+            "pairs": 16,
+            "accuracy": 1.0
+          },
+          "mentionKind=flavoured": {
+            "pairs": 5,
+            "accuracy": 1.0
+          },
+          "mentionKind=local": {
+            "pairs": 49,
+            "accuracy": 0.8163265306122449
+          },
+          "mentionKind=misleading-name": {
+            "pairs": 6,
+            "accuracy": 1.0
+          },
+          "mentionKind=misspelling": {
+            "pairs": 22,
+            "accuracy": 0.8181818181818182
+          },
+          "mentionKind=out-of-scope": {
+            "pairs": 9,
+            "accuracy": 1.0
+          },
+          "mentionKind=package": {
+            "pairs": 12,
+            "accuracy": 0.8333333333333334
+          },
+          "mentionKind=spelling-variant": {
+            "pairs": 5,
+            "accuracy": 0.8
+          },
+          "mentionKind=unsupported-claim": {
+            "pairs": 5,
+            "accuracy": 1.0
+          },
+          "negativeType=hard": {
+            "pairs": 96,
+            "accuracy": 1.0
+          },
+          "negativeType=misleading": {
+            "pairs": 6,
+            "accuracy": 1.0
+          },
+          "negativeType=ordinary": {
+            "pairs": 80,
+            "accuracy": 1.0
+          },
+          "negativeType=positive": {
+            "pairs": 34,
+            "accuracy": 0.29411764705882354
+          },
+          "negativeType=unknown": {
+            "pairs": 9,
+            "accuracy": 1.0
+          }
+        },
+        "latencyPerPair": {
+          "p50_us": 2.0,
+          "p95_us": 2.3,
+          "samples": 1125
+        },
+        "failures": {
+          "falsePositives": [],
+          "falseNegatives": [
+            {
+              "mention": "brisket",
+              "candidate": "beef brisket",
+              "score": 0.0
+            },
+            {
+              "mention": "beef briskit",
+              "candidate": "beef brisket",
+              "score": 0.0
+            },
+            {
+              "mention": "daging kisar",
+              "candidate": "minced beef",
+              "score": 0.0
+            },
+            {
+              "mention": "ground beef",
+              "candidate": "minced beef",
+              "score": 0.0
+            },
+            {
+              "mention": "beef mince",
+              "candidate": "minced beef",
+              "score": 0.0
+            },
+            {
+              "mention": "beras perang",
+              "candidate": "brown rice",
+              "score": 0.0
+            },
+            {
+              "mention": "wholegrain rice",
+              "candidate": "brown rice",
+              "score": 0.0
+            },
+            {
+              "mention": "kuey teow",
+              "candidate": "flat rice noodles",
+              "score": 0.0
+            },
+            {
+              "mention": "kway teow",
+              "candidate": "flat rice noodles",
+              "score": 0.0
+            },
+            {
+              "mention": "pulut",
+              "candidate": "glutinous rice",
+              "score": 0.0
+            },
+            {
+              "mention": "sticky rice",
+              "candidate": "glutinous rice",
+              "score": 0.0
+            },
+            {
+              "mention": "glutenous rice",
+              "candidate": "glutinous rice",
+              "score": 0.0
+            },
+            {
+              "mention": "daging kambing",
+              "candidate": "lamb shoulder",
+              "score": 0.0
+            },
+            {
+              "mention": "mutton shoulder",
+              "candidate": "lamb shoulder",
+              "score": 0.0
+            },
+            {
+              "mention": "tepung beras",
+              "candidate": "rice flour",
+              "score": 0.0
+            },
+            {
+              "mention": "rice flour, 500 g",
+              "candidate": "rice flour",
+              "score": 0.0
+            },
+            {
+              "mention": "bihun",
+              "candidate": "rice vermicelli",
+              "score": 0.0
+            },
+            {
+              "mention": "thin rice noodles",
+              "candidate": "rice vermicelli",
+              "score": 0.0
+            },
+            {
+              "mention": "beras",
+              "candidate": "white rice",
+              "score": 0.0
+            },
+            {
+              "mention": "jasmine rice, 5 kg",
+              "candidate": "white rice",
+              "score": 0.0
+            },
+            {
+              "mention": "white rcie",
+              "candidate": "white rice",
+              "score": 0.0
+            },
+            {
+              "mention": "mee kuning",
+              "candidate": "yellow noodles",
+              "score": 0.0
+            },
+            {
+              "mention": "fresh egg noodles",
+              "candidate": "yellow noodles",
+              "score": 0.0
+            },
+            {
+              "mention": "yelow noodles",
+              "candidate": "yellow noodles",
+              "score": 0.0
+            }
+          ],
+          "wrongMentions": [
+            {
+              "mentionId": "beef-brisket#2",
+              "mention": "brisket",
+              "gold": "beef-brisket",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "beef-brisket#3",
+              "mention": "beef briskit",
+              "gold": "beef-brisket",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "beef-mince#2",
+              "mention": "daging kisar",
+              "gold": "beef-mince",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "beef-mince#3",
+              "mention": "ground beef",
+              "gold": "beef-mince",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "beef-mince#4",
+              "mention": "beef mince",
+              "gold": "beef-mince",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "brown-rice#2",
+              "mention": "beras perang",
+              "gold": "brown-rice",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "brown-rice#3",
+              "mention": "wholegrain rice",
+              "gold": "brown-rice",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "flat-rice-noodles#2",
+              "mention": "kuey teow",
+              "gold": "flat-rice-noodles",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "flat-rice-noodles#3",
+              "mention": "kway teow",
+              "gold": "flat-rice-noodles",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "glutinous-rice#2",
+              "mention": "pulut",
+              "gold": "glutinous-rice",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "glutinous-rice#3",
+              "mention": "sticky rice",
+              "gold": "glutinous-rice",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "glutinous-rice#4",
+              "mention": "glutenous rice",
+              "gold": "glutinous-rice",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "lamb-shoulder#2",
+              "mention": "daging kambing",
+              "gold": "lamb-shoulder",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "lamb-shoulder#3",
+              "mention": "mutton shoulder",
+              "gold": "lamb-shoulder",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "rice-flour#2",
+              "mention": "tepung beras",
+              "gold": "rice-flour",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "rice-flour#3",
+              "mention": "rice flour, 500 g",
+              "gold": "rice-flour",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "rice-vermicelli#2",
+              "mention": "bihun",
+              "gold": "rice-vermicelli",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "rice-vermicelli#3",
+              "mention": "thin rice noodles",
+              "gold": "rice-vermicelli",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "white-rice#2",
+              "mention": "beras",
+              "gold": "white-rice",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "white-rice#3",
+              "mention": "jasmine rice, 5 kg",
+              "gold": "white-rice",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "white-rice#4",
+              "mention": "white rcie",
+              "gold": "white-rice",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "yellow-noodles#2",
+              "mention": "mee kuning",
+              "gold": "yellow-noodles",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "yellow-noodles#3",
+              "mention": "fresh egg noodles",
+              "gold": "yellow-noodles",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "yellow-noodles#4",
+              "mention": "yelow noodles",
+              "gold": "yellow-noodles",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            }
+          ]
+        }
+      }
+    },
+    "keyword": {
+      "threshold": 0.66,
+      "config": {},
+      "validation": {
+        "pair": {
+          "pairs": 209,
+          "accuracy": 0.8851674641148325,
+          "precision": 0.75,
+          "recall": 0.375,
+          "f1": 0.5,
+          "confusion": {
+            "tp": 12,
+            "fp": 4,
+            "fn": 20,
+            "tn": 173
+          }
+        },
+        "mention": {
+          "mentions": 43,
+          "correct": 21,
+          "accuracy": 0.4883720930232558
+        },
+        "breakdown": {
+          "mentionKind=alias": {
+            "pairs": 20,
+            "accuracy": 0.85
+          },
+          "mentionKind=canonical": {
+            "pairs": 40,
+            "accuracy": 0.975
+          },
+          "mentionKind=category-difference": {
+            "pairs": 10,
+            "accuracy": 1.0
+          },
+          "mentionKind=descriptive": {
+            "pairs": 20,
+            "accuracy": 0.9
+          },
+          "mentionKind=flavoured": {
+            "pairs": 10,
+            "accuracy": 0.9
+          },
+          "mentionKind=local": {
+            "pairs": 40,
+            "accuracy": 0.8
+          },
+          "mentionKind=misleading-name": {
+            "pairs": 10,
+            "accuracy": 0.9
+          },
+          "mentionKind=misspelling": {
+            "pairs": 20,
+            "accuracy": 0.8
+          },
+          "mentionKind=out-of-scope": {
+            "pairs": 9,
+            "accuracy": 1.0
+          },
+          "mentionKind=package": {
+            "pairs": 15,
+            "accuracy": 0.8
+          },
+          "mentionKind=plural": {
+            "pairs": 5,
+            "accuracy": 0.8
+          },
+          "mentionKind=unsupported-claim": {
+            "pairs": 10,
+            "accuracy": 1.0
+          },
+          "negativeType=hard": {
+            "pairs": 80,
+            "accuracy": 0.975
+          },
+          "negativeType=misleading": {
+            "pairs": 8,
+            "accuracy": 0.75
+          },
+          "negativeType=ordinary": {
+            "pairs": 80,
+            "accuracy": 1.0
+          },
+          "negativeType=positive": {
+            "pairs": 32,
+            "accuracy": 0.375
+          },
+          "negativeType=unknown": {
+            "pairs": 9,
+            "accuracy": 1.0
+          }
+        },
+        "latencyPerPair": {
+          "p50_us": 2.7,
+          "p95_us": 3.3,
+          "samples": 1045
+        },
+        "failures": {
+          "falsePositives": [
+            {
+              "mention": "salted egg potato chips",
+              "candidate": "salted egg",
+              "negativeType": "misleading",
+              "score": 1.0
+            },
+            {
+              "mention": "spinach pasta",
+              "candidate": "spinach",
+              "negativeType": "misleading",
+              "score": 1.0
+            },
+            {
+              "mention": "salted duck egg yolk",
+              "candidate": "duck egg",
+              "negativeType": "hard",
+              "score": 1.0
+            },
+            {
+              "mention": "water spinach",
+              "candidate": "spinach",
+              "negativeType": "hard",
+              "score": 1.0
+            }
+          ],
+          "falseNegatives": [
+            {
+              "mention": "eggs",
+              "candidate": "chicken egg",
+              "score": 0.0
+            },
+            {
+              "mention": "telur",
+              "candidate": "chicken egg",
+              "score": 0.0
+            },
+            {
+              "mention": "Eggs, six pack",
+              "candidate": "chicken egg",
+              "score": 0.0
+            },
+            {
+              "mention": "grade A eggs",
+              "candidate": "chicken egg",
+              "score": 0.0
+            },
+            {
+              "mention": "egss",
+              "candidate": "chicken egg",
+              "score": 0.0
+            },
+            {
+              "mention": "susu pekat manis",
+              "candidate": "sweetened condensed milk",
+              "score": 0.0
+            },
+            {
+              "mention": "condenced milk",
+              "candidate": "sweetened condensed milk",
+              "score": 0.3333
+            },
+            {
+              "mention": "telur itik",
+              "candidate": "duck egg",
+              "score": 0.0
+            },
+            {
+              "mention": "duck eggs",
+              "candidate": "duck egg",
+              "score": 0.5
+            },
+            {
+              "mention": "susu cair",
+              "candidate": "evaporated milk",
+              "score": 0.0
+            },
+            {
+              "mention": "evaporated creamer, tin",
+              "candidate": "evaporated milk",
+              "score": 0.5
+            },
+            {
+              "mention": "full cream milk",
+              "candidate": "fresh milk",
+              "score": 0.5
+            },
+            {
+              "mention": "Milk, 1 L",
+              "candidate": "fresh milk",
+              "score": 0.5
+            },
+            {
+              "mention": "fresh mlik",
+              "candidate": "fresh milk",
+              "score": 0.5
+            },
+            {
+              "mention": "daun salad",
+              "candidate": "lettuce",
+              "score": 0.0
+            },
+            {
+              "mention": "telur masin",
+              "candidate": "salted egg",
+              "score": 0.0
+            },
+            {
+              "mention": "bayam",
+              "candidate": "spinach",
+              "score": 0.0
+            },
+            {
+              "mention": "spinnach",
+              "candidate": "spinach",
+              "score": 0.0
+            },
+            {
+              "mention": "kangkung",
+              "candidate": "water spinach",
+              "score": 0.0
+            },
+            {
+              "mention": "morning glory greens",
+              "candidate": "water spinach",
+              "score": 0.0
+            }
+          ],
+          "wrongMentions": [
+            {
+              "mentionId": "chicken-egg#1",
+              "mention": "eggs",
+              "gold": "chicken-egg",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "chicken-egg#2",
+              "mention": "telur",
+              "gold": "chicken-egg",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "chicken-egg#3",
+              "mention": "Eggs, six pack",
+              "gold": "chicken-egg",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "chicken-egg#4",
+              "mention": "grade A eggs",
+              "gold": "chicken-egg",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "chicken-egg#5",
+              "mention": "egss",
+              "gold": "chicken-egg",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "condensed-milk#3",
+              "mention": "susu pekat manis",
+              "gold": "condensed-milk",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "condensed-milk#4",
+              "mention": "condenced milk",
+              "gold": "condensed-milk",
+              "predicted": null,
+              "score": 0.5,
+              "correct": false
+            },
+            {
+              "mentionId": "duck-egg#2",
+              "mention": "telur itik",
+              "gold": "duck-egg",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "duck-egg#3",
+              "mention": "duck eggs",
+              "gold": "duck-egg",
+              "predicted": null,
+              "score": 0.5,
+              "correct": false
+            },
+            {
+              "mentionId": "eggs~decoy#2",
+              "mention": "salted egg potato chips",
+              "gold": null,
+              "predicted": "salted-egg",
+              "score": 1.0,
+              "correct": false
+            },
+            {
+              "mentionId": "evaporated-milk#2",
+              "mention": "susu cair",
+              "gold": "evaporated-milk",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "evaporated-milk#3",
+              "mention": "evaporated creamer, tin",
+              "gold": "evaporated-milk",
+              "predicted": null,
+              "score": 0.5,
+              "correct": false
+            },
+            {
+              "mentionId": "fresh-milk#2",
+              "mention": "full cream milk",
+              "gold": "fresh-milk",
+              "predicted": null,
+              "score": 0.5,
+              "correct": false
+            },
+            {
+              "mentionId": "fresh-milk#3",
+              "mention": "Milk, 1 L",
+              "gold": "fresh-milk",
+              "predicted": null,
+              "score": 0.5,
+              "correct": false
+            },
+            {
+              "mentionId": "fresh-milk#4",
+              "mention": "fresh mlik",
+              "gold": "fresh-milk",
+              "predicted": null,
+              "score": 0.5,
+              "correct": false
+            },
+            {
+              "mentionId": "leafy-greens~decoy#1",
+              "mention": "spinach pasta",
+              "gold": null,
+              "predicted": "spinach",
+              "score": 1.0,
+              "correct": false
+            },
+            {
+              "mentionId": "lettuce#2",
+              "mention": "daun salad",
+              "gold": "lettuce",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "salted-egg#2",
+              "mention": "telur masin",
+              "gold": "salted-egg",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "spinach#2",
+              "mention": "bayam",
+              "gold": "spinach",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "spinach#4",
+              "mention": "spinnach",
+              "gold": "spinach",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "water-spinach#2",
+              "mention": "kangkung",
+              "gold": "water-spinach",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "water-spinach#3",
+              "mention": "morning glory greens",
+              "gold": "water-spinach",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            }
+          ]
+        }
+      },
+      "test": {
+        "pair": {
+          "pairs": 225,
+          "accuracy": 0.8933333333333333,
+          "precision": 0.9166666666666666,
+          "recall": 0.3235294117647059,
+          "f1": 0.4782608695652174,
+          "confusion": {
+            "tp": 11,
+            "fp": 1,
+            "fn": 23,
+            "tn": 190
+          }
+        },
+        "mention": {
+          "mentions": 43,
+          "correct": 20,
+          "accuracy": 0.46511627906976744
+        },
+        "breakdown": {
+          "mentionKind=alias": {
+            "pairs": 42,
+            "accuracy": 0.7857142857142857
+          },
+          "mentionKind=canonical": {
+            "pairs": 54,
+            "accuracy": 1.0
+          },
+          "mentionKind=category-difference": {
+            "pairs": 16,
+            "accuracy": 1.0
+          },
+          "mentionKind=flavoured": {
+            "pairs": 5,
+            "accuracy": 1.0
+          },
+          "mentionKind=local": {
+            "pairs": 49,
+            "accuracy": 0.8163265306122449
+          },
+          "mentionKind=misleading-name": {
+            "pairs": 6,
+            "accuracy": 1.0
+          },
+          "mentionKind=misspelling": {
+            "pairs": 22,
+            "accuracy": 0.8181818181818182
+          },
+          "mentionKind=out-of-scope": {
+            "pairs": 9,
+            "accuracy": 1.0
+          },
+          "mentionKind=package": {
+            "pairs": 12,
+            "accuracy": 0.9166666666666666
+          },
+          "mentionKind=spelling-variant": {
+            "pairs": 5,
+            "accuracy": 0.8
+          },
+          "mentionKind=unsupported-claim": {
+            "pairs": 5,
+            "accuracy": 1.0
+          },
+          "negativeType=hard": {
+            "pairs": 96,
+            "accuracy": 0.9895833333333334
+          },
+          "negativeType=misleading": {
+            "pairs": 6,
+            "accuracy": 1.0
+          },
+          "negativeType=ordinary": {
+            "pairs": 80,
+            "accuracy": 1.0
+          },
+          "negativeType=positive": {
+            "pairs": 34,
+            "accuracy": 0.3235294117647059
+          },
+          "negativeType=unknown": {
+            "pairs": 9,
+            "accuracy": 1.0
+          }
+        },
+        "latencyPerPair": {
+          "p50_us": 2.7,
+          "p95_us": 3.2,
+          "samples": 1125
+        },
+        "failures": {
+          "falsePositives": [
+            {
+              "mention": "thin rice noodles",
+              "candidate": "flat rice noodles",
+              "negativeType": "hard",
+              "score": 0.6667
+            }
+          ],
+          "falseNegatives": [
+            {
+              "mention": "brisket",
+              "candidate": "beef brisket",
+              "score": 0.5
+            },
+            {
+              "mention": "beef briskit",
+              "candidate": "beef brisket",
+              "score": 0.5
+            },
+            {
+              "mention": "daging kisar",
+              "candidate": "minced beef",
+              "score": 0.0
+            },
+            {
+              "mention": "ground beef",
+              "candidate": "minced beef",
+              "score": 0.5
+            },
+            {
+              "mention": "beef mince",
+              "candidate": "minced beef",
+              "score": 0.5
+            },
+            {
+              "mention": "beras perang",
+              "candidate": "brown rice",
+              "score": 0.0
+            },
+            {
+              "mention": "wholegrain rice",
+              "candidate": "brown rice",
+              "score": 0.5
+            },
+            {
+              "mention": "kuey teow",
+              "candidate": "flat rice noodles",
+              "score": 0.0
+            },
+            {
+              "mention": "kway teow",
+              "candidate": "flat rice noodles",
+              "score": 0.0
+            },
+            {
+              "mention": "pulut",
+              "candidate": "glutinous rice",
+              "score": 0.0
+            },
+            {
+              "mention": "sticky rice",
+              "candidate": "glutinous rice",
+              "score": 0.5
+            },
+            {
+              "mention": "glutenous rice",
+              "candidate": "glutinous rice",
+              "score": 0.5
+            },
+            {
+              "mention": "daging kambing",
+              "candidate": "lamb shoulder",
+              "score": 0.0
+            },
+            {
+              "mention": "mutton shoulder",
+              "candidate": "lamb shoulder",
+              "score": 0.5
+            },
+            {
+              "mention": "tepung beras",
+              "candidate": "rice flour",
+              "score": 0.0
+            },
+            {
+              "mention": "bihun",
+              "candidate": "rice vermicelli",
+              "score": 0.0
+            },
+            {
+              "mention": "thin rice noodles",
+              "candidate": "rice vermicelli",
+              "score": 0.5
+            },
+            {
+              "mention": "beras",
+              "candidate": "white rice",
+              "score": 0.0
+            },
+            {
+              "mention": "jasmine rice, 5 kg",
+              "candidate": "white rice",
+              "score": 0.5
+            },
+            {
+              "mention": "white rcie",
+              "candidate": "white rice",
+              "score": 0.5
+            },
+            {
+              "mention": "mee kuning",
+              "candidate": "yellow noodles",
+              "score": 0.0
+            },
+            {
+              "mention": "fresh egg noodles",
+              "candidate": "yellow noodles",
+              "score": 0.5
+            },
+            {
+              "mention": "yelow noodles",
+              "candidate": "yellow noodles",
+              "score": 0.5
+            }
+          ],
+          "wrongMentions": [
+            {
+              "mentionId": "beef-brisket#2",
+              "mention": "brisket",
+              "gold": "beef-brisket",
+              "predicted": null,
+              "score": 0.5,
+              "correct": false
+            },
+            {
+              "mentionId": "beef-brisket#3",
+              "mention": "beef briskit",
+              "gold": "beef-brisket",
+              "predicted": null,
+              "score": 0.5,
+              "correct": false
+            },
+            {
+              "mentionId": "beef-mince#2",
+              "mention": "daging kisar",
+              "gold": "beef-mince",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "beef-mince#3",
+              "mention": "ground beef",
+              "gold": "beef-mince",
+              "predicted": null,
+              "score": 0.5,
+              "correct": false
+            },
+            {
+              "mentionId": "beef-mince#4",
+              "mention": "beef mince",
+              "gold": "beef-mince",
+              "predicted": null,
+              "score": 0.5,
+              "correct": false
+            },
+            {
+              "mentionId": "brown-rice#2",
+              "mention": "beras perang",
+              "gold": "brown-rice",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "brown-rice#3",
+              "mention": "wholegrain rice",
+              "gold": "brown-rice",
+              "predicted": null,
+              "score": 0.5,
+              "correct": false
+            },
+            {
+              "mentionId": "flat-rice-noodles#2",
+              "mention": "kuey teow",
+              "gold": "flat-rice-noodles",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "flat-rice-noodles#3",
+              "mention": "kway teow",
+              "gold": "flat-rice-noodles",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "glutinous-rice#2",
+              "mention": "pulut",
+              "gold": "glutinous-rice",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "glutinous-rice#3",
+              "mention": "sticky rice",
+              "gold": "glutinous-rice",
+              "predicted": null,
+              "score": 0.5,
+              "correct": false
+            },
+            {
+              "mentionId": "glutinous-rice#4",
+              "mention": "glutenous rice",
+              "gold": "glutinous-rice",
+              "predicted": null,
+              "score": 0.5,
+              "correct": false
+            },
+            {
+              "mentionId": "lamb-shoulder#2",
+              "mention": "daging kambing",
+              "gold": "lamb-shoulder",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "lamb-shoulder#3",
+              "mention": "mutton shoulder",
+              "gold": "lamb-shoulder",
+              "predicted": null,
+              "score": 0.5,
+              "correct": false
+            },
+            {
+              "mentionId": "rice-flour#2",
+              "mention": "tepung beras",
+              "gold": "rice-flour",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "rice-vermicelli#2",
+              "mention": "bihun",
+              "gold": "rice-vermicelli",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "rice-vermicelli#3",
+              "mention": "thin rice noodles",
+              "gold": "rice-vermicelli",
+              "predicted": "flat-rice-noodles",
+              "score": 0.6667,
+              "correct": false
+            },
+            {
+              "mentionId": "white-rice#2",
+              "mention": "beras",
+              "gold": "white-rice",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "white-rice#3",
+              "mention": "jasmine rice, 5 kg",
+              "gold": "white-rice",
+              "predicted": null,
+              "score": 0.5,
+              "correct": false
+            },
+            {
+              "mentionId": "white-rice#4",
+              "mention": "white rcie",
+              "gold": "white-rice",
+              "predicted": null,
+              "score": 0.5,
+              "correct": false
+            },
+            {
+              "mentionId": "yellow-noodles#2",
+              "mention": "mee kuning",
+              "gold": "yellow-noodles",
+              "predicted": null,
+              "score": 0.0,
+              "correct": false
+            },
+            {
+              "mentionId": "yellow-noodles#3",
+              "mention": "fresh egg noodles",
+              "gold": "yellow-noodles",
+              "predicted": null,
+              "score": 0.5,
+              "correct": false
+            },
+            {
+              "mentionId": "yellow-noodles#4",
+              "mention": "yelow noodles",
+              "gold": "yellow-noodles",
+              "predicted": null,
+              "score": 0.5,
+              "correct": false
+            }
+          ]
+        }
+      }
+    },
+    "rapidfuzz": {
+      "threshold": 0.63,
+      "config": {
+        "scorer": "ratio",
+        "searched": [
+          "ratio",
+          "partial_ratio",
+          "token_sort_ratio",
+          "token_set_ratio",
+          "WRatio"
+        ]
+      },
+      "validation": {
+        "pair": {
+          "pairs": 209,
+          "accuracy": 0.9043062200956937,
+          "precision": 0.7727272727272727,
+          "recall": 0.53125,
+          "f1": 0.6296296296296297,
+          "confusion": {
+            "tp": 17,
+            "fp": 5,
+            "fn": 15,
+            "tn": 172
+          }
+        },
+        "mention": {
+          "mentions": 43,
+          "correct": 27,
+          "accuracy": 0.627906976744186
+        },
+        "breakdown": {
+          "mentionKind=alias": {
+            "pairs": 20,
+            "accuracy": 0.9
+          },
+          "mentionKind=canonical": {
+            "pairs": 40,
+            "accuracy": 0.925
+          },
+          "mentionKind=category-difference": {
+            "pairs": 10,
+            "accuracy": 1.0
+          },
+          "mentionKind=descriptive": {
+            "pairs": 20,
+            "accuracy": 0.9
+          },
+          "mentionKind=flavoured": {
+            "pairs": 10,
+            "accuracy": 1.0
+          },
+          "mentionKind=local": {
+            "pairs": 40,
+            "accuracy": 0.8
+          },
+          "mentionKind=misleading-name": {
+            "pairs": 10,
+            "accuracy": 0.9
+          },
+          "mentionKind=misspelling": {
+            "pairs": 20,
+            "accuracy": 0.9
+          },
+          "mentionKind=out-of-scope": {
+            "pairs": 9,
+            "accuracy": 1.0
+          },
+          "mentionKind=package": {
+            "pairs": 15,
+            "accuracy": 0.8666666666666667
+          },
+          "mentionKind=plural": {
+            "pairs": 5,
+            "accuracy": 1.0
+          },
+          "mentionKind=unsupported-claim": {
+            "pairs": 10,
+            "accuracy": 1.0
+          },
+          "negativeType=hard": {
+            "pairs": 80,
+            "accuracy": 0.95
+          },
+          "negativeType=misleading": {
+            "pairs": 8,
+            "accuracy": 0.875
+          },
+          "negativeType=ordinary": {
+            "pairs": 80,
+            "accuracy": 1.0
+          },
+          "negativeType=positive": {
+            "pairs": 32,
+            "accuracy": 0.53125
+          },
+          "negativeType=unknown": {
+            "pairs": 9,
+            "accuracy": 1.0
+          }
+        },
+        "latencyPerPair": {
+          "p50_us": 2.7,
+          "p95_us": 3.2,
+          "samples": 1045
+        },
+        "failures": {
+          "falsePositives": [
+            {
+              "mention": "duck egg",
+              "candidate": "chicken egg",
+              "negativeType": "hard",
+              "score": 0.6316
+            },
+            {
+              "mention": "spinach pasta",
+              "candidate": "spinach",
+              "negativeType": "misleading",
+              "score": 0.7
+            },
+            {
+              "mention": "spinach",
+              "candidate": "water spinach",
+              "negativeType": "hard",
+              "score": 0.7
+            },
+            {
+              "mention": "spinnach",
+              "candidate": "water spinach",
+              "negativeType": "hard",
+              "score": 0.6667
+            },
+            {
+              "mention": "water spinach",
+              "candidate": "spinach",
+              "negativeType": "hard",
+              "score": 0.7
+            }
+          ],
+          "falseNegatives": [
+            {
+              "mention": "eggs",
+              "candidate": "chicken egg",
+              "score": 0.4
+            },
+            {
+              "mention": "telur",
+              "candidate": "chicken egg",
+              "score": 0.125
+            },
+            {
+              "mention": "Eggs, six pack",
+              "candidate": "chicken egg",
+              "score": 0.25
+            },
+            {
+              "mention": "grade A eggs",
+              "candidate": "chicken egg",
+              "score": 0.4348
+            },
+            {
+              "mention": "egss",
+              "candidate": "chicken egg",
+              "score": 0.2667
+            },
+            {
+              "mention": "susu pekat manis",
+              "candidate": "sweetened condensed milk",
+              "score": 0.3
+            },
+            {
+              "mention": "telur itik",
+              "candidate": "duck egg",
+              "score": 0.2222
+            },
+            {
+              "mention": "susu cair",
+              "candidate": "evaporated milk",
+              "score": 0.1667
+            },
+            {
+              "mention": "Milk, 1 L",
+              "candidate": "fresh milk",
+              "score": 0.4444
+            },
+            {
+              "mention": "daun salad",
+              "candidate": "lettuce",
+              "score": 0.1176
+            },
+            {
+              "mention": "telur masin",
+              "candidate": "salted egg",
+              "score": 0.2857
+            },
+            {
+              "mention": "bayam",
+              "candidate": "spinach",
+              "score": 0.1667
+            },
+            {
+              "mention": "baby spinach leaves",
+              "candidate": "spinach",
+              "score": 0.5385
+            },
+            {
+              "mention": "kangkung",
+              "candidate": "water spinach",
+              "score": 0.1905
+            },
+            {
+              "mention": "morning glory greens",
+              "candidate": "water spinach",
+              "score": 0.1818
+            }
+          ],
+          "wrongMentions": [
+            {
+              "mentionId": "chicken-egg#1",
+              "mention": "eggs",
+              "gold": "chicken-egg",
+              "predicted": null,
+              "score": 0.5,
+              "correct": false
+            },
+            {
+              "mentionId": "chicken-egg#2",
+              "mention": "telur",
+              "gold": "chicken-egg",
+              "predicted": null,
+              "score": 0.3,
+              "correct": false
+            },
+            {
+              "mentionId": "chicken-egg#3",
+              "mention": "Eggs, six pack",
+              "gold": "chicken-egg",
+              "predicted": null,
+              "score": 0.2857,
+              "correct": false
+            },
+            {
+              "mentionId": "chicken-egg#4",
+              "mention": "grade A eggs",
+              "gold": "chicken-egg",
+              "predicted": null,
+              "score": 0.5455,
+              "correct": false
+            },
+            {
+              "mentionId": "chicken-egg#5",
+              "mention": "egss",
+              "gold": "chicken-egg",
+              "predicted": null,
+              "score": 0.3333,
+              "correct": false
+            },
+            {
+              "mentionId": "condensed-milk#3",
+              "mention": "susu pekat manis",
+              "gold": "condensed-milk",
+              "predicted": null,
+              "score": 0.3871,
+              "correct": false
+            },
+            {
+              "mentionId": "duck-egg#2",
+              "mention": "telur itik",
+              "gold": "duck-egg",
+              "predicted": null,
+              "score": 0.4,
+              "correct": false
+            },
+            {
+              "mentionId": "evaporated-milk#2",
+              "mention": "susu cair",
+              "gold": "evaporated-milk",
+              "predicted": null,
+              "score": 0.3158,
+              "correct": false
+            },
+            {
+              "mentionId": "fresh-milk#3",
+              "mention": "Milk, 1 L",
+              "gold": "fresh-milk",
+              "predicted": null,
+              "score": 0.4444,
+              "correct": false
+            },
+            {
+              "mentionId": "leafy-greens~decoy#1",
+              "mention": "spinach pasta",
+              "gold": null,
+              "predicted": "spinach",
+              "score": 0.7,
+              "correct": false
+            },
+            {
+              "mentionId": "lettuce#2",
+              "mention": "daun salad",
+              "gold": "lettuce",
+              "predicted": null,
+              "score": 0.3478,
+              "correct": false
+            },
+            {
+              "mentionId": "salted-egg#2",
+              "mention": "telur masin",
+              "gold": "salted-egg",
+              "predicted": null,
+              "score": 0.3846,
+              "correct": false
+            },
+            {
+              "mentionId": "spinach#2",
+              "mention": "bayam",
+              "gold": "spinach",
+              "predicted": null,
+              "score": 0.2222,
+              "correct": false
+            },
+            {
+              "mentionId": "spinach#3",
+              "mention": "baby spinach leaves",
+              "gold": "spinach",
+              "predicted": null,
+              "score": 0.5625,
+              "correct": false
+            },
+            {
+              "mentionId": "water-spinach#2",
+              "mention": "kangkung",
+              "gold": "water-spinach",
+              "predicted": null,
+              "score": 0.375,
+              "correct": false
+            },
+            {
+              "mentionId": "water-spinach#3",
+              "mention": "morning glory greens",
+              "gold": "water-spinach",
+              "predicted": null,
+              "score": 0.2222,
+              "correct": false
+            }
+          ]
+        }
+      },
+      "test": {
+        "pair": {
+          "pairs": 225,
+          "accuracy": 0.8977777777777778,
+          "precision": 0.72,
+          "recall": 0.5294117647058824,
+          "f1": 0.6101694915254237,
+          "confusion": {
+            "tp": 18,
+            "fp": 7,
+            "fn": 16,
+            "tn": 184
+          }
+        },
+        "mention": {
+          "mentions": 43,
+          "correct": 25,
+          "accuracy": 0.5813953488372093
+        },
+        "breakdown": {
+          "mentionKind=alias": {
+            "pairs": 42,
+            "accuracy": 0.7857142857142857
+          },
+          "mentionKind=canonical": {
+            "pairs": 54,
+            "accuracy": 1.0
+          },
+          "mentionKind=category-difference": {
+            "pairs": 16,
+            "accuracy": 0.8125
+          },
+          "mentionKind=flavoured": {
+            "pairs": 5,
+            "accuracy": 1.0
+          },
+          "mentionKind=local": {
+            "pairs": 49,
+            "accuracy": 0.8163265306122449
+          },
+          "mentionKind=misleading-name": {
+            "pairs": 6,
+            "accuracy": 1.0
+          },
+          "mentionKind=misspelling": {
+            "pairs": 22,
+            "accuracy": 1.0
+          },
+          "mentionKind=out-of-scope": {
+            "pairs": 9,
+            "accuracy": 1.0
+          },
+          "mentionKind=package": {
+            "pairs": 12,
+            "accuracy": 0.9166666666666666
+          },
+          "mentionKind=spelling-variant": {
+            "pairs": 5,
+            "accuracy": 0.8
+          },
+          "mentionKind=unsupported-claim": {
+            "pairs": 5,
+            "accuracy": 1.0
+          },
+          "negativeType=hard": {
+            "pairs": 96,
+            "accuracy": 0.9375
+          },
+          "negativeType=misleading": {
+            "pairs": 6,
+            "accuracy": 0.8333333333333334
+          },
+          "negativeType=ordinary": {
+            "pairs": 80,
+            "accuracy": 1.0
+          },
+          "negativeType=positive": {
+            "pairs": 34,
+            "accuracy": 0.5294117647058824
+          },
+          "negativeType=unknown": {
+            "pairs": 9,
+            "accuracy": 1.0
+          }
+        },
+        "latencyPerPair": {
+          "p50_us": 2.7,
+          "p95_us": 3.0,
+          "samples": 1125
+        },
+        "failures": {
+          "falsePositives": [
+            {
+              "mention": "beef mince",
+              "candidate": "beef brisket",
+              "negativeType": "hard",
+              "score": 0.6364
+            },
+            {
+              "mention": "wholegrain rice",
+              "candidate": "white rice",
+              "negativeType": "hard",
+              "score": 0.64
+            },
+            {
+              "mention": "glass noodles",
+              "candidate": "flat rice noodles",
+              "negativeType": "hard",
+              "score": 0.6667
+            },
+            {
+              "mention": "glass noodles",
+              "candidate": "yellow noodles",
+              "negativeType": "hard",
+              "score": 0.6667
+            },
+            {
+              "mention": "beef jerky",
+              "candidate": "beef brisket",
+              "negativeType": "misleading",
+              "score": 0.6364
+            },
+            {
+              "mention": "thin rice noodles",
+              "candidate": "flat rice noodles",
+              "negativeType": "hard",
+              "score": 0.8235
+            },
+            {
+              "mention": "fresh egg noodles",
+              "candidate": "flat rice noodles",
+              "negativeType": "hard",
+              "score": 0.6471
+            }
+          ],
+          "falseNegatives": [
+            {
+              "mention": "daging kisar",
+              "candidate": "minced beef",
+              "score": 0.2609
+            },
+            {
+              "mention": "beef mince",
+              "candidate": "minced beef",
+              "score": 0.4762
+            },
+            {
+              "mention": "beras perang",
+              "candidate": "brown rice",
+              "score": 0.3636
+            },
+            {
+              "mention": "wholegrain rice",
+              "candidate": "brown rice",
+              "score": 0.56
+            },
+            {
+              "mention": "kuey teow",
+              "candidate": "flat rice noodles",
+              "score": 0.2308
+            },
+            {
+              "mention": "kway teow",
+              "candidate": "flat rice noodles",
+              "score": 0.3077
+            },
+            {
+              "mention": "pulut",
+              "candidate": "glutinous rice",
+              "score": 0.3158
+            },
+            {
+              "mention": "sticky rice",
+              "candidate": "glutinous rice",
+              "score": 0.56
+            },
+            {
+              "mention": "daging kambing",
+              "candidate": "lamb shoulder",
+              "score": 0.2222
+            },
+            {
+              "mention": "tepung beras",
+              "candidate": "rice flour",
+              "score": 0.2727
+            },
+            {
+              "mention": "bihun",
+              "candidate": "rice vermicelli",
+              "score": 0.1
+            },
+            {
+              "mention": "thin rice noodles",
+              "candidate": "rice vermicelli",
+              "score": 0.4375
+            },
+            {
+              "mention": "beras",
+              "candidate": "white rice",
+              "score": 0.2667
+            },
+            {
+              "mention": "jasmine rice, 5 kg",
+              "candidate": "white rice",
+              "score": 0.5185
+            },
+            {
+              "mention": "mee kuning",
+              "candidate": "yellow noodles",
+              "score": 0.25
+            },
+            {
+              "mention": "fresh egg noodles",
+              "candidate": "yellow noodles",
+              "score": 0.5806
+            }
+          ],
+          "wrongMentions": [
+            {
+              "mentionId": "beef-mince#2",
+              "mention": "daging kisar",
+              "gold": "beef-mince",
+              "predicted": null,
+              "score": 0.32,
+              "correct": false
+            },
+            {
+              "mentionId": "beef-mince#4",
+              "mention": "beef mince",
+              "gold": "beef-mince",
+              "predicted": "beef-brisket",
+              "score": 0.6364,
+              "correct": false
+            },
+            {
+              "mentionId": "brown-rice#2",
+              "mention": "beras perang",
+              "gold": "brown-rice",
+              "predicted": null,
+              "score": 0.3636,
+              "correct": false
+            },
+            {
+              "mentionId": "brown-rice#3",
+              "mention": "wholegrain rice",
+              "gold": "brown-rice",
+              "predicted": "white-rice",
+              "score": 0.64,
+              "correct": false
+            },
+            {
+              "mentionId": "flat-rice-noodles#2",
+              "mention": "kuey teow",
+              "gold": "flat-rice-noodles",
+              "predicted": null,
+              "score": 0.3478,
+              "correct": false
+            },
+            {
+              "mentionId": "flat-rice-noodles#3",
+              "mention": "kway teow",
+              "gold": "flat-rice-noodles",
+              "predicted": null,
+              "score": 0.3478,
+              "correct": false
+            },
+            {
+              "mentionId": "glutinous-rice#2",
+              "mention": "pulut",
+              "gold": "glutinous-rice",
+              "predicted": null,
+              "score": 0.3158,
+              "correct": false
+            },
+            {
+              "mentionId": "glutinous-rice#3",
+              "mention": "sticky rice",
+              "gold": "glutinous-rice",
+              "predicted": null,
+              "score": 0.5714,
+              "correct": false
+            },
+            {
+              "mentionId": "lamb-shoulder#2",
+              "mention": "daging kambing",
+              "gold": "lamb-shoulder",
+              "predicted": null,
+              "score": 0.32,
+              "correct": false
+            },
+            {
+              "mentionId": "noodles~decoy#2",
+              "mention": "glass noodles",
+              "gold": null,
+              "predicted": "flat-rice-noodles",
+              "score": 0.6667,
+              "correct": false
+            },
+            {
+              "mentionId": "red-meat~decoy#1",
+              "mention": "beef jerky",
+              "gold": null,
+              "predicted": "beef-brisket",
+              "score": 0.6364,
+              "correct": false
+            },
+            {
+              "mentionId": "rice-flour#2",
+              "mention": "tepung beras",
+              "gold": "rice-flour",
+              "predicted": null,
+              "score": 0.3636,
+              "correct": false
+            },
+            {
+              "mentionId": "rice-vermicelli#2",
+              "mention": "bihun",
+              "gold": "rice-vermicelli",
+              "predicted": null,
+              "score": 0.2667,
+              "correct": false
+            },
+            {
+              "mentionId": "rice-vermicelli#3",
+              "mention": "thin rice noodles",
+              "gold": "rice-vermicelli",
+              "predicted": "flat-rice-noodles",
+              "score": 0.8235,
+              "correct": false
+            },
+            {
+              "mentionId": "white-rice#2",
+              "mention": "beras",
+              "gold": "white-rice",
+              "predicted": null,
+              "score": 0.4706,
+              "correct": false
+            },
+            {
+              "mentionId": "white-rice#3",
+              "mention": "jasmine rice, 5 kg",
+              "gold": "white-rice",
+              "predicted": null,
+              "score": 0.5185,
+              "correct": false
+            },
+            {
+              "mentionId": "yellow-noodles#2",
+              "mention": "mee kuning",
+              "gold": "yellow-noodles",
+              "predicted": null,
+              "score": 0.3636,
+              "correct": false
+            },
+            {
+              "mentionId": "yellow-noodles#3",
+              "mention": "fresh egg noodles",
+              "gold": "yellow-noodles",
+              "predicted": "flat-rice-noodles",
+              "score": 0.6471,
+              "correct": false
+            }
+          ]
+        }
+      }
+    },
+    "logistic_regression": {
+      "threshold": 0.59,
+      "config": {
+        "alpha": 10.0,
+        "searched_alpha": [
+          100.0,
+          10.0,
+          1.0,
+          0.1,
+          0.01
+        ],
+        "class_weight": "balanced",
+        "solver": "lbfgs",
+        "max_iter": 5000,
+        "random_state": 20261224,
+        "features": "11 relational + 512 hashed extra-token",
+        "fitted_on": "train only"
+      },
+      "validation": {
+        "pair": {
+          "pairs": 209,
+          "accuracy": 0.8995215311004785,
+          "precision": 0.72,
+          "recall": 0.5625,
+          "f1": 0.631578947368421,
+          "confusion": {
+            "tp": 18,
+            "fp": 7,
+            "fn": 14,
+            "tn": 170
+          }
+        },
+        "mention": {
+          "mentions": 43,
+          "correct": 27,
+          "accuracy": 0.627906976744186
+        },
+        "breakdown": {
+          "mentionKind=alias": {
+            "pairs": 20,
+            "accuracy": 0.9
+          },
+          "mentionKind=canonical": {
+            "pairs": 40,
+            "accuracy": 0.925
+          },
+          "mentionKind=category-difference": {
+            "pairs": 10,
+            "accuracy": 1.0
+          },
+          "mentionKind=descriptive": {
+            "pairs": 20,
+            "accuracy": 0.9
+          },
+          "mentionKind=flavoured": {
+            "pairs": 10,
+            "accuracy": 0.9
+          },
+          "mentionKind=local": {
+            "pairs": 40,
+            "accuracy": 0.8
+          },
+          "mentionKind=misleading-name": {
+            "pairs": 10,
+            "accuracy": 0.8
+          },
+          "mentionKind=misspelling": {
+            "pairs": 20,
+            "accuracy": 0.95
+          },
+          "mentionKind=out-of-scope": {
+            "pairs": 9,
+            "accuracy": 1.0
+          },
+          "mentionKind=package": {
+            "pairs": 15,
+            "accuracy": 0.8666666666666667
+          },
+          "mentionKind=plural": {
+            "pairs": 5,
+            "accuracy": 1.0
+          },
+          "mentionKind=unsupported-claim": {
+            "pairs": 10,
+            "accuracy": 1.0
+          },
+          "negativeType=hard": {
+            "pairs": 80,
+            "accuracy": 0.9375
+          },
+          "negativeType=misleading": {
+            "pairs": 8,
+            "accuracy": 0.75
+          },
+          "negativeType=ordinary": {
+            "pairs": 80,
+            "accuracy": 1.0
+          },
+          "negativeType=positive": {
+            "pairs": 32,
+            "accuracy": 0.5625
+          },
+          "negativeType=unknown": {
+            "pairs": 9,
+            "accuracy": 1.0
+          }
+        },
+        "latencyPerPair": {
+          "p50_us": 160.3,
+          "p95_us": 286.2,
+          "samples": 1045
+        },
+        "failures": {
+          "falsePositives": [
+            {
+              "mention": "duck egg",
+              "candidate": "chicken egg",
+              "negativeType": "hard",
+              "score": 0.6172
+            },
+            {
+              "mention": "salted egg potato chips",
+              "candidate": "salted egg",
+              "negativeType": "misleading",
+              "score": 0.6698
+            },
+            {
+              "mention": "spinach pasta",
+              "candidate": "spinach",
+              "negativeType": "misleading",
+              "score": 0.7776
+            },
+            {
+              "mention": "spinach pasta",
+              "candidate": "water spinach",
+              "negativeType": "hard",
+              "score": 0.6163
+            },
+            {
+              "mention": "salted duck egg yolk",
+              "candidate": "duck egg",
+              "negativeType": "hard",
+              "score": 0.7308
+            },
+            {
+              "mention": "spinach",
+              "candidate": "water spinach",
+              "negativeType": "hard",
+              "score": 0.76
+            },
+            {
+              "mention": "water spinach",
+              "candidate": "spinach",
+              "negativeType": "hard",
+              "score": 0.7705
+            }
+          ],
+          "falseNegatives": [
+            {
+              "mention": "eggs",
+              "candidate": "chicken egg",
+              "score": 0.4044
+            },
+            {
+              "mention": "telur",
+              "candidate": "chicken egg",
+              "score": 0.1892
+            },
+            {
+              "mention": "Eggs, six pack",
+              "candidate": "chicken egg",
+              "score": 0.2472
+            },
+            {
+              "mention": "grade A eggs",
+              "candidate": "chicken egg",
+              "score": 0.3639
+            },
+            {
+              "mention": "egss",
+              "candidate": "chicken egg",
+              "score": 0.2874
+            },
+            {
+              "mention": "susu pekat manis",
+              "candidate": "sweetened condensed milk",
+              "score": 0.2977
+            },
+            {
+              "mention": "telur itik",
+              "candidate": "duck egg",
+              "score": 0.2787
+            },
+            {
+              "mention": "susu cair",
+              "candidate": "evaporated milk",
+              "score": 0.2799
+            },
+            {
+              "mention": "Milk, 1 L",
+              "candidate": "fresh milk",
+              "score": 0.534
+            },
+            {
+              "mention": "daun salad",
+              "candidate": "lettuce",
+              "score": 0.2047
+            },
+            {
+              "mention": "telur masin",
+              "candidate": "salted egg",
+              "score": 0.2586
+            },
+            {
+              "mention": "bayam",
+              "candidate": "spinach",
+              "score": 0.2138
+            },
+            {
+              "mention": "kangkung",
+              "candidate": "water spinach",
+              "score": 0.19
+            },
+            {
+              "mention": "morning glory greens",
+              "candidate": "water spinach",
+              "score": 0.2257
+            }
+          ],
+          "wrongMentions": [
+            {
+              "mentionId": "chicken-egg#1",
+              "mention": "eggs",
+              "gold": "chicken-egg",
+              "predicted": null,
+              "score": 0.4785,
+              "correct": false
+            },
+            {
+              "mentionId": "chicken-egg#2",
+              "mention": "telur",
+              "gold": "chicken-egg",
+              "predicted": null,
+              "score": 0.2782,
+              "correct": false
+            },
+            {
+              "mentionId": "chicken-egg#3",
+              "mention": "Eggs, six pack",
+              "gold": "chicken-egg",
+              "predicted": null,
+              "score": 0.3087,
+              "correct": false
+            },
+            {
+              "mentionId": "chicken-egg#4",
+              "mention": "grade A eggs",
+              "gold": "chicken-egg",
+              "predicted": null,
+              "score": 0.4744,
+              "correct": false
+            },
+            {
+              "mentionId": "chicken-egg#5",
+              "mention": "egss",
+              "gold": "chicken-egg",
+              "predicted": null,
+              "score": 0.3476,
+              "correct": false
+            },
+            {
+              "mentionId": "condensed-milk#3",
+              "mention": "susu pekat manis",
+              "gold": "condensed-milk",
+              "predicted": null,
+              "score": 0.3429,
+              "correct": false
+            },
+            {
+              "mentionId": "duck-egg#2",
+              "mention": "telur itik",
+              "gold": "duck-egg",
+              "predicted": null,
+              "score": 0.3126,
+              "correct": false
+            },
+            {
+              "mentionId": "eggs~decoy#2",
+              "mention": "salted egg potato chips",
+              "gold": null,
+              "predicted": "salted-egg",
+              "score": 0.6698,
+              "correct": false
+            },
+            {
+              "mentionId": "evaporated-milk#2",
+              "mention": "susu cair",
+              "gold": "evaporated-milk",
+              "predicted": null,
+              "score": 0.3188,
+              "correct": false
+            },
+            {
+              "mentionId": "fresh-milk#3",
+              "mention": "Milk, 1 L",
+              "gold": "fresh-milk",
+              "predicted": null,
+              "score": 0.534,
+              "correct": false
+            },
+            {
+              "mentionId": "leafy-greens~decoy#1",
+              "mention": "spinach pasta",
+              "gold": null,
+              "predicted": "spinach",
+              "score": 0.7776,
+              "correct": false
+            },
+            {
+              "mentionId": "lettuce#2",
+              "mention": "daun salad",
+              "gold": "lettuce",
+              "predicted": null,
+              "score": 0.3132,
+              "correct": false
+            },
+            {
+              "mentionId": "salted-egg#2",
+              "mention": "telur masin",
+              "gold": "salted-egg",
+              "predicted": null,
+              "score": 0.3022,
+              "correct": false
+            },
+            {
+              "mentionId": "spinach#2",
+              "mention": "bayam",
+              "gold": "spinach",
+              "predicted": null,
+              "score": 0.2297,
+              "correct": false
+            },
+            {
+              "mentionId": "water-spinach#2",
+              "mention": "kangkung",
+              "gold": "water-spinach",
+              "predicted": null,
+              "score": 0.3557,
+              "correct": false
+            },
+            {
+              "mentionId": "water-spinach#3",
+              "mention": "morning glory greens",
+              "gold": "water-spinach",
+              "predicted": null,
+              "score": 0.3003,
+              "correct": false
+            }
+          ]
+        }
+      },
+      "test": {
+        "pair": {
+          "pairs": 225,
+          "accuracy": 0.88,
+          "precision": 0.6129032258064516,
+          "recall": 0.5588235294117647,
+          "f1": 0.5846153846153845,
+          "confusion": {
+            "tp": 19,
+            "fp": 12,
+            "fn": 15,
+            "tn": 179
+          }
+        },
+        "mention": {
+          "mentions": 43,
+          "correct": 25,
+          "accuracy": 0.5813953488372093
+        },
+        "breakdown": {
+          "mentionKind=alias": {
+            "pairs": 42,
+            "accuracy": 0.8095238095238095
+          },
+          "mentionKind=canonical": {
+            "pairs": 54,
+            "accuracy": 0.9629629629629629
+          },
+          "mentionKind=category-difference": {
+            "pairs": 16,
+            "accuracy": 0.8125
+          },
+          "mentionKind=flavoured": {
+            "pairs": 5,
+            "accuracy": 1.0
+          },
+          "mentionKind=local": {
+            "pairs": 49,
+            "accuracy": 0.8163265306122449
+          },
+          "mentionKind=misleading-name": {
+            "pairs": 6,
+            "accuracy": 0.6666666666666666
+          },
+          "mentionKind=misspelling": {
+            "pairs": 22,
+            "accuracy": 0.9545454545454546
+          },
+          "mentionKind=out-of-scope": {
+            "pairs": 9,
+            "accuracy": 1.0
+          },
+          "mentionKind=package": {
+            "pairs": 12,
+            "accuracy": 0.9166666666666666
+          },
+          "mentionKind=spelling-variant": {
+            "pairs": 5,
+            "accuracy": 0.8
+          },
+          "mentionKind=unsupported-claim": {
+            "pairs": 5,
+            "accuracy": 1.0
+          },
+          "negativeType=hard": {
+            "pairs": 96,
+            "accuracy": 0.90625
+          },
+          "negativeType=misleading": {
+            "pairs": 6,
+            "accuracy": 0.6666666666666666
+          },
+          "negativeType=ordinary": {
+            "pairs": 80,
+            "accuracy": 0.9875
+          },
+          "negativeType=positive": {
+            "pairs": 34,
+            "accuracy": 0.5588235294117647
+          },
+          "negativeType=unknown": {
+            "pairs": 9,
+            "accuracy": 1.0
+          }
+        },
+        "latencyPerPair": {
+          "p50_us": 148.0,
+          "p95_us": 178.9,
+          "samples": 1125
+        },
+        "failures": {
+          "falsePositives": [
+            {
+              "mention": "beef mince",
+              "candidate": "beef brisket",
+              "negativeType": "hard",
+              "score": 0.6225
+            },
+            {
+              "mention": "wholegrain rice",
+              "candidate": "white rice",
+              "negativeType": "hard",
+              "score": 0.623
+            },
+            {
+              "mention": "flat rice noodles",
+              "candidate": "yellow noodles",
+              "negativeType": "hard",
+              "score": 0.6486
+            },
+            {
+              "mention": "glass noodles",
+              "candidate": "flat rice noodles",
+              "negativeType": "hard",
+              "score": 0.637
+            },
+            {
+              "mention": "glass noodles",
+              "candidate": "yellow noodles",
+              "negativeType": "hard",
+              "score": 0.6332
+            },
+            {
+              "mention": "beef jerky",
+              "candidate": "beef brisket",
+              "negativeType": "misleading",
+              "score": 0.6058
+            },
+            {
+              "mention": "thin rice noodles",
+              "candidate": "flat rice noodles",
+              "negativeType": "hard",
+              "score": 0.7656
+            },
+            {
+              "mention": "thin rice noodles",
+              "candidate": "yellow noodles",
+              "negativeType": "hard",
+              "score": 0.6486
+            },
+            {
+              "mention": "rice vinegar",
+              "candidate": "white rice",
+              "negativeType": "misleading",
+              "score": 0.6058
+            },
+            {
+              "mention": "rice vinegar",
+              "candidate": "rice vermicelli",
+              "negativeType": "ordinary",
+              "score": 0.6523
+            },
+            {
+              "mention": "yellow noodles",
+              "candidate": "flat rice noodles",
+              "negativeType": "hard",
+              "score": 0.6025
+            },
+            {
+              "mention": "yelow noodles",
+              "candidate": "flat rice noodles",
+              "negativeType": "hard",
+              "score": 0.6189
+            }
+          ],
+          "falseNegatives": [
+            {
+              "mention": "daging kisar",
+              "candidate": "minced beef",
+              "score": 0.2674
+            },
+            {
+              "mention": "beras perang",
+              "candidate": "brown rice",
+              "score": 0.2995
+            },
+            {
+              "mention": "wholegrain rice",
+              "candidate": "brown rice",
+              "score": 0.5321
+            },
+            {
+              "mention": "kuey teow",
+              "candidate": "flat rice noodles",
+              "score": 0.2029
+            },
+            {
+              "mention": "kway teow",
+              "candidate": "flat rice noodles",
+              "score": 0.2568
+            },
+            {
+              "mention": "pulut",
+              "candidate": "glutinous rice",
+              "score": 0.3264
+            },
+            {
+              "mention": "sticky rice",
+              "candidate": "glutinous rice",
+              "score": 0.5286
+            },
+            {
+              "mention": "daging kambing",
+              "candidate": "lamb shoulder",
+              "score": 0.2537
+            },
+            {
+              "mention": "tepung beras",
+              "candidate": "rice flour",
+              "score": 0.2375
+            },
+            {
+              "mention": "bihun",
+              "candidate": "rice vermicelli",
+              "score": 0.1851
+            },
+            {
+              "mention": "thin rice noodles",
+              "candidate": "rice vermicelli",
+              "score": 0.4818
+            },
+            {
+              "mention": "beras",
+              "candidate": "white rice",
+              "score": 0.2024
+            },
+            {
+              "mention": "jasmine rice, 5 kg",
+              "candidate": "white rice",
+              "score": 0.5287
+            },
+            {
+              "mention": "mee kuning",
+              "candidate": "yellow noodles",
+              "score": 0.2401
+            },
+            {
+              "mention": "fresh egg noodles",
+              "candidate": "yellow noodles",
+              "score": 0.4911
+            }
+          ],
+          "wrongMentions": [
+            {
+              "mentionId": "beef-mince#2",
+              "mention": "daging kisar",
+              "gold": "beef-mince",
+              "predicted": null,
+              "score": 0.3259,
+              "correct": false
+            },
+            {
+              "mentionId": "brown-rice#2",
+              "mention": "beras perang",
+              "gold": "brown-rice",
+              "predicted": null,
+              "score": 0.2995,
+              "correct": false
+            },
+            {
+              "mentionId": "brown-rice#3",
+              "mention": "wholegrain rice",
+              "gold": "brown-rice",
+              "predicted": "white-rice",
+              "score": 0.623,
+              "correct": false
+            },
+            {
+              "mentionId": "flat-rice-noodles#2",
+              "mention": "kuey teow",
+              "gold": "flat-rice-noodles",
+              "predicted": null,
+              "score": 0.313,
+              "correct": false
+            },
+            {
+              "mentionId": "flat-rice-noodles#3",
+              "mention": "kway teow",
+              "gold": "flat-rice-noodles",
+              "predicted": null,
+              "score": 0.3358,
+              "correct": false
+            },
+            {
+              "mentionId": "glutinous-rice#2",
+              "mention": "pulut",
+              "gold": "glutinous-rice",
+              "predicted": null,
+              "score": 0.3264,
+              "correct": false
+            },
+            {
+              "mentionId": "glutinous-rice#3",
+              "mention": "sticky rice",
+              "gold": "glutinous-rice",
+              "predicted": null,
+              "score": 0.5887,
+              "correct": false
+            },
+            {
+              "mentionId": "lamb-shoulder#2",
+              "mention": "daging kambing",
+              "gold": "lamb-shoulder",
+              "predicted": null,
+              "score": 0.3035,
+              "correct": false
+            },
+            {
+              "mentionId": "noodles~decoy#2",
+              "mention": "glass noodles",
+              "gold": null,
+              "predicted": "flat-rice-noodles",
+              "score": 0.637,
+              "correct": false
+            },
+            {
+              "mentionId": "red-meat~decoy#1",
+              "mention": "beef jerky",
+              "gold": null,
+              "predicted": "beef-brisket",
+              "score": 0.6058,
+              "correct": false
+            },
+            {
+              "mentionId": "rice-flour#2",
+              "mention": "tepung beras",
+              "gold": "rice-flour",
+              "predicted": null,
+              "score": 0.2968,
+              "correct": false
+            },
+            {
+              "mentionId": "rice-vermicelli#2",
+              "mention": "bihun",
+              "gold": "rice-vermicelli",
+              "predicted": null,
+              "score": 0.2511,
+              "correct": false
+            },
+            {
+              "mentionId": "rice-vermicelli#3",
+              "mention": "thin rice noodles",
+              "gold": "rice-vermicelli",
+              "predicted": "flat-rice-noodles",
+              "score": 0.7656,
+              "correct": false
+            },
+            {
+              "mentionId": "rice~decoy#2",
+              "mention": "rice vinegar",
+              "gold": null,
+              "predicted": "rice-vermicelli",
+              "score": 0.6523,
+              "correct": false
+            },
+            {
+              "mentionId": "white-rice#2",
+              "mention": "beras",
+              "gold": "white-rice",
+              "predicted": null,
+              "score": 0.3666,
+              "correct": false
+            },
+            {
+              "mentionId": "white-rice#3",
+              "mention": "jasmine rice, 5 kg",
+              "gold": "white-rice",
+              "predicted": null,
+              "score": 0.5287,
+              "correct": false
+            },
+            {
+              "mentionId": "yellow-noodles#2",
+              "mention": "mee kuning",
+              "gold": "yellow-noodles",
+              "predicted": null,
+              "score": 0.2814,
+              "correct": false
+            },
+            {
+              "mentionId": "yellow-noodles#3",
+              "mention": "fresh egg noodles",
+              "gold": "yellow-noodles",
+              "predicted": null,
+              "score": 0.504,
+              "correct": false
+            }
+          ]
+        }
+      }
+    }
+  }
+}

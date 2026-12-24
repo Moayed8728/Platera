@@ -1,0 +1,549 @@
+{"pairId":"anchovies#1|anchovies","split":"train","mentionId":"anchovies#1","mention":"dried anchovies","candidateId":"anchovies","candidate":"dried anchovies","label":1,"negativeType":null}
+{"pairId":"anchovies#1|fish-ball","split":"train","mentionId":"anchovies#1","mention":"dried anchovies","candidateId":"fish-ball","candidate":"fish ball","label":0,"negativeType":"hard"}
+{"pairId":"anchovies#1|mackerel","split":"train","mentionId":"anchovies#1","mention":"dried anchovies","candidateId":"mackerel","candidate":"mackerel","label":0,"negativeType":"hard"}
+{"pairId":"anchovies#1|prawn","split":"train","mentionId":"anchovies#1","mention":"dried anchovies","candidateId":"prawn","candidate":"prawn","label":0,"negativeType":"hard"}
+{"pairId":"anchovies#1|dried-chili","split":"train","mentionId":"anchovies#1","mention":"dried anchovies","candidateId":"dried-chili","candidate":"dried chili","label":0,"negativeType":"ordinary"}
+{"pairId":"anchovies#1|beef-mince","split":"train","mentionId":"anchovies#1","mention":"dried anchovies","candidateId":"beef-mince","candidate":"minced beef","label":0,"negativeType":"ordinary"}
+{"pairId":"anchovies#2|anchovies","split":"train","mentionId":"anchovies#2","mention":"ikan bilis","candidateId":"anchovies","candidate":"dried anchovies","label":1,"negativeType":null}
+{"pairId":"anchovies#2|fish-ball","split":"train","mentionId":"anchovies#2","mention":"ikan bilis","candidateId":"fish-ball","candidate":"fish ball","label":0,"negativeType":"hard"}
+{"pairId":"anchovies#2|mackerel","split":"train","mentionId":"anchovies#2","mention":"ikan bilis","candidateId":"mackerel","candidate":"mackerel","label":0,"negativeType":"hard"}
+{"pairId":"anchovies#2|prawn","split":"train","mentionId":"anchovies#2","mention":"ikan bilis","candidateId":"prawn","candidate":"prawn","label":0,"negativeType":"hard"}
+{"pairId":"anchovies#2|grated-coconut","split":"train","mentionId":"anchovies#2","mention":"ikan bilis","candidateId":"grated-coconut","candidate":"grated coconut","label":0,"negativeType":"ordinary"}
+{"pairId":"anchovies#2|lamb-shoulder","split":"train","mentionId":"anchovies#2","mention":"ikan bilis","candidateId":"lamb-shoulder","candidate":"lamb shoulder","label":0,"negativeType":"ordinary"}
+{"pairId":"anchovies#3|anchovies","split":"train","mentionId":"anchovies#3","mention":"anchovy","candidateId":"anchovies","candidate":"dried anchovies","label":1,"negativeType":null}
+{"pairId":"anchovies#3|fish-ball","split":"train","mentionId":"anchovies#3","mention":"anchovy","candidateId":"fish-ball","candidate":"fish ball","label":0,"negativeType":"hard"}
+{"pairId":"anchovies#3|mackerel","split":"train","mentionId":"anchovies#3","mention":"anchovy","candidateId":"mackerel","candidate":"mackerel","label":0,"negativeType":"hard"}
+{"pairId":"anchovies#3|prawn","split":"train","mentionId":"anchovies#3","mention":"anchovy","candidateId":"prawn","candidate":"prawn","label":0,"negativeType":"hard"}
+{"pairId":"anchovies#3|sweet-potato","split":"train","mentionId":"anchovies#3","mention":"anchovy","candidateId":"sweet-potato","candidate":"sweet potato","label":0,"negativeType":"ordinary"}
+{"pairId":"anchovies#3|potato","split":"train","mentionId":"anchovies#3","mention":"anchovy","candidateId":"potato","candidate":"potato","label":0,"negativeType":"ordinary"}
+{"pairId":"beef-brisket#1|beef-brisket","split":"train","mentionId":"beef-brisket#1","mention":"beef brisket","candidateId":"beef-brisket","candidate":"beef brisket","label":1,"negativeType":null}
+{"pairId":"beef-brisket#1|beef-mince","split":"train","mentionId":"beef-brisket#1","mention":"beef brisket","candidateId":"beef-mince","candidate":"minced beef","label":0,"negativeType":"hard"}
+{"pairId":"beef-brisket#1|lamb-shoulder","split":"train","mentionId":"beef-brisket#1","mention":"beef brisket","candidateId":"lamb-shoulder","candidate":"lamb shoulder","label":0,"negativeType":"hard"}
+{"pairId":"beef-brisket#1|potato","split":"train","mentionId":"beef-brisket#1","mention":"beef brisket","candidateId":"potato","candidate":"potato","label":0,"negativeType":"ordinary"}
+{"pairId":"beef-brisket#1|tomato","split":"train","mentionId":"beef-brisket#1","mention":"beef brisket","candidateId":"tomato","candidate":"tomato","label":0,"negativeType":"ordinary"}
+{"pairId":"beef-brisket#2|beef-brisket","split":"train","mentionId":"beef-brisket#2","mention":"brisket","candidateId":"beef-brisket","candidate":"beef brisket","label":1,"negativeType":null}
+{"pairId":"beef-brisket#2|beef-mince","split":"train","mentionId":"beef-brisket#2","mention":"brisket","candidateId":"beef-mince","candidate":"minced beef","label":0,"negativeType":"hard"}
+{"pairId":"beef-brisket#2|lamb-shoulder","split":"train","mentionId":"beef-brisket#2","mention":"brisket","candidateId":"lamb-shoulder","candidate":"lamb shoulder","label":0,"negativeType":"hard"}
+{"pairId":"beef-brisket#2|whole-chicken","split":"train","mentionId":"beef-brisket#2","mention":"brisket","candidateId":"whole-chicken","candidate":"whole chicken","label":0,"negativeType":"ordinary"}
+{"pairId":"beef-brisket#2|cauliflower","split":"train","mentionId":"beef-brisket#2","mention":"brisket","candidateId":"cauliflower","candidate":"cauliflower","label":0,"negativeType":"ordinary"}
+{"pairId":"beef-brisket#3|beef-brisket","split":"train","mentionId":"beef-brisket#3","mention":"beef briskit","candidateId":"beef-brisket","candidate":"beef brisket","label":1,"negativeType":null}
+{"pairId":"beef-brisket#3|beef-mince","split":"train","mentionId":"beef-brisket#3","mention":"beef briskit","candidateId":"beef-mince","candidate":"minced beef","label":0,"negativeType":"hard"}
+{"pairId":"beef-brisket#3|lamb-shoulder","split":"train","mentionId":"beef-brisket#3","mention":"beef briskit","candidateId":"lamb-shoulder","candidate":"lamb shoulder","label":0,"negativeType":"hard"}
+{"pairId":"beef-brisket#3|coconut-milk","split":"train","mentionId":"beef-brisket#3","mention":"beef briskit","candidateId":"coconut-milk","candidate":"coconut milk","label":0,"negativeType":"ordinary"}
+{"pairId":"beef-brisket#3|glutinous-rice","split":"train","mentionId":"beef-brisket#3","mention":"beef briskit","candidateId":"glutinous-rice","candidate":"glutinous rice","label":0,"negativeType":"ordinary"}
+{"pairId":"beef-mince#1|beef-mince","split":"train","mentionId":"beef-mince#1","mention":"minced beef","candidateId":"beef-mince","candidate":"minced beef","label":1,"negativeType":null}
+{"pairId":"beef-mince#1|beef-brisket","split":"train","mentionId":"beef-mince#1","mention":"minced beef","candidateId":"beef-brisket","candidate":"beef brisket","label":0,"negativeType":"hard"}
+{"pairId":"beef-mince#1|lamb-shoulder","split":"train","mentionId":"beef-mince#1","mention":"minced beef","candidateId":"lamb-shoulder","candidate":"lamb shoulder","label":0,"negativeType":"hard"}
+{"pairId":"beef-mince#1|fish-ball","split":"train","mentionId":"beef-mince#1","mention":"minced beef","candidateId":"fish-ball","candidate":"fish ball","label":0,"negativeType":"ordinary"}
+{"pairId":"beef-mince#1|coconut-oil","split":"train","mentionId":"beef-mince#1","mention":"minced beef","candidateId":"coconut-oil","candidate":"coconut oil","label":0,"negativeType":"ordinary"}
+{"pairId":"beef-mince#2|beef-mince","split":"train","mentionId":"beef-mince#2","mention":"daging kisar","candidateId":"beef-mince","candidate":"minced beef","label":1,"negativeType":null}
+{"pairId":"beef-mince#2|beef-brisket","split":"train","mentionId":"beef-mince#2","mention":"daging kisar","candidateId":"beef-brisket","candidate":"beef brisket","label":0,"negativeType":"hard"}
+{"pairId":"beef-mince#2|lamb-shoulder","split":"train","mentionId":"beef-mince#2","mention":"daging kisar","candidateId":"lamb-shoulder","candidate":"lamb shoulder","label":0,"negativeType":"hard"}
+{"pairId":"beef-mince#2|chili-sauce","split":"train","mentionId":"beef-mince#2","mention":"daging kisar","candidateId":"chili-sauce","candidate":"chili sauce","label":0,"negativeType":"ordinary"}
+{"pairId":"beef-mince#2|sweet-potato","split":"train","mentionId":"beef-mince#2","mention":"daging kisar","candidateId":"sweet-potato","candidate":"sweet potato","label":0,"negativeType":"ordinary"}
+{"pairId":"beef-mince#3|beef-mince","split":"train","mentionId":"beef-mince#3","mention":"ground beef","candidateId":"beef-mince","candidate":"minced beef","label":1,"negativeType":null}
+{"pairId":"beef-mince#3|beef-brisket","split":"train","mentionId":"beef-mince#3","mention":"ground beef","candidateId":"beef-brisket","candidate":"beef brisket","label":0,"negativeType":"hard"}
+{"pairId":"beef-mince#3|lamb-shoulder","split":"train","mentionId":"beef-mince#3","mention":"ground beef","candidateId":"lamb-shoulder","candidate":"lamb shoulder","label":0,"negativeType":"hard"}
+{"pairId":"beef-mince#3|coconut-milk","split":"train","mentionId":"beef-mince#3","mention":"ground beef","candidateId":"coconut-milk","candidate":"coconut milk","label":0,"negativeType":"ordinary"}
+{"pairId":"beef-mince#3|broccoli","split":"train","mentionId":"beef-mince#3","mention":"ground beef","candidateId":"broccoli","candidate":"broccoli","label":0,"negativeType":"ordinary"}
+{"pairId":"beef-mince#4|beef-mince","split":"train","mentionId":"beef-mince#4","mention":"beef mince","candidateId":"beef-mince","candidate":"minced beef","label":1,"negativeType":null}
+{"pairId":"beef-mince#4|beef-brisket","split":"train","mentionId":"beef-mince#4","mention":"beef mince","candidateId":"beef-brisket","candidate":"beef brisket","label":0,"negativeType":"hard"}
+{"pairId":"beef-mince#4|lamb-shoulder","split":"train","mentionId":"beef-mince#4","mention":"beef mince","candidateId":"lamb-shoulder","candidate":"lamb shoulder","label":0,"negativeType":"hard"}
+{"pairId":"beef-mince#4|tomato","split":"train","mentionId":"beef-mince#4","mention":"beef mince","candidateId":"tomato","candidate":"tomato","label":0,"negativeType":"ordinary"}
+{"pairId":"beef-mince#4|white-rice","split":"train","mentionId":"beef-mince#4","mention":"beef mince","candidateId":"white-rice","candidate":"white rice","label":0,"negativeType":"ordinary"}
+{"pairId":"broccoli#1|broccoli","split":"train","mentionId":"broccoli#1","mention":"broccoli","candidateId":"broccoli","candidate":"broccoli","label":1,"negativeType":null}
+{"pairId":"broccoli#1|cabbage","split":"train","mentionId":"broccoli#1","mention":"broccoli","candidateId":"cabbage","candidate":"cabbage","label":0,"negativeType":"hard"}
+{"pairId":"broccoli#1|cauliflower","split":"train","mentionId":"broccoli#1","mention":"broccoli","candidateId":"cauliflower","candidate":"cauliflower","label":0,"negativeType":"hard"}
+{"pairId":"broccoli#1|chicken-breast","split":"train","mentionId":"broccoli#1","mention":"broccoli","candidateId":"chicken-breast","candidate":"chicken breast","label":0,"negativeType":"ordinary"}
+{"pairId":"broccoli#1|chili-sauce","split":"train","mentionId":"broccoli#1","mention":"broccoli","candidateId":"chili-sauce","candidate":"chili sauce","label":0,"negativeType":"ordinary"}
+{"pairId":"broccoli#2|broccoli","split":"train","mentionId":"broccoli#2","mention":"broccoli florets","candidateId":"broccoli","candidate":"broccoli","label":1,"negativeType":null}
+{"pairId":"broccoli#2|cabbage","split":"train","mentionId":"broccoli#2","mention":"broccoli florets","candidateId":"cabbage","candidate":"cabbage","label":0,"negativeType":"hard"}
+{"pairId":"broccoli#2|cauliflower","split":"train","mentionId":"broccoli#2","mention":"broccoli florets","candidateId":"cauliflower","candidate":"cauliflower","label":0,"negativeType":"hard"}
+{"pairId":"broccoli#2|fish-ball","split":"train","mentionId":"broccoli#2","mention":"broccoli florets","candidateId":"fish-ball","candidate":"fish ball","label":0,"negativeType":"ordinary"}
+{"pairId":"broccoli#2|glutinous-rice","split":"train","mentionId":"broccoli#2","mention":"broccoli florets","candidateId":"glutinous-rice","candidate":"glutinous rice","label":0,"negativeType":"ordinary"}
+{"pairId":"broccoli#3|broccoli","split":"train","mentionId":"broccoli#3","mention":"brokoli","candidateId":"broccoli","candidate":"broccoli","label":1,"negativeType":null}
+{"pairId":"broccoli#3|cabbage","split":"train","mentionId":"broccoli#3","mention":"brokoli","candidateId":"cabbage","candidate":"cabbage","label":0,"negativeType":"hard"}
+{"pairId":"broccoli#3|cauliflower","split":"train","mentionId":"broccoli#3","mention":"brokoli","candidateId":"cauliflower","candidate":"cauliflower","label":0,"negativeType":"hard"}
+{"pairId":"broccoli#3|mackerel","split":"train","mentionId":"broccoli#3","mention":"brokoli","candidateId":"mackerel","candidate":"mackerel","label":0,"negativeType":"ordinary"}
+{"pairId":"broccoli#3|glutinous-rice","split":"train","mentionId":"broccoli#3","mention":"brokoli","candidateId":"glutinous-rice","candidate":"glutinous rice","label":0,"negativeType":"ordinary"}
+{"pairId":"broccoli#4|broccoli","split":"train","mentionId":"broccoli#4","mention":"brocoli","candidateId":"broccoli","candidate":"broccoli","label":1,"negativeType":null}
+{"pairId":"broccoli#4|cabbage","split":"train","mentionId":"broccoli#4","mention":"brocoli","candidateId":"cabbage","candidate":"cabbage","label":0,"negativeType":"hard"}
+{"pairId":"broccoli#4|cauliflower","split":"train","mentionId":"broccoli#4","mention":"brocoli","candidateId":"cauliflower","candidate":"cauliflower","label":0,"negativeType":"hard"}
+{"pairId":"broccoli#4|coconut-oil","split":"train","mentionId":"broccoli#4","mention":"brocoli","candidateId":"coconut-oil","candidate":"coconut oil","label":0,"negativeType":"ordinary"}
+{"pairId":"broccoli#4|dried-chili","split":"train","mentionId":"broccoli#4","mention":"brocoli","candidateId":"dried-chili","candidate":"dried chili","label":0,"negativeType":"ordinary"}
+{"pairId":"broccoli#5|broccoli","split":"train","mentionId":"broccoli#5","mention":"Broccoli, 250 g","candidateId":"broccoli","candidate":"broccoli","label":1,"negativeType":null}
+{"pairId":"broccoli#5|cabbage","split":"train","mentionId":"broccoli#5","mention":"Broccoli, 250 g","candidateId":"cabbage","candidate":"cabbage","label":0,"negativeType":"hard"}
+{"pairId":"broccoli#5|cauliflower","split":"train","mentionId":"broccoli#5","mention":"Broccoli, 250 g","candidateId":"cauliflower","candidate":"cauliflower","label":0,"negativeType":"hard"}
+{"pairId":"broccoli#5|coconut-milk","split":"train","mentionId":"broccoli#5","mention":"Broccoli, 250 g","candidateId":"coconut-milk","candidate":"coconut milk","label":0,"negativeType":"ordinary"}
+{"pairId":"broccoli#5|chicken-breast","split":"train","mentionId":"broccoli#5","mention":"Broccoli, 250 g","candidateId":"chicken-breast","candidate":"chicken breast","label":0,"negativeType":"ordinary"}
+{"pairId":"brown-rice#1|brown-rice","split":"train","mentionId":"brown-rice#1","mention":"brown rice","candidateId":"brown-rice","candidate":"brown rice","label":1,"negativeType":null}
+{"pairId":"brown-rice#1|glutinous-rice","split":"train","mentionId":"brown-rice#1","mention":"brown rice","candidateId":"glutinous-rice","candidate":"glutinous rice","label":0,"negativeType":"hard"}
+{"pairId":"brown-rice#1|rice-flour","split":"train","mentionId":"brown-rice#1","mention":"brown rice","candidateId":"rice-flour","candidate":"rice flour","label":0,"negativeType":"hard"}
+{"pairId":"brown-rice#1|white-rice","split":"train","mentionId":"brown-rice#1","mention":"brown rice","candidateId":"white-rice","candidate":"white rice","label":0,"negativeType":"hard"}
+{"pairId":"brown-rice#1|prawn","split":"train","mentionId":"brown-rice#1","mention":"brown rice","candidateId":"prawn","candidate":"prawn","label":0,"negativeType":"ordinary"}
+{"pairId":"brown-rice#1|chicken-breast","split":"train","mentionId":"brown-rice#1","mention":"brown rice","candidateId":"chicken-breast","candidate":"chicken breast","label":0,"negativeType":"ordinary"}
+{"pairId":"brown-rice#2|brown-rice","split":"train","mentionId":"brown-rice#2","mention":"beras perang","candidateId":"brown-rice","candidate":"brown rice","label":1,"negativeType":null}
+{"pairId":"brown-rice#2|glutinous-rice","split":"train","mentionId":"brown-rice#2","mention":"beras perang","candidateId":"glutinous-rice","candidate":"glutinous rice","label":0,"negativeType":"hard"}
+{"pairId":"brown-rice#2|rice-flour","split":"train","mentionId":"brown-rice#2","mention":"beras perang","candidateId":"rice-flour","candidate":"rice flour","label":0,"negativeType":"hard"}
+{"pairId":"brown-rice#2|white-rice","split":"train","mentionId":"brown-rice#2","mention":"beras perang","candidateId":"white-rice","candidate":"white rice","label":0,"negativeType":"hard"}
+{"pairId":"brown-rice#2|tomato","split":"train","mentionId":"brown-rice#2","mention":"beras perang","candidateId":"tomato","candidate":"tomato","label":0,"negativeType":"ordinary"}
+{"pairId":"brown-rice#2|fish-ball","split":"train","mentionId":"brown-rice#2","mention":"beras perang","candidateId":"fish-ball","candidate":"fish ball","label":0,"negativeType":"ordinary"}
+{"pairId":"brown-rice#3|brown-rice","split":"train","mentionId":"brown-rice#3","mention":"wholegrain rice","candidateId":"brown-rice","candidate":"brown rice","label":1,"negativeType":null}
+{"pairId":"brown-rice#3|glutinous-rice","split":"train","mentionId":"brown-rice#3","mention":"wholegrain rice","candidateId":"glutinous-rice","candidate":"glutinous rice","label":0,"negativeType":"hard"}
+{"pairId":"brown-rice#3|rice-flour","split":"train","mentionId":"brown-rice#3","mention":"wholegrain rice","candidateId":"rice-flour","candidate":"rice flour","label":0,"negativeType":"hard"}
+{"pairId":"brown-rice#3|white-rice","split":"train","mentionId":"brown-rice#3","mention":"wholegrain rice","candidateId":"white-rice","candidate":"white rice","label":0,"negativeType":"hard"}
+{"pairId":"brown-rice#3|chicken-breast","split":"train","mentionId":"brown-rice#3","mention":"wholegrain rice","candidateId":"chicken-breast","candidate":"chicken breast","label":0,"negativeType":"ordinary"}
+{"pairId":"brown-rice#3|fish-ball","split":"train","mentionId":"brown-rice#3","mention":"wholegrain rice","candidateId":"fish-ball","candidate":"fish ball","label":0,"negativeType":"ordinary"}
+{"pairId":"cabbage#1|cabbage","split":"train","mentionId":"cabbage#1","mention":"cabbage","candidateId":"cabbage","candidate":"cabbage","label":1,"negativeType":null}
+{"pairId":"cabbage#1|broccoli","split":"train","mentionId":"cabbage#1","mention":"cabbage","candidateId":"broccoli","candidate":"broccoli","label":0,"negativeType":"hard"}
+{"pairId":"cabbage#1|cauliflower","split":"train","mentionId":"cabbage#1","mention":"cabbage","candidateId":"cauliflower","candidate":"cauliflower","label":0,"negativeType":"hard"}
+{"pairId":"cabbage#1|potato","split":"train","mentionId":"cabbage#1","mention":"cabbage","candidateId":"potato","candidate":"potato","label":0,"negativeType":"ordinary"}
+{"pairId":"cabbage#1|tomato-sauce","split":"train","mentionId":"cabbage#1","mention":"cabbage","candidateId":"tomato-sauce","candidate":"tomato sauce","label":0,"negativeType":"ordinary"}
+{"pairId":"cabbage#2|cabbage","split":"train","mentionId":"cabbage#2","mention":"round cabbage","candidateId":"cabbage","candidate":"cabbage","label":1,"negativeType":null}
+{"pairId":"cabbage#2|broccoli","split":"train","mentionId":"cabbage#2","mention":"round cabbage","candidateId":"broccoli","candidate":"broccoli","label":0,"negativeType":"hard"}
+{"pairId":"cabbage#2|cauliflower","split":"train","mentionId":"cabbage#2","mention":"round cabbage","candidateId":"cauliflower","candidate":"cauliflower","label":0,"negativeType":"hard"}
+{"pairId":"cabbage#2|chicken-thigh","split":"train","mentionId":"cabbage#2","mention":"round cabbage","candidateId":"chicken-thigh","candidate":"chicken thigh","label":0,"negativeType":"ordinary"}
+{"pairId":"cabbage#2|fresh-red-chili","split":"train","mentionId":"cabbage#2","mention":"round cabbage","candidateId":"fresh-red-chili","candidate":"fresh red chili","label":0,"negativeType":"ordinary"}
+{"pairId":"cabbage#3|cabbage","split":"train","mentionId":"cabbage#3","mention":"kobis","candidateId":"cabbage","candidate":"cabbage","label":1,"negativeType":null}
+{"pairId":"cabbage#3|broccoli","split":"train","mentionId":"cabbage#3","mention":"kobis","candidateId":"broccoli","candidate":"broccoli","label":0,"negativeType":"hard"}
+{"pairId":"cabbage#3|cauliflower","split":"train","mentionId":"cabbage#3","mention":"kobis","candidateId":"cauliflower","candidate":"cauliflower","label":0,"negativeType":"hard"}
+{"pairId":"cabbage#3|white-rice","split":"train","mentionId":"cabbage#3","mention":"kobis","candidateId":"white-rice","candidate":"white rice","label":0,"negativeType":"ordinary"}
+{"pairId":"cabbage#3|lamb-shoulder","split":"train","mentionId":"cabbage#3","mention":"kobis","candidateId":"lamb-shoulder","candidate":"lamb shoulder","label":0,"negativeType":"ordinary"}
+{"pairId":"cabbage#4|cabbage","split":"train","mentionId":"cabbage#4","mention":"cabage","candidateId":"cabbage","candidate":"cabbage","label":1,"negativeType":null}
+{"pairId":"cabbage#4|broccoli","split":"train","mentionId":"cabbage#4","mention":"cabage","candidateId":"broccoli","candidate":"broccoli","label":0,"negativeType":"hard"}
+{"pairId":"cabbage#4|cauliflower","split":"train","mentionId":"cabbage#4","mention":"cabage","candidateId":"cauliflower","candidate":"cauliflower","label":0,"negativeType":"hard"}
+{"pairId":"cabbage#4|chicken-stock","split":"train","mentionId":"cabbage#4","mention":"cabage","candidateId":"chicken-stock","candidate":"chicken stock","label":0,"negativeType":"ordinary"}
+{"pairId":"cabbage#4|mackerel","split":"train","mentionId":"cabbage#4","mention":"cabage","candidateId":"mackerel","candidate":"mackerel","label":0,"negativeType":"ordinary"}
+{"pairId":"cauliflower#1|cauliflower","split":"train","mentionId":"cauliflower#1","mention":"cauliflower","candidateId":"cauliflower","candidate":"cauliflower","label":1,"negativeType":null}
+{"pairId":"cauliflower#1|broccoli","split":"train","mentionId":"cauliflower#1","mention":"cauliflower","candidateId":"broccoli","candidate":"broccoli","label":0,"negativeType":"hard"}
+{"pairId":"cauliflower#1|cabbage","split":"train","mentionId":"cauliflower#1","mention":"cauliflower","candidateId":"cabbage","candidate":"cabbage","label":0,"negativeType":"hard"}
+{"pairId":"cauliflower#1|potato","split":"train","mentionId":"cauliflower#1","mention":"cauliflower","candidateId":"potato","candidate":"potato","label":0,"negativeType":"ordinary"}
+{"pairId":"cauliflower#1|glutinous-rice","split":"train","mentionId":"cauliflower#1","mention":"cauliflower","candidateId":"glutinous-rice","candidate":"glutinous rice","label":0,"negativeType":"ordinary"}
+{"pairId":"cauliflower#2|cauliflower","split":"train","mentionId":"cauliflower#2","mention":"cauliflower florets","candidateId":"cauliflower","candidate":"cauliflower","label":1,"negativeType":null}
+{"pairId":"cauliflower#2|broccoli","split":"train","mentionId":"cauliflower#2","mention":"cauliflower florets","candidateId":"broccoli","candidate":"broccoli","label":0,"negativeType":"hard"}
+{"pairId":"cauliflower#2|cabbage","split":"train","mentionId":"cauliflower#2","mention":"cauliflower florets","candidateId":"cabbage","candidate":"cabbage","label":0,"negativeType":"hard"}
+{"pairId":"cauliflower#2|beef-mince","split":"train","mentionId":"cauliflower#2","mention":"cauliflower florets","candidateId":"beef-mince","candidate":"minced beef","label":0,"negativeType":"ordinary"}
+{"pairId":"cauliflower#2|coconut-oil","split":"train","mentionId":"cauliflower#2","mention":"cauliflower florets","candidateId":"coconut-oil","candidate":"coconut oil","label":0,"negativeType":"ordinary"}
+{"pairId":"cauliflower#3|cauliflower","split":"train","mentionId":"cauliflower#3","mention":"kubis bunga","candidateId":"cauliflower","candidate":"cauliflower","label":1,"negativeType":null}
+{"pairId":"cauliflower#3|broccoli","split":"train","mentionId":"cauliflower#3","mention":"kubis bunga","candidateId":"broccoli","candidate":"broccoli","label":0,"negativeType":"hard"}
+{"pairId":"cauliflower#3|cabbage","split":"train","mentionId":"cauliflower#3","mention":"kubis bunga","candidateId":"cabbage","candidate":"cabbage","label":0,"negativeType":"hard"}
+{"pairId":"cauliflower#3|brown-rice","split":"train","mentionId":"cauliflower#3","mention":"kubis bunga","candidateId":"brown-rice","candidate":"brown rice","label":0,"negativeType":"ordinary"}
+{"pairId":"cauliflower#3|fresh-red-chili","split":"train","mentionId":"cauliflower#3","mention":"kubis bunga","candidateId":"fresh-red-chili","candidate":"fresh red chili","label":0,"negativeType":"ordinary"}
+{"pairId":"cauliflower#4|cauliflower","split":"train","mentionId":"cauliflower#4","mention":"cauliflour","candidateId":"cauliflower","candidate":"cauliflower","label":1,"negativeType":null}
+{"pairId":"cauliflower#4|broccoli","split":"train","mentionId":"cauliflower#4","mention":"cauliflour","candidateId":"broccoli","candidate":"broccoli","label":0,"negativeType":"hard"}
+{"pairId":"cauliflower#4|cabbage","split":"train","mentionId":"cauliflower#4","mention":"cauliflour","candidateId":"cabbage","candidate":"cabbage","label":0,"negativeType":"hard"}
+{"pairId":"cauliflower#4|prawn","split":"train","mentionId":"cauliflower#4","mention":"cauliflour","candidateId":"prawn","candidate":"prawn","label":0,"negativeType":"ordinary"}
+{"pairId":"cauliflower#4|chicken-breast","split":"train","mentionId":"cauliflower#4","mention":"cauliflour","candidateId":"chicken-breast","candidate":"chicken breast","label":0,"negativeType":"ordinary"}
+{"pairId":"chicken-breast#1|chicken-breast","split":"train","mentionId":"chicken-breast#1","mention":"chicken breast","candidateId":"chicken-breast","candidate":"chicken breast","label":1,"negativeType":null}
+{"pairId":"chicken-breast#1|chicken-stock","split":"train","mentionId":"chicken-breast#1","mention":"chicken breast","candidateId":"chicken-stock","candidate":"chicken stock","label":0,"negativeType":"hard"}
+{"pairId":"chicken-breast#1|chicken-thigh","split":"train","mentionId":"chicken-breast#1","mention":"chicken breast","candidateId":"chicken-thigh","candidate":"chicken thigh","label":0,"negativeType":"hard"}
+{"pairId":"chicken-breast#1|whole-chicken","split":"train","mentionId":"chicken-breast#1","mention":"chicken breast","candidateId":"whole-chicken","candidate":"whole chicken","label":0,"negativeType":"hard"}
+{"pairId":"chicken-breast#1|fish-ball","split":"train","mentionId":"chicken-breast#1","mention":"chicken breast","candidateId":"fish-ball","candidate":"fish ball","label":0,"negativeType":"ordinary"}
+{"pairId":"chicken-breast#1|beef-mince","split":"train","mentionId":"chicken-breast#1","mention":"chicken breast","candidateId":"beef-mince","candidate":"minced beef","label":0,"negativeType":"ordinary"}
+{"pairId":"chicken-breast#2|chicken-breast","split":"train","mentionId":"chicken-breast#2","mention":"chicken fillet","candidateId":"chicken-breast","candidate":"chicken breast","label":1,"negativeType":null}
+{"pairId":"chicken-breast#2|chicken-stock","split":"train","mentionId":"chicken-breast#2","mention":"chicken fillet","candidateId":"chicken-stock","candidate":"chicken stock","label":0,"negativeType":"hard"}
+{"pairId":"chicken-breast#2|chicken-thigh","split":"train","mentionId":"chicken-breast#2","mention":"chicken fillet","candidateId":"chicken-thigh","candidate":"chicken thigh","label":0,"negativeType":"hard"}
+{"pairId":"chicken-breast#2|whole-chicken","split":"train","mentionId":"chicken-breast#2","mention":"chicken fillet","candidateId":"whole-chicken","candidate":"whole chicken","label":0,"negativeType":"hard"}
+{"pairId":"chicken-breast#2|anchovies","split":"train","mentionId":"chicken-breast#2","mention":"chicken fillet","candidateId":"anchovies","candidate":"dried anchovies","label":0,"negativeType":"ordinary"}
+{"pairId":"chicken-breast#2|tomato","split":"train","mentionId":"chicken-breast#2","mention":"chicken fillet","candidateId":"tomato","candidate":"tomato","label":0,"negativeType":"ordinary"}
+{"pairId":"chicken-breast#3|chicken-breast","split":"train","mentionId":"chicken-breast#3","mention":"boneless chicken breast","candidateId":"chicken-breast","candidate":"chicken breast","label":1,"negativeType":null}
+{"pairId":"chicken-breast#3|chicken-stock","split":"train","mentionId":"chicken-breast#3","mention":"boneless chicken breast","candidateId":"chicken-stock","candidate":"chicken stock","label":0,"negativeType":"hard"}
+{"pairId":"chicken-breast#3|chicken-thigh","split":"train","mentionId":"chicken-breast#3","mention":"boneless chicken breast","candidateId":"chicken-thigh","candidate":"chicken thigh","label":0,"negativeType":"hard"}
+{"pairId":"chicken-breast#3|whole-chicken","split":"train","mentionId":"chicken-breast#3","mention":"boneless chicken breast","candidateId":"whole-chicken","candidate":"whole chicken","label":0,"negativeType":"hard"}
+{"pairId":"chicken-breast#3|glutinous-rice","split":"train","mentionId":"chicken-breast#3","mention":"boneless chicken breast","candidateId":"glutinous-rice","candidate":"glutinous rice","label":0,"negativeType":"ordinary"}
+{"pairId":"chicken-breast#3|coconut-oil","split":"train","mentionId":"chicken-breast#3","mention":"boneless chicken breast","candidateId":"coconut-oil","candidate":"coconut oil","label":0,"negativeType":"ordinary"}
+{"pairId":"chicken-breast#4|chicken-breast","split":"train","mentionId":"chicken-breast#4","mention":"chiken breast","candidateId":"chicken-breast","candidate":"chicken breast","label":1,"negativeType":null}
+{"pairId":"chicken-breast#4|chicken-stock","split":"train","mentionId":"chicken-breast#4","mention":"chiken breast","candidateId":"chicken-stock","candidate":"chicken stock","label":0,"negativeType":"hard"}
+{"pairId":"chicken-breast#4|chicken-thigh","split":"train","mentionId":"chicken-breast#4","mention":"chiken breast","candidateId":"chicken-thigh","candidate":"chicken thigh","label":0,"negativeType":"hard"}
+{"pairId":"chicken-breast#4|whole-chicken","split":"train","mentionId":"chicken-breast#4","mention":"chiken breast","candidateId":"whole-chicken","candidate":"whole chicken","label":0,"negativeType":"hard"}
+{"pairId":"chicken-breast#4|broccoli","split":"train","mentionId":"chicken-breast#4","mention":"chiken breast","candidateId":"broccoli","candidate":"broccoli","label":0,"negativeType":"ordinary"}
+{"pairId":"chicken-breast#4|tomato","split":"train","mentionId":"chicken-breast#4","mention":"chiken breast","candidateId":"tomato","candidate":"tomato","label":0,"negativeType":"ordinary"}
+{"pairId":"chicken-breast#5|chicken-breast","split":"train","mentionId":"chicken-breast#5","mention":"Chicken breast, 400 g","candidateId":"chicken-breast","candidate":"chicken breast","label":1,"negativeType":null}
+{"pairId":"chicken-breast#5|chicken-stock","split":"train","mentionId":"chicken-breast#5","mention":"Chicken breast, 400 g","candidateId":"chicken-stock","candidate":"chicken stock","label":0,"negativeType":"hard"}
+{"pairId":"chicken-breast#5|chicken-thigh","split":"train","mentionId":"chicken-breast#5","mention":"Chicken breast, 400 g","candidateId":"chicken-thigh","candidate":"chicken thigh","label":0,"negativeType":"hard"}
+{"pairId":"chicken-breast#5|whole-chicken","split":"train","mentionId":"chicken-breast#5","mention":"Chicken breast, 400 g","candidateId":"whole-chicken","candidate":"whole chicken","label":0,"negativeType":"hard"}
+{"pairId":"chicken-breast#5|white-rice","split":"train","mentionId":"chicken-breast#5","mention":"Chicken breast, 400 g","candidateId":"white-rice","candidate":"white rice","label":0,"negativeType":"ordinary"}
+{"pairId":"chicken-breast#5|coconut-milk","split":"train","mentionId":"chicken-breast#5","mention":"Chicken breast, 400 g","candidateId":"coconut-milk","candidate":"coconut milk","label":0,"negativeType":"ordinary"}
+{"pairId":"chicken-stock#1|chicken-stock","split":"train","mentionId":"chicken-stock#1","mention":"chicken stock","candidateId":"chicken-stock","candidate":"chicken stock","label":1,"negativeType":null}
+{"pairId":"chicken-stock#1|chicken-breast","split":"train","mentionId":"chicken-stock#1","mention":"chicken stock","candidateId":"chicken-breast","candidate":"chicken breast","label":0,"negativeType":"hard"}
+{"pairId":"chicken-stock#1|chicken-thigh","split":"train","mentionId":"chicken-stock#1","mention":"chicken stock","candidateId":"chicken-thigh","candidate":"chicken thigh","label":0,"negativeType":"hard"}
+{"pairId":"chicken-stock#1|whole-chicken","split":"train","mentionId":"chicken-stock#1","mention":"chicken stock","candidateId":"whole-chicken","candidate":"whole chicken","label":0,"negativeType":"hard"}
+{"pairId":"chicken-stock#1|dried-chili","split":"train","mentionId":"chicken-stock#1","mention":"chicken stock","candidateId":"dried-chili","candidate":"dried chili","label":0,"negativeType":"ordinary"}
+{"pairId":"chicken-stock#1|beef-mince","split":"train","mentionId":"chicken-stock#1","mention":"chicken stock","candidateId":"beef-mince","candidate":"minced beef","label":0,"negativeType":"ordinary"}
+{"pairId":"chicken-stock#2|chicken-stock","split":"train","mentionId":"chicken-stock#2","mention":"chicken broth","candidateId":"chicken-stock","candidate":"chicken stock","label":1,"negativeType":null}
+{"pairId":"chicken-stock#2|chicken-breast","split":"train","mentionId":"chicken-stock#2","mention":"chicken broth","candidateId":"chicken-breast","candidate":"chicken breast","label":0,"negativeType":"hard"}
+{"pairId":"chicken-stock#2|chicken-thigh","split":"train","mentionId":"chicken-stock#2","mention":"chicken broth","candidateId":"chicken-thigh","candidate":"chicken thigh","label":0,"negativeType":"hard"}
+{"pairId":"chicken-stock#2|whole-chicken","split":"train","mentionId":"chicken-stock#2","mention":"chicken broth","candidateId":"whole-chicken","candidate":"whole chicken","label":0,"negativeType":"hard"}
+{"pairId":"chicken-stock#2|beef-mince","split":"train","mentionId":"chicken-stock#2","mention":"chicken broth","candidateId":"beef-mince","candidate":"minced beef","label":0,"negativeType":"ordinary"}
+{"pairId":"chicken-stock#2|white-rice","split":"train","mentionId":"chicken-stock#2","mention":"chicken broth","candidateId":"white-rice","candidate":"white rice","label":0,"negativeType":"ordinary"}
+{"pairId":"chicken-stock#3|chicken-stock","split":"train","mentionId":"chicken-stock#3","mention":"stock cube, chicken flavour","candidateId":"chicken-stock","candidate":"chicken stock","label":1,"negativeType":null}
+{"pairId":"chicken-stock#3|chicken-breast","split":"train","mentionId":"chicken-stock#3","mention":"stock cube, chicken flavour","candidateId":"chicken-breast","candidate":"chicken breast","label":0,"negativeType":"hard"}
+{"pairId":"chicken-stock#3|chicken-thigh","split":"train","mentionId":"chicken-stock#3","mention":"stock cube, chicken flavour","candidateId":"chicken-thigh","candidate":"chicken thigh","label":0,"negativeType":"hard"}
+{"pairId":"chicken-stock#3|whole-chicken","split":"train","mentionId":"chicken-stock#3","mention":"stock cube, chicken flavour","candidateId":"whole-chicken","candidate":"whole chicken","label":0,"negativeType":"hard"}
+{"pairId":"chicken-stock#3|prawn","split":"train","mentionId":"chicken-stock#3","mention":"stock cube, chicken flavour","candidateId":"prawn","candidate":"prawn","label":0,"negativeType":"ordinary"}
+{"pairId":"chicken-stock#3|chili-sauce","split":"train","mentionId":"chicken-stock#3","mention":"stock cube, chicken flavour","candidateId":"chili-sauce","candidate":"chili sauce","label":0,"negativeType":"ordinary"}
+{"pairId":"chicken-stock#4|chicken-stock","split":"train","mentionId":"chicken-stock#4","mention":"chicken stok","candidateId":"chicken-stock","candidate":"chicken stock","label":1,"negativeType":null}
+{"pairId":"chicken-stock#4|chicken-breast","split":"train","mentionId":"chicken-stock#4","mention":"chicken stok","candidateId":"chicken-breast","candidate":"chicken breast","label":0,"negativeType":"hard"}
+{"pairId":"chicken-stock#4|chicken-thigh","split":"train","mentionId":"chicken-stock#4","mention":"chicken stok","candidateId":"chicken-thigh","candidate":"chicken thigh","label":0,"negativeType":"hard"}
+{"pairId":"chicken-stock#4|whole-chicken","split":"train","mentionId":"chicken-stock#4","mention":"chicken stok","candidateId":"whole-chicken","candidate":"whole chicken","label":0,"negativeType":"hard"}
+{"pairId":"chicken-stock#4|cabbage","split":"train","mentionId":"chicken-stock#4","mention":"chicken stok","candidateId":"cabbage","candidate":"cabbage","label":0,"negativeType":"ordinary"}
+{"pairId":"chicken-stock#4|prawn","split":"train","mentionId":"chicken-stock#4","mention":"chicken stok","candidateId":"prawn","candidate":"prawn","label":0,"negativeType":"ordinary"}
+{"pairId":"chicken-thigh#1|chicken-thigh","split":"train","mentionId":"chicken-thigh#1","mention":"chicken thigh","candidateId":"chicken-thigh","candidate":"chicken thigh","label":1,"negativeType":null}
+{"pairId":"chicken-thigh#1|chicken-breast","split":"train","mentionId":"chicken-thigh#1","mention":"chicken thigh","candidateId":"chicken-breast","candidate":"chicken breast","label":0,"negativeType":"hard"}
+{"pairId":"chicken-thigh#1|chicken-stock","split":"train","mentionId":"chicken-thigh#1","mention":"chicken thigh","candidateId":"chicken-stock","candidate":"chicken stock","label":0,"negativeType":"hard"}
+{"pairId":"chicken-thigh#1|whole-chicken","split":"train","mentionId":"chicken-thigh#1","mention":"chicken thigh","candidateId":"whole-chicken","candidate":"whole chicken","label":0,"negativeType":"hard"}
+{"pairId":"chicken-thigh#1|coconut-oil","split":"train","mentionId":"chicken-thigh#1","mention":"chicken thigh","candidateId":"coconut-oil","candidate":"coconut oil","label":0,"negativeType":"ordinary"}
+{"pairId":"chicken-thigh#1|tomato","split":"train","mentionId":"chicken-thigh#1","mention":"chicken thigh","candidateId":"tomato","candidate":"tomato","label":0,"negativeType":"ordinary"}
+{"pairId":"chicken-thigh#2|chicken-thigh","split":"train","mentionId":"chicken-thigh#2","mention":"chicken thighs","candidateId":"chicken-thigh","candidate":"chicken thigh","label":1,"negativeType":null}
+{"pairId":"chicken-thigh#2|chicken-breast","split":"train","mentionId":"chicken-thigh#2","mention":"chicken thighs","candidateId":"chicken-breast","candidate":"chicken breast","label":0,"negativeType":"hard"}
+{"pairId":"chicken-thigh#2|chicken-stock","split":"train","mentionId":"chicken-thigh#2","mention":"chicken thighs","candidateId":"chicken-stock","candidate":"chicken stock","label":0,"negativeType":"hard"}
+{"pairId":"chicken-thigh#2|whole-chicken","split":"train","mentionId":"chicken-thigh#2","mention":"chicken thighs","candidateId":"whole-chicken","candidate":"whole chicken","label":0,"negativeType":"hard"}
+{"pairId":"chicken-thigh#2|mackerel","split":"train","mentionId":"chicken-thigh#2","mention":"chicken thighs","candidateId":"mackerel","candidate":"mackerel","label":0,"negativeType":"ordinary"}
+{"pairId":"chicken-thigh#2|beef-mince","split":"train","mentionId":"chicken-thigh#2","mention":"chicken thighs","candidateId":"beef-mince","candidate":"minced beef","label":0,"negativeType":"ordinary"}
+{"pairId":"chicken-thigh#3|chicken-thigh","split":"train","mentionId":"chicken-thigh#3","mention":"deboned chicken thigh","candidateId":"chicken-thigh","candidate":"chicken thigh","label":1,"negativeType":null}
+{"pairId":"chicken-thigh#3|chicken-breast","split":"train","mentionId":"chicken-thigh#3","mention":"deboned chicken thigh","candidateId":"chicken-breast","candidate":"chicken breast","label":0,"negativeType":"hard"}
+{"pairId":"chicken-thigh#3|chicken-stock","split":"train","mentionId":"chicken-thigh#3","mention":"deboned chicken thigh","candidateId":"chicken-stock","candidate":"chicken stock","label":0,"negativeType":"hard"}
+{"pairId":"chicken-thigh#3|whole-chicken","split":"train","mentionId":"chicken-thigh#3","mention":"deboned chicken thigh","candidateId":"whole-chicken","candidate":"whole chicken","label":0,"negativeType":"hard"}
+{"pairId":"chicken-thigh#3|prawn","split":"train","mentionId":"chicken-thigh#3","mention":"deboned chicken thigh","candidateId":"prawn","candidate":"prawn","label":0,"negativeType":"ordinary"}
+{"pairId":"chicken-thigh#3|grated-coconut","split":"train","mentionId":"chicken-thigh#3","mention":"deboned chicken thigh","candidateId":"grated-coconut","candidate":"grated coconut","label":0,"negativeType":"ordinary"}
+{"pairId":"chicken-thigh#4|chicken-thigh","split":"train","mentionId":"chicken-thigh#4","mention":"chicken thig","candidateId":"chicken-thigh","candidate":"chicken thigh","label":1,"negativeType":null}
+{"pairId":"chicken-thigh#4|chicken-breast","split":"train","mentionId":"chicken-thigh#4","mention":"chicken thig","candidateId":"chicken-breast","candidate":"chicken breast","label":0,"negativeType":"hard"}
+{"pairId":"chicken-thigh#4|chicken-stock","split":"train","mentionId":"chicken-thigh#4","mention":"chicken thig","candidateId":"chicken-stock","candidate":"chicken stock","label":0,"negativeType":"hard"}
+{"pairId":"chicken-thigh#4|whole-chicken","split":"train","mentionId":"chicken-thigh#4","mention":"chicken thig","candidateId":"whole-chicken","candidate":"whole chicken","label":0,"negativeType":"hard"}
+{"pairId":"chicken-thigh#4|potato","split":"train","mentionId":"chicken-thigh#4","mention":"chicken thig","candidateId":"potato","candidate":"potato","label":0,"negativeType":"ordinary"}
+{"pairId":"chicken-thigh#4|sweet-potato","split":"train","mentionId":"chicken-thigh#4","mention":"chicken thig","candidateId":"sweet-potato","candidate":"sweet potato","label":0,"negativeType":"ordinary"}
+{"pairId":"chili-sauce#1|chili-sauce","split":"train","mentionId":"chili-sauce#1","mention":"chili sauce","candidateId":"chili-sauce","candidate":"chili sauce","label":1,"negativeType":null}
+{"pairId":"chili-sauce#1|dried-chili","split":"train","mentionId":"chili-sauce#1","mention":"chili sauce","candidateId":"dried-chili","candidate":"dried chili","label":0,"negativeType":"hard"}
+{"pairId":"chili-sauce#1|fresh-red-chili","split":"train","mentionId":"chili-sauce#1","mention":"chili sauce","candidateId":"fresh-red-chili","candidate":"fresh red chili","label":0,"negativeType":"hard"}
+{"pairId":"chili-sauce#1|rice-flour","split":"train","mentionId":"chili-sauce#1","mention":"chili sauce","candidateId":"rice-flour","candidate":"rice flour","label":0,"negativeType":"ordinary"}
+{"pairId":"chili-sauce#1|beef-brisket","split":"train","mentionId":"chili-sauce#1","mention":"chili sauce","candidateId":"beef-brisket","candidate":"beef brisket","label":0,"negativeType":"ordinary"}
+{"pairId":"chili-sauce#2|chili-sauce","split":"train","mentionId":"chili-sauce#2","mention":"sos cili","candidateId":"chili-sauce","candidate":"chili sauce","label":1,"negativeType":null}
+{"pairId":"chili-sauce#2|dried-chili","split":"train","mentionId":"chili-sauce#2","mention":"sos cili","candidateId":"dried-chili","candidate":"dried chili","label":0,"negativeType":"hard"}
+{"pairId":"chili-sauce#2|fresh-red-chili","split":"train","mentionId":"chili-sauce#2","mention":"sos cili","candidateId":"fresh-red-chili","candidate":"fresh red chili","label":0,"negativeType":"hard"}
+{"pairId":"chili-sauce#2|brown-rice","split":"train","mentionId":"chili-sauce#2","mention":"sos cili","candidateId":"brown-rice","candidate":"brown rice","label":0,"negativeType":"ordinary"}
+{"pairId":"chili-sauce#2|prawn","split":"train","mentionId":"chili-sauce#2","mention":"sos cili","candidateId":"prawn","candidate":"prawn","label":0,"negativeType":"ordinary"}
+{"pairId":"chili-sauce#3|chili-sauce","split":"train","mentionId":"chili-sauce#3","mention":"sweet chilli sauce, bottle","candidateId":"chili-sauce","candidate":"chili sauce","label":1,"negativeType":null}
+{"pairId":"chili-sauce#3|dried-chili","split":"train","mentionId":"chili-sauce#3","mention":"sweet chilli sauce, bottle","candidateId":"dried-chili","candidate":"dried chili","label":0,"negativeType":"hard"}
+{"pairId":"chili-sauce#3|fresh-red-chili","split":"train","mentionId":"chili-sauce#3","mention":"sweet chilli sauce, bottle","candidateId":"fresh-red-chili","candidate":"fresh red chili","label":0,"negativeType":"hard"}
+{"pairId":"chili-sauce#3|glutinous-rice","split":"train","mentionId":"chili-sauce#3","mention":"sweet chilli sauce, bottle","candidateId":"glutinous-rice","candidate":"glutinous rice","label":0,"negativeType":"ordinary"}
+{"pairId":"chili-sauce#3|chicken-breast","split":"train","mentionId":"chili-sauce#3","mention":"sweet chilli sauce, bottle","candidateId":"chicken-breast","candidate":"chicken breast","label":0,"negativeType":"ordinary"}
+{"pairId":"coconut-milk#1|coconut-milk","split":"train","mentionId":"coconut-milk#1","mention":"coconut milk","candidateId":"coconut-milk","candidate":"coconut milk","label":1,"negativeType":null}
+{"pairId":"coconut-milk#1|coconut-oil","split":"train","mentionId":"coconut-milk#1","mention":"coconut milk","candidateId":"coconut-oil","candidate":"coconut oil","label":0,"negativeType":"hard"}
+{"pairId":"coconut-milk#1|grated-coconut","split":"train","mentionId":"coconut-milk#1","mention":"coconut milk","candidateId":"grated-coconut","candidate":"grated coconut","label":0,"negativeType":"hard"}
+{"pairId":"coconut-milk#1|potato","split":"train","mentionId":"coconut-milk#1","mention":"coconut milk","candidateId":"potato","candidate":"potato","label":0,"negativeType":"ordinary"}
+{"pairId":"coconut-milk#1|broccoli","split":"train","mentionId":"coconut-milk#1","mention":"coconut milk","candidateId":"broccoli","candidate":"broccoli","label":0,"negativeType":"ordinary"}
+{"pairId":"coconut-milk#2|coconut-milk","split":"train","mentionId":"coconut-milk#2","mention":"santan","candidateId":"coconut-milk","candidate":"coconut milk","label":1,"negativeType":null}
+{"pairId":"coconut-milk#2|coconut-oil","split":"train","mentionId":"coconut-milk#2","mention":"santan","candidateId":"coconut-oil","candidate":"coconut oil","label":0,"negativeType":"hard"}
+{"pairId":"coconut-milk#2|grated-coconut","split":"train","mentionId":"coconut-milk#2","mention":"santan","candidateId":"grated-coconut","candidate":"grated coconut","label":0,"negativeType":"hard"}
+{"pairId":"coconut-milk#2|fresh-red-chili","split":"train","mentionId":"coconut-milk#2","mention":"santan","candidateId":"fresh-red-chili","candidate":"fresh red chili","label":0,"negativeType":"ordinary"}
+{"pairId":"coconut-milk#2|cauliflower","split":"train","mentionId":"coconut-milk#2","mention":"santan","candidateId":"cauliflower","candidate":"cauliflower","label":0,"negativeType":"ordinary"}
+{"pairId":"coconut-milk#3|coconut-milk","split":"train","mentionId":"coconut-milk#3","mention":"thick coconut cream","candidateId":"coconut-milk","candidate":"coconut milk","label":1,"negativeType":null}
+{"pairId":"coconut-milk#3|coconut-oil","split":"train","mentionId":"coconut-milk#3","mention":"thick coconut cream","candidateId":"coconut-oil","candidate":"coconut oil","label":0,"negativeType":"hard"}
+{"pairId":"coconut-milk#3|grated-coconut","split":"train","mentionId":"coconut-milk#3","mention":"thick coconut cream","candidateId":"grated-coconut","candidate":"grated coconut","label":0,"negativeType":"hard"}
+{"pairId":"coconut-milk#3|whole-chicken","split":"train","mentionId":"coconut-milk#3","mention":"thick coconut cream","candidateId":"whole-chicken","candidate":"whole chicken","label":0,"negativeType":"ordinary"}
+{"pairId":"coconut-milk#3|fresh-red-chili","split":"train","mentionId":"coconut-milk#3","mention":"thick coconut cream","candidateId":"fresh-red-chili","candidate":"fresh red chili","label":0,"negativeType":"ordinary"}
+{"pairId":"coconut-milk#4|coconut-milk","split":"train","mentionId":"coconut-milk#4","mention":"cocunut milk","candidateId":"coconut-milk","candidate":"coconut milk","label":1,"negativeType":null}
+{"pairId":"coconut-milk#4|coconut-oil","split":"train","mentionId":"coconut-milk#4","mention":"cocunut milk","candidateId":"coconut-oil","candidate":"coconut oil","label":0,"negativeType":"hard"}
+{"pairId":"coconut-milk#4|grated-coconut","split":"train","mentionId":"coconut-milk#4","mention":"cocunut milk","candidateId":"grated-coconut","candidate":"grated coconut","label":0,"negativeType":"hard"}
+{"pairId":"coconut-milk#4|white-rice","split":"train","mentionId":"coconut-milk#4","mention":"cocunut milk","candidateId":"white-rice","candidate":"white rice","label":0,"negativeType":"ordinary"}
+{"pairId":"coconut-milk#4|cauliflower","split":"train","mentionId":"coconut-milk#4","mention":"cocunut milk","candidateId":"cauliflower","candidate":"cauliflower","label":0,"negativeType":"ordinary"}
+{"pairId":"coconut-oil#1|coconut-oil","split":"train","mentionId":"coconut-oil#1","mention":"coconut oil","candidateId":"coconut-oil","candidate":"coconut oil","label":1,"negativeType":null}
+{"pairId":"coconut-oil#1|coconut-milk","split":"train","mentionId":"coconut-oil#1","mention":"coconut oil","candidateId":"coconut-milk","candidate":"coconut milk","label":0,"negativeType":"hard"}
+{"pairId":"coconut-oil#1|grated-coconut","split":"train","mentionId":"coconut-oil#1","mention":"coconut oil","candidateId":"grated-coconut","candidate":"grated coconut","label":0,"negativeType":"hard"}
+{"pairId":"coconut-oil#1|glutinous-rice","split":"train","mentionId":"coconut-oil#1","mention":"coconut oil","candidateId":"glutinous-rice","candidate":"glutinous rice","label":0,"negativeType":"ordinary"}
+{"pairId":"coconut-oil#1|anchovies","split":"train","mentionId":"coconut-oil#1","mention":"coconut oil","candidateId":"anchovies","candidate":"dried anchovies","label":0,"negativeType":"ordinary"}
+{"pairId":"coconut-oil#2|coconut-oil","split":"train","mentionId":"coconut-oil#2","mention":"minyak kelapa","candidateId":"coconut-oil","candidate":"coconut oil","label":1,"negativeType":null}
+{"pairId":"coconut-oil#2|coconut-milk","split":"train","mentionId":"coconut-oil#2","mention":"minyak kelapa","candidateId":"coconut-milk","candidate":"coconut milk","label":0,"negativeType":"hard"}
+{"pairId":"coconut-oil#2|grated-coconut","split":"train","mentionId":"coconut-oil#2","mention":"minyak kelapa","candidateId":"grated-coconut","candidate":"grated coconut","label":0,"negativeType":"hard"}
+{"pairId":"coconut-oil#2|prawn","split":"train","mentionId":"coconut-oil#2","mention":"minyak kelapa","candidateId":"prawn","candidate":"prawn","label":0,"negativeType":"ordinary"}
+{"pairId":"coconut-oil#2|cabbage","split":"train","mentionId":"coconut-oil#2","mention":"minyak kelapa","candidateId":"cabbage","candidate":"cabbage","label":0,"negativeType":"ordinary"}
+{"pairId":"coconut-oil#3|coconut-oil","split":"train","mentionId":"coconut-oil#3","mention":"virgin coconut oil, 500 ml","candidateId":"coconut-oil","candidate":"coconut oil","label":1,"negativeType":null}
+{"pairId":"coconut-oil#3|coconut-milk","split":"train","mentionId":"coconut-oil#3","mention":"virgin coconut oil, 500 ml","candidateId":"coconut-milk","candidate":"coconut milk","label":0,"negativeType":"hard"}
+{"pairId":"coconut-oil#3|grated-coconut","split":"train","mentionId":"coconut-oil#3","mention":"virgin coconut oil, 500 ml","candidateId":"grated-coconut","candidate":"grated coconut","label":0,"negativeType":"hard"}
+{"pairId":"coconut-oil#3|fresh-red-chili","split":"train","mentionId":"coconut-oil#3","mention":"virgin coconut oil, 500 ml","candidateId":"fresh-red-chili","candidate":"fresh red chili","label":0,"negativeType":"ordinary"}
+{"pairId":"coconut-oil#3|tomato","split":"train","mentionId":"coconut-oil#3","mention":"virgin coconut oil, 500 ml","candidateId":"tomato","candidate":"tomato","label":0,"negativeType":"ordinary"}
+{"pairId":"dried-chili#1|dried-chili","split":"train","mentionId":"dried-chili#1","mention":"dried chili","candidateId":"dried-chili","candidate":"dried chili","label":1,"negativeType":null}
+{"pairId":"dried-chili#1|chili-sauce","split":"train","mentionId":"dried-chili#1","mention":"dried chili","candidateId":"chili-sauce","candidate":"chili sauce","label":0,"negativeType":"hard"}
+{"pairId":"dried-chili#1|fresh-red-chili","split":"train","mentionId":"dried-chili#1","mention":"dried chili","candidateId":"fresh-red-chili","candidate":"fresh red chili","label":0,"negativeType":"hard"}
+{"pairId":"dried-chili#1|beef-brisket","split":"train","mentionId":"dried-chili#1","mention":"dried chili","candidateId":"beef-brisket","candidate":"beef brisket","label":0,"negativeType":"ordinary"}
+{"pairId":"dried-chili#1|tomato","split":"train","mentionId":"dried-chili#1","mention":"dried chili","candidateId":"tomato","candidate":"tomato","label":0,"negativeType":"ordinary"}
+{"pairId":"dried-chili#2|dried-chili","split":"train","mentionId":"dried-chili#2","mention":"cili kering","candidateId":"dried-chili","candidate":"dried chili","label":1,"negativeType":null}
+{"pairId":"dried-chili#2|chili-sauce","split":"train","mentionId":"dried-chili#2","mention":"cili kering","candidateId":"chili-sauce","candidate":"chili sauce","label":0,"negativeType":"hard"}
+{"pairId":"dried-chili#2|fresh-red-chili","split":"train","mentionId":"dried-chili#2","mention":"cili kering","candidateId":"fresh-red-chili","candidate":"fresh red chili","label":0,"negativeType":"hard"}
+{"pairId":"dried-chili#2|potato","split":"train","mentionId":"dried-chili#2","mention":"cili kering","candidateId":"potato","candidate":"potato","label":0,"negativeType":"ordinary"}
+{"pairId":"dried-chili#2|grated-coconut","split":"train","mentionId":"dried-chili#2","mention":"cili kering","candidateId":"grated-coconut","candidate":"grated coconut","label":0,"negativeType":"ordinary"}
+{"pairId":"dried-chili#3|dried-chili","split":"train","mentionId":"dried-chili#3","mention":"dried chilli flakes","candidateId":"dried-chili","candidate":"dried chili","label":1,"negativeType":null}
+{"pairId":"dried-chili#3|chili-sauce","split":"train","mentionId":"dried-chili#3","mention":"dried chilli flakes","candidateId":"chili-sauce","candidate":"chili sauce","label":0,"negativeType":"hard"}
+{"pairId":"dried-chili#3|fresh-red-chili","split":"train","mentionId":"dried-chili#3","mention":"dried chilli flakes","candidateId":"fresh-red-chili","candidate":"fresh red chili","label":0,"negativeType":"hard"}
+{"pairId":"dried-chili#3|lamb-shoulder","split":"train","mentionId":"dried-chili#3","mention":"dried chilli flakes","candidateId":"lamb-shoulder","candidate":"lamb shoulder","label":0,"negativeType":"ordinary"}
+{"pairId":"dried-chili#3|coconut-oil","split":"train","mentionId":"dried-chili#3","mention":"dried chilli flakes","candidateId":"coconut-oil","candidate":"coconut oil","label":0,"negativeType":"ordinary"}
+{"pairId":"fish-ball#1|fish-ball","split":"train","mentionId":"fish-ball#1","mention":"fish ball","candidateId":"fish-ball","candidate":"fish ball","label":1,"negativeType":null}
+{"pairId":"fish-ball#1|anchovies","split":"train","mentionId":"fish-ball#1","mention":"fish ball","candidateId":"anchovies","candidate":"dried anchovies","label":0,"negativeType":"hard"}
+{"pairId":"fish-ball#1|mackerel","split":"train","mentionId":"fish-ball#1","mention":"fish ball","candidateId":"mackerel","candidate":"mackerel","label":0,"negativeType":"hard"}
+{"pairId":"fish-ball#1|prawn","split":"train","mentionId":"fish-ball#1","mention":"fish ball","candidateId":"prawn","candidate":"prawn","label":0,"negativeType":"hard"}
+{"pairId":"fish-ball#1|tomato-sauce","split":"train","mentionId":"fish-ball#1","mention":"fish ball","candidateId":"tomato-sauce","candidate":"tomato sauce","label":0,"negativeType":"ordinary"}
+{"pairId":"fish-ball#1|chicken-stock","split":"train","mentionId":"fish-ball#1","mention":"fish ball","candidateId":"chicken-stock","candidate":"chicken stock","label":0,"negativeType":"ordinary"}
+{"pairId":"fish-ball#2|fish-ball","split":"train","mentionId":"fish-ball#2","mention":"bebola ikan","candidateId":"fish-ball","candidate":"fish ball","label":1,"negativeType":null}
+{"pairId":"fish-ball#2|anchovies","split":"train","mentionId":"fish-ball#2","mention":"bebola ikan","candidateId":"anchovies","candidate":"dried anchovies","label":0,"negativeType":"hard"}
+{"pairId":"fish-ball#2|mackerel","split":"train","mentionId":"fish-ball#2","mention":"bebola ikan","candidateId":"mackerel","candidate":"mackerel","label":0,"negativeType":"hard"}
+{"pairId":"fish-ball#2|prawn","split":"train","mentionId":"fish-ball#2","mention":"bebola ikan","candidateId":"prawn","candidate":"prawn","label":0,"negativeType":"hard"}
+{"pairId":"fish-ball#2|chicken-stock","split":"train","mentionId":"fish-ball#2","mention":"bebola ikan","candidateId":"chicken-stock","candidate":"chicken stock","label":0,"negativeType":"ordinary"}
+{"pairId":"fish-ball#2|whole-chicken","split":"train","mentionId":"fish-ball#2","mention":"bebola ikan","candidateId":"whole-chicken","candidate":"whole chicken","label":0,"negativeType":"ordinary"}
+{"pairId":"fish-ball#3|fish-ball","split":"train","mentionId":"fish-ball#3","mention":"fishballs","candidateId":"fish-ball","candidate":"fish ball","label":1,"negativeType":null}
+{"pairId":"fish-ball#3|anchovies","split":"train","mentionId":"fish-ball#3","mention":"fishballs","candidateId":"anchovies","candidate":"dried anchovies","label":0,"negativeType":"hard"}
+{"pairId":"fish-ball#3|mackerel","split":"train","mentionId":"fish-ball#3","mention":"fishballs","candidateId":"mackerel","candidate":"mackerel","label":0,"negativeType":"hard"}
+{"pairId":"fish-ball#3|prawn","split":"train","mentionId":"fish-ball#3","mention":"fishballs","candidateId":"prawn","candidate":"prawn","label":0,"negativeType":"hard"}
+{"pairId":"fish-ball#3|rice-flour","split":"train","mentionId":"fish-ball#3","mention":"fishballs","candidateId":"rice-flour","candidate":"rice flour","label":0,"negativeType":"ordinary"}
+{"pairId":"fish-ball#3|brown-rice","split":"train","mentionId":"fish-ball#3","mention":"fishballs","candidateId":"brown-rice","candidate":"brown rice","label":0,"negativeType":"ordinary"}
+{"pairId":"fresh-red-chili#1|fresh-red-chili","split":"train","mentionId":"fresh-red-chili#1","mention":"fresh red chili","candidateId":"fresh-red-chili","candidate":"fresh red chili","label":1,"negativeType":null}
+{"pairId":"fresh-red-chili#1|chili-sauce","split":"train","mentionId":"fresh-red-chili#1","mention":"fresh red chili","candidateId":"chili-sauce","candidate":"chili sauce","label":0,"negativeType":"hard"}
+{"pairId":"fresh-red-chili#1|dried-chili","split":"train","mentionId":"fresh-red-chili#1","mention":"fresh red chili","candidateId":"dried-chili","candidate":"dried chili","label":0,"negativeType":"hard"}
+{"pairId":"fresh-red-chili#1|broccoli","split":"train","mentionId":"fresh-red-chili#1","mention":"fresh red chili","candidateId":"broccoli","candidate":"broccoli","label":0,"negativeType":"ordinary"}
+{"pairId":"fresh-red-chili#1|brown-rice","split":"train","mentionId":"fresh-red-chili#1","mention":"fresh red chili","candidateId":"brown-rice","candidate":"brown rice","label":0,"negativeType":"ordinary"}
+{"pairId":"fresh-red-chili#2|fresh-red-chili","split":"train","mentionId":"fresh-red-chili#2","mention":"cili merah","candidateId":"fresh-red-chili","candidate":"fresh red chili","label":1,"negativeType":null}
+{"pairId":"fresh-red-chili#2|chili-sauce","split":"train","mentionId":"fresh-red-chili#2","mention":"cili merah","candidateId":"chili-sauce","candidate":"chili sauce","label":0,"negativeType":"hard"}
+{"pairId":"fresh-red-chili#2|dried-chili","split":"train","mentionId":"fresh-red-chili#2","mention":"cili merah","candidateId":"dried-chili","candidate":"dried chili","label":0,"negativeType":"hard"}
+{"pairId":"fresh-red-chili#2|sweet-potato","split":"train","mentionId":"fresh-red-chili#2","mention":"cili merah","candidateId":"sweet-potato","candidate":"sweet potato","label":0,"negativeType":"ordinary"}
+{"pairId":"fresh-red-chili#2|chicken-breast","split":"train","mentionId":"fresh-red-chili#2","mention":"cili merah","candidateId":"chicken-breast","candidate":"chicken breast","label":0,"negativeType":"ordinary"}
+{"pairId":"fresh-red-chili#3|fresh-red-chili","split":"train","mentionId":"fresh-red-chili#3","mention":"red chillies","candidateId":"fresh-red-chili","candidate":"fresh red chili","label":1,"negativeType":null}
+{"pairId":"fresh-red-chili#3|chili-sauce","split":"train","mentionId":"fresh-red-chili#3","mention":"red chillies","candidateId":"chili-sauce","candidate":"chili sauce","label":0,"negativeType":"hard"}
+{"pairId":"fresh-red-chili#3|dried-chili","split":"train","mentionId":"fresh-red-chili#3","mention":"red chillies","candidateId":"dried-chili","candidate":"dried chili","label":0,"negativeType":"hard"}
+{"pairId":"fresh-red-chili#3|prawn","split":"train","mentionId":"fresh-red-chili#3","mention":"red chillies","candidateId":"prawn","candidate":"prawn","label":0,"negativeType":"ordinary"}
+{"pairId":"fresh-red-chili#3|broccoli","split":"train","mentionId":"fresh-red-chili#3","mention":"red chillies","candidateId":"broccoli","candidate":"broccoli","label":0,"negativeType":"ordinary"}
+{"pairId":"glutinous-rice#1|glutinous-rice","split":"train","mentionId":"glutinous-rice#1","mention":"glutinous rice","candidateId":"glutinous-rice","candidate":"glutinous rice","label":1,"negativeType":null}
+{"pairId":"glutinous-rice#1|brown-rice","split":"train","mentionId":"glutinous-rice#1","mention":"glutinous rice","candidateId":"brown-rice","candidate":"brown rice","label":0,"negativeType":"hard"}
+{"pairId":"glutinous-rice#1|rice-flour","split":"train","mentionId":"glutinous-rice#1","mention":"glutinous rice","candidateId":"rice-flour","candidate":"rice flour","label":0,"negativeType":"hard"}
+{"pairId":"glutinous-rice#1|white-rice","split":"train","mentionId":"glutinous-rice#1","mention":"glutinous rice","candidateId":"white-rice","candidate":"white rice","label":0,"negativeType":"hard"}
+{"pairId":"glutinous-rice#1|anchovies","split":"train","mentionId":"glutinous-rice#1","mention":"glutinous rice","candidateId":"anchovies","candidate":"dried anchovies","label":0,"negativeType":"ordinary"}
+{"pairId":"glutinous-rice#1|beef-brisket","split":"train","mentionId":"glutinous-rice#1","mention":"glutinous rice","candidateId":"beef-brisket","candidate":"beef brisket","label":0,"negativeType":"ordinary"}
+{"pairId":"glutinous-rice#2|glutinous-rice","split":"train","mentionId":"glutinous-rice#2","mention":"pulut","candidateId":"glutinous-rice","candidate":"glutinous rice","label":1,"negativeType":null}
+{"pairId":"glutinous-rice#2|brown-rice","split":"train","mentionId":"glutinous-rice#2","mention":"pulut","candidateId":"brown-rice","candidate":"brown rice","label":0,"negativeType":"hard"}
+{"pairId":"glutinous-rice#2|rice-flour","split":"train","mentionId":"glutinous-rice#2","mention":"pulut","candidateId":"rice-flour","candidate":"rice flour","label":0,"negativeType":"hard"}
+{"pairId":"glutinous-rice#2|white-rice","split":"train","mentionId":"glutinous-rice#2","mention":"pulut","candidateId":"white-rice","candidate":"white rice","label":0,"negativeType":"hard"}
+{"pairId":"glutinous-rice#2|beef-brisket","split":"train","mentionId":"glutinous-rice#2","mention":"pulut","candidateId":"beef-brisket","candidate":"beef brisket","label":0,"negativeType":"ordinary"}
+{"pairId":"glutinous-rice#2|coconut-milk","split":"train","mentionId":"glutinous-rice#2","mention":"pulut","candidateId":"coconut-milk","candidate":"coconut milk","label":0,"negativeType":"ordinary"}
+{"pairId":"glutinous-rice#3|glutinous-rice","split":"train","mentionId":"glutinous-rice#3","mention":"sticky rice","candidateId":"glutinous-rice","candidate":"glutinous rice","label":1,"negativeType":null}
+{"pairId":"glutinous-rice#3|brown-rice","split":"train","mentionId":"glutinous-rice#3","mention":"sticky rice","candidateId":"brown-rice","candidate":"brown rice","label":0,"negativeType":"hard"}
+{"pairId":"glutinous-rice#3|rice-flour","split":"train","mentionId":"glutinous-rice#3","mention":"sticky rice","candidateId":"rice-flour","candidate":"rice flour","label":0,"negativeType":"hard"}
+{"pairId":"glutinous-rice#3|white-rice","split":"train","mentionId":"glutinous-rice#3","mention":"sticky rice","candidateId":"white-rice","candidate":"white rice","label":0,"negativeType":"hard"}
+{"pairId":"glutinous-rice#3|fresh-red-chili","split":"train","mentionId":"glutinous-rice#3","mention":"sticky rice","candidateId":"fresh-red-chili","candidate":"fresh red chili","label":0,"negativeType":"ordinary"}
+{"pairId":"glutinous-rice#3|beef-brisket","split":"train","mentionId":"glutinous-rice#3","mention":"sticky rice","candidateId":"beef-brisket","candidate":"beef brisket","label":0,"negativeType":"ordinary"}
+{"pairId":"glutinous-rice#4|glutinous-rice","split":"train","mentionId":"glutinous-rice#4","mention":"glutenous rice","candidateId":"glutinous-rice","candidate":"glutinous rice","label":1,"negativeType":null}
+{"pairId":"glutinous-rice#4|brown-rice","split":"train","mentionId":"glutinous-rice#4","mention":"glutenous rice","candidateId":"brown-rice","candidate":"brown rice","label":0,"negativeType":"hard"}
+{"pairId":"glutinous-rice#4|rice-flour","split":"train","mentionId":"glutinous-rice#4","mention":"glutenous rice","candidateId":"rice-flour","candidate":"rice flour","label":0,"negativeType":"hard"}
+{"pairId":"glutinous-rice#4|white-rice","split":"train","mentionId":"glutinous-rice#4","mention":"glutenous rice","candidateId":"white-rice","candidate":"white rice","label":0,"negativeType":"hard"}
+{"pairId":"glutinous-rice#4|cauliflower","split":"train","mentionId":"glutinous-rice#4","mention":"glutenous rice","candidateId":"cauliflower","candidate":"cauliflower","label":0,"negativeType":"ordinary"}
+{"pairId":"glutinous-rice#4|chili-sauce","split":"train","mentionId":"glutinous-rice#4","mention":"glutenous rice","candidateId":"chili-sauce","candidate":"chili sauce","label":0,"negativeType":"ordinary"}
+{"pairId":"grated-coconut#1|grated-coconut","split":"train","mentionId":"grated-coconut#1","mention":"grated coconut","candidateId":"grated-coconut","candidate":"grated coconut","label":1,"negativeType":null}
+{"pairId":"grated-coconut#1|coconut-milk","split":"train","mentionId":"grated-coconut#1","mention":"grated coconut","candidateId":"coconut-milk","candidate":"coconut milk","label":0,"negativeType":"hard"}
+{"pairId":"grated-coconut#1|coconut-oil","split":"train","mentionId":"grated-coconut#1","mention":"grated coconut","candidateId":"coconut-oil","candidate":"coconut oil","label":0,"negativeType":"hard"}
+{"pairId":"grated-coconut#1|mackerel","split":"train","mentionId":"grated-coconut#1","mention":"grated coconut","candidateId":"mackerel","candidate":"mackerel","label":0,"negativeType":"ordinary"}
+{"pairId":"grated-coconut#1|potato","split":"train","mentionId":"grated-coconut#1","mention":"grated coconut","candidateId":"potato","candidate":"potato","label":0,"negativeType":"ordinary"}
+{"pairId":"grated-coconut#2|grated-coconut","split":"train","mentionId":"grated-coconut#2","mention":"kelapa parut","candidateId":"grated-coconut","candidate":"grated coconut","label":1,"negativeType":null}
+{"pairId":"grated-coconut#2|coconut-milk","split":"train","mentionId":"grated-coconut#2","mention":"kelapa parut","candidateId":"coconut-milk","candidate":"coconut milk","label":0,"negativeType":"hard"}
+{"pairId":"grated-coconut#2|coconut-oil","split":"train","mentionId":"grated-coconut#2","mention":"kelapa parut","candidateId":"coconut-oil","candidate":"coconut oil","label":0,"negativeType":"hard"}
+{"pairId":"grated-coconut#2|lamb-shoulder","split":"train","mentionId":"grated-coconut#2","mention":"kelapa parut","candidateId":"lamb-shoulder","candidate":"lamb shoulder","label":0,"negativeType":"ordinary"}
+{"pairId":"grated-coconut#2|fresh-red-chili","split":"train","mentionId":"grated-coconut#2","mention":"kelapa parut","candidateId":"fresh-red-chili","candidate":"fresh red chili","label":0,"negativeType":"ordinary"}
+{"pairId":"grated-coconut#3|grated-coconut","split":"train","mentionId":"grated-coconut#3","mention":"desiccated coconut","candidateId":"grated-coconut","candidate":"grated coconut","label":1,"negativeType":null}
+{"pairId":"grated-coconut#3|coconut-milk","split":"train","mentionId":"grated-coconut#3","mention":"desiccated coconut","candidateId":"coconut-milk","candidate":"coconut milk","label":0,"negativeType":"hard"}
+{"pairId":"grated-coconut#3|coconut-oil","split":"train","mentionId":"grated-coconut#3","mention":"desiccated coconut","candidateId":"coconut-oil","candidate":"coconut oil","label":0,"negativeType":"hard"}
+{"pairId":"grated-coconut#3|rice-flour","split":"train","mentionId":"grated-coconut#3","mention":"desiccated coconut","candidateId":"rice-flour","candidate":"rice flour","label":0,"negativeType":"ordinary"}
+{"pairId":"grated-coconut#3|white-rice","split":"train","mentionId":"grated-coconut#3","mention":"desiccated coconut","candidateId":"white-rice","candidate":"white rice","label":0,"negativeType":"ordinary"}
+{"pairId":"lamb-shoulder#1|lamb-shoulder","split":"train","mentionId":"lamb-shoulder#1","mention":"lamb shoulder","candidateId":"lamb-shoulder","candidate":"lamb shoulder","label":1,"negativeType":null}
+{"pairId":"lamb-shoulder#1|beef-brisket","split":"train","mentionId":"lamb-shoulder#1","mention":"lamb shoulder","candidateId":"beef-brisket","candidate":"beef brisket","label":0,"negativeType":"hard"}
+{"pairId":"lamb-shoulder#1|beef-mince","split":"train","mentionId":"lamb-shoulder#1","mention":"lamb shoulder","candidateId":"beef-mince","candidate":"minced beef","label":0,"negativeType":"hard"}
+{"pairId":"lamb-shoulder#1|dried-chili","split":"train","mentionId":"lamb-shoulder#1","mention":"lamb shoulder","candidateId":"dried-chili","candidate":"dried chili","label":0,"negativeType":"ordinary"}
+{"pairId":"lamb-shoulder#1|fish-ball","split":"train","mentionId":"lamb-shoulder#1","mention":"lamb shoulder","candidateId":"fish-ball","candidate":"fish ball","label":0,"negativeType":"ordinary"}
+{"pairId":"lamb-shoulder#2|lamb-shoulder","split":"train","mentionId":"lamb-shoulder#2","mention":"daging kambing","candidateId":"lamb-shoulder","candidate":"lamb shoulder","label":1,"negativeType":null}
+{"pairId":"lamb-shoulder#2|beef-brisket","split":"train","mentionId":"lamb-shoulder#2","mention":"daging kambing","candidateId":"beef-brisket","candidate":"beef brisket","label":0,"negativeType":"hard"}
+{"pairId":"lamb-shoulder#2|beef-mince","split":"train","mentionId":"lamb-shoulder#2","mention":"daging kambing","candidateId":"beef-mince","candidate":"minced beef","label":0,"negativeType":"hard"}
+{"pairId":"lamb-shoulder#2|broccoli","split":"train","mentionId":"lamb-shoulder#2","mention":"daging kambing","candidateId":"broccoli","candidate":"broccoli","label":0,"negativeType":"ordinary"}
+{"pairId":"lamb-shoulder#2|tomato-sauce","split":"train","mentionId":"lamb-shoulder#2","mention":"daging kambing","candidateId":"tomato-sauce","candidate":"tomato sauce","label":0,"negativeType":"ordinary"}
+{"pairId":"lamb-shoulder#3|lamb-shoulder","split":"train","mentionId":"lamb-shoulder#3","mention":"mutton shoulder","candidateId":"lamb-shoulder","candidate":"lamb shoulder","label":1,"negativeType":null}
+{"pairId":"lamb-shoulder#3|beef-brisket","split":"train","mentionId":"lamb-shoulder#3","mention":"mutton shoulder","candidateId":"beef-brisket","candidate":"beef brisket","label":0,"negativeType":"hard"}
+{"pairId":"lamb-shoulder#3|beef-mince","split":"train","mentionId":"lamb-shoulder#3","mention":"mutton shoulder","candidateId":"beef-mince","candidate":"minced beef","label":0,"negativeType":"hard"}
+{"pairId":"lamb-shoulder#3|coconut-oil","split":"train","mentionId":"lamb-shoulder#3","mention":"mutton shoulder","candidateId":"coconut-oil","candidate":"coconut oil","label":0,"negativeType":"ordinary"}
+{"pairId":"lamb-shoulder#3|rice-flour","split":"train","mentionId":"lamb-shoulder#3","mention":"mutton shoulder","candidateId":"rice-flour","candidate":"rice flour","label":0,"negativeType":"ordinary"}
+{"pairId":"mackerel#1|mackerel","split":"train","mentionId":"mackerel#1","mention":"mackerel","candidateId":"mackerel","candidate":"mackerel","label":1,"negativeType":null}
+{"pairId":"mackerel#1|anchovies","split":"train","mentionId":"mackerel#1","mention":"mackerel","candidateId":"anchovies","candidate":"dried anchovies","label":0,"negativeType":"hard"}
+{"pairId":"mackerel#1|fish-ball","split":"train","mentionId":"mackerel#1","mention":"mackerel","candidateId":"fish-ball","candidate":"fish ball","label":0,"negativeType":"hard"}
+{"pairId":"mackerel#1|prawn","split":"train","mentionId":"mackerel#1","mention":"mackerel","candidateId":"prawn","candidate":"prawn","label":0,"negativeType":"hard"}
+{"pairId":"mackerel#1|broccoli","split":"train","mentionId":"mackerel#1","mention":"mackerel","candidateId":"broccoli","candidate":"broccoli","label":0,"negativeType":"ordinary"}
+{"pairId":"mackerel#1|dried-chili","split":"train","mentionId":"mackerel#1","mention":"mackerel","candidateId":"dried-chili","candidate":"dried chili","label":0,"negativeType":"ordinary"}
+{"pairId":"mackerel#2|mackerel","split":"train","mentionId":"mackerel#2","mention":"ikan kembung","candidateId":"mackerel","candidate":"mackerel","label":1,"negativeType":null}
+{"pairId":"mackerel#2|anchovies","split":"train","mentionId":"mackerel#2","mention":"ikan kembung","candidateId":"anchovies","candidate":"dried anchovies","label":0,"negativeType":"hard"}
+{"pairId":"mackerel#2|fish-ball","split":"train","mentionId":"mackerel#2","mention":"ikan kembung","candidateId":"fish-ball","candidate":"fish ball","label":0,"negativeType":"hard"}
+{"pairId":"mackerel#2|prawn","split":"train","mentionId":"mackerel#2","mention":"ikan kembung","candidateId":"prawn","candidate":"prawn","label":0,"negativeType":"hard"}
+{"pairId":"mackerel#2|whole-chicken","split":"train","mentionId":"mackerel#2","mention":"ikan kembung","candidateId":"whole-chicken","candidate":"whole chicken","label":0,"negativeType":"ordinary"}
+{"pairId":"mackerel#2|glutinous-rice","split":"train","mentionId":"mackerel#2","mention":"ikan kembung","candidateId":"glutinous-rice","candidate":"glutinous rice","label":0,"negativeType":"ordinary"}
+{"pairId":"mackerel#3|mackerel","split":"train","mentionId":"mackerel#3","mention":"mackeral","candidateId":"mackerel","candidate":"mackerel","label":1,"negativeType":null}
+{"pairId":"mackerel#3|anchovies","split":"train","mentionId":"mackerel#3","mention":"mackeral","candidateId":"anchovies","candidate":"dried anchovies","label":0,"negativeType":"hard"}
+{"pairId":"mackerel#3|fish-ball","split":"train","mentionId":"mackerel#3","mention":"mackeral","candidateId":"fish-ball","candidate":"fish ball","label":0,"negativeType":"hard"}
+{"pairId":"mackerel#3|prawn","split":"train","mentionId":"mackerel#3","mention":"mackeral","candidateId":"prawn","candidate":"prawn","label":0,"negativeType":"hard"}
+{"pairId":"mackerel#3|lamb-shoulder","split":"train","mentionId":"mackerel#3","mention":"mackeral","candidateId":"lamb-shoulder","candidate":"lamb shoulder","label":0,"negativeType":"ordinary"}
+{"pairId":"mackerel#3|chicken-breast","split":"train","mentionId":"mackerel#3","mention":"mackeral","candidateId":"chicken-breast","candidate":"chicken breast","label":0,"negativeType":"ordinary"}
+{"pairId":"potato#1|potato","split":"train","mentionId":"potato#1","mention":"potato","candidateId":"potato","candidate":"potato","label":1,"negativeType":null}
+{"pairId":"potato#1|sweet-potato","split":"train","mentionId":"potato#1","mention":"potato","candidateId":"sweet-potato","candidate":"sweet potato","label":0,"negativeType":"hard"}
+{"pairId":"potato#1|tomato","split":"train","mentionId":"potato#1","mention":"potato","candidateId":"tomato","candidate":"tomato","label":0,"negativeType":"hard"}
+{"pairId":"potato#1|tomato-sauce","split":"train","mentionId":"potato#1","mention":"potato","candidateId":"tomato-sauce","candidate":"tomato sauce","label":0,"negativeType":"hard"}
+{"pairId":"potato#1|broccoli","split":"train","mentionId":"potato#1","mention":"potato","candidateId":"broccoli","candidate":"broccoli","label":0,"negativeType":"ordinary"}
+{"pairId":"potato#1|anchovies","split":"train","mentionId":"potato#1","mention":"potato","candidateId":"anchovies","candidate":"dried anchovies","label":0,"negativeType":"ordinary"}
+{"pairId":"potato#2|potato","split":"train","mentionId":"potato#2","mention":"ubi kentang","candidateId":"potato","candidate":"potato","label":1,"negativeType":null}
+{"pairId":"potato#2|sweet-potato","split":"train","mentionId":"potato#2","mention":"ubi kentang","candidateId":"sweet-potato","candidate":"sweet potato","label":0,"negativeType":"hard"}
+{"pairId":"potato#2|tomato","split":"train","mentionId":"potato#2","mention":"ubi kentang","candidateId":"tomato","candidate":"tomato","label":0,"negativeType":"hard"}
+{"pairId":"potato#2|tomato-sauce","split":"train","mentionId":"potato#2","mention":"ubi kentang","candidateId":"tomato-sauce","candidate":"tomato sauce","label":0,"negativeType":"hard"}
+{"pairId":"potato#2|coconut-oil","split":"train","mentionId":"potato#2","mention":"ubi kentang","candidateId":"coconut-oil","candidate":"coconut oil","label":0,"negativeType":"ordinary"}
+{"pairId":"potato#2|white-rice","split":"train","mentionId":"potato#2","mention":"ubi kentang","candidateId":"white-rice","candidate":"white rice","label":0,"negativeType":"ordinary"}
+{"pairId":"potato#3|potato","split":"train","mentionId":"potato#3","mention":"potatoes, 1 kg","candidateId":"potato","candidate":"potato","label":1,"negativeType":null}
+{"pairId":"potato#3|sweet-potato","split":"train","mentionId":"potato#3","mention":"potatoes, 1 kg","candidateId":"sweet-potato","candidate":"sweet potato","label":0,"negativeType":"hard"}
+{"pairId":"potato#3|tomato","split":"train","mentionId":"potato#3","mention":"potatoes, 1 kg","candidateId":"tomato","candidate":"tomato","label":0,"negativeType":"hard"}
+{"pairId":"potato#3|tomato-sauce","split":"train","mentionId":"potato#3","mention":"potatoes, 1 kg","candidateId":"tomato-sauce","candidate":"tomato sauce","label":0,"negativeType":"hard"}
+{"pairId":"potato#3|chili-sauce","split":"train","mentionId":"potato#3","mention":"potatoes, 1 kg","candidateId":"chili-sauce","candidate":"chili sauce","label":0,"negativeType":"ordinary"}
+{"pairId":"potato#3|beef-brisket","split":"train","mentionId":"potato#3","mention":"potatoes, 1 kg","candidateId":"beef-brisket","candidate":"beef brisket","label":0,"negativeType":"ordinary"}
+{"pairId":"prawn#1|prawn","split":"train","mentionId":"prawn#1","mention":"prawn","candidateId":"prawn","candidate":"prawn","label":1,"negativeType":null}
+{"pairId":"prawn#1|anchovies","split":"train","mentionId":"prawn#1","mention":"prawn","candidateId":"anchovies","candidate":"dried anchovies","label":0,"negativeType":"hard"}
+{"pairId":"prawn#1|fish-ball","split":"train","mentionId":"prawn#1","mention":"prawn","candidateId":"fish-ball","candidate":"fish ball","label":0,"negativeType":"hard"}
+{"pairId":"prawn#1|mackerel","split":"train","mentionId":"prawn#1","mention":"prawn","candidateId":"mackerel","candidate":"mackerel","label":0,"negativeType":"hard"}
+{"pairId":"prawn#1|chicken-stock","split":"train","mentionId":"prawn#1","mention":"prawn","candidateId":"chicken-stock","candidate":"chicken stock","label":0,"negativeType":"ordinary"}
+{"pairId":"prawn#1|chicken-thigh","split":"train","mentionId":"prawn#1","mention":"prawn","candidateId":"chicken-thigh","candidate":"chicken thigh","label":0,"negativeType":"ordinary"}
+{"pairId":"prawn#2|prawn","split":"train","mentionId":"prawn#2","mention":"udang","candidateId":"prawn","candidate":"prawn","label":1,"negativeType":null}
+{"pairId":"prawn#2|anchovies","split":"train","mentionId":"prawn#2","mention":"udang","candidateId":"anchovies","candidate":"dried anchovies","label":0,"negativeType":"hard"}
+{"pairId":"prawn#2|fish-ball","split":"train","mentionId":"prawn#2","mention":"udang","candidateId":"fish-ball","candidate":"fish ball","label":0,"negativeType":"hard"}
+{"pairId":"prawn#2|mackerel","split":"train","mentionId":"prawn#2","mention":"udang","candidateId":"mackerel","candidate":"mackerel","label":0,"negativeType":"hard"}
+{"pairId":"prawn#2|chicken-thigh","split":"train","mentionId":"prawn#2","mention":"udang","candidateId":"chicken-thigh","candidate":"chicken thigh","label":0,"negativeType":"ordinary"}
+{"pairId":"prawn#2|chili-sauce","split":"train","mentionId":"prawn#2","mention":"udang","candidateId":"chili-sauce","candidate":"chili sauce","label":0,"negativeType":"ordinary"}
+{"pairId":"prawn#3|prawn","split":"train","mentionId":"prawn#3","mention":"shrimp","candidateId":"prawn","candidate":"prawn","label":1,"negativeType":null}
+{"pairId":"prawn#3|anchovies","split":"train","mentionId":"prawn#3","mention":"shrimp","candidateId":"anchovies","candidate":"dried anchovies","label":0,"negativeType":"hard"}
+{"pairId":"prawn#3|fish-ball","split":"train","mentionId":"prawn#3","mention":"shrimp","candidateId":"fish-ball","candidate":"fish ball","label":0,"negativeType":"hard"}
+{"pairId":"prawn#3|mackerel","split":"train","mentionId":"prawn#3","mention":"shrimp","candidateId":"mackerel","candidate":"mackerel","label":0,"negativeType":"hard"}
+{"pairId":"prawn#3|tomato","split":"train","mentionId":"prawn#3","mention":"shrimp","candidateId":"tomato","candidate":"tomato","label":0,"negativeType":"ordinary"}
+{"pairId":"prawn#3|potato","split":"train","mentionId":"prawn#3","mention":"shrimp","candidateId":"potato","candidate":"potato","label":0,"negativeType":"ordinary"}
+{"pairId":"prawn#4|prawn","split":"train","mentionId":"prawn#4","mention":"prawns, peeled","candidateId":"prawn","candidate":"prawn","label":1,"negativeType":null}
+{"pairId":"prawn#4|anchovies","split":"train","mentionId":"prawn#4","mention":"prawns, peeled","candidateId":"anchovies","candidate":"dried anchovies","label":0,"negativeType":"hard"}
+{"pairId":"prawn#4|fish-ball","split":"train","mentionId":"prawn#4","mention":"prawns, peeled","candidateId":"fish-ball","candidate":"fish ball","label":0,"negativeType":"hard"}
+{"pairId":"prawn#4|mackerel","split":"train","mentionId":"prawn#4","mention":"prawns, peeled","candidateId":"mackerel","candidate":"mackerel","label":0,"negativeType":"hard"}
+{"pairId":"prawn#4|coconut-milk","split":"train","mentionId":"prawn#4","mention":"prawns, peeled","candidateId":"coconut-milk","candidate":"coconut milk","label":0,"negativeType":"ordinary"}
+{"pairId":"prawn#4|cabbage","split":"train","mentionId":"prawn#4","mention":"prawns, peeled","candidateId":"cabbage","candidate":"cabbage","label":0,"negativeType":"ordinary"}
+{"pairId":"rice-flour#1|rice-flour","split":"train","mentionId":"rice-flour#1","mention":"rice flour","candidateId":"rice-flour","candidate":"rice flour","label":1,"negativeType":null}
+{"pairId":"rice-flour#1|brown-rice","split":"train","mentionId":"rice-flour#1","mention":"rice flour","candidateId":"brown-rice","candidate":"brown rice","label":0,"negativeType":"hard"}
+{"pairId":"rice-flour#1|glutinous-rice","split":"train","mentionId":"rice-flour#1","mention":"rice flour","candidateId":"glutinous-rice","candidate":"glutinous rice","label":0,"negativeType":"hard"}
+{"pairId":"rice-flour#1|white-rice","split":"train","mentionId":"rice-flour#1","mention":"rice flour","candidateId":"white-rice","candidate":"white rice","label":0,"negativeType":"hard"}
+{"pairId":"rice-flour#1|grated-coconut","split":"train","mentionId":"rice-flour#1","mention":"rice flour","candidateId":"grated-coconut","candidate":"grated coconut","label":0,"negativeType":"ordinary"}
+{"pairId":"rice-flour#1|tomato-sauce","split":"train","mentionId":"rice-flour#1","mention":"rice flour","candidateId":"tomato-sauce","candidate":"tomato sauce","label":0,"negativeType":"ordinary"}
+{"pairId":"rice-flour#2|rice-flour","split":"train","mentionId":"rice-flour#2","mention":"tepung beras","candidateId":"rice-flour","candidate":"rice flour","label":1,"negativeType":null}
+{"pairId":"rice-flour#2|brown-rice","split":"train","mentionId":"rice-flour#2","mention":"tepung beras","candidateId":"brown-rice","candidate":"brown rice","label":0,"negativeType":"hard"}
+{"pairId":"rice-flour#2|glutinous-rice","split":"train","mentionId":"rice-flour#2","mention":"tepung beras","candidateId":"glutinous-rice","candidate":"glutinous rice","label":0,"negativeType":"hard"}
+{"pairId":"rice-flour#2|white-rice","split":"train","mentionId":"rice-flour#2","mention":"tepung beras","candidateId":"white-rice","candidate":"white rice","label":0,"negativeType":"hard"}
+{"pairId":"rice-flour#2|potato","split":"train","mentionId":"rice-flour#2","mention":"tepung beras","candidateId":"potato","candidate":"potato","label":0,"negativeType":"ordinary"}
+{"pairId":"rice-flour#2|fish-ball","split":"train","mentionId":"rice-flour#2","mention":"tepung beras","candidateId":"fish-ball","candidate":"fish ball","label":0,"negativeType":"ordinary"}
+{"pairId":"rice-flour#3|rice-flour","split":"train","mentionId":"rice-flour#3","mention":"rice flour, 500 g","candidateId":"rice-flour","candidate":"rice flour","label":1,"negativeType":null}
+{"pairId":"rice-flour#3|brown-rice","split":"train","mentionId":"rice-flour#3","mention":"rice flour, 500 g","candidateId":"brown-rice","candidate":"brown rice","label":0,"negativeType":"hard"}
+{"pairId":"rice-flour#3|glutinous-rice","split":"train","mentionId":"rice-flour#3","mention":"rice flour, 500 g","candidateId":"glutinous-rice","candidate":"glutinous rice","label":0,"negativeType":"hard"}
+{"pairId":"rice-flour#3|white-rice","split":"train","mentionId":"rice-flour#3","mention":"rice flour, 500 g","candidateId":"white-rice","candidate":"white rice","label":0,"negativeType":"hard"}
+{"pairId":"rice-flour#3|fresh-red-chili","split":"train","mentionId":"rice-flour#3","mention":"rice flour, 500 g","candidateId":"fresh-red-chili","candidate":"fresh red chili","label":0,"negativeType":"ordinary"}
+{"pairId":"rice-flour#3|tomato-sauce","split":"train","mentionId":"rice-flour#3","mention":"rice flour, 500 g","candidateId":"tomato-sauce","candidate":"tomato sauce","label":0,"negativeType":"ordinary"}
+{"pairId":"sweet-potato#1|sweet-potato","split":"train","mentionId":"sweet-potato#1","mention":"sweet potato","candidateId":"sweet-potato","candidate":"sweet potato","label":1,"negativeType":null}
+{"pairId":"sweet-potato#1|potato","split":"train","mentionId":"sweet-potato#1","mention":"sweet potato","candidateId":"potato","candidate":"potato","label":0,"negativeType":"hard"}
+{"pairId":"sweet-potato#1|tomato","split":"train","mentionId":"sweet-potato#1","mention":"sweet potato","candidateId":"tomato","candidate":"tomato","label":0,"negativeType":"hard"}
+{"pairId":"sweet-potato#1|tomato-sauce","split":"train","mentionId":"sweet-potato#1","mention":"sweet potato","candidateId":"tomato-sauce","candidate":"tomato sauce","label":0,"negativeType":"hard"}
+{"pairId":"sweet-potato#1|dried-chili","split":"train","mentionId":"sweet-potato#1","mention":"sweet potato","candidateId":"dried-chili","candidate":"dried chili","label":0,"negativeType":"ordinary"}
+{"pairId":"sweet-potato#1|fish-ball","split":"train","mentionId":"sweet-potato#1","mention":"sweet potato","candidateId":"fish-ball","candidate":"fish ball","label":0,"negativeType":"ordinary"}
+{"pairId":"sweet-potato#2|sweet-potato","split":"train","mentionId":"sweet-potato#2","mention":"ubi keledek","candidateId":"sweet-potato","candidate":"sweet potato","label":1,"negativeType":null}
+{"pairId":"sweet-potato#2|potato","split":"train","mentionId":"sweet-potato#2","mention":"ubi keledek","candidateId":"potato","candidate":"potato","label":0,"negativeType":"hard"}
+{"pairId":"sweet-potato#2|tomato","split":"train","mentionId":"sweet-potato#2","mention":"ubi keledek","candidateId":"tomato","candidate":"tomato","label":0,"negativeType":"hard"}
+{"pairId":"sweet-potato#2|tomato-sauce","split":"train","mentionId":"sweet-potato#2","mention":"ubi keledek","candidateId":"tomato-sauce","candidate":"tomato sauce","label":0,"negativeType":"hard"}
+{"pairId":"sweet-potato#2|prawn","split":"train","mentionId":"sweet-potato#2","mention":"ubi keledek","candidateId":"prawn","candidate":"prawn","label":0,"negativeType":"ordinary"}
+{"pairId":"sweet-potato#2|chicken-thigh","split":"train","mentionId":"sweet-potato#2","mention":"ubi keledek","candidateId":"chicken-thigh","candidate":"chicken thigh","label":0,"negativeType":"ordinary"}
+{"pairId":"sweet-potato#3|sweet-potato","split":"train","mentionId":"sweet-potato#3","mention":"sweet potatos","candidateId":"sweet-potato","candidate":"sweet potato","label":1,"negativeType":null}
+{"pairId":"sweet-potato#3|potato","split":"train","mentionId":"sweet-potato#3","mention":"sweet potatos","candidateId":"potato","candidate":"potato","label":0,"negativeType":"hard"}
+{"pairId":"sweet-potato#3|tomato","split":"train","mentionId":"sweet-potato#3","mention":"sweet potatos","candidateId":"tomato","candidate":"tomato","label":0,"negativeType":"hard"}
+{"pairId":"sweet-potato#3|tomato-sauce","split":"train","mentionId":"sweet-potato#3","mention":"sweet potatos","candidateId":"tomato-sauce","candidate":"tomato sauce","label":0,"negativeType":"hard"}
+{"pairId":"sweet-potato#3|beef-brisket","split":"train","mentionId":"sweet-potato#3","mention":"sweet potatos","candidateId":"beef-brisket","candidate":"beef brisket","label":0,"negativeType":"ordinary"}
+{"pairId":"sweet-potato#3|cabbage","split":"train","mentionId":"sweet-potato#3","mention":"sweet potatos","candidateId":"cabbage","candidate":"cabbage","label":0,"negativeType":"ordinary"}
+{"pairId":"tomato#1|tomato","split":"train","mentionId":"tomato#1","mention":"tomato","candidateId":"tomato","candidate":"tomato","label":1,"negativeType":null}
+{"pairId":"tomato#1|potato","split":"train","mentionId":"tomato#1","mention":"tomato","candidateId":"potato","candidate":"potato","label":0,"negativeType":"hard"}
+{"pairId":"tomato#1|sweet-potato","split":"train","mentionId":"tomato#1","mention":"tomato","candidateId":"sweet-potato","candidate":"sweet potato","label":0,"negativeType":"hard"}
+{"pairId":"tomato#1|tomato-sauce","split":"train","mentionId":"tomato#1","mention":"tomato","candidateId":"tomato-sauce","candidate":"tomato sauce","label":0,"negativeType":"hard"}
+{"pairId":"tomato#1|fresh-red-chili","split":"train","mentionId":"tomato#1","mention":"tomato","candidateId":"fresh-red-chili","candidate":"fresh red chili","label":0,"negativeType":"ordinary"}
+{"pairId":"tomato#1|cabbage","split":"train","mentionId":"tomato#1","mention":"tomato","candidateId":"cabbage","candidate":"cabbage","label":0,"negativeType":"ordinary"}
+{"pairId":"tomato#2|tomato","split":"train","mentionId":"tomato#2","mention":"tomatoes","candidateId":"tomato","candidate":"tomato","label":1,"negativeType":null}
+{"pairId":"tomato#2|potato","split":"train","mentionId":"tomato#2","mention":"tomatoes","candidateId":"potato","candidate":"potato","label":0,"negativeType":"hard"}
+{"pairId":"tomato#2|sweet-potato","split":"train","mentionId":"tomato#2","mention":"tomatoes","candidateId":"sweet-potato","candidate":"sweet potato","label":0,"negativeType":"hard"}
+{"pairId":"tomato#2|tomato-sauce","split":"train","mentionId":"tomato#2","mention":"tomatoes","candidateId":"tomato-sauce","candidate":"tomato sauce","label":0,"negativeType":"hard"}
+{"pairId":"tomato#2|beef-mince","split":"train","mentionId":"tomato#2","mention":"tomatoes","candidateId":"beef-mince","candidate":"minced beef","label":0,"negativeType":"ordinary"}
+{"pairId":"tomato#2|cauliflower","split":"train","mentionId":"tomato#2","mention":"tomatoes","candidateId":"cauliflower","candidate":"cauliflower","label":0,"negativeType":"ordinary"}
+{"pairId":"tomato#3|tomato","split":"train","mentionId":"tomato#3","mention":"tomatos","candidateId":"tomato","candidate":"tomato","label":1,"negativeType":null}
+{"pairId":"tomato#3|potato","split":"train","mentionId":"tomato#3","mention":"tomatos","candidateId":"potato","candidate":"potato","label":0,"negativeType":"hard"}
+{"pairId":"tomato#3|sweet-potato","split":"train","mentionId":"tomato#3","mention":"tomatos","candidateId":"sweet-potato","candidate":"sweet potato","label":0,"negativeType":"hard"}
+{"pairId":"tomato#3|tomato-sauce","split":"train","mentionId":"tomato#3","mention":"tomatos","candidateId":"tomato-sauce","candidate":"tomato sauce","label":0,"negativeType":"hard"}
+{"pairId":"tomato#3|chicken-thigh","split":"train","mentionId":"tomato#3","mention":"tomatos","candidateId":"chicken-thigh","candidate":"chicken thigh","label":0,"negativeType":"ordinary"}
+{"pairId":"tomato#3|coconut-milk","split":"train","mentionId":"tomato#3","mention":"tomatos","candidateId":"coconut-milk","candidate":"coconut milk","label":0,"negativeType":"ordinary"}
+{"pairId":"tomato-sauce#1|tomato-sauce","split":"train","mentionId":"tomato-sauce#1","mention":"tomato sauce","candidateId":"tomato-sauce","candidate":"tomato sauce","label":1,"negativeType":null}
+{"pairId":"tomato-sauce#1|potato","split":"train","mentionId":"tomato-sauce#1","mention":"tomato sauce","candidateId":"potato","candidate":"potato","label":0,"negativeType":"hard"}
+{"pairId":"tomato-sauce#1|sweet-potato","split":"train","mentionId":"tomato-sauce#1","mention":"tomato sauce","candidateId":"sweet-potato","candidate":"sweet potato","label":0,"negativeType":"hard"}
+{"pairId":"tomato-sauce#1|tomato","split":"train","mentionId":"tomato-sauce#1","mention":"tomato sauce","candidateId":"tomato","candidate":"tomato","label":0,"negativeType":"hard"}
+{"pairId":"tomato-sauce#1|cauliflower","split":"train","mentionId":"tomato-sauce#1","mention":"tomato sauce","candidateId":"cauliflower","candidate":"cauliflower","label":0,"negativeType":"ordinary"}
+{"pairId":"tomato-sauce#1|grated-coconut","split":"train","mentionId":"tomato-sauce#1","mention":"tomato sauce","candidateId":"grated-coconut","candidate":"grated coconut","label":0,"negativeType":"ordinary"}
+{"pairId":"tomato-sauce#2|tomato-sauce","split":"train","mentionId":"tomato-sauce#2","mention":"sos tomato","candidateId":"tomato-sauce","candidate":"tomato sauce","label":1,"negativeType":null}
+{"pairId":"tomato-sauce#2|potato","split":"train","mentionId":"tomato-sauce#2","mention":"sos tomato","candidateId":"potato","candidate":"potato","label":0,"negativeType":"hard"}
+{"pairId":"tomato-sauce#2|sweet-potato","split":"train","mentionId":"tomato-sauce#2","mention":"sos tomato","candidateId":"sweet-potato","candidate":"sweet potato","label":0,"negativeType":"hard"}
+{"pairId":"tomato-sauce#2|tomato","split":"train","mentionId":"tomato-sauce#2","mention":"sos tomato","candidateId":"tomato","candidate":"tomato","label":0,"negativeType":"hard"}
+{"pairId":"tomato-sauce#2|anchovies","split":"train","mentionId":"tomato-sauce#2","mention":"sos tomato","candidateId":"anchovies","candidate":"dried anchovies","label":0,"negativeType":"ordinary"}
+{"pairId":"tomato-sauce#2|lamb-shoulder","split":"train","mentionId":"tomato-sauce#2","mention":"sos tomato","candidateId":"lamb-shoulder","candidate":"lamb shoulder","label":0,"negativeType":"ordinary"}
+{"pairId":"tomato-sauce#3|tomato-sauce","split":"train","mentionId":"tomato-sauce#3","mention":"ketchup","candidateId":"tomato-sauce","candidate":"tomato sauce","label":1,"negativeType":null}
+{"pairId":"tomato-sauce#3|potato","split":"train","mentionId":"tomato-sauce#3","mention":"ketchup","candidateId":"potato","candidate":"potato","label":0,"negativeType":"hard"}
+{"pairId":"tomato-sauce#3|sweet-potato","split":"train","mentionId":"tomato-sauce#3","mention":"ketchup","candidateId":"sweet-potato","candidate":"sweet potato","label":0,"negativeType":"hard"}
+{"pairId":"tomato-sauce#3|tomato","split":"train","mentionId":"tomato-sauce#3","mention":"ketchup","candidateId":"tomato","candidate":"tomato","label":0,"negativeType":"hard"}
+{"pairId":"tomato-sauce#3|prawn","split":"train","mentionId":"tomato-sauce#3","mention":"ketchup","candidateId":"prawn","candidate":"prawn","label":0,"negativeType":"ordinary"}
+{"pairId":"tomato-sauce#3|lamb-shoulder","split":"train","mentionId":"tomato-sauce#3","mention":"ketchup","candidateId":"lamb-shoulder","candidate":"lamb shoulder","label":0,"negativeType":"ordinary"}
+{"pairId":"unknown-household#1|chicken-breast","split":"train","mentionId":"unknown-household#1","mention":"dish soap","candidateId":"chicken-breast","candidate":"chicken breast","label":0,"negativeType":"unknown"}
+{"pairId":"unknown-household#1|coconut-milk","split":"train","mentionId":"unknown-household#1","mention":"dish soap","candidateId":"coconut-milk","candidate":"coconut milk","label":0,"negativeType":"unknown"}
+{"pairId":"unknown-household#1|lamb-shoulder","split":"train","mentionId":"unknown-household#1","mention":"dish soap","candidateId":"lamb-shoulder","candidate":"lamb shoulder","label":0,"negativeType":"unknown"}
+{"pairId":"unknown-household#2|cabbage","split":"train","mentionId":"unknown-household#2","mention":"paper towels","candidateId":"cabbage","candidate":"cabbage","label":0,"negativeType":"unknown"}
+{"pairId":"unknown-household#2|broccoli","split":"train","mentionId":"unknown-household#2","mention":"paper towels","candidateId":"broccoli","candidate":"broccoli","label":0,"negativeType":"unknown"}
+{"pairId":"unknown-household#2|glutinous-rice","split":"train","mentionId":"unknown-household#2","mention":"paper towels","candidateId":"glutinous-rice","candidate":"glutinous rice","label":0,"negativeType":"unknown"}
+{"pairId":"unknown-household#3|brown-rice","split":"train","mentionId":"unknown-household#3","mention":"laundry detergent","candidateId":"brown-rice","candidate":"brown rice","label":0,"negativeType":"unknown"}
+{"pairId":"unknown-household#3|broccoli","split":"train","mentionId":"unknown-household#3","mention":"laundry detergent","candidateId":"broccoli","candidate":"broccoli","label":0,"negativeType":"unknown"}
+{"pairId":"unknown-household#3|rice-flour","split":"train","mentionId":"unknown-household#3","mention":"laundry detergent","candidateId":"rice-flour","candidate":"rice flour","label":0,"negativeType":"unknown"}
+{"pairId":"white-rice#1|white-rice","split":"train","mentionId":"white-rice#1","mention":"white rice","candidateId":"white-rice","candidate":"white rice","label":1,"negativeType":null}
+{"pairId":"white-rice#1|brown-rice","split":"train","mentionId":"white-rice#1","mention":"white rice","candidateId":"brown-rice","candidate":"brown rice","label":0,"negativeType":"hard"}
+{"pairId":"white-rice#1|glutinous-rice","split":"train","mentionId":"white-rice#1","mention":"white rice","candidateId":"glutinous-rice","candidate":"glutinous rice","label":0,"negativeType":"hard"}
+{"pairId":"white-rice#1|rice-flour","split":"train","mentionId":"white-rice#1","mention":"white rice","candidateId":"rice-flour","candidate":"rice flour","label":0,"negativeType":"hard"}
+{"pairId":"white-rice#1|whole-chicken","split":"train","mentionId":"white-rice#1","mention":"white rice","candidateId":"whole-chicken","candidate":"whole chicken","label":0,"negativeType":"ordinary"}
+{"pairId":"white-rice#1|anchovies","split":"train","mentionId":"white-rice#1","mention":"white rice","candidateId":"anchovies","candidate":"dried anchovies","label":0,"negativeType":"ordinary"}
+{"pairId":"white-rice#2|white-rice","split":"train","mentionId":"white-rice#2","mention":"beras","candidateId":"white-rice","candidate":"white rice","label":1,"negativeType":null}
+{"pairId":"white-rice#2|brown-rice","split":"train","mentionId":"white-rice#2","mention":"beras","candidateId":"brown-rice","candidate":"brown rice","label":0,"negativeType":"hard"}
+{"pairId":"white-rice#2|glutinous-rice","split":"train","mentionId":"white-rice#2","mention":"beras","candidateId":"glutinous-rice","candidate":"glutinous rice","label":0,"negativeType":"hard"}
+{"pairId":"white-rice#2|rice-flour","split":"train","mentionId":"white-rice#2","mention":"beras","candidateId":"rice-flour","candidate":"rice flour","label":0,"negativeType":"hard"}
+{"pairId":"white-rice#2|chicken-breast","split":"train","mentionId":"white-rice#2","mention":"beras","candidateId":"chicken-breast","candidate":"chicken breast","label":0,"negativeType":"ordinary"}
+{"pairId":"white-rice#2|dried-chili","split":"train","mentionId":"white-rice#2","mention":"beras","candidateId":"dried-chili","candidate":"dried chili","label":0,"negativeType":"ordinary"}
+{"pairId":"white-rice#3|white-rice","split":"train","mentionId":"white-rice#3","mention":"jasmine rice, 5 kg","candidateId":"white-rice","candidate":"white rice","label":1,"negativeType":null}
+{"pairId":"white-rice#3|brown-rice","split":"train","mentionId":"white-rice#3","mention":"jasmine rice, 5 kg","candidateId":"brown-rice","candidate":"brown rice","label":0,"negativeType":"hard"}
+{"pairId":"white-rice#3|glutinous-rice","split":"train","mentionId":"white-rice#3","mention":"jasmine rice, 5 kg","candidateId":"glutinous-rice","candidate":"glutinous rice","label":0,"negativeType":"hard"}
+{"pairId":"white-rice#3|rice-flour","split":"train","mentionId":"white-rice#3","mention":"jasmine rice, 5 kg","candidateId":"rice-flour","candidate":"rice flour","label":0,"negativeType":"hard"}
+{"pairId":"white-rice#3|fresh-red-chili","split":"train","mentionId":"white-rice#3","mention":"jasmine rice, 5 kg","candidateId":"fresh-red-chili","candidate":"fresh red chili","label":0,"negativeType":"ordinary"}
+{"pairId":"white-rice#3|broccoli","split":"train","mentionId":"white-rice#3","mention":"jasmine rice, 5 kg","candidateId":"broccoli","candidate":"broccoli","label":0,"negativeType":"ordinary"}
+{"pairId":"white-rice#4|white-rice","split":"train","mentionId":"white-rice#4","mention":"white rcie","candidateId":"white-rice","candidate":"white rice","label":1,"negativeType":null}
+{"pairId":"white-rice#4|brown-rice","split":"train","mentionId":"white-rice#4","mention":"white rcie","candidateId":"brown-rice","candidate":"brown rice","label":0,"negativeType":"hard"}
+{"pairId":"white-rice#4|glutinous-rice","split":"train","mentionId":"white-rice#4","mention":"white rcie","candidateId":"glutinous-rice","candidate":"glutinous rice","label":0,"negativeType":"hard"}
+{"pairId":"white-rice#4|rice-flour","split":"train","mentionId":"white-rice#4","mention":"white rcie","candidateId":"rice-flour","candidate":"rice flour","label":0,"negativeType":"hard"}
+{"pairId":"white-rice#4|potato","split":"train","mentionId":"white-rice#4","mention":"white rcie","candidateId":"potato","candidate":"potato","label":0,"negativeType":"ordinary"}
+{"pairId":"white-rice#4|whole-chicken","split":"train","mentionId":"white-rice#4","mention":"white rcie","candidateId":"whole-chicken","candidate":"whole chicken","label":0,"negativeType":"ordinary"}
+{"pairId":"whole-chicken#1|whole-chicken","split":"train","mentionId":"whole-chicken#1","mention":"whole chicken","candidateId":"whole-chicken","candidate":"whole chicken","label":1,"negativeType":null}
+{"pairId":"whole-chicken#1|chicken-breast","split":"train","mentionId":"whole-chicken#1","mention":"whole chicken","candidateId":"chicken-breast","candidate":"chicken breast","label":0,"negativeType":"hard"}
+{"pairId":"whole-chicken#1|chicken-stock","split":"train","mentionId":"whole-chicken#1","mention":"whole chicken","candidateId":"chicken-stock","candidate":"chicken stock","label":0,"negativeType":"hard"}
+{"pairId":"whole-chicken#1|chicken-thigh","split":"train","mentionId":"whole-chicken#1","mention":"whole chicken","candidateId":"chicken-thigh","candidate":"chicken thigh","label":0,"negativeType":"hard"}
+{"pairId":"whole-chicken#1|grated-coconut","split":"train","mentionId":"whole-chicken#1","mention":"whole chicken","candidateId":"grated-coconut","candidate":"grated coconut","label":0,"negativeType":"ordinary"}
+{"pairId":"whole-chicken#1|rice-flour","split":"train","mentionId":"whole-chicken#1","mention":"whole chicken","candidateId":"rice-flour","candidate":"rice flour","label":0,"negativeType":"ordinary"}
+{"pairId":"whole-chicken#2|whole-chicken","split":"train","mentionId":"whole-chicken#2","mention":"ayam","candidateId":"whole-chicken","candidate":"whole chicken","label":1,"negativeType":null}
+{"pairId":"whole-chicken#2|chicken-breast","split":"train","mentionId":"whole-chicken#2","mention":"ayam","candidateId":"chicken-breast","candidate":"chicken breast","label":0,"negativeType":"hard"}
+{"pairId":"whole-chicken#2|chicken-stock","split":"train","mentionId":"whole-chicken#2","mention":"ayam","candidateId":"chicken-stock","candidate":"chicken stock","label":0,"negativeType":"hard"}
+{"pairId":"whole-chicken#2|chicken-thigh","split":"train","mentionId":"whole-chicken#2","mention":"ayam","candidateId":"chicken-thigh","candidate":"chicken thigh","label":0,"negativeType":"hard"}
+{"pairId":"whole-chicken#2|beef-brisket","split":"train","mentionId":"whole-chicken#2","mention":"ayam","candidateId":"beef-brisket","candidate":"beef brisket","label":0,"negativeType":"ordinary"}
+{"pairId":"whole-chicken#2|mackerel","split":"train","mentionId":"whole-chicken#2","mention":"ayam","candidateId":"mackerel","candidate":"mackerel","label":0,"negativeType":"ordinary"}
+{"pairId":"whole-chicken#3|whole-chicken","split":"train","mentionId":"whole-chicken#3","mention":"whole bird for roasting","candidateId":"whole-chicken","candidate":"whole chicken","label":1,"negativeType":null}
+{"pairId":"whole-chicken#3|chicken-breast","split":"train","mentionId":"whole-chicken#3","mention":"whole bird for roasting","candidateId":"chicken-breast","candidate":"chicken breast","label":0,"negativeType":"hard"}
+{"pairId":"whole-chicken#3|chicken-stock","split":"train","mentionId":"whole-chicken#3","mention":"whole bird for roasting","candidateId":"chicken-stock","candidate":"chicken stock","label":0,"negativeType":"hard"}
+{"pairId":"whole-chicken#3|chicken-thigh","split":"train","mentionId":"whole-chicken#3","mention":"whole bird for roasting","candidateId":"chicken-thigh","candidate":"chicken thigh","label":0,"negativeType":"hard"}
+{"pairId":"whole-chicken#3|fresh-red-chili","split":"train","mentionId":"whole-chicken#3","mention":"whole bird for roasting","candidateId":"fresh-red-chili","candidate":"fresh red chili","label":0,"negativeType":"ordinary"}
+{"pairId":"whole-chicken#3|glutinous-rice","split":"train","mentionId":"whole-chicken#3","mention":"whole bird for roasting","candidateId":"glutinous-rice","candidate":"glutinous rice","label":0,"negativeType":"ordinary"}

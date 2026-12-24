@@ -1,5 +1,14 @@
 # Phase 3 blocker resolution packet
 
+Follow-up: the approved CNN download was located and audited. See the
+[local CNN review](PHASE3-CNN-LOCAL-REVIEW.md) and the [matching ablation](PHASE3-MATCHING-ABLATION.md).
+The separate `docs/core-CORE-005-adm-coordination` branch at `0c036ed` is synchronized with
+main `fa458de` and contains the PR handoff for V7/V8 and priority commerce decisions.
+Its affected contract suite passed **101 tests**. The follow-up Cognitive suite passed
+**245 tests**, and the independent split audit found zero detected exact/pixel/dHash matches
+across partitions. All raw images and review memberships are local. No final training or
+owner acceptance is recorded. Related #25, #40, #42 and #47 remain partially covered.
+
 Moayed Mohamed / Cognitive and contract coordination, 25 December 2026. Related #23–#28,
 #34–#36, #38–#43 and #47. Scope: source verification, unlabelled human-review materials,
 concrete decisions and branch/PR preparation. No teammate production implementation, SQL,

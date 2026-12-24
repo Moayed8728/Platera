@@ -8,6 +8,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 
 from review.audit_cnn_metadata import summarize
 from review.prepare_annotation import FIELDS, collect, prepare
+from review.propose_cnn_splits import propose
 
 
 def test_metadata_detects_published_split_leakage_without_image_access():
@@ -84,3 +85,15 @@ def test_review_schema_requires_confirmation_and_forbids_image_safety_claims():
     reviewed = copy.deepcopy(fixture)
     reviewed["safetyFact"]["completeAllergens"] = []
     validator.validate(reviewed)
+
+
+def test_proposed_image_partitions_keep_transitive_components_and_quarantine_mixed_labels():
+    rows = [dict(sha256=str(index), label=label, similarityComponent=index, pixelHash=str(index))
+            for index, label in enumerate(("carrot", "carrot", "carrot", "garlic", "ginger", "carrot"))]
+    # 0 → 1 → 2 is transitive at distance six. 3 and 4 are a cross-class collision.
+    hashes = dict(zip(map(str, range(6)), (0, 63, 4095, (1 << 64) - 1, (1 << 64) - 2, (1 << 32) - 1)))
+    summary, splits, quarantine = propose(rows, hashes, "synthetic-check")
+    assert {row["sha256"] for row in quarantine} == {"3", "4"}
+    assert any({"0", "1", "2"} <= {row["sha256"] for row in group} for group in splits.values())
+    assert summary["trainingAuthorized"] is False
+    assert propose(list(reversed(rows)), hashes, "synthetic-check") == (summary, splits, quarantine)

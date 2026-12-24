@@ -1,0 +1,115 @@
+{
+  "zipBytes": 26957682,
+  "zipSha256": "449b1eb122d1744108d0ad8482459786d63e15efa641a6458f0c90c8f3578bd5",
+  "zipCrcFailures": 0,
+  "zipImageEntries": 8310,
+  "audit": {
+    "source": "https://data.mendeley.com/datasets/chv7dmvtfm/1",
+    "licence": "CC BY 4.0",
+    "inventoryHash": "fd48cde972bdcf81c2f20e62135cedacecada3f95ced9e8ad9e703d4bb141097",
+    "candidateEntries": 6258,
+    "uniqueSourceFiles": 6183,
+    "sourceExactDuplicatesRemoved": 75,
+    "verifiedDecodedByClass": {
+      "brinjal": 1016,
+      "carrot": 1018,
+      "garlic": 1151,
+      "ginger": 1026,
+      "potato": 960,
+      "tomato": 1012
+    },
+    "errors": 0,
+    "dimensionCounts": {
+      "128x128": 6183
+    },
+    "nearPairs": 1617,
+    "multiImageSimilarityComponents": 505,
+    "crossClassSimilarityComponents": 6,
+    "confirmedCaptureGroups": 0,
+    "humanImagePrivacyAndClassReview": "PENDING",
+    "trainingAuthorized": false
+  },
+  "partitionProposal": {
+    "status": "REVIEW_ONLY",
+    "trainingAuthorized": false,
+    "seed": "platera-mendeley-v1-proposal-20261225",
+    "similarityComponents": 4822,
+    "largestComponent": 143,
+    "extraComponentMergesFromExistingBuilderHash": 350,
+    "confirmedCaptureSessions": 0,
+    "quarantinedMixedLabelImages": 245,
+    "quarantinedByClass": {
+      "brinjal": 1,
+      "carrot": 45,
+      "garlic": 95,
+      "ginger": 38,
+      "potato": 1,
+      "tomato": 65
+    },
+    "normalizedPixelDuplicatesDropped": 0,
+    "splits": {
+      "train": {
+        "images": 3559,
+        "byClass": {
+          "brinjal": 609,
+          "carrot": 583,
+          "garlic": 633,
+          "ginger": 592,
+          "potato": 575,
+          "tomato": 567
+        },
+        "groupsByClass": {
+          "brinjal": 573,
+          "carrot": 460,
+          "garlic": 463,
+          "ginger": 514,
+          "potato": 422,
+          "tomato": 465
+        },
+        "sha256": "4aa0d0b080018df04c239a3e502168e1a277ac8d7ce9332883f56631113e054a"
+      },
+      "validation": {
+        "images": 1190,
+        "byClass": {
+          "brinjal": 203,
+          "carrot": 195,
+          "garlic": 212,
+          "ginger": 198,
+          "potato": 192,
+          "tomato": 190
+        },
+        "groupsByClass": {
+          "brinjal": 190,
+          "carrot": 150,
+          "garlic": 150,
+          "ginger": 171,
+          "potato": 139,
+          "tomato": 153
+        },
+        "sha256": "9a29b03ae1c29a173099185d10b1cce2a898baeddcffb8497bf07997c83cd404"
+      },
+      "test": {
+        "images": 1189,
+        "byClass": {
+          "brinjal": 203,
+          "carrot": 195,
+          "garlic": 211,
+          "ginger": 198,
+          "potato": 192,
+          "tomato": 190
+        },
+        "groupsByClass": {
+          "brinjal": 190,
+          "carrot": 153,
+          "garlic": 154,
+          "ginger": 171,
+          "potato": 140,
+          "tomato": 154
+        },
+        "sha256": "ebef3690071647b8b63c039e7c4d20b57c65ef4ef6579b14616015952ecd5863"
+      }
+    },
+    "imagesWithExifDate": 0,
+    "auditRowsSha256": "ad8498a7bf3377b389b6b6cc921feb8c91a8530aeb107dee50d63fe50ba3489f"
+  }
+}

@@ -107,7 +107,7 @@ def main():
                 if image.format != "JPEG" or image.width * image.height > 16_000_000:
                     raise ValueError("Unsupported file or dimensions")
                 rgb = ImageOps.exif_transpose(image).convert("RGB")
-                grayscale = list(rgb.convert("L").resize((9, 8), Image.Resampling.LANCZOS).getdata())
+                grayscale = rgb.convert("L").resize((9, 8), Image.Resampling.LANCZOS).tobytes()
                 dhash = sum((grayscale[y * 9 + x] > grayscale[y * 9 + x + 1]) << (y * 8 + x)
                             for y in range(8) for x in range(8))
                 pixel_hash = hashlib.sha256(f"{rgb.size}:".encode() + rgb.tobytes()).hexdigest()

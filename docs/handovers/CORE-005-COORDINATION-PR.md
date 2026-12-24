@@ -27,13 +27,13 @@ scope, including later-phase policies. Phase 4 implementation is outside this de
 
 | Owner | Contract/source | Resume and implement | Remaining dependency |
 |---|---|---|---|
-| Omar Qaid | [Business OpenAPI](../contracts/business-draft.openapi.yaml), [commerce contract](../contracts/COMMERCE.md), existing `CartDraft`, `BasketReceiver` and `ReservationOperations` | #34 and #41: persistent cart revisions, intent creation, checkout transaction, order/history and replay. Use the Merchant port in tests now. | Allocate the cart/order schema once the FK/receipt migration packet is ready. Live checkout waits for Garrah's persisted port. |
-| Garrah Thabit | [Commerce contract](../contracts/COMMERCE.md), `MerchantCatalog` and `ReservationOperations` | #35 and #38: server-derived product owner, owned catalog edits, persisted stock and pickup reserve/release/collect, fulfillment. Build against the accepted lock/lifecycle contract now. | Later commerce allocation after SQL ordering and shared FK design. #41 proves atomicity jointly with Qaid. |
+| Omar Qaid | [Business OpenAPI](../contracts/business-draft.openapi.yaml), [commerce contract](../contracts/COMMERCE.md), existing `CartDraft`, `BasketReceiver` and `ReservationOperations` | #34 and #41: V10 persistent cart revisions, intent creation, checkout transaction, order/history and replay. Use the Merchant port in tests now. | Ledger merge makes V10 effective. Live checkout waits for Garrah's persisted port and #41. |
+| Garrah Thabit | [Commerce contract](../contracts/COMMERCE.md), `MerchantCatalog` and `ReservationOperations` | #35 and #38: V9 server-derived product owner and V11 persisted stock/pickup receipts, reserve/release/collect and fulfillment. | Ledger merge makes V9/V11 effective. V11 follows V10. #41 proves atomicity jointly with Qaid. |
 | Omar Elnamla | [Business OpenAPI](../contracts/business-draft.openapi.yaml), [ledger](../DATABASE.md), `AdminUserController`, `AuthController` and the token converter | #39 follow-up: V7 account audit/session revocation, then V8 nullable `displayName` and profile PATCH. Existing account reads and dashboard reconciliation remain available. | V7 is effective when the ledger merges. V8 field agreement is recorded and V8 follows V7. An independent human reviews migration and security implementation. |
 
 ## Review checklist
 
-- Verify V7/V8 are the only allocated versions in this delivery and existing V1–V6 are immutable.
+- Verify V7–V11 match the assigned owners and dependency order and existing V1–V6 are immutable.
 - Verify recorded owner acceptance and published OpenAPI for profile, status, checkout intent and checkout replay.
 - Verify stable actor/resource lock order, durable consumed-intent uniqueness, role ownership and failure rollback in the contract. Provider race/security checks belong to #34/#35/#39/#41 after implementation.
 - Require an independent human review and green Backend, Cognitive and OpenAPI, Mobile and Compose integration on the synchronized head. The lead opens/accepts the PR.

@@ -61,9 +61,10 @@ Qaid's persistence packet owns customer-unique carts, versioned cart lines, cust
 orders with unique intent IDs, immutable order lines and scoped unique success receipts. Garrah owns
 stock and pickup reservations with uniqueness by order/listing and one pickup booking per order.
 Keep the durable consumed-intent marker for the order lifetime. Elnamla reviews retention and
-account deletion before any routine purge activates. The allocator assigns exact commerce migration
-files after the two owners supply their SQL boundary and FK ordering. V7 and V8 are Administration
-slots. Contract-driven development and test doubles can proceed now.
+account deletion before any routine purge activates. The lead reserves V9 for Garrah's product
+ownership, V10 for Qaid's carts/intents/orders/receipts and V11 for Garrah's reservation receipts
+that reference V10 orders. See the [migration ledger](../DATABASE.md) for filenames and merge
+ordering. Contract-driven development and test doubles can proceed now.
 
 #41 requires PostgreSQL cases for concurrent stock and pickup contention, duplicate key and consumed
 intent retries, stale cart/price, expired pickup, foreign resources, cancellation after suspension,

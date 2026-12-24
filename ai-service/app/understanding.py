@@ -170,6 +170,13 @@ def understand_request(text: object, ingredients: list[Ingredient]) -> Understoo
                 name = next(iter(canonical))
                 prefix = [m for m in markers if m.end() <= match.start()]
                 mode = prefix[-1].lastgroup if prefix else inherited_mode
+                trailing = segment[match.end():]
+                if re.match(r"\s+(?:allergy|allergies)\b", trailing):
+                    mode = "allergy"
+                    clarify("allergies", "UNSUPPORTED")  # retain fact, confirm postfix scope before use
+                elif re.match(r"\s+to\s+avoid\b", trailing):
+                    mode = "exclude"
+                    clarify("ingredients", "UNSUPPORTED")
                 field = {"allergy": "allergies", "exclude": "excluded_ingredients", "pantry": "pantry", "required": "required_ingredients"}.get(mode, "preferred_ingredients")
                 if field == "pantry":
                     before_start = prefix[-1].end() if prefix else 0

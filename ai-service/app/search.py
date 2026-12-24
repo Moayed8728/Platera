@@ -60,6 +60,7 @@ class BasketResult:
     complete: bool
     optimal: bool
     limitation: str | None = None
+    budget_shortfall_cents: int | None = None
 
 
 @dataclass
@@ -95,7 +96,7 @@ def _goal_order(state):
 
 def search_basket(graph: KnowledgeGraph, derivation: Derivation, budget_cents: int,
                   constraints: Constraints = Constraints(), pantry: dict[tuple[UUID, str], Fraction] | None = None,
-                  method: str = "branch_and_bound", limits: Limits = Limits(), consents=()) -> BasketResult:
+                  method: str = "branch_and_bound", limits: Limits = Limits(), consents=(), _diagnose_shortfall=True) -> BasketResult:
     """Minimize purchase cost for one already-derived recipe.
 
     Initial state: confirmed usable pantry, no purchases, next requirement zero.
@@ -281,8 +282,23 @@ def search_basket(graph: KnowledgeGraph, derivation: Derivation, budget_cents: i
     complete = limitation is None
     if best is None:
         outcome = "INCOMPLETE" if not complete else "NEEDS_CLARIFICATION" if saw_unknown else "NO_RESULT" if method == "greedy" else "NO_FEASIBLE_BASKET"
+        shortfall = None
+        # Diagnostic only: retain the original NO_FEASIBLE_BASKET outcome and never
+        # return an over-budget basket. An exact min-cost run uses only the remaining
+        # state/time allowance and identical stock/safety/consent constraints.
+        if outcome == "NO_FEASIBLE_BASKET" and _diagnose_shortfall:
+            remaining_states = limits.maximum_states - expanded - package_states
+            remaining_seconds = limits.maximum_seconds - (time.perf_counter() - started)
+            if remaining_states > 0 and remaining_seconds > 0:
+                diagnostic = search_basket(graph, derivation, 999999999999, constraints, pantry,
+                    method="astar", limits=Limits(remaining_states, limits.maximum_frontier, remaining_seconds,
+                                                  limits.maximum_offers_per_ingredient), consents=consents, _diagnose_shortfall=False)
+                expanded += diagnostic.expanded_states
+                package_states += diagnostic.package_states
+                if diagnostic.complete and diagnostic.optimal and diagnostic.cost_cents is not None:
+                    shortfall = max(0, diagnostic.cost_cents - budget_cents)
         return BasketResult(outcome, method, None, (), None, (), (), expanded, package_states,
-            time.perf_counter() - started, complete, False, limitation)
+            time.perf_counter() - started, complete, False, limitation, shortfall)
     totals = {}
     for allocation in best.allocations:
         key = allocation.ingredient, allocation.unit

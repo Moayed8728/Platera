@@ -31,6 +31,19 @@ public final class AuthDtos {
         }
     }
 
+    /**
+     * Self-service password change. There is no role, status or approval field: those are never user-editable.
+     * Both passwords are limited to 72 UTF-8 bytes; {@link AuthService} checks bytes.
+     */
+    public record PasswordChange(
+            @NotNull @Size(max = 72) String currentPassword,
+            @NotNull @Size(min = 10, max = 72) String newPassword) {
+        @Override
+        public String toString() {
+            return "PasswordChange[currentPassword=<redacted>, newPassword=<redacted>]";
+        }
+    }
+
     /** {@code merchantApproval} is present only for merchants: PENDING, APPROVED or REJECTED. */
     public record Profile(
             UUID id, String email, Role role, @JsonInclude(JsonInclude.Include.NON_NULL) MerchantApproval merchantApproval) {

@@ -41,4 +41,11 @@ public class AuthController {
     AuthDtos.Profile profile(@AuthenticationPrincipal AuthenticatedUser user) {
         return auth.profile(user);
     }
+
+    @PostMapping("/users/me/password")
+    ResponseEntity<Void> changePassword(
+            @AuthenticationPrincipal AuthenticatedUser user, @Valid @RequestBody AuthDtos.PasswordChange change) {
+        auth.changePassword(user, change.currentPassword(), change.newPassword());
+        return ResponseEntity.noContent().build();
+    }
 }

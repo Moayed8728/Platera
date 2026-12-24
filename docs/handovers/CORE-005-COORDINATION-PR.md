@@ -1,32 +1,50 @@
-# CORE-005 coordination PR for human review
+# CORE-005 implementation handoff and PR text
 
-**Title:** Reserve Administration migrations and reconcile current account and dashboard contracts
+**PR title:** Finalize CORE-005 checkout, account and migration contracts
 
-**Source:** `docs/core-CORE-005-adm-coordination` → `main`. Related #47, #39, #40 and
-commerce dependencies #34/#35. Moayed is the migration allocator and contract coordinator.
-The PR contains the database ledger, existing Administration OpenAPI reconciliation, preliminary
-dataset decision history and the contract checks. The commerce terms below are concrete proposals
-for their owners' next contract PR. The ledger can be reviewed independently of that later PR.
+**PR description:** Accept the shared checkout and Administration contracts so Marketplace,
+Merchant and Administration can implement their providers against one interface. Reserve V7 and
+conditional V8, define the checkout intent and replay responses, and document the shared transaction,
+ownership and lifecycle rules. Preserve existing deployed browse and account payloads. Refs #47,
+#34, #35, #39, #40 and #41.
 
-| Priority | Who decides | Review choice and resulting work |
-|---|---|---|
-| 1 · D01 | Moayed allocates. Elnamla and independent schema/security reviewer accept the implementation scope. | Reserve V7 for account-status audit actions and `token_version`. The reservation takes effect when the ledger lands. Elnamla can then author the migration. |
-| 2 · D04–D05 | Moayed reserves V8. Elnamla, Qaid and Garrah must agree on the field and consumer semantics. | V8 follows V7 and adds nullable `displayName` only. PATCH omission retains, null clears and blank fails. Keep email, role and account state server-controlled. |
-| 3 · D18 | Garrah and Elnamla accept ownership, Qaid accepts consumption, Moayed allocates after scope review. | Use existing merchant-to-store ownership. New merchant-owned products get an explicit server-derived owner. Existing shared products remain readable, with edits restricted to authorized owners. Referencing a product through a listing confers no editing rights. |
-| 4 · D19–D20 | Qaid and Garrah accept the transaction and locks. Elnamla accepts authorization and suspension behavior. Moayed coordinates the shared schema. | Marketplace owns one PostgreSQL transaction and invokes Merchant's stock/pickup port. Lock order: actor intent/order, account, store, product, listing, inventory, pickup, with stable IDs in each resource set. Recheck eligibility and price under lock. Cancel releases stock and one slot once. Collection consumes stock once and retains that window's booking. Seller suspension cannot strand a customer's cancelable reservation. |
-| 5 · D21 | Qaid, Garrah, Elnamla and Moayed accept replay semantics. A different human reviews concurrency. | Bind a 24-hour intent to actor and cart version. Scope the idempotency key by actor and operation. An identical request returns the prior outcome and current order, while a changed payload gives 409. Keep success fingerprints for 30 days. Retain the unique consumed-intent link with its order so receipt expiry cannot create another order. A failed transaction leaves no committed receipt. |
-| 6 · D02–D03, D06 | Elnamla reviews auth behavior, Qaid/Garrah review consumers, separate human reviews security. | Agree monotonic session revocation and atomic audited status changes. Reject self-disable and last-admin disable under serialized mutation. Reconcile currently deployed account-directory, password and dashboard schemas. |
+Source `docs/core-CORE-005-adm-coordination`, base `main`. Merge/CI acceptance is owned by the
+human lead. [Compare the branches](https://github.com/Moayed8728/Platera/compare/main...docs/core-CORE-005-adm-coordination?expand=1).
 
-The commerce contract should cover same-key/different-payload, same-intent/different-key,
-simultaneous final stock or pickup place, fault after reservation, expiry before checkout, cancellation
-after suspension, retried collection and foreign ownership. Verify rollback and races against PostgreSQL.
-The approval record for these decisions is pending. V7 and conditional V8 are the only allocations
-in this packet. The lead allocates later commerce versions after the owners approve the schema scope.
+## Acceptance recorded from the project lead
 
-Suggested reviewer: an independent human for Moayed's branch, with Elnamla for Administration
-contract and migration semantics, Qaid for consumer compatibility, and Garrah for the dashboard
-counts. Required final-head checks: Backend, Cognitive and OpenAPI, Mobile, Compose integration.
-Repository policy assigns PR creation, reviewer requests and acceptance to the human lead.
+On 25 December 2026, Moayed Mohamed confirmed that Omar Qaid, Garrah Thabit and Omar Elnamla
+reviewed and approved all applicable decisions D01–D23 in the [decision revision `481b45a`](https://github.com/Moayed8728/Platera/blob/481b45a/docs/handovers/PHASE3-CORE005-DECISIONS.md)
+and the Administration/commerce packet at `0c036ed`. Qaid accepted Marketplace/client and
+transaction semantics. Garrah accepted catalog, inventory and the six CNN mappings. Elnamla
+accepted Administration, security/privacy and the CNN split proposal at [review revision `481b45a`](https://github.com/Moayed8728/Platera/blob/481b45a/docs/handovers/PHASE3-CNN-LOCAL-REVIEW.md).
+This is Moayed's reported owner acceptance, with no separately recorded PR reviews claimed.
+It does not certify completion of human annotations. The published decisions govern all accepted
+scope, including later-phase policies. Phase 4 implementation is outside this delivery.
 
-#47 remains open. Further wire schemas, the commerce persistence packet, privacy decisions and
-provider-consumer evidence are still required. This is a documentation/contract change with no SQL.
+## Implementation starts here
+
+| Owner | Contract/source | Resume and implement | Remaining dependency |
+|---|---|---|---|
+| Omar Qaid | [Business OpenAPI](../contracts/business-draft.openapi.yaml), [commerce contract](../contracts/COMMERCE.md), existing `CartDraft`, `BasketReceiver` and `ReservationOperations` | #34 and #41: persistent cart revisions, intent creation, checkout transaction, order/history and replay. Use the Merchant port in tests now. | Allocate the cart/order schema once the FK/receipt migration packet is ready. Live checkout waits for Garrah's persisted port. |
+| Garrah Thabit | [Commerce contract](../contracts/COMMERCE.md), `MerchantCatalog` and `ReservationOperations` | #35 and #38: server-derived product owner, owned catalog edits, persisted stock and pickup reserve/release/collect, fulfillment. Build against the accepted lock/lifecycle contract now. | Later commerce allocation after SQL ordering and shared FK design. #41 proves atomicity jointly with Qaid. |
+| Omar Elnamla | [Business OpenAPI](../contracts/business-draft.openapi.yaml), [ledger](../DATABASE.md), `AdminUserController`, `AuthController` and the token converter | #39 follow-up: V7 account audit/session revocation, then V8 nullable `displayName` and profile PATCH. Existing account reads and dashboard reconciliation remain available. | V7 is effective when the ledger merges. V8 field agreement is recorded and V8 follows V7. An independent human reviews migration and security implementation. |
+
+## Review checklist
+
+- Verify V7/V8 are the only allocated versions in this delivery and existing V1–V6 are immutable.
+- Verify recorded owner acceptance and published OpenAPI for profile, status, checkout intent and checkout replay.
+- Verify stable actor/resource lock order, durable consumed-intent uniqueness, role ownership and failure rollback in the contract. Provider race/security checks belong to #34/#35/#39/#41 after implementation.
+- Require an independent human review and green Backend, Cognitive and OpenAPI, Mobile and Compose integration on the synchronized head. The lead opens/accepts the PR.
+
+Local verification on main baseline `fa458de`: `python -m pytest -q` from `ai-service`
+with the locked runtime environment passed **103 tests**, including existing OpenAPI/basket
+and new checkout/profile/status validation cases. `git diff --check` passed. The branch has no
+new provider, SQL, Flutter routing or security filter to exercise in integration. The four PR
+jobs and real PostgreSQL mutation scenarios remain separate acceptance steps.
+
+#47 stays open. Coordination decisions and immediate Phase 3 implementation interfaces are
+accepted. Full later-phase camera/recommendation/plan/feedback wire schemas, remaining persistence
+fixtures, deployed provider-consumer checks and independent final-head CI are still outstanding.
+No SQL or production endpoint is activated by this PR. Revert the contract changes before provider
+activation if needed, or coordinate a compatible rollout after activation.

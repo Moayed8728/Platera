@@ -35,8 +35,8 @@ Moayed is the sole allocator/merge coordinator; domain owners author reviewed SQ
 | V4 | `administration_credentials` / Administration | Merged |
 | V5 | `merchant_approval` / Administration | Merged |
 | V6 | `administration_moderation_and_audit` / Administration | Merged |
-| V7 | `V7__administration_account_controls_and_token_version.sql` / Omar Elnamla, ADM-003 follow-up under CORE-005 #47 | Reserved by allocator in this branch, **effective only when this ledger reservation is merged**; account audit actions + token-version support; SQL not authored here |
-| V8 | `V8__administration_profile_display_name.sql` / Omar Elnamla, ADM-003 follow-up under CORE-005 #47 | Reserved by allocator in this branch, **effective only after reservation merge and profile-field agreement**; optional display name proposal; SQL not authored here |
+| V7 | `V7__administration_account_controls_and_token_version.sql` / Omar Elnamla, ADM-003 follow-up under CORE-005 #47 | Approved by allocator and affected owners, **effective when this ledger merges**; account audit actions + token-version support; SQL not authored here |
+| V8 | `V8__administration_profile_display_name.sql` / Omar Elnamla, ADM-003 follow-up under CORE-005 #47 | Approved conditional reservation for nullable `displayName`, **effective after ledger merge and applied V7**; agreed display name only; SQL not authored here |
 | Next | Unallocated; rescan main and open branches/PRs before assigning | Do not claim V9 or reuse V7/V8; pending V7 blocks higher schema merges |
 
 25 December allocator packet: [Administration coordination](handovers/ADM-003-COORDINATION.md).

@@ -40,5 +40,31 @@ def test_password_and_throttle_paths_are_documented_without_writer_activation():
     assert paths["/api/v1/auth/login"]["post"]["responses"]["429"]["$ref"].endswith("/Throttled")
     assert "204" in paths["/api/v1/users/me/password"]["post"]["responses"]
     assert "/api/v1/admin/users/{userId}" in paths
-    assert "/api/v1/admin/users/{userId}/status" not in paths
-    assert "patch" not in paths["/api/v1/users/me"]
+    for path in ("/api/v1/admin/users/{userId}/status", "/api/v1/users/me"):
+        assert paths[path]["patch"]["x-implementation-status"] == "accepted-contract-pending-provider"
+
+
+def test_profile_and_status_mutations_reject_privileged_and_blank_fields():
+    validate("Profile", {key: BASE[key] for key in ("id", "email", "role")})
+    validate("ProfileChange", {"displayName": None})
+    validate("ProfileChange", {"displayName": "PLATERA test customer"})
+    for payload in ({}, {"displayName": "  "}, {"displayName": "a\0b"}, {"displayName": None, "role": "ADMIN"}):
+        with pytest.raises(ValidationError):
+            validate("ProfileChange", payload)
+    validate("AccountStatusChange", {"status": "DISABLED", "reason": "Synthetic moderation case"})
+    with pytest.raises(ValidationError):
+        validate("AccountStatusChange", {"status": "DISABLED", "reason": " "})
+
+
+def test_checkout_intent_contract_cannot_accept_forged_owner_or_legacy_checkout():
+    intent = {"id": BASE["id"], "cartRevision": BASE["id"], "expiresAt": "2026-12-26T00:00:00Z"}
+    validate("CheckoutIntent", intent)
+    legacy = {"pickupSlotId": BASE["id"], "expectedTotal": "12.50"}
+    request = legacy | {"intentId": intent["id"]}
+    validate("Checkout", request)
+    for invalid in (legacy, request | {"customerId": BASE["id"]}, request | {"expectedTotal": 12.5}):
+        with pytest.raises(ValidationError):
+            validate("Checkout", invalid)
+    checkout = SPEC["paths"]["/api/v1/checkout"]["post"]
+    assert set(checkout["responses"]) >= {"200", "201", "404", "409", "410", "503"}
+    assert checkout["parameters"] == [{"$ref": "#/components/parameters/IdempotencyKey"}]

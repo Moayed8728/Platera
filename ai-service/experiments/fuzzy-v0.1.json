@@ -1,0 +1,524 @@
+{
+  "purpose": "Original synthetic sensitivity examples, not measured user suitability",
+  "version": "mamdani-development-v1",
+  "membership": "low trap(0,0,.2,.5), medium tri(.2,.5,.8), high trap(.5,.8,1,1)",
+  "operators": "min conjunction, max aggregation, 101-point centroid",
+  "rules": [
+    [
+      "F-0-low",
+      [
+        [
+          "affordability",
+          "low"
+        ]
+      ],
+      "low"
+    ],
+    [
+      "F-0-medium",
+      [
+        [
+          "affordability",
+          "medium"
+        ]
+      ],
+      "medium"
+    ],
+    [
+      "F-0-high",
+      [
+        [
+          "affordability",
+          "high"
+        ]
+      ],
+      "medium"
+    ],
+    [
+      "F-1-low",
+      [
+        [
+          "time_fit",
+          "low"
+        ]
+      ],
+      "low"
+    ],
+    [
+      "F-1-medium",
+      [
+        [
+          "time_fit",
+          "medium"
+        ]
+      ],
+      "medium"
+    ],
+    [
+      "F-1-high",
+      [
+        [
+          "time_fit",
+          "high"
+        ]
+      ],
+      "medium"
+    ],
+    [
+      "F-2-low",
+      [
+        [
+          "preferences",
+          "low"
+        ]
+      ],
+      "low"
+    ],
+    [
+      "F-2-medium",
+      [
+        [
+          "preferences",
+          "medium"
+        ]
+      ],
+      "medium"
+    ],
+    [
+      "F-2-high",
+      [
+        [
+          "preferences",
+          "high"
+        ]
+      ],
+      "medium"
+    ],
+    [
+      "F-3-low",
+      [
+        [
+          "coverage",
+          "low"
+        ]
+      ],
+      "low"
+    ],
+    [
+      "F-3-medium",
+      [
+        [
+          "coverage",
+          "medium"
+        ]
+      ],
+      "medium"
+    ],
+    [
+      "F-3-high",
+      [
+        [
+          "coverage",
+          "high"
+        ]
+      ],
+      "medium"
+    ],
+    [
+      "F-4-low",
+      [
+        [
+          "convenience",
+          "low"
+        ]
+      ],
+      "low"
+    ],
+    [
+      "F-4-medium",
+      [
+        [
+          "convenience",
+          "medium"
+        ]
+      ],
+      "medium"
+    ],
+    [
+      "F-4-high",
+      [
+        [
+          "convenience",
+          "high"
+        ]
+      ],
+      "medium"
+    ],
+    [
+      "F-5-low",
+      [
+        [
+          "surplus_use",
+          "low"
+        ]
+      ],
+      "low"
+    ],
+    [
+      "F-5-medium",
+      [
+        [
+          "surplus_use",
+          "medium"
+        ]
+      ],
+      "medium"
+    ],
+    [
+      "F-5-high",
+      [
+        [
+          "surplus_use",
+          "high"
+        ]
+      ],
+      "medium"
+    ],
+    [
+      "F-AFFORDABLE-COVERED",
+      [
+        [
+          "affordability",
+          "high"
+        ],
+        [
+          "coverage",
+          "high"
+        ]
+      ],
+      "high"
+    ],
+    [
+      "F-QUICK-CONVENIENT",
+      [
+        [
+          "time_fit",
+          "high"
+        ],
+        [
+          "convenience",
+          "high"
+        ]
+      ],
+      "high"
+    ],
+    [
+      "F-PREFERRED-UTILIZED",
+      [
+        [
+          "preferences",
+          "high"
+        ],
+        [
+          "surplus_use",
+          "high"
+        ]
+      ],
+      "high"
+    ]
+  ],
+  "cases": {
+    "all_low": {
+      "features": {
+        "affordability": 0.0,
+        "time_fit": 0.0,
+        "preferences": 0.0,
+        "coverage": 0.0,
+        "convenience": 0.0,
+        "surplus_use": 0.0
+      },
+      "fuzzyScore": 18.305164319248828,
+      "weightedScore": 0.0,
+      "firedRules": [
+        [
+          "F-0-low",
+          1.0
+        ],
+        [
+          "F-1-low",
+          1.0
+        ],
+        [
+          "F-2-low",
+          1.0
+        ],
+        [
+          "F-3-low",
+          1.0
+        ],
+        [
+          "F-4-low",
+          1.0
+        ],
+        [
+          "F-5-low",
+          1.0
+        ]
+      ]
+    },
+    "neutral": {
+      "features": {
+        "affordability": 0.5,
+        "time_fit": 0.5,
+        "preferences": 0.5,
+        "coverage": 0.5,
+        "convenience": 0.5,
+        "surplus_use": 0.5
+      },
+      "fuzzyScore": 49.99999999999999,
+      "weightedScore": 50.0,
+      "firedRules": [
+        [
+          "F-0-medium",
+          1.0
+        ],
+        [
+          "F-1-medium",
+          1.0
+        ],
+        [
+          "F-2-medium",
+          1.0
+        ],
+        [
+          "F-3-medium",
+          1.0
+        ],
+        [
+          "F-4-medium",
+          1.0
+        ],
+        [
+          "F-5-medium",
+          1.0
+        ]
+      ]
+    },
+    "all_high": {
+      "features": {
+        "affordability": 1.0,
+        "time_fit": 1.0,
+        "preferences": 1.0,
+        "coverage": 1.0,
+        "convenience": 1.0,
+        "surplus_use": 1.0
+      },
+      "fuzzyScore": 67.45977011494251,
+      "weightedScore": 100.0,
+      "firedRules": [
+        [
+          "F-0-high",
+          1.0
+        ],
+        [
+          "F-1-high",
+          1.0
+        ],
+        [
+          "F-2-high",
+          1.0
+        ],
+        [
+          "F-3-high",
+          1.0
+        ],
+        [
+          "F-4-high",
+          1.0
+        ],
+        [
+          "F-5-high",
+          1.0
+        ],
+        [
+          "F-AFFORDABLE-COVERED",
+          1.0
+        ],
+        [
+          "F-QUICK-CONVENIENT",
+          1.0
+        ],
+        [
+          "F-PREFERRED-UTILIZED",
+          1.0
+        ]
+      ]
+    },
+    "conflicting_affordability": {
+      "features": {
+        "affordability": 0.0,
+        "time_fit": 1.0,
+        "preferences": 1.0,
+        "coverage": 1.0,
+        "convenience": 1.0,
+        "surplus_use": 1.0
+      },
+      "fuzzyScore": 49.99999999999997,
+      "weightedScore": 70.0,
+      "firedRules": [
+        [
+          "F-0-low",
+          1.0
+        ],
+        [
+          "F-1-high",
+          1.0
+        ],
+        [
+          "F-2-high",
+          1.0
+        ],
+        [
+          "F-3-high",
+          1.0
+        ],
+        [
+          "F-4-high",
+          1.0
+        ],
+        [
+          "F-5-high",
+          1.0
+        ],
+        [
+          "F-QUICK-CONVENIENT",
+          1.0
+        ],
+        [
+          "F-PREFERRED-UTILIZED",
+          1.0
+        ]
+      ]
+    },
+    "quick_preferred_low_coverage": {
+      "features": {
+        "affordability": 0.7,
+        "time_fit": 0.9,
+        "preferences": 1.0,
+        "coverage": 0.0,
+        "convenience": 0.6,
+        "surplus_use": 0.8
+      },
+      "fuzzyScore": 49.99999999999997,
+      "weightedScore": 72.5,
+      "firedRules": [
+        [
+          "F-0-medium",
+          0.33333333333333365
+        ],
+        [
+          "F-0-high",
+          0.6666666666666665
+        ],
+        [
+          "F-1-high",
+          1.0
+        ],
+        [
+          "F-2-high",
+          1.0
+        ],
+        [
+          "F-3-low",
+          1.0
+        ],
+        [
+          "F-4-medium",
+          0.666666666666667
+        ],
+        [
+          "F-4-high",
+          0.33333333333333326
+        ],
+        [
+          "F-5-high",
+          1.0
+        ],
+        [
+          "F-QUICK-CONVENIENT",
+          0.33333333333333326
+        ],
+        [
+          "F-PREFERRED-UTILIZED",
+          1.0
+        ]
+      ]
+    },
+    "cheap_pantry_less_preferred": {
+      "features": {
+        "affordability": 0.95,
+        "time_fit": 0.4,
+        "preferences": 0.2,
+        "coverage": 1.0,
+        "convenience": 0.9,
+        "surplus_use": 0.4
+      },
+      "fuzzyScore": 49.99999999999997,
+      "weightedScore": 63.5,
+      "firedRules": [
+        [
+          "F-0-high",
+          1.0
+        ],
+        [
+          "F-1-low",
+          0.33333333333333326
+        ],
+        [
+          "F-1-medium",
+          0.6666666666666667
+        ],
+        [
+          "F-2-low",
+          1.0
+        ],
+        [
+          "F-3-high",
+          1.0
+        ],
+        [
+          "F-4-high",
+          1.0
+        ],
+        [
+          "F-5-low",
+          0.33333333333333326
+        ],
+        [
+          "F-5-medium",
+          0.6666666666666667
+        ],
+        [
+          "F-AFFORDABLE-COVERED",
+          1.0
+        ]
+      ]
+    }
+  },
+  "fuzzyOrder": [
+    "all_high",
+    "neutral",
+    "cheap_pantry_less_preferred",
+    "conflicting_affordability",
+    "quick_preferred_low_coverage",
+    "all_low"
+  ],
+  "weightedOrder": [
+    "all_high",
+    "quick_preferred_low_coverage",
+    "conflicting_affordability",
+    "cheap_pantry_less_preferred",
+    "neutral",
+    "all_low"
+  ]
+}

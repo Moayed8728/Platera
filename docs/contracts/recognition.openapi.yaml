@@ -1,0 +1,128 @@
+openapi: 3.1.0
+info:
+  title: PLATERA ingredient recognition contract
+  version: 1.0.0
+  description: CORE-005 D11–D13 accepted contract. Public responses come from Java. Provider activation is Phase 4.
+paths:
+  /api/v1/ingredient-recognitions:
+    post:
+      operationId: recognizeIngredient
+      security: [{Bearer: []}]
+      x-required-role: customer
+      description: Sends one transient JPEG or PNG. The provider checks the decoded image and discards image bytes and metadata after processing.
+      x-max-request-bytes: 5242880
+      x-max-decoded-pixels: 16000000
+      x-per-user-limit-per-minute: 10
+      x-max-concurrent-recognitions: 2
+      requestBody: {$ref: '#/components/requestBodies/IngredientImage'}
+      responses:
+        '200':
+          description: An unknown or proposed ingredient with a user-scoped receipt valid ten minutes.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Recognition'}
+        '400': {$ref: '#/components/responses/Problem'}
+        '401': {$ref: '#/components/responses/Problem'}
+        '403': {$ref: '#/components/responses/Problem'}
+        '413': {$ref: '#/components/responses/Problem'}
+        '415': {$ref: '#/components/responses/Problem'}
+        '422': {$ref: '#/components/responses/Problem'}
+        '429': {$ref: './business-draft.openapi.yaml#/components/responses/Throttled'}
+        '503': {$ref: '#/components/responses/Problem'}
+  /internal/v1/ingredient-recognitions:
+    post:
+      operationId: inferIngredient
+      security: [{ServiceToken: []}]
+      description: Java forwards sanitized bounded image bytes without identity information. Private inference has a three-second budget and a four-second Java hop deadline.
+      x-max-request-bytes: 5242880
+      x-max-decoded-pixels: 16000000
+      requestBody: {$ref: '#/components/requestBodies/IngredientImage'}
+      responses:
+        '200':
+          description: Model outcome before Java maps the label and issues a receipt.
+          content:
+            application/json:
+              schema:
+                allOf: [{$ref: '#/components/schemas/Prediction'}]
+                unevaluatedProperties: false
+        '401': {$ref: '#/components/responses/Problem'}
+        '413': {$ref: '#/components/responses/Problem'}
+        '415': {$ref: '#/components/responses/Problem'}
+        '422': {$ref: '#/components/responses/Problem'}
+        '503': {$ref: '#/components/responses/Problem'}
+  /api/v1/ingredient-recognitions/{recognitionId}/confirm:
+    post:
+      operationId: confirmRecognizedIngredient
+      security: [{Bearer: []}]
+      x-required-role: customer
+      description: An explicit user selection makes a transient confirmed draft. Java checks receipt ownership, expiry and current ingredient mapping. This creates no persistent pantry entry.
+      parameters:
+        - {name: recognitionId, in: path, required: true, schema: {$ref: '#/components/schemas/Id'}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Confirmation'}
+      responses:
+        '200':
+          description: Confirmed ingredient draft.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Confirmation'}
+        '400': {$ref: '#/components/responses/Problem'}
+        '401': {$ref: '#/components/responses/Problem'}
+        '403': {$ref: '#/components/responses/Problem'}
+        '404': {$ref: '#/components/responses/Problem'}
+        '409': {$ref: '#/components/responses/Problem'}
+components:
+  securitySchemes:
+    Bearer: {type: http, scheme: bearer}
+    ServiceToken: {type: apiKey, in: header, name: X-Service-Token}
+  requestBodies:
+    IngredientImage:
+      required: true
+      content:
+        image/jpeg:
+          schema: {type: string, format: binary}
+        image/png:
+          schema: {type: string, format: binary}
+  responses:
+    Problem: {$ref: './business-draft.openapi.yaml#/components/responses/Problem'}
+  schemas:
+    Id: {type: string, format: uuid}
+    Prediction:
+      type: object
+      required: [outcome, label, confidence, modelVersion, requiresConfirmation]
+      properties:
+        outcome: {enum: [UNKNOWN, PREDICTED_REQUIRES_CONFIRMATION]}
+        label: {type: [string, 'null'], maxLength: 80}
+        confidence: {type: number, minimum: 0, maximum: 1}
+        modelVersion: {type: string, minLength: 1, maxLength: 80}
+        requiresConfirmation: {const: true}
+      if: {properties: {outcome: {const: UNKNOWN}}}
+      then: {properties: {label: {type: 'null'}}}
+      else: {properties: {label: {type: string, minLength: 1}}}
+    Recognition:
+      allOf:
+        - $ref: '#/components/schemas/Prediction'
+        - type: object
+          required: [recognitionId, ingredientId, expiresAt]
+          properties:
+            recognitionId: {$ref: '#/components/schemas/Id'}
+            ingredientId:
+              anyOf: [{$ref: '#/components/schemas/Id'}, {type: 'null'}]
+            expiresAt: {type: string, format: date-time}
+          if: {properties: {outcome: {const: UNKNOWN}}}
+          then: {properties: {ingredientId: {type: 'null'}}}
+      unevaluatedProperties: false
+    Confirmation:
+      type: object
+      additionalProperties: false
+      required: [ingredientId, quantity, unit, userConfirmed]
+      properties:
+        ingredientId: {$ref: '#/components/schemas/Id'}
+        quantity: {type: string, pattern: '^(?=[0-9.]*[1-9])(?:0|[1-9][0-9]{0,8})(?:\.[0-9]{1,3})?$'}
+        unit: {enum: [G, ML, EACH]}
+        userConfirmed: {const: true}
+      if: {properties: {unit: {const: EACH}}}
+      then: {properties: {quantity: {pattern: '^[1-9][0-9]{0,8}$'}}}

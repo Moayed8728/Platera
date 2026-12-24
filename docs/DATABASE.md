@@ -25,7 +25,9 @@ Restrictive foreign keys preserve referenced records and support eventual archiv
 
 ## Migration coordination and ledger
 
-Moayed is the sole allocator/merge coordinator; domain owners author reviewed SQL. Existing versions are immutable. No V3-feature migration is written or version reserved by this reconciliation.
+Moayed is the migration allocator and merge coordinator. Domain owners author reviewed SQL.
+Existing versions are immutable. This ledger records accepted reservations, with deployment
+status tracked separately for each migration.
 
 | Version | Existing file / domain | Status |
 |---|---|---|
@@ -35,7 +37,40 @@ Moayed is the sole allocator/merge coordinator; domain owners author reviewed SQ
 | V4 | `administration_credentials` / Administration | Merged |
 | V5 | `merchant_approval` / Administration | Merged |
 | V6 | `administration_moderation_and_audit` / Administration | Merged |
-| Next | Unallocated; scan current main **and open PRs** before assigning | No claim to V7 until the ledger reservation is merged |
+| V7 | `V7__administration_account_controls_and_token_version.sql` / Omar Elnamla, ADM-003 follow-up under CORE-005 #47 | Approved by allocator and affected owners, **effective when this ledger merges**; account audit actions + token-version support; SQL not authored here |
+| V8 | `V8__administration_profile_display_name.sql` / Omar Elnamla, ADM-003 follow-up under CORE-005 #47 | Approved conditional reservation for nullable `displayName`, **effective after ledger merge and applied V7**; agreed display name only; SQL not authored here |
+| V9 | `V9__merchant_owned_products.sql` / Garrah Thabit, MER-002 #35 | Reserved on lead instruction. Add nullable product owner referencing `app_user`; shared rows stay nullable. |
+| V10 | `V10__marketplace_cart_checkout_and_orders.sql` / Omar Qaid, MKT-002 #34 | Reserved on lead instruction. Add carts/revisions, intents, order and line snapshots, checkout replay receipts and unique consumed intent. |
+| V11 | `V11__merchant_order_reservations_and_pickup_bookings.sql` / Garrah Thabit, MER-002 #35 and INT-001 #41 | Reserved on lead instruction. Add order-linked stock and pickup receipts after V10 supplies order keys. |
+| Next | Unallocated | Rescan before assigning. V9–V11 reservations take effect when this ledger merges. Apply in order after the Administration allocation is resolved. |
+
+See the [accepted implementation handoff](handovers/CORE-005-COORDINATION-PR.md). The latest
+inspection of main `fa458de` found only V1–V6 on main and no competing migration file in
+published heads. Elnamla owns V7/V8 and their security tests. V9–V11 define the writer boundary
+and ordering in the [commerce contract](contracts/COMMERCE.md). Qaid and Garrah can develop
+against the reserved versions and existing ports. The lead merges the ledger and obtains
+independent schema and provider review before activating writers. If V8 is deferred, the lead
+records that decision in the ledger before later versions land, so no earlier file is inserted
+into an already migrated environment.
+
+### CORE-005 retention and Phase 4 persistence boundaries
+
+The accepted D12 and D22–D23 policies are constraints on later provider designs.
+Phase 3 stores no recommendation or raw request history. Camera bytes and image metadata are
+transient, recognition receipts are memory-only for ten minutes, and raw images are excluded
+from training, telemetry and backup. Adaptive preference consent defaults off. Reset or opting
+out deletes learned state and cancels adaptation. Java owns the proposed pantry, plans, feedback,
+receipts, consent and learned-state records. Python receives validated snapshots without identity.
+
+The prototype retention values are 30 days for structured plan/history/feedback events,
+90 days since confirmation for inactive pantry entries with user notice, and 24 hours for pantry
+mutation receipts. A server-issued expiry/version rejects stale mutation replay after cleanup.
+Deleting an account purges personal cognitive records and invalidates caller access. Resolve
+active commerce orders before deletion. Prototype terminal orders retain their operational rows
+for 30 days and then minimize to non-user aggregates according to the Administration/Commerce
+retention implementation. Checkout retains consumed-intent uniqueness through the order's life.
+Append-only administrative audit records are separately retained for project life. The contract
+does not activate retention jobs or allocate pantry, plan, feedback or commerce migrations.
 
 Allocation protocol: open a schema task with table/FK/transaction owners; allocator checks main/open branches/PRs and merges a tiny ledger reservation naming version, issue, owner, intended file and dependency. Only then write `V<number>__description.sql`. Do not allocate versions independently or use per-developer counters. If two tasks race, neither SQL PR merges until the allocator reconciles the ledger. Gaps are acceptable; a canceled reservation stays recorded and is not recycled. Merge/apply in monotonically increasing order with Flyway out-of-order disabled. A lower pending version blocks higher schema merges; dependent tasks can use approved doubles meanwhile.
 

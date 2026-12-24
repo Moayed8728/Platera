@@ -67,6 +67,26 @@ uv run --locked --script scripts/matching_baselines.py --final --out <new file>.
 
 Scores are deterministic. Latency varies by machine and load. Rerunning `--final` repeats the same declared protocol and gives no new information for model selection. A changed configuration needs a new protocol name and, ideally, a new held-out set.
 
-## Comparison with neural models
+## Comparison with neural models (validation only)
 
-No ANN/DNN result exists yet. When COG-005 produces predictions on the same v0.2 test pairs, add them to this table using the same thresholds-from-validation rule and the same metrics. Do not compare these numbers with image-classification (CNN) accuracy: that is a different task with different classes and chance levels.
+Moayed's frozen COG-005 exports (branch `feature/cognitive-COG-005`, not merged) were scored with this evaluator on 25 December 2026 under protocol `eval-002-neural-validation-check-v1`. Nothing was refitted or retuned. The run used the exports checked out at `d8a00fc` and verified their manifest checksums. Record: [neural-validation-2026-12-25.json](neural-validation-2026-12-25.json).
+
+**The held-out test split was not scored for the neural models.** Moayed's training guide keeps it closed until the labels are independently reviewed, and `--neural` refuses `--final`. Validation data also chose every method's threshold, so all rows are optimistic. Do not compare them with the test table above.
+
+209 pairs (32 positive), 43 mentions:
+
+| Method | Precision | Recall | F1 | TP / FP / FN / TN | Mentions correct |
+|---|---|---|---|---|---|
+| Exact | 1.000 | 0.250 | 0.400 | 8 / 0 / 24 / 177 | 19 / 43 |
+| Keyword | 0.750 | 0.375 | 0.500 | 12 / 4 / 20 / 173 | 21 / 43 |
+| RapidFuzz | 0.773 | 0.531 | 0.630 | 17 / 5 / 15 / 172 | 27 / 43 |
+| Logistic regression | 0.720 | 0.562 | **0.632** | 18 / 7 / 14 / 170 | 27 / 43 |
+| ANN | 0.882 | 0.469 | 0.612 | 15 / 2 / 17 / 175 | 25 / 43 |
+| DNN | 0.696 | 0.500 | 0.582 | 16 / 7 / 16 / 170 | 25 / 43 |
+
+- **The published neural counts were reproduced exactly.**
+- **No neural advantage is shown.** Four methods lie within 0.05 F1 on 32 positive pairs, which is too few to rank them. A larger network did not help.
+- **The ANN makes the fewest wrong matches of those four** (2 false positives, against 5 to 7), but it misses more. With its rule to ask when unsure, it proposed the right item for 15 of the 32 mentions that have one, a wrong item once (`spinach pasta` → spinach), and asked for the rest.
+- **Malay names: 0 of 8 for every method**, neural ones included. The neural models use the same spelling-based features as logistic regression, so they cannot link `telur` to egg. A bigger network will not fix this. Curated aliases or a different input representation might.
+
+Do not compare these numbers with image-classification (CNN) accuracy: that is a different task with different classes and chance levels.

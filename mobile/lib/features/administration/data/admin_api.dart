@@ -11,6 +11,30 @@ class AdminFailure implements Exception {
   final String code;
 }
 
+/// One page of a Java list, with the total number of matching rows.
+class AdminPage<T> {
+  const AdminPage(this.items, {this.hasMore = false});
+
+  factory AdminPage.fromJson(
+    Map<String, Object?> json,
+    T Function(Map<String, Object?>) parse,
+  ) {
+    final items = json['items'];
+    final page = json['page'];
+    final size = json['size'];
+    final total = json['total'];
+    if (items is! List || page is! int || size is! int || total is! int) {
+      throw const FormatException('Unexpected page');
+    }
+    return AdminPage([
+      for (final item in items) parse((item as Map).cast<String, Object?>()),
+    ], hasMore: items.isNotEmpty && (page + 1) * size < total);
+  }
+
+  final List<T> items;
+  final bool hasMore;
+}
+
 class MerchantApplication {
   const MerchantApplication({
     required this.id,
@@ -74,6 +98,7 @@ class ModeratedListing {
 
 class AuditEntry {
   const AuditEntry({
+    required this.id,
     required this.action,
     required this.subjectId,
     required this.actorEmail,
@@ -82,12 +107,15 @@ class AuditEntry {
   });
 
   factory AuditEntry.fromJson(Map<String, Object?> json) => AuditEntry(
+    id: json['id']! as String,
     action: json['action']! as String,
     subjectId: json['subjectId']! as String,
     actorEmail: json['actorEmail']! as String,
     reason: json['reason']! as String,
     occurredAt: DateTime.parse(json['occurredAt']! as String),
   );
+
+  final String id;
 
   /// MERCHANT_APPROVED, MERCHANT_REJECTED, LISTING_HIDDEN or LISTING_SHOWN.
   final String action;
@@ -130,6 +158,31 @@ class AdminUser {
   final MerchantApproval? merchantApproval;
 }
 
+/// One account with its last merchant decision, when there is one.
+class AdminUserDetail {
+  const AdminUserDetail({
+    required this.user,
+    required this.hasPassword,
+    this.decisionReason,
+    this.decidedAt,
+  });
+
+  factory AdminUserDetail.fromJson(Map<String, Object?> json) =>
+      AdminUserDetail(
+        user: AdminUser.fromJson(json),
+        hasPassword: json['hasPassword']! as bool,
+        decisionReason: json['merchantDecisionReason'] as String?,
+        decidedAt: json['merchantDecidedAt'] is String
+            ? DateTime.parse(json['merchantDecidedAt']! as String)
+            : null,
+      );
+
+  final AdminUser user;
+  final bool hasPassword;
+  final String? decisionReason;
+  final DateTime? decidedAt;
+}
+
 class AdminOverview {
   const AdminOverview(this.counts);
 
@@ -139,7 +192,8 @@ class AdminOverview {
   });
 
   /// customers, merchantsApproved, merchantsPending, merchantsRejected,
-  /// admins, disabledAccounts, listingsVisible, listingsHidden.
+  /// admins, disabledAccounts, listingsVisible, listingsHidden, storesActive,
+  /// listingsAvailable (what customers can buy now).
   final Map<String, int> counts;
   int operator [](String key) => counts[key] ?? 0;
 }
@@ -151,7 +205,10 @@ final adminApiProvider = Provider<AdminApi>(
 /// Administrator operations. Java checks the ADMIN role on every call.
 abstract interface class AdminApi {
   Future<AdminOverview> overview();
-  Future<List<MerchantApplication>> merchants(MerchantApproval approval);
+  Future<AdminPage<MerchantApplication>> merchants(
+    MerchantApproval approval, {
+    int page = 0,
+  });
   Future<void> decideMerchant(
     String id, {
     required bool approve,
@@ -159,22 +216,29 @@ abstract interface class AdminApi {
   });
 
   /// [hidden] null lists every listing.
-  Future<List<ModeratedListing>> listings({bool? hidden});
+  Future<AdminPage<ModeratedListing>> listings({bool? hidden, int page = 0});
   Future<void> moderateListing(
     String id, {
     required bool hide,
     required String reason,
   });
-  Future<List<AuditEntry>> audit();
+  Future<AdminPage<AuditEntry>> audit({int page = 0});
 
   /// Newest accounts first. [query] matches part of the email; [role] null
-  /// lists every role.
-  Future<List<AdminUser>> users({String query = '', UserRole? role});
+  /// lists every role; [active] null lists active and disabled accounts.
+  Future<AdminPage<AdminUser>> users({
+    String query = '',
+    UserRole? role,
+    bool? active,
+    int page = 0,
+  });
+  Future<AdminUserDetail> user(String id);
 }
 
 class DioAdminApi implements AdminApi {
   const DioAdminApi(this._client);
   final Dio _client;
+  static const _pageSize = 50;
 
   @override
   Future<AdminOverview> overview() async => AdminOverview.fromJson(
@@ -182,13 +246,18 @@ class DioAdminApi implements AdminApi {
   );
 
   @override
-  Future<List<MerchantApplication>> merchants(
-    MerchantApproval approval,
-  ) async => _items(
+  Future<AdminPage<MerchantApplication>> merchants(
+    MerchantApproval approval, {
+    int page = 0,
+  }) async => AdminPage.fromJson(
     await _map(
       () => _client.get<Object?>(
         '/api/v1/admin/merchants',
-        queryParameters: {'approval': approval.apiValue, 'size': 100},
+        queryParameters: {
+          'approval': approval.apiValue,
+          'page': page,
+          'size': _pageSize,
+        },
       ),
     ),
     MerchantApplication.fromJson,
@@ -207,12 +276,16 @@ class DioAdminApi implements AdminApi {
   );
 
   @override
-  Future<List<ModeratedListing>> listings({bool? hidden}) async => _items(
+  Future<AdminPage<ModeratedListing>> listings({
+    bool? hidden,
+    int page = 0,
+  }) async => AdminPage.fromJson(
     await _map(
       () => _client.get<Object?>(
         '/api/v1/admin/listings',
         queryParameters: {
-          'size': 100,
+          'page': page,
+          'size': _pageSize,
           if (hidden != null) 'moderation': hidden ? 'HIDDEN' : 'VISIBLE',
         },
       ),
@@ -233,42 +306,43 @@ class DioAdminApi implements AdminApi {
   );
 
   @override
-  Future<List<AuditEntry>> audit() async => _items(
+  Future<AdminPage<AuditEntry>> audit({int page = 0}) async =>
+      AdminPage.fromJson(
+        await _map(
+          () => _client.get<Object?>(
+            '/api/v1/admin/audit',
+            queryParameters: {'page': page, 'size': _pageSize},
+          ),
+        ),
+        AuditEntry.fromJson,
+      );
+
+  @override
+  Future<AdminPage<AdminUser>> users({
+    String query = '',
+    UserRole? role,
+    bool? active,
+    int page = 0,
+  }) async => AdminPage.fromJson(
     await _map(
       () => _client.get<Object?>(
-        '/api/v1/admin/audit',
-        queryParameters: {'size': 100},
+        '/api/v1/admin/users',
+        queryParameters: {
+          'page': page,
+          'size': _pageSize,
+          if (query.trim().isNotEmpty) 'q': query.trim(),
+          if (role != null) 'role': role.apiValue,
+          if (active != null) 'status': active ? 'ACTIVE' : 'DISABLED',
+        },
       ),
     ),
-    AuditEntry.fromJson,
+    AdminUser.fromJson,
   );
 
   @override
-  Future<List<AdminUser>> users({String query = '', UserRole? role}) async =>
-      _items(
-        await _map(
-          () => _client.get<Object?>(
-            '/api/v1/admin/users',
-            queryParameters: {
-              'size': 100,
-              if (query.trim().isNotEmpty) 'q': query.trim(),
-              if (role != null) 'role': role.apiValue,
-            },
-          ),
-        ),
-        AdminUser.fromJson,
-      );
-
-  static List<T> _items<T>(
-    Map<String, Object?> page,
-    T Function(Map<String, Object?>) parse,
-  ) {
-    final items = page['items'];
-    if (items is! List) throw const FormatException('Unexpected page');
-    return [
-      for (final item in items) parse((item as Map).cast<String, Object?>()),
-    ];
-  }
+  Future<AdminUserDetail> user(String id) async => AdminUserDetail.fromJson(
+    await _map(() => _client.get<Object?>('/api/v1/admin/users/$id')),
+  );
 
   static Future<Map<String, Object?>> _map(
     Future<Response<Object?>> Function() request,

@@ -5,9 +5,11 @@ import '../../../core/session/session.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/shared_widgets.dart';
 import '../data/admin_api.dart';
+import 'change_password_screen.dart';
 
-/// Administrator workspace: overview, store approvals, listing moderation and
-/// the audit log. Java enforces the ADMIN role; these screens only call it.
+/// Administrator workspace: overview, store approvals, listing moderation, the
+/// account directory and the audit log. Java enforces the ADMIN role; these
+/// screens only call it.
 class AdminHome extends ConsumerStatefulWidget {
   const AdminHome({super.key});
 
@@ -22,6 +24,7 @@ class _AdminHomeState extends ConsumerState<AdminHome> {
     'Overview',
     'Store approvals',
     'Listings',
+    'Accounts',
     'Activity',
   ];
 
@@ -31,6 +34,11 @@ class _AdminHomeState extends ConsumerState<AdminHome> {
       appBar: AppBar(
         title: Text(_titles[_tab]),
         actions: [
+          IconButton(
+            onPressed: () => ChangePasswordScreen.open(context),
+            icon: const Icon(Icons.key_outlined),
+            tooltip: 'Change password',
+          ),
           IconButton(
             onPressed: () => ref.read(sessionProvider.notifier).signOut(),
             icon: const Icon(Icons.logout),
@@ -43,6 +51,7 @@ class _AdminHomeState extends ConsumerState<AdminHome> {
           0 => const _OverviewTab(),
           1 => const _StoresTab(),
           2 => const _ListingsTab(),
+          3 => const _UsersTab(),
           _ => const _ActivityTab(),
         },
       ),
@@ -64,6 +73,11 @@ class _AdminHomeState extends ConsumerState<AdminHome> {
             icon: Icon(Icons.inventory_2_outlined),
             selectedIcon: Icon(Icons.inventory_2),
             label: 'Listings',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.people_outline),
+            selectedIcon: Icon(Icons.people),
+            label: 'Accounts',
           ),
           NavigationDestination(icon: Icon(Icons.history), label: 'Activity'),
         ],
@@ -548,6 +562,124 @@ class _ListingsTabState extends ConsumerState<_ListingsTab> {
           .moderateListing(listing.id, hide: hide, reason: reason),
       hide ? 'Listing hidden' : 'Listing visible again',
       reload,
+    );
+  }
+}
+
+enum _RoleFilter {
+  all(null),
+  customer(UserRole.customer),
+  merchant(UserRole.merchant),
+  admin(UserRole.admin);
+
+  const _RoleFilter(this.role);
+  final UserRole? role;
+}
+
+/// Read-only account directory with email search and a role filter.
+class _UsersTab extends ConsumerStatefulWidget {
+  const _UsersTab();
+
+  @override
+  ConsumerState<_UsersTab> createState() => _UsersTabState();
+}
+
+class _UsersTabState extends ConsumerState<_UsersTab> {
+  final _search = TextEditingController();
+  String _query = '';
+  _RoleFilter _role = _RoleFilter.all;
+
+  static const _roleLabels = {
+    UserRole.customer: 'Customer',
+    UserRole.merchant: 'Store',
+    UserRole.admin: 'Administrator',
+  };
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  String _describe(AdminUser user) {
+    final parts = [
+      _roleLabels[user.role]!,
+      if (user.merchantApproval == MerchantApproval.pending) 'Waiting',
+      if (user.merchantApproval == MerchantApproval.rejected) 'Rejected',
+      if (!user.active) 'Disabled',
+      'Joined ${_date(user.createdAt)}',
+    ];
+    return parts.join(' · ');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final api = ref.read(adminApiProvider);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.medium,
+            AppSpacing.medium,
+            AppSpacing.medium,
+            0,
+          ),
+          child: TextField(
+            controller: _search,
+            textInputAction: TextInputAction.search,
+            maxLength: 254,
+            decoration: const InputDecoration(
+              labelText: 'Search by email',
+              prefixIcon: Icon(Icons.search),
+              counterText: '',
+            ),
+            onSubmitted: (value) => setState(() => _query = value.trim()),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.all(AppSpacing.medium),
+          child: SegmentedButton<_RoleFilter>(
+            segments: const [
+              ButtonSegment(value: _RoleFilter.all, label: Text('All')),
+              ButtonSegment(
+                value: _RoleFilter.customer,
+                label: Text('Customers'),
+              ),
+              ButtonSegment(value: _RoleFilter.merchant, label: Text('Stores')),
+              ButtonSegment(value: _RoleFilter.admin, label: Text('Admins')),
+            ],
+            selected: {_role},
+            showSelectedIcon: false,
+            onSelectionChanged: (choice) =>
+                setState(() => _role = choice.first),
+          ),
+        ),
+        Expanded(
+          child: _Loader<List<AdminUser>>(
+            key: ValueKey((_query, _role)),
+            load: () => api.users(query: _query, role: _role.role),
+            isEmpty: (items) => items.isEmpty,
+            emptyMessage: 'No accounts match.',
+            builder: (context, items, _) => ListView.separated(
+              itemCount: items.length,
+              separatorBuilder: (_, _) => const Divider(height: 1),
+              itemBuilder: (context, index) {
+                final user = items[index];
+                return ListTile(
+                  leading: Icon(
+                    user.active
+                        ? Icons.person_outline
+                        : Icons.person_off_outlined,
+                  ),
+                  title: Text(user.email),
+                  subtitle: Text(_describe(user)),
+                );
+              },
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

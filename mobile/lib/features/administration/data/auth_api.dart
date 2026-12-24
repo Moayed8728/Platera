@@ -9,7 +9,8 @@ class AuthFailure implements Exception {
   const AuthFailure(this.code, {this.fields = const []});
 
   /// For example INVALID_CREDENTIALS, EMAIL_UNAVAILABLE, VALIDATION_FAILED,
-  /// ACCOUNT_DISABLED, PASSWORD_TOO_LONG, or NETWORK when Java is unreachable.
+  /// ACCOUNT_DISABLED, PASSWORD_TOO_LONG, TOO_MANY_ATTEMPTS, or NETWORK when
+  /// Java is unreachable.
   final String code;
   final List<String> fields;
 }
@@ -32,6 +33,11 @@ abstract interface class AuthApi {
     bool storeOwner = false,
   });
   Future<SignedIn> signIn(String email, String password);
+
+  /// Changes the signed-in user's password. Fails with
+  /// CURRENT_PASSWORD_INCORRECT, PASSWORD_UNCHANGED, PASSWORD_TOO_LONG,
+  /// VALIDATION_FAILED or TOO_MANY_ATTEMPTS.
+  Future<void> changePassword(String currentPassword, String newPassword);
 }
 
 class DioAuthApi implements AuthApi {
@@ -74,6 +80,19 @@ class DioAuthApi implements AuthApi {
     return SignedIn(
       accessToken: body['accessToken'] as String,
       profile: AccountProfile.fromJson(body['profile']),
+    );
+  }
+
+  @override
+  Future<void> changePassword(
+    String currentPassword,
+    String newPassword,
+  ) async {
+    await _send(
+      () => _client.post<Object?>(
+        '/api/v1/users/me/password',
+        data: {'currentPassword': currentPassword, 'newPassword': newPassword},
+      ),
     );
   }
 

@@ -28,7 +28,9 @@ NEAR_DUPLICATE_RATIO = 0.9
 FRACTION_TOLERANCE = 0.1
 ORDINARY_NEGATIVES = 2
 UNKNOWN_NEGATIVES = 3
-DEFAULT_DIR = Path(__file__).resolve().parent.parent / "docs" / "evaluation" / "matching" / "v0.1"
+MATCHING_DIR = Path(__file__).resolve().parent.parent / "docs" / "evaluation" / "matching"
+DEFAULT_DIR = MATCHING_DIR / "v0.2"
+DECOY_KINDS = ("flavoured", "misleading-name", "category-difference", "unsupported-claim")
 
 
 def normalise(text):
@@ -40,14 +42,29 @@ def digest(value):
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
+def extended(dataset):
+    """v0.2+ datasets may carry decoys and uncertainty notes; v0.1 output stays byte-identical."""
+    return any(family.get("decoys") for family in dataset["families"]) or any(
+        len(mention) > 2 for family in dataset["families"] for ingredient in family["ingredients"]
+        for mention in ingredient["mentions"])
+
+
 def items(dataset):
-    """Flatten the dataset into mentions that carry their split group and label."""
+    """Flatten the dataset into mentions that carry their split group and label.
+
+    A mention is [text, kind] or [text, kind, uncertaintyNote]. A family decoy is
+    [text, kind, decoyFor]: a product that looks like decoyFor but is not that
+    ingredient, so its label is null and it stays in its family's split.
+    """
     rows = []
     for family in dataset["families"]:
         for ingredient in family["ingredients"]:
-            for number, (text, kind) in enumerate(ingredient["mentions"], start=1):
+            for number, (text, kind, *note) in enumerate(ingredient["mentions"], start=1):
                 rows.append({"id": f"{ingredient['id']}#{number}", "group": family["id"], "text": text,
-                             "kind": kind, "label": ingredient["id"]})
+                             "kind": kind, "label": ingredient["id"], "uncertain": note[0] if note else None})
+        for number, (text, kind, decoy_for) in enumerate(family.get("decoys", []), start=1):
+            rows.append({"id": f"{family['id']}~decoy#{number}", "group": family["id"], "text": text,
+                         "kind": kind, "label": None, "decoyFor": decoy_for})
     for group in dataset["unknownGroups"]:
         for number, (text, kind) in enumerate(group["mentions"], start=1):
             rows.append({"id": f"{group['id']}#{number}", "group": group["id"], "text": text,
@@ -107,6 +124,10 @@ def build_manifest(dataset):
             "mentionIds": [row["id"] for row in members],
             "sha256": digest([[row["id"], row["text"], row["label"]] for row in members]),
         }
+        if extended(dataset):
+            entry = manifest["splits"][split]
+            entry["decoyCount"] = sum(1 for row in members if row.get("decoyFor"))
+            entry["uncertainMentionIds"] = [row["id"] for row in members if row.get("uncertain")]
     return manifest
 
 
@@ -122,7 +143,13 @@ def build_pairs(dataset, manifest):
         for mention_id in manifest["splits"][split]["mentionIds"]:
             mention = by_id[mention_id]
             rng = random.Random(f"{dataset['seed']}:{split}:{mention_id}")
-            if mention["label"] is None:
+            if mention.get("decoyFor"):
+                family = mention["group"]
+                hard = [cid for cid in split_candidates if names[cid][0] == family and cid != mention["decoyFor"]]
+                others = [cid for cid in split_candidates if names[cid][0] != family]
+                chosen = [(mention["decoyFor"], "misleading")] + [(cid, "hard") for cid in hard]
+                chosen += [(cid, "ordinary") for cid in rng.sample(others, min(ORDINARY_NEGATIVES, len(others)))]
+            elif mention["label"] is None:
                 chosen = [(cid, "unknown") for cid in rng.sample(split_candidates, UNKNOWN_NEGATIVES)]
             else:
                 family = mention["group"]
@@ -157,6 +184,13 @@ def audit(dataset, manifest, pairs):
     for group, found in sorted(group_splits.items()):
         if len(found) > 1:
             errors.append(f"Group {group} spans splits {sorted(found)}")
+
+    for row in rows:
+        if row.get("decoyFor"):
+            if row["kind"] not in DECOY_KINDS:
+                errors.append(f"Decoy {row['id']} has kind {row['kind']}; expected one of {', '.join(DECOY_KINDS)}")
+            if names.get(row["decoyFor"], (None,))[0] != row["group"]:
+                errors.append(f"Decoy {row['id']} must imitate an ingredient of its own family {row['group']}")
 
     seen = {}
     for row in rows:

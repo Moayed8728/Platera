@@ -20,11 +20,15 @@ def rebuild(dataset):
     return manifest, ed.build_pairs(dataset, manifest)
 
 
-def test_committed_files_match_a_fresh_reproducible_build(built):
-    _, _, _, files = built
+@pytest.mark.parametrize("version", ["v0.1", "v0.2"])
+def test_committed_files_match_a_fresh_reproducible_build(version):
+    directory = ed.MATCHING_DIR / version
+    files = ed.outputs(directory)[3]
     for name, content in files.items():
-        assert (ed.DEFAULT_DIR / name).read_text(encoding="utf-8") == content, name
-    assert ed.outputs(ed.DEFAULT_DIR)[3] == files
+        assert (directory / name).read_text(encoding="utf-8") == content, name
+    assert ed.outputs(directory)[3] == files
+    dataset, manifest, pairs, _ = ed.outputs(directory)
+    assert ed.audit(dataset, manifest, pairs)[0] == []
 
 
 def test_frozen_dataset_passes_every_audit(built):
@@ -119,3 +123,33 @@ def test_agreement_reports_raw_agreement_and_kappa():
     assert ed.agreement(first, first)["cohenKappa"] == pytest.approx(1.0)
     with pytest.raises(ValueError):
         ed.agreement(first, {"m1": "a"})
+
+
+def test_decoys_are_null_labelled_misleading_negatives_in_every_split(built):
+    dataset, manifest, pairs, _ = built
+    decoys = {row["id"]: row for row in ed.items(dataset) if row.get("decoyFor")}
+    assert decoys and {row["kind"] for row in decoys.values()} == set(ed.DECOY_KINDS)
+    for split in ed.SPLITS:
+        assert manifest["splits"][split]["decoyCount"] > 0
+        misleading = [pair for pair in pairs[split] if pair["negativeType"] == "misleading"]
+        assert len(misleading) == manifest["splits"][split]["decoyCount"]
+        for pair in misleading:
+            assert pair["label"] == 0 and pair["candidateId"] == decoys[pair["mentionId"]]["decoyFor"]
+        assert not any(pair["label"] for pair in pairs[split] if pair["mentionId"] in decoys)
+
+
+def test_uncertain_labels_are_listed_in_the_manifest(built):
+    dataset, manifest, _, _ = built
+    uncertain = {row["id"] for row in ed.items(dataset) if row.get("uncertain")}
+    listed = {mid for split in ed.SPLITS for mid in manifest["splits"][split]["uncertainMentionIds"]}
+    assert uncertain and listed == uncertain
+
+
+def test_audit_rejects_a_decoy_that_imitates_another_family(built):
+    dataset, _, _, _ = built
+    broken = copy.deepcopy(dataset)
+    family = next(f for f in broken["families"] if f.get("decoys"))
+    other = next(i["id"] for f in broken["families"] if f["id"] != family["id"] for i in f["ingredients"])
+    family["decoys"][0][2] = other
+    errors, _ = ed.audit(broken, *rebuild(broken))
+    assert any("must imitate an ingredient of its own family" in error for error in errors)

@@ -53,6 +53,22 @@ class FakeAdminApi implements AdminApi {
     ),
   ];
   final userQueries = <(String, UserRole?)>[];
+  int pageSize = 50;
+  int detailRequests = 0;
+  AdminFailure? failNextPage;
+
+  AdminPage<T> _page<T>(List<T> all, int page) {
+    final failure = failNextPage;
+    if (page > 0 && failure != null) {
+      failNextPage = null;
+      throw failure;
+    }
+    return AdminPage(
+      all.skip(page * pageSize).take(pageSize).toList(),
+      hasMore: (page + 1) * pageSize < all.length,
+    );
+  }
+
   AdminFailure? failNextDecision;
 
   @override
@@ -65,9 +81,10 @@ class FakeAdminApi implements AdminApi {
   });
 
   @override
-  Future<List<MerchantApplication>> merchants(
-    MerchantApproval approval,
-  ) async => stores.where((s) => s.approval == approval).toList();
+  Future<AdminPage<MerchantApplication>> merchants(
+    MerchantApproval approval, {
+    int page = 0,
+  }) async => _page(stores.where((s) => s.approval == approval).toList(), page);
 
   @override
   Future<void> decideMerchant(
@@ -91,8 +108,13 @@ class FakeAdminApi implements AdminApi {
   }
 
   @override
-  Future<List<ModeratedListing>> listings({bool? hidden}) async =>
-      shelf.where((l) => hidden == null || l.hidden == hidden).toList();
+  Future<AdminPage<ModeratedListing>> listings({
+    bool? hidden,
+    int page = 0,
+  }) async => _page(
+    shelf.where((l) => hidden == null || l.hidden == hidden).toList(),
+    page,
+  );
 
   @override
   Future<void> moderateListing(
@@ -116,19 +138,43 @@ class FakeAdminApi implements AdminApi {
   }
 
   @override
-  Future<List<AuditEntry>> audit() async => audits.reversed.toList();
+  Future<AdminPage<AuditEntry>> audit({int page = 0}) async =>
+      _page(audits.reversed.toList(), page);
 
   @override
-  Future<List<AdminUser>> users({String query = '', UserRole? role}) async {
+  Future<AdminPage<AdminUser>> users({
+    String query = '',
+    UserRole? role,
+    bool? active,
+    int page = 0,
+  }) async {
     userQueries.add((query, role));
-    return accounts
-        .where((u) => u.email.contains(query.toLowerCase()))
-        .where((u) => role == null || u.role == role)
-        .toList();
+    return _page(
+      accounts
+          .where((u) => u.email.contains(query.toLowerCase()))
+          .where((u) => role == null || u.role == role)
+          .where((u) => active == null || u.active == active)
+          .toList(),
+      page,
+    );
+  }
+
+  @override
+  Future<AdminUserDetail> user(String id) async {
+    detailRequests++;
+    final found = accounts.where((u) => u.id == id);
+    if (found.isEmpty) throw const AdminFailure('USER_NOT_FOUND');
+    return AdminUserDetail(
+      user: found.single,
+      hasPassword: id != 'u3',
+      decisionReason: id == 'u2' ? 'Licence missing' : null,
+      decidedAt: id == 'u2' ? DateTime.utc(2026, 12, 11) : null,
+    );
   }
 
   void _log(String action, String subject, String reason) => audits.add(
     AuditEntry(
+      id: 'a${audits.length}',
       action: action,
       subjectId: subject,
       actorEmail: 'admin@example.com',
@@ -247,27 +293,174 @@ void main() {
 
     expect(find.text('shopper@example.com'), findsOneWidget);
     expect(find.textContaining('Store · Waiting'), findsOneWidget);
-    expect(find.textContaining('Disabled'), findsOneWidget);
+    expect(find.textContaining('Customer · Disabled'), findsOneWidget);
 
-    await tester.tap(
-      find.descendant(
-        of: find.byWidgetPredicate((widget) => widget is SegmentedButton),
-        matching: find.text('Stores'),
-      ),
-    );
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Stores'));
     await tester.pumpAndSettle();
     expect(find.text('shopper@example.com'), findsNothing);
     expect(find.text('fresh.shop@example.com'), findsOneWidget);
     expect(admin.userQueries.last, ('', UserRole.merchant));
 
-    await tester.enterText(
-      find.widgetWithText(TextField, 'Search by email'),
-      'nobody',
-    );
+    await tester.enterText(find.byType(TextField), 'nobody');
     await tester.testTextInput.receiveAction(TextInputAction.search);
     await tester.pumpAndSettle();
     expect(find.text('No accounts match.'), findsOneWidget);
     expect(admin.userQueries.last, ('nobody', UserRole.merchant));
+  });
+
+  testWidgets('long lists load page by page without repeating rows', (
+    tester,
+  ) async {
+    final admin = await openAdmin(tester)
+      ..pageSize = 2;
+    await openTab(tester, 'Accounts');
+    expect(find.text('shopper@example.com'), findsOneWidget);
+    expect(find.text('gone@example.com'), findsNothing);
+
+    // A new registration shifts u2 onto the second page.
+    admin.accounts.insert(
+      0,
+      AdminUser(
+        id: 'u0',
+        email: 'newest@example.com',
+        role: UserRole.customer,
+        active: true,
+        createdAt: DateTime.utc(2026, 12, 20),
+      ),
+    );
+    admin.failNextPage = const AdminFailure('NETWORK');
+    await tester.tap(find.text('Load more'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Can\'t reach PLATERA'), findsOneWidget);
+    expect(find.text('shopper@example.com'), findsOneWidget);
+
+    await tester.tap(find.text('Load more'));
+    await tester.pumpAndSettle();
+    expect(find.text('fresh.shop@example.com'), findsOneWidget);
+    expect(find.text('gone@example.com'), findsOneWidget);
+    expect(find.text('Load more'), findsNothing);
+  });
+
+  testWidgets('disabled accounts can be filtered and opened', (tester) async {
+    final admin = await openAdmin(tester);
+    await openTab(tester, 'Accounts');
+    await tester.tap(find.widgetWithText(FilterChip, 'Disabled only'));
+    await tester.pumpAndSettle();
+    expect(find.text('shopper@example.com'), findsNothing);
+
+    await tester.tap(find.text('gone@example.com'));
+    await tester.pumpAndSettle();
+    expect(admin.detailRequests, 1);
+    expect(find.text('Disabled'), findsOneWidget);
+    expect(find.text('Not set, so can\'t sign in'), findsOneWidget);
+    expect(find.text('Store approval'), findsNothing);
+  });
+
+  testWidgets('store details show the last decision', (tester) async {
+    await openAdmin(tester);
+    await openTab(tester, 'Accounts');
+    await tester.tap(find.text('fresh.shop@example.com'));
+    await tester.pumpAndSettle();
+    expect(find.text('Licence missing'), findsOneWidget);
+    expect(find.text('Store approval'), findsOneWidget);
+  });
+
+  testWidgets('a search Java would refuse is not sent; clearing resets', (
+    tester,
+  ) async {
+    final admin = await openAdmin(tester);
+    await openTab(tester, 'Accounts');
+    await tester.enterText(find.byType(TextField), 'shopper');
+    await tester.testTextInput.receiveAction(TextInputAction.search);
+    await tester.pumpAndSettle();
+    final sent = admin.userQueries.length;
+
+    await tester.enterText(find.byType(TextField), 'x' * 255);
+    await tester.testTextInput.receiveAction(TextInputAction.search);
+    await tester.pumpAndSettle();
+    expect(find.text('Use at most 254 characters.'), findsOneWidget);
+    expect(admin.userQueries.length, sent);
+
+    await tester.tap(find.byTooltip('Clear search'));
+    await tester.pumpAndSettle();
+    expect(find.text('Use at most 254 characters.'), findsNothing);
+    expect(admin.userQueries.last, ('', null));
+  });
+
+  testWidgets('every tab fits a small phone with large text', (tester) async {
+    tester.view
+      ..physicalSize = const Size(320, 640)
+      ..devicePixelRatio = 1;
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.view.reset);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await openAdmin(tester);
+    for (final tab in ['Stores', 'Listings', 'Accounts', 'Activity']) {
+      await openTab(tester, tab);
+      expect(tester.takeException(), isNull, reason: tab);
+    }
+  });
+
+  testWidgets('wide windows use a rail and keep the filter when resized', (
+    tester,
+  ) async {
+    tester.view
+      ..physicalSize = const Size(1200, 400)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await openAdmin(tester);
+    expect(find.byType(NavigationBar), findsNothing);
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationRail),
+        matching: find.text('Listings'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Hidden'));
+    await tester.pumpAndSettle();
+
+    tester.view.physicalSize = const Size(500, 800);
+    await tester.pumpAndSettle();
+    expect(find.byType(NavigationBar), findsOneWidget);
+    expect(
+      tester
+          .widget<ChoiceChip>(find.widgetWithText(ChoiceChip, 'Hidden'))
+          .selected,
+      isTrue,
+    );
+  });
+
+  test('pages parse Java paging and reject other shapes', () {
+    AdminPage<String> page(int number, int total) => AdminPage.fromJson({
+      'items': [
+        {'id': 'x'},
+      ],
+      'page': number,
+      'size': 50,
+      'total': total,
+    }, (json) => json['id']! as String);
+    expect(page(0, 51).hasMore, isTrue);
+    expect(page(1, 100).hasMore, isFalse);
+    expect(page(0, 51).items, ['x']);
+    expect(
+      () => AdminPage.fromJson({'items': <Object?>[]}, (json) => json),
+      throwsFormatException,
+    );
+    final detail = AdminUserDetail.fromJson({
+      'id': 'u',
+      'email': 'shop@example.com',
+      'role': 'MERCHANT',
+      'status': 'ACTIVE',
+      'merchantApproval': 'APPROVED',
+      'createdAt': '2026-12-01T00:00:00Z',
+      'hasPassword': true,
+      'merchantDecisionReason': 'Licence checked',
+      'merchantDecidedAt': '2026-12-02T00:00:00Z',
+    });
+    expect(detail.hasPassword, isTrue);
+    expect(detail.decisionReason, 'Licence checked');
+    expect(detail.decidedAt, DateTime.utc(2026, 12, 2));
   });
 
   test('admin data parses Java responses', () {

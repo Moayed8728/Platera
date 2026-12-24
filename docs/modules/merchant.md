@@ -15,3 +15,11 @@ Phase 2 recovery adds `integration/MerchantMarketplaceAdapter`, owned by Moayed 
 ## V3 delivery boundary
 
 Garrah next implements owned store/product/listing edits, package/discount/expiry validation, pickup capacity and reservation/release/collection behind the existing port. Marketplace owns the enclosing order transaction. Supply misleading-name metadata and price/stock/expiry-change scenarios to Cognitive evaluation. Use shared UI components; router/theme changes go through Qaid and migrations through Moayed. No independent order persistence.
+
+## Phase 3 independent domain work — MER-002
+
+`merchant/domain/InventoryBalance` implements immutable whole-package reserve, release, collection and absolute physical recount calculations. It preserves `0 <= reserved <= onHand`; recounts cannot displace reservations. `merchant/domain/PickupCapacity` implements one-place booking/cancellation and capacity changes that preserve bookings. Boundary checks reject overdraw, overbooking, nonpositive mutation counts and integer overflow cases before producing a new value.
+
+These values have no Spring bean, endpoint, persistence or order identity. They do not provide authorization, concurrency control or idempotency. Future writers must read locked authoritative rows and persist stock, pickup, reservation receipts and Marketplace orders in the same Java transaction. Cancellation releases one pickup place; collection's pickup accounting awaits the reviewed lifecycle decision. Domain tests alone do not verify simultaneous purchasing.
+
+Phase 2 is accepted, but live writers still require the affected CORE-005 #47 packet, Qaid's transaction approval and Moayed's migration allocation. MER-003 #38 screen work waits for UI-002 #22 and the relevant live Merchant contracts. See [the partial MER-002 handover](../handovers/MER-002-DOMAIN.md) for audit, checks, remaining criteria and local setup.

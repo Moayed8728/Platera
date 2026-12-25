@@ -1,0 +1,62 @@
+{
+  "protocol": "eval-002-cnn-generated-rejection-probe-v1",
+  "status": "DEVELOPMENT_PROBE_NOT_OOD_EVALUATION",
+  "seed": 683836176,
+  "modelVersion": "cog-006-ood-gate-v2",
+  "gateThreshold": 1.125832009617843,
+  "confidenceFloor": 0.995,
+  "checkpointSha256": "c2d015984337da42145242ddb37272932061d943c4cf43cdeed17765d1c3d219",
+  "protectedTestScored": false,
+  "protectedOodScored": false,
+  "usedForTuning": false,
+  "images": 500,
+  "accepted": 5,
+  "kinds": {
+    "stripes": {
+      "images": 100,
+      "accepted": 0,
+      "acceptedAs": {},
+      "medianConfidence": 0.9999983906745911,
+      "pixelsSha256": "623d35c82a0d649617e1e97f3d7c56251c617ca39e2b834e5d4b0791f3923dd8"
+    },
+    "checkerboard": {
+      "images": 100,
+      "accepted": 0,
+      "acceptedAs": {},
+      "medianConfidence": 0.9999977350234985,
+      "pixelsSha256": "831a273af2648241e1786d2381e25bc6ef1ceb60ba073822c66fecfbcc67656b"
+    },
+    "page of text": {
+      "images": 100,
+      "accepted": 0,
+      "acceptedAs": {},
+      "medianConfidence": 0.9999998807907104,
+      "pixelsSha256": "edeb9d28f3d1a01c947ee0ca5a6e37ce971cc885c44dbc03014255be639ff83d"
+    },
+    "cloud texture": {
+      "images": 100,
+      "accepted": 2,
+      "acceptedAs": {
+        "carrot": 2
+      },
+      "medianConfidence": 0.9995355010032654,
+      "pixelsSha256": "baf968bf05fadeb25e89a4ac7d1256a90e2a3ea176a9a252d687a91cdf7ee07a"
+    },
+    "shaded ball": {
+      "images": 100,
+      "accepted": 3,
+      "acceptedAs": {
+        "brinjal": 3
+      },
+      "medianConfidence": 0.9999991655349731,
+      "pixelsSha256": "6309ac93e8c3044cba59c70133f3d5146ea1b0370b45d2520cfd0c1879945071"
+    }
+  },
+  "defaultManifestStillAbstains": true,
+  "environment": {
+    "python": "3.12.15",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.11.0+cpu",
+    "numpy": "2.5.5"
+  }
+}

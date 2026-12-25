@@ -2,7 +2,7 @@
 
 Report text for EVAL-002 ([#40](https://github.com/Moayed8728/Platera/issues/40)), as of 25 December 2026. Drafted with AI assistance (Claude Code) for Omar Elnamla to review. Update it when a human label review or a held-out test is completed.
 
-Evidence: [matching results](matching/v0.2/results/RESULTS.md), [dataset v0.2](matching/v0.2/DATASHEET.md), [image model review](images/cnn-mendeley-known-v1/REVIEW.md).
+Evidence: [matching results](matching/v0.2/results/RESULTS.md), [dataset v0.2](matching/v0.2/DATASHEET.md), [image model review](images/cnn-mendeley-known-v1/REVIEW.md), [second rejection version](images/cnn-mendeley-known-v1/OOD-GATE-V2-REVIEW.md).
 
 ## Limitations of the ingredient-matching evaluation
 
@@ -41,17 +41,19 @@ The same data was used to choose each method's threshold, so these scores are li
 
 **The model has validation results only.** The convolutional neural network (CNN) recognises six vegetables: brinjal, carrot, garlic, ginger, potato and tomato. It named 98.0% of 1,190 validation photos correctly (macro F1 0.980). The same photos were used to choose the best training epoch and the confidence settings, so this score is likely to be optimistic. The held-out test photos have not been scored.
 
-**It cannot reliably say "I don't know".** This is the most serious limitation. The model should answer "unknown" when a photo does not show one of its six vegetables. We set a confidence threshold that let through at most 5% of the unknown photo groups used for calibration, and found two problems:
+**It cannot reliably say "I don't know".** This is the most serious limitation. The model should answer "unknown" when a photo does not show one of its six vegetables. In the first version, we set a confidence threshold that let through at most 5% of the unknown photo groups used for calibration, and found two problems:
 
 - **It rejects most correct photos.** Only 360 of the 1,190 validation photos (30.3%) passed the threshold, although all 360 were named correctly.
 - **It still accepts images that are not vegetables.** In a separate check with 600 computer-generated images, the model named a vegetable in 275. It called all 100 images of random noise a potato, almost always with very high confidence.
 
-The generated images are not photographs, so 275 of 600 is not an error rate for real use. It does show that high confidence does not mean the model has recognised something. For this reason the feature is switched off: the default version answers "unknown" to every image, and the app does not use the model.
+The generated images are not photographs, so 275 of 600 is not an error rate for real use. It does show that high confidence does not mean the model has recognised something.
 
-**The unknown photos were too narrow.** They showed only onions and chillies, from the same source as the training photos. The threshold accepted 66 of 1,333 unknown groups (4.95%, 95% confidence interval 3.9% to 6.3%), but it was chosen and measured on the same photos. The rate for other foods, packaging, people or empty tables is not known and may be higher.
+A second version adds a check trained on generated images. It accepted 6 of the same 600 images, 2 of 600 new ones and 5 of 500 of kinds it was not trained on. It also accepted 783 of the 1,190 validation photos (65.8%), of which 781 were named correctly. It has not been tested on photographs of anything other than the six vegetables. Its confidence threshold is lower than before, so it may accept more photos of other foods than the first version did. For this reason the feature is still switched off: the default version answers "unknown" to every image, and the app does not use the model.
+
+**The unknown photos were too narrow.** They showed only onions and chillies, from the same source as the training photos. The first version's threshold accepted 66 of 1,333 unknown groups (4.95%, 95% confidence interval 3.9% to 6.3%), but it was chosen and measured on the same photos. The rate for other foods, packaging, people or empty tables is not known and may be higher.
 
 **The photos may be easier than real ones.** They come from one public dataset (Mendeley Data, CC BY 4.0). A simple method that compares only colours already reached 87.4%, and its settings were not searched fully, so the CNN's advantage may be smaller than it looks. Similar images were grouped by content, but the dataset does not record which photos show the same vegetable or were taken in one session. Photos of one vegetable may therefore appear in both the training and validation sets.
 
 **What can be concluded.** A small CNN can separate these six vegetables within this dataset. The results do not show that it would work with photos from a customer's phone, and they say nothing about quantity, freshness, expiry or food safety.
 
-**Next step.** The rejection method should be improved, for example by training with images that contain none of the six vegetables. A new set of unknown photos from a different source should then be collected. The model, threshold and method would be fixed in advance, and the held-out test scored once.
+**Next step.** The second version should be checked on the onion and chilli photos. A new set of unknown photos from a different source should then be collected. The model, threshold and method would be fixed in advance, and the held-out test scored once.

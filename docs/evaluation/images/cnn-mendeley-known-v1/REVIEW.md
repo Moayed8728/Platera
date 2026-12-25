@@ -1,5 +1,7 @@
 # Evidence review: ingredient CNN, 25 December 2026
 
+> This page covers the first candidate. The later rejection method has its own [revision 2 review](OOD-GATE-V2-REVIEW.md).
+
 Task [EVAL-002 #40](https://github.com/Moayed8728/Platera/issues/40); model from COG-006 [#25](https://github.com/Moayed8728/Platera/issues/25), trained by Moayed Mohamed. Checked by Omar Elnamla with AI assistance (Claude Code). The model, its threshold and its code were not changed. **Neither the protected known-class test nor an OOD set was opened or scored.**
 
 ## Result

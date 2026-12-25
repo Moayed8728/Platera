@@ -42,9 +42,9 @@ uv --directory ai-service/training run --locked python ../../scripts/cnn_final_e
 
 ## Reviewing a revised CNN rejection
 
-**The current candidate should not go to the final test.** It accepted [275 of 600 generated images](images/cnn-mendeley-known-v1/REVIEW.md) that contain no vegetable. That finding stays in the record even if a later version does better. No revised version had been pushed when this page was written.
+**The first candidate should not go to the final test.** It accepted [275 of 600 generated images](images/cnn-mendeley-known-v1/REVIEW.md) that contain no vegetable. That finding stays in the record even if a later version does better. Revision 2 was pushed on 25 December and accepts 6 of the 600. [Its review](images/cnn-mendeley-known-v1/OOD-GATE-V2-REVIEW.md) asks for one more check, on the onion and chilli photos, before it is declared final.
 
-When Moayed pushes one, Omar Elnamla will:
+For each revised version, Omar Elnamla will:
 
 1. check its records and hashes, and that the protected sets are still unscored;
 2. repeat the probe with the original images **and** with a new seed chosen at review time, because the original images are public and could have been used in training:
@@ -52,6 +52,8 @@ When Moayed pushes one, Omar Elnamla will:
    ```sh
    uv run --no-project --python 3.12 --with torch==2.11.0 --with numpy==2.5.5 --with pillow==12.3.0 --index https://download.pytorch.org/whl/cpu python scripts/cnn_rejection_probe.py --model <new model folder> --seed <new number> --out <new file>.json
    ```
+
+   For revision 2, use `--review-gate` instead of `--model`;
 
 3. report both results by image type next to the 275 of 600, together with the share of known photos accepted.
 

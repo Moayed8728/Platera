@@ -149,3 +149,23 @@ Not run: remote CI, which does not include `scripts/tests`; the backend and mobi
 | A person who has not seen the cases | Write a held-out request set |
 
 **Issue #40 remains partially covered.**
+
+## Follow-up: revision 2 review and Phase 3 sign-off evidence (25 December 2026)
+
+Branch `feature/evaluation-EVAL-002-ood-gate-review`, from `main` `569d04f`. Prepared with AI assistance (Claude Code).
+
+- [Review of CNN rejection revision 2](../evaluation/images/cnn-mendeley-known-v1/OOD-GATE-V2-REVIEW.md), with five probe records. `cnn_rejection_probe.py` gained `--review-gate` and `--unfamiliar`; its default output is unchanged.
+- [CORE-005 privacy review](CORE-005-PRIVACY-REVIEW.md) and [ticket evidence](PHASE3-TICKET-ACCEPTANCE.md) for the project lead.
+- The limitations text and the final test protocol now mention revision 2. The protocol's frozen values did not change.
+
+| Check | Result |
+|---|---|
+| `pytest scripts/tests` with numpy, scikit-learn, Pillow, rapidfuzz and torch 2.11.0 (CPU) | 55 passed |
+| `uv run --locked pytest tests ../scripts/tests -q` in `ai-service` | 309 passed, 7 skipped (they need the packages above) |
+| First candidate, original seed | Identical to the committed evidence |
+| `python -m experiments.benchmark_search` | Same results as `search-v0.2.json`, apart from timings and the recorded hash of `search.py` |
+| CI on `main` at `569d04f` | All four jobs passed |
+
+Not run: backend and mobile suites locally (no files changed there), and the known, onion and chilli photos, which are on Moayed's computer. No protected test was scored and no approval was filled in. The labels are still 0 of 212 on both sheets, and no unknown-photo set exists.
+
+**Next:** Moayed runs revision 2 on the onion and chilli pool. The other open actions in the table above are unchanged.

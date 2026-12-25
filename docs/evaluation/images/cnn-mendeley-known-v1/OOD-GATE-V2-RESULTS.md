@@ -24,3 +24,7 @@ uv run --project ai-service/training --locked python scripts/cnn_ood_gate_revisi
 See the [frozen protocol](OOD-GATE-V2-PROTOCOL.md) and [full result](ood-gate-v2-report.json). AI assistance contributed to implementation and reporting.
 
 Verification on main `a4df5db`: locked Cognitive/runtime and script tests passed 294 with six optional training-dependency skips. The affected suites run with the training environment passed 21 tests, including the candidate adapter and tamper detection. Existing model evidence checks passed 24/24. Flutter format and analysis passed, and all 106 Flutter tests passed. All four GitHub Foundation jobs passed on the base main commit. Independent review and final-head branch CI remain pending.
+
+## Project lead approval record
+
+Moayed Mohamed confirmed in the Phase 3 closeout conversation that he and the three affected teammates, Omar Elnamla, Omar Qaid and Garrah Thabit, approve the development handoff at `ba621778df35776758a48ab8695d058a3aaa065d`. The review manifest at that revision has SHA-256 `638db6383a0a55b4f809c3fe7f6887af002f5147dcb57ffb9f1965ef558b2f6f`. This records the project lead's report of team approval for the handoff. The final evaluation gate still requires the completed annotation and photo inputs, the finalized manifest-bound protocol, and the named evaluation records. GitHub review, CI and merge acceptance follow the repository workflow.

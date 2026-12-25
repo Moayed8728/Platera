@@ -40,12 +40,14 @@ public class MerchantOperationsController {
     private final MerchantStoreService stores;
     private final MerchantListingService listings;
     private final MerchantPickupService pickups;
+    private final MerchantFulfillmentService fulfillment;
 
     public MerchantOperationsController(MerchantStoreService stores, MerchantListingService listings,
-                                        MerchantPickupService pickups) {
+                                        MerchantPickupService pickups, MerchantFulfillmentService fulfillment) {
         this.stores = stores;
         this.listings = listings;
         this.pickups = pickups;
+        this.fulfillment = fulfillment;
     }
 
     @GetMapping
@@ -86,6 +88,40 @@ public class MerchantOperationsController {
                                         @Valid @RequestBody PickupChange change,
                                         @AuthenticationPrincipal AuthenticatedUser merchant) {
         return pickups.update(merchant, storeId, slotId, change);
+    }
+
+    @GetMapping("/listings/{listingId}/inventory-history")
+    Page<MerchantListingService.InventoryAdjustment> listInventoryHistory(
+            @PathVariable UUID storeId, @PathVariable UUID listingId,
+            @RequestParam(defaultValue = "0") @Min(0) int page,
+            @RequestParam(defaultValue = "20") @Min(1) @Max(100) int size,
+            @AuthenticationPrincipal AuthenticatedUser merchant) {
+        return listings.history(merchant, storeId, listingId, page, size);
+    }
+
+    @GetMapping("/orders")
+    Page<MerchantFulfillmentService.MerchantOrder> listMerchantOrders(
+            @PathVariable UUID storeId, @RequestParam(defaultValue = "0") @Min(0) int page,
+            @RequestParam(defaultValue = "20") @Min(1) @Max(100) int size,
+            @AuthenticationPrincipal AuthenticatedUser merchant) {
+        return fulfillment.list(merchant, storeId, page, size);
+    }
+
+    @PatchMapping("/orders/{orderId}")
+    MerchantFulfillmentService.MerchantOrder fulfillOrder(
+            @PathVariable UUID storeId, @PathVariable UUID orderId,
+            @Valid @RequestBody MerchantFulfillmentService.Fulfillment change,
+            @AuthenticationPrincipal AuthenticatedUser merchant) {
+        if (!MerchantFulfillmentService.isMerchantTarget(change.status())) {
+            throw MerchantProblem.invalid("VALIDATION_FAILED", "Merchants can set READY_FOR_PICKUP or COLLECTED.");
+        }
+        return fulfillment.fulfill(merchant, storeId, orderId, change);
+    }
+
+    @GetMapping("/statistics")
+    MerchantFulfillmentService.Statistics getMerchantStatistics(
+            @PathVariable UUID storeId, @AuthenticationPrincipal AuthenticatedUser merchant) {
+        return fulfillment.statistics(merchant, storeId);
     }
 
     @PostMapping("/listings")

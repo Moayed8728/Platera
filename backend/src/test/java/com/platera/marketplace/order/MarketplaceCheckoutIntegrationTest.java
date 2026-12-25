@@ -40,7 +40,10 @@ class MarketplaceCheckoutIntegrationTest extends PostgresIntegrationTest {
     }
 
     @Test
-    void checkoutFailsClosedWithoutMerchantReservationWriterAndPersistsNoOrder() throws Exception {
+    void rejectedCheckoutPersistsNoOrderOrReservation() throws Exception {
+        // The Merchant reservation writer now exists (MER-002 V11). A full pickup window still fails closed: no order,
+        // no stock hold and no booking. Successful checkouts are covered by MerchantCheckoutIntegrationTest on its
+        // own synthetic store, so shared fixture stock is never consumed here.
         var token = signInToken("customer@example.invalid", DEMO_PASSWORD);
         mvc.perform(put("/api/v1/cart").header("Authorization", bearer(token))
                         .contentType(MediaType.APPLICATION_JSON).content("{\"items\":[{\"listingId\":\"" + LISTING
@@ -49,14 +52,18 @@ class MarketplaceCheckoutIntegrationTest extends PostgresIntegrationTest {
         var intent = new tools.jackson.databind.ObjectMapper().readTree(mvc.perform(
                         post("/api/v1/checkout/intents").header("Authorization", bearer(token)))
                 .andReturn().getResponse().getContentAsString()).get("id").asText();
-        var slot = jdbc.queryForObject("SELECT id FROM pickup_slot WHERE store_id = ? AND capacity > reserved "
-                + "ORDER BY starts_at LIMIT 1", UUID.class, UUID.fromString(STORE));
+        var fullSlot = "70000000-0000-4000-8000-000000000002";
+        var reservedBefore = jdbc.queryForObject("SELECT reserved FROM inventory WHERE listing_id = ?::uuid",
+                Integer.class, LISTING);
         mvc.perform(post("/api/v1/checkout").header("Authorization", bearer(token))
                         .header("Idempotency-Key", UUID.randomUUID().toString()).contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"intentId\":\"" + intent + "\",\"pickupSlotId\":\"" + slot
+                        .content("{\"intentId\":\"" + intent + "\",\"pickupSlotId\":\"" + fullSlot
                                 + "\",\"expectedTotal\":\"10.50\"}"))
-                .andExpect(status().isServiceUnavailable()).andExpect(jsonPath("$.code").value("CHECKOUT_UNAVAILABLE"));
-        assertThat(jdbc.queryForObject("SELECT count(*) FROM marketplace_order", Integer.class)).isZero();
+                .andExpect(status().isConflict()).andExpect(jsonPath("$.code").value("PICKUP_UNAVAILABLE"));
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM marketplace_order WHERE checkout_intent_id = ?::uuid",
+                Integer.class, intent)).isZero();
+        assertThat(jdbc.queryForObject("SELECT reserved FROM inventory WHERE listing_id = ?::uuid", Integer.class,
+                LISTING)).isEqualTo(reservedBefore);
     }
 
     @Test

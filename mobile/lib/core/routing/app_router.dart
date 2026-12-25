@@ -19,7 +19,9 @@ final routerProvider = Provider<GoRouter>((ref) {
   final sessionChanges = ValueNotifier(ref.read(sessionProvider));
   ref.listen(sessionProvider, (_, session) => sessionChanges.value = session);
 
+  final root = GlobalKey<NavigatorState>();
   final router = GoRouter(
+    navigatorKey: root,
     initialLocation: _loadingPath,
     refreshListenable: sessionChanges,
     redirect: (_, state) => redirectFor(sessionChanges.value, state.uri.path),
@@ -32,7 +34,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, _) => const WelcomeScreen(),
       ),
       ...administrationRoutes,
-      ...marketplaceRoutes(),
+      ...marketplaceRoutes(root),
       for (final role in UserRole.values)
         if (role != UserRole.customer)
           GoRoute(

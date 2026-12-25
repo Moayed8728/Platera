@@ -179,9 +179,25 @@ class AuthenticationIntegrationTest extends PostgresIntegrationTest {
                 .andExpect(status().isForbidden())
                 .andExpect(jsonPath("$.code").value("FORBIDDEN"));
         mvc.perform(get("/api/v1/admin/statistics").header("Authorization", "Bearer " + admin))
-                .andExpect(status().isNotFound());
+                .andExpect(status().isOk());
         mvc.perform(get("/api/v1/users/me").header("Authorization", "Bearer " + admin))
                 .andExpect(jsonPath("$.role").value("ADMIN"));
+    }
+
+    @Test
+    void customerCommerceRoutesRefuseOtherRolesBeforeAnyController() throws Exception {
+        for (var email : new String[] {"admin@example.invalid", "merchant@example.invalid"}) {
+            var token = signInToken(email, DEMO_PASSWORD);
+            // The last path has no controller: 403 instead of 404 shows that the route rule itself refuses the role.
+            for (var path : new String[] {"/api/v1/cart", "/api/v1/orders", "/api/v1/orders/" + UUID.randomUUID(),
+                    "/api/v1/checkout/not-a-route"}) {
+                mvc.perform(get(path).header("Authorization", "Bearer " + token))
+                        .andExpect(status().isForbidden())
+                        .andExpect(jsonPath("$.code").value("FORBIDDEN"));
+            }
+        }
+        var customer = signInToken("customer@example.invalid", DEMO_PASSWORD);
+        mvc.perform(get("/api/v1/orders").header("Authorization", "Bearer " + customer)).andExpect(status().isOk());
     }
 
     @Test

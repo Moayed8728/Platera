@@ -199,6 +199,21 @@ class AdminOverview {
   int operator [](String key) => counts[key] ?? 0;
 }
 
+/// Platform-wide order counts. [placed] includes orders cancelled later.
+class AdminStatistics {
+  const AdminStatistics({required this.placed, required this.collected});
+
+  /// Missing figures are an error, never a zero.
+  factory AdminStatistics.fromJson(Map<String, Object?> json) =>
+      AdminStatistics(
+        placed: json['ordersPlaced']! as int,
+        collected: json['ordersCollected']! as int,
+      );
+
+  final int placed;
+  final int collected;
+}
+
 final adminApiProvider = Provider<AdminApi>(
   (ref) => DioAdminApi(ref.watch(apiClientProvider)),
 );
@@ -206,6 +221,7 @@ final adminApiProvider = Provider<AdminApi>(
 /// Administrator operations. Java checks the ADMIN role on every call.
 abstract interface class AdminApi {
   Future<AdminOverview> overview();
+  Future<AdminStatistics> statistics();
   Future<AdminPage<MerchantApplication>> merchants(
     MerchantApproval approval, {
     int page = 0,
@@ -251,6 +267,11 @@ class DioAdminApi implements AdminApi {
   @override
   Future<AdminOverview> overview() async => AdminOverview.fromJson(
     await _map(() => _client.get<Object?>('/api/v1/admin/overview')),
+  );
+
+  @override
+  Future<AdminStatistics> statistics() async => AdminStatistics.fromJson(
+    await _map(() => _client.get<Object?>('/api/v1/admin/statistics')),
   );
 
   @override

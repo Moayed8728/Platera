@@ -70,7 +70,7 @@ public class SecurityConfiguration {
                         .requestMatchers(HttpMethod.PATCH, "/api/v1/users/me").authenticated()
                         .requestMatchers(HttpMethod.POST, "/api/v1/users/me/password").authenticated()
                         .requestMatchers("/api/v1/cart", "/api/v1/checkout/**", "/api/v1/orders/**")
-                                .authenticated()
+                                .hasRole(Role.CUSTOMER.name())
                         .requestMatchers("/api/v1/admin/**").hasRole(Role.ADMIN.name())
                         .requestMatchers("/api/v1/merchant/**")
                                 .hasAuthority(AuthenticatedUser.APPROVED_MERCHANT_AUTHORITY)

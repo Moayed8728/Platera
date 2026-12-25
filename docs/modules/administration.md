@@ -46,7 +46,7 @@ In Flutter, Create account has an "I want to buy" / "I run a store" choice, and 
 
 **Admin app.** Admins land on a workspace with four tabs: Overview (counts), Stores (waiting/approved/rejected, approve or reject with a reason), Listings (all/visible/hidden, hide or show with a reason) and Activity (the audit log). Every decision asks for a reason; conflicts such as another admin deciding first are shown as messages.
 
-**Statistics.** The contract's `/api/v1/admin/statistics` reports orders. Persisted orders do not exist yet (MKT-002, INT-001), so it is not implemented; the overview covers accounts and listings until then. Marketplace already has non-persistent order domain foundations.
+**Statistics.** Order counts are a separate operation; see [order counts](#implemented-in-adm-003-order-counts).
 
 ## Using identity from another module
 
@@ -96,7 +96,7 @@ In Flutter, the admin workspace has an **Accounts** tab (email search, role filt
 | `storesActive` | Size of `MerchantCatalog.activeStores()`: active stores whose owner is `ACTIVE` and `APPROVED` |
 | `listingsAvailable` | Size of `MerchantCatalog.availableOffers(now)`: listings a customer can buy now (active, visible, not expired, in stock) |
 
-Both are counted live from Merchant's own rules, not estimated. `listingsVisible` only means that administrators have not hidden the listing; it includes expired and sold-out ones. Orders, customer savings and sustainability figures are not shown, because no orders exist yet.
+Both are counted live from Merchant's own rules, not estimated. `listingsVisible` only means that administrators have not hidden the listing; it includes expired and sold-out ones.
 
 ## Implemented in ADM-003 (account enable/disable, token revocation)
 
@@ -153,28 +153,23 @@ There is no endpoint that creates an administrator. Outside `dev`, a person does
 
 `AccountStatusIntegrationTest.documentedProvisioningPromotesOneSignedUpCustomer` runs this statement.
 
-## Order figures: ready to build after V10
+## Implemented in ADM-003 (order counts)
 
-The contract has `GET /api/v1/admin/statistics` with `ordersPlaced` and `ordersCollected`. There is no route, screen or sample figure yet. The query below was run against Qaid's unmerged V10 schema with a stand-in reservation writer, so it fits that schema; the counts themselves mean nothing.
+| Operation | Behaviour |
+|---|---|
+| `GET /api/v1/admin/statistics` | Admin only. `{"ordersPlaced": n, "ordersCollected": n}` for the whole platform, counted live from Marketplace's order records. No amounts, customers or stores |
 
-```sql
-SELECT count(*) AS orders_placed, count(*) FILTER (WHERE status = 'COLLECTED') AS orders_collected
-FROM marketplace_order
-```
+`ordersPlaced` is every order ever placed, **including orders cancelled later**. `ordersCollected` counts orders the merchant marked collected. Garrah's merchant statistics count one store the same way, so the platform figure is the sum of the stores.
 
-| Question | Owner | Proposal |
-|---|---|---|
-| Does `ordersPlaced` include orders cancelled later? | Moayed | Yes: every order ever placed. Add `ordersCancelled` so the numbers add up |
-| Customer savings | Moayed, Omar Qaid | Not in the contract. If added: `(original_price - unit_price) * packages`, **collected orders only** |
-| Who runs the query? | Omar Qaid | A read-only count method in Marketplace, used the way `MerchantCatalog` is, so Administration does not read order tables |
-| Food waste or CO₂ | — | Do not show. No data supports it |
+In the app, the Overview tab shows **Orders placed** and **Orders collected**. If the counts cannot be loaded, the tab shows an error with **Try again**; it never shows 0 for an unknown figure.
 
-Build it when V10 is on `main`. `ordersCollected` stays 0 until Garrah's V11 writer can collect an order.
+**Not shown:** cancelled orders and customer savings need a contract addition by Moayed (`ordersCancelled`, and savings on collected orders only). Food waste and CO₂ are not shown because no data supports them.
+
+**Customer routes.** `/api/v1/cart`, `/api/v1/checkout/**` and `/api/v1/orders/**` now require the `CUSTOMER` role in `SecurityConfiguration`. Other roles were already refused by the controller; the route rule also covers endpoints added later. Their `403` code is now `FORBIDDEN`, as on every other route, instead of `CUSTOMER_REQUIRED`.
 
 ## Pending
 
-- Order statistics (`/api/v1/admin/statistics`) once orders exist (MKT-002, INT-001). Nothing is estimated before then.
-- Linking an approved merchant to the stores they own (the merchant endpoints must still check store ownership).
+- `ordersCancelled` and customer savings, if Moayed adds them to the contract.
 - **Your account** links (name and password) from customer and merchant homes (Qaid and Garrah screens).
 - The project owner's acceptance of the [provisioning procedure](#administrator-provisioning).
 

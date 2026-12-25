@@ -1018,6 +1018,7 @@ paths:
     get:
       operationId: getPlatformStatistics
       x-required-role: admin
+      x-implementation-status: implemented-adm-003
       security: [{Bearer: []}]
       responses:
         '200':
@@ -1468,8 +1469,8 @@ components:
       type: object
       required: [ordersPlaced, ordersCollected]
       properties:
-        ordersPlaced: {"type":"integer","minimum":0}
-        ordersCollected: {"type":"integer","minimum":0}
+        ordersPlaced: {"type":"integer","minimum":0,"description":"Every order ever placed, including orders cancelled later."}
+        ordersCollected: {"type":"integer","minimum":0,"description":"Orders whose status is COLLECTED."}
     ApprovalChange:
       type: object
       required: [status, reason]

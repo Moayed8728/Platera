@@ -1,0 +1,204 @@
+{
+  "version": "cog-006-ood-gate-v3",
+  "status": "EXPOSED_VALIDATION_CALIBRATION",
+  "developmentScreenPassed": true,
+  "screen": {
+    "knownCoverageAboveOld": true,
+    "knownAcceptedAccuracyAtLeast99Percent": true,
+    "photographicCalibrationWithinCap": true,
+    "eachProceduralFamilyAtMostFiveGroups": true,
+    "exposedProbeBelowOld": true,
+    "exposedNoiseAtMostFive": true
+  },
+  "confidenceFloor": 0.9993990063667297,
+  "knownValidation": {
+    "totals": {
+      "images": 1190,
+      "accepted": 497,
+      "correctAccepted": 497,
+      "wrongAccepted": 0,
+      "coverage": 0.4176470588235294,
+      "acceptedAccuracy": 1.0
+    },
+    "classes": {
+      "brinjal": {
+        "images": 203,
+        "accepted": 156,
+        "correctAccepted": 156
+      },
+      "carrot": {
+        "images": 195,
+        "accepted": 70,
+        "correctAccepted": 70
+      },
+      "garlic": {
+        "images": 212,
+        "accepted": 54,
+        "correctAccepted": 54
+      },
+      "ginger": {
+        "images": 198,
+        "accepted": 11,
+        "correctAccepted": 11
+      },
+      "potato": {
+        "images": 192,
+        "accepted": 97,
+        "correctAccepted": 97
+      },
+      "tomato": {
+        "images": 190,
+        "accepted": 109,
+        "correctAccepted": 109
+      }
+    }
+  },
+  "unknownCalibration": {
+    "images": 1771,
+    "groups": 1333,
+    "acceptedGroups": 66,
+    "groupFalseAcceptance": 0.04951237809452363,
+    "acceptedImages": 75
+  },
+  "unknownDevelopment": {
+    "sensor": {
+      "groups": 100,
+      "acceptedGroups": 0,
+      "images": 200,
+      "acceptedImages": 0
+    },
+    "softened": {
+      "groups": 100,
+      "acceptedGroups": 0,
+      "images": 200,
+      "acceptedImages": 0
+    },
+    "lighting": {
+      "groups": 100,
+      "acceptedGroups": 0,
+      "images": 200,
+      "acceptedImages": 0
+    },
+    "graphics": {
+      "groups": 100,
+      "acceptedGroups": 2,
+      "images": 200,
+      "acceptedImages": 3
+    },
+    "material": {
+      "groups": 100,
+      "acceptedGroups": 0,
+      "images": 200,
+      "acceptedImages": 0
+    },
+    "uniform": {
+      "groups": 100,
+      "acceptedGroups": 0,
+      "images": 200,
+      "acceptedImages": 0
+    }
+  },
+  "exposedRegression": {
+    "flat colour": {
+      "groups": 100,
+      "acceptedGroups": 0,
+      "images": 100,
+      "acceptedImages": 0
+    },
+    "flat grey": {
+      "groups": 100,
+      "acceptedGroups": 0,
+      "images": 100,
+      "acceptedImages": 0
+    },
+    "two-colour gradient": {
+      "groups": 100,
+      "acceptedGroups": 2,
+      "images": 100,
+      "acceptedImages": 2
+    },
+    "pixel noise": {
+      "groups": 100,
+      "acceptedGroups": 0,
+      "images": 100,
+      "acceptedImages": 0
+    },
+    "blurred noise": {
+      "groups": 100,
+      "acceptedGroups": 0,
+      "images": 100,
+      "acceptedImages": 0
+    },
+    "random rectangles": {
+      "groups": 100,
+      "acceptedGroups": 4,
+      "images": 100,
+      "acceptedImages": 4
+    }
+  },
+  "proceduralData": {
+    "development": {
+      "groupsPerFamily": 100,
+      "imagesPerGroup": 2,
+      "orderedTensorHashesSha256": "be4cb8734ba6a21a422f5b9839b5332bfee5f03f681b89ee1318b5c3de405bd4"
+    }
+  },
+  "knownManifest": {
+    "splits": {
+      "train": {
+        "sha256": "4aa0d0b080018df04c239a3e502168e1a277ac8d7ce9332883f56631113e054a",
+        "classCounts": {
+          "brinjal": 609,
+          "garlic": 633,
+          "potato": 575,
+          "tomato": 567,
+          "carrot": 583,
+          "ginger": 592
+        }
+      },
+      "validation": {
+        "sha256": "9a29b03ae1c29a173099185d10b1cce2a898baeddcffb8497bf07997c83cd404",
+        "classCounts": {
+          "garlic": 212,
+          "carrot": 195,
+          "potato": 192,
+          "brinjal": 203,
+          "tomato": 190,
+          "ginger": 198
+        }
+      },
+      "test": {
+        "sha256": "ebef3690071647b8b63c039e7c4d20b57c65ef4ef6579b14616015952ecd5863",
+        "classCounts": {
+          "garlic": 211,
+          "potato": 192,
+          "carrot": 195,
+          "ginger": 198,
+          "tomato": 190,
+          "brinjal": 203
+        }
+      }
+    },
+    "approval": "Moayed confirmed Garrah's class mapping and Elnamla's split approval for review revision 481b45a",
+    "captureSessionsVerified": false
+  },
+  "unknownManifestSha256": "7bb3eb81d9f8c4376681175453f4555885cf3a230e3e98ffe74688c1905f0898",
+  "checkpointSha256": "c2d015984337da42145242ddb37272932061d943c4cf43cdeed17765d1c3d219",
+  "gateSha256": "3052c2fee9ccd9a9889f03a2993d1f8330c404af5776c7455a5ac0b672ba57fc",
+  "v2ReviewManifestSha256": "638db6383a0a55b4f809c3fe7f6887af002f5147dcb57ffb9f1965ef558b2f6f",
+  "cpuByteInference": [
+    "PREDICTED_REQUIRES_CONFIRMATION",
+    "UNKNOWN"
+  ],
+  "defaultGuardStillAbstains": true,
+  "protectedKnownTestScored": false,
+  "protectedOodScored": false,
+  "productionActivation": "WITHHELD",
+  "elapsedSeconds": 47.8,
+  "environment": {
+    "torch": "2.11.0+cu128",
+    "numpy": "2.5.5",
+    "device": "cpu",
+    "threads": 2
+  }
+}

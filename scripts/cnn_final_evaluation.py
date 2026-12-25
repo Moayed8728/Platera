@@ -108,6 +108,13 @@ def load_model(directory, study):
         argmax = CameraClassifier(raw_model.model, raw_model.classes, 0.0, candidate.parameters["version"],
                                   "cpu", raw_model.temperature)
         return argmax, lambda payload: candidate.predict(payload).label, lambda payload: argmax.predict(payload).label
+    if study["manifestFile"] == "ood-gate-v3-review-manifest.json":
+        from ood_gate_v3_review import load_photo_calibrated_gate
+        candidate = load_photo_calibrated_gate(directory)
+        raw_model = candidate.model
+        argmax = CameraClassifier(raw_model.model, raw_model.classes, 0.0, candidate.parameters["version"],
+                                  "cpu", raw_model.temperature)
+        return argmax, lambda payload: candidate.predict(payload).label, lambda payload: argmax.predict(payload).label
     model = CameraClassifier.load(directory, "cpu", validation_candidate=study["manifestFile"] == "validation-manifest.json")
     if model.rejection_pending:
         raise ValueError("The declared model has no calibrated rejection")
@@ -127,10 +134,11 @@ def evaluate(protocol, known_manifest, known_images, ood, root=ROOT, loader=load
         verified(ood / row["file"], row["sha256"])
     classes = list(model.classes)
     rejection = {"threshold": model.threshold}
-    if study["manifestFile"] == "ood-gate-v2-review-manifest.json":
+    if study["manifestFile"] in ("ood-gate-v2-review-manifest.json", "ood-gate-v3-review-manifest.json"):
         directory = root / study["modelDirectory"]
         metadata = gate.load(directory / study["manifestFile"])
-        parameters = gate.load(directory / "ood-gate-v1.json")
+        gate_file = "gate.json" if study["manifestFile"] == "ood-gate-v3-review-manifest.json" else "ood-gate-v1.json"
+        parameters = gate.load(directory / gate_file)
         rejection = {"gateThreshold": parameters["threshold"], "confidenceFloor": metadata["confidenceFloor"]}
     return {"protocol": protocol["protocol"], "protocolSha256": gate.digest(protocol, "image"),
             "modelVersion": model.version, **rejection, "manifestSha256": study["manifestSha256"],

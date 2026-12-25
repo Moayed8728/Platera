@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/session/session.dart';
 import '../../../core/widgets/shared_widgets.dart';
+import '../../administration/presentation/account_screen.dart';
 import '../data/marketplace_models.dart';
 import '../data/marketplace_repository.dart';
 
@@ -28,6 +29,11 @@ class _MarketplaceHomeScreenState extends ConsumerState<MarketplaceHomeScreen> {
       appBar: AppBar(
         title: const Text('Marketplace'),
         actions: [
+          IconButton(
+            onPressed: () => AccountScreen.open(context),
+            icon: const Icon(Icons.account_circle_outlined),
+            tooltip: 'Your account',
+          ),
           IconButton(
             onPressed: () => ref.read(sessionProvider.notifier).signOut(),
             icon: const Icon(Icons.logout),

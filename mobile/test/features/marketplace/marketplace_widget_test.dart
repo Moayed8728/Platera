@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:platera/core/session/session.dart';
+import 'package:platera/features/administration/presentation/account_screen.dart';
 import 'package:platera/features/marketplace/data/marketplace_models.dart';
 import 'package:platera/features/marketplace/data/marketplace_repository.dart';
 import 'package:platera/features/marketplace/presentation/marketplace_screens.dart';
@@ -77,6 +78,30 @@ void main() {
     );
     expect(find.text('Available packages'), findsOneWidget);
     expect(find.text('7'), findsOneWidget);
+  });
+
+  testWidgets('customers can open their account from the marketplace', (
+    tester,
+  ) async {
+    final container = ProviderContainer(
+      overrides: [
+        marketplaceRepositoryProvider.overrideWithValue(
+          SyntheticMarketplaceRepository(),
+        ),
+        tokenStoreProvider.overrideWithValue(MemoryTokenStore()),
+      ],
+    );
+    addTearDown(container.dispose);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: const PlateraApp(),
+      ),
+    );
+    await signInCustomer(tester, container);
+    await tester.tap(find.byTooltip('Your account'));
+    await tester.pumpAndSettle();
+    expect(find.byType(AccountScreen), findsOneWidget);
   });
 
   testWidgets('an empty browse result is explained', (tester) async {

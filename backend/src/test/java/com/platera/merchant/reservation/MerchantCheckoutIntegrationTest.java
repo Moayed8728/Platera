@@ -321,6 +321,78 @@ class MerchantCheckoutIntegrationTest extends PostgresIntegrationTest {
         }
     }
 
+    @Test
+    void aCustomerDisabledWhileCheckoutWaitsGetsNoOrder() throws Exception {
+        UUID listing = listing("10.00", "6.00", 4);
+        UUID slot = slot(3);
+        String email = "waiting." + UUID.randomUUID() + "@example.invalid";
+        register(email, PASSWORD).andExpect(status().isCreated());
+        String customer = signInToken(email, PASSWORD);
+        UUID customerId = jdbc.queryForObject("SELECT id FROM app_user WHERE email = ?", UUID.class, email);
+        String intent = intent(customer, listing, 1);
+
+        // An administrator's disable is in progress: it holds the account row while checkout arrives.
+        var locked = new CountDownLatch(1);
+        var release = new CountDownLatch(1);
+        var pool = Executors.newFixedThreadPool(2);
+        try {
+            Future<?> admin = pool.submit(() -> new TransactionTemplate(transactions).executeWithoutResult(status -> {
+                jdbc.update("UPDATE app_user SET status = 'DISABLED' WHERE id = ?", customerId);
+                locked.countDown();
+                await(release);
+            }));
+            assertThat(locked.await(10, TimeUnit.SECONDS)).isTrue();
+            Future<Integer> buyer = pool.submit(() -> checkoutIntent(customer, intent, slot, "6.00"));
+            Thread.sleep(500); // the checkout is now waiting on the account row
+            release.countDown();
+            admin.get(10, TimeUnit.SECONDS);
+            assertThat(buyer.get(10, TimeUnit.SECONDS)).isEqualTo(401);
+        } finally {
+            pool.shutdownNow();
+        }
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM marketplace_order WHERE customer_id = ?", Integer.class,
+                customerId)).isZero();
+        assertStock(listing, 4, 0);
+    }
+
+    @Test
+    void aCustomerCanStartANewCheckoutWhileAnotherIsBeingPlaced() throws Exception {
+        UUID listing = listing("10.00", "6.00", 40);
+        UUID slot = slot(40);
+        String customer = customer();
+        var pool = Executors.newFixedThreadPool(2);
+        try {
+            for (int round = 0; round < 8; round++) {
+                String intent = intent(customer, listing, 1);
+                var start = new CountDownLatch(1);
+                Future<Integer> placing = pool.submit(() -> {
+                    await(start);
+                    return checkoutIntent(customer, intent, slot, "6.00");
+                });
+                Future<Integer> next = pool.submit(() -> {
+                    await(start);
+                    return mvc.perform(post("/api/v1/checkout/intents").header("Authorization", bearer(customer)))
+                            .andReturn().getResponse().getStatus();
+                });
+                start.countDown();
+                // Before the fix the order insert waited on the account lock and PostgreSQL reported a deadlock (503).
+                assertThat(placing.get(20, TimeUnit.SECONDS)).as("checkout, round %d", round).isEqualTo(201);
+                assertThat(next.get(20, TimeUnit.SECONDS)).as("new intent, round %d", round).isEqualTo(201);
+            }
+        } finally {
+            pool.shutdownNow();
+        }
+    }
+
+    private static void await(CountDownLatch latch) {
+        try {
+            if (!latch.await(10, TimeUnit.SECONDS)) throw new IllegalStateException("timed out");
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new IllegalStateException(e);
+        }
+    }
+
     private UUID listing(String original, String discounted, int onHand) throws Exception {
         var body = merchantSend(post("/api/v1/merchant/stores/{s}/listings", store), """
                 {"productId":"%s","originalPrice":"%s","discountedPrice":"%s","expiresAt":"%s","onHand":%d}"""

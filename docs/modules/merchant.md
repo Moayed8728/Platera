@@ -1,5 +1,11 @@
 # Merchant and inventory
 
+## Current implementation readiness — 25 December 2026
+
+The accepted CORE-005 commerce packet supersedes the earlier unapproved proposal for its covered decisions: see `docs/contracts/COMMERCE.md` and `docs/handovers/CORE-005-COORDINATION-PR.md`. V9 and V11 are allocated to Garrah. V9 adds nullable product ownership without claiming existing shared products. V11 depends on Qaid's V10 order schema, currently on the Marketplace branch rather than merged main. The product-owner foreign key alone does not enforce merchant role/approval or authorize edits; future owned services must derive and validate ownership server-side.
+
+GitHub #35 and #38 are closed, but the source still lacks Merchant CRUD controllers/services, persisted reservation operations and operational screens. Treat closure as tracker state, not proof of full acceptance. The lead must reconcile remaining work with the actual implementation. See [V9 delivery and remaining work](../handovers/MER-002-V9.md). Older sections below retain the previous incremental handoff context; #47 remains open for uncovered work, not a blanket block on the accepted commerce packet.
+
 Garrah Thabit is the active, full Merchant owner from 20 December 2026. Moayed coordinates shared architecture and integration without taking over Merchant implementation. [MER-001](https://github.com/Moayed8728/Platera/issues/3) is the merged read foundation; next delivery is [MER-002](https://github.com/Moayed8728/Platera/issues/35).
 
 `MerchantCatalog` provides Java read projections for stores, products, listings, stock and pickup slots. Marketplace and Cognitive can consume this one authoritative projection after review. A listing is eligible when store, product and listing are active, the owner has role MERCHANT, the expiry is strictly after the caller's `Instant` and on-hand packages exceed reservations. Missing inventory and expired offers are explicit. Payment amounts are `BigDecimal`; discount amount is original minus discounted price. Units are G, ML and EACH with positive quantities and whole EACH packages. Normalize kilograms and liters into grams and milliliters before writing. Cross-family conversions need a supported ingredient-specific rule. An expiry date alone provides no evidence of food safety.

@@ -1,0 +1,21 @@
+{
+  "status": "EXPOSED_VALIDATION_REPLAY",
+  "modelVersion": "cog-006-ood-gate-v2",
+  "checkpointSha256": "c2d015984337da42145242ddb37272932061d943c4cf43cdeed17765d1c3d219",
+  "unknownManifestSha256": "7bb3eb81d9f8c4376681175453f4555885cf3a230e3e98ffe74688c1905f0898",
+  "images": 1771,
+  "acceptedImages": 269,
+  "acceptedImagesBySource": {
+    "Onion": 198,
+    "Chilli": 71
+  },
+  "groups": 1333,
+  "acceptedGroups": 214,
+  "groupFalseAcceptance": 0.16054013503375844,
+  "cap": 0.05,
+  "passedCap": false,
+  "protectedKnownTestScored": false,
+  "protectedOodScored": false,
+  "thresholdChanged": false,
+  "device": "cpu"
+}

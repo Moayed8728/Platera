@@ -28,3 +28,14 @@ Verification on main `a4df5db`: locked Cognitive/runtime and script tests passed
 ## Project lead approval record
 
 Moayed Mohamed confirmed in the Phase 3 closeout conversation that he and the three affected teammates, Omar Elnamla, Omar Qaid and Garrah Thabit, approve the development handoff at `ba621778df35776758a48ab8695d058a3aaa065d`. The review manifest at that revision has SHA-256 `638db6383a0a55b4f809c3fe7f6887af002f5147dcb57ffb9f1965ef558b2f6f`. This records the project lead's report of team approval for the handoff. The final evaluation gate still requires the completed annotation and photo inputs, the finalized manifest-bound protocol, and the named evaluation records. GitHub review, CI and merge acceptance follow the repository workflow.
+
+## Onion and chilli photo replay
+
+The unchanged revision 2 gate accepted **214 of 1,333 groups (16.05%)**, above the 5% cap. It accepted 269 of 1,771 images, including 198 onion and 71 chilli. The CPU run verified the approved membership and each image checksum. These are previously exposed calibration photos. Neither protected test set was opened or scored. Revision 2 should stay withheld from activation and from final candidate selection. Any future change needs a separately frozen development revision.
+
+```powershell
+uv run --project ai-service/training --locked python ai-service/training/replay_ood_gate_photos.py --unknown <approved-pool> --out <fresh-report.json>
+```
+
+[Replay results](ood-gate-v2-onion-chilli-replay.json). Refs #25, #42.
+The review adapter and final protocol regression suites passed all nine checks in the locked training environment. Diff verification passed.

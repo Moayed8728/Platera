@@ -1,0 +1,1410 @@
+{
+ "status": "FROZEN_NOT_SCORED",
+ "licence": "third-party, recorded per photo",
+ "sourcesSha256": "99788aa31739359150ba9ab24c9db1385ac8041a7f5177f5ba9d8976914c424d",
+ "images": 200,
+ "scenes": 200,
+ "lookAlikeWarnings": 0,
+ "members": [
+  {
+   "category": "empty-surfaces",
+   "scene": "web/empty-surfaces/23",
+   "sha256": "01287767464fddfd79a4818a82eb61696f35c1cde84e8d3d5c435d69f1d79d75",
+   "file": "images/01287767464fddfd79a4818a82eb61696f35c1cde84e8d3d5c435d69f1d79d75.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "packaged-food",
+   "scene": "web/packaged-food/24",
+   "sha256": "01499fc7b87a36517f94398dc66f271db31d80d5ab89c59725f58b2602afd5e0",
+   "file": "images/01499fc7b87a36517f94398dc66f271db31d80d5ab89c59725f58b2602afd5e0.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "packaged-food",
+   "scene": "web/packaged-food/22",
+   "sha256": "019cbfee00dec961601fe4e90921a492869a13b46438c552b7c7b461dc72347f",
+   "file": "images/019cbfee00dec961601fe4e90921a492869a13b46438c552b7c7b461dc72347f.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "category": "other-produce",
+   "scene": "web/other-produce/03",
+   "sha256": "01b08592f72f2987546798dd4ab192595f3da8f467d1a7fc78e3b2a8b3aa005b",
+   "file": "images/01b08592f72f2987546798dd4ab192595f3da8f467d1a7fc78e3b2a8b3aa005b.jpg",
+   "licence": "CC0"
+  },
+  {
+   "category": "mixed-ingredients",
+   "scene": "web/mixed-ingredients/21",
+   "sha256": "02da866a389b0d84db6ff198c110ad7531caf609cfffc4a861e474fa1114bba6",
+   "file": "images/02da866a389b0d84db6ff198c110ad7531caf609cfffc4a861e474fa1114bba6.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "other-objects",
+   "scene": "web/other-objects/22",
+   "sha256": "033a95d00a735930ecdd90e10a2096a99877e53f420e4856d30f9c0fdb72371f",
+   "file": "images/033a95d00a735930ecdd90e10a2096a99877e53f420e4856d30f9c0fdb72371f.jpg",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "category": "kitchen-objects",
+   "scene": "web/kitchen-objects/23",
+   "sha256": "037cf082a03f64982fb68f58ba40b91ce857b3df7fbd5cd8cb0e156701b2cd0a",
+   "file": "images/037cf082a03f64982fb68f58ba40b91ce857b3df7fbd5cd8cb0e156701b2cd0a.jpg",
+   "licence": "CC0"
+  },
+  {
+   "category": "unusable-photos",
+   "scene": "web/unusable-photos/03",
+   "sha256": "04d7a47e1da2cd1f0f09c1fa898259edd8f4dfff20f3f03fbaa9f5c34b9178c6",
+   "file": "images/04d7a47e1da2cd1f0f09c1fa898259edd8f4dfff20f3f03fbaa9f5c34b9178c6.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "unusable-photos",
+   "scene": "web/unusable-photos/24",
+   "sha256": "055daf2fd6828608e5b249e806ede5a05e1aeeede238208dee61aef8e8b37cf2",
+   "file": "images/055daf2fd6828608e5b249e806ede5a05e1aeeede238208dee61aef8e8b37cf2.jpg",
+   "licence": "CC0"
+  },
+  {
+   "category": "kitchen-objects",
+   "scene": "web/kitchen-objects/22",
+   "sha256": "0610d914e66b41c029cc13e46977e70c9ec3e7435d975e8dfabd4f97ed0b04cc",
+   "file": "images/0610d914e66b41c029cc13e46977e70c9ec3e7435d975e8dfabd4f97ed0b04cc.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "other-objects",
+   "scene": "web/other-objects/08",
+   "sha256": "061d133a691e68648884a0dec444335e1d5a6af3a9d54de26f0f269ca11405f0",
+   "file": "images/061d133a691e68648884a0dec444335e1d5a6af3a9d54de26f0f269ca11405f0.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "packaged-food",
+   "scene": "web/packaged-food/20",
+   "sha256": "07bb93fbf89c2ba3dae98e5cf12b14acd6ea7c0d559dd1063dd35479ee457162",
+   "file": "images/07bb93fbf89c2ba3dae98e5cf12b14acd6ea7c0d559dd1063dd35479ee457162.jpg",
+   "licence": "CC BY-SA 2.0"
+  },
+  {
+   "category": "kitchen-objects",
+   "scene": "web/kitchen-objects/05",
+   "sha256": "08a2f5a91d55bee6fd6a7e47fa026255ab6da0c8a7e9f2b89b80a97ba9a94cbf",
+   "file": "images/08a2f5a91d55bee6fd6a7e47fa026255ab6da0c8a7e9f2b89b80a97ba9a94cbf.jpg",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "category": "mixed-ingredients",
+   "scene": "web/mixed-ingredients/25",
+   "sha256": "08cd6606ce2ecc043af3c184c0f0bf969780c248906f4f7c163f06a1fa7febb9",
+   "file": "images/08cd6606ce2ecc043af3c184c0f0bf969780c248906f4f7c163f06a1fa7febb9.jpg",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "category": "other-produce",
+   "scene": "web/other-produce/06",
+   "sha256": "0a5b1014ab28141348d48a8476e79c9aa23475560bd62e31c56c70e8391467c2",
+   "file": "images/0a5b1014ab28141348d48a8476e79c9aa23475560bd62e31c56c70e8391467c2.jpg",
+   "licence": "CC0"
+  },
+  {
+   "category": "prepared-food",
+   "scene": "web/prepared-food/01",
+   "sha256": "0ab6521c9ab777194d93d3764e3ec8679d32ce8f9ecdfa85413e4f8afcf651fa",
+   "file": "images/0ab6521c9ab777194d93d3764e3ec8679d32ce8f9ecdfa85413e4f8afcf651fa.jpg",
+   "licence": "CC0"
+  },
+  {
+   "category": "kitchen-objects",
+   "scene": "web/kitchen-objects/10",
+   "sha256": "0b94c517a7f416bac0dc2b229b26ee643d1282e90c517d5210bf1a4d3ad9e41e",
+   "file": "images/0b94c517a7f416bac0dc2b229b26ee643d1282e90c517d5210bf1a4d3ad9e41e.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "prepared-food",
+   "scene": "web/prepared-food/09",
+   "sha256": "0ca1c879ead6931309b941d4a6b9d66b228193cca88e12be049c512bd3679585",
+   "file": "images/0ca1c879ead6931309b941d4a6b9d66b228193cca88e12be049c512bd3679585.jpg",
+   "licence": "CC0"
+  },
+  {
+   "category": "packaged-food",
+   "scene": "web/packaged-food/17",
+   "sha256": "0d471f538ed328763718607ec42309238934177faad38e7868b35034290d48ce",
+   "file": "images/0d471f538ed328763718607ec42309238934177faad38e7868b35034290d48ce.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "category": "kitchen-objects",
+   "scene": "web/kitchen-objects/21",
+   "sha256": "0d61498d4890f553e99db2389929ffe92d23f42fb5ae67fafc120ddc1fcae0cc",
+   "file": "images/0d61498d4890f553e99db2389929ffe92d23f42fb5ae67fafc120ddc1fcae0cc.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "prepared-food",
+   "scene": "web/prepared-food/08",
+   "sha256": "0d94b45dcf1f85452db5961a0375ff30d9f1c24fade2a268670b6198bde1bd44",
+   "file": "images/0d94b45dcf1f85452db5961a0375ff30d9f1c24fade2a268670b6198bde1bd44.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "prepared-food",
+   "scene": "web/prepared-food/21",
+   "sha256": "0f0b0bbea18516cc07f9ea3a5a2647f30dc572aaab61fb1324df0324233026ef",
+   "file": "images/0f0b0bbea18516cc07f9ea3a5a2647f30dc572aaab61fb1324df0324233026ef.jpg",
+   "licence": "CC0"
+  },
+  {
+   "category": "other-objects",
+   "scene": "web/other-objects/01",
+   "sha256": "0f9fd6746a551335f687ff588c8047842aa13464a229c665980b49fa8057e15b",
+   "file": "images/0f9fd6746a551335f687ff588c8047842aa13464a229c665980b49fa8057e15b.jpg",
+   "licence": "CC0"
+  },
+  {
+   "category": "prepared-food",
+   "scene": "web/prepared-food/06",
+   "sha256": "10030bb325bf38cc1f5222bf1fab6eff0c6cbdab06303044c9b7793f2f821d15",
+   "file": "images/10030bb325bf38cc1f5222bf1fab6eff0c6cbdab06303044c9b7793f2f821d15.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "category": "prepared-food",
+   "scene": "web/prepared-food/19",
+   "sha256": "11b54df83e38948e75b398eddfe7f76f11744c3734887e2bc3de175ed7b49c6a",
+   "file": "images/11b54df83e38948e75b398eddfe7f76f11744c3734887e2bc3de175ed7b49c6a.jpg",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "category": "packaged-food",
+   "scene": "web/packaged-food/16",
+   "sha256": "11d21e5a41fc95d5db0ee01a8f0dd3d3eb8dde24a6224f693f5c68fbd7f878e2",
+   "file": "images/11d21e5a41fc95d5db0ee01a8f0dd3d3eb8dde24a6224f693f5c68fbd7f878e2.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "unusable-photos",
+   "scene": "web/unusable-photos/19",
+   "sha256": "14282b2a54431e9e4256ff12ae628241b19a8454731a6ecdbe5866de82146829",
+   "file": "images/14282b2a54431e9e4256ff12ae628241b19a8454731a6ecdbe5866de82146829.jpg",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "category": "mixed-ingredients",
+   "scene": "web/mixed-ingredients/23",
+   "sha256": "1573ce3966ef7c9c7bda9a19cc1ab1aa4c8517097d70be03e1c54011f71bcfcf",
+   "file": "images/1573ce3966ef7c9c7bda9a19cc1ab1aa4c8517097d70be03e1c54011f71bcfcf.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "category": "other-objects",
+   "scene": "web/other-objects/12",
+   "sha256": "167d0a0119d990b9e6dec8730ec0c074b180dc13278b94251c87ed11dbdbb56c",
+   "file": "images/167d0a0119d990b9e6dec8730ec0c074b180dc13278b94251c87ed11dbdbb56c.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "unusable-photos",
+   "scene": "web/unusable-photos/12",
+   "sha256": "1826180a4ad03cc0cde8cdf868d7c7aec589bcdb2cb5293560c02a7979a9fdcd",
+   "file": "images/1826180a4ad03cc0cde8cdf868d7c7aec589bcdb2cb5293560c02a7979a9fdcd.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "unusable-photos",
+   "scene": "web/unusable-photos/08",
+   "sha256": "18a2998d0c19d28457b804c647f59b20a51502328507e4ab0017c37db70287ca",
+   "file": "images/18a2998d0c19d28457b804c647f59b20a51502328507e4ab0017c37db70287ca.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "category": "prepared-food",
+   "scene": "web/prepared-food/23",
+   "sha256": "1b8875a3b49e598cc622f4838a7df83eab455085e0207f964cc67c5bc93b5c98",
+   "file": "images/1b8875a3b49e598cc622f4838a7df83eab455085e0207f964cc67c5bc93b5c98.jpg",
+   "licence": "Public domain"
+  },
+  {
+   "category": "other-produce",
+   "scene": "web/other-produce/18",
+   "sha256": "1be28c1e520b7fce08428b5b654a083858d91f9be84a8c3a49f51214c8eedda8",
+   "file": "images/1be28c1e520b7fce08428b5b654a083858d91f9be84a8c3a49f51214c8eedda8.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "other-produce",
+   "scene": "web/other-produce/08",
+   "sha256": "1eadce863a71285bfb1c0c5392d9b603ccbcc5d1d07af119d3ba1d22d18aedbd",
+   "file": "images/1eadce863a71285bfb1c0c5392d9b603ccbcc5d1d07af119d3ba1d22d18aedbd.jpg",
+   "licence": "CC0"
+  },
+  {
+   "category": "packaged-food",
+   "scene": "web/packaged-food/11",
+   "sha256": "211e51eed1e9c1e6b21d85b481e54e21c3d8ac882f270376a69891873cc5e9ee",
+   "file": "images/211e51eed1e9c1e6b21d85b481e54e21c3d8ac882f270376a69891873cc5e9ee.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "prepared-food",
+   "scene": "web/prepared-food/04",
+   "sha256": "225a845a540099e35e026b94946655304730a715036e6164e52091bf284da173",
+   "file": "images/225a845a540099e35e026b94946655304730a715036e6164e52091bf284da173.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "mixed-ingredients",
+   "scene": "web/mixed-ingredients/22",
+   "sha256": "248ce494d6fcc0c91e23d5b01d7117d0545fdc0d0b49a21cc17eb40bab50709c",
+   "file": "images/248ce494d6fcc0c91e23d5b01d7117d0545fdc0d0b49a21cc17eb40bab50709c.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "empty-surfaces",
+   "scene": "web/empty-surfaces/19",
+   "sha256": "2a622cd4de9a277c31a3235984e1abd3bca5869381110a1ce065d62e3a670c4b",
+   "file": "images/2a622cd4de9a277c31a3235984e1abd3bca5869381110a1ce065d62e3a670c4b.jpg",
+   "licence": "CC0"
+  },
+  {
+   "category": "other-produce",
+   "scene": "web/other-produce/01",
+   "sha256": "2abab057966789c0e8c161ca8a921172f4e6c5311ac72f0afd10f0a4ca9e9ece",
+   "file": "images/2abab057966789c0e8c161ca8a921172f4e6c5311ac72f0afd10f0a4ca9e9ece.jpg",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "category": "packaged-food",
+   "scene": "web/packaged-food/23",
+   "sha256": "2c8692fd3998f0ae651cac7f1211a8ddc6eed3547aeb14065e3e5e5c9cd8b6c2",
+   "file": "images/2c8692fd3998f0ae651cac7f1211a8ddc6eed3547aeb14065e3e5e5c9cd8b6c2.jpg",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "category": "unusable-photos",
+   "scene": "web/unusable-photos/13",
+   "sha256": "2d0233a0ed4e56a91dcdb958d7993a74cb4bd17a08fde35e4a2202efbf467f57",
+   "file": "images/2d0233a0ed4e56a91dcdb958d7993a74cb4bd17a08fde35e4a2202efbf467f57.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "kitchen-objects",
+   "scene": "web/kitchen-objects/02",
+   "sha256": "2d20b680fde0522fbe9659293e5155dd0226fca3f24ec108ea4343ad886c9e14",
+   "file": "images/2d20b680fde0522fbe9659293e5155dd0226fca3f24ec108ea4343ad886c9e14.jpg",
+   "licence": "CC0"
+  },
+  {
+   "category": "other-produce",
+   "scene": "web/other-produce/20",
+   "sha256": "2dd2af729830321a67eb5dc11c96d2cfddbde9a2325efc659fc3b14add3a72b6",
+   "file": "images/2dd2af729830321a67eb5dc11c96d2cfddbde9a2325efc659fc3b14add3a72b6.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "other-produce",
+   "scene": "web/other-produce/22",
+   "sha256": "2e66ee1c66d932909ca9724bc6eebefc03b6daff7901d3344de21d7e96b06551",
+   "file": "images/2e66ee1c66d932909ca9724bc6eebefc03b6daff7901d3344de21d7e96b06551.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "other-objects",
+   "scene": "web/other-objects/02",
+   "sha256": "2f09a2dc854d32bf2f42f2c98637be77e03f8237a0dd2286ece04a54717c9166",
+   "file": "images/2f09a2dc854d32bf2f42f2c98637be77e03f8237a0dd2286ece04a54717c9166.jpg",
+   "licence": "CC0"
+  },
+  {
+   "category": "mixed-ingredients",
+   "scene": "web/mixed-ingredients/10",
+   "sha256": "2f7c4a0f265ae3cb83d4412d6feccdd7815c12f0b6cb1b0b0920be4954fb43fb",
+   "file": "images/2f7c4a0f265ae3cb83d4412d6feccdd7815c12f0b6cb1b0b0920be4954fb43fb.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "other-objects",
+   "scene": "web/other-objects/20",
+   "sha256": "30b4c64c9e408d921d9838d19cc60c31f4518bd9dc5b46386fdc9ce2c216ab26",
+   "file": "images/30b4c64c9e408d921d9838d19cc60c31f4518bd9dc5b46386fdc9ce2c216ab26.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "mixed-ingredients",
+   "scene": "web/mixed-ingredients/01",
+   "sha256": "310d2a984c5a787aeebd67dc94c543a6729524350444738ec158d50d53496867",
+   "file": "images/310d2a984c5a787aeebd67dc94c543a6729524350444738ec158d50d53496867.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "unusable-photos",
+   "scene": "web/unusable-photos/05",
+   "sha256": "311dae4aee23c62f5700756203913b5f03b4fb391aedbc6af5b0a98d1a116cf6",
+   "file": "images/311dae4aee23c62f5700756203913b5f03b4fb391aedbc6af5b0a98d1a116cf6.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "kitchen-objects",
+   "scene": "web/kitchen-objects/09",
+   "sha256": "3146b94022188a9b899decb745ddb9ae074fd7f98012592d9f919f4ae351c91f",
+   "file": "images/3146b94022188a9b899decb745ddb9ae074fd7f98012592d9f919f4ae351c91f.jpg",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "category": "other-produce",
+   "scene": "web/other-produce/11",
+   "sha256": "32100c6fc9a6fb5a518c3d47234e230446d67509487c24c50915f205da416979",
+   "file": "images/32100c6fc9a6fb5a518c3d47234e230446d67509487c24c50915f205da416979.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "empty-surfaces",
+   "scene": "web/empty-surfaces/17",
+   "sha256": "3249293defac5de1810b19a4062152ef0f2acd497b857695bc96c8516e8240fc",
+   "file": "images/3249293defac5de1810b19a4062152ef0f2acd497b857695bc96c8516e8240fc.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "category": "other-objects",
+   "scene": "web/other-objects/04",
+   "sha256": "32b3b817bd1ef9c89e23f334364376420bae08d7076655e657f4f3629f5a8f2b",
+   "file": "images/32b3b817bd1ef9c89e23f334364376420bae08d7076655e657f4f3629f5a8f2b.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "category": "other-objects",
+   "scene": "web/other-objects/25",
+   "sha256": "35ac58d033ea8c367bcb56d78c55a3be1433448fc92f5e8ce6c5534000b92cde",
+   "file": "images/35ac58d033ea8c367bcb56d78c55a3be1433448fc92f5e8ce6c5534000b92cde.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "other-produce",
+   "scene": "web/other-produce/07",
+   "sha256": "38bd9eee1c7de8aa02857dd594bc45c986c36550293714b65f4069532a6b4557",
+   "file": "images/38bd9eee1c7de8aa02857dd594bc45c986c36550293714b65f4069532a6b4557.jpg",
+   "licence": "CC0"
+  },
+  {
+   "category": "other-produce",
+   "scene": "web/other-produce/25",
+   "sha256": "3c0ace6f633353e06681cb6aacf5d226055f78a2a512ad91f6355aca83adee23",
+   "file": "images/3c0ace6f633353e06681cb6aacf5d226055f78a2a512ad91f6355aca83adee23.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "category": "kitchen-objects",
+   "scene": "web/kitchen-objects/07",
+   "sha256": "3c92ae5bb463b22187ba71046deef3f4a4e4de55424c6d8c55eee0c2d0a966ad",
+   "file": "images/3c92ae5bb463b22187ba71046deef3f4a4e4de55424c6d8c55eee0c2d0a966ad.jpg",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "category": "prepared-food",
+   "scene": "web/prepared-food/20",
+   "sha256": "3ee47c7ada091143fa35dd0b6df2b4119714c12c5dc0fa0ce580ae74fdb0f4cd",
+   "file": "images/3ee47c7ada091143fa35dd0b6df2b4119714c12c5dc0fa0ce580ae74fdb0f4cd.jpg",
+   "licence": "CC0"
+  },
+  {
+   "category": "unusable-photos",
+   "scene": "web/unusable-photos/01",
+   "sha256": "4130d85f240ec85e02e529141e35576b08a0abfc5dc671eb15f5ba96686021ca",
+   "file": "images/4130d85f240ec85e02e529141e35576b08a0abfc5dc671eb15f5ba96686021ca.jpg",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "category": "other-objects",
+   "scene": "web/other-objects/16",
+   "sha256": "41ac865705b38172fe67cfca1f18951dce38683b8a4f2c0aa9059aff7d028590",
+   "file": "images/41ac865705b38172fe67cfca1f18951dce38683b8a4f2c0aa9059aff7d028590.jpg",
+   "licence": "CC BY 3.0"
+  },
+  {
+   "category": "unusable-photos",
+   "scene": "web/unusable-photos/16",
+   "sha256": "45556bedade296195f92a2e6f2fc28d0efb83b4c66cf27ae37f253199e4151fe",
+   "file": "images/45556bedade296195f92a2e6f2fc28d0efb83b4c66cf27ae37f253199e4151fe.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "other-produce",
+   "scene": "web/other-produce/14",
+   "sha256": "457b625c1a4c29a77164d709d10234d47e658af1539e7ea5bc0f6346e354f484",
+   "file": "images/457b625c1a4c29a77164d709d10234d47e658af1539e7ea5bc0f6346e354f484.jpg",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "category": "other-produce",
+   "scene": "web/other-produce/17",
+   "sha256": "462a0091c240c81532d5a4a2f0460c11ed6c1bd9eaae37ea007b473407227968",
+   "file": "images/462a0091c240c81532d5a4a2f0460c11ed6c1bd9eaae37ea007b473407227968.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "other-objects",
+   "scene": "web/other-objects/18",
+   "sha256": "47b09952350374c169d6811e6c272c81defe493e2853c5b25b4a66c5f7505b11",
+   "file": "images/47b09952350374c169d6811e6c272c81defe493e2853c5b25b4a66c5f7505b11.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "empty-surfaces",
+   "scene": "web/empty-surfaces/06",
+   "sha256": "47df832798fb4c32e43f97347b1d6dfcee9be227d091e39e92ab46e11b6fa02d",
+   "file": "images/47df832798fb4c32e43f97347b1d6dfcee9be227d091e39e92ab46e11b6fa02d.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "unusable-photos",
+   "scene": "web/unusable-photos/17",
+   "sha256": "4878caea8b9934d3318cd9dafc9023dda1e16b0af75617ffd08c0beb647b7962",
+   "file": "images/4878caea8b9934d3318cd9dafc9023dda1e16b0af75617ffd08c0beb647b7962.jpg",
+   "licence": "CC0"
+  },
+  {
+   "category": "other-produce",
+   "scene": "web/other-produce/13",
+   "sha256": "4915aade517c063339c133ae0f9689744a3ccaa68955ccb331b17c39884ec997",
+   "file": "images/4915aade517c063339c133ae0f9689744a3ccaa68955ccb331b17c39884ec997.jpg",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "category": "empty-surfaces",
+   "scene": "web/empty-surfaces/08",
+   "sha256": "49221279c85946394075197d2619d0fc3146a0308a478f03990496f0dda7da1d",
+   "file": "images/49221279c85946394075197d2619d0fc3146a0308a478f03990496f0dda7da1d.jpg",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "category": "unusable-photos",
+   "scene": "web/unusable-photos/11",
+   "sha256": "49f9bac60d2a5ec8651a33cdd21d66b185d206e29c7b75c0a358a9c1bb7d1cf9",
+   "file": "images/49f9bac60d2a5ec8651a33cdd21d66b185d206e29c7b75c0a358a9c1bb7d1cf9.jpg",
+   "licence": "CC0"
+  },
+  {
+   "category": "packaged-food",
+   "scene": "web/packaged-food/12",
+   "sha256": "4c88dc59b8056bdcb0bb163146cfa62d0846a08b3ecc17bec7c812a2c8929b45",
+   "file": "images/4c88dc59b8056bdcb0bb163146cfa62d0846a08b3ecc17bec7c812a2c8929b45.jpg",
+   "licence": "CC BY 3.0"
+  },
+  {
+   "category": "other-produce",
+   "scene": "web/other-produce/05",
+   "sha256": "4d1468760f68a9512de6eb0aab0e1ff2815c6d8987349741e0af32cab2a89360",
+   "file": "images/4d1468760f68a9512de6eb0aab0e1ff2815c6d8987349741e0af32cab2a89360.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "prepared-food",
+   "scene": "web/prepared-food/24",
+   "sha256": "53098b3c2c6d23976f296f4d05eb7ed2f660510c9f3025413ab1a17497130b94",
+   "file": "images/53098b3c2c6d23976f296f4d05eb7ed2f660510c9f3025413ab1a17497130b94.jpg",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "category": "kitchen-objects",
+   "scene": "web/kitchen-objects/12",
+   "sha256": "533a2a91f5fef7568abad0304688d09a6762092312df6e58c6e6f80379f6fc5a",
+   "file": "images/533a2a91f5fef7568abad0304688d09a6762092312df6e58c6e6f80379f6fc5a.jpg",
+   "licence": "CC BY 2.5"
+  },
+  {
+   "category": "other-objects",
+   "scene": "web/other-objects/24",
+   "sha256": "53d90b937db58dd8f4bd08d7fdc9ce84f889dd662785510b5273b2b9a5472f0a",
+   "file": "images/53d90b937db58dd8f4bd08d7fdc9ce84f889dd662785510b5273b2b9a5472f0a.jpg",
+   "licence": "CC0"
+  },
+  {
+   "category": "kitchen-objects",
+   "scene": "web/kitchen-objects/15",
+   "sha256": "53e9dd85c02cb314f86f277e828d7c191decf0b475cb167f3c4607fc0ba571ec",
+   "file": "images/53e9dd85c02cb314f86f277e828d7c191decf0b475cb167f3c4607fc0ba571ec.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "mixed-ingredients",
+   "scene": "web/mixed-ingredients/09",
+   "sha256": "563c37725361f5d6973e77de7b613e25e7ab0d3c1063c9d7aef37bebd99c7a93",
+   "file": "images/563c37725361f5d6973e77de7b613e25e7ab0d3c1063c9d7aef37bebd99c7a93.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "prepared-food",
+   "scene": "web/prepared-food/11",
+   "sha256": "59a441925d3c756b3c3e9df14f0c792a0e11d6f5f63211b6bc401735f916aa51",
+   "file": "images/59a441925d3c756b3c3e9df14f0c792a0e11d6f5f63211b6bc401735f916aa51.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "kitchen-objects",
+   "scene": "web/kitchen-objects/14",
+   "sha256": "59e0d2394f8f8c57c65045785adcaf135b98436a2cc368afa4fdc52799ca1f7e",
+   "file": "images/59e0d2394f8f8c57c65045785adcaf135b98436a2cc368afa4fdc52799ca1f7e.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "other-produce",
+   "scene": "web/other-produce/04",
+   "sha256": "5b24fa5e38582a3c857cdc26f2c174bd44f028534e88008c5a2f22496655ccc9",
+   "file": "images/5b24fa5e38582a3c857cdc26f2c174bd44f028534e88008c5a2f22496655ccc9.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "kitchen-objects",
+   "scene": "web/kitchen-objects/11",
+   "sha256": "5c077a2333eefbe72981ae8089ccb97f27a349b7b52865cca1080921576ac0fe",
+   "file": "images/5c077a2333eefbe72981ae8089ccb97f27a349b7b52865cca1080921576ac0fe.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "empty-surfaces",
+   "scene": "web/empty-surfaces/14",
+   "sha256": "5d610bd65e54147aff6c43391452b02955504ee259b05c4b6c55056790f04bd8",
+   "file": "images/5d610bd65e54147aff6c43391452b02955504ee259b05c4b6c55056790f04bd8.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "category": "mixed-ingredients",
+   "scene": "web/mixed-ingredients/19",
+   "sha256": "5d73ed127c8f630ade697224c6e7453a46f1c59d2bec6d56b0e34156551cab46",
+   "file": "images/5d73ed127c8f630ade697224c6e7453a46f1c59d2bec6d56b0e34156551cab46.jpg",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "category": "other-produce",
+   "scene": "web/other-produce/12",
+   "sha256": "5ff2d27bcc296ddd6ee4af0bbe0771b9ea345eb58e7d9ed33b15bcfd0fdcb592",
+   "file": "images/5ff2d27bcc296ddd6ee4af0bbe0771b9ea345eb58e7d9ed33b15bcfd0fdcb592.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "category": "packaged-food",
+   "scene": "web/packaged-food/25",
+   "sha256": "603f0f926d2607a875ad7f9da61bebd555e551ff600cee3a6bf83016351af3d1",
+   "file": "images/603f0f926d2607a875ad7f9da61bebd555e551ff600cee3a6bf83016351af3d1.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "packaged-food",
+   "scene": "web/packaged-food/19",
+   "sha256": "611014bbb1be3047697f9d29c4a4010fc9785af813d43112c1001af6aa9a7c4d",
+   "file": "images/611014bbb1be3047697f9d29c4a4010fc9785af813d43112c1001af6aa9a7c4d.jpg",
+   "licence": "CC BY 3.0"
+  },
+  {
+   "category": "prepared-food",
+   "scene": "web/prepared-food/16",
+   "sha256": "64a8dae0e30f73d902ecea6ffe1a58b8b27ff3528ac33fd606b5439d22922411",
+   "file": "images/64a8dae0e30f73d902ecea6ffe1a58b8b27ff3528ac33fd606b5439d22922411.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "mixed-ingredients",
+   "scene": "web/mixed-ingredients/05",
+   "sha256": "651aca62a266664cd4016a28d130341f6b3c7752d6bc5b7f173287df91285602",
+   "file": "images/651aca62a266664cd4016a28d130341f6b3c7752d6bc5b7f173287df91285602.jpg",
+   "licence": "CC BY-SA 2.0"
+  },
+  {
+   "category": "empty-surfaces",
+   "scene": "web/empty-surfaces/07",
+   "sha256": "654bbfe75599d8d34b48fd84714d53017764a067f76b42248d9a268289d6af83",
+   "file": "images/654bbfe75599d8d34b48fd84714d53017764a067f76b42248d9a268289d6af83.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "category": "prepared-food",
+   "scene": "web/prepared-food/22",
+   "sha256": "672f268df0cdcf9ef7707efe3a30078efb05aeccbca6933a4aaea152fbdc67e7",
+   "file": "images/672f268df0cdcf9ef7707efe3a30078efb05aeccbca6933a4aaea152fbdc67e7.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "category": "kitchen-objects",
+   "scene": "web/kitchen-objects/25",
+   "sha256": "6851daeaba8bbaf758acaf2968c66ebe5c2c1b998c265621b99a5b9a7503d43a",
+   "file": "images/6851daeaba8bbaf758acaf2968c66ebe5c2c1b998c265621b99a5b9a7503d43a.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "other-objects",
+   "scene": "web/other-objects/21",
+   "sha256": "692044e960fd7931735ff64bba9928e54fc853f34b5c3a286121a84e4b9eba15",
+   "file": "images/692044e960fd7931735ff64bba9928e54fc853f34b5c3a286121a84e4b9eba15.jpg",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "category": "mixed-ingredients",
+   "scene": "web/mixed-ingredients/24",
+   "sha256": "6bcb9b4461ba1c9cace02f8dfd8636e04f0fbf5ba6d6852dae339739bbca051d",
+   "file": "images/6bcb9b4461ba1c9cace02f8dfd8636e04f0fbf5ba6d6852dae339739bbca051d.jpg",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "category": "mixed-ingredients",
+   "scene": "web/mixed-ingredients/07",
+   "sha256": "6c3ea1c90094257c540a39e7579de0e0fdf96274d1758a81141be039eb767a18",
+   "file": "images/6c3ea1c90094257c540a39e7579de0e0fdf96274d1758a81141be039eb767a18.jpg",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "category": "mixed-ingredients",
+   "scene": "web/mixed-ingredients/17",
+   "sha256": "6c7fa59916eb91b1e5c2ced42602b373b4fdbf6aab56357a865bacc4e4fd78e2",
+   "file": "images/6c7fa59916eb91b1e5c2ced42602b373b4fdbf6aab56357a865bacc4e4fd78e2.jpg",
+   "licence": "CC BY-SA 2.0"
+  },
+  {
+   "category": "packaged-food",
+   "scene": "web/packaged-food/13",
+   "sha256": "6d77ac1784f01a720e7ad0d50cffe81f74e8e176bf1d8b035e780921cce808af",
+   "file": "images/6d77ac1784f01a720e7ad0d50cffe81f74e8e176bf1d8b035e780921cce808af.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "packaged-food",
+   "scene": "web/packaged-food/06",
+   "sha256": "6de41656f429a1617057197dacdbab886125cefc9e877a173b38b52c81c1a571",
+   "file": "images/6de41656f429a1617057197dacdbab886125cefc9e877a173b38b52c81c1a571.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "other-objects",
+   "scene": "web/other-objects/09",
+   "sha256": "6e825dc317e10c09bad30e0b6768f91b9967a974566f9aab92976be1ef315444",
+   "file": "images/6e825dc317e10c09bad30e0b6768f91b9967a974566f9aab92976be1ef315444.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "kitchen-objects",
+   "scene": "web/kitchen-objects/17",
+   "sha256": "6f61d138db9a4ecc9e6a38a823a7adca3247ba31ba60f09bcfe21e2055ea91a9",
+   "file": "images/6f61d138db9a4ecc9e6a38a823a7adca3247ba31ba60f09bcfe21e2055ea91a9.jpg",
+   "licence": "Public domain"
+  },
+  {
+   "category": "packaged-food",
+   "scene": "web/packaged-food/15",
+   "sha256": "71ac3e862201efeaa125c7139be6c0ccda286d823ca7f875122fb95aadaa74ac",
+   "file": "images/71ac3e862201efeaa125c7139be6c0ccda286d823ca7f875122fb95aadaa74ac.jpg",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "category": "unusable-photos",
+   "scene": "web/unusable-photos/14",
+   "sha256": "748e0405d79ed1d3982e68dee7fc61c08ab49ae40a305e04e6858956bef19746",
+   "file": "images/748e0405d79ed1d3982e68dee7fc61c08ab49ae40a305e04e6858956bef19746.jpg",
+   "licence": "CC BY-SA 2.0"
+  },
+  {
+   "category": "mixed-ingredients",
+   "scene": "web/mixed-ingredients/16",
+   "sha256": "76b8e9c00e72be2d688bd12ef500d826607b4fa355e998ab000f793a0f70b4db",
+   "file": "images/76b8e9c00e72be2d688bd12ef500d826607b4fa355e998ab000f793a0f70b4db.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "kitchen-objects",
+   "scene": "web/kitchen-objects/01",
+   "sha256": "7724525e3849d24014b7d829e42fb5af69f166c172a99f746cb25757f511a2be",
+   "file": "images/7724525e3849d24014b7d829e42fb5af69f166c172a99f746cb25757f511a2be.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "packaged-food",
+   "scene": "web/packaged-food/04",
+   "sha256": "7821beb4c3cb8e2861cf80f2c35f1531d867c82e183697882a84ebf9d03ade56",
+   "file": "images/7821beb4c3cb8e2861cf80f2c35f1531d867c82e183697882a84ebf9d03ade56.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "category": "other-objects",
+   "scene": "web/other-objects/13",
+   "sha256": "784a164da4312b374481f243d4463a2f6f5de6ff9445d7dc4bf84543f6eebdfc",
+   "file": "images/784a164da4312b374481f243d4463a2f6f5de6ff9445d7dc4bf84543f6eebdfc.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "mixed-ingredients",
+   "scene": "web/mixed-ingredients/12",
+   "sha256": "78727ec56eb191a1bbe4d8db34279d9259b67775961452804c53f2db854d1ac7",
+   "file": "images/78727ec56eb191a1bbe4d8db34279d9259b67775961452804c53f2db854d1ac7.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "other-produce",
+   "scene": "web/other-produce/10",
+   "sha256": "7a4ce9b1c121881628003c2bea37b5e6a0f3d795ff1079084912f83e38ada8cf",
+   "file": "images/7a4ce9b1c121881628003c2bea37b5e6a0f3d795ff1079084912f83e38ada8cf.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "other-objects",
+   "scene": "web/other-objects/06",
+   "sha256": "7b4b2510e493e1e6249df35f00ad04487a0c6c9e5d3903d0b71189ba04b17973",
+   "file": "images/7b4b2510e493e1e6249df35f00ad04487a0c6c9e5d3903d0b71189ba04b17973.jpg",
+   "licence": "CC BY 2.5"
+  },
+  {
+   "category": "unusable-photos",
+   "scene": "web/unusable-photos/20",
+   "sha256": "7bb9aa69dc8d5f9f36a7dc6317d3237482e25b6c48d7da7f1666a0a5a4ce561c",
+   "file": "images/7bb9aa69dc8d5f9f36a7dc6317d3237482e25b6c48d7da7f1666a0a5a4ce561c.jpg",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "category": "prepared-food",
+   "scene": "web/prepared-food/13",
+   "sha256": "7c42c3bc12933b2f10a07c03a4db57c65107b0e5449e87ca53ff480cb7f864ce",
+   "file": "images/7c42c3bc12933b2f10a07c03a4db57c65107b0e5449e87ca53ff480cb7f864ce.jpg",
+   "licence": "CC BY-SA 2.0"
+  },
+  {
+   "category": "empty-surfaces",
+   "scene": "web/empty-surfaces/15",
+   "sha256": "7eb004c84b25a47bd952b3ba58ef2f5ce21a4c052f134151d5250315b3368d65",
+   "file": "images/7eb004c84b25a47bd952b3ba58ef2f5ce21a4c052f134151d5250315b3368d65.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "category": "empty-surfaces",
+   "scene": "web/empty-surfaces/11",
+   "sha256": "7ef96e777c1d57e43888188bf0452618d0369ead83613b1d2b31b52a6ad03b7a",
+   "file": "images/7ef96e777c1d57e43888188bf0452618d0369ead83613b1d2b31b52a6ad03b7a.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "packaged-food",
+   "scene": "web/packaged-food/18",
+   "sha256": "8078629b5efcdd1be5a2d89dcfacb358d5782a4c1bbfb6ab60947c3a8e7b26ba",
+   "file": "images/8078629b5efcdd1be5a2d89dcfacb358d5782a4c1bbfb6ab60947c3a8e7b26ba.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "kitchen-objects",
+   "scene": "web/kitchen-objects/08",
+   "sha256": "8160a592dfaa44cbc2818bc0853f687066ab9a725a5e775510daa0039b9d7308",
+   "file": "images/8160a592dfaa44cbc2818bc0853f687066ab9a725a5e775510daa0039b9d7308.jpg",
+   "licence": "CC BY-SA 2.0"
+  },
+  {
+   "category": "packaged-food",
+   "scene": "web/packaged-food/07",
+   "sha256": "81c636b5682e741a6bde4a2fcd4313aaf6be3f5294c06354e0bfe2b401d7533a",
+   "file": "images/81c636b5682e741a6bde4a2fcd4313aaf6be3f5294c06354e0bfe2b401d7533a.jpg",
+   "licence": "CC0"
+  },
+  {
+   "category": "prepared-food",
+   "scene": "web/prepared-food/02",
+   "sha256": "83506f11a0e502c1c171485653f8cf131feec6f2fa4d957b3725f165eed65b18",
+   "file": "images/83506f11a0e502c1c171485653f8cf131feec6f2fa4d957b3725f165eed65b18.jpg",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "category": "unusable-photos",
+   "scene": "web/unusable-photos/07",
+   "sha256": "853d956d1721d7161ac3152fb187347fcc3ed717e042d9f1898a60d97d1a3a11",
+   "file": "images/853d956d1721d7161ac3152fb187347fcc3ed717e042d9f1898a60d97d1a3a11.jpg",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "category": "empty-surfaces",
+   "scene": "web/empty-surfaces/10",
+   "sha256": "86dc8016cbb36ff7ce872beaf7452a06f39a8adcb7d9130479b8c22f9bd269c0",
+   "file": "images/86dc8016cbb36ff7ce872beaf7452a06f39a8adcb7d9130479b8c22f9bd269c0.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "category": "packaged-food",
+   "scene": "web/packaged-food/05",
+   "sha256": "873d8beb283626921be7b856f86817d1224d880e049d0685d54a23d17559d0ee",
+   "file": "images/873d8beb283626921be7b856f86817d1224d880e049d0685d54a23d17559d0ee.jpg",
+   "licence": "Public domain"
+  },
+  {
+   "category": "empty-surfaces",
+   "scene": "web/empty-surfaces/25",
+   "sha256": "87d491d3d840f2d491b609303c142aab7abfaeea1d9b11844a3dd982771165ad",
+   "file": "images/87d491d3d840f2d491b609303c142aab7abfaeea1d9b11844a3dd982771165ad.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "prepared-food",
+   "scene": "web/prepared-food/25",
+   "sha256": "890069f87e61ce44be1d59a2300fde9266b38671a42981c331d7fe71393b8b28",
+   "file": "images/890069f87e61ce44be1d59a2300fde9266b38671a42981c331d7fe71393b8b28.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "empty-surfaces",
+   "scene": "web/empty-surfaces/09",
+   "sha256": "892fab2e485b1e51f3f1d7872eb2df49dfc20ff625e8e08762e05bb74a0770c3",
+   "file": "images/892fab2e485b1e51f3f1d7872eb2df49dfc20ff625e8e08762e05bb74a0770c3.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "category": "empty-surfaces",
+   "scene": "web/empty-surfaces/04",
+   "sha256": "89b98b31d857e596a1c9143193bdc89840fc84cdc9c81a4fabe2ddea487a2bcf",
+   "file": "images/89b98b31d857e596a1c9143193bdc89840fc84cdc9c81a4fabe2ddea487a2bcf.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "category": "other-objects",
+   "scene": "web/other-objects/03",
+   "sha256": "8bf2cd36231e0d648c425d0227f9862cfcc84ec7708833e40d7e9b0213ef347b",
+   "file": "images/8bf2cd36231e0d648c425d0227f9862cfcc84ec7708833e40d7e9b0213ef347b.jpg",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "category": "kitchen-objects",
+   "scene": "web/kitchen-objects/13",
+   "sha256": "8caf5b779209d56046dcf807c48ca9f03c9423e30b14a912d1aa8749c6c374be",
+   "file": "images/8caf5b779209d56046dcf807c48ca9f03c9423e30b14a912d1aa8749c6c374be.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "category": "other-produce",
+   "scene": "web/other-produce/02",
+   "sha256": "8ec702936e6ae95dd900624a334d9a2acf9bf4520f7e922fe146d5cf64b0ec34",
+   "file": "images/8ec702936e6ae95dd900624a334d9a2acf9bf4520f7e922fe146d5cf64b0ec34.jpg",
+   "licence": "Public domain"
+  },
+  {
+   "category": "other-produce",
+   "scene": "web/other-produce/24",
+   "sha256": "8f4b207a6b14a71acbf672e347d7d7f9f59c599895d841414d80e6b1b2c60812",
+   "file": "images/8f4b207a6b14a71acbf672e347d7d7f9f59c599895d841414d80e6b1b2c60812.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "other-produce",
+   "scene": "web/other-produce/16",
+   "sha256": "8fbcc62604475c6ddd5932737c1cc27a1c7788061b8125b7a4d76c60f7452b28",
+   "file": "images/8fbcc62604475c6ddd5932737c1cc27a1c7788061b8125b7a4d76c60f7452b28.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "packaged-food",
+   "scene": "web/packaged-food/14",
+   "sha256": "955d39c7ac7f046dd6fbc7088ac38dd0cf4568d117664628b9da8847a47e49ce",
+   "file": "images/955d39c7ac7f046dd6fbc7088ac38dd0cf4568d117664628b9da8847a47e49ce.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "packaged-food",
+   "scene": "web/packaged-food/10",
+   "sha256": "994a5a418f68f0cd8aebba7e29f69da401e71acf64dac7802c74e8df8c4dbb43",
+   "file": "images/994a5a418f68f0cd8aebba7e29f69da401e71acf64dac7802c74e8df8c4dbb43.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "category": "prepared-food",
+   "scene": "web/prepared-food/05",
+   "sha256": "9bb3adf2cc02069a882f2c491c41ca12aa7341b89b87f3bb5a9645ed6b1c5953",
+   "file": "images/9bb3adf2cc02069a882f2c491c41ca12aa7341b89b87f3bb5a9645ed6b1c5953.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "mixed-ingredients",
+   "scene": "web/mixed-ingredients/14",
+   "sha256": "9c78d4c74bc281eed5cf11b1b6d48938efe8e97a2a3d5fbd2b72db87c631255d",
+   "file": "images/9c78d4c74bc281eed5cf11b1b6d48938efe8e97a2a3d5fbd2b72db87c631255d.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "other-objects",
+   "scene": "web/other-objects/10",
+   "sha256": "9def8bc888c4cabf94ea3aa2baf0c6c627af3936c6f4d9b2b3be4c667ca1d25e",
+   "file": "images/9def8bc888c4cabf94ea3aa2baf0c6c627af3936c6f4d9b2b3be4c667ca1d25e.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "empty-surfaces",
+   "scene": "web/empty-surfaces/21",
+   "sha256": "9fea1287ab1e8374b53c73a6724fe146e287a41ae8bb5b702865bf58c4028fcc",
+   "file": "images/9fea1287ab1e8374b53c73a6724fe146e287a41ae8bb5b702865bf58c4028fcc.jpg",
+   "licence": "CC0"
+  },
+  {
+   "category": "empty-surfaces",
+   "scene": "web/empty-surfaces/01",
+   "sha256": "a055e61888e510cec2465e9d29791ea36b1370f3fa50589fbbc55a93e5fc3b3a",
+   "file": "images/a055e61888e510cec2465e9d29791ea36b1370f3fa50589fbbc55a93e5fc3b3a.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "category": "empty-surfaces",
+   "scene": "web/empty-surfaces/18",
+   "sha256": "a0c79e7bfbeaabd86a4aa89d0603f6aa10246bbe8fdf6eaf1b176d31083f6998",
+   "file": "images/a0c79e7bfbeaabd86a4aa89d0603f6aa10246bbe8fdf6eaf1b176d31083f6998.jpg",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "category": "packaged-food",
+   "scene": "web/packaged-food/02",
+   "sha256": "a1f1257b0b93db501630d749b7d5fd7d164f41f42f7372929fa842474bf24324",
+   "file": "images/a1f1257b0b93db501630d749b7d5fd7d164f41f42f7372929fa842474bf24324.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "category": "other-objects",
+   "scene": "web/other-objects/15",
+   "sha256": "a47c12dc46a731d13cb58e7f57be845043d87b099d723a7d1d2003cfcaef97a4",
+   "file": "images/a47c12dc46a731d13cb58e7f57be845043d87b099d723a7d1d2003cfcaef97a4.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "kitchen-objects",
+   "scene": "web/kitchen-objects/04",
+   "sha256": "a621a4e8cfe2b39349299b5a658befacb2bbe23b36f2f49efea06c245eee8562",
+   "file": "images/a621a4e8cfe2b39349299b5a658befacb2bbe23b36f2f49efea06c245eee8562.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "mixed-ingredients",
+   "scene": "web/mixed-ingredients/13",
+   "sha256": "a6fb871b60f23f065df2fb7a0e6b48777ad0107a8c47c0cf77c4a5990337e41a",
+   "file": "images/a6fb871b60f23f065df2fb7a0e6b48777ad0107a8c47c0cf77c4a5990337e41a.jpg",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "category": "packaged-food",
+   "scene": "web/packaged-food/08",
+   "sha256": "a7843aa29d2483c74be3798f67d478e788fe98cc3e873441d1cd4f87aa40d832",
+   "file": "images/a7843aa29d2483c74be3798f67d478e788fe98cc3e873441d1cd4f87aa40d832.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "other-produce",
+   "scene": "web/other-produce/23",
+   "sha256": "a83c6cd29260026d41acb05f760005cb1baeda04f253d465bf6a1396bc41d019",
+   "file": "images/a83c6cd29260026d41acb05f760005cb1baeda04f253d465bf6a1396bc41d019.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "empty-surfaces",
+   "scene": "web/empty-surfaces/03",
+   "sha256": "aa298b8ae45564450339b761924a042c2dc3d9c3b4bc66ec424bc87e1af5fad8",
+   "file": "images/aa298b8ae45564450339b761924a042c2dc3d9c3b4bc66ec424bc87e1af5fad8.jpg",
+   "licence": "CC0"
+  },
+  {
+   "category": "kitchen-objects",
+   "scene": "web/kitchen-objects/24",
+   "sha256": "aa7269b5a6cbcd4195c1d18430a5779157a88d5316f0a4021b89707539dffbc4",
+   "file": "images/aa7269b5a6cbcd4195c1d18430a5779157a88d5316f0a4021b89707539dffbc4.jpg",
+   "licence": "Public domain"
+  },
+  {
+   "category": "other-objects",
+   "scene": "web/other-objects/07",
+   "sha256": "b00bf51cad305dbec9f11034b3e041b6bd09f39b9dfa1d5127baae4d71a88860",
+   "file": "images/b00bf51cad305dbec9f11034b3e041b6bd09f39b9dfa1d5127baae4d71a88860.jpg",
+   "licence": "CC0"
+  },
+  {
+   "category": "unusable-photos",
+   "scene": "web/unusable-photos/21",
+   "sha256": "b1d652c84f35a2f867b8c0d5c44b85051c0a8aaf46be9753eadac3ba9e81c585",
+   "file": "images/b1d652c84f35a2f867b8c0d5c44b85051c0a8aaf46be9753eadac3ba9e81c585.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "mixed-ingredients",
+   "scene": "web/mixed-ingredients/18",
+   "sha256": "b3488d1b69514e0023e0fa228ddc15b0814e0c9d2054430d2990294e06ae5e12",
+   "file": "images/b3488d1b69514e0023e0fa228ddc15b0814e0c9d2054430d2990294e06ae5e12.jpg",
+   "licence": "CC BY-SA 2.0"
+  },
+  {
+   "category": "mixed-ingredients",
+   "scene": "web/mixed-ingredients/02",
+   "sha256": "b4ceb8c71f4686cdead7f6b1b9017966c78f5415aa957b471b3f7c6a7d1a2753",
+   "file": "images/b4ceb8c71f4686cdead7f6b1b9017966c78f5415aa957b471b3f7c6a7d1a2753.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "prepared-food",
+   "scene": "web/prepared-food/03",
+   "sha256": "b5053444f54223d4bd62a8d613ce37f347a998fce7cc577f4c5bf14f3c7af31d",
+   "file": "images/b5053444f54223d4bd62a8d613ce37f347a998fce7cc577f4c5bf14f3c7af31d.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "category": "mixed-ingredients",
+   "scene": "web/mixed-ingredients/11",
+   "sha256": "b63d4246760a37bf8da7d56e1024d92961c2b26eb14627121ca5955edf23033d",
+   "file": "images/b63d4246760a37bf8da7d56e1024d92961c2b26eb14627121ca5955edf23033d.jpg",
+   "licence": "CC BY 3.0"
+  },
+  {
+   "category": "other-objects",
+   "scene": "web/other-objects/19",
+   "sha256": "b7dc3ebb6e73afc02c2079d6366f0f598b9ae7feed9ffd0850723faf5c8de009",
+   "file": "images/b7dc3ebb6e73afc02c2079d6366f0f598b9ae7feed9ffd0850723faf5c8de009.jpg",
+   "licence": "Public domain"
+  },
+  {
+   "category": "other-produce",
+   "scene": "web/other-produce/19",
+   "sha256": "b891688b7f8db2662da9bf49f96ec38db6f62b6fc19096a70da0e396ddcb124f",
+   "file": "images/b891688b7f8db2662da9bf49f96ec38db6f62b6fc19096a70da0e396ddcb124f.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "kitchen-objects",
+   "scene": "web/kitchen-objects/19",
+   "sha256": "b95046eec7bb411a93b08ed13e859584953f62fe99e5fe67e8b56b4c6f116676",
+   "file": "images/b95046eec7bb411a93b08ed13e859584953f62fe99e5fe67e8b56b4c6f116676.jpg",
+   "licence": "Public domain"
+  },
+  {
+   "category": "prepared-food",
+   "scene": "web/prepared-food/18",
+   "sha256": "b9e23bade26f8e6d8afc28972f87854eb9d12c85b8ff645263aea792fa866f6d",
+   "file": "images/b9e23bade26f8e6d8afc28972f87854eb9d12c85b8ff645263aea792fa866f6d.jpg",
+   "licence": "CC BY-SA 2.0"
+  },
+  {
+   "category": "other-produce",
+   "scene": "web/other-produce/15",
+   "sha256": "ba802c96f2ead941adb9b07f64bb6cde76683489d4453af933da18af79754840",
+   "file": "images/ba802c96f2ead941adb9b07f64bb6cde76683489d4453af933da18af79754840.jpg",
+   "licence": "CC0"
+  },
+  {
+   "category": "other-objects",
+   "scene": "web/other-objects/17",
+   "sha256": "be97b1ec82a4a54ad4cda5e5f3febdeb090d3866e0e4315a125ba2ced3f4c971",
+   "file": "images/be97b1ec82a4a54ad4cda5e5f3febdeb090d3866e0e4315a125ba2ced3f4c971.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "category": "prepared-food",
+   "scene": "web/prepared-food/17",
+   "sha256": "bf71a6da1d765f6f53331dc2a996c9432810786f086181d21501ee0a1b8083a2",
+   "file": "images/bf71a6da1d765f6f53331dc2a996c9432810786f086181d21501ee0a1b8083a2.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "packaged-food",
+   "scene": "web/packaged-food/09",
+   "sha256": "c06bea7e62c9c9b0e1d729fb66984fa55e67be8d0d9503b9d66ff07a1080b52b",
+   "file": "images/c06bea7e62c9c9b0e1d729fb66984fa55e67be8d0d9503b9d66ff07a1080b52b.jpg",
+   "licence": "Public domain"
+  },
+  {
+   "category": "unusable-photos",
+   "scene": "web/unusable-photos/15",
+   "sha256": "c2b490e4799ade9a346d61e8169d6cf50ddd97d6c4584e5f366ce4581c7582e6",
+   "file": "images/c2b490e4799ade9a346d61e8169d6cf50ddd97d6c4584e5f366ce4581c7582e6.jpg",
+   "licence": "CC BY 3.0"
+  },
+  {
+   "category": "mixed-ingredients",
+   "scene": "web/mixed-ingredients/03",
+   "sha256": "c4a8c35b0a5e28d400a4b4adb4f0c07dcc02f535b860abd342057c2aa55bab5d",
+   "file": "images/c4a8c35b0a5e28d400a4b4adb4f0c07dcc02f535b860abd342057c2aa55bab5d.jpg",
+   "licence": "CC BY 3.0"
+  },
+  {
+   "category": "unusable-photos",
+   "scene": "web/unusable-photos/23",
+   "sha256": "c7b24a175d846f2a78fe16fd7807aac3b308407b563b51710b76836aa7559c0a",
+   "file": "images/c7b24a175d846f2a78fe16fd7807aac3b308407b563b51710b76836aa7559c0a.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "packaged-food",
+   "scene": "web/packaged-food/01",
+   "sha256": "ca055e7e3f3743a48348b23141db261cbba725edc2673e5290598d0e948e9340",
+   "file": "images/ca055e7e3f3743a48348b23141db261cbba725edc2673e5290598d0e948e9340.jpg",
+   "licence": "CC BY 2.5"
+  },
+  {
+   "category": "mixed-ingredients",
+   "scene": "web/mixed-ingredients/04",
+   "sha256": "cafc4fed1e891daf339f1d5479be760beaca0679405f2336dd5eb8afd3c0464d",
+   "file": "images/cafc4fed1e891daf339f1d5479be760beaca0679405f2336dd5eb8afd3c0464d.jpg",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "category": "unusable-photos",
+   "scene": "web/unusable-photos/18",
+   "sha256": "cc6c6554477c57e88507b0bca16725d1669050469692453f3d2bcef6d3cf1576",
+   "file": "images/cc6c6554477c57e88507b0bca16725d1669050469692453f3d2bcef6d3cf1576.jpg",
+   "licence": "CC0"
+  },
+  {
+   "category": "unusable-photos",
+   "scene": "web/unusable-photos/06",
+   "sha256": "cee56a5cab552a82a51fd42c3a43839e2e092b0c08cc6a63c93bf20939451081",
+   "file": "images/cee56a5cab552a82a51fd42c3a43839e2e092b0c08cc6a63c93bf20939451081.jpg",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "category": "kitchen-objects",
+   "scene": "web/kitchen-objects/03",
+   "sha256": "d001782a5328c5c39e3e4979f7d110070c8c15d827e4aeb9f3d7ce6fe8283a4f",
+   "file": "images/d001782a5328c5c39e3e4979f7d110070c8c15d827e4aeb9f3d7ce6fe8283a4f.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "category": "packaged-food",
+   "scene": "web/packaged-food/21",
+   "sha256": "d05cb4b255b8491d503e62f5928ca84439e8d806b24f3cb1f50a010ef340a3c2",
+   "file": "images/d05cb4b255b8491d503e62f5928ca84439e8d806b24f3cb1f50a010ef340a3c2.jpg",
+   "licence": "CC0"
+  },
+  {
+   "category": "unusable-photos",
+   "scene": "web/unusable-photos/25",
+   "sha256": "d1b7199e7b5a41e3374b7e06afd9bfcb7758ac82ce9912009f03ddddcbd093ad",
+   "file": "images/d1b7199e7b5a41e3374b7e06afd9bfcb7758ac82ce9912009f03ddddcbd093ad.jpg",
+   "licence": "CC BY-SA 2.0"
+  },
+  {
+   "category": "prepared-food",
+   "scene": "web/prepared-food/07",
+   "sha256": "d1ff44182ec5de3ab9ea0e9b66b09bb65bd2be83e77170118eb492af6d2a4343",
+   "file": "images/d1ff44182ec5de3ab9ea0e9b66b09bb65bd2be83e77170118eb492af6d2a4343.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "category": "empty-surfaces",
+   "scene": "web/empty-surfaces/16",
+   "sha256": "d208849025b6f5c7b76bc690ab513f2ca6ea04f6dd6276578d8932859311d0fd",
+   "file": "images/d208849025b6f5c7b76bc690ab513f2ca6ea04f6dd6276578d8932859311d0fd.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "category": "kitchen-objects",
+   "scene": "web/kitchen-objects/18",
+   "sha256": "d2f1cbc0ffc28e6e9e04be9fb1b44d8f069df309e20322dc780edb45bfdd2c7b",
+   "file": "images/d2f1cbc0ffc28e6e9e04be9fb1b44d8f069df309e20322dc780edb45bfdd2c7b.jpg",
+   "licence": "CC0"
+  },
+  {
+   "category": "empty-surfaces",
+   "scene": "web/empty-surfaces/02",
+   "sha256": "d35f6924665418fd06479c036aaf536643b1f703ac231cced9e875a3bec795f1",
+   "file": "images/d35f6924665418fd06479c036aaf536643b1f703ac231cced9e875a3bec795f1.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "empty-surfaces",
+   "scene": "web/empty-surfaces/13",
+   "sha256": "d4ac32c9769e272cdd86a375b3ac1b681dc6412c5ee2fbee7cc6404fd43f578a",
+   "file": "images/d4ac32c9769e272cdd86a375b3ac1b681dc6412c5ee2fbee7cc6404fd43f578a.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "packaged-food",
+   "scene": "web/packaged-food/03",
+   "sha256": "d58dcc0c77af4f7170a019bc3cc86c9b64cd8b5fc09be76626cb853bbcf9c9c2",
+   "file": "images/d58dcc0c77af4f7170a019bc3cc86c9b64cd8b5fc09be76626cb853bbcf9c9c2.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "empty-surfaces",
+   "scene": "web/empty-surfaces/12",
+   "sha256": "d5a841205d6735e253d04780b42e14e0f2aba5552e555681f3b94a8d1b790a2d",
+   "file": "images/d5a841205d6735e253d04780b42e14e0f2aba5552e555681f3b94a8d1b790a2d.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "prepared-food",
+   "scene": "web/prepared-food/15",
+   "sha256": "d6a27324e316bf8728986c8c4c3b06844e582ce5ba4baf7611bad4f10dc6ac95",
+   "file": "images/d6a27324e316bf8728986c8c4c3b06844e582ce5ba4baf7611bad4f10dc6ac95.jpg",
+   "licence": "CC0"
+  },
+  {
+   "category": "unusable-photos",
+   "scene": "web/unusable-photos/04",
+   "sha256": "d9a1e04e7eba9f060e85cf154dfb437b8a66a87725df51c984630818561d1c09",
+   "file": "images/d9a1e04e7eba9f060e85cf154dfb437b8a66a87725df51c984630818561d1c09.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "other-produce",
+   "scene": "web/other-produce/09",
+   "sha256": "dce9d09e38f5e54fe529c327adf33536d9e021b6ae267dae50b9269ea3cbcad1",
+   "file": "images/dce9d09e38f5e54fe529c327adf33536d9e021b6ae267dae50b9269ea3cbcad1.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "empty-surfaces",
+   "scene": "web/empty-surfaces/24",
+   "sha256": "decb722ca8bc5d2aea5ae1f1238b66febb3e8f0b512906b509ba4a1da6a4af37",
+   "file": "images/decb722ca8bc5d2aea5ae1f1238b66febb3e8f0b512906b509ba4a1da6a4af37.jpg",
+   "licence": "CC BY-SA 2.5"
+  },
+  {
+   "category": "mixed-ingredients",
+   "scene": "web/mixed-ingredients/20",
+   "sha256": "df0e7f4ebac5b5065007336ab7d4ef58edc80ab2ebb0699adc6424aabb9ec3bd",
+   "file": "images/df0e7f4ebac5b5065007336ab7d4ef58edc80ab2ebb0699adc6424aabb9ec3bd.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "category": "empty-surfaces",
+   "scene": "web/empty-surfaces/20",
+   "sha256": "e0accd45f87d44f1949451998b1778ddc62093fc9816f2c4a3766e38b1a2261c",
+   "file": "images/e0accd45f87d44f1949451998b1778ddc62093fc9816f2c4a3766e38b1a2261c.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "prepared-food",
+   "scene": "web/prepared-food/14",
+   "sha256": "e165f9c112dc0a6adbbca8a17b3c571f0f839b5a8426ac267b7c092a810d39b2",
+   "file": "images/e165f9c112dc0a6adbbca8a17b3c571f0f839b5a8426ac267b7c092a810d39b2.jpg",
+   "licence": "CC0"
+  },
+  {
+   "category": "kitchen-objects",
+   "scene": "web/kitchen-objects/16",
+   "sha256": "e3cbca4ce766149ce011937b27ff1b16a28873cb07be285b599a4c806d2fc371",
+   "file": "images/e3cbca4ce766149ce011937b27ff1b16a28873cb07be285b599a4c806d2fc371.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "other-objects",
+   "scene": "web/other-objects/23",
+   "sha256": "e4a5b949c66297112a147ea2f020a803a7e447239bd41123f7fa2a6ad6a3f598",
+   "file": "images/e4a5b949c66297112a147ea2f020a803a7e447239bd41123f7fa2a6ad6a3f598.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "other-objects",
+   "scene": "web/other-objects/05",
+   "sha256": "e6b0fc66e6f5b006092e8889327cbb8acadffecba89859ffaa6087a448fea0f3",
+   "file": "images/e6b0fc66e6f5b006092e8889327cbb8acadffecba89859ffaa6087a448fea0f3.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "unusable-photos",
+   "scene": "web/unusable-photos/02",
+   "sha256": "e77e69b603c225dcf1cfcccd16b49b9dbb3af332c5a188dfe8b6a06e4f5fbc5f",
+   "file": "images/e77e69b603c225dcf1cfcccd16b49b9dbb3af332c5a188dfe8b6a06e4f5fbc5f.jpg",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "category": "unusable-photos",
+   "scene": "web/unusable-photos/22",
+   "sha256": "ec22d92ce078bbbfd680eb9550fa5f4a7391f499aac5fd46a5ae29647856439a",
+   "file": "images/ec22d92ce078bbbfd680eb9550fa5f4a7391f499aac5fd46a5ae29647856439a.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "empty-surfaces",
+   "scene": "web/empty-surfaces/22",
+   "sha256": "ed0bc62b9094ac7192127f8c27c94daa45681d9fdfd49ff9e4c7381457202d27",
+   "file": "images/ed0bc62b9094ac7192127f8c27c94daa45681d9fdfd49ff9e4c7381457202d27.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "unusable-photos",
+   "scene": "web/unusable-photos/10",
+   "sha256": "ed8dcb9632bed39803e9ea2fc0f4b0d9bdfd0a152d0af1aad2858014486b00b2",
+   "file": "images/ed8dcb9632bed39803e9ea2fc0f4b0d9bdfd0a152d0af1aad2858014486b00b2.jpg",
+   "licence": "CC0"
+  },
+  {
+   "category": "unusable-photos",
+   "scene": "web/unusable-photos/09",
+   "sha256": "edf924cab544a45d69b1d2defa1514673c049761368192f1f15cac9dd5859255",
+   "file": "images/edf924cab544a45d69b1d2defa1514673c049761368192f1f15cac9dd5859255.jpg",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "category": "empty-surfaces",
+   "scene": "web/empty-surfaces/05",
+   "sha256": "ee4a91f9bda9d5d916a2a54d040b5408a82cc8497d93ecbf048e60e62d03a0ed",
+   "file": "images/ee4a91f9bda9d5d916a2a54d040b5408a82cc8497d93ecbf048e60e62d03a0ed.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "prepared-food",
+   "scene": "web/prepared-food/10",
+   "sha256": "f19c7ed179c8c4468ee208bbbff6737feee901531b64c04973e5e527ecba30a2",
+   "file": "images/f19c7ed179c8c4468ee208bbbff6737feee901531b64c04973e5e527ecba30a2.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "other-objects",
+   "scene": "web/other-objects/11",
+   "sha256": "f34801fc8949f290ff3b05330e263307c04af8723bba28931b7b74da2b478096",
+   "file": "images/f34801fc8949f290ff3b05330e263307c04af8723bba28931b7b74da2b478096.jpg",
+   "licence": "CC BY-SA 3.0"
+  },
+  {
+   "category": "mixed-ingredients",
+   "scene": "web/mixed-ingredients/15",
+   "sha256": "f3fe747b38ef7f83811f219a4351306610659afe9420747ff92f3f8dea9351f3",
+   "file": "images/f3fe747b38ef7f83811f219a4351306610659afe9420747ff92f3f8dea9351f3.jpg",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "category": "other-objects",
+   "scene": "web/other-objects/14",
+   "sha256": "f5b339944e46e365adc6a526a2c00a3617c52b9ec7705a38cff8e8ee913993f8",
+   "file": "images/f5b339944e46e365adc6a526a2c00a3617c52b9ec7705a38cff8e8ee913993f8.jpg",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "category": "mixed-ingredients",
+   "scene": "web/mixed-ingredients/08",
+   "sha256": "f5c9ed0dd9fb7dad970fbc14f73c5b856c7d814d55f49551ebc7a64c4c681759",
+   "file": "images/f5c9ed0dd9fb7dad970fbc14f73c5b856c7d814d55f49551ebc7a64c4c681759.jpg",
+   "licence": "CC0"
+  },
+  {
+   "category": "mixed-ingredients",
+   "scene": "web/mixed-ingredients/06",
+   "sha256": "f626e48906529e8c26685d96735abe5fe7bd652f895649bb79ae5c9efae674a7",
+   "file": "images/f626e48906529e8c26685d96735abe5fe7bd652f895649bb79ae5c9efae674a7.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "other-produce",
+   "scene": "web/other-produce/21",
+   "sha256": "f9dbb01426d8acf92290f516a061744b7a0b76304c39d78b8b0a36acd3c91304",
+   "file": "images/f9dbb01426d8acf92290f516a061744b7a0b76304c39d78b8b0a36acd3c91304.jpg",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "category": "prepared-food",
+   "scene": "web/prepared-food/12",
+   "sha256": "fca318b0e64f26faaed76af4b8e3f52d450c3336103bcfb274bf0e5ffd60fe9e",
+   "file": "images/fca318b0e64f26faaed76af4b8e3f52d450c3336103bcfb274bf0e5ffd60fe9e.jpg",
+   "licence": "CC BY-SA 2.5"
+  },
+  {
+   "category": "kitchen-objects",
+   "scene": "web/kitchen-objects/06",
+   "sha256": "fda7e5fee9e9a607a8a1636848c0443a8ba8b982546d60a70741c01f5a3e6e83",
+   "file": "images/fda7e5fee9e9a607a8a1636848c0443a8ba8b982546d60a70741c01f5a3e6e83.jpg",
+   "licence": "CC BY-SA 2.0"
+  },
+  {
+   "category": "kitchen-objects",
+   "scene": "web/kitchen-objects/20",
+   "sha256": "ffdb92b58fc74fde4afb4422cd7a757d17112515096891008855e11214a209ea",
+   "file": "images/ffdb92b58fc74fde4afb4422cd7a757d17112515096891008855e11214a209ea.jpg",
+   "licence": "CC BY-SA 4.0"
+  }
+ ]
+}

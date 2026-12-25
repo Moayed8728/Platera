@@ -64,7 +64,7 @@ These requirements are recorded in ADR 0004 decision 7 (branch `feature/administ
 | Recommendation history, feedback, learned preferences | Collected only after consent; the user can view, reset and delete them; a reset removes learned state, not just hides it | Reset, then the same request gives the cold-start result; deletion removes the rows |
 | Pantry and meal plans | Minimal fields (item, quantity, unit, expiry); no free-text notes sent to Python unless needed | Snapshot contains only declared fields |
 | Logs and evaluation artifacts | No credentials, tokens, raw images, emails or free-text requests; IDs or redacted cases only | The sign-in throttle already logs no email addresses (ADM-003 handover) |
-| Datasets | Synthetic or team-original only; no personal data; image rights recorded per image | `evaluation_data.py check` and `image_data.py check` |
+| Datasets | Synthetic, team-original or openly licensed; no personal data; image rights recorded per image | `evaluation_data.py check` and `image_data.py check` |
 
 ## Coordination
 

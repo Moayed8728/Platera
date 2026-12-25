@@ -56,4 +56,4 @@ A second version adds a check trained on generated images. It accepted 6 of the 
 
 **What can be concluded.** A small CNN can separate these six vegetables within this dataset. The results do not show that it would work with photos from a customer's phone, and they say nothing about quantity, freshness, expiry or food safety.
 
-**Next step.** The second version should be checked on the onion and chilli photos. A new set of unknown photos from a different source should then be collected. The model, threshold and method would be fixed in advance, and the held-out test scored once.
+**Next step.** The second version should be checked on the onion and chilli photos. A new set of 200 unknown photos is ready but has not been scored. They are web photos from Wikimedia Commons, not pictures from customers' phones, so they may be clearer and better framed than real ones. The model, threshold and method would be fixed in advance, and the held-out test scored once.

@@ -1,6 +1,17 @@
 # Taking the unknown-image photos
 
-Task [EVAL-002 #40](https://github.com/Moayed8728/Platera/issues/40). **No photo has been collected yet.** These photos test whether the ingredient CNN says "unknown" when a photo does not show one of its six vegetables: brinjal, carrot, garlic, ginger, potato and tomato.
+Task [EVAL-002 #40](https://github.com/Moayed8728/Platera/issues/40). These photos test whether the ingredient CNN says "unknown" when a photo does not show one of its six vegetables: brinjal, carrot, garlic, ginger, potato and tomato.
+
+## Status: web photos, frozen on 26 December 2026
+
+**The current set was not taken by the team.** It has 200 openly licensed photos from Wikimedia Commons, one per scene and 25 per category. Omar Elnamla asked Moayed whether the photos could come from the web, and reports that Moayed agreed in a team meeting and in a chat message on 26 December. Moayed confirms this by accepting the protocol checksum. The rules below still apply to any photo the team takes.
+
+- **Record:** [ood-v1.json](ood-v1.json), SHA-256 `8d1b6f576ec7fbbfca65a2994ad049f1e2bf9e984217878ac63c91cec1f7f21d`. It holds hashes, categories and licences.
+- **Sources:** the title, author, licence and link of each photo are in a CSV that Omar Elnamla keeps with the photos. The record holds its checksum. Links would let Moayed see the photos early, so **publish the CSV once the test has been scored**. The licences require attribution wherever a photo is shown.
+- **Licences:** 123 of the 200 photos are CC BY-SA, which the [data contract](../DATA_CONTRACTS.md) did not list. The photos are used for testing only and are not published.
+- **Replaced before freezing:** 10 photos. Four in `other-produce` showed vegetables the model knows (carrot, potato, tomato and Thai eggplant), so a correct answer would have counted as an error. The other six showed people, screens, an identity document, or raw onion outside `mixed-ingredients`. No model was run on any photo.
+- **Known deviation:** about half of the `mixed-ingredients` photos include onion or chilli next to other food. The rule below leaves these out. **Moayed to accept this or ask for replacements.**
+- **Checking:** the photos were screened with AI assistance (Claude Code) from reduced copies. Omar Elnamla still has to look through all 200.
 
 ## Who
 
@@ -23,7 +34,7 @@ Omar Elnamla, Omar Qaid and Garrah Thabit take the photos, about 67 scenes each.
 
 Leave out onion and chilli: they were used to choose the model's threshold.
 
-## Rules
+## Rules for photos the team takes
 
 - Take every photo yourself for this project. Do not download photos or generate them with AI.
 - No people, faces, documents, screens, number plates or addresses.

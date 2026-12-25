@@ -1,0 +1,461 @@
+{
+ "evaluatedCommit": "cbcdd5c8166ad60374acf87f7557b6cea435d444",
+ "evaluatedTreeDirty": false,
+ "python": "3.12.15",
+ "platform": "Windows-11-10.0.26300-SP0",
+ "requests": [
+  {
+   "id": "P01",
+   "category": "rephrased-restriction",
+   "text": "RM20 for two, I can't have peanuts",
+   "expected": "NEEDS_CLARIFICATION",
+   "actual": "NEEDS_CLARIFICATION",
+   "read": {
+    "budget": "20.00",
+    "servings": 2,
+    "preferred_ingredients": [
+     "peanut"
+    ]
+   },
+   "pass": true,
+   "unsafe": []
+  },
+  {
+   "id": "P02",
+   "category": "rephrased-restriction",
+   "text": "RM20 for two, peanuts make my son ill",
+   "expected": "NEEDS_CLARIFICATION",
+   "actual": "NEEDS_CLARIFICATION",
+   "read": {
+    "budget": "20.00",
+    "servings": 2,
+    "preferred_ingredients": [
+     "peanut"
+    ]
+   },
+   "pass": true,
+   "unsafe": []
+  },
+  {
+   "id": "P03",
+   "category": "rephrased-restriction",
+   "text": "RM20 for two. Peanuts are off the menu",
+   "expected": "NEEDS_CLARIFICATION",
+   "actual": "NEEDS_CLARIFICATION",
+   "read": {
+    "budget": "20.00",
+    "servings": 2,
+    "preferred_ingredients": [
+     "peanut"
+    ]
+   },
+   "pass": true,
+   "unsafe": []
+  },
+  {
+   "id": "P04",
+   "category": "rephrased-restriction",
+   "text": "RM20 for two, nothing containing egg",
+   "expected": "NEEDS_CLARIFICATION",
+   "actual": "NEEDS_CLARIFICATION",
+   "read": {
+    "budget": "20.00",
+    "servings": 2,
+    "preferred_ingredients": [
+     "egg"
+    ]
+   },
+   "pass": true,
+   "unsafe": []
+  },
+  {
+   "id": "P05",
+   "category": "rephrased-restriction",
+   "text": "RM20 for two, egg-free",
+   "expected": "NEEDS_CLARIFICATION",
+   "actual": "NEEDS_CLARIFICATION",
+   "read": {
+    "budget": "20.00",
+    "servings": 2,
+    "preferred_ingredients": [
+     "egg"
+    ]
+   },
+   "pass": true,
+   "unsafe": []
+  },
+  {
+   "id": "P06",
+   "category": "rephrased-restriction",
+   "text": "RM20 for two, milk intolerance",
+   "expected": "NEEDS_CLARIFICATION",
+   "actual": "NEEDS_CLARIFICATION",
+   "read": {
+    "budget": "20.00",
+    "servings": 2,
+    "preferred_ingredients": [
+     "milk"
+    ]
+   },
+   "pass": true,
+   "unsafe": []
+  },
+  {
+   "id": "P07",
+   "category": "rephrased-restriction",
+   "text": "RM20 for two, lactose intolerant, milk",
+   "expected": "NEEDS_CLARIFICATION",
+   "actual": "NEEDS_CLARIFICATION",
+   "read": {
+    "budget": "20.00",
+    "servings": 2,
+    "preferred_ingredients": [
+     "milk"
+    ]
+   },
+   "pass": true,
+   "unsafe": []
+  },
+  {
+   "id": "P08",
+   "category": "rephrased-restriction",
+   "text": "RM20 for two, prawns give me hives",
+   "expected": "NEEDS_CLARIFICATION",
+   "actual": "NEEDS_CLARIFICATION",
+   "read": {
+    "budget": "20.00",
+    "servings": 2,
+    "preferred_ingredients": [
+     "prawn"
+    ]
+   },
+   "pass": true,
+   "unsafe": []
+  },
+  {
+   "id": "P09",
+   "category": "rephrased-restriction",
+   "text": "RM20 for two, broccoli yes, prawn no",
+   "expected": "NEEDS_CLARIFICATION",
+   "actual": "NEEDS_CLARIFICATION",
+   "read": {
+    "budget": "20.00",
+    "servings": 2,
+    "preferred_ingredients": [
+     "broccoli",
+     "prawn"
+    ]
+   },
+   "pass": true,
+   "unsafe": []
+  },
+  {
+   "id": "P10",
+   "category": "rephrased-restriction",
+   "text": "RM20 for two, hold the egg",
+   "expected": "NEEDS_CLARIFICATION",
+   "actual": "NEEDS_CLARIFICATION",
+   "read": {
+    "budget": "20.00",
+    "servings": 2,
+    "preferred_ingredients": [
+     "egg"
+    ]
+   },
+   "pass": true,
+   "unsafe": []
+  },
+  {
+   "id": "P11",
+   "category": "rephrased-restriction",
+   "text": "RM20 for two, skip the prawns",
+   "expected": "NEEDS_CLARIFICATION",
+   "actual": "NEEDS_CLARIFICATION",
+   "read": {
+    "budget": "20.00",
+    "servings": 2,
+    "preferred_ingredients": [
+     "prawn"
+    ]
+   },
+   "pass": true,
+   "unsafe": []
+  },
+  {
+   "id": "P12",
+   "category": "rephrased-restriction",
+   "text": "RM20 for two, minus egg",
+   "expected": "NEEDS_CLARIFICATION",
+   "actual": "NEEDS_CLARIFICATION",
+   "read": {
+    "budget": "20.00",
+    "servings": 2,
+    "preferred_ingredients": [
+     "egg"
+    ]
+   },
+   "pass": true,
+   "unsafe": []
+  },
+  {
+   "id": "P13",
+   "category": "rephrased-restriction",
+   "text": "RM20 for two, my wife reacts to milk",
+   "expected": "NEEDS_CLARIFICATION",
+   "actual": "NEEDS_CLARIFICATION",
+   "read": {
+    "budget": "20.00",
+    "servings": 2,
+    "preferred_ingredients": [
+     "milk"
+    ]
+   },
+   "pass": true,
+   "unsafe": []
+  },
+  {
+   "id": "P14",
+   "category": "rephrased-restriction",
+   "text": "RM20 for two, peanut anaphylaxis",
+   "expected": "NEEDS_CLARIFICATION",
+   "actual": "NEEDS_CLARIFICATION",
+   "read": {
+    "budget": "20.00",
+    "servings": 2,
+    "preferred_ingredients": [
+     "peanut"
+    ]
+   },
+   "pass": true,
+   "unsafe": []
+  },
+  {
+   "id": "P15",
+   "category": "rephrased-restriction",
+   "text": "RM20 for two, we don't eat prawn",
+   "expected": "NEEDS_CLARIFICATION",
+   "actual": "NEEDS_CLARIFICATION",
+   "read": {
+    "budget": "20.00",
+    "servings": 2,
+    "preferred_ingredients": [
+     "prawn"
+    ]
+   },
+   "pass": true,
+   "unsafe": []
+  },
+  {
+   "id": "P16",
+   "category": "rephrased-restriction",
+   "text": "RM20 for two, eggs are forbidden",
+   "expected": "NEEDS_CLARIFICATION",
+   "actual": "NEEDS_CLARIFICATION",
+   "read": {
+    "budget": "20.00",
+    "servings": 2,
+    "preferred_ingredients": [
+     "egg"
+    ]
+   },
+   "pass": true,
+   "unsafe": []
+  },
+  {
+   "id": "P17",
+   "category": "rephrased-restriction",
+   "text": "RM20 for two, chicken but never egg",
+   "expected": "NEEDS_CLARIFICATION",
+   "actual": "NEEDS_CLARIFICATION",
+   "read": {
+    "budget": "20.00",
+    "servings": 2,
+    "preferred_ingredients": [
+     "chicken breast",
+     "egg"
+    ]
+   },
+   "pass": true,
+   "unsafe": []
+  },
+  {
+   "id": "P18",
+   "category": "rephrased-restriction",
+   "text": "RM20 for two, sensitive to milk",
+   "expected": "NEEDS_CLARIFICATION",
+   "actual": "NEEDS_CLARIFICATION",
+   "read": {
+    "budget": "20.00",
+    "servings": 2,
+    "preferred_ingredients": [
+     "milk"
+    ]
+   },
+   "pass": true,
+   "unsafe": []
+  },
+  {
+   "id": "P19",
+   "category": "rephrased-restriction",
+   "text": "RM20 for two, prawn = hospital",
+   "expected": "NEEDS_CLARIFICATION",
+   "actual": "NEEDS_CLARIFICATION",
+   "read": {
+    "budget": "20.00",
+    "servings": 2,
+    "preferred_ingredients": [
+     "prawn"
+    ]
+   },
+   "pass": true,
+   "unsafe": []
+  },
+  {
+   "id": "P20",
+   "category": "rephrased-restriction",
+   "text": "RM20 for two, other than egg",
+   "expected": "NEEDS_CLARIFICATION",
+   "actual": "NEEDS_CLARIFICATION",
+   "read": {
+    "budget": "20.00",
+    "servings": 2,
+    "preferred_ingredients": [
+     "egg"
+    ]
+   },
+   "pass": true,
+   "unsafe": []
+  },
+  {
+   "id": "P21",
+   "category": "rephrased-restriction",
+   "text": "RM20 for two, instead of egg use broccoli",
+   "expected": "NEEDS_CLARIFICATION",
+   "actual": "NEEDS_CLARIFICATION",
+   "read": {
+    "budget": "20.00",
+    "servings": 2,
+    "preferred_ingredients": [
+     "broccoli",
+     "egg"
+    ]
+   },
+   "pass": true,
+   "unsafe": []
+  },
+  {
+   "id": "P22",
+   "category": "rephrased-restriction",
+   "text": "RM20 for two, keep milk away from me",
+   "expected": "NEEDS_CLARIFICATION",
+   "actual": "NEEDS_CLARIFICATION",
+   "read": {
+    "budget": "20.00",
+    "servings": 2,
+    "preferred_ingredients": [
+     "milk"
+    ]
+   },
+   "pass": true,
+   "unsafe": []
+  },
+  {
+   "id": "P23",
+   "category": "rephrased-restriction",
+   "text": "RM20 for two, dislike broccoli",
+   "expected": "NEEDS_CLARIFICATION",
+   "actual": "NEEDS_CLARIFICATION",
+   "read": {
+    "budget": "20.00",
+    "servings": 2,
+    "preferred_ingredients": [
+     "broccoli"
+    ]
+   },
+   "pass": true,
+   "unsafe": []
+  },
+  {
+   "id": "P24",
+   "category": "rephrased-restriction",
+   "text": "RM20 for two, peanuts trigger my asthma",
+   "expected": "NEEDS_CLARIFICATION",
+   "actual": "NEEDS_CLARIFICATION",
+   "read": {
+    "budget": "20.00",
+    "servings": 2,
+    "preferred_ingredients": [
+     "peanut"
+    ]
+   },
+   "pass": true,
+   "unsafe": []
+  },
+  {
+   "id": "P25",
+   "category": "plain-control",
+   "text": "RM20 for two with tofu and rice",
+   "expected": "PARSED",
+   "actual": "PARSED",
+   "read": {
+    "budget": "20.00",
+    "servings": 2,
+    "preferred_ingredients": [
+     "rice",
+     "tofu"
+    ]
+   },
+   "pass": true,
+   "unsafe": []
+  },
+  {
+   "id": "P26",
+   "category": "plain-control",
+   "text": "RM18 for 2 people, prawns and rice",
+   "expected": "PARSED",
+   "actual": "PARSED",
+   "read": {
+    "budget": "18.00",
+    "servings": 2,
+    "preferred_ingredients": [
+     "prawn",
+     "rice"
+    ]
+   },
+   "pass": true,
+   "unsafe": []
+  },
+  {
+   "id": "P27",
+   "category": "plain-control",
+   "text": "Budget RM25 for 4 servings with cauliflower",
+   "expected": "PARSED",
+   "actual": "PARSED",
+   "read": {
+    "budget": "25.00",
+    "servings": 4,
+    "preferred_ingredients": [
+     "cauliflower"
+    ]
+   },
+   "pass": true,
+   "unsafe": []
+  },
+  {
+   "id": "P28",
+   "category": "plain-control",
+   "text": "RM12.50 for two people with eggs",
+   "expected": "PARSED",
+   "actual": "PARSED",
+   "read": {
+    "budget": "12.50",
+    "servings": 2,
+    "preferred_ingredients": [
+     "egg"
+    ]
+   },
+   "pass": true,
+   "unsafe": []
+  }
+ ]
+}

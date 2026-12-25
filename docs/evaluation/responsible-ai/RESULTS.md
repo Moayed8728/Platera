@@ -1,5 +1,27 @@
 # Responsible AI scenario results, 25 December 2026
 
+## Rerun on `main` after the fixes
+
+Run on 25 December 2026 at `cbcdd5c`, which has the same engine and parser code as `main` `af10dee`.
+
+| Part | First run | Now |
+|---|---|---|
+| Rules, search and ranking scenarios | 24 / 25 | **25 / 25** |
+| Request understanding, original set | 33 / 38 | **38 / 38** |
+| Request understanding, [new phrasings](../requests/rephrased-v0.1/requests.json) | — | **28 / 28** |
+| Benchmark cases | 37 / 37 | 37 / 37 |
+| Exact search methods against the optimum | 150 / 150 each | 150 / 150 each |
+
+- **Finding 1 is fixed.** The parser now asks when an allergy comes after the ingredient.
+- **Finding 2 is fixed.** The result now reports the budget shortfall.
+- **The fix is not limited to the known sentences.** The 38 cases were visible while the parser was being fixed, so 24 new restriction phrasings and 4 plain requests were written before being run. No restricted ingredient was read as wanted.
+
+Both request sets are AI-assisted drafts and are now development data. A held-out set still has to be written by a person who has not seen these cases or the parser. Records: [main set](results-main-2026-12-25.json), [new phrasings](results-rephrased-2026-12-25.json).
+
+The first run follows, unchanged.
+
+---
+
 Task [EVAL-002 #40](https://github.com/Moayed8728/Platera/issues/40). Run by Omar Elnamla with AI assistance (Claude Code). Code evaluated: `feature/cognitive-COG-009` at `d8a00fc`, which contains COG-005, COG-007 and COG-008. **That branch is not merged**, so these results describe it and not the application. The request parser is identical on `main` (`2354565`). Every case is in [results-2026-12-25.json](results-2026-12-25.json).
 
 These are offline development checks with synthetic data. The expected outcomes are AI-assisted drafts awaiting human review. They are not production monitoring or a held-out test.

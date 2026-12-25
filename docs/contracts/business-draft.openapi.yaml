@@ -458,6 +458,25 @@ paths:
         '404': {$ref: '#/components/responses/Problem'}
         '400': {$ref: '#/components/responses/Problem'}
         '409': {$ref: '#/components/responses/Problem'}
+  /api/v1/merchant/ingredients:
+    get:
+      operationId: listMerchantIngredientOptions
+      x-required-role: approved merchant
+      x-implementation-status: proposed-contract-pending-owner-review
+      description: Lists canonical Java ingredient IDs and names, ordered by canonical name then ID. The list is shared across approved merchants and carries no product or safety data.
+      security: [{Bearer: []}]
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: An empty items list is valid, including for a page beyond the last page.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/MerchantIngredientPage'}
+        '400': {$ref: '#/components/responses/Problem'}
+        '401': {$ref: '#/components/responses/Problem'}
+        '403': {$ref: '#/components/responses/Problem'}
   /api/v1/merchant/products:
     get:
       operationId: listOwnedProducts
@@ -600,7 +619,7 @@ paths:
     post:
       operationId: createCheckoutIntent
       x-required-role: customer
-      x-implementation-status: accepted-contract-pending-provider
+      x-implementation-status: implemented-mkt-002
       security: [{Bearer: []}]
       description: Creates an intent bound to the authenticated customer and current nonempty cart revision. The intent expires after 24 hours and reserves no stock or pickup capacity.
       responses:
@@ -616,7 +635,7 @@ paths:
     post:
       operationId: checkout
       x-required-role: customer
-      x-implementation-status: accepted-contract-pending-provider
+      x-implementation-status: implemented-mkt-002
       description: Commits one order and its stock and pickup reservation atomically. During receipt retention an identical replay returns the existing order in its current state. A changed payload under the same scoped key or consumed intent conflicts.
       security: [{Bearer: []}]
       parameters:
@@ -1720,6 +1739,22 @@ components:
         listed: {type: boolean, description: True when any listing uses the product, which locks its identity fields.}
         dietaryEvidence: {$ref: '#/components/schemas/SafetyEvidence'}
         allergenEvidence: {$ref: '#/components/schemas/SafetyEvidence'}
+    MerchantIngredientOption:
+      type: object
+      additionalProperties: false
+      required: [id, name]
+      properties:
+        id: {$ref: '#/components/schemas/Id'}
+        name: {type: string, minLength: 1}
+    MerchantIngredientPage:
+      type: object
+      additionalProperties: false
+      required: [items, page, size, total]
+      properties:
+        items: {type: array, maxItems: 100, items: {$ref: '#/components/schemas/MerchantIngredientOption'}}
+        page: {type: integer, minimum: 0}
+        size: {type: integer, minimum: 1, maximum: 100}
+        total: {type: integer, minimum: 0}
     MerchantProductPage:
       type: object
       required: [items, page, size, total]

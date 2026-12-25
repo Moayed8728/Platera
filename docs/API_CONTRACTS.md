@@ -4,7 +4,7 @@
 |---|---|
 | [Public health](contracts/public.openapi.yaml) | Implemented |
 | [Cognitive health and snapshot validation](contracts/cognitive.openapi.yaml) | Implemented and merged via PR #10 |
-| [Public business](contracts/business-draft.openapi.yaml) | Browse/auth/admin subset implemented, including the profile name and account status providers. Checkout contract accepted with its provider pending. Other operations remain draft |
+| [Public business](contracts/business-draft.openapi.yaml) | Browse/auth/admin subset implemented, including the profile name and account status providers. The checkout intent and transaction providers are implemented in MKT-002. Other operations remain draft |
 | [Internal reasoning](contracts/reasoning-draft.openapi.yaml) | Proposed for module review |
 | [Persistent pantry](contracts/pantry-draft.openapi.yaml) | Phase 2 pantry baseline accepted via owner-reported team review; schema/fixtures tested; retention/persistence activation decisions in CORE-005 #47; no runtime endpoint |
 
@@ -79,3 +79,9 @@ CORE-005 accepted checkout semantics and provider ownership are defined in [Comm
 [Ingredient recognition OpenAPI](contracts/recognition.openapi.yaml) specifies accepted D11–D13 public/private byte bounds and confirmation DTOs. Runtime activation belongs to Phase 4.
 
 D15–D17 use opt-in `contractVersion: 2` in the business recommendation operation and the [private reasoning contract](contracts/reasoning-draft.openapi.yaml). Legacy text-only requests keep the legacy outcome shape. V2 carries snapshot versions, reviewed facts, hard/soft evidence and bounded outcomes. A non-recommended outcome carries no purchasable basket. Java independently validates and hands an explicitly confirmed basket to Marketplace when the later provider is activated.
+
+## Merchant canonical ingredient picker
+
+Use the Java ingredient registry (`ingredient.id` and `ingredient.canonical_name`) as the picker source. The proposed approved-Merchant read at `GET /api/v1/merchant/ingredients` projects UUID and name only. Existing product writes and ownership checks still apply. See the [source and handover](handovers/CORE-005-INGREDIENT-PICKER.md) for the provider and consumer review gates.
+
+The [planning and adaptation draft](contracts/planning-adaptation-draft.openapi.yaml) supplies the CORE-005 D22–D23 meal-plan, confirmation, repair, alternatives, feedback, consent/reset and private snapshot contracts for affected-owner review. Retention, replay, provider validation and rollout details are in the [handover](handovers/CORE-005-PLANNING-ADAPTATION.md).

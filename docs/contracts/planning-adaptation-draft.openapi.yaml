@@ -1,0 +1,397 @@
+openapi: 3.1.0
+info:
+  title: PLATERA proposed planning and adaptation API
+  version: 0.1.0-draft
+  description: CORE-005 D22–D23 proposal. Java owns public identity and persistence. Python receives a transient workflow snapshot.
+x-platera-status: proposed-pending-affected-owner-review
+security: [{Bearer: []}]
+paths:
+  /api/v1/meal-plans:
+    post:
+      operationId: createMealPlanDraft
+      requestBody: {$ref: '#/components/requestBodies/NewPlan'}
+      responses:
+        '200': {$ref: '#/components/responses/PlanResult'}
+        '400': {$ref: '#/components/responses/Problem'}
+        '401': {$ref: '#/components/responses/Problem'}
+        '403': {$ref: '#/components/responses/Problem'}
+        '409': {$ref: '#/components/responses/Problem'}
+        '503': {$ref: '#/components/responses/Problem'}
+  /api/v1/meal-plans/{planId}:
+    parameters: [{$ref: '#/components/parameters/PlanId'}]
+    get:
+      operationId: getOwnMealPlan
+      responses:
+        '200': {$ref: '#/components/responses/PlanResult'}
+        '401': {$ref: '#/components/responses/Problem'}
+        '403': {$ref: '#/components/responses/Problem'}
+        '404': {$ref: '#/components/responses/Problem'}
+  /api/v1/meal-plans/{planId}/revalidate:
+    parameters: [{$ref: '#/components/parameters/PlanId'}]
+    post:
+      operationId: revalidateOwnMealPlan
+      requestBody: {$ref: '#/components/requestBodies/PlanReference'}
+      responses: &planResponses
+        '200': {$ref: '#/components/responses/PlanResult'}
+        '400': {$ref: '#/components/responses/Problem'}
+        '401': {$ref: '#/components/responses/Problem'}
+        '403': {$ref: '#/components/responses/Problem'}
+        '404': {$ref: '#/components/responses/Problem'}
+        '409': {$ref: '#/components/responses/Problem'}
+        '503': {$ref: '#/components/responses/Problem'}
+  /api/v1/meal-plans/{planId}/repair:
+    parameters: [{$ref: '#/components/parameters/PlanId'}]
+    post:
+      operationId: proposeMealPlanRepair
+      requestBody: {$ref: '#/components/requestBodies/PlanReference'}
+      responses: *planResponses
+  /api/v1/meal-plans/{planId}/alternatives:
+    parameters: [{$ref: '#/components/parameters/PlanId'}]
+    post:
+      operationId: proposeMealPlanAlternatives
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/AlternativeRequest'}
+      responses: *planResponses
+  /api/v1/meal-plans/{planId}/confirm:
+    parameters: [{$ref: '#/components/parameters/PlanId'}]
+    post:
+      operationId: confirmOwnMealPlanDraft
+      parameters: [{$ref: './business-draft.openapi.yaml#/components/parameters/IdempotencyKey'}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ConfirmDraft'}
+      responses: *planResponses
+  /api/v1/recommendations/{recommendationId}/feedback:
+    parameters:
+      - name: recommendationId
+        in: path
+        required: true
+        schema: {$ref: '#/components/schemas/Id'}
+    post:
+      operationId: submitOwnRecommendationFeedback
+      parameters: [{$ref: './business-draft.openapi.yaml#/components/parameters/IdempotencyKey'}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Feedback'}
+      responses:
+        '204': {description: Recorded feedback or successful replay. No response body.}
+        '400': {$ref: '#/components/responses/Problem'}
+        '401': {$ref: '#/components/responses/Problem'}
+        '403': {$ref: '#/components/responses/Problem'}
+        '404': {$ref: '#/components/responses/Problem'}
+        '409': {$ref: '#/components/responses/Problem'}
+        '503': {$ref: '#/components/responses/Problem'}
+  /api/v1/cognitive-preferences:
+    get:
+      operationId: getOwnCognitivePreferences
+      responses: &preferenceResponses
+        '200': {$ref: '#/components/responses/Preferences'}
+        '401': {$ref: '#/components/responses/Problem'}
+        '403': {$ref: '#/components/responses/Problem'}
+        '503': {$ref: '#/components/responses/Problem'}
+    patch:
+      operationId: setOwnAdaptationConsent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ConsentChange'}
+      responses:
+        <<: *preferenceResponses
+        '400': {$ref: '#/components/responses/Problem'}
+        '409': {$ref: '#/components/responses/Problem'}
+    delete:
+      operationId: resetOwnLearnedPreferences
+      parameters:
+        - name: expectedVersion
+          in: query
+          required: true
+          schema: {$ref: '#/components/schemas/Version'}
+      responses:
+        <<: *preferenceResponses
+        '400': {$ref: '#/components/responses/Problem'}
+        '409': {$ref: '#/components/responses/Problem'}
+  /internal/v1/meal-plan-workflow:
+    post:
+      operationId: proposeMealPlanFromJavaSnapshot
+      security: [{ServiceToken: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/WorkflowSnapshot'}
+      responses:
+        '200':
+          description: Non-authoritative proposal. Java assigns its own plan ID and version.
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/PlanResult'
+                  - properties: {plan: {type: 'null'}}
+        '401': {$ref: '#/components/responses/Problem'}
+        '422': {$ref: '#/components/responses/Problem'}
+        '503': {$ref: '#/components/responses/Problem'}
+components:
+  securitySchemes:
+    Bearer: {type: http, scheme: bearer, bearerFormat: JWT}
+    ServiceToken: {type: apiKey, in: header, name: X-Service-Token}
+  parameters:
+    PlanId:
+      name: planId
+      in: path
+      required: true
+      schema: {$ref: '#/components/schemas/Id'}
+  requestBodies:
+    NewPlan:
+      required: true
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/NewPlan'}
+    PlanReference:
+      required: true
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/PlanReference'}
+  responses:
+    Problem: {$ref: './business-draft.openapi.yaml#/components/responses/Problem'}
+    PlanResult:
+      description: Java validates the structured result. Failed planning outcomes carry zero drafts.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/PlanResult'}
+    Preferences:
+      description: Own consent and state version.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Preferences'}
+  schemas:
+    Id: {$ref: './business-draft.openapi.yaml#/components/schemas/Id'}
+    Timestamp: {$ref: './business-draft.openapi.yaml#/components/schemas/Timestamp'}
+    Money: {$ref: './business-draft.openapi.yaml#/components/schemas/Money'}
+    Quantity:
+      type: string
+      pattern: '^(?:[1-9][0-9]{0,8}(?:\.[0-9]{1,3})?|0\.(?:[1-9][0-9]{0,2}|0[1-9][0-9]?|00[1-9]))$'
+    Unit: {$ref: './business-draft.openapi.yaml#/components/schemas/Unit'}
+    Version: {type: integer, minimum: 0, maximum: 2147483647}
+    Tags: {type: array, maxItems: 30, uniqueItems: true, items: {type: string, minLength: 1, maxLength: 80}}
+    NewPlan:
+      type: object
+      additionalProperties: false
+      required: [snapshotId, days, servings, budget, allergyStatement, allergies, dietaryRestrictions, pantry]
+      properties:
+        snapshotId: {$ref: '#/components/schemas/Id'}
+        days: {enum: [2, 3]}
+        servings: {type: integer, minimum: 1, maximum: 20}
+        budget: {$ref: '#/components/schemas/Money'}
+        allergyStatement: {enum: [USER_STATED_NONE, REPORTED]}
+        allergies: {$ref: '#/components/schemas/Tags'}
+        dietaryRestrictions: {$ref: '#/components/schemas/Tags'}
+        pantry:
+          type: array
+          maxItems: 100
+          uniqueItems: true
+          items:
+            type: object
+            additionalProperties: false
+            required: [entryId, version]
+            properties:
+              entryId: {$ref: '#/components/schemas/Id'}
+              version: {$ref: '#/components/schemas/Version'}
+      if: {properties: {allergyStatement: {const: REPORTED}}}
+      then: {properties: {allergies: {minItems: 1}}}
+      else: {properties: {allergies: {maxItems: 0}}}
+    PlanReference:
+      type: object
+      additionalProperties: false
+      required: [expectedVersion, snapshotId]
+      properties:
+        expectedVersion: {$ref: '#/components/schemas/Version'}
+        snapshotId: {$ref: '#/components/schemas/Id'}
+    ConfirmDraft:
+      type: object
+      additionalProperties: false
+      required: [expectedVersion, snapshotId, draftId, userConfirmed]
+      properties:
+        expectedVersion: {$ref: '#/components/schemas/Version'}
+        snapshotId: {$ref: '#/components/schemas/Id'}
+        draftId: {$ref: '#/components/schemas/Id'}
+        userConfirmed: {const: true}
+    AlternativeRequest:
+      type: object
+      additionalProperties: false
+      required: [expectedVersion, snapshotId, change]
+      properties:
+        expectedVersion: {$ref: '#/components/schemas/Version'}
+        snapshotId: {$ref: '#/components/schemas/Id'}
+        change:
+          type: object
+          additionalProperties: false
+          minProperties: 1
+          properties:
+            budget: {$ref: '#/components/schemas/Money'}
+            servings: {type: integer, minimum: 1, maximum: 20}
+            preferences: {$ref: '#/components/schemas/Tags'}
+    Allocation:
+      type: object
+      additionalProperties: false
+      required: [sourceKind, sourceId, ingredientId, quantity, unit]
+      properties:
+        sourceKind: {enum: [PANTRY, LISTING]}
+        sourceId: {$ref: '#/components/schemas/Id'}
+        ingredientId: {$ref: '#/components/schemas/Id'}
+        quantity: {$ref: '#/components/schemas/Quantity'}
+        unit: {$ref: '#/components/schemas/Unit'}
+    Draft:
+      type: object
+      additionalProperties: false
+      required: [draftId, budget, servings, basket, entries, leftovers]
+      properties:
+        draftId: {$ref: '#/components/schemas/Id'}
+        budget: {$ref: '#/components/schemas/Money'}
+        servings: {type: integer, minimum: 1, maximum: 20}
+        basket:
+          anyOf: [{$ref: './business-draft.openapi.yaml#/components/schemas/BasketCandidate'}, {type: 'null'}]
+        entries:
+          type: array
+          minItems: 2
+          maxItems: 12
+          items:
+            type: object
+            additionalProperties: false
+            required: [day, recipeId, allocations]
+            properties:
+              day: {type: integer, minimum: 1, maximum: 3}
+              recipeId: {$ref: '#/components/schemas/Id'}
+              allocations: {type: array, maxItems: 100, items: {$ref: '#/components/schemas/Allocation'}}
+        leftovers: {type: array, maxItems: 100, items: {$ref: '#/components/schemas/Allocation'}}
+    PlanResult:
+      type: object
+      additionalProperties: false
+      required: [snapshotId, outcome, plan, drafts, reasons]
+      properties:
+        snapshotId: {$ref: '#/components/schemas/Id'}
+        outcome: {enum: [DRAFT, CURRENT, CHANGED, INFEASIBLE, NEEDS_CLARIFICATION]}
+        plan:
+          anyOf:
+            - type: object
+              additionalProperties: false
+              required: [planId, version]
+              properties:
+                planId: {$ref: '#/components/schemas/Id'}
+                version: {$ref: '#/components/schemas/Version'}
+            - type: 'null'
+        drafts: {type: array, maxItems: 3, items: {$ref: '#/components/schemas/Draft'}}
+        evidence:
+          type: array
+          maxItems: 50
+          items:
+            type: object
+            additionalProperties: false
+            required: [ruleVersion, reason, subjectId]
+            properties:
+              ruleVersion: {type: string, minLength: 1, maxLength: 80}
+              reason: {$ref: '#/components/schemas/PlanResult/properties/reasons/items'}
+              subjectId: {$ref: '#/components/schemas/Id'}
+        previousDraftId: {$ref: '#/components/schemas/Id'}
+        reasons:
+          type: array
+          maxItems: 20
+          uniqueItems: true
+          items: {enum: [BUDGET, STOCK, EXPIRY, SAFETY, UNVERIFIED_FACT, INPUT_REQUIRED, PREFERENCE_CHANGED]}
+      allOf:
+        - if: {properties: {outcome: {enum: [INFEASIBLE, NEEDS_CLARIFICATION]}}}
+          then: {properties: {drafts: {maxItems: 0}, reasons: {minItems: 1}}}
+          else: {properties: {drafts: {minItems: 1}}}
+        - if: {properties: {outcome: {const: CHANGED}}}
+          then:
+            required: [previousDraftId, evidence]
+            properties: {reasons: {minItems: 1}, evidence: {minItems: 1}}
+    Feedback:
+      type: object
+      additionalProperties: false
+      required: [event, recommendationVersion]
+      properties:
+        event: {enum: [ACCEPT, REJECT, CORRECT]}
+        recommendationVersion: {$ref: '#/components/schemas/Version'}
+        correction:
+          type: object
+          additionalProperties: false
+          required: [ingredientId]
+          properties:
+            ingredientId: {$ref: '#/components/schemas/Id'}
+      if: {properties: {event: {const: CORRECT}}}
+      then: {required: [correction]}
+      else: {properties: {correction: false}}
+    ConsentChange:
+      type: object
+      additionalProperties: false
+      required: [expectedVersion, enabled]
+      properties:
+        expectedVersion: {$ref: '#/components/schemas/Version'}
+        enabled: {type: boolean}
+    Preferences:
+      type: object
+      additionalProperties: false
+      required: [enabled, version, hasLearnedState]
+      properties:
+        enabled: {type: boolean}
+        version: {$ref: '#/components/schemas/Version'}
+        hasLearnedState: {type: boolean}
+      if: {properties: {enabled: {const: false}}}
+      then: {properties: {hasLearnedState: {const: false}}}
+    WorkflowSnapshot:
+      type: object
+      additionalProperties: false
+      required: [snapshotId, referenceTime, operation, constraints, catalog, pantry]
+      properties:
+        snapshotId: {$ref: '#/components/schemas/Id'}
+        referenceTime: {$ref: '#/components/schemas/Timestamp'}
+        operation: {enum: [PLAN, REVALIDATE, REPAIR, ALTERNATIVES]}
+        constraints: {$ref: '#/components/schemas/NewPlan'}
+        catalog:
+          type: object
+          additionalProperties: false
+          required: [recipes, listings, safetyFacts]
+          properties:
+            recipes: {type: array, maxItems: 200, items: {$ref: './business-draft.openapi.yaml#/components/schemas/Recipe'}}
+            listings:
+              type: array
+              maxItems: 1000
+              items:
+                allOf:
+                  - $ref: './business-draft.openapi.yaml#/components/schemas/Listing'
+                  - type: object
+                    required: [ingredientId]
+                    properties:
+                      ingredientId: {anyOf: [{$ref: '#/components/schemas/Id'}, {type: 'null'}]}
+            safetyFacts: {type: array, maxItems: 1500, items: {$ref: './reasoning-draft.openapi.yaml#/components/schemas/ReviewedSafetyFact'}}
+        pantry: {type: array, maxItems: 100, items: {$ref: '#/components/schemas/PantrySource'}}
+        previousDraft: {$ref: '#/components/schemas/Draft'}
+        allowedChange: {$ref: '#/components/schemas/AlternativeRequest/properties/change'}
+        preferences: {$ref: '#/components/schemas/Tags'}
+      allOf:
+        - if: {properties: {operation: {const: PLAN}}}
+          then: {properties: {previousDraft: false}}
+          else: {required: [previousDraft]}
+        - if: {properties: {operation: {const: ALTERNATIVES}}}
+          then: {required: [allowedChange]}
+          else: {properties: {allowedChange: false}}
+    PantrySource:
+      type: object
+      additionalProperties: false
+      required: [entryId, version, ingredientId, quantity, unit, expiresAt]
+      properties:
+        entryId: {$ref: '#/components/schemas/Id'}
+        version: {$ref: '#/components/schemas/Version'}
+        ingredientId: {$ref: '#/components/schemas/Id'}
+        quantity: {$ref: '#/components/schemas/Quantity'}
+        unit: {$ref: '#/components/schemas/Unit'}
+        expiresAt: {anyOf: [{$ref: '#/components/schemas/Timestamp'}, {type: 'null'}]}

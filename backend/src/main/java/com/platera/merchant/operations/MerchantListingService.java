@@ -4,10 +4,13 @@ import com.platera.administration.auth.AuthenticatedUser;
 import com.platera.merchant.MerchantCatalog;
 import com.platera.merchant.domain.InventoryBalance;
 import com.platera.merchant.domain.ListingTerms;
+import com.platera.merchant.operations.MerchantCatalogDtos.MerchantListing;
+import com.platera.merchant.operations.MerchantCatalogDtos.Page;
 import com.platera.merchant.operations.MerchantOperationDtos.ListingChange;
 import com.platera.merchant.operations.MerchantOperationDtos.ListingInput;
 import com.platera.merchant.operations.MerchantOperationDtos.ListingView;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.OffsetDateTime;
@@ -41,6 +44,27 @@ public class MerchantListingService {
         this.stores = stores;
         this.catalog = catalog;
         this.clock = clock;
+    }
+
+    /** Every listing of an owned store, including inactive, hidden and expired ones; soonest expiry first. */
+    @Transactional(readOnly = true)
+    public Page<MerchantListing> listOwned(AuthenticatedUser merchant, UUID storeId, int page, int size) {
+        stores.requireOwnedStore(merchant, storeId);
+        Instant now = clock.instant();
+        long total = jdbc.sql("SELECT count(*) FROM listing WHERE store_id = :store")
+                .param("store", storeId).query(Long.class).single();
+        var rows = jdbc.sql("""
+                        SELECT id, active, moderation_status FROM listing WHERE store_id = :store
+                        ORDER BY expires_at, id LIMIT :limit OFFSET :offset
+                        """)
+                .param("store", storeId).param("limit", size).param("offset", (long) page * size)
+                .query((row, index) -> new Flags(row.getObject("id", UUID.class), row.getBoolean("active"),
+                        row.getString("moderation_status")))
+                .list();
+        var items = rows.stream().map(flags -> catalog.offer(flags.id(), now)
+                        .map(offer -> owned(offer, flags)).orElseThrow(MerchantProblem::listingNotFound))
+                .toList();
+        return new Page<>(items, page, size, total);
     }
 
     @Transactional
@@ -158,6 +182,17 @@ public class MerchantListingService {
         }
     }
 
+    private static MerchantListing owned(MerchantCatalog.Offer offer, Flags flags) {
+        var terms = new ListingTerms(offer.originalPrice(), offer.discountedPrice(), offer.expiresAt());
+        return new MerchantListing(offer.listingId(), offer.storeId(), offer.productId(), offer.name(),
+                MerchantOperationDtos.money(offer.originalPrice()), MerchantOperationDtos.money(offer.discountedPrice()),
+                MerchantOperationDtos.money(terms.discountAmount()),
+                terms.discountPercentage().setScale(2, RoundingMode.HALF_UP).toPlainString(),
+                offer.expiresAt(), offer.packageQuantity().stripTrailingZeros().toPlainString(), offer.packageUnit(),
+                flags.active(), flags.moderation(), offer.eligibility(), offer.onHand(), offer.reserved(),
+                offer.onHand() - offer.reserved(), offer.availablePackages());
+    }
+
     private ListingView view(UUID listingId, Instant now) {
         return catalog.offer(listingId, now).map(ListingView::of).orElseThrow(MerchantProblem::listingNotFound);
     }
@@ -190,4 +225,6 @@ public class MerchantListingService {
     private record Current(BigDecimal originalPrice, BigDecimal discountedPrice, Instant expiresAt, boolean active) {}
 
     private record ProductAccess(UUID owner, boolean active) {}
+
+    private record Flags(UUID id, boolean active, String moderation) {}
 }

@@ -196,6 +196,24 @@ paths:
         in: path
         required: true
         schema: {$ref: '#/components/schemas/Id'}
+    get:
+      operationId: listOwnedListings
+      x-required-role: approved merchant
+      x-implementation-status: implemented-mer-002
+      security: [{Bearer: []}]
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: Successful operation.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/MerchantListingPage'}
+        '401': {$ref: '#/components/responses/Problem'}
+        '403': {$ref: '#/components/responses/Problem'}
+        '404': {$ref: '#/components/responses/Problem'}
+        '400': {$ref: '#/components/responses/Problem'}
     post:
       operationId: createListing
       x-required-role: approved merchant
@@ -275,6 +293,24 @@ paths:
         in: path
         required: true
         schema: {$ref: '#/components/schemas/Id'}
+    get:
+      operationId: listOwnedPickupSlots
+      x-required-role: approved merchant
+      x-implementation-status: implemented-mer-002
+      security: [{Bearer: []}]
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: Successful operation.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/MerchantPickupPage'}
+        '401': {$ref: '#/components/responses/Problem'}
+        '403': {$ref: '#/components/responses/Problem'}
+        '404': {$ref: '#/components/responses/Problem'}
+        '400': {$ref: '#/components/responses/Problem'}
     post:
       operationId: createPickupSlot
       x-required-role: approved merchant
@@ -294,6 +330,212 @@ paths:
         '403': {$ref: '#/components/responses/Problem'}
         '404': {$ref: '#/components/responses/Problem'}
         '400': {$ref: '#/components/responses/Problem'}
+  /api/v1/merchant/stores:
+    get:
+      operationId: listOwnedStores
+      x-required-role: approved merchant
+      x-implementation-status: implemented-mer-002
+      security: [{Bearer: []}]
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: Successful operation.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/MerchantStorePage'}
+        '401': {$ref: '#/components/responses/Problem'}
+        '403': {$ref: '#/components/responses/Problem'}
+        '400': {$ref: '#/components/responses/Problem'}
+    post:
+      operationId: createStore
+      x-required-role: approved merchant
+      x-implementation-status: implemented-mer-002
+      security: [{Bearer: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/StoreInput'}
+      responses:
+        '201':
+          description: Successful operation.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/MerchantStore'}
+        '401': {$ref: '#/components/responses/Problem'}
+        '403': {$ref: '#/components/responses/Problem'}
+        '400': {$ref: '#/components/responses/Problem'}
+  /api/v1/merchant/stores/{storeId}:
+    parameters:
+      - name: storeId
+        in: path
+        required: true
+        schema: {$ref: '#/components/schemas/Id'}
+    get:
+      operationId: getOwnedStore
+      x-required-role: approved merchant
+      x-implementation-status: implemented-mer-002
+      security: [{Bearer: []}]
+      responses:
+        '200':
+          description: Successful operation.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/MerchantStore'}
+        '401': {$ref: '#/components/responses/Problem'}
+        '403': {$ref: '#/components/responses/Problem'}
+        '404': {$ref: '#/components/responses/Problem'}
+    patch:
+      operationId: updateStore
+      x-required-role: approved merchant
+      x-implementation-status: implemented-mer-002
+      security: [{Bearer: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/StoreChange'}
+      responses:
+        '200':
+          description: Successful operation.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/MerchantStore'}
+        '401': {$ref: '#/components/responses/Problem'}
+        '403': {$ref: '#/components/responses/Problem'}
+        '404': {$ref: '#/components/responses/Problem'}
+        '400': {$ref: '#/components/responses/Problem'}
+  /api/v1/merchant/stores/{storeId}/summary:
+    parameters:
+      - name: storeId
+        in: path
+        required: true
+        schema: {$ref: '#/components/schemas/Id'}
+    get:
+      operationId: getStoreSummary
+      x-required-role: approved merchant
+      x-implementation-status: implemented-mer-002
+      security: [{Bearer: []}]
+      responses:
+        '200':
+          description: Successful operation.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/MerchantStoreSummary'}
+        '401': {$ref: '#/components/responses/Problem'}
+        '403': {$ref: '#/components/responses/Problem'}
+        '404': {$ref: '#/components/responses/Problem'}
+  /api/v1/merchant/stores/{storeId}/pickup-slots/{slotId}:
+    parameters:
+      - name: storeId
+        in: path
+        required: true
+        schema: {$ref: '#/components/schemas/Id'}
+      - name: slotId
+        in: path
+        required: true
+        schema: {$ref: '#/components/schemas/Id'}
+    patch:
+      operationId: updatePickupSlot
+      x-required-role: approved merchant
+      x-implementation-status: implemented-mer-002
+      security: [{Bearer: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/PickupChange'}
+      responses:
+        '200':
+          description: Successful operation.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/MerchantPickupSlot'}
+        '401': {$ref: '#/components/responses/Problem'}
+        '403': {$ref: '#/components/responses/Problem'}
+        '404': {$ref: '#/components/responses/Problem'}
+        '400': {$ref: '#/components/responses/Problem'}
+        '409': {$ref: '#/components/responses/Problem'}
+  /api/v1/merchant/products:
+    get:
+      operationId: listOwnedProducts
+      x-required-role: approved merchant
+      x-implementation-status: implemented-mer-002
+      security: [{Bearer: []}]
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: Successful operation.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/MerchantProductPage'}
+        '401': {$ref: '#/components/responses/Problem'}
+        '403': {$ref: '#/components/responses/Problem'}
+        '400': {$ref: '#/components/responses/Problem'}
+    post:
+      operationId: createProduct
+      x-required-role: approved merchant
+      x-implementation-status: implemented-mer-002
+      security: [{Bearer: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ProductInput'}
+      responses:
+        '201':
+          description: Successful operation.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/MerchantProduct'}
+        '401': {$ref: '#/components/responses/Problem'}
+        '403': {$ref: '#/components/responses/Problem'}
+        '400': {$ref: '#/components/responses/Problem'}
+  /api/v1/merchant/products/{productId}:
+    parameters:
+      - name: productId
+        in: path
+        required: true
+        schema: {$ref: '#/components/schemas/Id'}
+    get:
+      operationId: getOwnedProduct
+      x-required-role: approved merchant
+      x-implementation-status: implemented-mer-002
+      security: [{Bearer: []}]
+      responses:
+        '200':
+          description: Successful operation.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/MerchantProduct'}
+        '401': {$ref: '#/components/responses/Problem'}
+        '403': {$ref: '#/components/responses/Problem'}
+        '404': {$ref: '#/components/responses/Problem'}
+    patch:
+      operationId: updateProduct
+      x-required-role: approved merchant
+      x-implementation-status: implemented-mer-002
+      security: [{Bearer: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ProductChange'}
+      responses:
+        '200':
+          description: Successful operation.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/MerchantProduct'}
+        '401': {$ref: '#/components/responses/Problem'}
+        '403': {$ref: '#/components/responses/Problem'}
+        '404': {$ref: '#/components/responses/Problem'}
+        '400': {$ref: '#/components/responses/Problem'}
+        '409': {$ref: '#/components/responses/Problem'}
   /api/v1/cart:
     get:
       operationId: getCart
@@ -1281,6 +1523,172 @@ components:
         subjectId: {$ref: '#/components/schemas/Id'}
         updatedAt: {$ref: '#/components/schemas/Timestamp'}
         status: {"type":"string"}
+    OptionalText:
+      description: Nullable text; null means unknown or cleared. Outer ASCII spaces are trimmed; blank text is rejected.
+      type: [string, 'null']
+      minLength: 1
+      maxLength: 500
+    StoreInput:
+      description: Owner is the authenticated merchant. City is the store location; coordinates and opening hours are not modelled yet.
+      type: object
+      required: [name, city]
+      properties:
+        name: {type: string, minLength: 1, maxLength: 120}
+        city: {type: string, minLength: 1, maxLength: 100}
+        description: {$ref: '#/components/schemas/OptionalText'}
+        pickupInstructions: {$ref: '#/components/schemas/OptionalText'}
+    StoreChange:
+      description: Replaces every editable store field. Omitted or null optional text is cleared. Active is merchant intent; administrator approval still applies.
+      type: object
+      required: [name, city, active]
+      properties:
+        name: {type: string, minLength: 1, maxLength: 120}
+        city: {type: string, minLength: 1, maxLength: 100}
+        description: {$ref: '#/components/schemas/OptionalText'}
+        pickupInstructions: {$ref: '#/components/schemas/OptionalText'}
+        active: {type: boolean}
+    MerchantStore:
+      type: object
+      required: [id, name, city, active]
+      properties:
+        id: {$ref: '#/components/schemas/Id'}
+        name: {$ref: '#/components/schemas/Label'}
+        city: {$ref: '#/components/schemas/Label'}
+        description: {$ref: '#/components/schemas/OptionalText'}
+        pickupInstructions: {$ref: '#/components/schemas/OptionalText'}
+        active: {type: boolean}
+    MerchantStorePage:
+      type: object
+      required: [items, page, size, total]
+      properties:
+        items: {type: array, items: {$ref: '#/components/schemas/MerchantStore'}}
+        page: {type: integer, minimum: 0}
+        size: {type: integer, minimum: 1, maximum: 100}
+        total: {type: integer, minimum: 0}
+    MerchantStoreSummary:
+      description: Live counts for one owned store at generatedAt. Low stock means an active, unexpired listing with 1 to 3 unreserved packages; expiring soon means an active, unexpired listing expiring within 24 hours. Order counts come from Marketplace orders through getMerchantStatistics.
+      type: object
+      required: [storeId, generatedAt, activeListings, purchasableListings, onHandPackages, reservedPackages, availablePackages, lowStockListings, outOfStockListings, expiringSoonListings, expiredActiveListings, hiddenListings, upcomingPickupSlots, upcomingPickupCapacity, upcomingPickupBooked]
+      properties:
+        storeId: {$ref: '#/components/schemas/Id'}
+        generatedAt: {$ref: '#/components/schemas/Timestamp'}
+        activeListings: {type: integer, minimum: 0}
+        purchasableListings: {type: integer, minimum: 0}
+        onHandPackages: {type: integer, minimum: 0}
+        reservedPackages: {type: integer, minimum: 0}
+        availablePackages: {type: integer, minimum: 0}
+        lowStockListings: {type: integer, minimum: 0}
+        outOfStockListings: {type: integer, minimum: 0}
+        expiringSoonListings: {type: integer, minimum: 0}
+        expiredActiveListings: {type: integer, minimum: 0}
+        hiddenListings: {type: integer, minimum: 0}
+        upcomingPickupSlots: {type: integer, minimum: 0}
+        upcomingPickupCapacity: {type: integer, minimum: 0}
+        upcomingPickupBooked: {type: integer, minimum: 0}
+    Eligibility:
+      type: string
+      enum: [AVAILABLE, INACTIVE, EXPIRED, NO_INVENTORY, OUT_OF_STOCK]
+    MerchantListing:
+      description: Owner view of a listing, including inactive, hidden and expired ones. availablePackages keeps the customer meaning (zero unless eligible); unreservedPackages is onHand minus reserved.
+      type: object
+      required: [id, storeId, productId, name, originalPrice, discountedPrice, discountAmount, discountPercentage, expiresAt, packageQuantity, packageUnit, active, moderation, eligibility, onHand, reserved, unreservedPackages, availablePackages]
+      properties:
+        id: {$ref: '#/components/schemas/Id'}
+        storeId: {$ref: '#/components/schemas/Id'}
+        productId: {$ref: '#/components/schemas/Id'}
+        name: {$ref: '#/components/schemas/Label'}
+        originalPrice: {$ref: '#/components/schemas/Money'}
+        discountedPrice: {$ref: '#/components/schemas/Money'}
+        discountAmount: {$ref: '#/components/schemas/Money'}
+        discountPercentage: {type: string, pattern: '^(0|[1-9][0-9]?)\.[0-9]{2}$', description: 'Derived, rounded half-up to two places for display; prices stay authoritative.'}
+        expiresAt: {$ref: '#/components/schemas/Timestamp'}
+        packageQuantity: {$ref: '#/components/schemas/Quantity'}
+        packageUnit: {$ref: '#/components/schemas/Unit'}
+        active: {type: boolean}
+        moderation: {$ref: '#/components/schemas/Moderation'}
+        eligibility: {$ref: '#/components/schemas/Eligibility'}
+        onHand: {type: integer, minimum: 0}
+        reserved: {type: integer, minimum: 0}
+        unreservedPackages: {type: integer, minimum: 0}
+        availablePackages: {type: integer, minimum: 0}
+    MerchantListingPage:
+      type: object
+      required: [items, page, size, total]
+      properties:
+        items: {type: array, items: {$ref: '#/components/schemas/MerchantListing'}}
+        page: {type: integer, minimum: 0}
+        size: {type: integer, minimum: 1, maximum: 100}
+        total: {type: integer, minimum: 0}
+    PickupChange:
+      description: Partial update. Capacity cannot drop below booked places. Times can change only while the window has no bookings and has not started.
+      type: object
+      minProperties: 1
+      properties:
+        startsAt: {$ref: '#/components/schemas/Timestamp'}
+        endsAt: {$ref: '#/components/schemas/Timestamp'}
+        capacity: {type: integer, minimum: 1}
+    MerchantPickupSlot:
+      type: object
+      required: [id, storeId, startsAt, endsAt, capacity, reserved, remaining]
+      properties:
+        id: {$ref: '#/components/schemas/Id'}
+        storeId: {$ref: '#/components/schemas/Id'}
+        startsAt: {$ref: '#/components/schemas/Timestamp'}
+        endsAt: {$ref: '#/components/schemas/Timestamp'}
+        capacity: {type: integer, minimum: 1}
+        reserved: {type: integer, minimum: 0}
+        remaining: {type: integer, minimum: 0}
+    MerchantPickupPage:
+    ProductInput:
+      description: Creates a product owned by the authenticated merchant. ingredientId must name a canonical ingredient; null means unknown and is never inferred from the name. Kilograms and litres are entered as G and ML.
+      type: object
+      required: [name, packageQuantity, packageUnit]
+      properties:
+        name: {type: string, minLength: 1, maxLength: 160}
+        description: {$ref: '#/components/schemas/OptionalText'}
+        category: {type: [string, 'null'], minLength: 1, maxLength: 80}
+        ingredientId: {type: [string, 'null'], format: uuid}
+        packageQuantity: {$ref: '#/components/schemas/Quantity'}
+        packageUnit: {$ref: '#/components/schemas/Unit'}
+    ProductChange:
+      description: Replaces every editable field. Name, package and ingredient can change only while no listing uses the product (409 PRODUCT_IN_USE); create a new product instead, so listed identity never bypasses moderation.
+      type: object
+      required: [name, packageQuantity, packageUnit, active]
+      properties:
+        name: {type: string, minLength: 1, maxLength: 160}
+        description: {$ref: '#/components/schemas/OptionalText'}
+        category: {type: [string, 'null'], minLength: 1, maxLength: 80}
+        ingredientId: {type: [string, 'null'], format: uuid}
+        packageQuantity: {$ref: '#/components/schemas/Quantity'}
+        packageUnit: {$ref: '#/components/schemas/Unit'}
+        active: {type: boolean}
+    SafetyEvidence:
+      description: No verified dietary or allergen evidence exists in the schema yet, so the value is always UNKNOWN.
+      type: string
+      enum: [UNKNOWN]
+    MerchantProduct:
+      type: object
+      required: [id, name, packageQuantity, packageUnit, active, listed, dietaryEvidence, allergenEvidence]
+      properties:
+        id: {$ref: '#/components/schemas/Id'}
+        name: {$ref: '#/components/schemas/Label'}
+        description: {$ref: '#/components/schemas/OptionalText'}
+        category: {type: [string, 'null']}
+        ingredientId: {type: [string, 'null'], format: uuid}
+        packageQuantity: {$ref: '#/components/schemas/Quantity'}
+        packageUnit: {$ref: '#/components/schemas/Unit'}
+        active: {type: boolean}
+        listed: {type: boolean, description: True when any listing uses the product, which locks its identity fields.}
+        dietaryEvidence: {$ref: '#/components/schemas/SafetyEvidence'}
+        allergenEvidence: {$ref: '#/components/schemas/SafetyEvidence'}
+    MerchantProductPage:
+      type: object
+      required: [items, page, size, total]
+      properties:
+        items: {type: array, items: {$ref: '#/components/schemas/MerchantProduct'}}
+        page: {type: integer, minimum: 0}
+        size: {type: integer, minimum: 1, maximum: 100}
+        total: {type: integer, minimum: 0}
     Problem:
       type: object
       required: [type, title, status, detail, code]

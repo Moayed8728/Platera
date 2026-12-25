@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:platera/core/session/session.dart';
 import 'package:platera/features/administration/data/admin_api.dart';
+import 'package:platera/features/administration/presentation/auth_widgets.dart';
 
 import '../../support/fakes.dart';
 
@@ -399,6 +400,7 @@ void main() {
     await giveReason(tester, 'Repeated abuse', 'Disable');
     expect(admin.accounts.first.active, isFalse);
     expect(find.text('Enable account'), findsOneWidget);
+    expect(find.byType(FormErrorBanner), findsNothing);
 
     await tapInSheet(tester, 'Enable account');
     await giveReason(tester, 'Appeal accepted', 'Enable');

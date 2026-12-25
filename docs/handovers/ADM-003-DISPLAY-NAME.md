@@ -21,7 +21,7 @@
 
 Covered by tests: V7→V8 upgrade, set and clear, isolation from other accounts, Unicode length, twelve refused bodies including `role`, `email` and `merchantApproval`, and signed-out and disabled callers.
 
-Not run: Docker Compose stack, browser or Android check, remote CI.
+Not run at that point: Docker Compose stack, browser or Android check, remote CI. The [live browser check](ADM-003-ACCOUNT-CONTROLS.md#live-browser-check-25-december-2026) followed after the merge.
 
 ## For the lead and reviewers
 

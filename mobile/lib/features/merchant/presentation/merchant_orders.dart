@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/shared_widgets.dart';
 import '../data/merchant_api.dart';
+import 'merchant_fields.dart';
 import 'merchant_format.dart';
 
 /// Incoming orders in Marketplace's lifecycle. Merchants mark an order ready,
@@ -18,25 +19,44 @@ class MerchantOrdersTab extends ConsumerStatefulWidget {
 
 typedef _OrdersData = ({
   List<MerchantOrder> orders,
+  bool hasMore,
   Map<String, String> names,
   Map<String, PickupWindow> windows,
 });
 
 class _MerchantOrdersTabState extends ConsumerState<MerchantOrdersTab> {
+  /// How many pages of orders are shown, newest first.
+  int _pages = 1;
   late Future<_OrdersData> _data = _load();
   final _busy = <String>{};
 
   Future<_OrdersData> _load() async {
     final api = ref.read(merchantApiProvider);
-    final orders = api.orders(widget.storeId);
-    final listings = api.listings(widget.storeId);
-    final windows = api.pickupWindows(widget.storeId);
+    final orderPages = Future.wait([
+      for (var page = 0; page < _pages; page++)
+        api.orders(widget.storeId, page: page),
+    ]);
+    final allListings = allPages(
+      (page) => api.listings(widget.storeId, page: page),
+    );
+    final allWindows = allPages(
+      (page) => api.pickupWindows(widget.storeId, page: page),
+    );
+    // Surfaces the first failure as itself, so it can be explained.
+    await Future.wait<Object>([orderPages, allListings, allWindows]);
+    final orders = await orderPages;
+    final listings = await allListings;
+    final windows = await allWindows;
+    // An order placed between two page reads can appear on both.
+    final byId = {
+      for (final page in orders)
+        for (final order in page.items) order.id: order,
+    };
     return (
-      orders: (await orders).items,
-      names: {
-        for (final listing in (await listings).items) listing.id: listing.name,
-      },
-      windows: {for (final window in (await windows).items) window.id: window},
+      orders: byId.values.toList(),
+      hasMore: orders.last.hasMore,
+      names: {for (final listing in listings.items) listing.id: listing.name},
+      windows: {for (final window in windows.items) window.id: window},
     );
   }
 
@@ -45,6 +65,20 @@ class _MerchantOrdersTabState extends ConsumerState<MerchantOrdersTab> {
   });
 
   Future<void> _advance(MerchantOrder order, OrderStatus next) async {
+    // Collection can't be undone, and its button replaces "Mark ready" in the
+    // same place, so a double tap must not complete the order.
+    if (next == OrderStatus.collected) {
+      final confirmed = await showConfirmationDialog(
+        context,
+        title: 'Confirm collection?',
+        message:
+            'Order ${order.id.substring(0, 8)} will be completed. '
+            'This can\'t be undone.',
+        confirmLabel: 'Collected',
+        cancelLabel: 'Not yet',
+      );
+      if (!confirmed || !mounted) return;
+    }
     setState(() => _busy.add(order.id));
     await runMerchantAction(
       context,
@@ -98,6 +132,14 @@ class _MerchantOrdersTabState extends ConsumerState<MerchantOrdersTab> {
                   busy: _busy.contains(order.id),
                   onAdvance: (next) => _advance(order, next),
                 ),
+              if (data.hasMore)
+                OutlinedButton(
+                  onPressed: () {
+                    _pages++;
+                    _reload();
+                  },
+                  child: const Text('Show older orders'),
+                ),
             ],
           ),
         );
@@ -123,7 +165,6 @@ class _OrderCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final next = switch (order.status) {
       OrderStatus.placed => (OrderStatus.ready, 'Mark ready'),
       OrderStatus.ready => (OrderStatus.collected, 'Confirm collected'),
@@ -135,16 +176,9 @@ class _OrderCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    'Order ${order.id.substring(0, 8)} · RM ${order.total}',
-                    style: theme.textTheme.titleMedium,
-                  ),
-                ),
-                Chip(label: Text(order.status.label)),
-              ],
+            TitleAndStatus(
+              title: 'Order ${order.id.substring(0, 8)} · RM ${order.total}',
+              status: Chip(label: Text(order.status.label)),
             ),
             Text('Placed ${klDateTime(order.createdAt)}'),
             if (window != null)

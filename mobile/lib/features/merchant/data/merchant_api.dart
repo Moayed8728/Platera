@@ -44,6 +44,21 @@ class MerchantPage<T> {
   final bool hasMore;
 }
 
+/// Reads every page of an owned list, so older windows or listings beyond the
+/// first page are never silently missing.
+Future<MerchantPage<T>> allPages<T>(
+  Future<MerchantPage<T>> Function(int page) fetch,
+) async {
+  final items = <T>[];
+  for (var page = 0; ; page++) {
+    final next = await fetch(page);
+    items.addAll(next.items);
+    if (!next.hasMore || next.items.isEmpty) {
+      return MerchantPage(items, total: next.total);
+    }
+  }
+}
+
 /// Contract Money: MYR text with exactly two decimals.
 final moneyPattern = RegExp(r'^(0|[1-9][0-9]{0,9})\.[0-9]{2}$');
 

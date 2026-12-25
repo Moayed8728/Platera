@@ -1,0 +1,149 @@
+"""Score the frozen CNN once on the known-class test and the unknown-image set (EVAL-002, protocol EVAL-1).
+
+Refuses to open either set while final_test_gate.py reports an open condition. Runs on a CPU where the images are:
+
+    uv --directory ai-service/training run --locked python ../../scripts/cnn_final_evaluation.py \
+        --known-manifest <split folder> --known-images <image folder> --ood <folder written by ood_data.py>
+
+It fits only the comparison baselines, on training images. It never changes the CNN, its threshold or the protocol.
+"""
+import argparse
+import hashlib
+import json
+import platform
+import sys
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import final_test_gate as gate  # noqa: E402
+import image_baselines as baseline  # noqa: E402
+from image_data import UNKNOWN  # noqa: E402
+from verify_model_evidence import wilson  # noqa: E402
+
+
+def rate(count, total):
+    return {"count": count, "of": total, "rate": count / total if total else None,
+            "wilson95": wilson(count, total) if total else None}
+
+
+def known_rows(manifest, images, approved):
+    membership = json.loads((manifest / "memberships.json").read_text(encoding="utf-8"))
+    rows = {}
+    for split, sealed in approved.items():
+        if hashlib.sha256(json.dumps(membership[split], sort_keys=True).encode()).hexdigest() != sealed:
+            raise ValueError(f"{split} differs from the approved membership")
+        rows[split] = [(verified(images / f"{row['sha256']}.jpg", row["sha256"]), row["label"]) for row in membership[split]]
+    return rows
+
+
+def verified(path, expected):
+    if gate.sha(path) != expected:
+        raise ValueError(f"{path.name} does not match its checksum")
+    return path
+
+
+def score_known(rows, classes, predict, argmax):
+    gold = [label for _, label in rows]
+    payloads = [path.read_bytes() for path, _ in rows]
+    forced = [argmax(payload) for payload in payloads]
+    shown = [predict(payload) or UNKNOWN for payload in payloads]
+    accepted = [(g, p) for g, p in zip(gold, shown) if p != UNKNOWN]
+    return {"withoutRejection": {**baseline.metrics(gold, forced, classes),
+                                 "correct": rate(sum(map(str.__eq__, gold, forced)), len(gold))},
+            "withRejection": {"accepted": rate(len(accepted), len(gold)),
+                              "correctWhenAccepted": rate(sum(g == p for g, p in accepted), len(accepted)),
+                              "acceptedPerClass": {name: rate(sum(g == name for g, _ in accepted), gold.count(name))
+                                                   for name in classes},
+                              "confusion": baseline.metrics(gold, shown, classes)["confusion"]},
+            "latencyPerImage": baseline.latency(predict, payloads[:100])}
+
+
+def score_unknown(folder, members, predict):
+    """A scene counts as accepted if any of its photos is, the rule already used for calibration."""
+    scenes, labels = {}, Counter()
+    for row in members:
+        label = predict(verified(folder / row["file"], row["sha256"]).read_bytes())
+        entry = scenes.setdefault(row["scene"], [row["category"], False])
+        entry[1] |= label is not None
+        if label:
+            labels[label] += 1
+    categories = sorted({category for category, _ in scenes.values()})
+    return {"photos": len(members), "photosAccepted": sum(labels.values()), "acceptedAs": dict(labels.most_common()),
+            "scenesAccepted": rate(sum(hit for _, hit in scenes.values()), len(scenes)),
+            "perCategory": {name: rate(sum(hit for category, hit in scenes.values() if category == name),
+                                       sum(category == name for category, _ in scenes.values())) for name in categories},
+            "acceptedScenes": sorted(name for name, (_, hit) in scenes.items() if hit)}
+
+
+def score_baselines(rows, classes, alphas):
+    import numpy as np
+    from sklearn.linear_model import LogisticRegression
+    gold = {split: [label for _, label in rows[split]] for split in rows}
+    majority = max(sorted(set(gold["train"])), key=gold["train"].count)
+    results = {"majority": {"test": baseline.metrics(gold["test"], [majority] * len(gold["test"]), classes)}}
+    for name, feature in baseline.FEATURES.items():
+        data = {split: np.array([feature(baseline.load(path)) for path, _ in rows[split]]) for split in rows}
+        fitted = [(alpha, LogisticRegression(alpha=alpha, max_iter=5000, random_state=baseline.SEED)
+                   .fit(data["train"], gold["train"])) for alpha in alphas]
+        scores = [baseline.metrics(gold["validation"], model.predict(data["validation"]).tolist(), classes)["macroF1"]
+                  for _, model in fitted]
+        alpha, model = fitted[scores.index(max(scores))]
+        results[name] = {"alpha": alpha, "validationMacroF1": dict(zip(map(str, alphas), scores)),
+                         "test": baseline.metrics(gold["test"], model.predict(data["test"]).tolist(), classes)}
+    return results
+
+
+def load_model(directory, study):
+    sys.path.insert(0, str(ROOT / "ai-service" / "training"))
+    import torch
+    from cnn import CameraClassifier
+    torch.set_num_threads(2)
+    model = CameraClassifier.load(directory, "cpu", validation_candidate=study["manifestFile"] == "validation-manifest.json")
+    if model.rejection_pending:
+        raise ValueError("The declared model has no calibrated rejection")
+    forced = CameraClassifier(model.model, model.classes, 0.0, model.version, "cpu", model.temperature)
+    return model, lambda payload: model.predict(payload).label, lambda payload: forced.predict(payload).label
+
+
+def evaluate(protocol, known_manifest, known_images, ood, root=ROOT, loader=load_model):
+    problems = gate.image_conditions(protocol, root)
+    if problems:
+        raise ValueError("The final image test is closed: " + "; ".join(problems))
+    study = protocol["image"]
+    frozen = gate.load(root / study["oodManifest"])
+    rows = known_rows(known_manifest, known_images, study["knownSplitSha256"])
+    for row in frozen["members"]:
+        verified(ood / row["file"], row["sha256"])
+    model, predict, argmax = loader(root / study["modelDirectory"], study)
+    classes = list(model.classes)
+    return {"protocol": protocol["protocol"], "protocolSha256": gate.digest(protocol, "image"),
+            "modelVersion": model.version, "threshold": model.threshold, "manifestSha256": study["manifestSha256"],
+            "oodManifestSha256": study["oodManifestSha256"], "testScored": True, "oodScored": True,
+            "knownTest": score_known(rows["test"], classes, predict, argmax),
+            "unknown": score_unknown(ood, frozen["members"], predict),
+            "baselinesWithoutRejection": score_baselines(rows, classes, study["baselineAlphas"]),
+            "environment": {"python": platform.python_version(), "platform": platform.platform(), "device": "cpu, 2 threads"}}
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    for name in ("known-manifest", "known-images", "ood"):
+        parser.add_argument(f"--{name}", type=Path, required=True)
+    args = parser.parse_args(argv)
+    protocol = gate.load(gate.PROTOCOL)
+    try:
+        report = evaluate(protocol, args.known_manifest, args.known_images, args.ood)
+    except ValueError as problem:
+        print(f"ERROR {problem}", file=sys.stderr)
+        return 1
+    out = ROOT / protocol["image"]["resultFile"]
+    with out.open("x", encoding="utf-8", newline="\n") as stream:
+        stream.write(json.dumps(report, indent=2) + "\n")
+    print(f"Wrote {out}. This test must not be scored again.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

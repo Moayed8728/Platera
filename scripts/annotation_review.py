@@ -3,11 +3,14 @@
 Standard library only. Steps and responsibilities: docs/evaluation/matching/HUMAN_REVIEW.md.
 
     python scripts/annotation_review.py status  C:/Platera-review/annotator-A
+    python scripts/annotation_review.py status  labels-omar-qaid.json
+    python scripts/annotation_review.py import  labels-omar-qaid.json --out C:/Platera-review/B-complete.json
     python scripts/annotation_review.py compare A-complete.json B-complete.json --out C:/Platera-review/comparison
     python scripts/annotation_review.py release --review C:/Platera-review/comparison --version 0.3.0 \
         --out docs/evaluation/matching/v0.3
 
-`status` reports unfinished rows. `compare` measures agreement and writes the adjudication sheet and a blank attestation.
+`status` reports unfinished rows in a CSV folder or in a file downloaded from the browser page. `import` converts a
+finished download. `compare` measures agreement and writes the adjudication sheet and a blank attestation.
 `release` builds a new dataset version from them and never edits an existing one. No command fills in a label, a
 decision or an attestation, and no command can prove that a human did the work.
 """
@@ -78,6 +81,38 @@ def status(package):
     return lines, problems
 
 
+# ---------------------------------------------------------------- browser page
+
+def browser_problems(sheet, dataset):
+    """Check a file saved by the browser labelling page. Returns (finished, problems)."""
+    if set(sheet) != {"annotator", "dataset", "version", "labels", "notes"}:
+        raise ValueError("Not a file from the browser page's 'Download my answers' button")
+    if (sheet["dataset"], sheet["version"]) != (dataset["dataset"], dataset["version"]):
+        raise ValueError("The page was made for another dataset version")
+    mentions = {row["id"]: row["text"] for row in ed.blind_sheet(dataset, "")["mentions"]}
+    names = ed.canonicals(dataset)
+    problems = [f"{key}: not an item of this dataset" for key in sheet["labels"].keys() - mentions.keys()]
+    finished = 0
+    for number, (key, text) in enumerate(mentions.items(), start=1):
+        if key not in sheet["labels"]:
+            problems.append(f"item {number} ({text}): no label yet")
+        elif sheet["labels"][key] is not None and sheet["labels"][key] not in names:
+            problems.append(f"item {number} ({text}): '{sheet['labels'][key]}' is not in the vocabulary")
+        else:
+            finished += 1
+    return finished, problems
+
+
+def import_browser(sheet, dataset):
+    """The same format as prepare_annotation.py collect. The page asks for a note only when unsure, so a note means uncertain."""
+    _, problems = browser_problems(sheet, dataset)
+    if problems:
+        raise ValueError(f"{len(problems)} items are unfinished or invalid; run status on this file")
+    return {**{key: sheet[key] for key in ("annotator", "dataset", "version", "labels")},
+            "notes": {key: {"uncertain": True, "text": text.strip()} for key, text in sheet["notes"].items() if text.strip()},
+            "humanAcceptanceAndBlindness": "REQUIRES_EVALUATION_OWNER_VERIFICATION"}
+
+
 # ---------------------------------------------------------------- compare
 
 def named_in_guidelines(dataset):
@@ -90,7 +125,7 @@ def check_sheet(sheet, dataset):
     names = ed.canonicals(dataset)
     expected = {ed.opaque_id(row["id"]) for row in ed.items(dataset)}
     if "humanAcceptanceAndBlindness" not in sheet:
-        raise ValueError("Use a file written by prepare_annotation.py collect. The output of "
+        raise ValueError("Use a file written by prepare_annotation.py collect or by import. The output of "
                          "'evaluation_data.py labels' is the AI-assisted draft, not a human sheet")
     if (sheet["dataset"], sheet["version"]) != (dataset["dataset"], dataset["version"]):
         raise ValueError(f"Sheet {sheet['annotator']} was made for another dataset version")
@@ -268,14 +303,22 @@ def write(path, text):
 
 def run(args):
     if args.command == "status":
-        lines, problems = status(args.package)
+        if args.package.is_file():
+            finished, problems = browser_problems(load(args.package), load(args.dataset))
+            lines = [f"Total: {finished}/{len(ed.items(load(args.dataset)))} finished"]
+        else:
+            lines, problems = status(args.package)
         print("\n".join(lines + problems[:20]))
         if len(problems) > 20:
             print(f"… and {len(problems) - 20} more")
         return 1 if problems else 0
     dataset = load(args.dataset)
     if args.out.exists():
-        raise ValueError(f"{args.out} already exists; choose a new folder")
+        raise ValueError(f"{args.out} already exists; choose a new name")
+    if args.command == "import":
+        write(args.out, ed.render(import_browser(load(args.download), dataset)))
+        print(f"Wrote {args.out}. A person still confirms who labelled it and how.")
+        return 0
     if args.command == "compare":
         report, rows = compare(load(args.first), load(args.second), dataset)
         args.out.mkdir(parents=True)
@@ -314,8 +357,11 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--dataset", type=Path, default=ed.DEFAULT_DIR / "dataset.json")
     commands = parser.add_subparsers(dest="command", required=True)
-    progress = commands.add_parser("status", help="report unfinished rows in a labelling folder")
-    progress.add_argument("package", type=Path)
+    progress = commands.add_parser("status", help="report unfinished rows")
+    progress.add_argument("package", type=Path, help="a labelling folder, or a file downloaded from the browser page")
+    browser = commands.add_parser("import", help="convert a finished browser download")
+    browser.add_argument("download", type=Path)
+    browser.add_argument("--out", type=Path, required=True)
     both = commands.add_parser("compare", help="agreement figures and the adjudication sheet")
     both.add_argument("first", type=Path)
     both.add_argument("second", type=Path)

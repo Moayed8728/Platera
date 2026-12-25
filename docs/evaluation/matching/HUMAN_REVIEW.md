@@ -1,6 +1,6 @@
 # Human review of the ingredient labels
 
-Task [EVAL-002 #40](https://github.com/Moayed8728/Platera/issues/40). **Nobody has completed any step below yet.** The labels in [v0.2](v0.2/DATASHEET.md) are AI-assisted drafts. This page turns them into labels that people have checked.
+Task [EVAL-002 #40](https://github.com/Moayed8728/Platera/issues/40). **No name has been labelled by a person yet.** The labels in [v0.2](v0.2/DATASHEET.md) are AI-assisted drafts. This page turns them into labels that people have checked.
 
 | Step | Who | Result |
 |---|---|---|
@@ -17,7 +17,9 @@ Garrah Thabit separately confirms or replaces the 43 ingredients that are not in
 
 ## For an annotator
 
-Work only from your folder and the [guidelines](ANNOTATION_GUIDELINES.md). Do not open the dataset, model results or the other person's sheet, and do not ask an AI to choose a label.
+**Easiest: the browser page.** Read the [guidelines](ANNOTATION_GUIDELINES.md), then open the page you were given: `qaid-blind-labels.html` in `for-Qaid.zip`, or `omar-blank-labels.html`. Choose an ingredient or "No match" for each of the 212 names, and add a note whenever you are unsure. Answers are saved in that browser as you go, so continue on the same computer. At the end click **Download my answers** and give the file to Omar Elnamla. The rules below still apply.
+
+**Or use the CSV folder.** Work only from your folder and the [guidelines](ANNOTATION_GUIDELINES.md). Do not open the dataset, model results or the other person's sheet, and do not ask an AI to choose a label.
 
 1. Open `batch-01.csv`. For each `mention`, write one id from `vocabulary.csv` in `label`, or the word `null` when nothing in the list is the same ingredient.
 2. Write `yes` or `no` in `uncertain`. If `yes`, say why in `notes`.
@@ -38,7 +40,11 @@ uv run --no-project --python 3.12 python ai-service/review/prepare_annotation.py
 # What is still missing (repeat for B)
 uv run --no-project --python 3.12 python scripts/annotation_review.py status C:/Platera-review/annotator-A
 
-# When a folder is finished (repeat for B)
+# Browser page: what is still missing, then convert the finished file (repeat for A)
+uv run --no-project --python 3.12 python scripts/annotation_review.py status labels-omar-qaid.json
+uv run --no-project --python 3.12 python scripts/annotation_review.py import labels-omar-qaid.json --out C:/Platera-review/B-complete.json
+
+# CSV folder: when it is finished (repeat for B)
 uv run --no-project --python 3.12 python ai-service/review/prepare_annotation.py collect --package C:/Platera-review/annotator-A --out C:/Platera-review/A-complete.json
 
 # Agreement, adjudication sheet and blank attestation
@@ -62,7 +68,7 @@ Do not run `compare` until both sheets are finished: it copies each person's lab
 
 It stops if a decision or an attestation is missing, if AI chose any labels, if the three people are not different, or if the result fails the leakage checks. It writes a new version and leaves v0.2 unchanged. Every ingredient family stays in the split it had in v0.2, so a corrected label cannot move test items into training. The tool cannot check whether the attestations are true.
 
-Afterwards a person writes the v0.3 datasheet, and the baselines are rerun under a new protocol name. Moayed retrains ANN and DNN on v0.3 before the held-out test is scored for them. Report v0.2 and v0.3 results separately.
+Afterwards a person writes the v0.3 datasheet, and Moayed retrains ANN and DNN on v0.3. The held-out test is then scored once under the [final test protocol](../FINAL_TEST_PROTOCOL.md). Report v0.2 and v0.3 results separately.
 
 ## How to report agreement
 

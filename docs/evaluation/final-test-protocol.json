@@ -1,0 +1,52 @@
+{
+  "protocol": "EVAL-1-final-v1",
+  "matching": {
+    "datasetDirectory": null,
+    "splitSha256": null,
+    "neuralDirectory": null,
+    "neuralManifestSha256": null,
+    "resultFile": null,
+    "methods": ["exact", "keyword", "rapidfuzz", "logistic_regression", "ann", "dnn"],
+    "selection": "Thresholds and settings chosen on validation only. Neural models keep the thresholds in their frozen export.",
+    "primaryMetric": "Share of names answered correctly, including no match, with a 95% Wilson interval",
+    "secondaryMetrics": "Pair precision, recall and F1; results by kind of name and pair, with counts; latency",
+    "conclusionRule": "Call one method better only if its interval does not overlap the other's. Otherwise report no clear difference.",
+    "disclosure": "The v0.2 test was scored once for the four conventional methods on 24 December 2026, and its labels are public in Git."
+  },
+  "image": {
+    "modelDirectory": null,
+    "manifestFile": "validation-manifest.json",
+    "manifestSha256": null,
+    "oodManifest": null,
+    "oodManifestSha256": null,
+    "resultFile": null,
+    "knownSplitSha256": {
+      "train": "4aa0d0b080018df04c239a3e502168e1a277ac8d7ce9332883f56631113e054a",
+      "validation": "9a29b03ae1c29a173099185d10b1cce2a898baeddcffb8497bf07997c83cd404",
+      "test": "ebef3690071647b8b63c039e7c4d20b57c65ef4ef6579b14616015952ecd5863"
+    },
+    "baselineAlphas": [100.0, 10.0, 1.0, 0.1, 0.01, 0.001, 0.0001, 0.00001],
+    "primaryMetrics": "Macro F1 on the known test without rejection; share of unknown scenes accepted, with a 95% Wilson interval",
+    "secondaryMetrics": "Known photos accepted, overall and per class; accuracy when accepted; unknown scenes accepted per category; confusion; latency",
+    "rejectionCriterion": "The approved cap: at most 5% of unknown scenes accepted. Report the interval with it.",
+    "disclosure": "Capture sessions are unverified, and the known photos come from one source."
+  },
+  "signatures": {
+    "matching": {
+      "evaluationOwner": {"name": "Omar Elnamla", "acceptedOn": "", "acceptedSha256": "", "record": ""},
+      "projectLead": {"name": "Moayed Mohamed", "acceptedOn": "", "acceptedSha256": "", "record": ""},
+      "runAuthorizedOn": "",
+      "runAuthorizationRecord": ""
+    },
+    "image": {
+      "evaluationOwner": {"name": "Omar Elnamla", "acceptedOn": "", "acceptedSha256": "", "record": ""},
+      "projectLead": {"name": "Moayed Mohamed", "acceptedOn": "", "acceptedSha256": "", "record": ""},
+      "personalConfirmations": {
+        "the six-class split at revision 481b45a": "",
+        "the onion and chilli pool used for calibration": ""
+      },
+      "runAuthorizedOn": "",
+      "runAuthorizationRecord": ""
+    }
+  }
+}

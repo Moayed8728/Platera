@@ -38,6 +38,7 @@ class OodGate:
     def predict(self, payload: bytes) -> Recognition:
         features, indices, confidence = self.features(decode(payload).unsqueeze(0))
         accepted = self.scores(features)[0] > self.parameters["threshold"]
+        accepted = accepted and confidence[0] >= self.parameters.get("confidenceFloor", 0.0)
         label = self.model.classes[indices[0]] if accepted else None
         outcome = "PREDICTED_REQUIRES_CONFIRMATION" if accepted else "UNKNOWN"
         return Recognition(outcome, label, float(confidence[0]), self.parameters["version"])

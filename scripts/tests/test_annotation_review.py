@@ -175,3 +175,28 @@ def test_a_fixed_assignment_must_place_every_group():
     assignment.pop("rice")
     with pytest.raises(ValueError):
         ed.assign_groups({**DATASET, "assignment": assignment})
+
+
+def test_a_browser_download_is_checked_and_becomes_a_comparable_sheet(tmp_path, capsys):
+    answers = sheet("omar-qaid")
+    download = {**{key: answers[key] for key in ("annotator", "dataset", "version", "labels")},
+                "notes": {BY_TEXT["onion"]: "simulated doubt", BY_TEXT["ketchup"]: "  "}}
+    missing = {key: label for key, label in download["labels"].items() if key != BY_TEXT["onion"]}
+    path, out = tmp_path / "labels.json", tmp_path / "B.json"
+    path.write_text(ed.render({**download, "labels": missing}), encoding="utf-8")
+    assert ar.main(["status", str(path)]) == 1
+    printed = capsys.readouterr().out
+    assert "Total: 211/212" in printed and "(onion): no label yet" in printed
+    assert ar.main(["import", str(path), "--out", str(out)]) == 1 and not out.exists()
+
+    path.write_text(ed.render(download), encoding="utf-8")
+    assert ar.main(["status", str(path)]) == 0
+    assert ar.main(["import", str(path), "--out", str(out)]) == 0
+    complete = json.loads(out.read_text(encoding="utf-8"))
+    assert complete["notes"] == {BY_TEXT["onion"]: {"uncertain": True, "text": "simulated doubt"}}
+    _, rows = ar.compare(sheet("omar-elnamla"), complete, DATASET)
+    assert [(row["mention"], row["reason"]) for row in rows] == [("onion", "UNCERTAIN")]
+    assert ar.main(["import", str(path), "--out", str(out)]) == 1
+
+    path.write_text(ed.render({**download, "version": "0.1.0"}), encoding="utf-8")
+    assert ar.main(["status", str(path)]) == 1

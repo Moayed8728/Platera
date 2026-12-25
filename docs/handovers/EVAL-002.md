@@ -111,3 +111,41 @@ Not run: remote CI, which does not include `scripts/tests` (open question for Mo
 | A person who has not seen the cases | Write a held-out request set |
 
 **Issue #40 remains partially covered.** Its independent annotation and held-out CNN criteria are not met.
+
+## Follow-up: final test protocol and usable labelling sheets (25 December 2026)
+
+Branch `feature/evaluation-EVAL-002-final-protocol`, from `main` `2a22a9f`. Prepared with AI assistance (Claude Code). It supersedes the "Still needed" table above.
+
+- **Browser labelling pages can now be checked and converted** with `annotation_review.py status` and `import`. Before this, a finished download could not be used by any tool.
+- [Final test protocol](../evaluation/FINAL_TEST_PROTOCOL.md), its frozen values and `scripts/final_test_gate.py`. The scorers refuse to open a held-out set while a condition is open.
+- [Photo instructions](../evaluation/images/OOD_COLLECTION.md) and `scripts/ood_data.py` for the unknown-image set.
+- `scripts/cnn_final_evaluation.py`, the one-time CNN scorer. `matching_baselines.py` can now score ANN and DNN on the test, but only through the gate.
+- `cnn_rejection_probe.py` accepts a revised model and a new seed.
+
+No held-out set was scored. No model, threshold, frozen dataset, contract, dependency or workflow changed. No label, acceptance or approval was filled in for anyone.
+
+### Checks
+
+| Check | Result |
+|---|---|
+| `pytest scripts/tests` with numpy 2.5.5, scikit-learn 1.10.0, Pillow 12.3.0 and rapidfuzz 3.14.5 | 52 passed |
+| `uv run --locked pytest ../scripts/tests -q` in `ai-service` | 44 passed, 5 skipped (they need the packages above) |
+| `uv run --locked pytest -q` in `ai-service` | 250 passed |
+| Annotator B's page in Edge, on a scratch copy with dummy answers | It loads, and its download has the format that `import` reads |
+| Final CNN scorer with the real model and generated stand-in images | Runs; its numbers mean nothing and were not kept |
+| `cnn_rejection_probe.py` with default options | Identical to the committed evidence |
+| `final_test_gate.py` | Both studies closed |
+
+Not run: remote CI, which does not include `scripts/tests`; the backend and mobile suites (no files changed there); the final scorer in the locked training environment on Moayed's computer.
+
+### Still needed
+
+| Who | Action |
+|---|---|
+| Omar Elnamla | Label 212 names (sheet A). Confirm or correct the two image approvals. Accept the final test protocol. Help take the unknown photos |
+| Omar Qaid | Label 212 names (sheet B). Help take the unknown photos |
+| Garrah Thabit | Help take the unknown photos |
+| Moayed Mohamed | Decide the disagreements. Push a revised CNN rejection. Answer the protocol's questions and accept it. Authorise the Phase 5 run |
+| A person who has not seen the cases | Write a held-out request set |
+
+**Issue #40 remains partially covered.**

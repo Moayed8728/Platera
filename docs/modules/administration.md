@@ -122,7 +122,7 @@ Both are counted live from Merchant's own rules, not estimated. `listingsVisible
 
 V8 adds the nullable `app_user.display_name`. Characters are counted as Unicode code points. `Profile` has `displayName` only when one is set, so older clients keep working. If two devices save a name, the last one wins; the row is locked, so a status or password change at the same time is not lost. Email, role, status and approval cannot be edited. Administrators do not see the name in the account directory.
 
-In Flutter, `AccountScreen.open(context)` shows the email, the name field and **Change password**. The admin app bar links to it; the customer and merchant homes can use the same link without a shared route.
+In Flutter, `AccountScreen.open(context)` shows the email, the name field and **Change password**. The admin app bar links to it; the customer and merchant homes link to it too.
 
 ## Implemented in ADM-003 (input and log hardening)
 
@@ -170,7 +170,7 @@ In the app, the Overview tab shows **Orders placed** and **Orders collected**. I
 ## Pending
 
 - `ordersCancelled` and customer savings, if Moayed adds them to the contract.
-- **Your account** links (name and password) from customer and merchant homes (Qaid and Garrah screens).
+- An independent human security review of ADM-003; none is recorded yet.
 - The project owner's acceptance of the [provisioning procedure](#administrator-provisioning).
 
 ## V3 delivery boundary

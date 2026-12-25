@@ -56,9 +56,20 @@ def test_default_run_never_scores_the_held_out_test_split(tmp_path):
     assert all("test" not in entry for entry in report["methods"].values())
 
 
-def test_neural_models_cannot_be_scored_on_the_held_out_split(tmp_path):
+def test_neural_models_cannot_be_scored_on_the_held_out_split_while_the_gate_is_closed(tmp_path, capsys):
     with pytest.raises(SystemExit):
         mb.main(["--neural", str(tmp_path), "--final"])
+    assert "final matching test is closed" in capsys.readouterr().err
+
+
+def test_an_open_gate_still_requires_the_declared_run(tmp_path, monkeypatch, capsys):
+    protocol = mb.gate.load(mb.gate.PROTOCOL)
+    protocol["matching"].update(datasetDirectory="elsewhere", resultFile="elsewhere/result.json")
+    monkeypatch.setattr(mb.gate, "load", lambda path: protocol)
+    monkeypatch.setattr(mb.gate, "matching_conditions", lambda value: [])
+    with pytest.raises(SystemExit):
+        mb.main(["--neural", str(tmp_path), "--final", "--out", str(tmp_path / "other.json")])
+    assert "declared dataset" in capsys.readouterr().err
 
 
 def test_proposals_count_right_wrong_and_asked():

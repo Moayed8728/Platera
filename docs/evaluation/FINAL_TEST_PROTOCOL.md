@@ -37,7 +37,7 @@ The scripts cannot check who edited the file, so a reviewer compares each entry 
 Moayed holds the known photos, so the scorer runs on Moayed's computer with Omar Elnamla present:
 
 ```sh
-uv --directory ai-service/training run --locked python ../../scripts/cnn_final_evaluation.py --known-manifest <split folder> --known-images <image folder> --ood <ood-v1 folder>
+uv --directory ai-service/training run --locked python ../../scripts/cnn_final_evaluation.py --known-manifest <split folder> --known-images <image folder> --ood <ood-v3 folder>
 ```
 
 ## Reviewing a revised CNN rejection

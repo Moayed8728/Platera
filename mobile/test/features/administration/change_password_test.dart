@@ -75,7 +75,9 @@ void main() {
         role: UserRole.admin,
       ),
     );
-    await tester.tap(find.byTooltip('Change password'));
+    await tester.tap(find.byTooltip('Your account'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Change password'));
     await tester.pumpAndSettle();
 
     await fill(tester, current: 'current password 1', next: 'new password 22');

@@ -77,7 +77,6 @@ paths:
     patch:
       operationId: updateOwnProfile
       x-required-role: signed
-      x-implementation-status: accepted-contract-pending-provider
       security: [{Bearer: []}]
       description: Updates the caller's display name. An empty object is rejected with 400 and leaves the profile unchanged. Explicit null clears the name. The server trims outer Unicode whitespace and rejects blank or NUL-containing names.
       requestBody:

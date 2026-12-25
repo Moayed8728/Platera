@@ -114,11 +114,21 @@ Both are counted live from Merchant's own rules, not estimated. `listingsVisible
 
 **App.** The account sheet has **Disable account** or **Enable account**, which asks for a reason. It is not offered on the administrator's own account. After a password change the app signs out and asks for the new password.
 
+## Implemented in ADM-003 (profile name)
+
+| Operation | Behaviour |
+|---|---|
+| `PATCH /api/v1/users/me` | Signed-in users, own profile only. Body `{"displayName":"..."}`; `null` clears it. `200` with the profile. `400` for an empty body, a blank name, more than 80 characters after trimming, a NUL, a value that is not text, or any other field |
+
+V8 adds the nullable `app_user.display_name`. Characters are counted as Unicode code points. `Profile` has `displayName` only when one is set, so older clients keep working. If two devices save a name, the last one wins; the row is locked, so a status or password change at the same time is not lost. Email, role, status and approval cannot be edited. Administrators do not see the name in the account directory.
+
+In Flutter, `AccountScreen.open(context)` shows the email, the name field and **Change password**. The admin app bar links to it; the customer and merchant homes can use the same link without a shared route.
+
 ## Pending
 
 - Order statistics (`/api/v1/admin/statistics`) once orders exist (MKT-002, INT-001). Nothing is estimated before then.
 - Linking an approved merchant to the stores they own (the merchant endpoints must still check store ownership).
-- Change password links from customer and merchant homes (Qaid and Garrah screens).
+- **Your account** links (name and password) from customer and merchant homes (Qaid and Garrah screens).
 - Administrator provisioning outside `dev` follows the manual process in ADR 0004 decision 6; there is no endpoint.
 
 ## V3 delivery boundary

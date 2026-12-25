@@ -40,8 +40,8 @@ def test_password_and_throttle_paths_are_documented_without_writer_activation():
     assert paths["/api/v1/auth/login"]["post"]["responses"]["429"]["$ref"].endswith("/Throttled")
     assert "204" in paths["/api/v1/users/me/password"]["post"]["responses"]
     assert "/api/v1/admin/users/{userId}" in paths
-    assert "x-implementation-status" not in paths["/api/v1/admin/users/{userId}/status"]["patch"]
-    assert paths["/api/v1/users/me"]["patch"]["x-implementation-status"] == "accepted-contract-pending-provider"
+    for path in ("/api/v1/admin/users/{userId}/status", "/api/v1/users/me"):
+        assert "x-implementation-status" not in paths[path]["patch"]
 
 
 def test_profile_and_status_mutations_reject_privileged_and_blank_fields():

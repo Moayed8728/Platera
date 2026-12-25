@@ -49,6 +49,26 @@ class AdministrationMigrationTest {
         }
     }
 
+    @Test
+    void displayNameStartsEmptyAndRefusesBlankOrLongValues() throws Exception {
+        try (var server = EmbeddedPostgres.builder().start()) {
+            var database = server.getPostgresDatabase();
+            migrate(database, "7");
+            var jdbc = new JdbcTemplate(database);
+            jdbc.update("INSERT INTO app_user (id, email, role) VALUES (?, 'old.user@example.invalid', 'CUSTOMER')",
+                    UUID.randomUUID());
+
+            assertThat(migrate(database, "8")).isEqualTo(1);
+
+            assertThat(jdbc.queryForObject("SELECT display_name FROM app_user", String.class)).isNull();
+            assertThat(jdbc.update("UPDATE app_user SET display_name = ?", "x".repeat(80))).isEqualTo(1);
+            for (var wrong : new String[] {"", "  ", "x".repeat(81)}) {
+                assertThatThrownBy(() -> jdbc.update("UPDATE app_user SET display_name = ?", wrong))
+                        .isInstanceOf(DataIntegrityViolationException.class);
+            }
+        }
+    }
+
     private static int migrate(DataSource database, String version) {
         return Flyway.configure().dataSource(database).locations("classpath:db/migration").target(version).load()
                 .migrate().migrationsExecuted;

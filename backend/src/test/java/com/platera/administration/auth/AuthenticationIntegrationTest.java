@@ -25,7 +25,7 @@ class AuthenticationIntegrationTest extends PostgresIntegrationTest {
         var versions = jdbc.queryForList(
                 "SELECT coalesce(version, 'R') FROM flyway_schema_history WHERE success ORDER BY installed_rank",
                 String.class);
-        assertThat(versions).containsExactly("1", "2", "3", "4", "5", "6", "7", "R", "R", "R", "R");
+        assertThat(versions).containsExactly("1", "2", "3", "4", "5", "6", "7", "8", "R", "R", "R", "R");
         assertThat(jdbc.queryForObject(
                 "SELECT status || ' ' || merchant_approval FROM app_user WHERE email = 'merchant@example.invalid'",
                 String.class))

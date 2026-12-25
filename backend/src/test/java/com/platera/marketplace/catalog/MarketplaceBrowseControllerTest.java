@@ -75,6 +75,24 @@ class MarketplaceBrowseControllerTest {
     }
 
     @Test
+    void discoversAvailableOffersWithAValidatedCategoryAndSearch() throws Exception {
+        var offer = new CatalogReadPort.Listing(LISTING_ID, STORE_ID, UUID.randomUUID(), null,
+                "Pandan buns", new BigDecimal("11.00"), new BigDecimal("7.00"),
+                Instant.parse("2030-01-01T00:00:00Z"), new BigDecimal("250"), "G", 7, "Bakery", "Pickup counter");
+        when(catalog.discover(0, 8, "pandan", "Bakery"))
+                .thenReturn(new CatalogReadPort.Page<>(List.of(offer), 0, 8, 1));
+
+        mvc.perform(get("/api/v1/listings").queryParam("size", "8").queryParam("q", "pandan")
+                        .queryParam("category", "Bakery"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.items[0].category").value("Bakery"))
+                .andExpect(jsonPath("$.items[0].description").value("Pickup counter"))
+                .andExpect(jsonPath("$.items[0].availablePackages").value(7));
+        mvc.perform(get("/api/v1/listings").queryParam("size", "101"))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
     void rejectsInvalidBrowseFilters() throws Exception {
         mvc.perform(get("/api/v1/stores/{storeId}/listings", STORE_ID)
                         .queryParam("size", "101")

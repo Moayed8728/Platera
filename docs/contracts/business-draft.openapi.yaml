@@ -153,6 +153,27 @@ paths:
         '400': {$ref: '#/components/responses/Problem'}
         '401': {$ref: '#/components/responses/Problem'}
         '503': {$ref: '#/components/responses/Problem'}
+  /api/v1/listings:
+    get:
+      operationId: discoverListings
+      description: Paged, currently available offers ordered by expiry. Search matches product names and category matches exactly ignoring case.
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+        - name: q
+          in: query
+          schema: {type: string, maxLength: 100}
+        - name: category
+          in: query
+          schema: {type: string, maxLength: 80}
+      responses:
+        '200':
+          description: Currently available offers, including an empty page for no results.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ListingPage'}
+        '400': {$ref: '#/components/responses/Problem'}
   /api/v1/listings/{listingId}:
     parameters:
       - name: listingId
@@ -462,7 +483,7 @@ paths:
     get:
       operationId: listMerchantIngredientOptions
       x-required-role: approved merchant
-      x-implementation-status: proposed-contract-pending-owner-review
+      x-implementation-status: implemented-pending-acceptance
       description: Lists canonical Java ingredient IDs and names, ordered by canonical name then ID. The list is shared across approved merchants and carries no product or safety data.
       security: [{Bearer: []}]
       parameters:
@@ -1211,6 +1232,8 @@ components:
         id: {$ref: '#/components/schemas/Id'}
         name: {$ref: '#/components/schemas/Label'}
         city: {$ref: '#/components/schemas/Label'}
+        description: {type: [string, 'null'], maxLength: 500}
+        pickupInstructions: {type: [string, 'null'], maxLength: 500}
     ListingInput:
       type: object
       required: [productId, originalPrice, discountedPrice, expiresAt, onHand]
@@ -1243,6 +1266,8 @@ components:
         packageQuantity: {$ref: '#/components/schemas/Quantity'}
         packageUnit: {$ref: '#/components/schemas/Unit'}
         availablePackages: {"type":"integer","minimum":0}
+        category: {type: [string, 'null'], maxLength: 80}
+        description: {type: [string, 'null'], maxLength: 500}
     Availability:
       type: object
       required: [listingId, availablePackages, expiresAt]

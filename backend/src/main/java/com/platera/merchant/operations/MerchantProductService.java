@@ -28,6 +28,20 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Service
 public class MerchantProductService {
+    public record IngredientOption(UUID id, String name) {}
+
+    @Transactional(readOnly = true)
+    public Page<IngredientOption> ingredients(int page, int size) {
+        var count = jdbc.sql("SELECT count(*) FROM ingredient").query(Long.class).single();
+        var items = jdbc.sql("""
+                SELECT id, canonical_name FROM ingredient
+                ORDER BY canonical_name, id LIMIT :size OFFSET :offset
+                """).param("size", size).param("offset", (long) page * size)
+                .query((row, index) -> new IngredientOption(row.getObject("id", UUID.class),
+                        row.getString("canonical_name"))).list();
+        return new Page<>(items, page, size, count);
+    }
+
     private static final String SELECT = """
             SELECT p.id, p.name, p.description, p.category, p.ingredient_id, p.package_quantity, p.package_unit,
                    p.active, EXISTS (SELECT 1 FROM listing l WHERE l.product_id = p.id) AS listed

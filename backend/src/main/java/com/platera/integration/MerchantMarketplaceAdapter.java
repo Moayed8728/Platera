@@ -29,7 +29,7 @@ public class MerchantMarketplaceAdapter implements CatalogReadPort, PickupReadPo
     @Override
     public Page<Store> findStores(int page, int size) {
         var stores = merchant.activeStores().stream()
-                .map(store -> new Store(store.id(), store.name(), store.city()))
+                .map(store -> new Store(store.id(), store.name(), store.city(), store.description(), store.pickupInstructions()))
                 .sorted(Comparator.comparing(Store::name).thenComparing(store -> store.id().toString())).toList();
         return page(stores, page, size);
     }
@@ -67,6 +67,18 @@ public class MerchantMarketplaceAdapter implements CatalogReadPort, PickupReadPo
                 .toList());
     }
 
+    @Override
+    public Page<Listing> discover(int page, int size, String query, String category) {
+        String search = query == null ? "" : query.strip().toLowerCase(Locale.ROOT);
+        var offers = merchant.availableOffers(clock.instant()).stream()
+                .map(MerchantMarketplaceAdapter::listing)
+                .filter(item -> item.name().toLowerCase(Locale.ROOT).contains(search))
+                .filter(item -> category == null || category.equalsIgnoreCase(item.category()))
+                .sorted(Comparator.comparing(Listing::expiresAt).thenComparing(Listing::id))
+                .toList();
+        return page(offers, page, size);
+    }
+
     private boolean visibleStore(UUID id) {
         return merchant.activeStores().stream().anyMatch(store -> store.id().equals(id));
     }
@@ -74,7 +86,7 @@ public class MerchantMarketplaceAdapter implements CatalogReadPort, PickupReadPo
     private static Listing listing(MerchantCatalog.Offer offer) {
         return new Listing(offer.listingId(), offer.storeId(), offer.productId(), offer.ingredientId(), offer.name(),
                 offer.originalPrice(), offer.discountedPrice(), offer.expiresAt(), offer.packageQuantity(),
-                offer.packageUnit().name(), offer.availablePackages());
+                offer.packageUnit().name(), offer.availablePackages(), offer.category(), offer.description());
     }
 
     private static <T> Page<T> page(List<T> values, int page, int size) {

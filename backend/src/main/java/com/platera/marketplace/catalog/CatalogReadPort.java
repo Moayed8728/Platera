@@ -15,6 +15,10 @@ public interface CatalogReadPort {
 
     Optional<Listing> findListing(UUID listingId);
 
+    default Page<Listing> discover(int page, int size, String query, String category) {
+        return new Page<>(List.of(), page, size, 0);
+    }
+
     enum Sort { PRICE_ASC, EXPIRY_ASC }
 
     record Page<T>(List<T> items, int page, int size, long total) {
@@ -23,7 +27,9 @@ public interface CatalogReadPort {
         }
     }
 
-    record Store(UUID id, String name, String city) {}
+    record Store(UUID id, String name, String city, String description, String pickupInstructions) {
+        public Store(UUID id, String name, String city) { this(id, name, city, null, null); }
+    }
 
     /** Values are projections from Merchant; this module never persists stock or prices. */
     record Listing(
@@ -37,5 +43,12 @@ public interface CatalogReadPort {
             Instant expiresAt,
             BigDecimal packageQuantity,
             String packageUnit,
-            int availablePackages) {}
+            int availablePackages, String category, String description) {
+        public Listing(UUID id, UUID storeId, UUID productId, UUID ingredientId, String name,
+                       BigDecimal originalPrice, BigDecimal discountedPrice, Instant expiresAt,
+                       BigDecimal packageQuantity, String packageUnit, int availablePackages) {
+            this(id, storeId, productId, ingredientId, name, originalPrice, discountedPrice, expiresAt,
+                    packageQuantity, packageUnit, availablePackages, null, null);
+        }
+    }
 }

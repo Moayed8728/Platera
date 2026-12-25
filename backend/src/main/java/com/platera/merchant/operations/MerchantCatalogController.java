@@ -49,6 +49,13 @@ public class MerchantCatalogController {
         return stores.create(merchant, input);
     }
 
+    @GetMapping("/ingredients")
+    Page<MerchantProductService.IngredientOption> ingredients(
+            @RequestParam(defaultValue = "0") @Min(0) int page,
+            @RequestParam(defaultValue = "20") @Min(1) @Max(100) int size) {
+        return products.ingredients(page, size);
+    }
+
     @GetMapping("/products")
     Page<MerchantProduct> listOwnedProducts(@RequestParam(defaultValue = "0") @Min(0) int page,
                                             @RequestParam(defaultValue = "20") @Min(1) @Max(100) int size,

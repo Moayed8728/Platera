@@ -23,7 +23,7 @@ public class MerchantCatalog {
             FROM product
             """;
     private static final String OFFERS = """
-            SELECT l.id, l.store_id, l.product_id, p.ingredient_id, p.name,
+            SELECT l.id, l.store_id, l.product_id, p.ingredient_id, p.name, p.category, p.description,
                    p.package_quantity, p.package_unit, l.original_price, l.discounted_price, l.expires_at,
                    COALESCE(i.on_hand, 0) AS on_hand, COALESCE(i.reserved, 0) AS reserved,
                    CASE
@@ -110,7 +110,8 @@ public class MerchantCatalog {
                 row.getObject("product_id", UUID.class), row.getObject("ingredient_id", UUID.class),
                 row.getString("name"), row.getBigDecimal("package_quantity"), Unit.valueOf(row.getString("package_unit")),
                 row.getBigDecimal("original_price"), row.getBigDecimal("discounted_price"), instant(row, "expires_at"),
-                row.getInt("on_hand"), row.getInt("reserved"), Eligibility.valueOf(row.getString("eligibility")));
+                row.getInt("on_hand"), row.getInt("reserved"), Eligibility.valueOf(row.getString("eligibility")),
+                row.getString("category"), row.getString("description"));
     }
 
     private static Instant instant(ResultSet row, String column) throws SQLException {
@@ -130,7 +131,13 @@ public class MerchantCatalog {
     public record Offer(UUID listingId, UUID storeId, UUID productId, UUID ingredientId, String name,
                         BigDecimal packageQuantity, Unit packageUnit, BigDecimal originalPrice,
                         BigDecimal discountedPrice, Instant expiresAt, int onHand, int reserved,
-                        Eligibility eligibility) {
+                        Eligibility eligibility, String category, String description) {
+        public Offer(UUID listingId, UUID storeId, UUID productId, UUID ingredientId, String name,
+                     BigDecimal packageQuantity, Unit packageUnit, BigDecimal originalPrice,
+                     BigDecimal discountedPrice, Instant expiresAt, int onHand, int reserved, Eligibility eligibility) {
+            this(listingId, storeId, productId, ingredientId, name, packageQuantity, packageUnit, originalPrice,
+                    discountedPrice, expiresAt, onHand, reserved, eligibility, null, null);
+        }
         public int availablePackages() {
             return eligibility == Eligibility.AVAILABLE ? onHand - reserved : 0;
         }

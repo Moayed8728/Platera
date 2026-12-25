@@ -62,6 +62,17 @@ public class MarketplaceBrowseController {
                 .orElseThrow(() -> new MarketplaceProblem(HttpStatus.NOT_FOUND, "STORE_NOT_FOUND", "Store not found."));
     }
 
+    @GetMapping("/listings")
+    public PageResponse<ListingResponse> discover(
+            @RequestParam(defaultValue = "0") @Min(0) int page,
+            @RequestParam(defaultValue = "20") @Min(1) @Max(100) int size,
+            @RequestParam(required = false) @Size(max = 100) String q,
+            @RequestParam(required = false) @Size(max = 80) String category) {
+        var result = catalog.discover(page, size, q, category);
+        return new PageResponse<>(result.items().stream().map(ListingResponse::from).toList(),
+                result.page(), result.size(), result.total());
+    }
+
     @GetMapping("/listings/{listingId}")
     public ResponseEntity<ListingResponse> listing(@PathVariable UUID listingId) {
         return catalog.findListing(listingId)
@@ -87,9 +98,9 @@ public class MarketplaceBrowseController {
         }
     }
 
-    public record StoreResponse(UUID id, String name, String city) {
+    public record StoreResponse(UUID id, String name, String city, String description, String pickupInstructions) {
         static StoreResponse from(CatalogReadPort.Store store) {
-            return new StoreResponse(store.id(), store.name(), store.city());
+            return new StoreResponse(store.id(), store.name(), store.city(), store.description(), store.pickupInstructions());
         }
     }
 
@@ -103,12 +114,12 @@ public class MarketplaceBrowseController {
             Instant expiresAt,
             String packageQuantity,
             String packageUnit,
-            int availablePackages) {
+            int availablePackages, String category, String description) {
         static ListingResponse from(CatalogReadPort.Listing listing) {
             return new ListingResponse(listing.id(), listing.storeId(), listing.productId(),
                     listing.name(), money(listing.originalPrice()), money(listing.discountedPrice()),
                     listing.expiresAt(), listing.packageQuantity().stripTrailingZeros().toPlainString(),
-                    listing.packageUnit(), listing.availablePackages());
+                    listing.packageUnit(), listing.availablePackages(), listing.category(), listing.description());
         }
 
         private static String money(BigDecimal value) {

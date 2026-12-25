@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:platera/features/administration/data/auth_api.dart';
+import 'package:platera/core/session/session.dart';
 import 'package:platera/features/administration/presentation/change_password_screen.dart';
+import 'package:platera/features/administration/presentation/sign_in_screen.dart';
 
 import '../../support/fakes.dart';
 
-/// Opens the screen from a stand-in home so a successful change can pop back.
+/// Opens the screen from a stand-in home, without the app's session.
 Future<void> openChangePassword(WidgetTester tester, AuthApi api) async {
   await tester.pumpWidget(
     ProviderScope(
@@ -58,17 +60,34 @@ class _ThrottledAuthApi extends FakeAuthApi {
 }
 
 void main() {
-  testWidgets('changing the password returns to the previous screen', (
+  testWidgets('changing the password signs out and asks to sign in again', (
     tester,
   ) async {
     final api = FakeAuthApi();
-    await openChangePassword(tester, api);
+    final tokens = MemoryTokenStore('old-token');
+    await startApp(
+      tester,
+      api: api,
+      tokens: tokens,
+      fetchProfile: (_) async => const AccountProfile(
+        id: '00000000-0000-4000-8000-000000000009',
+        email: 'admin@example.com',
+        role: UserRole.admin,
+      ),
+    );
+    await tester.tap(find.byTooltip('Change password'));
+    await tester.pumpAndSettle();
 
     await fill(tester, current: 'current password 1', next: 'new password 22');
 
     expect(api.passwordChanges, ['new password 22']);
-    expect(find.text('Password changed'), findsOneWidget);
-    expect(find.text('Open'), findsOneWidget);
+    expect(tokens.token, isNull);
+    expect(find.byType(SignInScreen), findsOneWidget);
+    expect(find.byType(ChangePasswordScreen), findsNothing);
+    expect(
+      find.text('Password changed. Sign in with your new password.'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('form checks run before calling Java', (tester) async {

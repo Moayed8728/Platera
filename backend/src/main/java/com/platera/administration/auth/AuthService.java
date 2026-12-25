@@ -103,8 +103,8 @@ public class AuthService {
 
     /**
      * Changes the signed-in user's password after checking the current one. Wrong current passwords are throttled per
-     * account, so a stolen access token cannot be used to guess the password. Existing tokens stay valid until they
-     * expire (at most the access-token lifetime); see ADR 0004.
+     * account, so a stolen access token cannot be used to guess the password. Success revokes every existing token,
+     * including the caller's, so the client signs in again; see ADR 0004.
      */
     @Transactional
     public void changePassword(AuthenticatedUser user, String currentPassword, String newPassword) {

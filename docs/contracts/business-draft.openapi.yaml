@@ -99,7 +99,7 @@ paths:
       operationId: changeOwnPassword
       x-required-role: signed
       security: [{Bearer: []}]
-      description: Implemented ADM-003. Requires the current password. Current rollout does not revoke other tokens; token-version rollout requires reserved V7 and independent security review.
+      description: Implemented ADM-003. Requires the current password. Success revokes every existing token for the account, including the caller's, so the client signs in again.
       requestBody:
         required: true
         content:
@@ -604,7 +604,6 @@ paths:
     patch:
       operationId: setAdminUserStatus
       x-required-role: admin
-      x-implementation-status: accepted-contract-pending-provider
       security: [{Bearer: []}]
       parameters:
         - {name: userId, in: path, required: true, schema: {$ref: '#/components/schemas/Id'}}
@@ -1243,8 +1242,8 @@ components:
         id: {$ref: '#/components/schemas/Id'}
         actorId: {$ref: '#/components/schemas/Id'}
         actorEmail: {"type":"string","format":"email"}
-        action: {"type":"string","enum":["MERCHANT_APPROVED","MERCHANT_REJECTED","LISTING_HIDDEN","LISTING_SHOWN"]}
-        subjectType: {"type":"string","enum":["MERCHANT","LISTING"]}
+        action: {"type":"string","enum":["MERCHANT_APPROVED","MERCHANT_REJECTED","LISTING_HIDDEN","LISTING_SHOWN","ACCOUNT_DISABLED","ACCOUNT_ENABLED"]}
+        subjectType: {"type":"string","enum":["MERCHANT","LISTING","ACCOUNT"]}
         subjectId: {$ref: '#/components/schemas/Id'}
         reason: {"type":"string","minLength":1,"maxLength":500}
         occurredAt: {$ref: '#/components/schemas/Timestamp'}

@@ -217,30 +217,7 @@ class _OverviewTabState extends ConsumerState<_OverviewTab> {
             padding: const EdgeInsets.all(AppSpacing.medium),
             children: [
               for (final (label, value, icon) in tiles)
-                Card(
-                  child: Padding(
-                    padding: const EdgeInsets.all(AppSpacing.medium),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Icon(
-                          icon,
-                          color: Theme.of(context).colorScheme.primary,
-                        ),
-                        Text(
-                          '$value',
-                          style: Theme.of(context).textTheme.headlineSmall,
-                        ),
-                        Text(
-                          label,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
+                MetricCard(label: label, value: value, icon: icon),
             ],
           ),
         );

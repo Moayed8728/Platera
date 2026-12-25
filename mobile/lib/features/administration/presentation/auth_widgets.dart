@@ -70,7 +70,7 @@ class BrandHeader extends StatelessWidget {
               CircleAvatar(
                 radius: 22,
                 backgroundColor: Colors.white.withValues(alpha: .18),
-                child: const Icon(Icons.eco, color: Colors.white),
+                child: const Icon(Icons.eco_rounded, color: Color(0xFFC8EE81)),
               ),
               const SizedBox(width: 12),
               Text(

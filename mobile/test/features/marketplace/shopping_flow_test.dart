@@ -247,7 +247,7 @@ void main() {
     expect(find.text('Placed · RM 12.00'), findsOneWidget);
     await tester.tap(find.text('Meals'));
     await tester.pumpAndSettle();
-    expect(find.text('Meal planning isn\'t available yet'), findsOneWidget);
+    expect(find.text('Matching offers'), findsOneWidget);
     server.setStatus(order.id, 'READY_FOR_PICKUP');
     await tester.tap(find.text('Orders').last);
     await tester.pumpAndSettle();

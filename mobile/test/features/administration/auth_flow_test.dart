@@ -50,6 +50,8 @@ void main() {
     await tapButton(tester, 'Sign in');
 
     expect(find.text('Marketplace'), findsOneWidget);
+    await tester.tap(find.text('Profile'));
+    await tester.pumpAndSettle();
     expect(find.text('omar@example.com'), findsOneWidget);
     expect(tokens.token, 'token-for-omar@example.com');
   });

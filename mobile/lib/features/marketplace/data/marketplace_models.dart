@@ -29,17 +29,23 @@ class MarketplaceStore {
     required this.id,
     required this.name,
     required this.city,
+    this.description,
+    this.pickupInstructions,
   });
 
   final String id;
   final String name;
   final String city;
+  final String? description;
+  final String? pickupInstructions;
 
   factory MarketplaceStore.fromJson(Map<String, dynamic> json) =>
       MarketplaceStore(
         id: json['id'] as String,
         name: json['name'] as String,
         city: json['city'] as String,
+        description: json['description'] as String?,
+        pickupInstructions: json['pickupInstructions'] as String?,
       );
 }
 
@@ -55,6 +61,8 @@ class MarketplaceListing {
     required this.packageQuantity,
     required this.packageUnit,
     required this.availablePackages,
+    this.category,
+    this.description,
   });
 
   final String id;
@@ -67,6 +75,8 @@ class MarketplaceListing {
   final String packageQuantity;
   final String packageUnit;
   final int availablePackages;
+  final String? category;
+  final String? description;
 
   String get packageLabel => '$packageQuantity $packageUnit';
   String get availabilityLabel => availablePackages == 1
@@ -85,5 +95,7 @@ class MarketplaceListing {
         packageQuantity: json['packageQuantity'] as String,
         packageUnit: json['packageUnit'] as String,
         availablePackages: json['availablePackages'] as int,
+        category: json['category'] as String?,
+        description: json['description'] as String?,
       );
 }

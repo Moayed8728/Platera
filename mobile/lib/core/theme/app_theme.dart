@@ -29,7 +29,13 @@ extension AppSemanticColorScheme on ColorScheme {
 }
 
 ThemeData appTheme() {
-  final colors = ColorScheme.fromSeed(seedColor: const Color(0xFF216346));
+  final colors = ColorScheme.fromSeed(seedColor: const Color(0xFF206047))
+      .copyWith(
+        primary: const Color(0xFF206047),
+        surface: const Color(0xFFFAF8F2),
+        surfaceContainerLow: const Color(0xFFFFFDFA),
+        tertiaryContainer: const Color(0xFFFFD9AD),
+      );
   final shape = RoundedRectangleBorder(
     borderRadius: BorderRadius.circular(AppRadius.card),
   );

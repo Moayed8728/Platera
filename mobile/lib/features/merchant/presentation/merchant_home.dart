@@ -353,7 +353,7 @@ class _MerchantDashboardState extends ConsumerState<MerchantDashboard> {
                 ),
                 children: [
                   for (final (label, value, icon) in tiles)
-                    _MetricTile(label: label, value: value, icon: icon),
+                    MetricCard(label: label, value: value, icon: icon),
                 ],
               ),
               const SizedBox(height: AppSpacing.small),
@@ -366,41 +366,6 @@ class _MerchantDashboardState extends ConsumerState<MerchantDashboard> {
           ),
         );
       },
-    );
-  }
-}
-
-class _MetricTile extends StatelessWidget {
-  const _MetricTile({
-    required this.label,
-    required this.value,
-    required this.icon,
-  });
-
-  final String label;
-  final int value;
-  final IconData icon;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Semantics(
-      label: '$label: $value',
-      excludeSemantics: true,
-      child: Card(
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.regular),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Icon(icon, color: theme.colorScheme.primary),
-              Text('$value', style: theme.textTheme.headlineSmall),
-              Text(label, maxLines: 2, overflow: TextOverflow.ellipsis),
-            ],
-          ),
-        ),
-      ),
     );
   }
 }

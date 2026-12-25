@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
+import 'data/marketplace_models.dart';
 import 'presentation/cart_screen.dart';
 import 'presentation/checkout_screen.dart';
 import 'presentation/customer_shell.dart';
@@ -23,6 +24,9 @@ List<RouteBase> marketplaceRoutes(GlobalKey<NavigatorState> root) => [
                 path: 'stores/:storeId/listings',
                 parentNavigatorKey: root,
                 builder: (_, state) => MarketplaceListingsScreen(
+                  store: state.extra is MarketplaceStore
+                      ? state.extra as MarketplaceStore
+                      : null,
                   storeId: state.pathParameters['storeId']!,
                 ),
               ),

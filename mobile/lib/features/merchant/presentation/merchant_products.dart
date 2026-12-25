@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/app_theme.dart';
+import '../../../core/network/api_client.dart';
 import '../../../core/widgets/shared_widgets.dart';
 import '../catalog_listing.dart';
 import '../data/merchant_api.dart';
@@ -121,6 +122,65 @@ class _ProductFormState extends ConsumerState<ProductForm> {
   late PackageUnit _unit = widget.product?.packageUnit ?? PackageUnit.grams;
   late bool _active = widget.product?.active ?? true;
   bool _saving = false;
+  bool _loadingIngredients = false;
+  late String? _ingredientId = widget.product?.ingredientId;
+  String? _ingredientName;
+
+  Future<void> _chooseIngredient() async {
+    setState(() => _loadingIngredients = true);
+    final items = <Map<String, dynamic>>[];
+    try {
+      final api = ref.read(apiClientProvider);
+      for (var page = 0; ; page++) {
+        final response = await api.get<Map<String, dynamic>>(
+          '/api/v1/merchant/ingredients',
+          queryParameters: {'page': page, 'size': 100},
+        );
+        final body = response.data!;
+        items.addAll((body['items'] as List).cast<Map<String, dynamic>>());
+        if (items.length >= (body['total'] as int) ||
+            (body['items'] as List).isEmpty) {
+          break;
+        }
+      }
+      if (!mounted) return;
+      final selection = await showModalBottomSheet<Map<String, dynamic>>(
+        context: context,
+        showDragHandle: true,
+        builder: (context) => SafeArea(
+          child: ListView(
+            children: [
+              ListTile(
+                title: const Text('No match'),
+                onTap: () => Navigator.pop(context, <String, dynamic>{}),
+              ),
+              for (final item in items)
+                ListTile(
+                  title: Text(item['name'] as String),
+                  onTap: () => Navigator.pop(context, item),
+                ),
+            ],
+          ),
+        ),
+      );
+      if (mounted && selection != null) {
+        setState(() {
+          _ingredientId = selection['id'] as String?;
+          _ingredientName = selection['name'] as String?;
+        });
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Ingredients could not be loaded. Please retry.'),
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _loadingIngredients = false);
+    }
+  }
 
   /// Listed products keep name, package and ingredient (Java returns 409).
   bool get _identityLocked => widget.product?.listed ?? false;
@@ -155,7 +215,7 @@ class _ProductFormState extends ConsumerState<ProductForm> {
       category: emptyToNull(_category.text),
       // Ingredient mapping is reviewed with the Cognitive module; it is kept
       // as stored and never guessed from the product name.
-      ingredientId: widget.product?.ingredientId,
+      ingredientId: _ingredientId,
       packageQuantity: _quantity.text.trim(),
       packageUnit: _unit,
     );
@@ -275,17 +335,21 @@ class _ProductFormState extends ConsumerState<ProductForm> {
                 onChanged: (value) => setState(() => _active = value),
               ),
             const SizedBox(height: AppSpacing.small),
-            // Read-only until Moayed accepts an ingredient list route; see
-            // docs/handovers/MER-003-INGREDIENT-SOURCE.md.
-            InputDecorator(
-              decoration: const InputDecoration(
-                labelText: 'Matched ingredient',
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              title: const Text('Matched ingredient'),
+              subtitle: Text(
+                _ingredientName ??
+                    (_ingredientId == null
+                        ? 'Unknown. Meal suggestions cannot use this product yet.'
+                        : 'Matched to a PLATERA ingredient'),
               ),
-              child: Text(
-                widget.product?.ingredientId == null
-                    ? 'Unknown. Meal suggestions can\'t use this product yet.'
-                    : 'Matched to a PLATERA ingredient. Saving keeps it.',
-              ),
+              trailing: _loadingIngredients
+                  ? const CircularProgressIndicator()
+                  : const Icon(Icons.chevron_right),
+              onTap: _identityLocked || _saving || _loadingIngredients
+                  ? null
+                  : _chooseIngredient,
             ),
             const SizedBox(height: AppSpacing.small),
             Text(

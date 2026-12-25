@@ -4,144 +4,29 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/format/kl_time.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../../core/session/session.dart';
 import '../../../core/widgets/shared_widgets.dart';
 import '../data/marketplace_models.dart';
 import '../data/marketplace_repository.dart';
 import 'cart_widgets.dart';
+import 'marketplace_discovery.dart';
+import 'marketplace_imagery.dart';
 
-class MarketplaceHomeScreen extends ConsumerStatefulWidget {
+class MarketplaceHomeScreen extends StatelessWidget {
   const MarketplaceHomeScreen({super.key});
 
   @override
-  ConsumerState<MarketplaceHomeScreen> createState() =>
-      _MarketplaceHomeScreenState();
-}
-
-class _MarketplaceHomeScreenState extends ConsumerState<MarketplaceHomeScreen> {
-  int _page = 0;
-
-  @override
-  Widget build(BuildContext context) {
-    final stores = ref.watch(storePageProvider(_page));
-    final profile = ref.watch(sessionProvider).profile;
-    final theme = Theme.of(context);
-    return stores.when(
-      loading: () => const Center(child: LoadingState()),
-      error: (_, _) => ErrorState(
-        message: 'Stores could not be loaded.',
-        retry: () => ref.invalidate(storePageProvider(_page)),
-      ),
-      data: (page) => ListView(
-        padding: const EdgeInsets.all(AppSpacing.medium),
-        children: [
-          if (profile != null)
-            Padding(
-              padding: const EdgeInsets.only(bottom: AppSpacing.medium),
-              child: Text(profile.email, style: theme.textTheme.bodySmall),
-            ),
-          Card(
-            color: theme.colorScheme.primaryContainer,
-            child: Padding(
-              padding: const EdgeInsets.all(AppSpacing.large),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(
-                    Icons.eco_outlined,
-                    color: theme.colorScheme.onPrimaryContainer,
-                    size: 32,
-                  ),
-                  const SizedBox(height: AppSpacing.medium),
-                  Text(
-                    'Good food deserves another chance.',
-                    style: theme.textTheme.headlineSmall?.copyWith(
-                      color: theme.colorScheme.onPrimaryContainer,
-                    ),
-                  ),
-                  const SizedBox(height: AppSpacing.small),
-                  Text(
-                    'Browse current surplus offers from participating stores.',
-                    style: theme.textTheme.bodyLarge?.copyWith(
-                      color: theme.colorScheme.onPrimaryContainer,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: AppSpacing.large),
-          Text('Stores near you', style: theme.textTheme.headlineSmall),
-          const SizedBox(height: AppSpacing.extraSmall),
-          Text(
-            'Choose a store to see its available packages and prices.',
-            style: theme.textTheme.bodyMedium,
-          ),
-          const SizedBox(height: AppSpacing.small),
-          if (page.items.isEmpty)
-            const EmptyState(message: 'No stores are available yet.')
-          else
-            LayoutBuilder(
-              builder: (context, constraints) {
-                final columns = constraints.maxWidth >= 760 ? 2 : 1;
-                if (columns == 1) {
-                  return Column(
-                    children: [
-                      for (final store in page.items)
-                        StoreCard(
-                          name: store.name,
-                          locationLabel: store.city,
-                          onTap: () => context.push(
-                            '/customer/stores/${store.id}/listings',
-                          ),
-                        ),
-                    ],
-                  );
-                }
-                return GridView.builder(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  itemCount: page.items.length,
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    crossAxisSpacing: AppSpacing.medium,
-                    mainAxisSpacing: AppSpacing.small,
-                    mainAxisExtent: 124,
-                  ),
-                  itemBuilder: (context, index) {
-                    final store = page.items[index];
-                    return StoreCard(
-                      name: store.name,
-                      locationLabel: store.city,
-                      onTap: () =>
-                          context.push('/customer/stores/${store.id}/listings'),
-                    );
-                  },
-                );
-              },
-            ),
-          if (page.total > page.size || page.page > 0) ...[
-            const SizedBox(height: AppSpacing.medium),
-            PageControls(
-              label: 'Store page ${page.page + 1}',
-              backLabel: 'Previous stores',
-              forwardLabel: 'Next stores',
-              canGoBack: page.page > 0,
-              canGoForward: (page.page + 1) * page.size < page.total,
-              onBack: () => setState(() => _page--),
-              onForward: () => setState(() => _page++),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => const MarketplaceDiscovery();
 }
 
 class MarketplaceListingsScreen extends ConsumerStatefulWidget {
-  const MarketplaceListingsScreen({required this.storeId, super.key});
+  const MarketplaceListingsScreen({
+    required this.storeId,
+    this.store,
+    super.key,
+  });
 
   final String storeId;
+  final MarketplaceStore? store;
 
   @override
   ConsumerState<MarketplaceListingsScreen> createState() =>
@@ -194,11 +79,45 @@ class _MarketplaceListingsScreenState
     final listings = ref.watch(listingsProvider(query));
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Available food'),
+        title: Text(widget.store?.name ?? 'Available food'),
         actions: const [CartAction()],
       ),
       body: Column(
         children: [
+          if (widget.store case final store?)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+              child: Row(
+                children: [
+                  if (marketplacePhoto(storeCategory(store.description))
+                      case final image?)
+                    SizedBox.square(
+                      dimension: 54,
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(8),
+                        child: AppImage(
+                          image: image,
+                          aspectRatio: 1,
+                          semanticLabel: 'Category illustration',
+                        ),
+                      ),
+                    ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      [
+                        store.city,
+                        if (store.pickupInstructions != null)
+                          store.pickupInstructions!,
+                      ].join(' · '),
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
           Padding(
             padding: const EdgeInsets.fromLTRB(
               AppSpacing.medium,
@@ -331,8 +250,8 @@ class _MarketplaceListingsScreenState
                                     currentPrice: item.discountedPrice,
                                     originalPrice: item.originalPrice,
                                     availabilityLabel: item.availabilityLabel,
-                                    imageSemanticLabel:
-                                        'No product photo supplied for ${item.name}',
+                                    image: marketplacePhoto(item.category),
+                                    imageSemanticLabel: 'Category illustration',
                                     onTap: () => context.push(
                                       '/customer/listings/${item.id}',
                                     ),
@@ -398,7 +317,8 @@ class _OfferListTile extends StatelessWidget {
             SizedBox.square(
               dimension: 88,
               child: AppImage(
-                semanticLabel: 'No product photo supplied for ${item.name}',
+                image: marketplacePhoto(item.category),
+                semanticLabel: 'Category illustration',
                 aspectRatio: 1,
               ),
             ),
@@ -475,7 +395,8 @@ class MarketplaceListingDetailScreen extends ConsumerWidget {
                 ClipRRect(
                   borderRadius: BorderRadius.circular(AppRadius.card),
                   child: AppImage(
-                    semanticLabel: 'No product photo supplied for ${item.name}',
+                    image: marketplacePhoto(item.category),
+                    semanticLabel: 'Category illustration',
                     aspectRatio: 16 / 10,
                   ),
                 ),
@@ -484,6 +405,11 @@ class MarketplaceListingDetailScreen extends ConsumerWidget {
                   item.name,
                   style: Theme.of(context).textTheme.headlineMedium,
                 ),
+                if (item.description case final description?)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: Text(description),
+                  ),
                 const SizedBox(height: AppSpacing.small),
                 Wrap(
                   spacing: AppSpacing.medium,
@@ -601,50 +527,6 @@ class _DetailRow extends StatelessWidget {
         Flexible(child: Text(value, textAlign: TextAlign.end)),
       ],
     ),
-  );
-}
-
-class PageControls extends StatelessWidget {
-  const PageControls({
-    required this.label,
-    required this.canGoBack,
-    required this.canGoForward,
-    required this.onBack,
-    required this.onForward,
-    this.backLabel = 'Previous',
-    this.forwardLabel = 'Next',
-    super.key,
-  });
-
-  final String label;
-  final bool canGoBack;
-  final bool canGoForward;
-  final VoidCallback onBack;
-  final VoidCallback onForward;
-  final String backLabel;
-  final String forwardLabel;
-
-  @override
-  Widget build(BuildContext context) => Wrap(
-    alignment: WrapAlignment.spaceBetween,
-    crossAxisAlignment: WrapCrossAlignment.center,
-    runSpacing: AppSpacing.small,
-    children: [
-      OutlinedButton.icon(
-        onPressed: canGoBack ? onBack : null,
-        icon: const Icon(Icons.chevron_left),
-        label: Text(backLabel),
-      ),
-      Padding(
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.small),
-        child: Text(label, textAlign: TextAlign.center),
-      ),
-      OutlinedButton.icon(
-        onPressed: canGoForward ? onForward : null,
-        icon: const Icon(Icons.chevron_right),
-        label: Text(forwardLabel),
-      ),
-    ],
   );
 }
 

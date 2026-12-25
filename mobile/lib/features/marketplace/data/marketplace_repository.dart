@@ -98,6 +98,23 @@ class DioMarketplaceRepository implements MarketplaceRepository {
 
   final Dio _client;
 
+  Future<CatalogPage<MarketplaceListing>> discover(
+    String query,
+    String? category,
+    int page,
+  ) async {
+    final response = await _client.get<Map<String, dynamic>>(
+      '/api/v1/listings',
+      queryParameters: {
+        'page': page,
+        'size': 8,
+        if (query.isNotEmpty) 'q': query,
+        'category': ?category,
+      },
+    );
+    return CatalogPage.fromJson(response.data!, MarketplaceListing.fromJson);
+  }
+
   @override
   Future<CatalogPage<MarketplaceStore>> stores({
     int page = 0,

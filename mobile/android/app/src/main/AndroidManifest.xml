@@ -4,7 +4,7 @@
         android:allowBackup="false"
         android:label="PLATERA"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/platera_launcher">
         <activity
             android:name=".MainActivity"
             android:exported="true"

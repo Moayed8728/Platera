@@ -142,7 +142,7 @@ class _ImagePlaceholder extends StatelessWidget {
       color: colors.surfaceContainerHighest,
       child: Center(
         child: loading
-            ? const CircularProgressIndicator()
+            ? Icon(Icons.image_outlined, color: colors.onSurfaceVariant)
             : Icon(
                 Icons.image_not_supported_outlined,
                 semanticLabel: semanticLabel,
@@ -399,4 +399,56 @@ int? _priceInCents(String value) {
   final whole = int.parse(parts.first);
   final fraction = parts.length == 1 ? '' : parts.last;
   return whole * 100 + int.parse(fraction.padRight(2, '0'));
+}
+
+/// Read-only workspace count with the same hierarchy across merchant and admin.
+class MetricCard extends StatelessWidget {
+  const MetricCard({
+    required this.label,
+    required this.value,
+    required this.icon,
+    super.key,
+  });
+
+  final String label;
+  final int value;
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    return Semantics(
+      label: '$label: $value',
+      excludeSemantics: true,
+      child: Card(
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.regular),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  color: colors.primaryContainer,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(7),
+                  child: Icon(icon, size: 20, color: colors.onPrimaryContainer),
+                ),
+              ),
+              Text(
+                '$value',
+                style: theme.textTheme.headlineSmall?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              Text(label, maxLines: 2, overflow: TextOverflow.ellipsis),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }

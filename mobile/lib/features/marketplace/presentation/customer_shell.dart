@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/session/session.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/customer_navigation.dart';
-import '../../../core/widgets/shared_widgets.dart';
+import 'marketplace_discovery.dart';
 import '../../administration/presentation/account_screen.dart';
 import '../data/shopping_providers.dart';
 import 'cart_widgets.dart';
@@ -40,18 +40,13 @@ class CustomerShell extends ConsumerWidget {
   );
 }
 
-/// Meal planning is delivered in Phase 4; this destination says so plainly.
+/// Shows currently available prepared food from the catalog.
 class MealsComingScreen extends StatelessWidget {
   const MealsComingScreen({super.key});
 
   @override
-  Widget build(BuildContext context) => EmptyState(
-    icon: Icons.restaurant_menu_outlined,
-    title: 'Meal planning isn\'t available yet',
-    message: 'You can already order discounted food from nearby stores.',
-    actionLabel: 'Browse stores',
-    onAction: () => context.go('/customer'),
-  );
+  Widget build(BuildContext context) =>
+      const MarketplaceDiscovery(initialCategory: 'Restaurant');
 }
 
 class CustomerProfileScreen extends ConsumerWidget {

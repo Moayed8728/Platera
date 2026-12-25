@@ -121,7 +121,7 @@ def known_metrics(scores, indices, labels, gate):
     threshold = gate.parameters["threshold"]
     result = {}
     for name in gate.model.classes:
-        rows = [(value > threshold, gate.model.classes[index] == actual)
+        rows = [(bool(value > threshold), gate.model.classes[index] == actual)
                 for value, index, actual in zip(scores, indices, labels, strict=True) if actual == name]
         result[name] = {"images": len(rows), "accepted": sum(accepted for accepted, _ in rows),
                         "correctAccepted": sum(accepted and correct for accepted, correct in rows)}
@@ -140,6 +140,7 @@ def regression_rows():
 
 
 def save(path, contents):
+    payload = json.dumps(contents, indent=2, allow_nan=False) + "\n"
     with path.open("x", encoding="utf-8", newline="\n") as stream:
         json.dump(contents, stream, indent=2, allow_nan=False)
         stream.write("\n")

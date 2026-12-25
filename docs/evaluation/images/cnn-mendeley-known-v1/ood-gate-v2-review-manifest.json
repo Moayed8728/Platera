@@ -1,0 +1,11 @@
+{
+  "modelVersion": "cog-006-ood-gate-v2",
+  "checkpointSha256": "c2d015984337da42145242ddb37272932061d943c4cf43cdeed17765d1c3d219",
+  "confidenceFloor": 0.995,
+  "evidenceSha256": {
+    "ood-gate-v1.json": "61061cbd78c61ec5a1f4a65abd0ec0f2661636393f66b2e7da311c9017935896",
+    "ood-gate-v2-report.json": "40ddac981dd5b3498e71d4709bd020e0e669d1c17e6bfcb13721d32ba0b6677a"
+  },
+  "productionActivation": "WITHHELD",
+  "checkpointManifestSha256": "9f0fc2dce4770fd06fe2ab9634f152f9351c233a2e706712f952667707b18656"
+}

@@ -1,0 +1,187 @@
+{
+  "version": "cog-006-ood-gate-v2",
+  "status": "EXPOSED_DEVELOPMENT_REPLAY",
+  "developmentScreenPassed": true,
+  "screen": {
+    "knownCoverageAboveOld": true,
+    "knownAcceptedAccuracyAtLeast99Percent": true,
+    "eachProceduralFamilyAtMostFiveGroups": true,
+    "exposedProbeBelowOld": true,
+    "exposedNoiseAtMostFive": true
+  },
+  "confidenceFloor": 0.995,
+  "frozenGateSha256": "61061cbd78c61ec5a1f4a65abd0ec0f2661636393f66b2e7da311c9017935896",
+  "checkpointSha256": "c2d015984337da42145242ddb37272932061d943c4cf43cdeed17765d1c3d219",
+  "knownManifest": {
+    "splits": {
+      "train": {
+        "sha256": "4aa0d0b080018df04c239a3e502168e1a277ac8d7ce9332883f56631113e054a",
+        "classCounts": {
+          "brinjal": 609,
+          "garlic": 633,
+          "potato": 575,
+          "tomato": 567,
+          "carrot": 583,
+          "ginger": 592
+        }
+      },
+      "validation": {
+        "sha256": "9a29b03ae1c29a173099185d10b1cce2a898baeddcffb8497bf07997c83cd404",
+        "classCounts": {
+          "garlic": 212,
+          "carrot": 195,
+          "potato": 192,
+          "brinjal": 203,
+          "tomato": 190,
+          "ginger": 198
+        }
+      },
+      "test": {
+        "sha256": "ebef3690071647b8b63c039e7c4d20b57c65ef4ef6579b14616015952ecd5863",
+        "classCounts": {
+          "garlic": 211,
+          "potato": 192,
+          "carrot": 195,
+          "ginger": 198,
+          "tomato": 190,
+          "brinjal": 203
+        }
+      }
+    },
+    "approval": "Moayed confirmed Garrah's class mapping and Elnamla's split approval for review revision 481b45a",
+    "captureSessionsVerified": false
+  },
+  "knownValidation": {
+    "totals": {
+      "images": 1190,
+      "accepted": 783,
+      "correctAccepted": 781,
+      "wrongAccepted": 2,
+      "coverage": 0.6579831932773109,
+      "acceptedAccuracy": 0.9974457215836526
+    },
+    "classes": {
+      "brinjal": {
+        "images": 203,
+        "accepted": 179,
+        "correctAccepted": 179
+      },
+      "carrot": {
+        "images": 195,
+        "accepted": 101,
+        "correctAccepted": 101
+      },
+      "garlic": {
+        "images": 212,
+        "accepted": 104,
+        "correctAccepted": 103
+      },
+      "ginger": {
+        "images": 198,
+        "accepted": 84,
+        "correctAccepted": 83
+      },
+      "potato": {
+        "images": 192,
+        "accepted": 151,
+        "correctAccepted": 151
+      },
+      "tomato": {
+        "images": 190,
+        "accepted": 164,
+        "correctAccepted": 164
+      }
+    }
+  },
+  "proceduralData": {
+    "development": {
+      "groupsPerFamily": 100,
+      "imagesPerGroup": 2,
+      "orderedTensorHashesSha256": "be4cb8734ba6a21a422f5b9839b5332bfee5f03f681b89ee1318b5c3de405bd4"
+    }
+  },
+  "unknownDevelopment": {
+    "sensor": {
+      "groups": 100,
+      "acceptedGroups": 0,
+      "images": 200,
+      "acceptedImages": 0
+    },
+    "softened": {
+      "groups": 100,
+      "acceptedGroups": 0,
+      "images": 200,
+      "acceptedImages": 0
+    },
+    "lighting": {
+      "groups": 100,
+      "acceptedGroups": 0,
+      "images": 200,
+      "acceptedImages": 0
+    },
+    "graphics": {
+      "groups": 100,
+      "acceptedGroups": 3,
+      "images": 200,
+      "acceptedImages": 4
+    },
+    "material": {
+      "groups": 100,
+      "acceptedGroups": 0,
+      "images": 200,
+      "acceptedImages": 0
+    },
+    "uniform": {
+      "groups": 100,
+      "acceptedGroups": 0,
+      "images": 200,
+      "acceptedImages": 0
+    }
+  },
+  "exposedRegression": {
+    "flat colour": {
+      "groups": 100,
+      "acceptedGroups": 0,
+      "images": 100,
+      "acceptedImages": 0
+    },
+    "flat grey": {
+      "groups": 100,
+      "acceptedGroups": 0,
+      "images": 100,
+      "acceptedImages": 0
+    },
+    "two-colour gradient": {
+      "groups": 100,
+      "acceptedGroups": 2,
+      "images": 100,
+      "acceptedImages": 2
+    },
+    "pixel noise": {
+      "groups": 100,
+      "acceptedGroups": 0,
+      "images": 100,
+      "acceptedImages": 0
+    },
+    "blurred noise": {
+      "groups": 100,
+      "acceptedGroups": 0,
+      "images": 100,
+      "acceptedImages": 0
+    },
+    "random rectangles": {
+      "groups": 100,
+      "acceptedGroups": 4,
+      "images": 100,
+      "acceptedImages": 4
+    }
+  },
+  "defaultGuardStillAbstains": true,
+  "cpuByteInference": {
+    "known": "PREDICTED_REQUIRES_CONFIRMATION",
+    "unknown": "UNKNOWN"
+  },
+  "protectedKnownTestScored": false,
+  "protectedOodScored": false,
+  "elapsedSeconds": 31.12
+}

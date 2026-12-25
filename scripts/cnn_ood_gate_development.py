@@ -142,8 +142,7 @@ def regression_rows():
 def save(path, contents):
     payload = json.dumps(contents, indent=2, allow_nan=False) + "\n"
     with path.open("x", encoding="utf-8", newline="\n") as stream:
-        json.dump(contents, stream, indent=2, allow_nan=False)
-        stream.write("\n")
+        stream.write(payload)
 
 
 def run(partition, images, out):

@@ -4,6 +4,7 @@
     "days": 2,
     "servings": 2,
     "budget": "12.00",
+    "acceptedStorageNoticeVersion": "allergy-storage-v1",
     "allergyStatement": "USER_STATED_NONE",
     "allergies": [],
     "dietaryRestrictions": [],

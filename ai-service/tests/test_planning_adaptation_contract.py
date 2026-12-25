@@ -108,3 +108,19 @@ def test_changed_draft_cites_before_state_and_rule_evidence():
     assert not valid("PlanResult", changed)
     evidence = {"reason": "STOCK", "ruleVersion": "draft-rules-v1", "subjectId": REQUEST["snapshotId"]}
     assert valid("PlanResult", {**changed, "previousDraftId": DRAFT["draftId"], "evidence": [evidence]})
+
+
+def test_planning_privacy_revision():
+    for path, operations in SPEC["paths"].items():
+        if path.startswith("/api/"):
+            for method in ("get", "post", "patch", "delete"):
+                if method in operations:
+                    assert operations[method]["x-required-role"] == "customer"
+    issuer = SPEC["paths"]["/api/v1/meal-plan-snapshots"]["post"]
+    assert "201" in issuer["responses"]
+    delete = SPEC["paths"]["/api/v1/meal-plans/{planId}"]["delete"]
+    assert {"204", "404", "409"}.issubset(delete["responses"])
+    assert not valid("NewPlan", {**REQUEST, "acceptedStorageNoticeVersion": "unapproved"})
+    assert not valid("NewPlan", {**REQUEST, "allergyStatement": "REPORTED", "allergies": ["free text"]})
+    assert valid("NewPlan", {**REQUEST, "allergyStatement": "REPORTED", "allergies": ["peanuts"]})
+    assert not valid("NewPlan", {**REQUEST, "dietaryRestrictions": ["anything"]})

@@ -31,3 +31,14 @@ Verification on main `a4df5db`: the locked Cognitive and scripts suite passed 30
 ## Project lead approval record
 
 Moayed Mohamed confirmed in the Phase 3 closeout conversation that he and the three affected teammates, Omar Qaid, Garrah Thabit and Omar Elnamla, approve the shared contract handoff at `d747441a41680360c8b2575780b630aa9c82e0f9`, including the ingredient-picker proposal and planning/adaptation draft. This records the project lead's report of team approval for the reviewed contract revision. The repository's independent PR review, final-head CI and merge acceptance still apply. Implementing the approved contract remains separate from enabling a live provider.
+
+## Privacy revision for review
+
+- All public draft operations explicitly require CUSTOMER. The private operation retains its service token. Provider route checks and CORS remain part of the later implementation review.
+- Java issues a customer-owned snapshot in `POST /api/v1/meal-plan-snapshots` for creation and refresh, with a maximum lifetime of 24 hours. A stale or foreign reference cannot authorize a plan. Java checks current inventory before confirmation.
+- The snapshot response supplies the versioned storage notice. The create request acknowledges that version and uses fixed codes for allergy and dietary restrictions. Do not record those values in logs or infer compatibility when codes or evidence cannot be verified.
+- A versioned own-plan DELETE removes plan records, dependent drafts and allocations, and related personal replay receipts. It leaves orders and inventory alone.
+- Reset and opt-out atomically delete retained learning feedback and learned state, fence off older background work and prevent stale feedback replay from recreating state. Reset preserves affirmative consent. Opt-out disables learning.
+
+Qaid, Garrah and Elnamla can now review this revision. Confirm the code vocabulary, snapshot issuance and expiry, deletion/retention behavior and consent semantics. No provider or migration is enabled here. Account-disable/deletion policy and expiry job ownership remain review items before provider activation. Refs #47.
+On main ba81c22, all nine focused planning contract checks passed. The locked Cognitive and script suite passed 310 checks with seven optional-dependency skips. Diff verification passed.

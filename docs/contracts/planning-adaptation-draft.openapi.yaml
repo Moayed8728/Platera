@@ -6,9 +6,24 @@ info:
 x-platera-status: proposed-pending-affected-owner-review
 security: [{Bearer: []}]
 paths:
+  /api/v1/meal-plan-snapshots:
+    post:
+      operationId: issueOwnMealPlanSnapshot
+      x-required-role: customer
+      description: Java issues a customer-bound snapshot ID for both new and existing plans. Send no body. Snapshot validity is at most 24 hours and ends earlier if the underlying data is stale.
+      responses:
+        '201':
+          description: Own snapshot reference and allergy storage notice.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/IssuedSnapshot'}
+        '401': {$ref: '#/components/responses/Problem'}
+        '403': {$ref: '#/components/responses/Problem'}
+        '503': {$ref: '#/components/responses/Problem'}
   /api/v1/meal-plans:
     post:
       operationId: createMealPlanDraft
+      x-required-role: customer
       requestBody: {$ref: '#/components/requestBodies/NewPlan'}
       responses:
         '200': {$ref: '#/components/responses/PlanResult'}
@@ -21,15 +36,34 @@ paths:
     parameters: [{$ref: '#/components/parameters/PlanId'}]
     get:
       operationId: getOwnMealPlan
+      x-required-role: customer
       responses:
         '200': {$ref: '#/components/responses/PlanResult'}
         '401': {$ref: '#/components/responses/Problem'}
         '403': {$ref: '#/components/responses/Problem'}
         '404': {$ref: '#/components/responses/Problem'}
+    delete:
+      operationId: deleteOwnMealPlan
+      x-required-role: customer
+      description: Delete the saved plan and its derived drafts and allocations. Preserve orders and inventory. Unknown or foreign IDs return 404.
+      parameters:
+        - name: expectedVersion
+          in: query
+          required: true
+          schema: {$ref: '#/components/schemas/Version'}
+      responses:
+        '204': {description: The own plan and dependent personal records were removed.}
+        '400': {$ref: '#/components/responses/Problem'}
+        '401': {$ref: '#/components/responses/Problem'}
+        '403': {$ref: '#/components/responses/Problem'}
+        '404': {$ref: '#/components/responses/Problem'}
+        '409': {$ref: '#/components/responses/Problem'}
+        '503': {$ref: '#/components/responses/Problem'}
   /api/v1/meal-plans/{planId}/revalidate:
     parameters: [{$ref: '#/components/parameters/PlanId'}]
     post:
       operationId: revalidateOwnMealPlan
+      x-required-role: customer
       requestBody: {$ref: '#/components/requestBodies/PlanReference'}
       responses: &planResponses
         '200': {$ref: '#/components/responses/PlanResult'}
@@ -43,12 +77,14 @@ paths:
     parameters: [{$ref: '#/components/parameters/PlanId'}]
     post:
       operationId: proposeMealPlanRepair
+      x-required-role: customer
       requestBody: {$ref: '#/components/requestBodies/PlanReference'}
       responses: *planResponses
   /api/v1/meal-plans/{planId}/alternatives:
     parameters: [{$ref: '#/components/parameters/PlanId'}]
     post:
       operationId: proposeMealPlanAlternatives
+      x-required-role: customer
       requestBody:
         required: true
         content:
@@ -59,6 +95,7 @@ paths:
     parameters: [{$ref: '#/components/parameters/PlanId'}]
     post:
       operationId: confirmOwnMealPlanDraft
+      x-required-role: customer
       parameters: [{$ref: './business-draft.openapi.yaml#/components/parameters/IdempotencyKey'}]
       requestBody:
         required: true
@@ -74,6 +111,7 @@ paths:
         schema: {$ref: '#/components/schemas/Id'}
     post:
       operationId: submitOwnRecommendationFeedback
+      x-required-role: customer
       parameters: [{$ref: './business-draft.openapi.yaml#/components/parameters/IdempotencyKey'}]
       requestBody:
         required: true
@@ -91,6 +129,7 @@ paths:
   /api/v1/cognitive-preferences:
     get:
       operationId: getOwnCognitivePreferences
+      x-required-role: customer
       responses: &preferenceResponses
         '200': {$ref: '#/components/responses/Preferences'}
         '401': {$ref: '#/components/responses/Problem'}
@@ -98,6 +137,8 @@ paths:
         '503': {$ref: '#/components/responses/Problem'}
     patch:
       operationId: setOwnAdaptationConsent
+      x-required-role: customer
+      description: Opt-out atomically deletes learned state and retained learning feedback and advances the generation.
       requestBody:
         required: true
         content:
@@ -109,6 +150,8 @@ paths:
         '409': {$ref: '#/components/responses/Problem'}
     delete:
       operationId: resetOwnLearnedPreferences
+      x-required-role: customer
+      description: Reset atomically deletes learned state and retained learning feedback and advances the generation. Explicit consent is preserved.
       parameters:
         - name: expectedVersion
           in: query
@@ -182,18 +225,35 @@ components:
     Unit: {$ref: './business-draft.openapi.yaml#/components/schemas/Unit'}
     Version: {type: integer, minimum: 0, maximum: 2147483647}
     Tags: {type: array, maxItems: 30, uniqueItems: true, items: {type: string, minLength: 1, maxLength: 80}}
+    AllergyCode:
+      type: string
+      enum: [celery, cereals-containing-gluten, crustaceans, eggs, fish, lupin, milk, molluscs, mustard, peanuts, sesame, soy, sulphites, tree-nuts]
+    DietaryCode:
+      type: string
+      enum: [vegetarian, vegan, halal, gluten-free, dairy-free]
+    IssuedSnapshot:
+      type: object
+      additionalProperties: false
+      required: [snapshotId, expiresAt, storageNoticeVersion, storageNotice]
+      properties:
+        snapshotId: {$ref: '#/components/schemas/Id'}
+        expiresAt: {$ref: '#/components/schemas/Timestamp'}
+        storageNoticeVersion: {const: allergy-storage-v1}
+        storageNotice:
+          const: Your declared allergy and dietary codes are saved with the plan for up to 30 days. You can delete the plan earlier.
     NewPlan:
       type: object
       additionalProperties: false
-      required: [snapshotId, days, servings, budget, allergyStatement, allergies, dietaryRestrictions, pantry]
+      required: [snapshotId, days, servings, budget, allergyStatement, allergies, dietaryRestrictions, pantry, acceptedStorageNoticeVersion]
       properties:
         snapshotId: {$ref: '#/components/schemas/Id'}
         days: {enum: [2, 3]}
         servings: {type: integer, minimum: 1, maximum: 20}
         budget: {$ref: '#/components/schemas/Money'}
         allergyStatement: {enum: [USER_STATED_NONE, REPORTED]}
-        allergies: {$ref: '#/components/schemas/Tags'}
-        dietaryRestrictions: {$ref: '#/components/schemas/Tags'}
+        allergies: {type: array, maxItems: 14, uniqueItems: true, items: {$ref: '#/components/schemas/AllergyCode'}}
+        dietaryRestrictions: {type: array, maxItems: 5, uniqueItems: true, items: {$ref: '#/components/schemas/DietaryCode'}}
+        acceptedStorageNoticeVersion: {const: allergy-storage-v1}
         pantry:
           type: array
           maxItems: 100

@@ -55,8 +55,8 @@ class MerchantApprovalIntegrationTest extends PostgresIntegrationTest {
                     .andExpect(status().isForbidden())
                     .andExpect(jsonPath("$.code").value("FORBIDDEN"));
         }
-        // No merchant endpoint exists yet (MER-002), so passing the gate ends in 404 rather than 403.
-        mvc.perform(get(path).header("Authorization", bearer(approved))).andExpect(status().isNotFound());
+        // MER-002 serves the owner's listings here; the approved demo merchant owns this store.
+        mvc.perform(get(path).header("Authorization", bearer(approved))).andExpect(status().isOk());
     }
 
     @Test

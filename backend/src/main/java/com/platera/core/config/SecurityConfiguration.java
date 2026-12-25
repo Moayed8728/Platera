@@ -67,6 +67,7 @@ public class SecurityConfiguration {
                                 "/api/v1/auth/login").permitAll()
                         .requestMatchers("/error").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/users/me").authenticated()
+                        .requestMatchers(HttpMethod.PATCH, "/api/v1/users/me").authenticated()
                         .requestMatchers(HttpMethod.POST, "/api/v1/users/me/password").authenticated()
                         .requestMatchers("/api/v1/cart", "/api/v1/checkout/**", "/api/v1/orders/**")
                                 .authenticated()

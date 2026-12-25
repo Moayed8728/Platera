@@ -1,5 +1,6 @@
 package com.platera.administration.auth;
 
+import com.platera.administration.account.DisplayNames;
 import com.platera.administration.account.EmailAddresses;
 import com.platera.administration.account.UserAccount;
 import com.platera.administration.account.UserAccountRepository;
@@ -102,9 +103,33 @@ public class AuthService {
     }
 
     /**
+     * Changes only the caller's display name. The row is locked, so a concurrent status or password change is kept; for
+     * two name changes the last one wins.
+     */
+    @Transactional
+    public AuthDtos.Profile updateProfile(AuthenticatedUser user, AuthDtos.ProfileChange change) {
+        if (!change.hasDisplayName()) {
+            throw invalidDisplayName();
+        }
+        var name = change.displayName() == null ? null
+                : DisplayNames.normalize(change.displayName()).orElseThrow(AuthService::invalidDisplayName);
+        var account = accounts.findByIdForUpdate(user.id())
+                .filter(UserAccount::isActive)
+                .orElseThrow(() -> new ProblemException(
+                        HttpStatus.UNAUTHORIZED, "UNAUTHENTICATED", "Sign in to continue."));
+        account.changeDisplayName(name);
+        return AuthDtos.Profile.of(account);
+    }
+
+    private static ProblemException invalidDisplayName() {
+        return new ProblemException(HttpStatus.BAD_REQUEST, "VALIDATION_FAILED",
+                "displayName must have 1 to 80 characters, or be null to clear it.");
+    }
+
+    /**
      * Changes the signed-in user's password after checking the current one. Wrong current passwords are throttled per
-     * account, so a stolen access token cannot be used to guess the password. Existing tokens stay valid until they
-     * expire (at most the access-token lifetime); see ADR 0004.
+     * account, so a stolen access token cannot be used to guess the password. Success revokes every existing token,
+     * including the caller's, so the client signs in again; see ADR 0004.
      */
     @Transactional
     public void changePassword(AuthenticatedUser user, String currentPassword, String newPassword) {

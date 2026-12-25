@@ -19,9 +19,11 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Repository
 public class AuditLog {
-    public enum Action { MERCHANT_APPROVED, MERCHANT_REJECTED, LISTING_HIDDEN, LISTING_SHOWN }
+    public enum Action {
+        MERCHANT_APPROVED, MERCHANT_REJECTED, LISTING_HIDDEN, LISTING_SHOWN, ACCOUNT_DISABLED, ACCOUNT_ENABLED
+    }
 
-    public enum SubjectType { MERCHANT, LISTING }
+    public enum SubjectType { MERCHANT, LISTING, ACCOUNT }
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     public record Event(UUID id, UUID actorId, String actorEmail, Action action, SubjectType subjectType,

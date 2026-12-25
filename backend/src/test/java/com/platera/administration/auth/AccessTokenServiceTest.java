@@ -29,7 +29,7 @@ class AccessTokenServiceTest {
     final UserAccount account = UserAccount.newCustomer("customer@example.invalid", "{noop}unused-hash-value", NOW);
 
     @Test
-    void issuedTokenCarriesOnlyVerifiedStandardClaims() {
+    void issuedTokenCarriesOnlyStandardClaimsAndItsVersion() {
         var issued = service(properties, Clock.systemUTC()).issue(account);
 
         var jwt = decoder.decode(issued.value());
@@ -39,6 +39,7 @@ class AccessTokenServiceTest {
         assertThat(Duration.between(jwt.getIssuedAt(), jwt.getExpiresAt())).isEqualTo(Duration.ofMinutes(15));
         assertThat(jwt.getHeaders()).containsEntry("alg", "HS256");
         assertThat(jwt.getClaims()).doesNotContainKeys("role", "email", "scope");
+        assertThat(jwt.<Long>getClaim("token_version")).isZero();
         assertThat(issued.expiresInSeconds()).isEqualTo(900);
     }
 

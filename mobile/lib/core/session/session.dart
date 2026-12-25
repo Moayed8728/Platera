@@ -40,13 +40,15 @@ class AccountProfile {
     required this.email,
     required this.role,
     this.merchantApproval,
+    this.displayName,
   });
 
   factory AccountProfile.fromJson(Object? json) {
     if (json is! Map ||
         json['id'] is! String ||
         json['email'] is! String ||
-        json['role'] is! String) {
+        json['role'] is! String ||
+        json['displayName'] is! String?) {
       throw const FormatException('Unexpected profile response');
     }
     final approval = json['merchantApproval'];
@@ -58,6 +60,7 @@ class AccountProfile {
         merchantApproval: approval is String
             ? MerchantApproval.fromApi(approval)
             : null,
+        displayName: json['displayName'] as String?,
       );
     } on StateError {
       throw const FormatException('Unknown role or approval');
@@ -70,6 +73,9 @@ class AccountProfile {
 
   /// Present only for merchants.
   final MerchantApproval? merchantApproval;
+
+  /// Name the user chose, or null when none is set.
+  final String? displayName;
 
   /// Merchant tools are shown only to approved merchants; Java enforces the same rule.
   bool get isApprovedMerchant =>
@@ -138,6 +144,11 @@ class SessionController extends Notifier<SessionState> {
     await ref.read(tokenStoreProvider).write(token);
     _scheduleExpiry(token);
     state = SessionState.signedIn(profile);
+  }
+
+  /// Shows a profile Java returned after the user edited it.
+  void profileChanged(AccountProfile profile) {
+    if (state.profile?.id == profile.id) state = SessionState.signedIn(profile);
   }
 
   Future<void> signOut() async {

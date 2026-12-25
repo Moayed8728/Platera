@@ -37,8 +37,8 @@ status tracked separately for each migration.
 | V4 | `administration_credentials` / Administration | Merged |
 | V5 | `merchant_approval` / Administration | Merged |
 | V6 | `administration_moderation_and_audit` / Administration | Merged |
-| V7 | `V7__administration_account_controls_and_token_version.sql` / Omar Elnamla, ADM-003 follow-up under CORE-005 #47 | Approved by allocator and affected owners, **effective when this ledger merges**; account audit actions + token-version support; SQL not authored here |
-| V8 | `V8__administration_profile_display_name.sql` / Omar Elnamla, ADM-003 follow-up under CORE-005 #47 | Approved conditional reservation for nullable `displayName`, **effective after ledger merge and applied V7**; agreed display name only; SQL not authored here |
+| V7 | `V7__administration_account_controls_and_token_version.sql` / Omar Elnamla, ADM-003 follow-up under CORE-005 #47 | Approved by allocator and affected owners, **effective when this ledger merges**; account audit actions + token-version support; SQL authored on `feature/administration-ADM-003-account-controls`, not merged |
+| V8 | `V8__administration_profile_display_name.sql` / Omar Elnamla, ADM-003 follow-up under CORE-005 #47 | Approved conditional reservation for nullable `displayName`, **effective after ledger merge and applied V7**; agreed display name only; SQL authored on `feature/administration-ADM-003-display-name`, not merged |
 | V9 | `V9__merchant_owned_products.sql` / Garrah Thabit, MER-002 #35 | Reserved on lead instruction. Add nullable product owner referencing `app_user`; shared rows stay nullable. |
 | V10 | `V10__marketplace_cart_checkout_and_orders.sql` / Omar Qaid, MKT-002 #34 | Reserved on lead instruction. Add carts/revisions, intents, order and line snapshots, checkout replay receipts and unique consumed intent. |
 | V11 | `V11__merchant_order_reservations_and_pickup_bookings.sql` / Garrah Thabit, MER-002 #35 and INT-001 #41 | Reserved on lead instruction. Add order-linked stock and pickup receipts after V10 supplies order keys. |

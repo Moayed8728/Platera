@@ -12,11 +12,14 @@ import org.springframework.security.oauth2.jwt.JwtEncoderParameters;
 import org.springframework.stereotype.Component;
 
 /**
- * Issues short-lived access tokens. Tokens carry only the account UUID as subject: role and status are read from the
- * database on every request, so a role change or disabled account takes effect immediately.
+ * Issues short-lived access tokens. Tokens carry only the account UUID as subject and the account's token version: role
+ * and status are read from the database on every request, so a role change or disabled account takes effect immediately.
  */
 @Component
 public class AccessTokenService {
+    /** Compared with {@code app_user.token_version} on every request; a token without it is refused. */
+    static final String VERSION_CLAIM = "token_version";
+
     private final JwtEncoder encoder;
     private final JwtProperties properties;
     private final Clock clock;
@@ -39,6 +42,7 @@ public class AccessTokenService {
                 .issuer(properties.issuer())
                 .audience(List.of(properties.audience()))
                 .subject(account.getId().toString())
+                .claim(VERSION_CLAIM, account.getTokenVersion())
                 .issuedAt(now)
                 .expiresAt(now.plus(properties.accessTokenTtl()))
                 .build();

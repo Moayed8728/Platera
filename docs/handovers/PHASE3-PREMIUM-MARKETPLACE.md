@@ -15,10 +15,10 @@ Java applies search and price/category filters, then groups customer results by 
 ## Verified locally
 
 - Flutter analysis and 107 widget tests passed, including two-date pickup retry and exclusion of a slot ending at expiry.
-- Java browse and checkout run passed 16 tests. A separate final adapter run passed four tests, including grouping before paging and preserving alternate batch terms.
+- Java Maven verify reported 219 tests with zero failures and seven external-service skips. All seven passed separately against disposable PostgreSQL and FastAPI. The adapter regression covers grouping before paging and preserving alternate batch terms. Python reported 310 passed and eight skipped.
 - Docker smoke and live browse contract checks passed. Live PostgreSQL-backed verification found 28 distinct café products across four stores, seven products in the selected store, and separate Chocolate Milk batch IDs with different prices and expiries. The live 40-merchant, cart, checkout replay, fulfillment and cancellation walkthrough also passed.
 - The seeded catalogue retains the verified targets of 40 approved merchant accounts, 40 stores, 280 distinct products and 560 active batch listings. The buyer sees groups rather than the underlying batch count.
-- Previous Android captures are archived at `C:/Platera-review/premium/before.zip`. Current captures are in `C:/Platera-review/premium/after`.
+- Previous Android captures are archived at `C:/Platera-review/premium/before.zip`. Current captures are in `C:/Platera-review/premium/after` and archived as `C:/Platera-review/premium/after.zip`. The Pixel 7 visual check exposed a long title overflow, which was corrected and then rechecked in the running app.
 
 Run from the repository root with the development environment from the README.
 

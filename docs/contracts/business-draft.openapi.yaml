@@ -1670,6 +1670,13 @@ components:
         reserved: {type: integer, minimum: 0}
         remaining: {type: integer, minimum: 0}
     MerchantPickupPage:
+      type: object
+      required: [items, page, size, total]
+      properties:
+        items: {type: array, items: {$ref: '#/components/schemas/MerchantPickupSlot'}}
+        page: {type: integer, minimum: 0}
+        size: {type: integer, minimum: 1, maximum: 100}
+        total: {type: integer, minimum: 0}
     ProductInput:
       description: Creates a product owned by the authenticated merchant. ingredientId must name a canonical ingredient; null means unknown and is never inferred from the name. Kilograms and litres are entered as G and ML.
       type: object

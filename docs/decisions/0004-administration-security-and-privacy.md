@@ -1,6 +1,6 @@
 # ADR 0004 — Administration security, provisioning and V3 privacy
 
-Status: proposed by Omar Elnamla under ADM-003 ([#39](https://github.com/Moayed8728/Platera/issues/39)). Decisions 1–3 are implemented on the ADM-003 branches and need independent human review. Decisions 4–6 are proposals that need a migration allocation from Moayed, or a cross-owner decision, before anyone implements them. This record changes no wire contract. Moayed reviews the endpoint additions listed in [API contracts](../API_CONTRACTS.md).
+Status: proposed by Omar Elnamla under ADM-003 ([#39](https://github.com/Moayed8728/Platera/issues/39)). Decisions 1–5 are implemented and merged; their independent human security review is not recorded. Decision 6 is a process that still needs the project owner's acceptance, and decision 7 a review by Moayed and Omar Qaid. Moayed reviews the endpoint additions listed in [API contracts](../API_CONTRACTS.md).
 
 ## 1. Sign-in throttling (implemented)
 
@@ -48,7 +48,7 @@ Add `app_user.credentials_changed_at timestamptz`. Set it when the password chan
 
 There is no public way to create an administrator: registration always creates a customer or a pending merchant, and any role in the request is ignored. The only administrator outside tests is the `dev`-profile demo account `admin@example.invalid`, which is never loaded outside `dev`. For any shared or deployed environment:
 
-- The project owner creates an administrator with a one-off reviewed SQL statement run by a person, using a BCrypt hash generated locally. No shared password, and the password is not committed, logged or sent in chat.
+- The new administrator signs up in the app as a customer with a password only they know. The project owner then promotes that account with one reviewed SQL statement; see the [procedure](../modules/administration.md#administrator-provisioning). This replaces the first version of this decision, in which the owner inserted a BCrypt hash: now nobody handles another person's password or hash.
 - Each provisioning or removal of an administrator is recorded in the handover or release notes: who, when, why. No credentials are recorded.
 - No HTTP endpoint for creating administrators is added in Phase 3. An in-app "promote to admin" needs its own ADR, an audit action and two-person review.
 
@@ -60,6 +60,6 @@ These apply to the V3 features owned by Moayed (algorithms, Java cognitive persi
 - **Adaptive preferences (V3-11).** Off until the user opts in, and the default is off. One control turns adaptation off and deletes the learned state (reset). The stored state is per user, holds no free-text input, and is never shown to administrators. Evaluation uses synthetic or consented, labelled feedback, marked as such.
 - **Images (V3-03, CNN).** Recognition does not store the image by default. If the server needs the image, it handles it in memory and deletes it once the response is produced. Only the confirmed ingredient, quantity and a recognition id are kept. Raw user images are never used for training or evaluation, never committed and never logged. Evaluation datasets use licensed or synthetic images with recorded provenance (EVAL-002).
 - **Retention.** Audit rows are kept for the life of the project and are append-only. Throttle state lives in memory only. Recommendation and feedback history: keep the minimum the feature needs and state a retention period in the CORE-005 persistence decision before any table is created.
-- **Logs.** Never log passwords, tokens, raw natural-language requests that may contain personal details, or images. Log identifiers and outcome codes instead.
+- **Logs.** Never log passwords, tokens, raw natural-language requests that may contain personal details, or images. Log identifiers and outcome codes instead. PostgreSQL error details quote row values, so the backend turns them off (`logServerErrorDetail: false`). PostgreSQL still writes them to its own server log, which needs the same access control as the database.
 
 Before a V3 table or endpoint that stores per-user cognitive data is merged, its PR states how it meets these points, and Elnamla reviews it.

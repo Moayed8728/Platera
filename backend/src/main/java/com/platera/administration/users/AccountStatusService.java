@@ -31,7 +31,7 @@ public class AccountStatusService {
     /** Contract schema AccountStatusChange. Any other field is refused. The reason is kept in the audit log. */
     public record StatusChange(
             @NotNull AccountStatus status,
-            @NotBlank @Size(max = 500) @Pattern(regexp = "[^\\x00]*") String reason) {
+            @NotBlank @Size(max = 500) @Pattern(regexp = AuditLog.STORABLE_REASON) String reason) {
         public StatusChange {
             reason = reason == null ? null : reason.strip();
         }

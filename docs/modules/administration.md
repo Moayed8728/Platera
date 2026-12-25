@@ -124,12 +124,59 @@ V8 adds the nullable `app_user.display_name`. Characters are counted as Unicode 
 
 In Flutter, `AccountScreen.open(context)` shows the email, the name field and **Change password**. The admin app bar links to it; the customer and merchant homes can use the same link without a shared route.
 
+## Implemented in ADM-003 (input and log hardening)
+
+- Reasons for merchant, listing and account decisions refuse a NUL or half of a surrogate pair with `400 VALIDATION_FAILED`. A NUL used to cause a server error, and a broken character was stored as `?` in an audit row that cannot be corrected.
+- A NUL in the account search gives `400`. A page far past the end of the merchant list gives an empty page, as the other lists do.
+- The PostgreSQL driver no longer adds row values to error messages. When two people signed up with the same email at once, Hibernate wrote that email to the log. `LogPrivacyIntegrationTest` checks that failed and successful requests log no email, password, token or name.
+
+## Administrator provisioning
+
+There is no endpoint that creates an administrator. Outside `dev`, a person does this:
+
+1. The new administrator signs up in the app as a customer, with a work email and their own password. Use a new account with no orders. They tell the project owner the email, never the password.
+2. The project owner confirms the person and the email through a second channel, then runs this in `psql` with the email filled in:
+
+   ```sql
+   BEGIN;
+   UPDATE app_user SET role = 'ADMIN', token_version = token_version + 1
+   WHERE email = 'person@example.invalid' AND role = 'CUSTOMER' AND status = 'ACTIVE' AND password_hash IS NOT NULL;
+   ```
+
+3. If the answer is `UPDATE 1`, run `COMMIT;`. For anything else run `ROLLBACK;` and check the email, which is stored in lower case.
+4. The person signs in again; their earlier session stops working.
+5. Record who was promoted, by whom, when and why in the release notes. Do not record credentials. This SQL is not in the app's audit log, so the note is the only record.
+
+**Removal.** Another administrator disables the account in the **Accounts** tab. That is audited and ends its sessions at once.
+
+**No administrator can sign in.** Promote a new account with the same steps. Never enable the `dev` profile outside development: it loads an administrator with a published password.
+
+`AccountStatusIntegrationTest.documentedProvisioningPromotesOneSignedUpCustomer` runs this statement.
+
+## Order figures: ready to build after V10
+
+The contract has `GET /api/v1/admin/statistics` with `ordersPlaced` and `ordersCollected`. There is no route, screen or sample figure yet. The query below was run against Qaid's unmerged V10 schema with a stand-in reservation writer, so it fits that schema; the counts themselves mean nothing.
+
+```sql
+SELECT count(*) AS orders_placed, count(*) FILTER (WHERE status = 'COLLECTED') AS orders_collected
+FROM marketplace_order
+```
+
+| Question | Owner | Proposal |
+|---|---|---|
+| Does `ordersPlaced` include orders cancelled later? | Moayed | Yes: every order ever placed. Add `ordersCancelled` so the numbers add up |
+| Customer savings | Moayed, Omar Qaid | Not in the contract. If added: `(original_price - unit_price) * packages`, **collected orders only** |
+| Who runs the query? | Omar Qaid | A read-only count method in Marketplace, used the way `MerchantCatalog` is, so Administration does not read order tables |
+| Food waste or CO₂ | — | Do not show. No data supports it |
+
+Build it when V10 is on `main`. `ordersCollected` stays 0 until Garrah's V11 writer can collect an order.
+
 ## Pending
 
 - Order statistics (`/api/v1/admin/statistics`) once orders exist (MKT-002, INT-001). Nothing is estimated before then.
 - Linking an approved merchant to the stores they own (the merchant endpoints must still check store ownership).
 - **Your account** links (name and password) from customer and merchant homes (Qaid and Garrah screens).
-- Administrator provisioning outside `dev` follows the manual process in ADR 0004 decision 6; there is no endpoint.
+- The project owner's acceptance of the [provisioning procedure](#administrator-provisioning).
 
 ## V3 delivery boundary
 

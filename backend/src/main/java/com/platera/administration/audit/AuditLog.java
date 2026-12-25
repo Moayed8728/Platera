@@ -19,6 +19,12 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Repository
 public class AuditLog {
+    /**
+     * Pattern for reasons in request bodies. PostgreSQL cannot store a NUL, and half of a surrogate pair would be kept
+     * as "?" in a row that can never be corrected.
+     */
+    public static final String STORABLE_REASON = "[^\\x00\\p{Cs}]*";
+
     public enum Action {
         MERCHANT_APPROVED, MERCHANT_REJECTED, LISTING_HIDDEN, LISTING_SHOWN, ACCOUNT_DISABLED, ACCOUNT_ENABLED
     }

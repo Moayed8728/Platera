@@ -12,6 +12,9 @@ spring:
   datasource:
     hikari:
       connection-timeout: 1500
+      data-source-properties:
+        # PostgreSQL error details quote row values, such as the email of a duplicate account, and Hibernate logs them.
+        logServerErrorDetail: false
 platera:
   cognitive:
     url: ${COGNITIVE_SERVICE_URL:http://127.0.0.1:8000}

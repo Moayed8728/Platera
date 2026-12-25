@@ -200,9 +200,10 @@ class AuthenticationIntegrationTest extends PostgresIntegrationTest {
         register("explorer@example.invalid", PASSWORD).andExpect(status().isCreated());
         var token = signInToken("explorer@example.invalid", PASSWORD);
 
-        // MKT-002 made /api/v1/orders a customer route, so probe a path no module serves.
-        mvc.perform(get("/api/v1/unlisted-route").header("Authorization", "Bearer " + token))
-                .andExpect(status().isForbidden());
+        for (var request : java.util.List.of(get("/api/v1/not-a-route"), post("/api/v1/users/me"),
+                get("/api/v1/users"), get("/actuator/env"))) {
+            mvc.perform(request.header("Authorization", "Bearer " + token)).andExpect(status().isForbidden());
+        }
     }
 
     @Test

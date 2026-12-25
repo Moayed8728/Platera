@@ -14,6 +14,7 @@ import com.platera.administration.merchant.MerchantApprovalDtos.Outcome;
 import com.platera.administration.merchant.MerchantApprovalDtos.MerchantSummary;
 import com.platera.administration.web.ProblemException;
 import java.time.Clock;
+import java.util.List;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
@@ -46,7 +47,13 @@ public class MerchantApprovalService {
 
     @Transactional(readOnly = true)
     public MerchantPage list(MerchantApproval approval, int page, int size) {
-        var result = accounts.findMerchants(approval, PageRequest.of(page, size, OLDEST_FIRST));
+        var request = PageRequest.of(page, size, OLDEST_FIRST);
+        if (request.getOffset() > Integer.MAX_VALUE) {
+            // JPA cannot skip this many rows; answer an empty page like the other administrator lists.
+            var total = accounts.findMerchants(approval, PageRequest.of(0, 1, OLDEST_FIRST)).getTotalElements();
+            return new MerchantPage(List.of(), page, size, total);
+        }
+        var result = accounts.findMerchants(approval, request);
         return new MerchantPage(
                 result.map(MerchantSummary::of).getContent(), page, size, result.getTotalElements());
     }

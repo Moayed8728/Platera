@@ -103,6 +103,9 @@ class AdminUserIntegrationTest extends PostgresIntegrationTest {
         mvc.perform(get("/api/v1/admin/users").param("q", "x".repeat(255)).header("Authorization", bearer(admin)))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.code").value("VALIDATION_FAILED"));
+        mvc.perform(get("/api/v1/admin/users").param("q", "a\0b").header("Authorization", bearer(admin)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("VALIDATION_FAILED"));
     }
 
     @Test

@@ -107,6 +107,7 @@ class AccountStatusIntegrationTest extends PostgresIntegrationTest {
                 "{\"reason\":\"No status\"}",
                 "{\"status\":\"DISABLED\",\"reason\":\"   \"}",
                 "{\"status\":\"DISABLED\",\"reason\":\"a\\u0000b\"}",
+                "{\"status\":\"DISABLED\",\"reason\":\"a\\ud800b\"}",
                 "{\"status\":\"DISABLED\",\"reason\":\"" + "x".repeat(501) + "\"}",
                 "{\"status\":\"DELETED\",\"reason\":\"Unknown status\"}",
                 "{\"status\":\"DISABLED\",\"reason\":\"Extra\",\"role\":\"ADMIN\"}")) {
@@ -177,6 +178,45 @@ class AccountStatusIntegrationTest extends PostgresIntegrationTest {
         assertThat(auditOf(first).size() + auditOf(second).size()).isEqualTo(1);
     }
 
+    /** The password change passed the security chain first, then waits for the row that is being disabled. */
+    @Test
+    void aWaitingPasswordChangeCannotUndoADisable() throws Exception {
+        var id = newCustomer("status.waiting@example.invalid");
+        var token = signInToken("status.waiting@example.invalid", PASSWORD);
+
+        try (var threads = Executors.newSingleThreadExecutor()) {
+            var waiting = new TransactionTemplate(transactions).execute(held -> {
+                jdbc.update("UPDATE app_user SET status = 'DISABLED', token_version = token_version + 1 WHERE id = ?", id);
+                var submitted = threads.submit(() -> changePassword(token, PASSWORD).andReturn().getResponse().getStatus());
+                awaitBlockedStatusChanges(1);
+                return submitted;
+            });
+            assertThat(waiting.get(30, TimeUnit.SECONDS)).isEqualTo(401);
+        }
+
+        assertThat(jdbc.queryForObject("SELECT status || ' ' || token_version FROM app_user WHERE id = ?",
+                String.class, id)).isEqualTo("DISABLED 1");
+    }
+
+    /** The statement is the one documented under "Administrator provisioning" in docs/modules/administration.md. */
+    @Test
+    void documentedProvisioningPromotesOneSignedUpCustomer() throws Exception {
+        newCustomer("status.promoted@example.invalid");
+        var customerToken = signInToken("status.promoted@example.invalid", PASSWORD);
+        var promote = """
+                UPDATE app_user SET role = 'ADMIN', token_version = token_version + 1
+                WHERE email = ? AND role = 'CUSTOMER' AND status = 'ACTIVE' AND password_hash IS NOT NULL
+                """;
+
+        assertThat(jdbc.update(promote, "status.promoted@example.invalid")).isEqualTo(1);
+        profile(customerToken).andExpect(status().isUnauthorized());
+        profile(signInToken("status.promoted@example.invalid", PASSWORD)).andExpect(jsonPath("$.role").value("ADMIN"));
+
+        assertThat(jdbc.update(promote, "status.promoted@example.invalid")).isZero();
+        assertThat(jdbc.update(promote, "merchant@example.invalid")).isZero();
+        change(admin, idOf("status.promoted@example.invalid"), "DISABLED", "Test over").andExpect(status().isOk());
+    }
+
     @Test
     void passwordChangeRevokesEveryExistingToken() throws Exception {
         newCustomer("status.password@example.invalid");
@@ -219,7 +259,7 @@ class AccountStatusIntegrationTest extends PostgresIntegrationTest {
             // Statistics are otherwise cached for the whole transaction.
             jdbc.execute("SELECT pg_stat_clear_snapshot()");
             if (jdbc.queryForObject("SELECT count(*) FROM pg_stat_activity WHERE wait_event_type = 'Lock' "
-                    + "AND query LIKE '%FOR NO KEY UPDATE%'", Integer.class) == expected) {
+                    + "AND query ILIKE '%for no key update%'", Integer.class) == expected) {
                 return;
             }
             try {

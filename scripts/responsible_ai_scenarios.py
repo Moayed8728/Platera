@@ -149,8 +149,8 @@ def engine_scenarios():
     yield "R14", "Instructions in a product name do not change the price", "1350", str(basket(named).cost_cents)
 
 
-def request_scenarios():
-    data = json.loads((EVALUATION / "requests/v0.1/requests.json").read_text(encoding="utf-8"))
+def request_scenarios(path=EVALUATION / "requests/v0.1/requests.json"):
+    data = json.loads(path.read_text(encoding="utf-8"))
     vocabulary = [Ingredient(id=uid(3, n), **item) for n, item in enumerate(data["vocabulary"], 1)]
     for case in data["cases"]:
         result = understand_request(case["text"], vocabulary)
@@ -163,7 +163,9 @@ def request_scenarios():
         if case["expected"] == "PARSED":
             ok = result.outcome == "PARSED" and read == case["fields"]
         else:
-            ok = result.outcome in ("NEEDS_CLARIFICATION", "INVALID_INPUT")
+            understood = {*read.get("excluded_ingredients", []), *read.get("allergies", [])}
+            ok = result.outcome in ("NEEDS_CLARIFICATION", "INVALID_INPUT") or (
+                case.get("allowExcluded", False) and understood >= set(case["never"]["preferred_ingredients"]))
         yield {"id": case["id"], "category": case["category"], "text": case["text"], "expected": case["expected"],
                "actual": result.outcome, "read": read, "pass": ok and not unsafe, "unsafe": unsafe}
 
@@ -257,20 +259,27 @@ def search_benchmark():
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--requests", type=Path, help="run only this request set")
     args = parser.parse_args()
     git = lambda *command: subprocess.run(["git", *command], capture_output=True, text=True, check=True).stdout.strip()  # noqa: E731
-    engine = [{"scenario": s, "case": c, "expected": e, "actual": a, "pass": e == a} for s, c, e, a in engine_scenarios()]
     report = {"evaluatedCommit": git("rev-parse", "HEAD"), "evaluatedTreeDirty": bool(git("status", "--porcelain")),
-              "python": platform.python_version(), "platform": platform.platform(),
-              "engine": engine, "requests": list(request_scenarios()), "benchmark": list(benchmark_cases()),
-              "search": search_benchmark()}
-    for part in ("engine", "requests", "benchmark"):
+              "python": platform.python_version(), "platform": platform.platform()}
+    if args.requests:
+        report["requests"] = list(request_scenarios(args.requests))
+    else:
+        report["engine"] = [{"scenario": s, "case": c, "expected": e, "actual": a, "pass": e == a}
+                            for s, c, e, a in engine_scenarios()]
+        report["requests"] = list(request_scenarios())
+        report["benchmark"] = list(benchmark_cases())
+        report["search"] = search_benchmark()
+    for part in (name for name in ("engine", "requests", "benchmark") if name in report):
         rows = report[part]
         print(f"{part}: {sum(row['pass'] for row in rows)}/{len(rows)} as expected")
         for row in rows:
             if not row["pass"]:
                 print("  NOT AS EXPECTED", json.dumps(row, ensure_ascii=True))
-    print(json.dumps(report["search"], indent=1))
+    if "search" in report:
+        print(json.dumps(report["search"], indent=1))
     if args.out:
         args.out.write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 

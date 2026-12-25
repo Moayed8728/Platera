@@ -83,6 +83,12 @@ def hash_order(group_ids, seed):
 
 def assign_groups(dataset):
     """Seeded, size-balanced assignment of whole groups. No group is ever divided."""
+    if "assignment" in dataset:
+        # A reviewed release keeps its predecessor's membership, so corrected labels cannot move a family between splits.
+        fixed, groups = dataset["assignment"], [group["id"] for key in ("families", "unknownGroups") for group in dataset[key]]
+        if sorted(fixed) != sorted(groups) or not set(fixed.values()) <= set(SPLITS):
+            raise ValueError("assignment must place every group in one split")
+        return dict(fixed)
     sizes = {}
     for row in items(dataset):
         sizes[row["group"]] = sizes.get(row["group"], 0) + 1

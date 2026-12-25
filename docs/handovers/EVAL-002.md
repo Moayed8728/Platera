@@ -185,3 +185,20 @@ Branch `feature/evaluation-EVAL-002-unknown-photos`, from `3ec47bf`. Prepared wi
 Not run: backend, mobile and `ai-service` suites (no files changed there). No model was run on the photos and no test was scored. The final protocol's values and acceptances are still empty.
 
 **Still needed:** Omar Elnamla looks through all 200 photos. Moayed confirms the use of web photos and decides on onion and chilli in the mixed scenes. **Issue #40 remains partially covered.**
+
+## Follow-up: final unknown-photo set (26 December 2026)
+
+Branch `feature/evaluation-EVAL-002-unknown-photos-v3`, from `main` `53a1129`. Prepared with AI assistance (Claude Code).
+
+- [ood-v3.json](../evaluation/images/ood-v3.json) replaces `ood-v1.json`, which stays as history. [What changed, who inspected it and the limits](../evaluation/images/OOD_COLLECTION.md).
+- The onion and chilli scenes are replaced and Omar Elnamla reported inspecting the photos, so both open points of the previous follow-up are answered.
+
+| Check | Result |
+|---|---|
+| `ood_data.py freeze` | 200 photos, 25 scenes per category, no look-alike warnings |
+| Separate check of every file | All hashes match; no duplicates, unreadable files or metadata |
+| `pytest scripts/tests` with numpy, scikit-learn, Pillow and rapidfuzz | 53 passed, 2 skipped (torch is needed) |
+
+Not run: backend, mobile and `ai-service` suites (no files changed there). No model was run on the photos and no held-out test was scored.
+
+**Still needed:** Moayed accepts the manifest. The values and acceptances in the final protocol are still empty. **Issue #40 remains partially covered.**

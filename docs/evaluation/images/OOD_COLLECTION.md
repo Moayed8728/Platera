@@ -6,12 +6,17 @@ Task [EVAL-002 #40](https://github.com/Moayed8728/Platera/issues/40). These phot
 
 **The current set was not taken by the team.** It has 200 openly licensed photos from Wikimedia Commons, one per scene and 25 per category. Omar Elnamla asked Moayed whether the photos could come from the web, and reports that Moayed agreed in a team meeting and in a chat message on 26 December. Moayed confirms this by accepting the protocol checksum. The rules below still apply to any photo the team takes.
 
-- **Record:** [ood-v1.json](ood-v1.json), SHA-256 `8d1b6f576ec7fbbfca65a2994ad049f1e2bf9e984217878ac63c91cec1f7f21d`. It holds hashes, categories and licences.
-- **Sources:** the title, author, licence and link of each photo are in a CSV that Omar Elnamla keeps with the photos. The record holds its checksum. Links would let Moayed see the photos early, so **publish the CSV once the test has been scored**. The licences require attribution wherever a photo is shown.
-- **Licences:** 123 of the 200 photos are CC BY-SA, which the [data contract](../DATA_CONTRACTS.md) did not list. The photos are used for testing only and are not published.
-- **Replaced before freezing:** 10 photos. Four in `other-produce` showed vegetables the model knows (carrot, potato, tomato and Thai eggplant), so a correct answer would have counted as an error. The other six showed people, screens, an identity document, or raw onion outside `mixed-ingredients`. No model was run on any photo.
-- **Known deviation:** about half of the `mixed-ingredients` photos include onion or chilli next to other food. The rule below leaves these out. **Moayed to accept this or ask for replacements.**
-- **Checking:** the photos were screened with AI assistance (Claude Code) from reduced copies. Omar Elnamla still has to look through all 200.
+- **Final record:** [ood-v3.json](ood-v3.json), SHA-256 `7e65f411915013c7c293a53c27b36272a3a5e271237c63c47c94f97496cb49b8`. It holds hashes, categories and licences. **Use this one for the final test.**
+- **Superseded:** [ood-v1.json](ood-v1.json) (`8d1b6f57…`) is kept unchanged as history. Version 2 was a review copy and was never frozen.
+- **Sources:** the title, author, licence and link of each photo are in a CSV that Omar Elnamla keeps with the photos, SHA-256 `14fcefbf4c3e91f0e3cb60ce26dcd1e14d197df6d9afcebf8e267561912022fc`. Links would let Moayed see the photos early, so **publish the CSV once the test has been scored**. The licences require attribution wherever a photo is shown.
+- **Licences:** 123 of the 200 photos are CC BY-SA. The photos are used for testing only and are not published.
+- **Replaced since the first download:** 31 photos, none chosen or judged with a model.
+  - 10 before version 1: four showed vegetables the model knows, and six showed people, screens, an identity document or raw onion in `prepared-food`.
+  - 16 for version 3, as Moayed asked: 15 `mixed-ingredients` scenes with onion, spring onion, chilli or diced pieces that could not be identified, and one `prepared-food` photo with raw onion.
+  - 5 for version 3 that Omar Elnamla marked during the inspection.
+- **Inspection:** on 26 December 2026 Omar Elnamla reported looking at all 200 photos, marked five, and then reported that the replacements were good. Moayed receives that confirmation from Omar Elnamla directly. Claude Code helped to find replacements, screen them and build the inspection page.
+- **Automated checks:** 200 readable photos, 200 different hashes and source pages, no look-alikes, no camera or location data, and every file matches its recorded hash.
+- **Limits:** cooked dishes may contain cooked onion or chilli. Look-alikes were not checked against the training photos, which are on Moayed's computer. Licences are as listed on Wikimedia Commons.
 
 ## Who
 

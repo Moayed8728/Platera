@@ -5,12 +5,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:platera/core/session/session.dart';
 import 'package:platera/features/administration/presentation/account_screen.dart';
+import 'package:platera/features/marketplace/data/checkout_repository.dart';
 import 'package:platera/features/marketplace/data/marketplace_models.dart';
 import 'package:platera/features/marketplace/data/marketplace_repository.dart';
 import 'package:platera/features/marketplace/presentation/marketplace_screens.dart';
 import 'package:platera/main.dart';
 import 'package:platera/core/routing/app_router.dart';
 
+import '../../support/fake_checkout.dart';
 import '../../support/fakes.dart';
 
 Future<void> signInCustomer(
@@ -38,6 +40,7 @@ void main() {
       overrides: [
         marketplaceRepositoryProvider.overrideWithValue(repository),
         tokenStoreProvider.overrideWithValue(MemoryTokenStore()),
+        checkoutRepositoryProvider.overrideWithValue(FakeCheckout()),
       ],
     );
     addTearDown(container.dispose);
@@ -89,6 +92,7 @@ void main() {
           SyntheticMarketplaceRepository(),
         ),
         tokenStoreProvider.overrideWithValue(MemoryTokenStore()),
+        checkoutRepositoryProvider.overrideWithValue(FakeCheckout()),
       ],
     );
     addTearDown(container.dispose);
@@ -99,7 +103,9 @@ void main() {
       ),
     );
     await signInCustomer(tester, container);
-    await tester.tap(find.byTooltip('Your account'));
+    await tester.tap(find.text('Profile'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Name and password'));
     await tester.pumpAndSettle();
     expect(find.byType(AccountScreen), findsOneWidget);
   });
@@ -110,6 +116,7 @@ void main() {
       overrides: [
         marketplaceRepositoryProvider.overrideWithValue(repository),
         tokenStoreProvider.overrideWithValue(MemoryTokenStore()),
+        checkoutRepositoryProvider.overrideWithValue(FakeCheckout()),
       ],
     );
     addTearDown(container.dispose);

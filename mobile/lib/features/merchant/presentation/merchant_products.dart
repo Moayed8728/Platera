@@ -21,7 +21,7 @@ class _MerchantProductsTabState extends ConsumerState<MerchantProductsTab> {
   late Future<MerchantPage<MerchantProduct>> _products = _load();
 
   Future<MerchantPage<MerchantProduct>> _load() =>
-      ref.read(merchantApiProvider).products();
+      allPages((page) => ref.read(merchantApiProvider).products(page: page));
 
   void _reload() => setState(() {
     _products = _load();
@@ -83,6 +83,7 @@ class _MerchantProductsTabState extends ConsumerState<MerchantProductsTab> {
                       [
                         '${product.packageQuantity} ${product.packageUnit.apiValue}',
                         ?product.category,
+                        if (product.ingredientId == null) 'ingredient unknown',
                         if (!product.active) 'turned off',
                         if (product.listed) 'listed',
                       ].join(' · '),
@@ -273,6 +274,19 @@ class _ProductFormState extends ConsumerState<ProductForm> {
                 value: _active,
                 onChanged: (value) => setState(() => _active = value),
               ),
+            const SizedBox(height: AppSpacing.small),
+            // Read-only until Moayed accepts an ingredient list route; see
+            // docs/handovers/MER-003-INGREDIENT-SOURCE.md.
+            InputDecorator(
+              decoration: const InputDecoration(
+                labelText: 'Matched ingredient',
+              ),
+              child: Text(
+                widget.product?.ingredientId == null
+                    ? 'Unknown. Meal suggestions can\'t use this product yet.'
+                    : 'Matched to a PLATERA ingredient. Saving keeps it.',
+              ),
+            ),
             const SizedBox(height: AppSpacing.small),
             Text(
               'Dietary and allergen information: unknown. PLATERA does not '

@@ -1,19 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/format/kl_time.dart';
 import '../data/merchant_api.dart';
 
-/// Pickup and expiry times are shown and entered in Asia/Kuala_Lumpur, which
-/// is UTC+8 all year (no daylight saving).
-const _klOffset = Duration(hours: 8);
-
-String klDateTime(DateTime instant) {
-  final kl = instant.toUtc().add(_klOffset);
-  String two(int n) => n.toString().padLeft(2, '0');
-  return '${kl.year}-${two(kl.month)}-${two(kl.day)} '
-      '${two(kl.hour)}:${two(kl.minute)}';
-}
-
-String klTime(DateTime instant) => klDateTime(instant).substring(11);
+export '../../../core/format/kl_time.dart';
 
 /// The instant for a wall-clock date and time in Kuala Lumpur.
 DateTime fromKl(DateTime date, TimeOfDay time) => DateTime.utc(
@@ -22,11 +12,11 @@ DateTime fromKl(DateTime date, TimeOfDay time) => DateTime.utc(
   date.day,
   time.hour,
   time.minute,
-).subtract(_klOffset);
+).subtract(klOffset);
 
 /// Kuala Lumpur calendar date and time of an instant, for pickers.
 (DateTime, TimeOfDay) toKl(DateTime instant) {
-  final kl = instant.toUtc().add(_klOffset);
+  final kl = instant.toUtc().add(klOffset);
   return (
     DateTime(kl.year, kl.month, kl.day),
     TimeOfDay(hour: kl.hour, minute: kl.minute),

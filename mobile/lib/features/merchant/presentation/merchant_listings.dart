@@ -21,19 +21,28 @@ class MerchantListingsTab extends ConsumerStatefulWidget {
 class _MerchantListingsTabState extends ConsumerState<MerchantListingsTab> {
   late Future<MerchantPage<MerchantListing>> _listings = _load();
 
-  Future<MerchantPage<MerchantListing>> _load() =>
-      ref.read(merchantApiProvider).listings(widget.storeId);
+  Future<MerchantPage<MerchantListing>> _load() => allPages(
+    (page) =>
+        ref.read(merchantApiProvider).listings(widget.storeId, page: page),
+  );
 
   void _reload() => setState(() {
     _listings = _load();
   });
 
   Future<void> _create() async {
-    final products = await ref
-        .read(merchantApiProvider)
-        .products()
-        .then((page) => page.items.where((p) => p.active).toList())
-        .catchError((Object _) => <MerchantProduct>[]);
+    final api = ref.read(merchantApiProvider);
+    final List<MerchantProduct> products;
+    try {
+      products = (await allPages((page) => api.products(page: page))).items
+          .where((product) => product.active)
+          .toList();
+    } on Object catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(merchantMessage(error))));
+      return;
+    }
     if (!mounted) return;
     if (products.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -137,26 +146,19 @@ class _ListingCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      listing.name,
-                      style: theme.textTheme.titleMedium,
-                    ),
+              TitleAndStatus(
+                title: listing.name,
+                status: Chip(
+                  label: Text(listing.eligibility.label),
+                  avatar: Icon(
+                    onSale ? Icons.check_circle : Icons.pause_circle_outline,
+                    size: 18,
                   ),
-                  Chip(
-                    label: Text(listing.eligibility.label),
-                    avatar: Icon(
-                      onSale ? Icons.check_circle : Icons.pause_circle_outline,
-                      size: 18,
-                    ),
-                  ),
-                ],
+                ),
               ),
               DiscountPrice(
-                currentPrice: 'RM ${listing.discountedPrice}',
-                originalPrice: 'RM ${listing.originalPrice}',
+                currentPrice: listing.discountedPrice,
+                originalPrice: listing.originalPrice,
               ),
               const SizedBox(height: AppSpacing.extraSmall),
               Text(

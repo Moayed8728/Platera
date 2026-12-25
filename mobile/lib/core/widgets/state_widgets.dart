@@ -36,26 +36,38 @@ class EmptyState extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.large),
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 420),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(icon, size: 40, color: theme.colorScheme.secondary),
-              if (title case final title?) ...[
-                const SizedBox(height: AppSpacing.medium),
-                Text(title, style: theme.textTheme.titleLarge),
-              ],
-              const SizedBox(height: AppSpacing.small),
-              Text(message, textAlign: TextAlign.center),
-              if (actionLabel != null && onAction != null) ...[
-                const SizedBox(height: AppSpacing.medium),
-                FilledButton(onPressed: onAction, child: Text(actionLabel!)),
-              ],
-            ],
+          constraints: BoxConstraints(
+            minHeight: constraints.hasBoundedHeight ? constraints.maxHeight : 0,
+          ),
+          child: Center(
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpacing.large),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 420),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(icon, size: 40, color: theme.colorScheme.secondary),
+                    if (title case final title?) ...[
+                      const SizedBox(height: AppSpacing.medium),
+                      Text(title, style: theme.textTheme.titleLarge),
+                    ],
+                    const SizedBox(height: AppSpacing.small),
+                    Text(message, textAlign: TextAlign.center),
+                    if (actionLabel != null && onAction != null) ...[
+                      const SizedBox(height: AppSpacing.medium),
+                      FilledButton(
+                        onPressed: onAction,
+                        child: Text(actionLabel!),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ),
           ),
         ),
       ),

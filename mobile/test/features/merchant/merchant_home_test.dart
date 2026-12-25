@@ -17,6 +17,8 @@ class FakeMerchantApi implements MerchantApi {
   final productList = <MerchantProduct>[];
   final fulfilled = <(String, OrderStatus)>[];
   final listingUpdates = <Map<String, Object?>>[];
+  int pageSize = 50;
+  final savedProducts = <ProductFields>[];
   MerchantFailure? failStores;
   MerchantFailure? failNextUpdate;
   Map<String, int> summaryValues = const {};
@@ -76,7 +78,13 @@ class FakeMerchantApi implements MerchantApi {
   Future<MerchantPage<MerchantListing>> listings(
     String storeId, {
     int page = 0,
-  }) async => MerchantPage(listingsByStore[storeId] ?? const []);
+  }) async {
+    final all = listingsByStore[storeId] ?? const [];
+    return MerchantPage(
+      all.skip(page * pageSize).take(pageSize).toList(),
+      hasMore: (page + 1) * pageSize < all.length,
+    );
+  }
 
   @override
   Future<void> createListing(String storeId, ListingFields fields) async {}
@@ -159,13 +167,16 @@ class FakeMerchantApi implements MerchantApi {
     String productId,
     ProductFields fields, {
     required bool active,
-  }) async {}
+  }) async => savedProducts.add(fields);
 
   @override
   Future<MerchantPage<MerchantOrder>> orders(
     String storeId, {
     int page = 0,
-  }) async => MerchantPage(List.of(orderList));
+  }) async => MerchantPage(
+    orderList.skip(page * pageSize).take(pageSize).toList(),
+    hasMore: (page + 1) * pageSize < orderList.length,
+  );
 
   @override
   Future<void> fulfill(
@@ -187,25 +198,28 @@ class FakeMerchantApi implements MerchantApi {
   }
 }
 
-MerchantListing syntheticListing({int onHand = 6, int reserved = 2}) =>
-    MerchantListing(
-      id: 'listing-1',
-      storeId: 'store-1',
-      productId: 'product-1',
-      name: 'Synthetic chicken breast, 500 g',
-      originalPrice: '16.00',
-      discountedPrice: '9.60',
-      discountPercentage: '40.00',
-      expiresAt: DateTime.utc(2030, 1, 20, 4),
-      packageQuantity: '500',
-      packageUnit: PackageUnit.grams,
-      active: true,
-      hidden: false,
-      eligibility: Eligibility.available,
-      onHand: onHand,
-      reserved: reserved,
-      availablePackages: onHand - reserved,
-    );
+MerchantListing syntheticListing({
+  String id = 'listing-1',
+  int onHand = 6,
+  int reserved = 2,
+}) => MerchantListing(
+  id: id,
+  storeId: 'store-1',
+  productId: 'product-1',
+  name: 'Synthetic chicken breast, 500 g',
+  originalPrice: '16.00',
+  discountedPrice: '9.60',
+  discountPercentage: '40.00',
+  expiresAt: DateTime.utc(2030, 1, 20, 4),
+  packageQuantity: '500',
+  packageUnit: PackageUnit.grams,
+  active: true,
+  hidden: false,
+  eligibility: Eligibility.available,
+  onHand: onHand,
+  reserved: reserved,
+  availablePackages: onHand - reserved,
+);
 
 Future<FakeMerchantApi> startMerchant(
   WidgetTester tester, {
@@ -326,6 +340,8 @@ void main() {
         find.text('Stock 6 · reserved 2 · customers can buy 4'),
         findsOneWidget,
       );
+      expect(find.text('RM 9.60'), findsOneWidget);
+      expect(find.text('Was RM 16.00'), findsOneWidget);
 
       await tester.tap(find.text('Synthetic chicken breast, 500 g'));
       await tester.pumpAndSettle();
@@ -400,9 +416,132 @@ void main() {
       expect(api.fulfilled.single.$2, OrderStatus.ready);
       await tester.tap(find.text('Confirm collected'));
       await tester.pumpAndSettle();
+      await tester.tap(find.text('Not yet'));
+      await tester.pumpAndSettle();
+      expect(api.fulfilled, hasLength(1));
+      await tester.tap(find.text('Confirm collected'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(FilledButton, 'Collected'));
+      await tester.pumpAndSettle();
       expect(api.fulfilled.last.$2, OrderStatus.collected);
       expect(find.text('Collected'), findsOneWidget);
       expect(find.text('Confirm collected'), findsNothing);
+    });
+
+    testWidgets('orders beyond the first page stay reachable and named', (
+      tester,
+    ) async {
+      final api = seeded()
+        ..pageSize = 1
+        ..orderList.addAll([
+          for (final id in ['newest01', 'older002'])
+            MerchantOrder(
+              id: '$id-synthetic',
+              pickupSlotId: 'slot-1',
+              status: OrderStatus.placed,
+              total: '9.60',
+              lines: const [(listingId: 'listing-2', packages: 1)],
+              createdAt: DateTime.utc(2030, 1, 19),
+            ),
+        ]);
+      api.listingsByStore['store-1']!.add(syntheticListing(id: 'listing-2'));
+      await startMerchant(tester, api: api);
+      await tester.tap(find.text('Orders'));
+      await tester.pumpAndSettle();
+      expect(find.text('1 × Synthetic chicken breast, 500 g'), findsOneWidget);
+      expect(find.text('Order older002 · RM 9.60'), findsNothing);
+      await tester.tap(find.text('Show older orders'));
+      await tester.pumpAndSettle();
+      expect(find.text('Order older002 · RM 9.60'), findsOneWidget);
+      expect(find.text('Show older orders'), findsNothing);
+    });
+
+    testWidgets('an unmatched ingredient is shown and saved as unknown', (
+      tester,
+    ) async {
+      final api = seeded()
+        ..productList.addAll(const [
+          MerchantProduct(
+            id: 'product-1',
+            name: 'Synthetic rice',
+            packageQuantity: '1000',
+            packageUnit: PackageUnit.grams,
+            active: true,
+            listed: false,
+          ),
+          MerchantProduct(
+            id: 'product-2',
+            name: 'Synthetic milk',
+            ingredientId: 'ingredient-7',
+            packageQuantity: '1000',
+            packageUnit: PackageUnit.milliliters,
+            active: true,
+            listed: false,
+          ),
+        ]);
+      await startMerchant(tester, api: api);
+      await tester.tap(find.text('Products'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('ingredient unknown'), findsOneWidget);
+      for (final (name, shown, saved) in [
+        ('Synthetic rice', 'Unknown. Meal suggestions', null),
+        ('Synthetic milk', 'Matched to a PLATERA ingredient', 'ingredient-7'),
+      ]) {
+        await tester.tap(find.text(name));
+        await tester.pumpAndSettle();
+        expect(find.textContaining(shown), findsOneWidget);
+        await tester.ensureVisible(find.text('Save product'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Save product'));
+        await tester.pumpAndSettle();
+        expect(api.savedProducts.last.ingredientId, saved);
+      }
+    });
+
+    testWidgets('every tab fits 320 px at 2x text', (tester) async {
+      final api = seeded()
+        ..productList.add(
+          const MerchantProduct(
+            id: 'product-1',
+            name: 'Synthetic rice',
+            packageQuantity: '1000',
+            packageUnit: PackageUnit.grams,
+            active: true,
+            listed: false,
+          ),
+        )
+        ..orderList.add(
+          MerchantOrder(
+            id: 'order-0001-synthetic',
+            pickupSlotId: 'slot-1',
+            status: OrderStatus.ready,
+            total: '1234.50',
+            lines: const [(listingId: 'listing-1', packages: 2)],
+            createdAt: DateTime.utc(2030, 1, 19),
+          ),
+        );
+      await startMerchant(tester, api: api);
+      await tester.binding.setSurfaceSize(const Size(320, 720));
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.platformDispatcher.clearAllTestValues);
+      await tester.pumpAndSettle();
+      for (final icon in [
+        Icons.inventory_2_outlined,
+        Icons.schedule_outlined,
+        Icons.receipt_long_outlined,
+        Icons.category_outlined,
+      ]) {
+        final tab = find.descendant(
+          of: find.byType(NavigationBar),
+          matching: find.byIcon(icon),
+        );
+        await tester.tap(tab);
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull, reason: '$icon');
+      }
+      await tester.tap(find.text('Synthetic rice'));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull, reason: 'product form');
     });
 
     testWidgets('listed products keep their identity fields', (tester) async {

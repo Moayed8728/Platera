@@ -20,8 +20,10 @@ class MerchantPickupTab extends ConsumerStatefulWidget {
 class _MerchantPickupTabState extends ConsumerState<MerchantPickupTab> {
   late Future<MerchantPage<PickupWindow>> _windows = _load();
 
-  Future<MerchantPage<PickupWindow>> _load() =>
-      ref.read(merchantApiProvider).pickupWindows(widget.storeId);
+  Future<MerchantPage<PickupWindow>> _load() => allPages(
+    (page) =>
+        ref.read(merchantApiProvider).pickupWindows(widget.storeId, page: page),
+  );
 
   void _reload() => setState(() {
     _windows = _load();

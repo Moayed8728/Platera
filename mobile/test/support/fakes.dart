@@ -5,7 +5,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:platera/core/session/session.dart';
 import 'package:platera/features/administration/data/auth_api.dart';
 import 'package:platera/main.dart';
+import 'package:platera/features/marketplace/data/checkout_repository.dart';
 import 'package:platera/features/marketplace/data/marketplace_repository.dart';
+
+import 'fake_checkout.dart';
 
 class MemoryTokenStore implements TokenStore {
   MemoryTokenStore([this.token]);
@@ -98,6 +101,7 @@ Future<ProviderContainer> startApp(
   MemoryTokenStore? tokens,
   FakeAuthApi? api,
   MarketplaceRepository? marketplace,
+  CheckoutRepository? checkout,
   Future<AccountProfile> Function(String token)? fetchProfile,
   List<Override> extra = const [],
 }) async {
@@ -106,6 +110,7 @@ Future<ProviderContainer> startApp(
       marketplaceRepositoryProvider.overrideWithValue(
         marketplace ?? SyntheticMarketplaceRepository(),
       ),
+      checkoutRepositoryProvider.overrideWithValue(checkout ?? FakeCheckout()),
       ...extra,
       tokenStoreProvider.overrideWithValue(tokens ?? MemoryTokenStore()),
       authApiProvider.overrideWithValue(api ?? FakeAuthApi()),

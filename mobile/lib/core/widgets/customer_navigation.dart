@@ -51,6 +51,31 @@ class CustomerNavigationBar extends StatelessWidget {
   }
 }
 
+/// Labelled cart action, also used by screens above the shell.
+class CartIconButton extends StatelessWidget {
+  const CartIconButton({
+    required this.itemCount,
+    required this.onPressed,
+    super.key,
+  });
+
+  final int itemCount;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => IconButton(
+    tooltip: itemCount == 0
+        ? 'Shopping cart, empty'
+        : 'Shopping cart, $itemCount items',
+    onPressed: onPressed,
+    icon: Badge(
+      isLabelVisible: itemCount > 0,
+      label: Text('$itemCount'),
+      child: const Icon(Icons.shopping_bag_outlined),
+    ),
+  );
+}
+
 /// Shared customer shell. Feature owners supply body and destination routes.
 class CustomerNavigationShell extends StatelessWidget {
   const CustomerNavigationShell({
@@ -79,17 +104,7 @@ class CustomerNavigationShell extends StatelessWidget {
         title: Text(title),
         actions: [
           if (onCartPressed != null)
-            IconButton(
-              tooltip: cartItemCount == 0
-                  ? 'Shopping cart, empty'
-                  : 'Shopping cart, $cartItemCount items',
-              onPressed: onCartPressed,
-              icon: Badge(
-                isLabelVisible: cartItemCount > 0,
-                label: Text('$cartItemCount'),
-                child: const Icon(Icons.shopping_bag_outlined),
-              ),
-            ),
+            CartIconButton(itemCount: cartItemCount, onPressed: onCartPressed!),
           ...actions,
         ],
       ),

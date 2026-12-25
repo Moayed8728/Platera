@@ -69,6 +69,9 @@ class MarketplaceListing {
   final int availablePackages;
 
   String get packageLabel => '$packageQuantity $packageUnit';
+  String get availabilityLabel => availablePackages == 1
+      ? '1 package available'
+      : '$availablePackages packages available';
 
   factory MarketplaceListing.fromJson(Map<String, dynamic> json) =>
       MarketplaceListing(

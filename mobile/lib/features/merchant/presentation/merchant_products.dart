@@ -1,0 +1,293 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/shared_widgets.dart';
+import '../catalog_listing.dart';
+import '../data/merchant_api.dart';
+import 'merchant_format.dart';
+
+/// The merchant's own products. Dietary and allergen facts are not collected:
+/// PLATERA has no verified evidence for them yet, so they stay unknown.
+class MerchantProductsTab extends ConsumerStatefulWidget {
+  const MerchantProductsTab({super.key});
+
+  @override
+  ConsumerState<MerchantProductsTab> createState() =>
+      _MerchantProductsTabState();
+}
+
+class _MerchantProductsTabState extends ConsumerState<MerchantProductsTab> {
+  late Future<MerchantPage<MerchantProduct>> _products = _load();
+
+  Future<MerchantPage<MerchantProduct>> _load() =>
+      ref.read(merchantApiProvider).products();
+
+  void _reload() => setState(() {
+    _products = _load();
+  });
+
+  Future<void> _open({MerchantProduct? product}) async {
+    final saved = await showModalBottomSheet<bool>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (_) => ProductForm(product: product),
+    );
+    if (saved == true) _reload();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: _open,
+        icon: const Icon(Icons.add),
+        label: const Text('New product'),
+      ),
+      body: FutureBuilder<MerchantPage<MerchantProduct>>(
+        future: _products,
+        builder: (context, snapshot) {
+          if (snapshot.connectionState != ConnectionState.done) {
+            return const LoadingState();
+          }
+          if (snapshot.hasError) {
+            return ErrorState(
+              message: merchantMessage(snapshot.error),
+              retry: _reload,
+            );
+          }
+          final products = snapshot.requireData.items;
+          if (products.isEmpty) {
+            return const EmptyState(
+              icon: Icons.category_outlined,
+              title: 'No products yet',
+              message:
+                  'Describe a product once, then list it as often as '
+                  'you have surplus.',
+            );
+          }
+          return ListView(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.medium,
+              AppSpacing.medium,
+              AppSpacing.medium,
+              96,
+            ),
+            children: [
+              for (final product in products)
+                Card(
+                  child: ListTile(
+                    title: Text(product.name),
+                    subtitle: Text(
+                      [
+                        '${product.packageQuantity} ${product.packageUnit.apiValue}',
+                        ?product.category,
+                        if (!product.active) 'turned off',
+                        if (product.listed) 'listed',
+                      ].join(' · '),
+                    ),
+                    trailing: const Icon(Icons.edit_outlined),
+                    onTap: () => _open(product: product),
+                  ),
+                ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+class ProductForm extends ConsumerStatefulWidget {
+  const ProductForm({this.product, super.key});
+  final MerchantProduct? product;
+
+  @override
+  ConsumerState<ProductForm> createState() => _ProductFormState();
+}
+
+class _ProductFormState extends ConsumerState<ProductForm> {
+  final _form = GlobalKey<FormState>();
+  late final _name = TextEditingController(text: widget.product?.name);
+  late final _description = TextEditingController(
+    text: widget.product?.description,
+  );
+  late final _category = TextEditingController(text: widget.product?.category);
+  late final _quantity = TextEditingController(
+    text: widget.product?.packageQuantity,
+  );
+  late PackageUnit _unit = widget.product?.packageUnit ?? PackageUnit.grams;
+  late bool _active = widget.product?.active ?? true;
+  bool _saving = false;
+
+  /// Listed products keep name, package and ingredient (Java returns 409).
+  bool get _identityLocked => widget.product?.listed ?? false;
+
+  @override
+  void dispose() {
+    for (final controller in [_name, _description, _category, _quantity]) {
+      controller.dispose();
+    }
+    super.dispose();
+  }
+
+  String? _quantityError(String? value) {
+    final text = value?.trim() ?? '';
+    if (!quantityPattern.hasMatch(text) || double.parse(text) <= 0) {
+      return 'Enter a positive amount with up to 3 decimals';
+    }
+    if (_unit == PackageUnit.each &&
+        text.contains('.') &&
+        double.parse(text) != double.parse(text).truncateToDouble()) {
+      return 'Items must be a whole number';
+    }
+    return null;
+  }
+
+  Future<void> _save() async {
+    if (!_form.currentState!.validate()) return;
+    setState(() => _saving = true);
+    final fields = (
+      name: _name.text.trim(),
+      description: emptyToNull(_description.text),
+      category: emptyToNull(_category.text),
+      // Ingredient mapping is reviewed with the Cognitive module; it is kept
+      // as stored and never guessed from the product name.
+      ingredientId: widget.product?.ingredientId,
+      packageQuantity: _quantity.text.trim(),
+      packageUnit: _unit,
+    );
+    final api = ref.read(merchantApiProvider);
+    final product = widget.product;
+    final ok = await runMerchantAction(
+      context,
+      () => product == null
+          ? api.createProduct(fields)
+          : api.updateProduct(product.id, fields, active: _active),
+      success: 'Product saved',
+    );
+    if (!mounted) return;
+    setState(() => _saving = false);
+    if (ok) Navigator.of(context).pop(true);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final editing = widget.product != null;
+    return Padding(
+      padding: EdgeInsets.only(
+        left: AppSpacing.medium,
+        right: AppSpacing.medium,
+        bottom: MediaQuery.viewInsetsOf(context).bottom + AppSpacing.medium,
+      ),
+      child: Form(
+        key: _form,
+        child: ListView(
+          shrinkWrap: true,
+          children: [
+            Text(
+              editing ? 'Edit product' : 'New product',
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+            if (_identityLocked)
+              const Text(
+                'This product is listed, so its name and package are fixed.',
+              ),
+            const SizedBox(height: AppSpacing.medium),
+            TextFormField(
+              controller: _name,
+              enabled: !_identityLocked,
+              decoration: const InputDecoration(labelText: 'Product name'),
+              validator: (value) => requiredText(value, max: 160),
+            ),
+            const SizedBox(height: AppSpacing.regular),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: TextFormField(
+                    controller: _quantity,
+                    enabled: !_identityLocked,
+                    decoration: const InputDecoration(
+                      labelText: 'Package size',
+                    ),
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
+                    validator: _quantityError,
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.regular),
+                Expanded(
+                  child: DropdownButtonFormField<PackageUnit>(
+                    isExpanded: true,
+                    initialValue: _unit,
+                    decoration: const InputDecoration(labelText: 'Unit'),
+                    items: const [
+                      DropdownMenuItem(
+                        value: PackageUnit.grams,
+                        child: Text('grams'),
+                      ),
+                      DropdownMenuItem(
+                        value: PackageUnit.milliliters,
+                        child: Text('millilitres'),
+                      ),
+                      DropdownMenuItem(
+                        value: PackageUnit.each,
+                        child: Text('items'),
+                      ),
+                    ],
+                    onChanged: _identityLocked
+                        ? null
+                        : (value) => setState(() => _unit = value!),
+                  ),
+                ),
+              ],
+            ),
+            const Text('Enter 1 kg as 1000 grams and 1 L as 1000 millilitres.'),
+            const SizedBox(height: AppSpacing.regular),
+            TextFormField(
+              controller: _category,
+              decoration: const InputDecoration(
+                labelText: 'Category (optional)',
+              ),
+              validator: (value) => optionalText(value, max: 80),
+            ),
+            const SizedBox(height: AppSpacing.regular),
+            TextFormField(
+              controller: _description,
+              decoration: const InputDecoration(
+                labelText: 'Description (optional)',
+              ),
+              maxLines: 2,
+              validator: optionalText,
+            ),
+            if (editing)
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: const Text('Product active'),
+                subtitle: const Text(
+                  'Turned-off products can\'t be sold or listed',
+                ),
+                value: _active,
+                onChanged: (value) => setState(() => _active = value),
+              ),
+            const SizedBox(height: AppSpacing.small),
+            Text(
+              'Dietary and allergen information: unknown. PLATERA does not '
+              'infer it from names.',
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+            const SizedBox(height: AppSpacing.medium),
+            PrimaryActionButton(
+              label: editing ? 'Save product' : 'Create product',
+              busy: _saving,
+              onPressed: _save,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

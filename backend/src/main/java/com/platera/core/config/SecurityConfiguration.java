@@ -62,7 +62,7 @@ public class SecurityConfiguration {
                 .authorizeHttpRequests(routes -> routes
                         .requestMatchers(HttpMethod.GET, HEALTH, READINESS).permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/stores", "/api/v1/stores/*/listings",
-                                "/api/v1/stores/*/pickup-slots", "/api/v1/listings/*").permitAll()
+                                "/api/v1/stores/*/pickup-slots", "/api/v1/listings", "/api/v1/listings/*").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/auth/register", "/api/v1/auth/register/merchant",
                                 "/api/v1/auth/login").permitAll()
                         .requestMatchers("/error").permitAll()

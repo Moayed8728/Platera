@@ -156,7 +156,6 @@ class _OverviewTabState extends ConsumerState<_OverviewTab> {
           );
         }
         final (overview, orders) = snapshot.requireData;
-        final scaler = MediaQuery.textScalerOf(context);
         final tiles = [
           ('Customers', overview['customers'], Icons.people_outline),
           (
@@ -204,43 +203,18 @@ class _OverviewTabState extends ConsumerState<_OverviewTab> {
             _reload();
             await _overview.then<void>((_) {}, onError: (_) {});
           },
-          child: GridView(
+          child: ListView(
             physics: const AlwaysScrollableScrollPhysics(),
-            gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-              maxCrossAxisExtent: 220,
-              mainAxisSpacing: AppSpacing.small,
-              crossAxisSpacing: AppSpacing.small,
-              // Room for the icon, the count and a two-line label at any text size.
-              mainAxisExtent:
-                  72 + scaler.scale(24) * 4 / 3 + scaler.scale(14) * 20 / 7,
-            ),
             padding: const EdgeInsets.all(AppSpacing.medium),
             children: [
-              for (final (label, value, icon) in tiles)
-                Card(
-                  child: Padding(
-                    padding: const EdgeInsets.all(AppSpacing.medium),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Icon(
-                          icon,
-                          color: Theme.of(context).colorScheme.primary,
-                        ),
-                        Text(
-                          '$value',
-                          style: Theme.of(context).textTheme.headlineSmall,
-                        ),
-                        Text(
-                          label,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
+              OperationsSummary(
+                primary: tiles[2],
+                rows: [tiles[0], tiles[1], tiles[8], tiles[9]],
+                details: [
+                  for (final i in [3, 4, 5, 6, 7, 10, 11]) tiles[i],
+                ],
+                detailLabel: 'Marketplace and account details',
+              ),
             ],
           ),
         );

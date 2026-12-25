@@ -49,6 +49,26 @@ class MerchantMarketplaceAdapterTest {
     }
 
     @Test
+    void groupsBeforePagingAndRetainsAlternativesWithTheirOwnTerms() {
+        visible();
+        var early = offer(1, "Rice", "7.00", 20);
+        var later = new MerchantCatalog.Offer(new UUID(0, 2), store, early.productId(), null, "Rice",
+                new BigDecimal("500"), MerchantCatalog.Unit.G, new BigDecimal("20.00"), new BigDecimal("5.00"),
+                now.plusSeconds(40), 9, 0, MerchantCatalog.Eligibility.AVAILABLE);
+        var variant = offer(3, "Rice", "8.00", 30);
+        when(merchant.storeOffers(store, now)).thenReturn(List.of(later, variant, early));
+        var page = adapter.findListings(store, 0, 1, null, null, CatalogReadPort.Sort.EXPIRY_ASC).orElseThrow();
+        assertEquals(2, page.total());
+        assertEquals(early.listingId(), page.items().getFirst().id());
+        var alternative = adapter.alternateBatches(page.items().getFirst()).getFirst();
+        assertEquals(later.listingId(), alternative.id());
+        assertEquals(new BigDecimal("5.00"), alternative.discountedPrice());
+        assertEquals(9, alternative.availablePackages());
+        var cheaper = adapter.findListings(store, 0, 1, null, new BigDecimal("5.00"), null).orElseThrow();
+        assertEquals(later.listingId(), cheaper.items().getFirst().id());
+    }
+
+    @Test
     void missingOrInvisibleStoreIsNotAnEmptyExistingStore() {
         when(merchant.activeStores()).thenReturn(List.of());
         assertTrue(adapter.findListings(store, 0, 20, null, null, null).isEmpty());

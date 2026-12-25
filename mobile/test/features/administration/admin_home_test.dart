@@ -277,7 +277,7 @@ void main() {
   testWidgets('failed order counts are an error, not zero', (tester) async {
     final admin = await openAdmin(tester);
     admin.failNextStatistics = const AdminFailure('NETWORK');
-    await tester.drag(find.byType(GridView), const Offset(0, 400));
+    await tester.drag(find.byType(ListView).first, const Offset(0, 400));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
     expect(find.text('Orders placed'), findsNothing);

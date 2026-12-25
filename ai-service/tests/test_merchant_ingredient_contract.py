@@ -15,9 +15,9 @@ OPTION = {"id": "00000000-0000-4000-8000-000000000010", "name": "broccoli"}
 PAGE = {"items": [OPTION], "page": 0, "size": 20, "total": 1}
 
 
-def test_picker_contract_is_merchant_only_and_provider_pending():
+def test_picker_contract_is_merchant_only_and_awaits_acceptance():
     assert OPERATION["x-required-role"] == "approved merchant"
-    assert OPERATION["x-implementation-status"] == "proposed-contract-pending-owner-review"
+    assert OPERATION["x-implementation-status"] == "implemented-pending-acceptance"
     assert OPERATION["security"] == [{"Bearer": []}]
     assert set(OPERATION["responses"]) == {"200", "400", "401", "403"}
     assert OPERATION["parameters"] == [{"$ref": "#/components/parameters/Page"},

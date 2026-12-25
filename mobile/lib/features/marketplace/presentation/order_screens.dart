@@ -9,7 +9,6 @@ import '../data/checkout_repository.dart';
 import '../data/shopping_providers.dart';
 import 'cart_screen.dart';
 import 'cart_widgets.dart';
-import 'marketplace_screens.dart';
 
 (String, IconData) _status(String status) => switch (status) {
   'PLACED' => ('Placed', Icons.receipt_long_outlined),

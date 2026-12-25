@@ -7,6 +7,7 @@ import 'package:platera/features/marketplace/data/marketplace_repository.dart';
 class LiveCatalog extends SyntheticMarketplaceRepository {
   final prices = <String, String>{};
   final stock = <String, int>{};
+  final expiry = <String, DateTime>{};
 
   @override
   Future<MarketplaceListing> listing(String listingId) async {
@@ -26,7 +27,7 @@ class LiveCatalog extends SyntheticMarketplaceRepository {
       name: base.name,
       originalPrice: base.originalPrice,
       discountedPrice: prices[listingId] ?? base.discountedPrice,
-      expiresAt: base.expiresAt,
+      expiresAt: expiry[listingId] ?? DateTime.utc(2030, 1, 4),
       packageQuantity: base.packageQuantity,
       packageUnit: base.packageUnit,
       availablePackages: available,

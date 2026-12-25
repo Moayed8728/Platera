@@ -8,6 +8,7 @@ import '../data/checkout_repository.dart';
 import '../data/marketplace_repository.dart';
 import '../data/shopping_providers.dart';
 import 'cart_widgets.dart';
+import 'marketplace_imagery.dart';
 
 class CartScreen extends ConsumerStatefulWidget {
   const CartScreen({super.key});
@@ -187,7 +188,25 @@ class _CartLineCard extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(name, style: theme.textTheme.titleMedium),
+            Row(
+              children: [
+                if (marketplacePhoto(listing?.category) case final image?) ...[
+                  SizedBox.square(
+                    dimension: 46,
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(8),
+                      child: AppImage(
+                        image: image,
+                        aspectRatio: 1,
+                        semanticLabel: 'Category illustration',
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                ],
+                Expanded(child: Text(name, style: theme.textTheme.titleMedium)),
+              ],
+            ),
             if (listing != null) Text('Package · ${listing.packageLabel}'),
             if (problem != null)
               Text(problem, style: TextStyle(color: theme.colorScheme.error)),

@@ -142,7 +142,7 @@ class _ImagePlaceholder extends StatelessWidget {
       color: colors.surfaceContainerHighest,
       child: Center(
         child: loading
-            ? const CircularProgressIndicator()
+            ? Icon(Icons.image_outlined, color: colors.onSurfaceVariant)
             : Icon(
                 Icons.image_not_supported_outlined,
                 semanticLabel: semanticLabel,
@@ -177,12 +177,12 @@ class StoreCard extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.medium),
+          padding: const EdgeInsets.all(10),
           child: Row(
             children: [
               if (image != null) ...[
                 SizedBox.square(
-                  dimension: 72,
+                  dimension: 54,
                   child: AppImage(
                     image: image,
                     semanticLabel: imageSemanticLabel ?? '$name image',
@@ -251,6 +251,7 @@ class OfferCard extends StatelessWidget {
               children: [
                 AppImage(
                   image: image,
+                  aspectRatio: 1.85,
                   semanticLabel: imageSemanticLabel ?? '$name image',
                 ),
                 if (originalPrice != null)
@@ -265,13 +266,21 @@ class OfferCard extends StatelessWidget {
               ],
             ),
             Padding(
-              padding: const EdgeInsets.all(AppSpacing.medium),
+              padding: const EdgeInsets.all(10),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(name, style: Theme.of(context).textTheme.titleMedium),
+                  Text(
+                    name,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
                   const SizedBox(height: AppSpacing.extraSmall),
-                  Text(packageLabel),
+                  if (!name.toLowerCase().endsWith(
+                    ' · ${packageLabel.toLowerCase()}',
+                  ))
+                    Text(packageLabel),
                   const SizedBox(height: AppSpacing.small),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.center,
@@ -286,7 +295,7 @@ class OfferCard extends StatelessWidget {
                         IconButton.filledTonal(
                           tooltip: 'Add $name to cart',
                           onPressed: onAdd,
-                          icon: const Icon(Icons.add_shopping_cart),
+                          icon: const Icon(Icons.add),
                         ),
                     ],
                   ),
@@ -399,4 +408,74 @@ int? _priceInCents(String value) {
   final whole = int.parse(parts.first);
   final fraction = parts.length == 1 ? '' : parts.last;
   return whole * 100 + int.parse(fraction.padRight(2, '0'));
+}
+
+/// Read-only workspace count with the same hierarchy across merchant and admin.
+/// An operational summary followed by compact, related counters.
+class OperationsSummary extends StatelessWidget {
+  const OperationsSummary({
+    required this.primary,
+    required this.rows,
+    required this.details,
+    required this.detailLabel,
+    super.key,
+  });
+  final (String, int, IconData) primary;
+  final List<(String, int, IconData)> rows, details;
+  final String detailLabel;
+
+  Widget _line((String, int, IconData) item) => Semantics(
+    label: '${item.$1}: ${item.$2}',
+    excludeSemantics: true,
+    child: ListTile(
+      dense: true,
+      contentPadding: EdgeInsets.zero,
+      leading: Icon(item.$3, size: 19),
+      title: Text(item.$1),
+      trailing: Text(
+        '${item.$2}',
+        style: const TextStyle(fontWeight: FontWeight.bold),
+      ),
+    ),
+  );
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Container(
+        padding: const EdgeInsets.all(18),
+        decoration: BoxDecoration(
+          color: const Color(0xFF183D32),
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Row(
+          children: [
+            Icon(primary.$3, color: const Color(0xFFC8EE81)),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                primary.$1,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+            Text(
+              '${primary.$2}',
+              style: Theme.of(context).textTheme.headlineMedium
+                  ?.copyWith(color: Colors.white),
+            ),
+          ],
+        ),
+      ),
+      for (final item in rows) _line(item),
+      ExpansionTile(
+        tilePadding: EdgeInsets.zero,
+        title: Text(detailLabel),
+        children: [for (final item in details) _line(item)],
+      ),
+    ],
+  );
 }

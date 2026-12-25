@@ -7,9 +7,12 @@ import java.math.BigDecimal;
 import java.time.Clock;
 import java.util.Comparator;
 import java.util.List;
+import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Collectors;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
@@ -28,8 +31,20 @@ public class MerchantMarketplaceAdapter implements CatalogReadPort, PickupReadPo
 
     @Override
     public Page<Store> findStores(int page, int size) {
+        return findStores(page, size, null, null);
+    }
+
+    @Override
+    public Page<Store> findStores(int page, int size, String query, String category) {
+        String search = normalizeSearch(query);
+        Set<UUID> matchingStores = category == null ? Set.of() : merchant.availableOffers(clock.instant()).stream()
+                .filter(offer -> category.equalsIgnoreCase(offer.category()))
+                .map(MerchantCatalog.Offer::storeId)
+                .collect(Collectors.toSet());
         var stores = merchant.activeStores().stream()
-                .map(store -> new Store(store.id(), store.name(), store.city()))
+                .filter(store -> store.name().toLowerCase(Locale.ROOT).contains(search))
+                .filter(store -> category == null || matchingStores.contains(store.id()))
+                .map(store -> new Store(store.id(), store.name(), store.city(), store.description(), store.pickupInstructions()))
                 .sorted(Comparator.comparing(Store::name).thenComparing(store -> store.id().toString())).toList();
         return page(stores, page, size);
     }
@@ -38,7 +53,7 @@ public class MerchantMarketplaceAdapter implements CatalogReadPort, PickupReadPo
     public Optional<Page<Listing>> findListings(UUID storeId, int page, int size,
             String query, BigDecimal maxPrice, Sort sort) {
         if (!visibleStore(storeId)) return Optional.empty();
-        String search = query == null ? "" : query.strip().toLowerCase(Locale.ROOT);
+        String search = normalizeSearch(query);
         Comparator<Listing> order = sort == Sort.PRICE_ASC ? Comparator.comparing(Listing::discountedPrice)
                 : sort == Sort.EXPIRY_ASC ? Comparator.comparing(Listing::expiresAt)
                 : Comparator.comparing(item -> item.name().toLowerCase(Locale.ROOT));
@@ -47,8 +62,8 @@ public class MerchantMarketplaceAdapter implements CatalogReadPort, PickupReadPo
                 .map(MerchantMarketplaceAdapter::listing)
                 .filter(item -> item.name().toLowerCase(Locale.ROOT).contains(search))
                 .filter(item -> maxPrice == null || item.discountedPrice().compareTo(maxPrice) <= 0)
-                .sorted(order.thenComparing(item -> item.id().toString())).toList();
-        return Optional.of(page(listings, page, size));
+                .toList();
+        return Optional.of(page(grouped(listings, order), page, size));
     }
 
     @Override
@@ -67,6 +82,48 @@ public class MerchantMarketplaceAdapter implements CatalogReadPort, PickupReadPo
                 .toList());
     }
 
+    @Override
+    public Page<Listing> discover(
+            int page, int size, String query, String category, BigDecimal maxPrice, Sort sort) {
+        String search = normalizeSearch(query);
+        Comparator<Listing> order = switch (sort == null ? Sort.EXPIRY_ASC : sort) {
+            case EXPIRY_ASC -> Comparator.comparing(Listing::expiresAt);
+            case PRICE_ASC -> Comparator.comparing(Listing::discountedPrice);
+            case SAVINGS_DESC -> Comparator.comparing(
+                    (Listing item) -> item.originalPrice().subtract(item.discountedPrice())).reversed();
+        };
+        var offers = merchant.availableOffers(clock.instant()).stream()
+                .map(MerchantMarketplaceAdapter::listing)
+                .filter(item -> item.name().toLowerCase(Locale.ROOT).contains(search))
+                .filter(item -> category == null || category.equalsIgnoreCase(item.category()))
+                .filter(item -> maxPrice == null || item.discountedPrice().compareTo(maxPrice) <= 0)
+                .toList();
+        return page(grouped(offers, order), page, size);
+    }
+
+    @Override
+    public List<Listing> alternateBatches(Listing listing) {
+        return merchant.storeOffers(listing.storeId(), clock.instant()).stream()
+                .filter(offer -> offer.eligibility() == MerchantCatalog.Eligibility.AVAILABLE)
+                .filter(offer -> offer.productId().equals(listing.productId()) && !offer.listingId().equals(listing.id()))
+                .map(MerchantMarketplaceAdapter::listing)
+                .sorted(Comparator.comparing(Listing::expiresAt).thenComparing(Listing::id))
+                .toList();
+    }
+
+    private record ProductAtStore(UUID storeId, UUID productId) {}
+
+    private static List<Listing> grouped(List<Listing> listings, Comparator<Listing> order) {
+        var representatives = new LinkedHashMap<ProductAtStore, Listing>();
+        listings.stream().sorted(order.thenComparing(Listing::expiresAt).thenComparing(Listing::id))
+                .forEach(item -> representatives.putIfAbsent(new ProductAtStore(item.storeId(), item.productId()), item));
+        return List.copyOf(representatives.values());
+    }
+
+    private static String normalizeSearch(String query) {
+        return query == null ? "" : query.strip().toLowerCase(Locale.ROOT);
+    }
+
     private boolean visibleStore(UUID id) {
         return merchant.activeStores().stream().anyMatch(store -> store.id().equals(id));
     }
@@ -74,7 +131,7 @@ public class MerchantMarketplaceAdapter implements CatalogReadPort, PickupReadPo
     private static Listing listing(MerchantCatalog.Offer offer) {
         return new Listing(offer.listingId(), offer.storeId(), offer.productId(), offer.ingredientId(), offer.name(),
                 offer.originalPrice(), offer.discountedPrice(), offer.expiresAt(), offer.packageQuantity(),
-                offer.packageUnit().name(), offer.availablePackages());
+                offer.packageUnit().name(), offer.availablePackages(), offer.category(), offer.description());
     }
 
     private static <T> Page<T> page(List<T> values, int page, int size) {

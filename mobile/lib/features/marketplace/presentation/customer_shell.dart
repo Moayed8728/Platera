@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/session/session.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/customer_navigation.dart';
-import '../../../core/widgets/shared_widgets.dart';
+import 'marketplace_discovery.dart';
 import '../../administration/presentation/account_screen.dart';
 import '../data/shopping_providers.dart';
 import 'cart_widgets.dart';
@@ -40,18 +40,13 @@ class CustomerShell extends ConsumerWidget {
   );
 }
 
-/// Meal planning is delivered in Phase 4; this destination says so plainly.
+/// Shows currently available prepared food from the catalog.
 class MealsComingScreen extends StatelessWidget {
   const MealsComingScreen({super.key});
 
   @override
-  Widget build(BuildContext context) => EmptyState(
-    icon: Icons.restaurant_menu_outlined,
-    title: 'Meal planning isn\'t available yet',
-    message: 'You can already order discounted food from nearby stores.',
-    actionLabel: 'Browse stores',
-    onAction: () => context.go('/customer'),
-  );
+  Widget build(BuildContext context) =>
+      const MarketplaceDiscovery(initialCategory: 'Restaurant');
 }
 
 class CustomerProfileScreen extends ConsumerWidget {
@@ -61,21 +56,62 @@ class CustomerProfileScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final profile = ref.watch(sessionProvider).profile;
     final name = profile?.displayName;
+    final title = name == null || name.trim().isEmpty ? 'Your profile' : name;
+    final theme = Theme.of(context);
     return ShoppingPage(
       children: [
-        Text(
-          name == null || name.isEmpty ? 'Your profile' : name,
-          style: Theme.of(context).textTheme.headlineSmall,
-        ),
-        if (profile != null) Text(profile.email),
-        const SizedBox(height: AppSpacing.medium),
-        Card(
-          child: ListTile(
-            leading: const Icon(Icons.manage_accounts_outlined),
-            title: const Text('Name and password'),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => AccountScreen.open(context),
+        Container(
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            color: const Color(0xFF183D32),
+            borderRadius: BorderRadius.circular(18),
           ),
+          child: Row(
+            children: [
+              CircleAvatar(
+                radius: 25,
+                backgroundColor: const Color(0xFFC8EE81),
+                foregroundColor: const Color(0xFF183D32),
+                child: name == null || name.trim().isEmpty
+                    ? const Icon(Icons.person_outline)
+                    : Text(name.trim().characters.first.toUpperCase()),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: theme.textTheme.titleLarge?.copyWith(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    if (profile != null)
+                      Text(
+                        profile.email,
+                        style: const TextStyle(color: Colors.white),
+                      ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: AppSpacing.medium),
+        ListTile(
+          leading: const Icon(Icons.receipt_long_outlined),
+          title: const Text('Order history'),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => context.go('/customer/orders'),
+        ),
+        const Divider(height: 1),
+        ListTile(
+          leading: const Icon(Icons.manage_accounts_outlined),
+          title: const Text('Name and password'),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => AccountScreen.open(context),
         ),
       ],
     );

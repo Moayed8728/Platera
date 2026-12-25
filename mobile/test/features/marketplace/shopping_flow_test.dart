@@ -37,7 +37,13 @@ Future<void> tapOn(WidgetTester tester, Finder finder) async {
   await tester.scrollUntilVisible(
     finder,
     120,
-    scrollable: find.byType(Scrollable).last,
+    scrollable: find
+        .byWidgetPredicate(
+          (widget) =>
+              widget is Scrollable &&
+              widget.axisDirection == AxisDirection.down,
+        )
+        .last,
   );
   await tester.ensureVisible(finder);
   await tester.pumpAndSettle();
@@ -68,22 +74,40 @@ void main() {
 
     await tapOn(tester, find.text('Choose pickup time'));
     // 09:00 UTC is 17:00 in Kuala Lumpur.
-    expect(find.text('Tue 1 Jan 2030, 17:00 – 18:00'), findsOneWidget);
+    expect(find.text('17:00 – 18:00'), findsOneWidget);
     final place = find.widgetWithText(FilledButton, 'Place order');
     await tester.scrollUntilVisible(
       place,
       120,
-      scrollable: find.byType(Scrollable).last,
+      scrollable: find
+          .byWidgetPredicate(
+            (widget) =>
+                widget is Scrollable &&
+                widget.axisDirection == AxisDirection.down,
+          )
+          .last,
     );
     expect(tester.widget<FilledButton>(place).onPressed, isNull);
-    await tester.drag(find.byType(Scrollable).last, const Offset(0, 600));
+    await tester.drag(
+      find
+          .byWidgetPredicate(
+            (widget) =>
+                widget is Scrollable &&
+                widget.axisDirection == AxisDirection.down,
+          )
+          .last,
+      const Offset(0, 600),
+    );
     await tester.pumpAndSettle();
-    await tapOn(tester, find.text('Tue 1 Jan 2030, 17:00 – 18:00'));
+    await tapOn(tester, find.text('17:00 – 18:00'));
     await tapOn(tester, find.text('Place order'));
 
     expect(find.text('Order placed'), findsOneWidget);
     expect(find.text('Order 00000001'), findsOneWidget);
-    expect(find.text('Tue 1 Jan 2030, 17:00 – 18:00'), findsOneWidget);
+    expect(
+      find.textContaining('Tue 1 Jan 2030, 17:00 – 18:00'),
+      findsOneWidget,
+    );
     expect(find.text('2 × Chicken breast (500 G)'), findsOneWidget);
     expect(server.placed.single.total, '24.00');
 
@@ -113,13 +137,19 @@ void main() {
     ]);
     server.loseAnswer = true;
     await openAt(tester, server, '/customer/checkout');
-    await tapOn(tester, find.text('Tue 1 Jan 2030, 17:00 – 18:00'));
+    await tapOn(tester, find.text('17:00 – 18:00'));
     await tapOn(tester, find.text('Place order'));
 
     await tester.scrollUntilVisible(
       find.text('We couldn\'t confirm your order'),
       -120,
-      scrollable: find.byType(Scrollable).last,
+      scrollable: find
+          .byWidgetPredicate(
+            (widget) =>
+                widget is Scrollable &&
+                widget.axisDirection == AxisDirection.down,
+          )
+          .last,
     );
     await tapOn(tester, find.text('Check my order again'));
 
@@ -137,14 +167,20 @@ void main() {
     ]);
     await openAt(tester, server, '/customer/checkout');
     server.catalog.prices[chicken] = '13.00';
-    await tapOn(tester, find.text('Tue 1 Jan 2030, 17:00 – 18:00'));
+    await tapOn(tester, find.text('17:00 – 18:00'));
     await tapOn(tester, find.text('Place order'));
     expect(server.placed, isEmpty);
 
     await tester.scrollUntilVisible(
       find.text('Use current prices'),
       -120,
-      scrollable: find.byType(Scrollable).last,
+      scrollable: find
+          .byWidgetPredicate(
+            (widget) =>
+                widget is Scrollable &&
+                widget.axisDirection == AxisDirection.down,
+          )
+          .last,
     );
     await tester.tap(find.text('Use current prices'));
     await tester.pumpAndSettle();
@@ -152,6 +188,18 @@ void main() {
     expect(find.text('RM 13.00'), findsOneWidget);
     await tapOn(tester, find.text('Place order'));
     expect(server.placed.single.total, '13.00');
+  });
+
+  testWidgets('pickup windows ending at or after expiry cannot be selected', (
+    tester,
+  ) async {
+    final server = await cartWith([
+      const CartItem(listingId: chicken, packages: 1),
+    ]);
+    server.catalog.expiry[chicken] = DateTime.utc(2030, 1, 2, 10);
+    await openAt(tester, server, '/customer/checkout');
+    expect(find.text('Wed 2 Jan 2030'), findsNothing);
+    expect(find.text('17:00 – 18:00'), findsOneWidget);
   });
 
   testWidgets('a taken pickup time is cleared and nothing is ordered', (
@@ -162,7 +210,7 @@ void main() {
     ]);
     server.rejectCheckout = 'PICKUP_UNAVAILABLE';
     await openAt(tester, server, '/customer/checkout');
-    await tapOn(tester, find.text('Tue 1 Jan 2030, 17:00 – 18:00'));
+    await tapOn(tester, find.text('17:00 – 18:00'));
     server.slots = [server.slots.last];
     await tapOn(tester, find.text('Place order'));
     expect(server.placed, isEmpty);
@@ -174,10 +222,16 @@ void main() {
     await tester.scrollUntilVisible(
       find.text('Order not placed'),
       -120,
-      scrollable: find.byType(Scrollable).last,
+      scrollable: find
+          .byWidgetPredicate(
+            (widget) =>
+                widget is Scrollable &&
+                widget.axisDirection == AxisDirection.down,
+          )
+          .last,
     );
-    expect(find.text('Tue 1 Jan 2030, 17:00 – 18:00'), findsNothing);
-    await tapOn(tester, find.text('Wed 2 Jan 2030, 17:00 – 18:00'));
+    expect(find.text('Tue 1 Jan 2030'), findsNothing);
+    await tapOn(tester, find.text('17:00 – 18:00'));
     await tapOn(tester, find.text('Place order'));
     expect(server.placed.single.pickupSlotId, 'slot-two-0002');
     expect(server.keys.toSet(), hasLength(2));
@@ -216,7 +270,13 @@ void main() {
       await tester.scrollUntilVisible(
         find.text('Add to cart'),
         120,
-        scrollable: find.byType(Scrollable).last,
+        scrollable: find
+            .byWidgetPredicate(
+              (widget) =>
+                  widget is Scrollable &&
+                  widget.axisDirection == AxisDirection.down,
+            )
+            .last,
       );
       await tester.ensureVisible(find.text('Add to cart'));
       await tester.pumpAndSettle();
@@ -247,7 +307,7 @@ void main() {
     expect(find.text('Placed · RM 12.00'), findsOneWidget);
     await tester.tap(find.text('Meals'));
     await tester.pumpAndSettle();
-    expect(find.text('Meal planning isn\'t available yet'), findsOneWidget);
+    expect(find.text('Matching offers'), findsOneWidget);
     server.setStatus(order.id, 'READY_FOR_PICKUP');
     await tester.tap(find.text('Orders').last);
     await tester.pumpAndSettle();
@@ -315,7 +375,13 @@ void main() {
         container.read(routerProvider).go(path);
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull, reason: path);
-        final scrollable = find.byType(Scrollable).last;
+        final scrollable = find
+            .byWidgetPredicate(
+              (widget) =>
+                  widget is Scrollable &&
+                  widget.axisDirection == AxisDirection.down,
+            )
+            .last;
         await tester.drag(scrollable, const Offset(0, -500));
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull, reason: '$path scrolled');

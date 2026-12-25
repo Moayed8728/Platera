@@ -75,6 +75,40 @@ class MarketplaceBrowseControllerTest {
     }
 
     @Test
+    void discoversAvailableOffersWithAValidatedCategoryAndSearch() throws Exception {
+        var offer = new CatalogReadPort.Listing(LISTING_ID, STORE_ID, UUID.randomUUID(), null,
+                "Pandan buns", new BigDecimal("11.00"), new BigDecimal("7.00"),
+                Instant.parse("2030-01-01T00:00:00Z"), new BigDecimal("250"), "G", 7, "Bakery", "Pickup counter");
+        when(catalog.discover(0, 8, "pandan", "Bakery", new BigDecimal("7.00"),
+                CatalogReadPort.Sort.SAVINGS_DESC))
+                .thenReturn(new CatalogReadPort.Page<>(List.of(offer), 0, 8, 1));
+
+        mvc.perform(get("/api/v1/listings").queryParam("size", "8").queryParam("q", "pandan")
+                        .queryParam("category", "Bakery").queryParam("maxPrice", "7.00")
+                        .queryParam("sort", "SAVINGS_DESC"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.items[0].category").value("Bakery"))
+                .andExpect(jsonPath("$.items[0].description").value("Pickup counter"))
+                .andExpect(jsonPath("$.items[0].availablePackages").value(7));
+        mvc.perform(get("/api/v1/listings").queryParam("size", "101"))
+                .andExpect(status().isBadRequest());
+        mvc.perform(get("/api/v1/listings").queryParam("maxPrice", "7.0"))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void searchesAcrossStorePages() throws Exception {
+        var store = new CatalogReadPort.Store(STORE_ID, "Seroja Grocer", "Johor Bahru");
+        when(catalog.findStores(0, 20, "sero", "Supermarket"))
+                .thenReturn(new CatalogReadPort.Page<>(List.of(store), 0, 20, 1));
+
+        mvc.perform(get("/api/v1/stores").queryParam("q", "sero").queryParam("category", "Supermarket"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.items[0].name").value("Seroja Grocer"))
+                .andExpect(jsonPath("$.total").value(1));
+    }
+
+    @Test
     void rejectsInvalidBrowseFilters() throws Exception {
         mvc.perform(get("/api/v1/stores/{storeId}/listings", STORE_ID)
                         .queryParam("size", "101")

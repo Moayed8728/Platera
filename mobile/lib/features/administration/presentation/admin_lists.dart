@@ -211,6 +211,7 @@ class AdminFilterChips<T> extends StatelessWidget {
       padding: const EdgeInsets.all(AppSpacing.medium),
       child: Wrap(
         spacing: AppSpacing.small,
+        runSpacing: AppSpacing.small,
         children: [
           for (final MapEntry(key: value, value: label) in options.entries)
             ChoiceChip(

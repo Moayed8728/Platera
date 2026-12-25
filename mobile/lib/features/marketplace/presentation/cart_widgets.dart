@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -46,6 +47,7 @@ Future<void> addToCart(
 
   try {
     await cart.add(listing.id, packages);
+    HapticFeedback.selectionClick();
     show('${listing.name} added to your cart');
   } on CheckoutFailure catch (failure) {
     if (failure.code != 'STORE_MISMATCH') {
@@ -216,4 +218,48 @@ class ShoppingPage extends StatelessWidget {
         ? list
         : RefreshIndicator(onRefresh: onRefresh!, child: list);
   }
+}
+
+class PageControls extends StatelessWidget {
+  const PageControls({
+    required this.label,
+    required this.canGoBack,
+    required this.canGoForward,
+    required this.onBack,
+    required this.onForward,
+    this.backLabel = 'Previous',
+    this.forwardLabel = 'Next',
+    super.key,
+  });
+
+  final String label;
+  final bool canGoBack;
+  final bool canGoForward;
+  final VoidCallback onBack;
+  final VoidCallback onForward;
+  final String backLabel;
+  final String forwardLabel;
+
+  @override
+  Widget build(BuildContext context) => Wrap(
+    alignment: WrapAlignment.spaceBetween,
+    crossAxisAlignment: WrapCrossAlignment.center,
+    runSpacing: AppSpacing.small,
+    children: [
+      OutlinedButton.icon(
+        onPressed: canGoBack ? onBack : null,
+        icon: const Icon(Icons.chevron_left),
+        label: Text(backLabel),
+      ),
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.small),
+        child: Text(label, textAlign: TextAlign.center),
+      ),
+      OutlinedButton.icon(
+        onPressed: canGoForward ? onForward : null,
+        icon: const Icon(Icons.chevron_right),
+        label: Text(forwardLabel),
+      ),
+    ],
+  );
 }

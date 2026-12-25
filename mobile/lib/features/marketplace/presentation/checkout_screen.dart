@@ -178,6 +178,14 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
           _PickupChoices(
             storeId: storeId,
             selected: _slotId,
+            latestPickupEnd: details.lines
+                .map((line) => line.listing?.expiresAt)
+                .whereType<DateTime>()
+                .fold<DateTime?>(
+                  null,
+                  (first, value) =>
+                      first == null || value.isBefore(first) ? value : first,
+                ),
             onSelected: locked
                 ? null
                 : (id) => setState(() {
@@ -259,55 +267,112 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
   }
 }
 
-class _PickupChoices extends ConsumerWidget {
+class _PickupChoices extends ConsumerStatefulWidget {
   const _PickupChoices({
     required this.storeId,
     required this.selected,
+    required this.latestPickupEnd,
     required this.onSelected,
   });
 
   final String storeId;
   final String? selected;
+  final DateTime? latestPickupEnd;
   final ValueChanged<String?>? onSelected;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => ref
-      .watch(pickupSlotsProvider(storeId))
+  ConsumerState<_PickupChoices> createState() => _PickupChoicesState();
+}
+
+class _PickupChoicesState extends ConsumerState<_PickupChoices> {
+  String? _day;
+
+  @override
+  Widget build(BuildContext context) => ref
+      .watch(pickupSlotsProvider(widget.storeId))
       .when(
         loading: () => const LoadingState(label: 'Loading pickup times'),
         error: (_, _) => ErrorState(
           title: 'Pickup times unavailable',
           message: 'Pickup times could not be loaded.',
-          retry: () => ref.invalidate(pickupSlotsProvider(storeId)),
+          retry: () => ref.invalidate(pickupSlotsProvider(widget.storeId)),
         ),
-        data: (slots) => slots.isEmpty
-            ? EmptyState(
-                icon: Icons.event_busy_outlined,
-                title: 'No pickup times',
-                message: 'This store has no open pickup times right now.',
-                actionLabel: 'Check again',
-                onAction: () => ref.invalidate(pickupSlotsProvider(storeId)),
+        data: (allSlots) {
+          final slots = allSlots
+              .where(
+                (slot) =>
+                    slot.remaining > 0 &&
+                    (widget.latestPickupEnd == null ||
+                        slot.endsAt.isBefore(widget.latestPickupEnd!)),
               )
-            : RadioGroup<String>(
-                groupValue: selected,
-                onChanged: (id) => onSelected?.call(id),
-                child: Column(
+              .toList();
+          if (slots.isEmpty) {
+            return EmptyState(
+              icon: Icons.event_busy_outlined,
+              title: 'No pickup times',
+              message:
+                  'No open pickup windows fit the expiry dates in your cart.',
+              actionLabel: 'Check again',
+              onAction: () =>
+                  ref.invalidate(pickupSlotsProvider(widget.storeId)),
+            );
+          }
+          final days = slots.map((slot) => klDay(slot.startsAt)).toSet();
+          final day = days.contains(_day) ? _day : days.first;
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
                   children: [
-                    for (final slot in slots)
-                      Card(
-                        child: RadioListTile<String>(
-                          value: slot.id,
-                          enabled: onSelected != null,
-                          title: Text(klRange(slot.startsAt, slot.endsAt)),
-                          subtitle: Text(
-                            slot.remaining == 1
-                                ? '1 place left'
-                                : '${slot.remaining} places left',
-                          ),
+                    for (final date in days)
+                      Padding(
+                        padding: const EdgeInsets.only(right: 8),
+                        child: ChoiceChip(
+                          label: Text(date),
+                          selected: date == day,
+                          onSelected: (_) => setState(() => _day = date),
                         ),
                       ),
                   ],
                 ),
               ),
+              const SizedBox(height: 8),
+              for (final slot in slots.where(
+                (slot) => klDay(slot.startsAt) == day,
+              ))
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Material(
+                    color: Theme.of(context).colorScheme.surfaceContainerLow,
+                    borderRadius: BorderRadius.circular(12),
+                    clipBehavior: Clip.antiAlias,
+                    child: ListTile(
+                      selected: widget.selected == slot.id,
+                      selectedTileColor: Theme.of(context)
+                          .colorScheme
+                          .primaryContainer,
+                      title: Text(
+                        '${klTime(slot.startsAt)} – '
+                        '${klDay(slot.startsAt) == klDay(slot.endsAt) ? klTime(slot.endsAt) : '${klDay(slot.endsAt)}, ${klTime(slot.endsAt)}'}',
+                      ),
+                      subtitle: Text(
+                        '${slot.remaining} ${slot.remaining == 1 ? 'place' : 'places'} left',
+                      ),
+                      trailing: Icon(
+                        widget.selected == slot.id
+                            ? Icons.check_circle
+                            : Icons.circle_outlined,
+                      ),
+                      onTap: widget.onSelected == null
+                          ? null
+                          : () => widget.onSelected?.call(slot.id),
+                    ),
+                  ),
+                ),
+            ],
+          );
+        },
       );
 }

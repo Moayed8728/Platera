@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/marketplace/marketplace_routes.dart';
 import '../../features/administration/administration_routes.dart';
+import '../../features/administration/presentation/account_screen.dart';
 import '../../features/administration/presentation/admin_home.dart';
 import '../../features/merchant/presentation/merchant_home.dart';
 import '../network/api_client.dart';
@@ -198,6 +199,13 @@ class RoleHome extends ConsumerWidget {
       appBar: AppBar(
         title: Text(title),
         actions: [
+          // Pending and rejected merchants can still manage their name and
+          // password (ADM-003 account screen).
+          IconButton(
+            onPressed: () => AccountScreen.open(context),
+            icon: const Icon(Icons.account_circle_outlined),
+            tooltip: 'Your account',
+          ),
           IconButton(
             onPressed: () => ref.read(sessionProvider.notifier).signOut(),
             icon: const Icon(Icons.logout),

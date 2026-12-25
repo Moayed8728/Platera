@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:platera/core/session/session.dart';
+import 'package:platera/features/administration/presentation/account_screen.dart';
 import 'package:platera/features/merchant/catalog_listing.dart';
 import 'package:platera/features/merchant/data/merchant_api.dart';
 import 'package:platera/features/merchant/presentation/merchant_format.dart';
@@ -236,6 +237,20 @@ void main() {
     expect(find.text('Your store is waiting for approval'), findsOneWidget);
     expect(find.text('Dashboard'), findsNothing);
   });
+
+  for (final approval in [
+    MerchantApproval.pending,
+    MerchantApproval.approved,
+  ]) {
+    testWidgets('${approval.name} merchants can open their account', (
+      tester,
+    ) async {
+      await startMerchant(tester, approval: approval);
+      await tester.tap(find.byTooltip('Your account'));
+      await tester.pumpAndSettle();
+      expect(find.byType(AccountScreen), findsOneWidget);
+    });
+  }
 
   testWidgets('a new merchant creates a store and sees live figures', (
     tester,

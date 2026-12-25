@@ -5,6 +5,7 @@ import '../../../core/routing/app_router.dart' show RoleHome;
 import '../../../core/session/session.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/shared_widgets.dart';
+import '../../administration/presentation/account_screen.dart';
 import '../data/merchant_api.dart';
 import 'merchant_format.dart';
 import 'merchant_listings.dart';
@@ -133,6 +134,11 @@ class _MerchantWorkspaceState extends ConsumerState<MerchantWorkspace> {
                     ),
                   ],
                 ),
+              IconButton(
+                onPressed: () => AccountScreen.open(context),
+                icon: const Icon(Icons.account_circle_outlined),
+                tooltip: 'Your account',
+              ),
               IconButton(
                 onPressed: () => ref.read(sessionProvider.notifier).signOut(),
                 icon: const Icon(Icons.logout),

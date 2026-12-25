@@ -5,13 +5,15 @@ Task [EVAL-002 #40](https://github.com/Moayed8728/Platera/issues/40). **Nobody h
 | Step | Who | Result |
 |---|---|---|
 | 1. Label all 212 items from a blank sheet | Omar Elnamla (annotator A) | `annotator-A` folder, finished |
-| 2. Accept the role, then label from a blank sheet | Omar Qaid (proposed annotator B) | `annotator-B` folder, finished |
+| 2. Accept the role, then label from a blank sheet | Omar Qaid (annotator B; role accepted 25 December 2026) | `annotator-B` folder, finished |
 | 3. Compare the two sheets | Omar Elnamla | Agreement figures and a list of open items |
 | 4. Decide every open item | Moayed Mohamed, or another person who is not A or B | `adjudication.csv`, finished |
 | 5. Fill in the attestation | All three, each for themselves | `attestation.json` |
 | 6. Build v0.3 and rerun the baselines | Omar Elnamla | `v0.3` folder and new results |
 
 Garrah Thabit separately confirms or replaces the 43 ingredients that are not in the catalog. That can change the vocabulary, so do it before step 1 if possible.
+
+**Done on 25 December 2026:** Garrah confirmed all 43 as named, with no replacements or removals, so the vocabulary does not change. His sheet (one `confirm` row per ingredient, reviewer and date) is kept outside Git with the other review files. On the same day Omar Qaid accepted the annotator B role. Both were reported through Garrah's session; each person confirms in their own attestation (step 5).
 
 ## For an annotator
 

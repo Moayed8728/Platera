@@ -369,15 +369,19 @@ class MerchantCheckoutIntegrationTest extends PostgresIntegrationTest {
                     await(start);
                     return checkoutIntent(customer, intent, slot, "6.00");
                 });
-                Future<Integer> next = pool.submit(() -> {
+                Future<String> next = pool.submit(() -> {
                     await(start);
-                    return mvc.perform(post("/api/v1/checkout/intents").header("Authorization", bearer(customer)))
-                            .andReturn().getResponse().getStatus();
+                    var response = mvc.perform(post("/api/v1/checkout/intents")
+                            .header("Authorization", bearer(customer))).andReturn().getResponse();
+                    return response.getStatus() == 201 ? "201"
+                            : response.getStatus() + " " + JsonPath.read(response.getContentAsString(), "$.code");
                 });
                 start.countDown();
                 // Before the fix the order insert waited on the account lock and PostgreSQL reported a deadlock (503).
                 assertThat(placing.get(20, TimeUnit.SECONDS)).as("checkout, round %d", round).isEqualTo(201);
-                assertThat(next.get(20, TimeUnit.SECONDS)).as("new intent, round %d", round).isEqualTo(201);
+                // The new intent either reads the cart before checkout empties it, or finds it already empty.
+                assertThat(next.get(20, TimeUnit.SECONDS)).as("new intent, round %d", round)
+                        .isIn("201", "409 CART_EMPTY");
             }
         } finally {
             pool.shutdownNow();

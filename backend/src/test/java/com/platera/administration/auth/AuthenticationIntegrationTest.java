@@ -200,8 +200,10 @@ class AuthenticationIntegrationTest extends PostgresIntegrationTest {
         register("explorer@example.invalid", PASSWORD).andExpect(status().isCreated());
         var token = signInToken("explorer@example.invalid", PASSWORD);
 
-        mvc.perform(get("/api/v1/orders").header("Authorization", "Bearer " + token))
-                .andExpect(status().isForbidden());
+        for (var request : java.util.List.of(get("/api/v1/not-a-route"), post("/api/v1/users/me"),
+                get("/api/v1/users"), get("/actuator/env"))) {
+            mvc.perform(request.header("Authorization", "Bearer " + token)).andExpect(status().isForbidden());
+        }
     }
 
     @Test

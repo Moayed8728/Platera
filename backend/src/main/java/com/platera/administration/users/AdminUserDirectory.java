@@ -67,7 +67,7 @@ public class AdminUserDirectory {
             params.put("status", status.name());
         }
         var search = query == null ? "" : query.strip().toLowerCase(Locale.ROOT);
-        if (search.length() > MAX_QUERY_LENGTH) {
+        if (search.length() > MAX_QUERY_LENGTH || search.indexOf('\0') >= 0) {
             throw new ProblemException(HttpStatus.BAD_REQUEST, "VALIDATION_FAILED", "One or more parameters are invalid.");
         }
         if (!search.isEmpty()) {

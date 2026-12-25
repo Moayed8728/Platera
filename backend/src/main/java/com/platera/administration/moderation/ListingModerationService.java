@@ -8,6 +8,7 @@ import com.platera.administration.auth.AuthenticatedUser;
 import com.platera.administration.web.ProblemException;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -34,7 +35,9 @@ public class ListingModerationService {
     public enum Moderation { VISIBLE, HIDDEN }
 
     /** Contract schema ModerationChange. The reason is kept in the audit log. */
-    public record ModerationChange(@NotNull Moderation status, @NotBlank @Size(max = 500) String reason) {
+    public record ModerationChange(
+            @NotNull Moderation status,
+            @NotBlank @Size(max = 500) @Pattern(regexp = AuditLog.STORABLE_REASON) String reason) {
         public ModerationChange {
             reason = reason == null ? null : reason.strip();
         }

@@ -1202,13 +1202,13 @@ components:
       required: [status, reason]
       properties:
         status: {"type":"string","enum":["APPROVED","REJECTED"]}
-        reason: {"type":"string","minLength":1,"maxLength":500}
+        reason: {type: string, minLength: 1, maxLength: 500, pattern: '^(?![\s\S]*\u0000)(?=[\s\S]*\S)[\s\S]+$'}
     ModerationChange:
       type: object
       required: [status, reason]
       properties:
         status: {$ref: '#/components/schemas/Moderation'}
-        reason: {"type":"string","minLength":1,"maxLength":500}
+        reason: {type: string, minLength: 1, maxLength: 500, pattern: '^(?![\s\S]*\u0000)(?=[\s\S]*\S)[\s\S]+$'}
     Moderation:
       type: string
       enum: [VISIBLE, HIDDEN]

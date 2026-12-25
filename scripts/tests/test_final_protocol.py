@@ -183,3 +183,15 @@ def test_image_scorer_counts_rejection_by_scene_and_needs_an_open_gate(unknown_s
     write(root / "split/memberships.json", membership)
     with pytest.raises(ValueError, match="approved membership"):
         final.evaluate(protocol, *arguments)
+
+
+def test_probe_images_are_repeatable_and_unfamiliar_kinds_stay_separate():
+    pytest.importorskip("torch")
+    import numpy as np
+    import cnn_rejection_probe as probe
+
+    assert not set(probe.UNFAMILIAR) & set(probe.KINDS)
+    for make in (probe.KINDS | probe.UNFAMILIAR).values():
+        first, again, other = (make(np.random.default_rng(seed)) for seed in (1, 1, 2))
+        assert first.size == (128, 128) and first.mode == "RGB"
+        assert first.tobytes() == again.tobytes() != other.tobytes()

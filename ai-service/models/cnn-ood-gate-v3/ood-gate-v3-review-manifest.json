@@ -1,0 +1,11 @@
+{
+  "version": "cog-006-ood-gate-v3",
+  "productionActivation": "WITHHELD",
+  "checkpointSha256": "c2d015984337da42145242ddb37272932061d943c4cf43cdeed17765d1c3d219",
+  "evidenceSha256": {
+    "gate.json": "3052c2fee9ccd9a9889f03a2993d1f8330c404af5776c7455a5ac0b672ba57fc",
+    "report.json": "fc9464aabf347e312b6efa70ba45c88a3faa49783c07962636f94dcd90d0bcf5"
+  },
+  "confidenceFloor": 0.9993990063667297,
+  "originalCheckpointDirectory": "../cnn-mendeley-known-v1"
+}

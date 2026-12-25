@@ -1,0 +1,25 @@
+{
+  "dataset": "ood-v3",
+  "manifestSha256": "7e65f411915013c7c293a53c27b36272a3a5e271237c63c47c94f97496cb49b8",
+  "sourceListSha256": "14fcefbf4c3e91f0e3cb60ce26dcd1e14d197df6d9afcebf8e267561912022fc",
+  "images": 200,
+  "scenes": 200,
+  "categoryCounts": {
+    "empty-surfaces": 25,
+    "packaged-food": 25,
+    "other-produce": 25,
+    "other-objects": 25,
+    "kitchen-objects": 25,
+    "unusable-photos": 25,
+    "mixed-ingredients": 25,
+    "prepared-food": 25
+  },
+  "exactHashOverlapWithKnownAndCalibration": 0,
+  "personalReviewEvidence": "Merged Elnamla handover at 1c9d5ca records 200-photo review and acceptance of replacements",
+  "replacementEvidence": "16 excluded/ambiguous raw onion/chilli scenes and five personal inspection findings replaced in v3",
+  "status": "PREPARATION_ACCEPTED_FROM_CUSTODIAN_RECORD_PENDING_FINAL_PROTOCOL",
+  "reviewedPhotoBytesLocally": false,
+  "crossDatasetPerceptualOverlapVerified": false,
+  "protectedTestScored": false,
+  "oodScored": false
+}

@@ -7,8 +7,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Minimal administrator reporting: counts only, no personal data. Order figures arrive with the order module
- * (MKT-002/INT-001) through {@code /api/v1/admin/statistics}.
+ * Minimal administrator reporting: counts only, no personal data. Order counts are in {@link AdminStatisticsService}.
  */
 @Service
 public class AdminOverviewService {

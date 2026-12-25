@@ -9,6 +9,8 @@ import com.platera.administration.moderation.ListingModerationService.Moderation
 import com.platera.administration.moderation.ListingModerationService.ModerationChange;
 import com.platera.administration.report.AdminOverviewService;
 import com.platera.administration.report.AdminOverviewService.Overview;
+import com.platera.administration.report.AdminStatisticsService;
+import com.platera.administration.report.AdminStatisticsService.Statistics;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
@@ -22,18 +24,21 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-/** Listing moderation, the audit log and the overview. Admin-only through {@code /api/v1/admin/**}. */
+/** Listing moderation, the audit log, the overview and order counts. Admin-only through {@code /api/v1/admin/**}. */
 @RestController
 @RequestMapping("/api/v1/admin")
 public class AdminReviewController {
     private final ListingModerationService moderation;
     private final AuditLog audit;
     private final AdminOverviewService overview;
+    private final AdminStatisticsService statistics;
 
-    public AdminReviewController(ListingModerationService moderation, AuditLog audit, AdminOverviewService overview) {
+    public AdminReviewController(ListingModerationService moderation, AuditLog audit, AdminOverviewService overview,
+            AdminStatisticsService statistics) {
         this.moderation = moderation;
         this.audit = audit;
         this.overview = overview;
+        this.statistics = statistics;
     }
 
     @GetMapping("/listings")
@@ -62,5 +67,10 @@ public class AdminReviewController {
     @GetMapping("/overview")
     Overview overview() {
         return overview.overview();
+    }
+
+    @GetMapping("/statistics")
+    Statistics statistics() {
+        return statistics.statistics();
     }
 }

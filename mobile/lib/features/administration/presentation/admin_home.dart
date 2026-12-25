@@ -124,9 +124,15 @@ class _OverviewTab extends ConsumerStatefulWidget {
 }
 
 class _OverviewTabState extends ConsumerState<_OverviewTab> {
-  late Future<AdminOverview> _overview = _load();
+  late Future<(AdminOverview, AdminStatistics)> _overview = _load();
 
-  Future<AdminOverview> _load() => ref.read(adminApiProvider).overview();
+  Future<(AdminOverview, AdminStatistics)> _load() async {
+    final api = ref.read(adminApiProvider);
+    // Both start at once; ignore() only covers a failure while the overview is
+    // still loading. The await below reports it.
+    final orders = api.statistics()..ignore();
+    return (await api.overview(), await orders);
+  }
 
   void _reload() => setState(() {
     _overview = _load();
@@ -134,7 +140,7 @@ class _OverviewTabState extends ConsumerState<_OverviewTab> {
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<AdminOverview>(
+    return FutureBuilder<(AdminOverview, AdminStatistics)>(
       future: _overview,
       builder: (context, snapshot) {
         if (snapshot.connectionState != ConnectionState.done) {
@@ -149,7 +155,7 @@ class _OverviewTabState extends ConsumerState<_OverviewTab> {
             retry: _reload,
           );
         }
-        final overview = snapshot.requireData;
+        final (overview, orders) = snapshot.requireData;
         final scaler = MediaQuery.textScalerOf(context);
         final tiles = [
           ('Customers', overview['customers'], Icons.people_outline),
@@ -180,6 +186,8 @@ class _OverviewTabState extends ConsumerState<_OverviewTab> {
             overview['listingsHidden'],
             Icons.visibility_off_outlined,
           ),
+          ('Orders placed', orders.placed, Icons.receipt_long_outlined),
+          ('Orders collected', orders.collected, Icons.task_alt),
           (
             'Administrators',
             overview['admins'],

@@ -71,6 +71,7 @@ class FakeAdminApi implements AdminApi {
   }
 
   AdminFailure? failNextDecision;
+  AdminFailure? failNextStatistics;
 
   @override
   Future<AdminOverview> overview() async => AdminOverview({
@@ -80,6 +81,14 @@ class FakeAdminApi implements AdminApi {
         .length,
     'listingsHidden': shelf.where((l) => l.hidden).length,
   });
+
+  @override
+  Future<AdminStatistics> statistics() async {
+    final failure = failNextStatistics;
+    failNextStatistics = null;
+    if (failure != null) throw failure;
+    return const AdminStatistics(placed: 41, collected: 29);
+  }
 
   @override
   Future<AdminPage<MerchantApplication>> merchants(
@@ -255,6 +264,27 @@ void main() {
     expect(find.text('Customers'), findsOneWidget);
     expect(find.text('12'), findsOneWidget);
     expect(find.text('Stores waiting'), findsOneWidget);
+  });
+
+  testWidgets('the overview shows order counts', (tester) async {
+    await openAdmin(tester);
+    await tester.scrollUntilVisible(find.text('Orders collected'), 200);
+    expect(find.text('Orders placed'), findsOneWidget);
+    expect(find.text('41'), findsOneWidget);
+    expect(find.text('29'), findsOneWidget);
+  });
+
+  testWidgets('failed order counts are an error, not zero', (tester) async {
+    final admin = await openAdmin(tester);
+    admin.failNextStatistics = const AdminFailure('NETWORK');
+    await tester.drag(find.byType(GridView), const Offset(0, 400));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.text('Orders placed'), findsNothing);
+    await tester.tap(find.text('Try again'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Orders placed'), 200);
+    expect(find.text('41'), findsOneWidget);
   });
 
   testWidgets('approving a store needs a reason and is logged', (tester) async {
@@ -597,5 +627,11 @@ void main() {
     final overview = AdminOverview.fromJson({'customers': 3, 'admins': 1});
     expect(overview['customers'], 3);
     expect(overview['listingsHidden'], 0);
+    final orders = AdminStatistics.fromJson({
+      'ordersPlaced': 5,
+      'ordersCollected': 2,
+    });
+    expect((orders.placed, orders.collected), (5, 2));
+    expect(() => AdminStatistics.fromJson(const {}), throwsA(anything));
   });
 }

@@ -1270,6 +1270,10 @@ components:
       type: object
       required: [id, storeId, productId, name, originalPrice, discountedPrice, expiresAt, packageQuantity, packageUnit, availablePackages]
       properties:
+        alternateBatches:
+          type: array
+          description: Other currently available listings for this store and product on listing detail. Each batch retains its own price, expiry and stock.
+          items: {$ref: '#/components/schemas/Listing'}
         id: {$ref: '#/components/schemas/Id'}
         storeId: {$ref: '#/components/schemas/Id'}
         productId: {$ref: '#/components/schemas/Id'}

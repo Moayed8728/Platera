@@ -179,31 +179,35 @@ class _MarketplaceDiscoveryState extends ConsumerState<MarketplaceDiscovery> {
           const SizedBox(height: 16),
           if (showingAll && hasCategories) ...[
             const _MarketBanner(),
-            const SizedBox(height: 20),
+            const SizedBox(height: 12),
           ],
           if (hasCategories || !showingAll) ...[
             Text('Shop by category', style: theme.textTheme.titleLarge),
             const SizedBox(height: 8),
-            Wrap(
-              spacing: 8,
-              runSpacing: 4,
-              children: [
-                for (final category in marketplaceCategories.keys)
-                  FilterChip(
-                    avatar: CircleAvatar(
-                      backgroundImage: marketplacePhoto(category),
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: [
+                  for (final category in marketplaceCategories.keys)
+                    Padding(
+                      padding: const EdgeInsets.only(right: 6),
+                      child: FilterChip(
+                        avatar: CircleAvatar(
+                          backgroundImage: marketplacePhoto(category),
+                        ),
+                        label: Text(category),
+                        selected: _category == category,
+                        onSelected: (selected) => setState(() {
+                          _category = selected ? category : null;
+                          _offerPage = 0;
+                          _storePage = 0;
+                        }),
+                      ),
                     ),
-                    label: Text(category),
-                    selected: _category == category,
-                    onSelected: (selected) => setState(() {
-                      _category = selected ? category : null;
-                      _offerPage = 0;
-                      _storePage = 0;
-                    }),
-                  ),
-              ],
+                ],
+              ),
             ),
-            const SizedBox(height: 22),
+            const SizedBox(height: 12),
             Text(switch (_sort) {
               ListingSort.priceAscending => 'Lowest prices',
               ListingSort.savingsDescending => 'Biggest savings',
@@ -259,7 +263,7 @@ class _MarketplaceDiscoveryState extends ConsumerState<MarketplaceDiscovery> {
                                       crossAxisCount: columns,
                                       crossAxisSpacing: 10,
                                       mainAxisSpacing: 10,
-                                      mainAxisExtent: cardWidth * .75 + 158,
+                                      mainAxisExtent: cardWidth / 1.85 + 150,
                                     ),
                                 itemBuilder: (context, index) {
                                   final item = items[index];
@@ -293,8 +297,8 @@ class _MarketplaceDiscoveryState extends ConsumerState<MarketplaceDiscovery> {
               },
             ),
           ],
-          const SizedBox(height: 22),
-          Text('Stores near you', style: theme.textTheme.titleLarge),
+          const SizedBox(height: 12),
+          Text('Pickup stores', style: theme.textTheme.titleLarge),
           const SizedBox(height: 8),
           stores.when(
             loading: () => const Center(child: LoadingState()),
@@ -342,25 +346,37 @@ class _MarketBanner extends StatelessWidget {
   const _MarketBanner();
 
   @override
-  Widget build(BuildContext context) => Card(
-    margin: EdgeInsets.zero,
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        const AppImage(
-          image: marketHeroPhoto,
-          aspectRatio: 2.4,
-          semanticLabel: 'A reusable bag of fresh groceries',
-        ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
-          child: Text(
-            'Good food. Better prices.',
-            style: Theme.of(context).textTheme.headlineSmall
-                ?.copyWith(fontWeight: FontWeight.w800),
+  Widget build(BuildContext context) => ClipRRect(
+    borderRadius: BorderRadius.circular(16),
+    child: Container(
+      constraints: BoxConstraints(
+        minHeight: MediaQuery.sizeOf(context).width / 3.1,
+      ),
+      decoration: const BoxDecoration(
+        image: DecorationImage(image: marketHeroPhoto, fit: BoxFit.cover),
+      ),
+      child: DecoratedBox(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            colors: [Color(0xFF15392E), Color(0xDB15392E), Color(0x0015392E)],
+            stops: [0, .34, .80],
           ),
         ),
-      ],
+        child: Align(
+          alignment: Alignment.centerLeft,
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Text(
+              'Good food.\nBetter prices.',
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                color: Colors.white,
+                fontWeight: FontWeight.w800,
+                height: 1.05,
+              ),
+            ),
+          ),
+        ),
+      ),
     ),
   );
 }

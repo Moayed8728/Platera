@@ -102,7 +102,11 @@ class _MerchantWorkspaceState extends ConsumerState<MerchantWorkspace> {
           body = KeyedSubtree(
             key: ValueKey('${store.id}-$_tab'),
             child: switch (_tab) {
-              0 => MerchantDashboard(store: store),
+              0 => MerchantDashboard(
+                store: store,
+                onTask: (index) => setState(() => _tab = index),
+                onEditStore: () => _editStore(store),
+              ),
               1 => MerchantListingsTab(storeId: store.id),
               2 => MerchantPickupTab(storeId: store.id),
               3 => MerchantOrdersTab(storeId: store.id),
@@ -233,8 +237,15 @@ class _StoreTitle extends StatelessWidget {
 
 /// Live store figures from Java's summary and order statistics.
 class MerchantDashboard extends ConsumerStatefulWidget {
-  const MerchantDashboard({required this.store, super.key});
+  const MerchantDashboard({
+    required this.store,
+    this.onTask,
+    this.onEditStore,
+    super.key,
+  });
   final MerchantStore store;
+  final ValueChanged<int>? onTask;
+  final VoidCallback? onEditStore;
 
   @override
   ConsumerState<MerchantDashboard> createState() => _MerchantDashboardState();
@@ -320,7 +331,6 @@ class _MerchantDashboardState extends ConsumerState<MerchantDashboard> {
             Icons.task_alt_outlined,
           ),
         ];
-        final scaler = MediaQuery.textScalerOf(context);
         return RefreshIndicator(
           onRefresh: () async {
             _reload();
@@ -340,21 +350,36 @@ class _MerchantDashboardState extends ConsumerState<MerchantDashboard> {
                     ),
                   ),
                 ),
-              GridView(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                // A fixed height that grows with the text scale fits the
-                // icon, figure and a two-line label at any tile width.
-                gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-                  maxCrossAxisExtent: 220,
-                  mainAxisExtent: 148 * scaler.scale(1).clamp(1, 2),
-                  mainAxisSpacing: AppSpacing.small,
-                  crossAxisSpacing: AppSpacing.small,
+              if (widget.onTask != null)
+                Wrap(
+                  spacing: 6,
+                  children: [
+                    for (final (index, label, icon) in [
+                      (3, 'Review orders', Icons.receipt_long_outlined),
+                      (1, 'Manage stock', Icons.inventory_2_outlined),
+                      (2, 'Pickup schedule', Icons.schedule_outlined),
+                      (4, 'Product catalogue', Icons.category_outlined),
+                    ])
+                      ActionChip(
+                        avatar: Icon(icon, size: 17),
+                        label: Text(label),
+                        onPressed: () => widget.onTask?.call(index),
+                      ),
+                    ActionChip(
+                      avatar: const Icon(Icons.edit_outlined, size: 17),
+                      label: const Text('Edit store'),
+                      onPressed: widget.onEditStore,
+                    ),
+                  ],
                 ),
-                children: [
-                  for (final (label, value, icon) in tiles)
-                    MetricCard(label: label, value: value, icon: icon),
+              const SizedBox(height: 8),
+              OperationsSummary(
+                primary: tiles[0],
+                rows: [tiles[4], tiles[6], tiles[9], tiles[3]],
+                details: [
+                  for (final i in [1, 2, 5, 7, 8, 10, 11, 12]) tiles[i],
                 ],
+                detailLabel: 'Inventory and order totals',
               ),
               const SizedBox(height: AppSpacing.small),
               Text(

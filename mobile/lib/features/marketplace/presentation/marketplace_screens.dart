@@ -293,7 +293,7 @@ class _MarketplaceListingsScreenState
 /// 4:3 image plus the card's text, which grows with the reader's text size.
 double _offerCardHeight(BuildContext context, double width, int columns) {
   final cell = (width - AppSpacing.medium * (columns + 1)) / columns;
-  return cell * 3 / 4 + 80 + MediaQuery.textScalerOf(context).scale(130);
+  return cell / 1.85 + 57 + MediaQuery.textScalerOf(context).scale(125);
 }
 
 class _OfferListTile extends StatelessWidget {
@@ -398,7 +398,7 @@ class MarketplaceListingDetailScreen extends ConsumerWidget {
                   child: AppImage(
                     image: marketplacePhoto(item.category),
                     semanticLabel: 'Category illustration',
-                    aspectRatio: 16 / 10,
+                    aspectRatio: 2.15,
                   ),
                 ),
                 const SizedBox(height: AppSpacing.large),
@@ -456,7 +456,26 @@ class MarketplaceListingDetailScreen extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(height: AppSpacing.large),
-                _AddToCart(item: item),
+                _AddToCart(key: ValueKey(item.id), item: item),
+                if (item.alternateBatches.isNotEmpty) ...[
+                  const SizedBox(height: AppSpacing.large),
+                  Text(
+                    'Other batches',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  for (final batch in item.alternateBatches)
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(
+                        'RM ${batch.discountedPrice} · ${batch.availabilityLabel}',
+                      ),
+                      subtitle: Text('Best before ${klDay(batch.expiresAt)}'),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => context.pushReplacement(
+                        '/customer/listings/${batch.id}',
+                      ),
+                    ),
+                ],
               ],
             ),
           ),
@@ -467,7 +486,7 @@ class MarketplaceListingDetailScreen extends ConsumerWidget {
 }
 
 class _AddToCart extends ConsumerStatefulWidget {
-  const _AddToCart({required this.item});
+  const _AddToCart({required this.item, super.key});
   final MarketplaceListing item;
 
   @override

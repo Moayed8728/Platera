@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+
+import '../../marketplace/presentation/marketplace_imagery.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/app_theme.dart';
@@ -20,6 +23,8 @@ class MerchantProductsTab extends ConsumerStatefulWidget {
 
 class _MerchantProductsTabState extends ConsumerState<MerchantProductsTab> {
   late Future<MerchantPage<MerchantProduct>> _products = _load();
+  String _search = '';
+  String? _category;
 
   Future<MerchantPage<MerchantProduct>> _load() =>
       allPages((page) => ref.read(merchantApiProvider).products(page: page));
@@ -68,6 +73,15 @@ class _MerchantProductsTabState extends ConsumerState<MerchantProductsTab> {
                   'you have surplus.',
             );
           }
+          final categories = products
+              .map((product) => product.category)
+              .whereType<String>()
+              .toSet();
+          final results = products.where(
+            (product) =>
+                product.name.toLowerCase().contains(_search) &&
+                (_category == null || product.category == _category),
+          );
           return ListView(
             padding: const EdgeInsets.fromLTRB(
               AppSpacing.medium,
@@ -76,22 +90,57 @@ class _MerchantProductsTabState extends ConsumerState<MerchantProductsTab> {
               96,
             ),
             children: [
-              for (final product in products)
-                Card(
-                  child: ListTile(
-                    title: Text(product.name),
-                    subtitle: Text(
-                      [
-                        '${product.packageQuantity} ${product.packageUnit.apiValue}',
-                        ?product.category,
-                        if (product.ingredientId == null) 'ingredient unknown',
-                        if (!product.active) 'turned off',
-                        if (product.listed) 'listed',
-                      ].join(' · '),
+              TextField(
+                decoration: const InputDecoration(
+                  prefixIcon: Icon(Icons.search),
+                  hintText: 'Find a product',
+                ),
+                onChanged: (value) =>
+                    setState(() => _search = value.trim().toLowerCase()),
+              ),
+              if (categories.length > 1)
+                Wrap(
+                  spacing: 6,
+                  children: [
+                    for (final category in categories)
+                      FilterChip(
+                        label: Text(category),
+                        selected: _category == category,
+                        onSelected: (selected) => setState(
+                          () => _category = selected ? category : null,
+                        ),
+                      ),
+                  ],
+                ),
+              if (results.isEmpty)
+                const ListTile(title: Text('No matching products')),
+              for (final product in results)
+                ListTile(
+                  dense: true,
+                  contentPadding: EdgeInsets.zero,
+                  leading: ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: SizedBox.square(
+                      dimension: 42,
+                      child: AppImage(
+                        image: marketplacePhoto(product.category),
+                        aspectRatio: 1,
+                        semanticLabel: 'Category illustration',
+                      ),
                     ),
-                    trailing: const Icon(Icons.edit_outlined),
-                    onTap: () => _open(product: product),
                   ),
+                  title: Text(product.name),
+                  subtitle: Text(
+                    [
+                      '${product.packageQuantity} ${product.packageUnit.apiValue}',
+                      ?product.category,
+                      if (product.ingredientId == null) 'ingredient unknown',
+                      if (!product.active) 'turned off',
+                      if (product.listed) 'listed',
+                    ].join(' · '),
+                  ),
+                  trailing: const Icon(Icons.edit_outlined),
+                  onTap: () => _open(product: product),
                 ),
             ],
           );

@@ -7,6 +7,7 @@ import java.math.BigDecimal;
 import java.time.Clock;
 import java.util.Comparator;
 import java.util.List;
+import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Optional;
 import java.util.Set;
@@ -61,8 +62,8 @@ public class MerchantMarketplaceAdapter implements CatalogReadPort, PickupReadPo
                 .map(MerchantMarketplaceAdapter::listing)
                 .filter(item -> item.name().toLowerCase(Locale.ROOT).contains(search))
                 .filter(item -> maxPrice == null || item.discountedPrice().compareTo(maxPrice) <= 0)
-                .sorted(order.thenComparing(item -> item.id().toString())).toList();
-        return Optional.of(page(listings, page, size));
+                .toList();
+        return Optional.of(page(grouped(listings, order), page, size));
     }
 
     @Override
@@ -96,9 +97,27 @@ public class MerchantMarketplaceAdapter implements CatalogReadPort, PickupReadPo
                 .filter(item -> item.name().toLowerCase(Locale.ROOT).contains(search))
                 .filter(item -> category == null || category.equalsIgnoreCase(item.category()))
                 .filter(item -> maxPrice == null || item.discountedPrice().compareTo(maxPrice) <= 0)
-                .sorted(order.thenComparing(Listing::id))
                 .toList();
-        return page(offers, page, size);
+        return page(grouped(offers, order), page, size);
+    }
+
+    @Override
+    public List<Listing> alternateBatches(Listing listing) {
+        return merchant.storeOffers(listing.storeId(), clock.instant()).stream()
+                .filter(offer -> offer.eligibility() == MerchantCatalog.Eligibility.AVAILABLE)
+                .filter(offer -> offer.productId().equals(listing.productId()) && !offer.listingId().equals(listing.id()))
+                .map(MerchantMarketplaceAdapter::listing)
+                .sorted(Comparator.comparing(Listing::expiresAt).thenComparing(Listing::id))
+                .toList();
+    }
+
+    private record ProductAtStore(UUID storeId, UUID productId) {}
+
+    private static List<Listing> grouped(List<Listing> listings, Comparator<Listing> order) {
+        var representatives = new LinkedHashMap<ProductAtStore, Listing>();
+        listings.stream().sorted(order.thenComparing(Listing::expiresAt).thenComparing(Listing::id))
+                .forEach(item -> representatives.putIfAbsent(new ProductAtStore(item.storeId(), item.productId()), item));
+        return List.copyOf(representatives.values());
     }
 
     private static String normalizeSearch(String query) {

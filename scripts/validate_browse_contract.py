@@ -43,7 +43,11 @@ def verify(origin):
         check(f"/api/v1/stores/{store_id}/pickup-slots", "PickupPage")
         for listing in listings["items"]:
             detail = check(f'/api/v1/listings/{listing["id"]}', "Listing")
+            batches = detail.pop("alternateBatches", [])
             assert detail == listing
+            assert all(batch["storeId"] == store_id and batch["productId"] == detail["productId"]
+                       and batch["id"] != detail["id"] and batch["availablePackages"] > 0 for batch in batches)
+            assert len({batch["id"] for batch in batches}) == len(batches)
             assert detail["availablePackages"] > 0
         filtered = check(f"/api/v1/stores/{store_id}/listings?maxPrice=0.00&q=missing", "ListingPage")
         assert filtered["items"] == [] and filtered["total"] == 0

@@ -87,7 +87,7 @@ public class MarketplaceBrowseController {
     @GetMapping("/listings/{listingId}")
     public ResponseEntity<ListingResponse> listing(@PathVariable UUID listingId) {
         return catalog.findListing(listingId)
-                .map(ListingResponse::from)
+                .map(item -> ListingResponse.from(item, catalog.alternateBatches(item)))
                 .map(ResponseEntity::ok)
                 .orElseThrow(() -> new MarketplaceProblem(HttpStatus.NOT_FOUND, "LISTING_NOT_FOUND", "Listing not found."));
     }
@@ -125,12 +125,19 @@ public class MarketplaceBrowseController {
             Instant expiresAt,
             String packageQuantity,
             String packageUnit,
-            int availablePackages, String category, String description) {
+            int availablePackages, String category, String description,
+            @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_EMPTY)
+            List<ListingResponse> alternateBatches) {
         static ListingResponse from(CatalogReadPort.Listing listing) {
+            return from(listing, List.of());
+        }
+
+        static ListingResponse from(CatalogReadPort.Listing listing, List<CatalogReadPort.Listing> alternateBatches) {
             return new ListingResponse(listing.id(), listing.storeId(), listing.productId(),
                     listing.name(), money(listing.originalPrice()), money(listing.discountedPrice()),
                     listing.expiresAt(), listing.packageQuantity().stripTrailingZeros().toPlainString(),
-                    listing.packageUnit(), listing.availablePackages(), listing.category(), listing.description());
+                    listing.packageUnit(), listing.availablePackages(), listing.category(), listing.description(),
+                    alternateBatches.stream().map(ListingResponse::from).toList());
         }
 
         private static String money(BigDecimal value) {

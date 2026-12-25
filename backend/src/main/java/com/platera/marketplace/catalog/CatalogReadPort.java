@@ -19,6 +19,8 @@ public interface CatalogReadPort {
 
     Optional<Listing> findListing(UUID listingId);
 
+    default List<Listing> alternateBatches(Listing listing) { return List.of(); }
+
     default Page<Listing> discover(
             int page, int size, String query, String category, BigDecimal maxPrice, Sort sort) {
         return new Page<>(List.of(), page, size, 0);

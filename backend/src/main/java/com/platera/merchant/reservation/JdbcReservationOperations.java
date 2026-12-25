@@ -130,6 +130,10 @@ public class JdbcReservationOperations implements ReservationOperations {
             return Result.PICKUP_UNAVAILABLE;
         }
 
+        if (listings.values().stream().anyMatch(listing -> !listing.expiresAt().isAfter(slot.get().endsAt()))) {
+            return Result.PICKUP_UNAVAILABLE;
+        }
+
         var at = utc(request.requestedAt());
         for (var line : lines) {
             var reserved = stock.get(line.listingId()).reserve(line.packages());
@@ -226,10 +230,11 @@ public class JdbcReservationOperations implements ReservationOperations {
     }
 
     private Optional<Slot> lockSlot(UUID slotId) {
-        return jdbc.sql("SELECT store_id, starts_at, capacity, reserved FROM pickup_slot WHERE id = :slot FOR NO KEY UPDATE")
+        return jdbc.sql("SELECT store_id, starts_at, ends_at, capacity, reserved FROM pickup_slot WHERE id = :slot FOR NO KEY UPDATE")
                 .param("slot", slotId)
                 .query((row, index) -> new Slot(row.getObject("store_id", UUID.class),
                         row.getObject("starts_at", OffsetDateTime.class).toInstant(),
+                        row.getObject("ends_at", OffsetDateTime.class).toInstant(),
                         new PickupCapacity(row.getInt("capacity"), row.getInt("reserved"))))
                 .optional();
     }
@@ -255,5 +260,5 @@ public class JdbcReservationOperations implements ReservationOperations {
 
     private record Booking(UUID slotId, String status) {}
 
-    private record Slot(UUID storeId, Instant startsAt, PickupCapacity capacity) {}
+    private record Slot(UUID storeId, Instant startsAt, Instant endsAt, PickupCapacity capacity) {}
 }

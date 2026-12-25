@@ -61,6 +61,7 @@ class MarketplaceListing {
     required this.packageQuantity,
     required this.packageUnit,
     required this.availablePackages,
+    this.alternateBatches = const [],
     this.category,
     this.description,
   });
@@ -75,6 +76,7 @@ class MarketplaceListing {
   final String packageQuantity;
   final String packageUnit;
   final int availablePackages;
+  final List<MarketplaceListing> alternateBatches;
   final String? category;
   final String? description;
 
@@ -83,19 +85,25 @@ class MarketplaceListing {
       ? '1 package available'
       : '$availablePackages packages available';
 
-  factory MarketplaceListing.fromJson(Map<String, dynamic> json) =>
-      MarketplaceListing(
-        id: json['id'] as String,
-        storeId: json['storeId'] as String,
-        productId: json['productId'] as String,
-        name: json['name'] as String,
-        originalPrice: json['originalPrice'] as String,
-        discountedPrice: json['discountedPrice'] as String,
-        expiresAt: DateTime.parse(json['expiresAt'] as String),
-        packageQuantity: json['packageQuantity'] as String,
-        packageUnit: json['packageUnit'] as String,
-        availablePackages: json['availablePackages'] as int,
-        category: json['category'] as String?,
-        description: json['description'] as String?,
-      );
+  factory MarketplaceListing.fromJson(
+    Map<String, dynamic> json,
+  ) => MarketplaceListing(
+    id: json['id'] as String,
+    storeId: json['storeId'] as String,
+    productId: json['productId'] as String,
+    name: json['name'] as String,
+    originalPrice: json['originalPrice'] as String,
+    discountedPrice: json['discountedPrice'] as String,
+    expiresAt: DateTime.parse(json['expiresAt'] as String),
+    packageQuantity: json['packageQuantity'] as String,
+    packageUnit: json['packageUnit'] as String,
+    availablePackages: json['availablePackages'] as int,
+    alternateBatches: (json['alternateBatches'] as List<dynamic>? ?? const [])
+        .map(
+          (batch) => MarketplaceListing.fromJson(batch as Map<String, dynamic>),
+        )
+        .toList(),
+    category: json['category'] as String?,
+    description: json['description'] as String?,
+  );
 }

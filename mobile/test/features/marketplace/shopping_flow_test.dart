@@ -74,10 +74,7 @@ void main() {
 
     await tapOn(tester, find.text('Choose pickup time'));
     // 09:00 UTC is 17:00 in Kuala Lumpur.
-    expect(
-      find.textContaining('Tue 1 Jan 2030, 17:00 – 18:00'),
-      findsOneWidget,
-    );
+    expect(find.text('17:00 – 18:00'), findsOneWidget);
     final place = find.widgetWithText(FilledButton, 'Place order');
     await tester.scrollUntilVisible(
       place,
@@ -102,7 +99,7 @@ void main() {
       const Offset(0, 600),
     );
     await tester.pumpAndSettle();
-    await tapOn(tester, find.textContaining('Tue 1 Jan 2030, 17:00 – 18:00'));
+    await tapOn(tester, find.text('17:00 – 18:00'));
     await tapOn(tester, find.text('Place order'));
 
     expect(find.text('Order placed'), findsOneWidget);
@@ -140,7 +137,7 @@ void main() {
     ]);
     server.loseAnswer = true;
     await openAt(tester, server, '/customer/checkout');
-    await tapOn(tester, find.textContaining('Tue 1 Jan 2030, 17:00 – 18:00'));
+    await tapOn(tester, find.text('17:00 – 18:00'));
     await tapOn(tester, find.text('Place order'));
 
     await tester.scrollUntilVisible(
@@ -170,7 +167,7 @@ void main() {
     ]);
     await openAt(tester, server, '/customer/checkout');
     server.catalog.prices[chicken] = '13.00';
-    await tapOn(tester, find.textContaining('Tue 1 Jan 2030, 17:00 – 18:00'));
+    await tapOn(tester, find.text('17:00 – 18:00'));
     await tapOn(tester, find.text('Place order'));
     expect(server.placed, isEmpty);
 
@@ -202,7 +199,7 @@ void main() {
     server.catalog.expiry[chicken] = DateTime.utc(2030, 1, 2, 10);
     await openAt(tester, server, '/customer/checkout');
     expect(find.text('Wed 2 Jan 2030'), findsNothing);
-    expect(find.textContaining('Tue 1 Jan 2030, 17:00'), findsOneWidget);
+    expect(find.text('17:00 – 18:00'), findsOneWidget);
   });
 
   testWidgets('a taken pickup time is cleared and nothing is ordered', (
@@ -213,7 +210,7 @@ void main() {
     ]);
     server.rejectCheckout = 'PICKUP_UNAVAILABLE';
     await openAt(tester, server, '/customer/checkout');
-    await tapOn(tester, find.textContaining('Tue 1 Jan 2030, 17:00 – 18:00'));
+    await tapOn(tester, find.text('17:00 – 18:00'));
     server.slots = [server.slots.last];
     await tapOn(tester, find.text('Place order'));
     expect(server.placed, isEmpty);
@@ -233,8 +230,8 @@ void main() {
           )
           .last,
     );
-    expect(find.textContaining('Tue 1 Jan 2030, 17:00 – 18:00'), findsNothing);
-    await tapOn(tester, find.textContaining('Wed 2 Jan 2030, 17:00 – 18:00'));
+    expect(find.text('Tue 1 Jan 2030'), findsNothing);
+    await tapOn(tester, find.text('17:00 – 18:00'));
     await tapOn(tester, find.text('Place order'));
     expect(server.placed.single.pickupSlotId, 'slot-two-0002');
     expect(server.keys.toSet(), hasLength(2));

@@ -4,7 +4,7 @@ This update continues the existing marketplace branch. The reference is the appr
 
 - Discover integrates artwork and copy into one compact campaign, with a single scrolling category strip, shorter offer and store cards, and the existing catalogue-wide search and filter sheet.
 - The customer profile groups account and order actions under a personal header. Product details use a shorter image and show each alternative batch's own Ringgit price, expiry and available packages.
-- Checkout shows a Kuala Lumpur date strip and selectable slot chips for the selected date. The client hides slots ending at or after any item expires. The reservation writer enforces the same rule under the pickup and inventory locks.
+- Checkout shows a Kuala Lumpur date strip and selectable time rows with readable capacity for the selected date. The client hides slots ending at or after any item expires. The reservation writer enforces the same rule under the pickup and inventory locks.
 - Merchant Dashboard prioritizes current offers and operational exceptions, adds shortcuts to working tools and groups secondary counts. The product catalogue has compact rows, category illustrations, search and category filters.
 - Admin Overview prioritizes waiting approvals and progressive disclosure of operational counts. Existing account and moderation routes and authorizations are reused.
 

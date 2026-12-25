@@ -344,15 +344,31 @@ class _PickupChoicesState extends ConsumerState<_PickupChoices> {
               ))
                 Padding(
                   padding: const EdgeInsets.only(bottom: 8),
-                  child: ChoiceChip(
-                    label: Text(
-                      '${klRange(slot.startsAt, slot.endsAt)}\n'
-                      '${slot.remaining} ${slot.remaining == 1 ? 'place' : 'places'} left',
+                  child: Material(
+                    color: Theme.of(context).colorScheme.surfaceContainerLow,
+                    borderRadius: BorderRadius.circular(12),
+                    clipBehavior: Clip.antiAlias,
+                    child: ListTile(
+                      selected: widget.selected == slot.id,
+                      selectedTileColor: Theme.of(context)
+                          .colorScheme
+                          .primaryContainer,
+                      title: Text(
+                        '${klTime(slot.startsAt)} – '
+                        '${klDay(slot.startsAt) == klDay(slot.endsAt) ? klTime(slot.endsAt) : '${klDay(slot.endsAt)}, ${klTime(slot.endsAt)}'}',
+                      ),
+                      subtitle: Text(
+                        '${slot.remaining} ${slot.remaining == 1 ? 'place' : 'places'} left',
+                      ),
+                      trailing: Icon(
+                        widget.selected == slot.id
+                            ? Icons.check_circle
+                            : Icons.circle_outlined,
+                      ),
+                      onTap: widget.onSelected == null
+                          ? null
+                          : () => widget.onSelected?.call(slot.id),
                     ),
-                    selected: widget.selected == slot.id,
-                    onSelected: widget.onSelected == null
-                        ? null
-                        : (_) => widget.onSelected?.call(slot.id),
                   ),
                 ),
             ],

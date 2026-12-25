@@ -45,8 +45,8 @@ Capture sessions are unverified for every image, so near-identical photos of one
 ## Before the final test
 
 - Omar Elnamla confirms in person the two approvals that the records report through Moayed: the split at `481b45a` and the onion and chilli pool. Neither has a signature.
-- An OOD set from a **different source** is collected and frozen.
-- The protocol is written down before scoring: threshold, methods, metrics and who runs it. If the rejection method changes first, score the new version, not this one.
+- An OOD set from a **different source** is [collected](../OOD_COLLECTION.md) and frozen.
+- The [final test protocol](../../FINAL_TEST_PROTOCOL.md) is accepted: threshold, methods, metrics and who runs it. It also says how a revised rejection method will be reviewed. If the rejection method changes first, score the new version, not this one.
 
 ## Not verified
 

@@ -20,7 +20,8 @@ Frozen COG-005 models can be checked with the same evaluator, on validation only
 
     uv run --script scripts/matching_baselines.py --neural <checkout>/ai-service --out <file>.json
 
-The pinned environment is in matching_baselines.py.lock (not the ai-service lock).
+Neural models, and any dataset after v0.2, are scored on the test split only when final_test_gate.py reports no open
+condition. The pinned environment is in matching_baselines.py.lock (not the ai-service lock).
 """
 import argparse
 import hashlib
@@ -34,6 +35,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import evaluation_data as ed  # noqa: E402
+import final_test_gate as gate  # noqa: E402
 
 PROTOCOL = "eval-002-matching-baselines-v1"
 NEURAL_PROTOCOL = "eval-002-neural-validation-check-v1"
@@ -211,11 +213,11 @@ def logistic_method(train, validation):
             "score": lambda pair: float(model.predict_proba(np.array([pair_features(pair["mention"], pair["candidate"])]))[0, 1])}
 
 
-def neural_methods(service):
+def neural_methods(service, folder=None):
     """Moayed's frozen exports with their own thresholds. Nothing is fitted or tuned here."""
     sys.path.insert(0, str(service.resolve()))
     from app.matching import NeuralMatcher
-    folder = service / "models" / "matching-v0.1" / "experiment"
+    folder = folder or service / "models" / "matching-v0.1" / "experiment"
     manifest = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
     methods = []
     for name in ("ann", "dnn"):
@@ -283,13 +285,20 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--dir", type=Path, default=ed.DEFAULT_DIR)
     parser.add_argument("--final", action="store_true", help="also score the held-out test split (declared final run)")
-    parser.add_argument("--neural", type=Path, help="ai-service checkout with frozen COG-005 models; validation only")
+    parser.add_argument("--neural", type=Path, help="ai-service checkout with frozen COG-005 models")
     parser.add_argument("--out", type=Path)
     args = parser.parse_args(argv)
-    if args.neural and args.final:
-        parser.error("Neural models stay off the test split until the labels are independently reviewed")
-
     dataset, manifest, pairs, _ = ed.outputs(args.dir)
+    declared = None
+    if args.final and (args.neural or dataset["version"] != "0.2.0"):
+        protocol = gate.load(gate.PROTOCOL)
+        problems = gate.matching_conditions(protocol)
+        declared = protocol["matching"]
+        if not problems and (args.dir.resolve() != (gate.ROOT / declared["datasetDirectory"]).resolve() or not args.neural
+                             or not args.out or args.out.resolve() != (gate.ROOT / declared["resultFile"]).resolve()):
+            problems = ["run it with the declared dataset, result file and neural models"]
+        if problems:
+            parser.error("The final matching test is closed: " + "; ".join(problems))
     errors, _ = ed.audit(dataset, manifest, pairs)
     if errors:
         parser.error("Dataset audit failed; run evaluation_data.py check")
@@ -299,8 +308,8 @@ def main(argv=None):
                string_method("keyword", keyword_score, train, validation),
                fuzzy_method(train, validation), logistic_method(train, validation)]
     if args.neural:
-        methods += neural_methods(args.neural)
-    report = {"protocol": NEURAL_PROTOCOL if args.neural else PROTOCOL, "dataset": dataset["dataset"], "datasetVersion": dataset["version"],
+        methods += neural_methods(args.neural, gate.ROOT / declared["neuralDirectory"] if declared else None)
+    report = {"protocol": gate.load(gate.PROTOCOL)["protocol"] if declared else NEURAL_PROTOCOL if args.neural else PROTOCOL, "dataset": dataset["dataset"], "datasetVersion": dataset["version"],
               "splitSha256": {s: manifest["splits"][s]["sha256"] for s in ed.SPLITS},
               "selection": "Thresholds (max validation F1, ties to higher threshold) and hyperparameters chosen on validation only; "
                            "logistic regression fitted on train only; test scored once with frozen configuration.",

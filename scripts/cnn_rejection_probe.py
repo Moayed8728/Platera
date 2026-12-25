@@ -69,10 +69,10 @@ KINDS = {"flat colour": flat, "flat grey": grey, "two-colour gradient": gradient
          "blurred noise": blurred_noise, "random rectangles": shapes}
 
 
-def probe(model):
+def probe(model, seed=SEED):
     results = {}
     for index, (kind, make) in enumerate(KINDS.items()):
-        rng = np.random.default_rng([SEED, index])
+        rng = np.random.default_rng([seed, index])
         labels, confidences, digest = Counter(), [], hashlib.sha256()
         for _ in range(PER_KIND):
             image = make(rng)
@@ -91,20 +91,22 @@ def probe(model):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--model", type=Path, default=MODEL, help="folder of a revised candidate")
+    parser.add_argument("--seed", type=int, default=SEED, help="a new seed gives images the developer has not seen")
     args = parser.parse_args()
     if args.out.exists():
         parser.error("Refusing to overwrite evidence")
     torch.set_num_threads(2)
-    model = CameraClassifier.load(MODEL, "cpu", validation_candidate=True)
-    kinds = probe(model)
-    pending = CameraClassifier.load(MODEL, "cpu")
+    model = CameraClassifier.load(args.model, "cpu", validation_candidate=True)
+    kinds = probe(model, args.seed)
+    pending = CameraClassifier.load(args.model, "cpu")
     payload = io.BytesIO()
     flat(np.random.default_rng(SEED)).save(payload, "PNG")
     report = {
         "protocol": "eval-002-cnn-generated-rejection-probe-v1",
         "status": "DEVELOPMENT_PROBE_NOT_OOD_EVALUATION",
-        "seed": SEED, "modelVersion": model.version, "threshold": model.threshold,
-        "checkpointSha256": hashlib.sha256((MODEL / "cnn.pt").read_bytes()).hexdigest(),
+        "seed": args.seed, "modelVersion": model.version, "threshold": model.threshold,
+        "checkpointSha256": hashlib.sha256((args.model / "cnn.pt").read_bytes()).hexdigest(),
         "protectedTestScored": False, "protectedOodScored": False, "usedForTuning": False,
         "images": sum(row["images"] for row in kinds.values()),
         "accepted": sum(row["accepted"] for row in kinds.values()),

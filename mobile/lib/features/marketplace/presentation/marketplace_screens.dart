@@ -293,7 +293,7 @@ class _MarketplaceListingsScreenState
 /// 4:3 image plus the card's text, which grows with the reader's text size.
 double _offerCardHeight(BuildContext context, double width, int columns) {
   final cell = (width - AppSpacing.medium * (columns + 1)) / columns;
-  return cell / 1.85 + 57 + MediaQuery.textScalerOf(context).scale(125);
+  return cell / 1.85 + 75 + MediaQuery.textScalerOf(context).scale(125);
 }
 
 class _OfferListTile extends StatelessWidget {

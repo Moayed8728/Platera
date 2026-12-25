@@ -277,7 +277,10 @@ class OfferCard extends StatelessWidget {
                     style: Theme.of(context).textTheme.titleSmall,
                   ),
                   const SizedBox(height: AppSpacing.extraSmall),
-                  Text(packageLabel),
+                  if (!name.toLowerCase().endsWith(
+                    ' · ${packageLabel.toLowerCase()}',
+                  ))
+                    Text(packageLabel),
                   const SizedBox(height: AppSpacing.small),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.center,

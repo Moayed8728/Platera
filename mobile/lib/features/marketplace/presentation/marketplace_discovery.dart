@@ -263,7 +263,7 @@ class _MarketplaceDiscoveryState extends ConsumerState<MarketplaceDiscovery> {
                                       crossAxisCount: columns,
                                       crossAxisSpacing: 10,
                                       mainAxisSpacing: 10,
-                                      mainAxisExtent: cardWidth / 1.85 + 150,
+                                      mainAxisExtent: cardWidth / 1.85 + 178,
                                     ),
                                 itemBuilder: (context, index) {
                                   final item = items[index];

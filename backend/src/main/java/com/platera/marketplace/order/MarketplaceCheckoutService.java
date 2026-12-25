@@ -288,9 +288,11 @@ public class MarketplaceCheckoutService {
     }
 
     private void lockCustomer(UUID customerId) {
-        if (jdbc.query("SELECT id FROM app_user WHERE id = ? FOR UPDATE",
-                (rs, row) -> rs.getObject(1, UUID.class), customerId).isEmpty()) {
-            throw notFound("CUSTOMER_NOT_FOUND", "Customer was not found.");
+        // The account may have been disabled while this request waited. NO KEY: foreign keys to app_user must not wait.
+        if (jdbc.query("""
+                SELECT id FROM app_user WHERE id = ? AND status = 'ACTIVE' AND role = 'CUSTOMER' FOR NO KEY UPDATE
+                """, (rs, row) -> rs.getObject(1, UUID.class), customerId).isEmpty()) {
+            throw new MarketplaceProblem(HttpStatus.UNAUTHORIZED, "UNAUTHENTICATED", "Sign in to continue.");
         }
     }
 

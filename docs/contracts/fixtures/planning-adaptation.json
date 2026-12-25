@@ -1,0 +1,36 @@
+{
+  "request": {
+    "snapshotId": "00000000-0000-4000-8000-000000000001",
+    "days": 2,
+    "servings": 2,
+    "budget": "12.00",
+    "allergyStatement": "USER_STATED_NONE",
+    "allergies": [],
+    "dietaryRestrictions": [],
+    "pantry": [{"entryId": "00000000-0000-4000-8000-000000000002", "version": 4}]
+  },
+  "draft": {
+    "draftId": "00000000-0000-4000-8000-000000000003",
+    "budget": "12.00",
+    "servings": 2,
+    "basket": null,
+    "entries": [
+      {"day": 1, "recipeId": "00000000-0000-4000-8000-000000000004", "allocations": [{"sourceKind": "PANTRY", "sourceId": "00000000-0000-4000-8000-000000000002", "ingredientId": "00000000-0000-4000-8000-000000000005", "quantity": "120.000", "unit": "G"}]},
+      {"day": 2, "recipeId": "00000000-0000-4000-8000-000000000004", "allocations": [{"sourceKind": "PANTRY", "sourceId": "00000000-0000-4000-8000-000000000002", "ingredientId": "00000000-0000-4000-8000-000000000005", "quantity": "110.000", "unit": "G"}]}
+    ],
+    "leftovers": [{"sourceKind": "PANTRY", "sourceId": "00000000-0000-4000-8000-000000000002", "ingredientId": "00000000-0000-4000-8000-000000000005", "quantity": "20.000", "unit": "G"}]
+  },
+  "snapshot": {
+    "snapshotId": "00000000-0000-4000-8000-000000000001",
+    "referenceTime": "2026-12-25T20:00:00Z",
+    "operation": "PLAN",
+    "catalog": {"recipes": [], "listings": [], "safetyFacts": []},
+    "pantry": [
+      {"entryId": "00000000-0000-4000-8000-000000000002", "version": 4, "ingredientId": "00000000-0000-4000-8000-000000000005", "quantity": "250.000", "unit": "G", "expiresAt": null}
+    ]
+  },
+  "problems": {
+    "stale": {"type": "about:blank", "title": "Stale draft", "status": 409, "detail": "Refresh the plan.", "code": "STALE_SNAPSHOT"},
+    "unavailable": {"type": "about:blank", "title": "Service unavailable", "status": 503, "detail": "Try again later.", "code": "DEPENDENCY_UNAVAILABLE"}
+  }
+}

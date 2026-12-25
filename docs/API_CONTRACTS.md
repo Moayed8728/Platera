@@ -83,3 +83,5 @@ D15–D17 use opt-in `contractVersion: 2` in the business recommendation operati
 ## Merchant canonical ingredient picker
 
 Use the Java ingredient registry (`ingredient.id` and `ingredient.canonical_name`) as the picker source. The proposed approved-Merchant read at `GET /api/v1/merchant/ingredients` projects UUID and name only. Existing product writes and ownership checks still apply. See the [source and handover](handovers/CORE-005-INGREDIENT-PICKER.md) for the provider and consumer review gates.
+
+The [planning and adaptation draft](contracts/planning-adaptation-draft.openapi.yaml) supplies the CORE-005 D22–D23 meal-plan, confirmation, repair, alternatives, feedback, consent/reset and private snapshot contracts for affected-owner review. Retention, replay, provider validation and rollout details are in the [handover](handovers/CORE-005-PLANNING-ADAPTATION.md).

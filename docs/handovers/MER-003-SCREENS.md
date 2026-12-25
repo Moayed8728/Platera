@@ -41,6 +41,21 @@ From `mobile/`, Flutter 3.47.9:
 
 ## Remaining
 
-- The product form can't edit the canonical ingredient ID yet. The form keeps any stored value unchanged when saving, and the backend accepts the field. Moayed should confirm the ingredient picker source before it's added.
+- The product form can't edit the canonical ingredient ID yet, because no accepted route lists canonical ingredients. The smallest contract choice is in [MER-003-INGREDIENT-SOURCE](MER-003-INGREDIENT-SOURCE.md) for Moayed.
 - Merchant cancellation, and retry keys or edit versions on merchant writes, are not in the contract.
 - Statistics are limited to what the contract returns (orders placed and collected). Revenue and waste reports need a contract addition.
+
+## Follow-up: customer journey fixes
+
+Branch `feature/merchant-MER-003-journey-fixes`. Defects found by running the customer checkout journey against the live backend:
+
+- Listings, pickup windows and products beyond the first 50 were never shown, so older orders lost their item names and pickup times. Every page is now read, and Orders has "Show older orders".
+- Listing cards showed "RM RM 6.50" and hid the original price.
+- "Confirm collected" appeared exactly where "Mark ready" had been, so a double tap completed the order. Collection now asks for confirmation, because it can't be undone.
+- A failed product load was reported as "Add an active product first". The real error is now shown.
+- Listing and order cards overflowed at 320 px with 2x text.
+- An unknown ingredient is now stated in the product list and form.
+
+`flutter analyze`: no issues. `flutter test`: 93 passed, 0 failed.
+
+Live check on 25 December 2026, Docker backend built from `a24a685` (no later backend changes in Merchant or Marketplace), synthetic data on localhost: product and listing creation, price edit, stock adjustment with history, activation, pickup window, incoming order, ready, collected. Stock went 6 → 4 and pickup bookings rose by one, once, even when collection was repeated. A recount below reserved stock and collection before ready were both refused. Evidence: [listings](../evidence/mer003-live-listings.jpg), [orders](../evidence/mer003-live-orders.jpg).

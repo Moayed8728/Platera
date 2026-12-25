@@ -180,12 +180,22 @@ def main(argv=None):
     parser.add_argument("--data", type=Path, default=ROOT / "docs/evaluation/matching/v0.2")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--final", action="store_true", help="score test once AFTER fixed configuration/model selection")
+    parser.add_argument("--adjudicated-preview", action="store_true",
+                        help="fit on lead-approved v0.3.0-rc.1 train/validation only")
     args = parser.parse_args(argv)
+    if args.adjudicated_preview and args.final:
+        parser.error("Adjudicated preview cannot open the held-out test partition")
     if args.out.exists():
         parser.error("Output directory already exists; refusing to overwrite experiment evidence")
     manifest = json.loads((args.data / "splits.json").read_text(encoding="utf-8"))
-    if manifest["version"] != "0.2.0":
-        parser.error("This protocol requires the approved preliminary v0.2 data")
+    expected_version = "0.3.0-rc.1" if args.adjudicated_preview else "0.2.0"
+    if manifest["version"] != expected_version:
+        parser.error(f"This mode requires dataset version {expected_version}")
+    protocol = f"{PROTOCOL}-adjudicated-preview" if args.adjudicated_preview else PROTOCOL
+    approval = ("Moayed personally approved all 40 AI-assisted adjudication recommendations. "
+                "Garrah and Qaid personal attestations and final protocol freeze remain pending."
+                if args.adjudicated_preview else
+                "Moayed authorized v0.2 family splits for preliminary training on 25 December 2026; independent labels pending")
     train, validation = (load_split(args.data, manifest, split) for split in ("train", "validation"))
     ensure_disjoint(train, validation)
     args.out.mkdir(parents=True)
@@ -196,8 +206,8 @@ def main(argv=None):
     x_train = torch.tensor((features - mean) / scale)
     x_val = torch.tensor((matrix(validation) - mean) / scale)
     y_train, y_val = (torch.tensor([row["label"] for row in rows], dtype=torch.float32) for rows in (train, validation))
-    report = {"protocol": PROTOCOL, "preliminary": True,
-        "approval": "Moayed authorized v0.2 family splits for preliminary training on 25 December 2026; independent labels pending",
+    report = {"protocol": protocol, "preliminary": True,
+        "approval": approval,
         "datasetVersion": manifest["version"], "splitSha256": {key: value["sha256"] for key, value in manifest["splits"].items()},
         "pairFileSha256": {split: hashlib.sha256((args.data / f"pairs-{split}.jsonl").read_bytes()).hexdigest()
                            for split in ("train", "validation")},
@@ -248,7 +258,7 @@ def main(argv=None):
             report["baselines"][method["name"]]["test"] = metrics(test, [method["score"](row) for row in test], method["threshold"])
     report["peakProcessRamBytes"] = peak_ram_bytes()
     write_json(args.out / "report.json", report)
-    write_json(args.out / "manifest.json", {"protocol": PROTOCOL, "selected": selected,
+    write_json(args.out / "manifest.json", {"protocol": protocol, "selected": selected,
         "productionActivation": report["productionActivation"], "featureVersion": FEATURE_VERSION,
         "models": {name: {"json": f"{name}.json", "sha256": details["jsonSha256"], "checkpoint": f"{name}.pt",
                            "checkpointSha256": details["checkpointSha256"]} for name, details in report["models"].items()},

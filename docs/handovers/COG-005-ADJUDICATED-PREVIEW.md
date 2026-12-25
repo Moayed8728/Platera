@@ -25,3 +25,9 @@ The 707 train pairs fit the models and the 209 validation pairs select checkpoin
 The 40 approved decisions and technical preview are staged privately. The regular release command still rejects the run because the existing personal attestations are blank. Once Garrah, Qaid and Moayed provide their own entries, validate and freeze the new release with the existing `annotation_review.py release` workflow. Before promoting the preview artifacts, compare the final train and validation pair hashes to the preview and require parity. The held-out scope and final protocol authorization remain separate. #24 and #42 remain partial, and #40 is already closed on GitHub with the final release criteria still pending.
 
 On main `de24d7a`, the runtime and scripts suites passed 310 tests with seven optional-dependency skips. The annotation, dataset, baseline and final protocol suites in the training environment passed 43 tests. All 24 existing model-evidence checks passed. Running preview mode with `--final` returned an error before creating an output directory.
+
+## v0.3.0 dataset freeze
+
+The team completed the personal declarations. Qaid's role acceptance date was transcribed as 25 December 2026 from the existing [review record](../evaluation/matching/HUMAN_REVIEW.md). The submitted attestation and annotations were preserved.
+
+The standard release command froze v0.3.0 privately with 126 train, 43 validation and 43 held-out items. Manifest SHA-256 is `7c4349e5cd09cb3fa6b6b74f43fd460c7a96c8d1a3623c8ced5e930016879939`. The audit passed with the expected shared lexical tokens warning. Train and validation pair files and split hashes matched the saved ANN/DNN run, so no additional refit was needed. The authoritative dataset, review, datasheet and splits remain in private custody. No held-out scorer ran and the final protocol still requires authorization.

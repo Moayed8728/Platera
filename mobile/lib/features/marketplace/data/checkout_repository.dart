@@ -9,15 +9,6 @@ final checkoutRepositoryProvider = Provider<CheckoutRepository>(
   (ref) => DioCheckoutRepository(ref.watch(apiClientProvider)),
 );
 
-final cartProvider = FutureProvider.autoDispose<CartSnapshot>(
-  (ref) => ref.watch(checkoutRepositoryProvider).cart(),
-);
-
-final customerOrdersProvider = FutureProvider.autoDispose
-    .family<OrderPage, int>(
-      (ref, page) => ref.watch(checkoutRepositoryProvider).orders(page: page),
-    );
-
 abstract interface class CheckoutRepository {
   Future<CartSnapshot> cart();
   Future<CartSnapshot> replaceCart(List<CartItem> items);
@@ -31,6 +22,20 @@ abstract interface class CheckoutRepository {
   Future<OrderPage> orders({int page = 0, int size = 20});
   Future<CustomerOrder> order(String orderId);
   Future<CustomerOrder> cancel(String orderId);
+
+  /// Future pickup windows with free places. Advisory: checkout rechecks.
+  Future<List<PickupSlot>> pickupSlots(String storeId);
+}
+
+/// A rejected or unanswered request. [code] is Java's problem code, or
+/// [network] when no answer arrived, in which case the outcome is unknown.
+class CheckoutFailure implements Exception {
+  const CheckoutFailure(this.code);
+  static const network = 'NETWORK';
+  final String code;
+
+  @override
+  String toString() => 'CheckoutFailure($code)';
 }
 
 class DioCheckoutRepository implements CheckoutRepository {
@@ -38,23 +43,22 @@ class DioCheckoutRepository implements CheckoutRepository {
   final Dio _client;
 
   @override
-  Future<CartSnapshot> cart() async => CartSnapshot.fromJson(
-    (await _client.get<Map<String, dynamic>>('/api/v1/cart')).data!,
+  Future<CartSnapshot> cart() =>
+      _send(() => _client.get('/api/v1/cart'), CartSnapshot.fromJson);
+
+  @override
+  Future<CartSnapshot> replaceCart(List<CartItem> items) => _send(
+    () => _client.put(
+      '/api/v1/cart',
+      data: {'items': items.map((item) => item.toJson()).toList()},
+    ),
+    CartSnapshot.fromJson,
   );
 
   @override
-  Future<CartSnapshot> replaceCart(List<CartItem> items) async =>
-      CartSnapshot.fromJson(
-        (await _client.put<Map<String, dynamic>>(
-          '/api/v1/cart',
-          data: {'items': items.map((item) => item.toJson()).toList()},
-        )).data!,
-      );
-
-  @override
-  Future<CheckoutIntent> createIntent() async => CheckoutIntent.fromJson(
-    (await _client.post<Map<String, dynamic>>('/api/v1/checkout/intents'))
-        .data!,
+  Future<CheckoutIntent> createIntent() => _send(
+    () => _client.post('/api/v1/checkout/intents'),
+    CheckoutIntent.fromJson,
   );
 
   @override
@@ -63,8 +67,8 @@ class DioCheckoutRepository implements CheckoutRepository {
     required String pickupSlotId,
     required String expectedTotal,
     required String idempotencyKey,
-  }) async => CustomerOrder.fromJson(
-    (await _client.post<Map<String, dynamic>>(
+  }) => _send(
+    () => _client.post(
       '/api/v1/checkout',
       options: Options(headers: {'Idempotency-Key': idempotencyKey}),
       data: {
@@ -72,27 +76,80 @@ class DioCheckoutRepository implements CheckoutRepository {
         'pickupSlotId': pickupSlotId,
         'expectedTotal': expectedTotal,
       },
-    )).data!,
+    ),
+    CustomerOrder.fromJson,
   );
 
   @override
-  Future<OrderPage> orders({int page = 0, int size = 20}) async =>
-      OrderPage.fromJson(
-        (await _client.get<Map<String, dynamic>>(
-          '/api/v1/orders',
-          queryParameters: {'page': page, 'size': size},
-        )).data!,
+  Future<OrderPage> orders({int page = 0, int size = 20}) => _send(
+    () => _client.get(
+      '/api/v1/orders',
+      queryParameters: {'page': page, 'size': size},
+    ),
+    OrderPage.fromJson,
+  );
+
+  @override
+  Future<CustomerOrder> order(String orderId) => _send(
+    () => _client.get('/api/v1/orders/$orderId'),
+    CustomerOrder.fromJson,
+  );
+
+  @override
+  Future<CustomerOrder> cancel(String orderId) => _send(
+    () => _client.post('/api/v1/orders/$orderId/cancel'),
+    CustomerOrder.fromJson,
+  );
+
+  @override
+  Future<List<PickupSlot>> pickupSlots(String storeId) => _send(
+    () => _client.get(
+      '/api/v1/stores/$storeId/pickup-slots',
+      queryParameters: {'page': 0, 'size': 100},
+    ),
+    (json) => _list(json, 'items', PickupSlot.fromJson),
+  );
+
+  static Future<T> _send<T>(
+    Future<Response<Map<String, dynamic>>> Function() request,
+    T Function(Map<String, dynamic>) parse,
+  ) async {
+    try {
+      return parse((await request()).data!);
+    } on DioException catch (failure) {
+      final response = failure.response;
+      if (response == null) {
+        throw const CheckoutFailure(CheckoutFailure.network);
+      }
+      final Object? body = response.data;
+      throw CheckoutFailure(
+        body is Map && body['code'] is String
+            ? body['code'] as String
+            : 'HTTP_${response.statusCode}',
       );
+    }
+  }
+}
 
-  @override
-  Future<CustomerOrder> order(String orderId) async => CustomerOrder.fromJson(
-    (await _client.get<Map<String, dynamic>>('/api/v1/orders/$orderId')).data!,
-  );
-
-  @override
-  Future<CustomerOrder> cancel(String orderId) async => CustomerOrder.fromJson(
-    (await _client.post<Map<String, dynamic>>('/api/v1/orders/$orderId/cancel'))
-        .data!,
+class PickupSlot {
+  const PickupSlot({
+    required this.id,
+    required this.storeId,
+    required this.startsAt,
+    required this.endsAt,
+    required this.remaining,
+  });
+  final String id;
+  final String storeId;
+  final DateTime startsAt;
+  final DateTime endsAt;
+  final int remaining;
+  factory PickupSlot.fromJson(Map<String, dynamic> json) => PickupSlot(
+    id: _string(json, 'id'),
+    storeId: _string(json, 'storeId'),
+    startsAt: DateTime.parse(_string(json, 'startsAt')),
+    endsAt: DateTime.parse(_string(json, 'endsAt')),
+    remaining: _integer(json, 'remaining'),
   );
 }
 
@@ -121,6 +178,7 @@ class CartSnapshot {
   final String total;
   final String currency;
   final String revision;
+  int get packages => items.fold(0, (sum, item) => sum + item.packages);
   factory CartSnapshot.fromJson(Map<String, dynamic> json) => CartSnapshot(
     items: _list(json, 'items', CartItem.fromJson),
     total: _string(json, 'total'),

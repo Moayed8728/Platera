@@ -98,8 +98,10 @@ class AdminReviewIntegrationTest extends PostgresIntegrationTest {
     void moderationRejectsUnknownListingsBlankReasonsAndNonAdmins() throws Exception {
         moderate(UUID.randomUUID(), "HIDDEN", "Not real").andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.code").value("LISTING_NOT_FOUND"));
-        moderate(UUID.randomUUID(), "HIDDEN", "  ").andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.code").value("VALIDATION_FAILED"));
+        for (var reason : new String[] {"  ", "a\\u0000b", "a\\ud800b"}) {
+            moderate(UUID.randomUUID(), "HIDDEN", reason).andExpect(status().isBadRequest())
+                    .andExpect(jsonPath("$.code").value("VALIDATION_FAILED"));
+        }
 
         var customer = signInToken("customer@example.invalid", DEMO_PASSWORD);
         mvc.perform(get("/api/v1/admin/listings").header(HttpHeaders.AUTHORIZATION, bearer(customer)))

@@ -73,7 +73,7 @@ Decisions and limits are in [ADR 0004](../decisions/0004-administration-security
 | Operation | Behaviour |
 |---|---|
 | `POST /api/v1/auth/login` (changed) | After 5 wrong passwords for one email within 15 minutes, that email gets `429 TOO_MANY_ATTEMPTS` with `Retry-After` for 15 minutes, even with the right password. Unknown emails behave the same. A correct password clears the count |
-| `POST /api/v1/users/me/password` | Signed-in users. Body `{"currentPassword":"...","newPassword":"..."}`. `204`; `400 CURRENT_PASSWORD_INCORRECT`, `PASSWORD_UNCHANGED`, `PASSWORD_TOO_LONG` or `VALIDATION_FAILED`; `429 TOO_MANY_ATTEMPTS` after 5 wrong current passwords. Role, status and approval cannot be changed. Other tokens stay valid until they expire |
+| `POST /api/v1/users/me/password` | Signed-in users. Body `{"currentPassword":"...","newPassword":"..."}`. `204`; `400 CURRENT_PASSWORD_INCORRECT`, `PASSWORD_UNCHANGED`, `PASSWORD_TOO_LONG` or `VALIDATION_FAILED`; `429 TOO_MANY_ATTEMPTS` after 5 wrong current passwords. Role, status and approval cannot be changed. Success revokes every token of the account, including the caller's |
 | `GET /api/v1/admin/users?role=&status=&q=&page=0&size=20` | Admin only. `UserPage` of `{id, email, role, status, merchantApproval?, createdAt}`, newest first. `q` matches part of the email, case-insensitively (at most 254 characters; `%` and `_` are literal) |
 | `GET /api/v1/admin/users/{userId}` | Admin only. Adds `hasPassword`, `merchantDecisionReason` and `merchantDecidedAt`. `404 USER_NOT_FOUND`. Never returns password hashes or tokens |
 
@@ -85,7 +85,7 @@ In Flutter, the admin workspace has an **Accounts** tab (email search, role filt
 
 **Lists.** Stores, Listings, Accounts and Activity load 50 rows at a time with **Load more**. Before this, the app showed the first 100 rows and gave no sign that there were more. Rows are keyed by id, so a row that moves to a later page is not shown twice.
 
-**Accounts.** Search uses the shared `SearchFilterField`. **Disabled only** uses the existing `status` filter. Tapping an account opens read-only details from `GET /api/v1/admin/users/{userId}`.
+**Accounts.** Search uses the shared `SearchFilterField`. **Disabled only** uses the existing `status` filter. Tapping an account opens its details from `GET /api/v1/admin/users/{userId}`.
 
 **Layout.** Windows at least 840 logical pixels wide use a navigation rail; narrower ones keep the bottom bar. Filters wrap, and widget tests cover every tab at 320 pixels wide with 200% text.
 
@@ -98,14 +98,85 @@ In Flutter, the admin workspace has an **Accounts** tab (email search, role filt
 
 Both are counted live from Merchant's own rules, not estimated. `listingsVisible` only means that administrators have not hidden the listing; it includes expired and sold-out ones. Orders, customer savings and sustainability figures are not shown, because no orders exist yet.
 
+## Implemented in ADM-003 (account enable/disable, token revocation)
+
+| Operation | Behaviour |
+|---|---|
+| `PATCH /api/v1/admin/users/{userId}/status` | Admin only. Body `{"status":"ACTIVE"\|"DISABLED","reason":"..."}` (reason 1–500 characters after trimming; any other field is refused). `200` with the updated account detail; `400`; `404 USER_NOT_FOUND`; `409 SELF_CHANGE`, `STATUS_UNCHANGED` or `LAST_ADMIN` |
+
+**One transaction.** The status, the token version and the audit row (`ACCOUNT_DISABLED` or `ACCOUNT_ENABLED`, subject `ACCOUNT`) are saved together or not at all.
+
+**Administrators.** Every status change locks all administrator rows and the target in id order, then checks again that the caller is still an active administrator. If two administrators disable each other at once, one succeeds and the other gets `401`. An active administrator therefore always remains; `LAST_ADMIN` is a second safeguard that current requests cannot reach.
+
+**Token version.** V7 adds `app_user.token_version`. Tokens carry it as `token_version`, and every request compares it with the database. A password change or a disable increases it, so earlier tokens get `401` at once. Enabling an account does not revive them. Tokens issued before V7 have no version and are refused, so everyone signs in again after this is deployed. A status changed by hand in SQL does not increase the version; also set `token_version = token_version + 1` in that case.
+
+**Merchants.** Disabling a merchant also removes their stores and listings from the catalog, through the existing `MerchantCatalog` rule.
+
+**App.** The account sheet has **Disable account** or **Enable account**, which asks for a reason. It is not offered on the administrator's own account. After a password change the app signs out and asks for the new password.
+
+## Implemented in ADM-003 (profile name)
+
+| Operation | Behaviour |
+|---|---|
+| `PATCH /api/v1/users/me` | Signed-in users, own profile only. Body `{"displayName":"..."}`; `null` clears it. `200` with the profile. `400` for an empty body, a blank name, more than 80 characters after trimming, a NUL, a value that is not text, or any other field |
+
+V8 adds the nullable `app_user.display_name`. Characters are counted as Unicode code points. `Profile` has `displayName` only when one is set, so older clients keep working. If two devices save a name, the last one wins; the row is locked, so a status or password change at the same time is not lost. Email, role, status and approval cannot be edited. Administrators do not see the name in the account directory.
+
+In Flutter, `AccountScreen.open(context)` shows the email, the name field and **Change password**. The admin app bar links to it; the customer and merchant homes can use the same link without a shared route.
+
+## Implemented in ADM-003 (input and log hardening)
+
+- Reasons for merchant, listing and account decisions refuse a NUL or half of a surrogate pair with `400 VALIDATION_FAILED`. A NUL used to cause a server error, and a broken character was stored as `?` in an audit row that cannot be corrected.
+- A NUL in the account search gives `400`. A page far past the end of the merchant list gives an empty page, as the other lists do.
+- The PostgreSQL driver no longer adds row values to error messages. When two people signed up with the same email at once, Hibernate wrote that email to the log. `LogPrivacyIntegrationTest` checks that failed and successful requests log no email, password, token or name.
+
+## Administrator provisioning
+
+There is no endpoint that creates an administrator. Outside `dev`, a person does this:
+
+1. The new administrator signs up in the app as a customer, with a work email and their own password. Use a new account with no orders. They tell the project owner the email, never the password.
+2. The project owner confirms the person and the email through a second channel, then runs this in `psql` with the email filled in:
+
+   ```sql
+   BEGIN;
+   UPDATE app_user SET role = 'ADMIN', token_version = token_version + 1
+   WHERE email = 'person@example.invalid' AND role = 'CUSTOMER' AND status = 'ACTIVE' AND password_hash IS NOT NULL;
+   ```
+
+3. If the answer is `UPDATE 1`, run `COMMIT;`. For anything else run `ROLLBACK;` and check the email, which is stored in lower case.
+4. The person signs in again; their earlier session stops working.
+5. Record who was promoted, by whom, when and why in the release notes. Do not record credentials. This SQL is not in the app's audit log, so the note is the only record.
+
+**Removal.** Another administrator disables the account in the **Accounts** tab. That is audited and ends its sessions at once.
+
+**No administrator can sign in.** Promote a new account with the same steps. Never enable the `dev` profile outside development: it loads an administrator with a published password.
+
+`AccountStatusIntegrationTest.documentedProvisioningPromotesOneSignedUpCustomer` runs this statement.
+
+## Order figures: ready to build after V10
+
+The contract has `GET /api/v1/admin/statistics` with `ordersPlaced` and `ordersCollected`. There is no route, screen or sample figure yet. The query below was run against Qaid's unmerged V10 schema with a stand-in reservation writer, so it fits that schema; the counts themselves mean nothing.
+
+```sql
+SELECT count(*) AS orders_placed, count(*) FILTER (WHERE status = 'COLLECTED') AS orders_collected
+FROM marketplace_order
+```
+
+| Question | Owner | Proposal |
+|---|---|---|
+| Does `ordersPlaced` include orders cancelled later? | Moayed | Yes: every order ever placed. Add `ordersCancelled` so the numbers add up |
+| Customer savings | Moayed, Omar Qaid | Not in the contract. If added: `(original_price - unit_price) * packages`, **collected orders only** |
+| Who runs the query? | Omar Qaid | A read-only count method in Marketplace, used the way `MerchantCatalog` is, so Administration does not read order tables |
+| Food waste or CO₂ | — | Do not show. No data supports it |
+
+Build it when V10 is on `main`. `ordersCollected` stays 0 until Garrah's V11 writer can collect an order.
+
 ## Pending
 
 - Order statistics (`/api/v1/admin/statistics`) once orders exist (MKT-002, INT-001). Nothing is estimated before then.
-- Disabling and enabling accounts from the app: needs a migration so the audit log accepts account actions ([ADR 0004](../decisions/0004-administration-security-and-privacy.md) proposal 4).
-- Revoking other tokens when a password changes (ADR 0004 proposal 5).
 - Linking an approved merchant to the stores they own (the merchant endpoints must still check store ownership).
-- Change password links from customer and merchant homes (Qaid and Garrah screens).
-- Administrator provisioning outside `dev` follows the manual process in ADR 0004 decision 6; there is no endpoint.
+- **Your account** links (name and password) from customer and merchant homes (Qaid and Garrah screens).
+- The project owner's acceptance of the [provisioning procedure](#administrator-provisioning).
 
 ## V3 delivery boundary
 

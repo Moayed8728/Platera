@@ -41,7 +41,7 @@ def test_password_and_throttle_paths_are_documented_without_writer_activation():
     assert "204" in paths["/api/v1/users/me/password"]["post"]["responses"]
     assert "/api/v1/admin/users/{userId}" in paths
     for path in ("/api/v1/admin/users/{userId}/status", "/api/v1/users/me"):
-        assert paths[path]["patch"]["x-implementation-status"] == "accepted-contract-pending-provider"
+        assert "x-implementation-status" not in paths[path]["patch"]
 
 
 def test_profile_and_status_mutations_reject_privileged_and_blank_fields():

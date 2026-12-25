@@ -55,8 +55,8 @@ class MerchantApprovalIntegrationTest extends PostgresIntegrationTest {
                     .andExpect(status().isForbidden())
                     .andExpect(jsonPath("$.code").value("FORBIDDEN"));
         }
-        // No merchant endpoint exists yet (MER-002), so passing the gate ends in 404 rather than 403.
-        mvc.perform(get(path).header("Authorization", bearer(approved))).andExpect(status().isNotFound());
+        // MER-002 serves the owner's listings here; the approved demo merchant owns this store.
+        mvc.perform(get(path).header("Authorization", bearer(approved))).andExpect(status().isOk());
     }
 
     @Test
@@ -155,6 +155,11 @@ class MerchantApprovalIntegrationTest extends PostgresIntegrationTest {
                 .andExpect(status().isBadRequest());
         decide(admin, merchantId, "{\"status\":\"APPROVED\",\"reason\":\"" + "x".repeat(501) + "\"}")
                 .andExpect(status().isBadRequest());
+        for (var unstorable : List.of("a\\u0000b", "a\\ud800b")) {
+            decide(admin, merchantId, "{\"status\":\"APPROVED\",\"reason\":\"" + unstorable + "\"}")
+                    .andExpect(status().isBadRequest())
+                    .andExpect(jsonPath("$.fields[0]").value("reason"));
+        }
         mvc.perform(get("/api/v1/admin/merchants").param("size", "500").header("Authorization", bearer(admin)))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.code").value("VALIDATION_FAILED"));
@@ -162,6 +167,16 @@ class MerchantApprovalIntegrationTest extends PostgresIntegrationTest {
                 .andExpect(status().isBadRequest());
         assertThat(jdbc.queryForObject("SELECT merchant_approval FROM app_user WHERE id = ?", String.class,
                 merchantId)).isEqualTo("PENDING");
+    }
+
+    @Test
+    void aPageFarPastTheEndIsEmpty() throws Exception {
+        registerAndReturnId("far.page@example.invalid");
+        mvc.perform(get("/api/v1/admin/merchants").param("page", "2147483647").param("size", "100")
+                        .header("Authorization", bearer(signInToken(ADMIN, DEMO_PASSWORD))))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.items").isEmpty())
+                .andExpect(jsonPath("$.total").value(org.hamcrest.Matchers.greaterThanOrEqualTo(1)));
     }
 
     @Test

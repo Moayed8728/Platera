@@ -3,13 +3,15 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/session/session.dart';
 import '../../../core/theme/app_theme.dart';
 import '../data/auth_api.dart';
 import 'auth_widgets.dart';
 
 /// Lets the signed-in user change their own password. Opened with
 /// [ChangePasswordScreen.open] so it needs no shared route; any role's home
-/// can link to it. Role, status and approval are never editable here.
+/// can link to it. Java revokes every session on success, so the user signs in
+/// again. Role, status and approval are never editable here.
 class ChangePasswordScreen extends ConsumerStatefulWidget {
   const ChangePasswordScreen({super.key});
 
@@ -67,9 +69,14 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
     try {
       await ref.read(authApiProvider).changePassword(_current.text, _next.text);
       if (!mounted) return;
-      ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('Password changed')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Password changed. Sign in with your new password.'),
+        ),
+      );
+      final session = ref.read(sessionProvider.notifier);
       Navigator.of(context).pop();
+      await session.signOut();
     } on AuthFailure catch (failure) {
       if (!mounted) return;
       setState(() {
@@ -140,6 +147,8 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
                             ? null
                             : 'Passwords do not match.',
                       ),
+                      const SizedBox(height: AppSpacing.medium),
+                      const Text('You will be signed out on all your devices.'),
                       const SizedBox(height: AppSpacing.large),
                       BusyButton(
                         label: 'Change password',

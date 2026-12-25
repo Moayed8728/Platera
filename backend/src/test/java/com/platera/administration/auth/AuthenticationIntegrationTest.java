@@ -25,7 +25,7 @@ class AuthenticationIntegrationTest extends PostgresIntegrationTest {
         var versions = jdbc.queryForList(
                 "SELECT coalesce(version, 'R') FROM flyway_schema_history WHERE success ORDER BY installed_rank",
                 String.class);
-        assertThat(versions).containsExactly("1", "2", "3", "4", "5", "6", "R", "R", "R", "R");
+        assertThat(versions).containsExactly("1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "R", "R", "R", "R");
         assertThat(jdbc.queryForObject(
                 "SELECT status || ' ' || merchant_approval FROM app_user WHERE email = 'merchant@example.invalid'",
                 String.class))
@@ -200,8 +200,10 @@ class AuthenticationIntegrationTest extends PostgresIntegrationTest {
         register("explorer@example.invalid", PASSWORD).andExpect(status().isCreated());
         var token = signInToken("explorer@example.invalid", PASSWORD);
 
-        mvc.perform(get("/api/v1/orders").header("Authorization", "Bearer " + token))
-                .andExpect(status().isForbidden());
+        for (var request : java.util.List.of(get("/api/v1/not-a-route"), post("/api/v1/users/me"),
+                get("/api/v1/users"), get("/actuator/env"))) {
+            mvc.perform(request.header("Authorization", "Bearer " + token)).andExpect(status().isForbidden());
+        }
     }
 
     @Test

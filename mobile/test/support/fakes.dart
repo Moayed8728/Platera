@@ -64,6 +64,24 @@ class FakeAuthApi implements AuthApi {
     passwordChanges.add(next);
   }
 
+  /// Names sent to [updateDisplayName].
+  final savedNames = <String?>[];
+  AuthFailure? failNextName;
+
+  @override
+  Future<AccountProfile> updateDisplayName(String? displayName) async {
+    final failure = failNextName;
+    failNextName = null;
+    if (failure != null) throw failure;
+    savedNames.add(displayName);
+    return AccountProfile(
+      id: '00000000-0000-4000-8000-000000000009',
+      email: 'admin@example.com',
+      role: UserRole.admin,
+      displayName: displayName,
+    );
+  }
+
   AccountProfile profile(String email) => AccountProfile(
     id: '00000000-0000-4000-8000-000000000001',
     email: email,

@@ -5,12 +5,13 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-/** {@code registerCustomer}, {@code registerMerchant}, {@code login} and {@code getProfile}. */
+/** {@code registerCustomer}, {@code registerMerchant}, {@code login} and the caller's own profile. */
 @RestController
 @RequestMapping("/api/v1")
 public class AuthController {
@@ -40,6 +41,12 @@ public class AuthController {
     @GetMapping("/users/me")
     AuthDtos.Profile profile(@AuthenticationPrincipal AuthenticatedUser user) {
         return auth.profile(user);
+    }
+
+    @PatchMapping("/users/me")
+    AuthDtos.Profile updateProfile(
+            @AuthenticationPrincipal AuthenticatedUser user, @RequestBody AuthDtos.ProfileChange change) {
+        return auth.updateProfile(user, change);
     }
 
     @PostMapping("/users/me/password")

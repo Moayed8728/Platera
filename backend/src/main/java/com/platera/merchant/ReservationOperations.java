@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
-/** Candidate checkout port for the Marketplace transaction. No production writer is registered in Phase 2. */
+/** Checkout port for the Marketplace transaction; the production writer is {@code merchant.reservation.JdbcReservationOperations}. */
 public interface ReservationOperations {
     Result reserve(Reservation request);
 

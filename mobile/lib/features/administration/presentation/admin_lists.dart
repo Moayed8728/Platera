@@ -12,6 +12,11 @@ String adminMessage(Object? error) => switch (error) {
     'Another administrator already decided this store.',
   AdminFailure(code: 'MODERATION_UNCHANGED') =>
     'This listing was already changed by someone else.',
+  AdminFailure(code: 'STATUS_UNCHANGED') =>
+    'This account was already changed by someone else.',
+  AdminFailure(code: 'SELF_CHANGE') => 'You can\'t disable your own account.',
+  AdminFailure(code: 'LAST_ADMIN') =>
+    'At least one administrator must stay active.',
   AdminFailure(
     code: 'MERCHANT_NOT_FOUND' || 'LISTING_NOT_FOUND' || 'USER_NOT_FOUND',
   ) =>

@@ -117,7 +117,8 @@ class AuditEntry {
 
   final String id;
 
-  /// MERCHANT_APPROVED, MERCHANT_REJECTED, LISTING_HIDDEN or LISTING_SHOWN.
+  /// MERCHANT_APPROVED, MERCHANT_REJECTED, LISTING_HIDDEN, LISTING_SHOWN,
+  /// ACCOUNT_DISABLED or ACCOUNT_ENABLED.
   final String action;
   final String subjectId;
   final String actorEmail;
@@ -233,6 +234,13 @@ abstract interface class AdminApi {
     int page = 0,
   });
   Future<AdminUserDetail> user(String id);
+
+  /// Disabling also signs the account out everywhere.
+  Future<AdminUserDetail> setUserActive(
+    String id, {
+    required bool active,
+    required String reason,
+  });
 }
 
 class DioAdminApi implements AdminApi {
@@ -342,6 +350,20 @@ class DioAdminApi implements AdminApi {
   @override
   Future<AdminUserDetail> user(String id) async => AdminUserDetail.fromJson(
     await _map(() => _client.get<Object?>('/api/v1/admin/users/$id')),
+  );
+
+  @override
+  Future<AdminUserDetail> setUserActive(
+    String id, {
+    required bool active,
+    required String reason,
+  }) async => AdminUserDetail.fromJson(
+    await _map(
+      () => _client.patch<Object?>(
+        '/api/v1/admin/users/$id/status',
+        data: {'status': active ? 'ACTIVE' : 'DISABLED', 'reason': reason},
+      ),
+    ),
   );
 
   static Future<Map<String, Object?>> _map(

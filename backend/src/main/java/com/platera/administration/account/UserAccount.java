@@ -47,6 +47,9 @@ public class UserAccount {
     @Column(name = "merchant_decided_by")
     private UUID merchantDecidedBy;
 
+    @Column(name = "token_version", nullable = false)
+    private long tokenVersion;
+
     protected UserAccount() {}
 
     private UserAccount(UUID id, String email, Role role, String passwordHash, Instant createdAt) {
@@ -87,12 +90,13 @@ public class UserAccount {
         this.merchantDecidedAt = Objects.requireNonNull(now);
     }
 
-    /** Replaces the password hash. The caller has already verified the current password. */
+    /** Replaces the password hash and revokes every earlier token. The caller has verified the current password. */
     public void changePasswordHash(String newPasswordHash) {
         if (passwordHash == null) {
             throw new IllegalStateException("Accounts without a password cannot change it");
         }
         this.passwordHash = Objects.requireNonNull(newPasswordHash);
+        this.tokenVersion++;
     }
 
     /** Approval state for merchants; {@code null} for customers and administrators. */
@@ -133,6 +137,11 @@ public class UserAccount {
 
     public AccountStatus getStatus() {
         return status;
+    }
+
+    /** Only tokens issued with this version are accepted. It never decreases. */
+    public long getTokenVersion() {
+        return tokenVersion;
     }
 
     public Instant getCreatedAt() {

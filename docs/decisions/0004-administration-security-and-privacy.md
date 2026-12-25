@@ -20,13 +20,15 @@ Status: proposed by Omar Elnamla under ADM-003 ([#39](https://github.com/Moayed8
 
 `POST /api/v1/users/me/password` takes `currentPassword` and `newPassword`. It applies the same 10-character minimum and 72-byte maximum as registration, and rejects a new password equal to the current one. A wrong current password returns `400 CURRENT_PASSWORD_INCORRECT` (not 401, so the Flutter client does not sign the user out). Wrong current passwords are throttled per account, which limits guessing with a stolen access token. The body has no role, status or approval field; any extra JSON properties are ignored.
 
-**Known gap.** Other access tokens for the account stay valid until they expire, at most 15 minutes. Revoking them immediately needs a `credentials_changed_at` (or token-version) column checked by the JWT converter; see proposal 5.
+A successful change revokes every access token of the account; see decision 5.
 
 ## 3. Admin account directory (implemented, read-only)
 
 `GET /api/v1/admin/users` (filters: `role`, `status`, `q` for part of the email; page size up to 100) and `GET /api/v1/admin/users/{userId}`. Responses carry id, email, role, status, merchant approval, creation time, the last merchant decision and `hasPassword`. They never carry password hashes or tokens. Email is shown because administrators already see it for merchant approval and need it to identify an account. `%` and `_` in `q` are matched literally.
 
-## 4. Proposal: audited account enable/disable (needs a migration)
+## 4. Audited account enable/disable (implemented with V7)
+
+**Implemented** on 25 December 2026 under the accepted CORE-005 decisions D01 and D03. All administrator rows are locked, not only the target, because a target-only lock would let two administrators disable each other. Behaviour is in the [administration module](../modules/administration.md#implemented-in-adm-003-account-enabledisable-token-revocation). The original proposal follows.
 
 The handbook asks for activating and deactivating accounts. The `app_user.status` column already allows `DISABLED`, and disabling takes effect on existing tokens because the account is reloaded on every request. It is **not implemented**, because every administrator change must write an audit row in the same transaction. The V6 `admin_audit_event` CHECK constraints only allow `MERCHANT_*` and `LISTING_*` actions, with `subject_type` `MERCHANT` or `LISTING`.
 
@@ -36,7 +38,9 @@ Proposed migration, to be allocated by Moayed:
 - `PATCH /api/v1/admin/users/{userId}/status` with body `{"status":"ACTIVE"|"DISABLED","reason":"..."}` (reason 1–500 characters). It locks the row, returns `409 STATUS_UNCHANGED` when nothing changes, and refuses `409 SELF_CHANGE` for the caller's own account and `409 LAST_ADMIN` when it would leave no active administrator.
 - The Flutter Accounts tab gains Disable/Enable actions that ask for a reason, as the Stores and Listings tabs do.
 
-## 5. Proposal: revoke tokens on password change (needs a migration)
+## 5. Revoke tokens on password change and disable (implemented with V7)
+
+**Implemented** on 25 December 2026 under CORE-005 decision D02, with an increasing `token_version` instead of the timestamp proposed below. A version has no clock-skew window and never revives an old token. The original proposal follows.
 
 Add `app_user.credentials_changed_at timestamptz`. Set it when the password changes or an administrator disables the account. `AccountJwtAuthenticationConverter` rejects tokens whose `iat` is earlier than this value, allowing the existing 30-second clock skew. Optional; without it the gap in decision 2 remains.
 

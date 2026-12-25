@@ -7,7 +7,8 @@ import 'marketplace_models.dart';
 
 enum ListingSort {
   priceAscending('PRICE_ASC'),
-  expiryAscending('EXPIRY_ASC');
+  expiryAscending('EXPIRY_ASC'),
+  savingsDescending('SAVINGS_DESC');
 
   const ListingSort(this.apiValue);
 
@@ -101,8 +102,10 @@ class DioMarketplaceRepository implements MarketplaceRepository {
   Future<CatalogPage<MarketplaceListing>> discover(
     String query,
     String? category,
-    int page,
-  ) async {
+    int page, {
+    String? maxPrice,
+    ListingSort? sort,
+  }) async {
     final response = await _client.get<Map<String, dynamic>>(
       '/api/v1/listings',
       queryParameters: {
@@ -110,19 +113,31 @@ class DioMarketplaceRepository implements MarketplaceRepository {
         'size': 8,
         if (query.isNotEmpty) 'q': query,
         'category': ?category,
+        'maxPrice': ?maxPrice,
+        'sort': ?sort?.apiValue,
       },
     );
     return CatalogPage.fromJson(response.data!, MarketplaceListing.fromJson);
   }
 
   @override
-  Future<CatalogPage<MarketplaceStore>> stores({
+  Future<CatalogPage<MarketplaceStore>> stores({int page = 0, int size = 20}) =>
+      searchStores(page: page, size: size);
+
+  Future<CatalogPage<MarketplaceStore>> searchStores({
     int page = 0,
     int size = 20,
+    String? query,
+    String? category,
   }) async {
     final response = await _client.get<Map<String, dynamic>>(
       '/api/v1/stores',
-      queryParameters: {'page': page, 'size': size},
+      queryParameters: {
+        'page': page,
+        'size': size,
+        'q': ?query,
+        'category': ?category,
+      },
     );
     return CatalogPage.fromJson(response.data!, MarketplaceStore.fromJson);
   }
@@ -286,12 +301,15 @@ class SyntheticMarketplaceRepository implements MarketplaceRepository {
           .where((item) => moneyCents(item.discountedPrice) <= limit)
           .toList();
     }
+    int savings(MarketplaceListing item) =>
+        moneyCents(item.originalPrice) - moneyCents(item.discountedPrice);
     results.sort((a, b) {
       final comparison = switch (sort) {
         ListingSort.priceAscending => moneyCents(
           a.discountedPrice,
         ).compareTo(moneyCents(b.discountedPrice)),
         ListingSort.expiryAscending => a.expiresAt.compareTo(b.expiresAt),
+        ListingSort.savingsDescending => savings(b).compareTo(savings(a)),
         null => a.name.toLowerCase().compareTo(b.name.toLowerCase()),
       };
       return comparison != 0 ? comparison : a.id.compareTo(b.id);

@@ -10,16 +10,21 @@ import java.util.UUID;
 public interface CatalogReadPort {
     Page<Store> findStores(int page, int size);
 
+    default Page<Store> findStores(int page, int size, String query, String category) {
+        return findStores(page, size);
+    }
+
     Optional<Page<Listing>> findListings(
             UUID storeId, int page, int size, String query, BigDecimal maxPrice, Sort sort);
 
     Optional<Listing> findListing(UUID listingId);
 
-    default Page<Listing> discover(int page, int size, String query, String category) {
+    default Page<Listing> discover(
+            int page, int size, String query, String category, BigDecimal maxPrice, Sort sort) {
         return new Page<>(List.of(), page, size, 0);
     }
 
-    enum Sort { PRICE_ASC, EXPIRY_ASC }
+    enum Sort { PRICE_ASC, EXPIRY_ASC, SAVINGS_DESC }
 
     record Page<T>(List<T> items, int page, int size, long total) {
         public Page {

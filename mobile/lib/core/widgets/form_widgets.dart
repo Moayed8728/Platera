@@ -12,6 +12,7 @@ class SearchFilterField extends StatelessWidget {
     this.busy = false,
     this.errorText,
     this.hintText = 'Search stores or products',
+    this.maxLength,
     super.key,
   }) : assert(filterCount >= 0);
 
@@ -23,6 +24,7 @@ class SearchFilterField extends StatelessWidget {
   final bool busy;
   final String? errorText;
   final String hintText;
+  final int? maxLength;
 
   @override
   Widget build(BuildContext context) {
@@ -37,6 +39,7 @@ class SearchFilterField extends StatelessWidget {
             valueListenable: controller,
             builder: (context, value, _) => TextField(
               controller: controller,
+              maxLength: maxLength,
               enabled: !busy,
               textInputAction: TextInputAction.search,
               onChanged: onChanged,
@@ -45,6 +48,7 @@ class SearchFilterField extends StatelessWidget {
                 hintText: hintText,
                 labelText: 'Search',
                 errorText: errorText,
+                counterText: maxLength == null ? null : '',
                 prefixIcon: const Icon(Icons.search),
                 suffixIcon: value.text.isEmpty
                     ? null

@@ -9,7 +9,9 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Collectors;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
@@ -28,7 +30,19 @@ public class MerchantMarketplaceAdapter implements CatalogReadPort, PickupReadPo
 
     @Override
     public Page<Store> findStores(int page, int size) {
+        return findStores(page, size, null, null);
+    }
+
+    @Override
+    public Page<Store> findStores(int page, int size, String query, String category) {
+        String search = normalizeSearch(query);
+        Set<UUID> matchingStores = category == null ? Set.of() : merchant.availableOffers(clock.instant()).stream()
+                .filter(offer -> category.equalsIgnoreCase(offer.category()))
+                .map(MerchantCatalog.Offer::storeId)
+                .collect(Collectors.toSet());
         var stores = merchant.activeStores().stream()
+                .filter(store -> store.name().toLowerCase(Locale.ROOT).contains(search))
+                .filter(store -> category == null || matchingStores.contains(store.id()))
                 .map(store -> new Store(store.id(), store.name(), store.city(), store.description(), store.pickupInstructions()))
                 .sorted(Comparator.comparing(Store::name).thenComparing(store -> store.id().toString())).toList();
         return page(stores, page, size);
@@ -38,7 +52,7 @@ public class MerchantMarketplaceAdapter implements CatalogReadPort, PickupReadPo
     public Optional<Page<Listing>> findListings(UUID storeId, int page, int size,
             String query, BigDecimal maxPrice, Sort sort) {
         if (!visibleStore(storeId)) return Optional.empty();
-        String search = query == null ? "" : query.strip().toLowerCase(Locale.ROOT);
+        String search = normalizeSearch(query);
         Comparator<Listing> order = sort == Sort.PRICE_ASC ? Comparator.comparing(Listing::discountedPrice)
                 : sort == Sort.EXPIRY_ASC ? Comparator.comparing(Listing::expiresAt)
                 : Comparator.comparing(item -> item.name().toLowerCase(Locale.ROOT));
@@ -68,15 +82,27 @@ public class MerchantMarketplaceAdapter implements CatalogReadPort, PickupReadPo
     }
 
     @Override
-    public Page<Listing> discover(int page, int size, String query, String category) {
-        String search = query == null ? "" : query.strip().toLowerCase(Locale.ROOT);
+    public Page<Listing> discover(
+            int page, int size, String query, String category, BigDecimal maxPrice, Sort sort) {
+        String search = normalizeSearch(query);
+        Comparator<Listing> order = switch (sort == null ? Sort.EXPIRY_ASC : sort) {
+            case EXPIRY_ASC -> Comparator.comparing(Listing::expiresAt);
+            case PRICE_ASC -> Comparator.comparing(Listing::discountedPrice);
+            case SAVINGS_DESC -> Comparator.comparing(
+                    (Listing item) -> item.originalPrice().subtract(item.discountedPrice())).reversed();
+        };
         var offers = merchant.availableOffers(clock.instant()).stream()
                 .map(MerchantMarketplaceAdapter::listing)
                 .filter(item -> item.name().toLowerCase(Locale.ROOT).contains(search))
                 .filter(item -> category == null || category.equalsIgnoreCase(item.category()))
-                .sorted(Comparator.comparing(Listing::expiresAt).thenComparing(Listing::id))
+                .filter(item -> maxPrice == null || item.discountedPrice().compareTo(maxPrice) <= 0)
+                .sorted(order.thenComparing(Listing::id))
                 .toList();
         return page(offers, page, size);
+    }
+
+    private static String normalizeSearch(String query) {
+        return query == null ? "" : query.strip().toLowerCase(Locale.ROOT);
     }
 
     private boolean visibleStore(UUID id) {

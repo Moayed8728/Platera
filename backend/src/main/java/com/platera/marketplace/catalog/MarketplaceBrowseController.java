@@ -35,8 +35,11 @@ public class MarketplaceBrowseController {
     @GetMapping("/stores")
     public PageResponse<StoreResponse> stores(
             @RequestParam(defaultValue = "0") @Min(0) int page,
-            @RequestParam(defaultValue = "20") @Min(1) @Max(100) int size) {
-        var result = catalog.findStores(page, size);
+            @RequestParam(defaultValue = "20") @Min(1) @Max(100) int size,
+            @RequestParam(required = false) @Size(max = 100) String q,
+            @RequestParam(required = false) @Size(max = 80) String category) {
+        var result = q == null && category == null ? catalog.findStores(page, size)
+                : catalog.findStores(page, size, q, category);
         return new PageResponse<>(result.items().stream().map(StoreResponse::from).toList(),
                 result.page(), result.size(), result.total());
     }
@@ -67,8 +70,16 @@ public class MarketplaceBrowseController {
             @RequestParam(defaultValue = "0") @Min(0) int page,
             @RequestParam(defaultValue = "20") @Min(1) @Max(100) int size,
             @RequestParam(required = false) @Size(max = 100) String q,
-            @RequestParam(required = false) @Size(max = 80) String category) {
-        var result = catalog.discover(page, size, q, category);
+            @RequestParam(required = false) @Size(max = 80) String category,
+            @RequestParam(required = false)
+                    @Pattern(regexp = "^(0|[1-9][0-9]{0,9})\\.[0-9]{2}$")
+                    String maxPrice,
+            @RequestParam(required = false)
+                    @Pattern(regexp = "^(PRICE_ASC|EXPIRY_ASC|SAVINGS_DESC)$")
+                    String sort) {
+        var result = catalog.discover(page, size, q, category,
+                maxPrice == null ? null : new BigDecimal(maxPrice),
+                sort == null ? null : CatalogReadPort.Sort.valueOf(sort));
         return new PageResponse<>(result.items().stream().map(ListingResponse::from).toList(),
                 result.page(), result.size(), result.total());
     }

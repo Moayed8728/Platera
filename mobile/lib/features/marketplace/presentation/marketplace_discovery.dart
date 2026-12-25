@@ -8,18 +8,56 @@ import '../../../core/widgets/shared_widgets.dart';
 import '../data/marketplace_models.dart';
 import '../data/marketplace_repository.dart';
 import 'cart_widgets.dart';
+import 'listing_filters.dart';
 import 'marketplace_imagery.dart';
 
-typedef DiscoveryQuery = ({String search, String? category, int page});
+typedef _StoreQuery = ({String search, String? category, int page});
 
 final _offers = FutureProvider.autoDispose
-    .family<CatalogPage<MarketplaceListing>, DiscoveryQuery>((ref, query) {
+    .family<
+      CatalogPage<MarketplaceListing>,
+      ({_StoreQuery catalog, String maxPrice, ListingSort? sort})
+    >((ref, query) {
       final repository = ref.watch(marketplaceRepositoryProvider);
       return repository is DioMarketplaceRepository
-          ? repository.discover(query.search, query.category, query.page)
+          ? repository.discover(
+              query.catalog.search,
+              query.catalog.category,
+              query.catalog.page,
+              maxPrice: query.maxPrice.isEmpty ? null : query.maxPrice,
+              sort: query.sort,
+            )
           : Future.value(
               const CatalogPage(items: [], page: 0, size: 8, total: 0),
             );
+    });
+
+final _stores = FutureProvider.autoDispose
+    .family<CatalogPage<MarketplaceStore>, _StoreQuery>((ref, query) async {
+      if (query.search.isEmpty && query.category == null) {
+        return ref.watch(storePageProvider(query.page).future);
+      }
+      final repository = ref.watch(marketplaceRepositoryProvider);
+      if (repository is DioMarketplaceRepository) {
+        return repository.searchStores(
+          page: query.page,
+          query: query.search.isEmpty ? null : query.search,
+          category: query.category,
+        );
+      }
+      final page = await ref.watch(storePageProvider(query.page).future);
+      final matches = page.items.where(
+        (store) =>
+            store.name.toLowerCase().contains(query.search.toLowerCase()) &&
+            (query.category == null ||
+                storeCategory(store.description) == query.category),
+      );
+      return CatalogPage(
+        items: matches.toList(),
+        page: page.page,
+        total: page.total,
+        size: page.size,
+      );
     });
 
 class MarketplaceDiscovery extends ConsumerStatefulWidget {
@@ -36,6 +74,8 @@ class _MarketplaceDiscoveryState extends ConsumerState<MarketplaceDiscovery> {
   final _search = TextEditingController();
   Timer? _debounce;
   String _query = '';
+  String _maxPrice = '';
+  ListingSort? _sort;
   late String? _category = widget.initialCategory;
   int _storePage = 0;
   int _offerPage = 0;
@@ -54,39 +94,67 @@ class _MarketplaceDiscoveryState extends ConsumerState<MarketplaceDiscovery> {
         setState(() {
           _query = value.trim();
           _offerPage = 0;
+          _storePage = 0;
         });
       }
+    });
+  }
+
+  Future<void> _showFilters() async {
+    final filters = await showModalBottomSheet<ListingFilters>(
+      context: context,
+      isScrollControlled: true,
+      builder: (context) => ListingFiltersSheet(
+        initialMaximumPrice: _maxPrice,
+        initialSort: _sort,
+        discover: true,
+      ),
+    );
+    if (!mounted || filters == null) return;
+    setState(() {
+      _maxPrice = filters.maximumPrice;
+      _sort = filters.sort;
+      _offerPage = 0;
     });
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final stores = ref.watch(storePageProvider(_storePage));
-    if (stores.isLoading && !stores.hasValue) {
+    final initialStores = ref.watch(storePageProvider(0));
+    if (initialStores.isLoading && !initialStores.hasValue) {
       return const Center(child: LoadingState());
     }
-    if (stores.hasError && !stores.hasValue) {
+    if (initialStores.hasError && !initialStores.hasValue) {
       return ErrorState(
         message: 'Stores could not be loaded.',
-        retry: () => ref.invalidate(storePageProvider(_storePage)),
+        retry: () => ref.invalidate(storePageProvider(0)),
       );
     }
-    final key = (search: _query, category: _category, page: _offerPage);
+    final storeKey = (search: _query, category: _category, page: _storePage);
+    final stores = ref.watch(_stores(storeKey));
+    final key = (
+      catalog: (search: _query, category: _category, page: _offerPage),
+      maxPrice: _maxPrice,
+      sort: _sort,
+    );
     final offers = ref.watch(_offers(key));
-    final showingAll = _query.isEmpty && _category == null;
+    final filterCount = (_maxPrice.isEmpty ? 0 : 1) + (_sort == null ? 0 : 1);
+    final showingAll = _query.isEmpty && _category == null && filterCount == 0;
     final hasCategories =
-        stores.value?.items.any(
+        initialStores.value?.items.any(
           (store) => storeCategory(store.description) != null,
         ) ??
         false;
     return RefreshIndicator(
       onRefresh: () async {
+        ref.invalidate(storePageProvider(0));
         ref.invalidate(storePageProvider(_storePage));
+        ref.invalidate(_stores(storeKey));
         ref.invalidate(_offers(key));
         await Future.wait([
           ref
-              .read(storePageProvider(_storePage).future)
+              .read(_stores(storeKey).future)
               .then<void>((_) {}, onError: (_, _) {}),
           ref.read(_offers(key).future).then<void>((_) {}, onError: (_, _) {}),
         ]);
@@ -100,28 +168,12 @@ class _MarketplaceDiscoveryState extends ConsumerState<MarketplaceDiscovery> {
             style: theme.textTheme.labelLarge,
           ),
           const SizedBox(height: 12),
-          TextField(
+          SearchFilterField(
             controller: _search,
             maxLength: 100,
-            decoration: InputDecoration(
-              counterText: '',
-              hintText: 'Search products and stores',
-              prefixIcon: const Icon(Icons.search),
-              suffixIcon: _query.isEmpty
-                  ? null
-                  : IconButton(
-                      tooltip: 'Clear search',
-                      onPressed: () {
-                        _debounce?.cancel();
-                        _search.clear();
-                        setState(() {
-                          _query = '';
-                          _offerPage = 0;
-                        });
-                      },
-                      icon: const Icon(Icons.close),
-                    ),
-            ),
+            hintText: 'Products and stores',
+            filterCount: filterCount,
+            onFilterPressed: _showFilters,
             onChanged: _searchChanged,
           ),
           const SizedBox(height: 16),
@@ -146,15 +198,17 @@ class _MarketplaceDiscoveryState extends ConsumerState<MarketplaceDiscovery> {
                     onSelected: (selected) => setState(() {
                       _category = selected ? category : null;
                       _offerPage = 0;
+                      _storePage = 0;
                     }),
                   ),
               ],
             ),
             const SizedBox(height: 22),
-            Text(
-              showingAll ? 'Surplus offers' : 'Matching offers',
-              style: theme.textTheme.titleLarge,
-            ),
+            Text(switch (_sort) {
+              ListingSort.priceAscending => 'Lowest prices',
+              ListingSort.savingsDescending => 'Biggest savings',
+              _ => showingAll ? 'Offers ending soon' : 'Matching offers',
+            }, style: theme.textTheme.titleLarge),
             const SizedBox(height: 8),
             offers.when(
               loading: () => const Padding(
@@ -246,24 +300,13 @@ class _MarketplaceDiscoveryState extends ConsumerState<MarketplaceDiscovery> {
             loading: () => const Center(child: LoadingState()),
             error: (_, _) => ErrorState(
               message: 'Stores could not be loaded.',
-              retry: () => ref.invalidate(storePageProvider(_storePage)),
+              retry: () => ref.invalidate(_stores(storeKey)),
             ),
             data: (page) {
-              final matching = page.items
-                  .where(
-                    (store) =>
-                        store.name.toLowerCase().contains(
-                          _query.toLowerCase(),
-                        ) &&
-                        (_category == null ||
-                            storeCategory(store.description) == _category),
-                  )
-                  .toList();
               return Column(
                 children: [
-                  if (matching.isEmpty)
-                    const Text('No matching stores on this page.'),
-                  for (final store in matching)
+                  if (page.items.isEmpty) const Text('No matching stores.'),
+                  for (final store in page.items)
                     StoreCard(
                       name: store.name,
                       locationLabel: store.city,

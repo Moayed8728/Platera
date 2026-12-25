@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/theme/app_theme.dart';
 import 'merchant_format.dart';
 
 /// Date and time chosen as Kuala Lumpur wall-clock time; [value] is an instant.
@@ -55,4 +56,26 @@ class KlDateTimeField extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Card heading with its status, which moves below when it doesn't fit.
+class TitleAndStatus extends StatelessWidget {
+  const TitleAndStatus({required this.title, required this.status, super.key});
+
+  final String title;
+  final Widget status;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: double.infinity,
+    child: Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: AppSpacing.small,
+      children: [
+        Text(title, style: Theme.of(context).textTheme.titleMedium),
+        status,
+      ],
+    ),
+  );
 }

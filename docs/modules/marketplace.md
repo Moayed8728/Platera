@@ -12,7 +12,7 @@ The production Merchant adapter supplies CatalogReadPort and PickupReadPort, and
 
 ## MKT-003 screen pass
 
-The `feature/marketplace-MKT-003` task branch applies the shared store, offer, image-placeholder, price and search/filter components to customer store discovery, store listings and listing details. The existing browse paths, server filtering/paging, price strings, sign-out behavior and failure/retry states remain in place. Layouts switch between a compact offer list and a two/three-column offer grid. Browser evidence uses the explicitly synthetic Marketplace fixture; no food image assets or Barakah screen fidelity are claimed. Cart, checkout, pickup selection and order history remain dependent on MKT-002's reviewed contracts and persisted operations.
+The `feature/marketplace-MKT-003` task branch applies the shared store, offer, image-placeholder, price and search/filter components to customer store discovery, store listings and listing details. The existing browse paths, server filtering/paging, price strings, sign-out behavior and failure/retry states remain in place. Layouts switch between a compact offer list and a two/three-column offer grid. Browser evidence uses the explicitly synthetic Marketplace fixture; no food image assets or Barakah screen fidelity are claimed. Cart, pickup selection, checkout, order history and cancellation now use MKT-002's Java operations through the shared customer navigation; see the [handover](../handovers/MKT-003.md).
 
 ## V3 delivery boundary
 

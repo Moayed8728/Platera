@@ -61,7 +61,11 @@ String normalizeMaximumPrice(String value) {
   return '${parts[0]}.${(parts.length == 1 ? '' : parts[1]).padRight(2, '0')}';
 }
 
-int _cents(String price) => int.parse(price.replaceAll('.', ''));
+/// Contract money text ("9.50") as whole sen, and back.
+int moneyCents(String price) => int.parse(price.replaceAll('.', ''));
+
+String moneyText(int cents) =>
+    '${cents ~/ 100}.${(cents % 100).toString().padLeft(2, '0')}';
 
 typedef ListingQuery = ({
   String storeId,
@@ -260,16 +264,16 @@ class SyntheticMarketplaceRepository implements MarketplaceRepository {
           'Maximum price must use two decimal places.',
         );
       }
-      final limit = _cents(maxPrice);
+      final limit = moneyCents(maxPrice);
       results = results
-          .where((item) => _cents(item.discountedPrice) <= limit)
+          .where((item) => moneyCents(item.discountedPrice) <= limit)
           .toList();
     }
     results.sort((a, b) {
       final comparison = switch (sort) {
-        ListingSort.priceAscending => _cents(
+        ListingSort.priceAscending => moneyCents(
           a.discountedPrice,
-        ).compareTo(_cents(b.discountedPrice)),
+        ).compareTo(moneyCents(b.discountedPrice)),
         ListingSort.expiryAscending => a.expiresAt.compareTo(b.expiresAt),
         null => a.name.toLowerCase().compareTo(b.name.toLowerCase()),
       };

@@ -26,7 +26,7 @@ acceptance limits and PR/CI delivery. The Phase 2 snapshot below is historical.
 | Area | Actual integration scope |
 |---|---|
 | Administration | Login throttling, admin account directory, password changes and corresponding Flutter screens are merged. Audited account enable/disable, token revocation and order analytics remain incomplete |
-| Shared Flutter / Marketplace | UI-002 tokens, components, gallery and presentation-only customer shell are merged. Existing browse and immutable cart/order/handoff foundations remain; MKT-002 persistence/checkout and MKT-003 screen wiring are absent |
+| Shared Flutter / Marketplace | UI-002 tokens, components, gallery and customer shell are merged. MKT-002 persistence/checkout is merged; MKT-003 cart, checkout, order and navigation wiring is on `feature/marketplace-MKT-003-shopping`, pending review |
 | Merchant | Inventory/capacity arithmetic and store/product/listing validation are merged. Owned CRUD, persisted reservation/release/collection and operational screens remain absent; contract proposal is unapproved |
 | Cognitive | This branch adds bounded offline request extraction/clarification. Live Python remains health and snapshot validation. No trained ANN/DNN/CNN weights or production inference, advanced symbolic/search/fuzzy engine or live recommendation endpoint exists |
 | Database / trust | V1–V6 only. Java retains identity/catalog/commerce authority; Python has no database access; Flutter calls Java. No new integration migration or endpoint |

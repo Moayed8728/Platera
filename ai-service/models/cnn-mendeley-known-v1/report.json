@@ -1,0 +1,330 @@
+{
+  "protocol": "cog-006-custom-cnn-v1",
+  "syntheticSmokeOnly": false,
+  "testScored": false,
+  "device": "cuda",
+  "imageSize": 128,
+  "batchSize": 16,
+  "workers": 0,
+  "seed": 20261225,
+  "mixedPrecision": false,
+  "architecture": "platera-custom-cnn-v1",
+  "parameters": 40422,
+  "trainingCurve": [
+    {
+      "epoch": 1,
+      "trainLoss": 1.3351810243096904,
+      "validationLoss": 1.0426133835015177
+    },
+    {
+      "epoch": 2,
+      "trainLoss": 0.8204108638755389,
+      "validationLoss": 0.5887792216629542
+    },
+    {
+      "epoch": 3,
+      "trainLoss": 0.5508252758596612,
+      "validationLoss": 0.5071072412138226
+    },
+    {
+      "epoch": 4,
+      "trainLoss": 0.46008521358629867,
+      "validationLoss": 0.3511546744018042
+    },
+    {
+      "epoch": 5,
+      "trainLoss": 0.3686879899150771,
+      "validationLoss": 0.31353884113936864
+    },
+    {
+      "epoch": 6,
+      "trainLoss": 0.32714540401045006,
+      "validationLoss": 0.2959722766355306
+    },
+    {
+      "epoch": 7,
+      "trainLoss": 0.30933120206153336,
+      "validationLoss": 0.3240352284507591
+    },
+    {
+      "epoch": 8,
+      "trainLoss": 0.2611898398777848,
+      "validationLoss": 0.25788369010977386
+    },
+    {
+      "epoch": 9,
+      "trainLoss": 0.24808673903447595,
+      "validationLoss": 0.20256618534316537
+    },
+    {
+      "epoch": 10,
+      "trainLoss": 0.23640852183287786,
+      "validationLoss": 0.2149813267864099
+    },
+    {
+      "epoch": 11,
+      "trainLoss": 0.18980352027458433,
+      "validationLoss": 0.2034472853571427
+    },
+    {
+      "epoch": 12,
+      "trainLoss": 0.19147769931361527,
+      "validationLoss": 0.16394827205593845
+    },
+    {
+      "epoch": 13,
+      "trainLoss": 0.1851340017220501,
+      "validationLoss": 0.1847733288252053
+    },
+    {
+      "epoch": 14,
+      "trainLoss": 0.16824545728863877,
+      "validationLoss": 0.24018017727286875
+    },
+    {
+      "epoch": 15,
+      "trainLoss": 0.1541934566246254,
+      "validationLoss": 0.15420340038522953
+    },
+    {
+      "epoch": 16,
+      "trainLoss": 0.1547020826971273,
+      "validationLoss": 0.12486322727523932
+    },
+    {
+      "epoch": 17,
+      "trainLoss": 0.13640106618930367,
+      "validationLoss": 0.13425270868700093
+    },
+    {
+      "epoch": 18,
+      "trainLoss": 0.1444359354216351,
+      "validationLoss": 0.12513455873777887
+    },
+    {
+      "epoch": 19,
+      "trainLoss": 0.12563868562331626,
+      "validationLoss": 0.20390386582047
+    },
+    {
+      "epoch": 20,
+      "trainLoss": 0.10958862360765732,
+      "validationLoss": 0.20889306469750005
+    },
+    {
+      "epoch": 21,
+      "trainLoss": 0.10831270720333439,
+      "validationLoss": 0.1357103637975304
+    },
+    {
+      "epoch": 22,
+      "trainLoss": 0.10337797627109437,
+      "validationLoss": 0.12616513265969873
+    },
+    {
+      "epoch": 23,
+      "trainLoss": 0.10840878405182482,
+      "validationLoss": 0.15898349394066996
+    },
+    {
+      "epoch": 24,
+      "trainLoss": 0.1018053025795431,
+      "validationLoss": 0.12102522109987356
+    },
+    {
+      "epoch": 25,
+      "trainLoss": 0.08998336838089907,
+      "validationLoss": 0.11088940021855866
+    },
+    {
+      "epoch": 26,
+      "trainLoss": 0.07898657988711362,
+      "validationLoss": 0.11480626071678052
+    },
+    {
+      "epoch": 27,
+      "trainLoss": 0.07163881459520687,
+      "validationLoss": 0.2300657568468141
+    },
+    {
+      "epoch": 28,
+      "trainLoss": 0.08624551600082374,
+      "validationLoss": 0.19409758118607354
+    },
+    {
+      "epoch": 29,
+      "trainLoss": 0.12418046764648423,
+      "validationLoss": 0.16571399103067502
+    },
+    {
+      "epoch": 30,
+      "trainLoss": 0.07594562857248251,
+      "validationLoss": 0.08642536661795051
+    }
+  ],
+  "bestEpoch": 30,
+  "durationSeconds": 578.2032655000221,
+  "threshold": null,
+  "temperature": 1.2535803318023682,
+  "peakProcessRamBytes": 1234231296,
+  "peakGpuAllocatedBytes": 131706368,
+  "splitSha256": {
+    "train": "4aa0d0b080018df04c239a3e502168e1a277ac8d7ce9332883f56631113e054a",
+    "validation": "9a29b03ae1c29a173099185d10b1cce2a898baeddcffb8497bf07997c83cd404",
+    "test": "ebef3690071647b8b63c039e7c4d20b57c65ef4ef6579b14616015952ecd5863"
+  },
+  "metrics": {
+    "validation": {
+      "images": 1190,
+      "accuracy": 0.9798319327731092,
+      "macroF1": 0.9799808190581012,
+      "perClass": {
+        "brinjal": {
+          "precision": 0.9902439024390244,
+          "recall": 1.0,
+          "f1": 0.9950980392156863,
+          "support": 203
+        },
+        "carrot": {
+          "precision": 0.9846153846153847,
+          "recall": 0.9846153846153847,
+          "f1": 0.9846153846153847,
+          "support": 195
+        },
+        "garlic": {
+          "precision": 0.958139534883721,
+          "recall": 0.9716981132075472,
+          "f1": 0.9648711943793911,
+          "support": 212
+        },
+        "ginger": {
+          "precision": 0.9896373056994818,
+          "recall": 0.9646464646464646,
+          "f1": 0.9769820971867008,
+          "support": 198
+        },
+        "potato": {
+          "precision": 0.9637305699481865,
+          "recall": 0.96875,
+          "f1": 0.9662337662337663,
+          "support": 192
+        },
+        "tomato": {
+          "precision": 0.9947089947089947,
+          "recall": 0.9894736842105263,
+          "f1": 0.992084432717678,
+          "support": 190
+        }
+      },
+      "confusion": {
+        "brinjal": {
+          "brinjal": 203,
+          "carrot": 0,
+          "garlic": 0,
+          "ginger": 0,
+          "potato": 0,
+          "tomato": 0,
+          "unknown": 0
+        },
+        "carrot": {
+          "brinjal": 1,
+          "carrot": 192,
+          "garlic": 1,
+          "ginger": 0,
+          "potato": 0,
+          "tomato": 1,
+          "unknown": 0
+        },
+        "garlic": {
+          "brinjal": 1,
+          "carrot": 0,
+          "garlic": 206,
+          "ginger": 1,
+          "potato": 4,
+          "tomato": 0,
+          "unknown": 0
+        },
+        "ginger": {
+          "brinjal": 0,
+          "carrot": 1,
+          "garlic": 3,
+          "ginger": 191,
+          "potato": 3,
+          "tomato": 0,
+          "unknown": 0
+        },
+        "potato": {
+          "brinjal": 0,
+          "carrot": 0,
+          "garlic": 5,
+          "ginger": 1,
+          "potato": 186,
+          "tomato": 0,
+          "unknown": 0
+        },
+        "tomato": {
+          "brinjal": 0,
+          "carrot": 2,
+          "garlic": 0,
+          "ginger": 0,
+          "potato": 0,
+          "tomato": 188,
+          "unknown": 0
+        },
+        "unknown": {
+          "brinjal": 0,
+          "carrot": 0,
+          "garlic": 0,
+          "ginger": 0,
+          "potato": 0,
+          "tomato": 0,
+          "unknown": 0
+        }
+      }
+    }
+  },
+  "environment": {
+    "python": "3.12.7",
+    "torch": "2.11.0+cu128",
+    "numpy": "2.5.5",
+    "gitHead": "481b45a970abbfb470c31e4660ce66fff134c89f",
+    "workingTreeDirty": true,
+    "sourceSha256": {
+      "cnn.py": "60d890d0b0a0416822c1cffba0ee0e3740703b76bd002cd868b88b67f151c99b",
+      "train_cnn.py": "189782e7d1b2b4086d77ea121bd6a2642e59d9fcd14646d5d270447c699c35e3"
+    }
+  },
+  "datasetApproval": "Moayed confirmed Garrah's class mapping and Elnamla's split approval for review revision 481b45a",
+  "captureSessionsVerified": false,
+  "oodScored": false,
+  "splitClassCounts": {
+    "train": {
+      "brinjal": 609,
+      "garlic": 633,
+      "potato": 575,
+      "tomato": 567,
+      "carrot": 583,
+      "ginger": 592
+    },
+    "validation": {
+      "garlic": 212,
+      "carrot": 195,
+      "potato": 192,
+      "brinjal": 203,
+      "tomato": 190,
+      "ginger": 198
+    },
+    "test": {
+      "garlic": 211,
+      "potato": 192,
+      "carrot": 195,
+      "ginger": 198,
+      "tomato": 190,
+      "brinjal": 203
+    }
+  },
+  "rejectionCalibration": "PENDING independent unknown validation set",
+  "cpuCheckpointVerified": true,
+  "cpuValidationProbabilityMaxError": 2.378225326538086e-05,
+  "cpuInferenceSamples": 16
+}

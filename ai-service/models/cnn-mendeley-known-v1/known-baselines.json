@@ -1,0 +1,410 @@
+{
+  "protocol": "mendeley-known-validation-baselines-v1",
+  "testScored": false,
+  "oodScored": false,
+  "classes": [
+    "brinjal",
+    "carrot",
+    "garlic",
+    "ginger",
+    "potato",
+    "tomato"
+  ],
+  "trainCount": 3559,
+  "validationCount": 1190,
+  "hashes": {
+    "train": "4aa0d0b080018df04c239a3e502168e1a277ac8d7ce9332883f56631113e054a",
+    "validation": "9a29b03ae1c29a173099185d10b1cce2a898baeddcffb8497bf07997c83cd404"
+  },
+  "legacyBaselineSourceSha256": "8a025108669c0f6cb86fe2a0210c94d164dc0f44a82ce67eb6cee292a8e2acc4",
+  "numpy": "2.5.5",
+  "scikitLearn": "1.10.0",
+  "selectionMetric": "known validation macro F1",
+  "methods": {
+    "majority": {
+      "label": "garlic",
+      "validation": {
+        "images": 1190,
+        "accuracy": 0.1781512605042017,
+        "macroF1": 0.05040418449833572,
+        "perClass": {
+          "brinjal": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 203
+          },
+          "carrot": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 195
+          },
+          "garlic": {
+            "precision": 0.1781512605042017,
+            "recall": 1.0,
+            "f1": 0.3024251069900143,
+            "support": 212
+          },
+          "ginger": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 198
+          },
+          "potato": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 192
+          },
+          "tomato": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 190
+          }
+        },
+        "confusion": {
+          "brinjal": {
+            "brinjal": 0,
+            "carrot": 0,
+            "garlic": 203,
+            "ginger": 0,
+            "potato": 0,
+            "tomato": 0,
+            "unknown": 0
+          },
+          "carrot": {
+            "brinjal": 0,
+            "carrot": 0,
+            "garlic": 195,
+            "ginger": 0,
+            "potato": 0,
+            "tomato": 0,
+            "unknown": 0
+          },
+          "garlic": {
+            "brinjal": 0,
+            "carrot": 0,
+            "garlic": 212,
+            "ginger": 0,
+            "potato": 0,
+            "tomato": 0,
+            "unknown": 0
+          },
+          "ginger": {
+            "brinjal": 0,
+            "carrot": 0,
+            "garlic": 198,
+            "ginger": 0,
+            "potato": 0,
+            "tomato": 0,
+            "unknown": 0
+          },
+          "potato": {
+            "brinjal": 0,
+            "carrot": 0,
+            "garlic": 192,
+            "ginger": 0,
+            "potato": 0,
+            "tomato": 0,
+            "unknown": 0
+          },
+          "tomato": {
+            "brinjal": 0,
+            "carrot": 0,
+            "garlic": 190,
+            "ginger": 0,
+            "potato": 0,
+            "tomato": 0,
+            "unknown": 0
+          },
+          "unknown": {
+            "brinjal": 0,
+            "carrot": 0,
+            "garlic": 0,
+            "ginger": 0,
+            "potato": 0,
+            "tomato": 0,
+            "unknown": 0
+          }
+        }
+      }
+    },
+    "colour_histogram": {
+      "config": {
+        "alpha": 0.01,
+        "imageSize": 64,
+        "seed": 20261224
+      },
+      "validation": {
+        "images": 1190,
+        "accuracy": 0.8739495798319328,
+        "macroF1": 0.8748366062868915,
+        "perClass": {
+          "brinjal": {
+            "precision": 0.945,
+            "recall": 0.9310344827586207,
+            "f1": 0.9379652605459057,
+            "support": 203
+          },
+          "carrot": {
+            "precision": 0.976878612716763,
+            "recall": 0.8666666666666667,
+            "f1": 0.9184782608695652,
+            "support": 195
+          },
+          "garlic": {
+            "precision": 0.8088888888888889,
+            "recall": 0.8584905660377359,
+            "f1": 0.8329519450800915,
+            "support": 212
+          },
+          "ginger": {
+            "precision": 0.775,
+            "recall": 0.7828282828282829,
+            "f1": 0.7788944723618091,
+            "support": 198
+          },
+          "potato": {
+            "precision": 0.8253968253968254,
+            "recall": 0.8125,
+            "f1": 0.8188976377952756,
+            "support": 192
+          },
+          "tomato": {
+            "precision": 0.9310344827586207,
+            "recall": 0.9947368421052631,
+            "f1": 0.9618320610687022,
+            "support": 190
+          }
+        },
+        "confusion": {
+          "brinjal": {
+            "brinjal": 189,
+            "carrot": 1,
+            "garlic": 11,
+            "ginger": 2,
+            "potato": 0,
+            "tomato": 0,
+            "unknown": 0
+          },
+          "carrot": {
+            "brinjal": 3,
+            "carrot": 169,
+            "garlic": 5,
+            "ginger": 1,
+            "potato": 4,
+            "tomato": 13,
+            "unknown": 0
+          },
+          "garlic": {
+            "brinjal": 6,
+            "carrot": 0,
+            "garlic": 182,
+            "ginger": 20,
+            "potato": 4,
+            "tomato": 0,
+            "unknown": 0
+          },
+          "ginger": {
+            "brinjal": 2,
+            "carrot": 2,
+            "garlic": 13,
+            "ginger": 155,
+            "potato": 25,
+            "tomato": 1,
+            "unknown": 0
+          },
+          "potato": {
+            "brinjal": 0,
+            "carrot": 0,
+            "garlic": 14,
+            "ginger": 22,
+            "potato": 156,
+            "tomato": 0,
+            "unknown": 0
+          },
+          "tomato": {
+            "brinjal": 0,
+            "carrot": 1,
+            "garlic": 0,
+            "ginger": 0,
+            "potato": 0,
+            "tomato": 189,
+            "unknown": 0
+          },
+          "unknown": {
+            "brinjal": 0,
+            "carrot": 0,
+            "garlic": 0,
+            "ginger": 0,
+            "potato": 0,
+            "tomato": 0,
+            "unknown": 0
+          }
+        }
+      },
+      "selection": [
+        {
+          "alpha": 100.0,
+          "macroF1": 0.4040996047818584
+        },
+        {
+          "alpha": 10.0,
+          "macroF1": 0.5790103133248864
+        },
+        {
+          "alpha": 1.0,
+          "macroF1": 0.7479633124878869
+        },
+        {
+          "alpha": 0.1,
+          "macroF1": 0.8354583882795271
+        },
+        {
+          "alpha": 0.01,
+          "macroF1": 0.8748366062868915
+        }
+      ]
+    },
+    "gradient_histogram": {
+      "config": {
+        "alpha": 0.1,
+        "imageSize": 64,
+        "seed": 20261224
+      },
+      "validation": {
+        "images": 1190,
+        "accuracy": 0.7512605042016807,
+        "macroF1": 0.7519457194780124,
+        "perClass": {
+          "brinjal": {
+            "precision": 0.6212121212121212,
+            "recall": 0.6059113300492611,
+            "f1": 0.6134663341645886,
+            "support": 203
+          },
+          "carrot": {
+            "precision": 0.8359788359788359,
+            "recall": 0.8102564102564103,
+            "f1": 0.8229166666666666,
+            "support": 195
+          },
+          "garlic": {
+            "precision": 0.7568807339449541,
+            "recall": 0.7783018867924528,
+            "f1": 0.7674418604651163,
+            "support": 212
+          },
+          "ginger": {
+            "precision": 0.7213930348258707,
+            "recall": 0.7323232323232324,
+            "f1": 0.7268170426065164,
+            "support": 198
+          },
+          "potato": {
+            "precision": 0.7857142857142857,
+            "recall": 0.7447916666666666,
+            "f1": 0.7647058823529411,
+            "support": 192
+          },
+          "tomato": {
+            "precision": 0.7920792079207921,
+            "recall": 0.8421052631578947,
+            "f1": 0.8163265306122449,
+            "support": 190
+          }
+        },
+        "confusion": {
+          "brinjal": {
+            "brinjal": 123,
+            "carrot": 4,
+            "garlic": 12,
+            "ginger": 31,
+            "potato": 21,
+            "tomato": 12,
+            "unknown": 0
+          },
+          "carrot": {
+            "brinjal": 7,
+            "carrot": 158,
+            "garlic": 13,
+            "ginger": 4,
+            "potato": 3,
+            "tomato": 10,
+            "unknown": 0
+          },
+          "garlic": {
+            "brinjal": 14,
+            "carrot": 17,
+            "garlic": 165,
+            "ginger": 9,
+            "potato": 1,
+            "tomato": 6,
+            "unknown": 0
+          },
+          "ginger": {
+            "brinjal": 23,
+            "carrot": 1,
+            "garlic": 12,
+            "ginger": 145,
+            "potato": 11,
+            "tomato": 6,
+            "unknown": 0
+          },
+          "potato": {
+            "brinjal": 21,
+            "carrot": 6,
+            "garlic": 8,
+            "ginger": 6,
+            "potato": 143,
+            "tomato": 8,
+            "unknown": 0
+          },
+          "tomato": {
+            "brinjal": 10,
+            "carrot": 3,
+            "garlic": 8,
+            "ginger": 6,
+            "potato": 3,
+            "tomato": 160,
+            "unknown": 0
+          },
+          "unknown": {
+            "brinjal": 0,
+            "carrot": 0,
+            "garlic": 0,
+            "ginger": 0,
+            "potato": 0,
+            "tomato": 0,
+            "unknown": 0
+          }
+        }
+      },
+      "selection": [
+        {
+          "alpha": 100.0,
+          "macroF1": 0.5492608783639049
+        },
+        {
+          "alpha": 10.0,
+          "macroF1": 0.6294490261108928
+        },
+        {
+          "alpha": 1.0,
+          "macroF1": 0.7306836472334107
+        },
+        {
+          "alpha": 0.1,
+          "macroF1": 0.7519457194780124
+        },
+        {
+          "alpha": 0.01,
+          "macroF1": 0.7309246489227309
+        }
+      ]
+    }
+  }
+}

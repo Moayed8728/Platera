@@ -1,5 +1,20 @@
 # Project status
 
+## Standalone Cognitive delivery — 25 December 2026
+
+Main inspected through `d6a89d6` (PR #62). PR #60 merged the initial Cognitive parser;
+PR #61 merged Elnamla's admin UI/counts; PR #62 supplies his independent development
+scenario runner. The scoped Cognitive branches now contain actual preliminary ANN/DNN
+weights, a tested CNN training pipeline, knowledge/rules, constrained search, fuzzy ranking
+and extended request understanding. These are branch implementations awaiting human review,
+not a claim that all algorithms are merged or exposed through live recommendation APIs.
+See [current delivery](handovers/PHASE3-COGNITIVE-STANDALONE.md) for checks, branch order,
+remaining owners and acceptance limits. The earlier audit below records its original snapshot.
+
+CNN food-image training, independent final labels/evaluation, CORE-005 live contracts and
+commerce writers remain open. V7/V8 are proposed in a separately pushed coordination ledger;
+they take effect only after that ledger is merged. No SQL or Phase 4 workflow was added.
+
 ## Integration audit — 25 December 2026
 
 Latest inspected main: `8dd75829c110b91ceed1cfa68b5676fe9a343a26` (Merchant PR #59), after

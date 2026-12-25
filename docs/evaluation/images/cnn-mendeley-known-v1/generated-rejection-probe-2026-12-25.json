@@ -1,0 +1,81 @@
+{
+  "protocol": "eval-002-cnn-generated-rejection-probe-v1",
+  "status": "DEVELOPMENT_PROBE_NOT_OOD_EVALUATION",
+  "seed": 20261225,
+  "modelVersion": "mendeley-v1-validation-candidate-v1",
+  "threshold": 0.9998183846473695,
+  "checkpointSha256": "c2d015984337da42145242ddb37272932061d943c4cf43cdeed17765d1c3d219",
+  "protectedTestScored": false,
+  "protectedOodScored": false,
+  "usedForTuning": false,
+  "images": 600,
+  "accepted": 275,
+  "kinds": {
+    "flat colour": {
+      "images": 100,
+      "accepted": 51,
+      "acceptedAs": {
+        "potato": 24,
+        "brinjal": 23,
+        "tomato": 3,
+        "garlic": 1
+      },
+      "medianConfidence": 0.9998393654823303,
+      "pixelsSha256": "5df9ba80d02a370966185cd53b6b5aa30732150c72ffcb44146e93279dcaf02a"
+    },
+    "flat grey": {
+      "images": 100,
+      "accepted": 0,
+      "acceptedAs": {},
+      "medianConfidence": 0.9924251437187195,
+      "pixelsSha256": "02f6d47b25c4277e29a312ab0379ca34bbb5667aaa8b18a2a49945c8970f8a12"
+    },
+    "two-colour gradient": {
+      "images": 100,
+      "accepted": 56,
+      "acceptedAs": {
+        "brinjal": 51,
+        "potato": 3,
+        "tomato": 1,
+        "carrot": 1
+      },
+      "medianConfidence": 0.9999602437019348,
+      "pixelsSha256": "8e7253779f867517a06ed4908b9c6e51bc2c8242d2c26f32c1cf261f1a6ad64a"
+    },
+    "pixel noise": {
+      "images": 100,
+      "accepted": 100,
+      "acceptedAs": {
+        "potato": 100
+      },
+      "medianConfidence": 1.0,
+      "pixelsSha256": "a2be1395315ccf1a310134b2c4bf9c182148ef9dc51de5ca24a74e1f63deaa09"
+    },
+    "blurred noise": {
+      "images": 100,
+      "accepted": 0,
+      "acceptedAs": {},
+      "medianConfidence": 0.9967368543148041,
+      "pixelsSha256": "8471b8aefc30a1ecb58534b81f681182acf6fd7e4fdc041ab561b1ebb764da4a"
+    },
+    "random rectangles": {
+      "images": 100,
+      "accepted": 68,
+      "acceptedAs": {
+        "brinjal": 57,
+        "carrot": 7,
+        "tomato": 3,
+        "potato": 1
+      },
+      "medianConfidence": 0.9999991059303284,
+      "pixelsSha256": "27dcc60ff8cd96904dd9e5918f3a59e348b8688463011c1f0d0758c8bb943b28"
+    }
+  },
+  "defaultManifestStillAbstains": true,
+  "environment": {
+    "python": "3.12.15",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.11.0+cpu",
+    "numpy": "2.5.5"
+  }
+}

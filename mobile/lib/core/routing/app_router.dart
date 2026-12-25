@@ -4,7 +4,9 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/marketplace/marketplace_routes.dart';
 import '../../features/administration/administration_routes.dart';
+import '../../features/administration/presentation/account_screen.dart';
 import '../../features/administration/presentation/admin_home.dart';
+import '../../features/merchant/presentation/merchant_home.dart';
 import '../network/api_client.dart';
 import '../session/session.dart';
 import '../theme/app_theme.dart';
@@ -35,9 +37,13 @@ final routerProvider = Provider<GoRouter>((ref) {
         if (role != UserRole.customer)
           GoRoute(
             path: role.home,
-            builder: (_, _) => role == UserRole.admin
-                ? const AdminHome()
-                : RoleHome(role: role),
+            builder: (_, _) => switch (role) {
+              UserRole.admin => const AdminHome(),
+              // Approved merchants get the workspace; pending/rejected keep
+              // the RoleHome approval notice (MerchantHome decides).
+              UserRole.merchant => const MerchantHome(),
+              _ => RoleHome(role: role),
+            },
           ),
     ],
   );
@@ -193,6 +199,13 @@ class RoleHome extends ConsumerWidget {
       appBar: AppBar(
         title: Text(title),
         actions: [
+          // Pending and rejected merchants can still manage their name and
+          // password (ADM-003 account screen).
+          IconButton(
+            onPressed: () => AccountScreen.open(context),
+            icon: const Icon(Icons.account_circle_outlined),
+            tooltip: 'Your account',
+          ),
           IconButton(
             onPressed: () => ref.read(sessionProvider.notifier).signOut(),
             icon: const Icon(Icons.logout),

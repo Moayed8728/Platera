@@ -1,0 +1,40 @@
+{
+  "status": "PROPOSAL_NOT_APPROVED",
+  "safetyFact": {
+    "kind": "product",
+    "subjectId": "40000000-0000-4000-8000-000000000002",
+    "source": "Synthetic review fixture; declaration completeness remains unknown",
+    "reviewedAt": "2026-12-25T00:00:00Z",
+    "metadataVersion": "synthetic-review-v1",
+    "dietsSupported": [],
+    "dietsBlocked": [],
+    "completeAllergens": null
+  },
+  "unknownRecognition": {
+    "recognitionId": "80000000-0000-4000-8000-000000000001",
+    "outcome": "UNKNOWN",
+    "label": null,
+    "ingredientId": null,
+    "confidence": 0.2,
+    "modelVersion": "synthetic-example-only",
+    "requiresConfirmation": true,
+    "expiresAt": "2026-12-25T00:10:00Z"
+  },
+  "proposedRecognition": {
+    "recognitionId": "80000000-0000-4000-8000-000000000002",
+    "outcome": "PREDICTED_REQUIRES_CONFIRMATION",
+    "label": "broccoli",
+    "ingredientId": "30000000-0000-4000-8000-000000000002",
+    "confidence": 0.8,
+    "modelVersion": "synthetic-example-only",
+    "requiresConfirmation": true,
+    "expiresAt": "2026-12-25T00:10:00Z"
+  },
+  "confirmation": {
+    "recognitionId": "80000000-0000-4000-8000-000000000002",
+    "ingredientId": "30000000-0000-4000-8000-000000000002",
+    "quantity": "250",
+    "unit": "G",
+    "userConfirmed": true
+  }
+}

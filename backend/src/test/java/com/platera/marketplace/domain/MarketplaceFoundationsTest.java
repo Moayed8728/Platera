@@ -26,7 +26,7 @@ class MarketplaceFoundationsTest {
     private final BasketReceiver receiver = new BasketReceiver(catalog, CLOCK);
 
     private CatalogReadPort.Listing offer(UUID storeId, int available, Instant expiry) {
-        return new CatalogReadPort.Listing(listing, storeId, UUID.randomUUID(), "Synthetic rice",
+        return new CatalogReadPort.Listing(listing, storeId, UUID.randomUUID(), UUID.randomUUID(), "Synthetic rice",
                 new BigDecimal("8.00"), new BigDecimal("5.50"), expiry, new BigDecimal("1000"), "G", available);
     }
 

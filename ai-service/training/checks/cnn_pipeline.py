@@ -91,6 +91,26 @@ class CnnChecks(unittest.TestCase):
         self.assertFalse(self.report["testScored"])
         self.assertEqual(set(self.report["metrics"]),{"validation"})
 
+    def test_validation_candidate_is_explicit_and_cpu_only(self):
+        manifest = json.loads((self.out / "manifest.json").read_text())
+        manifest.update(rejectionCalibration="VALIDATION_CANDIDATE", threshold=0.0, modelVersion="fixture-candidate")
+        for filename, key in (("rejection-validation.json", "calibrationEvidenceSha256"),
+                              ("rejection-cpu-replay.json", "cpuReplayEvidenceSha256")):
+            evidence = b'{"syntheticFixture":true}\n'
+            (self.out / filename).write_bytes(evidence)
+            manifest[key] = hashlib.sha256(evidence).hexdigest()
+        (self.out / "validation-manifest.json").write_text(json.dumps(manifest))
+        self.assertNotEqual(CameraClassifier.load(self.out).version, "fixture-candidate")
+        with self.assertRaises(ValueError):
+            CameraClassifier.load(self.out, "cuda", validation_candidate=True)
+        candidate = CameraClassifier.load(self.out, validation_candidate=True)
+        result = candidate.predict((self.images / self.rows[0]["file"]).read_bytes())
+        self.assertEqual(result.outcome, "PREDICTED_REQUIRES_CONFIRMATION")
+        self.assertTrue(result.requires_confirmation)
+        (self.out / "rejection-validation.json").write_bytes(b"changed")
+        with self.assertRaisesRegex(ValueError, "evidence checksum"):
+            CameraClassifier.load(self.out, validation_candidate=True)
+
     def test_preprocessing_bounds_and_deterministic_validation(self):
         payload=(self.images/self.rows[0]["file"]).read_bytes()
         self.assertTrue(torch.equal(decode(payload),decode(payload)))

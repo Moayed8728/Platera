@@ -117,7 +117,8 @@ class AuditEntry {
 
   final String id;
 
-  /// MERCHANT_APPROVED, MERCHANT_REJECTED, LISTING_HIDDEN or LISTING_SHOWN.
+  /// MERCHANT_APPROVED, MERCHANT_REJECTED, LISTING_HIDDEN, LISTING_SHOWN,
+  /// ACCOUNT_DISABLED or ACCOUNT_ENABLED.
   final String action;
   final String subjectId;
   final String actorEmail;
@@ -198,6 +199,21 @@ class AdminOverview {
   int operator [](String key) => counts[key] ?? 0;
 }
 
+/// Platform-wide order counts. [placed] includes orders cancelled later.
+class AdminStatistics {
+  const AdminStatistics({required this.placed, required this.collected});
+
+  /// Missing figures are an error, never a zero.
+  factory AdminStatistics.fromJson(Map<String, Object?> json) =>
+      AdminStatistics(
+        placed: json['ordersPlaced']! as int,
+        collected: json['ordersCollected']! as int,
+      );
+
+  final int placed;
+  final int collected;
+}
+
 final adminApiProvider = Provider<AdminApi>(
   (ref) => DioAdminApi(ref.watch(apiClientProvider)),
 );
@@ -205,6 +221,7 @@ final adminApiProvider = Provider<AdminApi>(
 /// Administrator operations. Java checks the ADMIN role on every call.
 abstract interface class AdminApi {
   Future<AdminOverview> overview();
+  Future<AdminStatistics> statistics();
   Future<AdminPage<MerchantApplication>> merchants(
     MerchantApproval approval, {
     int page = 0,
@@ -233,6 +250,13 @@ abstract interface class AdminApi {
     int page = 0,
   });
   Future<AdminUserDetail> user(String id);
+
+  /// Disabling also signs the account out everywhere.
+  Future<AdminUserDetail> setUserActive(
+    String id, {
+    required bool active,
+    required String reason,
+  });
 }
 
 class DioAdminApi implements AdminApi {
@@ -243,6 +267,11 @@ class DioAdminApi implements AdminApi {
   @override
   Future<AdminOverview> overview() async => AdminOverview.fromJson(
     await _map(() => _client.get<Object?>('/api/v1/admin/overview')),
+  );
+
+  @override
+  Future<AdminStatistics> statistics() async => AdminStatistics.fromJson(
+    await _map(() => _client.get<Object?>('/api/v1/admin/statistics')),
   );
 
   @override
@@ -342,6 +371,20 @@ class DioAdminApi implements AdminApi {
   @override
   Future<AdminUserDetail> user(String id) async => AdminUserDetail.fromJson(
     await _map(() => _client.get<Object?>('/api/v1/admin/users/$id')),
+  );
+
+  @override
+  Future<AdminUserDetail> setUserActive(
+    String id, {
+    required bool active,
+    required String reason,
+  }) async => AdminUserDetail.fromJson(
+    await _map(
+      () => _client.patch<Object?>(
+        '/api/v1/admin/users/$id/status',
+        data: {'status': active ? 'ACTIVE' : 'DISABLED', 'reason': reason},
+      ),
+    ),
   );
 
   static Future<Map<String, Object?>> _map(

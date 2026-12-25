@@ -1,0 +1,908 @@
+{
+  "annotator": "B",
+  "dataset": "platera-ingredient-matching",
+  "version": "0.2.0",
+  "instructions": "Follow docs/evaluation/matching/ANNOTATION_GUIDELINES.md. For each mention set labels[id] to one vocabulary id, or null when no vocabulary entry is the same ingredient; explain any uncertain choice in notes[id]. Do not consult dataset.json or other annotators.",
+  "vocabulary": {
+    "anchovies": "dried anchovies",
+    "beef-brisket": "beef brisket",
+    "beef-mince": "minced beef",
+    "broccoli": "broccoli",
+    "brown-rice": "brown rice",
+    "cabbage": "cabbage",
+    "cauliflower": "cauliflower",
+    "chicken-breast": "chicken breast",
+    "chicken-egg": "chicken egg",
+    "chicken-stock": "chicken stock",
+    "chicken-thigh": "chicken thigh",
+    "chili-sauce": "chili sauce",
+    "coconut-milk": "coconut milk",
+    "coconut-oil": "coconut oil",
+    "condensed-milk": "sweetened condensed milk",
+    "dark-soy-sauce": "dark soy sauce",
+    "dried-chili": "dried chili",
+    "duck-egg": "duck egg",
+    "evaporated-milk": "evaporated milk",
+    "fish-ball": "fish ball",
+    "flat-rice-noodles": "flat rice noodles",
+    "fresh-milk": "fresh milk",
+    "fresh-red-chili": "fresh red chili",
+    "garlic": "garlic",
+    "glutinous-rice": "glutinous rice",
+    "grated-coconut": "grated coconut",
+    "lamb-shoulder": "lamb shoulder",
+    "lettuce": "lettuce",
+    "light-soy-sauce": "light soy sauce",
+    "mackerel": "mackerel",
+    "potato": "potato",
+    "prawn": "prawn",
+    "red-onion": "red onion",
+    "rice-flour": "rice flour",
+    "rice-vermicelli": "rice vermicelli",
+    "salted-egg": "salted egg",
+    "shallot": "shallot",
+    "spinach": "spinach",
+    "spring-onion": "spring onion",
+    "sweet-potato": "sweet potato",
+    "tempeh": "tempeh",
+    "tofu": "tofu",
+    "tomato": "tomato",
+    "tomato-sauce": "tomato sauce",
+    "water-spinach": "water spinach",
+    "white-rice": "white rice",
+    "whole-chicken": "whole chicken",
+    "yellow-noodles": "yellow noodles"
+  },
+  "mentions": [
+    {
+      "id": "m-000fa8b53030",
+      "text": "sticky rice"
+    },
+    {
+      "id": "m-0078b7bcb805",
+      "text": "eggs"
+    },
+    {
+      "id": "m-0082eda05438",
+      "text": "ayam"
+    },
+    {
+      "id": "m-01c9cb06fdaf",
+      "text": "susu cair"
+    },
+    {
+      "id": "m-0206facbfa56",
+      "text": "salted duck egg yolk"
+    },
+    {
+      "id": "m-034faa912c87",
+      "text": "sos cili"
+    },
+    {
+      "id": "m-0657bb058bbd",
+      "text": "prawns, peeled"
+    },
+    {
+      "id": "m-06d6fcbed6f3",
+      "text": "broccoli"
+    },
+    {
+      "id": "m-0725e16d15b3",
+      "text": "chicken thig"
+    },
+    {
+      "id": "m-07b5f0d01059",
+      "text": "tofu"
+    },
+    {
+      "id": "m-0b28038f60af",
+      "text": "imitation crab sticks"
+    },
+    {
+      "id": "m-0ba8ae63a655",
+      "text": "glass noodles"
+    },
+    {
+      "id": "m-0d17c454d3c6",
+      "text": "pulut"
+    },
+    {
+      "id": "m-0fcf0ccc4f8a",
+      "text": "ikan kembung"
+    },
+    {
+      "id": "m-10048bed914c",
+      "text": "Milk, 1 L"
+    },
+    {
+      "id": "m-10136cdb801b",
+      "text": "kelapa parut"
+    },
+    {
+      "id": "m-10d209a28d5a",
+      "text": "potatoes, 1 kg"
+    },
+    {
+      "id": "m-121fab2cd9ac",
+      "text": "yellow noodles"
+    },
+    {
+      "id": "m-123a4552e233",
+      "text": "brown rice"
+    },
+    {
+      "id": "m-1357bacd7f8e",
+      "text": "kubis bunga"
+    },
+    {
+      "id": "m-13d02c469daf",
+      "text": "fresh red chili"
+    },
+    {
+      "id": "m-147b3d080327",
+      "text": "thin rice noodles"
+    },
+    {
+      "id": "m-14bc82b38f40",
+      "text": "dried chilli flakes"
+    },
+    {
+      "id": "m-15afef12fac1",
+      "text": "udang"
+    },
+    {
+      "id": "m-16e7ef51562f",
+      "text": "soy-flavoured rice crackers"
+    },
+    {
+      "id": "m-1b348b8a6b69",
+      "text": "white rcie"
+    },
+    {
+      "id": "m-1caa5d987c84",
+      "text": "daging kambing"
+    },
+    {
+      "id": "m-1e481a6aa779",
+      "text": "ikan bilis"
+    },
+    {
+      "id": "m-1f2aa2511222",
+      "text": "garlic"
+    },
+    {
+      "id": "m-1f355236ffea",
+      "text": "shrimp"
+    },
+    {
+      "id": "m-1f69c9042e90",
+      "text": "red onions"
+    },
+    {
+      "id": "m-2251c827de76",
+      "text": "garlic cloves"
+    },
+    {
+      "id": "m-22fde84f811a",
+      "text": "soy sauce"
+    },
+    {
+      "id": "m-25d3eaa16b14",
+      "text": "spinach pasta"
+    },
+    {
+      "id": "m-263a86061d73",
+      "text": "shallot"
+    },
+    {
+      "id": "m-2772d7d331ff",
+      "text": "mutton shoulder"
+    },
+    {
+      "id": "m-2c03310647de",
+      "text": "rice flour"
+    },
+    {
+      "id": "m-2de39e4cce68",
+      "text": "rice vinegar"
+    },
+    {
+      "id": "m-2e7241879cd4",
+      "text": "Eggs, six pack"
+    },
+    {
+      "id": "m-2f17c3597fad",
+      "text": "duck eggs"
+    },
+    {
+      "id": "m-2fbca5b3502e",
+      "text": "bawang besar"
+    },
+    {
+      "id": "m-32edb3d18137",
+      "text": "condenced milk"
+    },
+    {
+      "id": "m-34950d22cd35",
+      "text": "beras perang"
+    },
+    {
+      "id": "m-3496a89fff3b",
+      "text": "beef jerky"
+    },
+    {
+      "id": "m-35db2d7e7e27",
+      "text": "thick soy sauce"
+    },
+    {
+      "id": "m-35fb3b599c59",
+      "text": "daun bawang"
+    },
+    {
+      "id": "m-3a01dcb76346",
+      "text": "kicap pekat"
+    },
+    {
+      "id": "m-3b51fa824981",
+      "text": "chicken broth"
+    },
+    {
+      "id": "m-3b7b4ff034dd",
+      "text": "egg substitute powder"
+    },
+    {
+      "id": "m-3c9598cb5154",
+      "text": "small red shallots"
+    },
+    {
+      "id": "m-3d812981f215",
+      "text": "round cabbage"
+    },
+    {
+      "id": "m-3f2687c19170",
+      "text": "cili merah"
+    },
+    {
+      "id": "m-40750dc7672a",
+      "text": "tepung beras"
+    },
+    {
+      "id": "m-41286b8cb9ea",
+      "text": "bayam"
+    },
+    {
+      "id": "m-41e2b10951b0",
+      "text": "chicken stock"
+    },
+    {
+      "id": "m-42662a67310e",
+      "text": "spinach"
+    },
+    {
+      "id": "m-42c77bb9bfd4",
+      "text": "salted egg potato chips"
+    },
+    {
+      "id": "m-436f27043765",
+      "text": "tomato"
+    },
+    {
+      "id": "m-437efab241b0",
+      "text": "dried chili"
+    },
+    {
+      "id": "m-449416d1cef3",
+      "text": "tomatoes"
+    },
+    {
+      "id": "m-4514024ea2fb",
+      "text": "mee kuning"
+    },
+    {
+      "id": "m-458f6cba7a97",
+      "text": "brisket"
+    },
+    {
+      "id": "m-470a6a2f0e6a",
+      "text": "laundry detergent"
+    },
+    {
+      "id": "m-485f76f5d732",
+      "text": "kway teow"
+    },
+    {
+      "id": "m-4a225908206f",
+      "text": "daun salad"
+    },
+    {
+      "id": "m-4be7b4a3c0fa",
+      "text": "sweet potato"
+    },
+    {
+      "id": "m-4c1c313658b1",
+      "text": "broccoli florets"
+    },
+    {
+      "id": "m-4c1f943d9faf",
+      "text": "potato"
+    },
+    {
+      "id": "m-4db533c126c0",
+      "text": "beef mince"
+    },
+    {
+      "id": "m-501279e12e46",
+      "text": "minyak kelapa"
+    },
+    {
+      "id": "m-511b24972233",
+      "text": "cocunut milk"
+    },
+    {
+      "id": "m-52bf5b2b1a1e",
+      "text": "dish soap"
+    },
+    {
+      "id": "m-53970dc00373",
+      "text": "something for dinner"
+    },
+    {
+      "id": "m-53c290fd7ef5",
+      "text": "scallions"
+    },
+    {
+      "id": "m-563a80a74569",
+      "text": "cauliflower"
+    },
+    {
+      "id": "m-5729612ccf4a",
+      "text": "sos tomato"
+    },
+    {
+      "id": "m-577acd3da0c3",
+      "text": "chicken-flavoured instant noodles"
+    },
+    {
+      "id": "m-5a9ea532662d",
+      "text": "truffle oil"
+    },
+    {
+      "id": "m-5b74b39eadad",
+      "text": "deboned chicken thigh"
+    },
+    {
+      "id": "m-5c399cc7aa2a",
+      "text": "minced beef"
+    },
+    {
+      "id": "m-5c425b54fc11",
+      "text": "stock cube, chicken flavour"
+    },
+    {
+      "id": "m-5d3268efb30e",
+      "text": "ubi keledek"
+    },
+    {
+      "id": "m-5df39eee1874",
+      "text": "prawn crackers"
+    },
+    {
+      "id": "m-5e5922f63ac0",
+      "text": "spring onion"
+    },
+    {
+      "id": "m-5f026f36a9db",
+      "text": "Chicken breast, 400 g"
+    },
+    {
+      "id": "m-5fdc7908512c",
+      "text": "onion rings snack"
+    },
+    {
+      "id": "m-5fe704b03fc0",
+      "text": "brocoli"
+    },
+    {
+      "id": "m-60761762364e",
+      "text": "beef brisket"
+    },
+    {
+      "id": "m-60c4756c2af1",
+      "text": "red onoin"
+    },
+    {
+      "id": "m-6634836033ba",
+      "text": "grated coconut"
+    },
+    {
+      "id": "m-6854a73cd773",
+      "text": "sweet paprika powder"
+    },
+    {
+      "id": "m-68a998a8b985",
+      "text": "spinnach"
+    },
+    {
+      "id": "m-68b4d8ef9cf2",
+      "text": "dark soy sauce"
+    },
+    {
+      "id": "m-6a1acc26f11e",
+      "text": "fresh mlik"
+    },
+    {
+      "id": "m-6b2ff516f24b",
+      "text": "sweet potatos"
+    },
+    {
+      "id": "m-6b3a47f143e9",
+      "text": "chicken nuggets"
+    },
+    {
+      "id": "m-6b5bbe10d5a8",
+      "text": "bihun"
+    },
+    {
+      "id": "m-6d029addf3f5",
+      "text": "water spinach"
+    },
+    {
+      "id": "m-6dc5694b77d3",
+      "text": "potato chips"
+    },
+    {
+      "id": "m-7036639fceea",
+      "text": "boneless chicken breast"
+    },
+    {
+      "id": "m-704851f02022",
+      "text": "fish ball"
+    },
+    {
+      "id": "m-708e43e9aa4b",
+      "text": "lettuce"
+    },
+    {
+      "id": "m-731ca23f8ed6",
+      "text": "prawn"
+    },
+    {
+      "id": "m-7696f1b8f35a",
+      "text": "whole bird for roasting"
+    },
+    {
+      "id": "m-77bcb82a304f",
+      "text": "milk chocolate bar"
+    },
+    {
+      "id": "m-78bc2e0d6000",
+      "text": "sweet potato fries, frozen"
+    },
+    {
+      "id": "m-78be24344af9",
+      "text": "desiccated coconut"
+    },
+    {
+      "id": "m-79cfe9f394b6",
+      "text": "baby spinach leaves"
+    },
+    {
+      "id": "m-7b2eef499f5f",
+      "text": "fermented soybean cake"
+    },
+    {
+      "id": "m-7b57bad56d1c",
+      "text": "glutenous rice"
+    },
+    {
+      "id": "m-7c12611e78c4",
+      "text": "chicken thigh"
+    },
+    {
+      "id": "m-7c4365703e5e",
+      "text": "ubi kentang"
+    },
+    {
+      "id": "m-7d65db832e8b",
+      "text": "firm bean curd"
+    },
+    {
+      "id": "m-7fd6c7dec56b",
+      "text": "cauliflour"
+    },
+    {
+      "id": "m-800cb0f47d67",
+      "text": "brokoli"
+    },
+    {
+      "id": "m-80304a303dbb",
+      "text": "meatless burger patties"
+    },
+    {
+      "id": "m-80f9132a1e80",
+      "text": "ketchup"
+    },
+    {
+      "id": "m-820210d9697a",
+      "text": "sweet chilli sauce, bottle"
+    },
+    {
+      "id": "m-8428e6d0f2cd",
+      "text": "yelow noodles"
+    },
+    {
+      "id": "m-842a8d81a79a",
+      "text": "fish sauce"
+    },
+    {
+      "id": "m-84e7f232d9d4",
+      "text": "soy milk, unsweetened"
+    },
+    {
+      "id": "m-885ca37a9654",
+      "text": "Broccoli, 250 g"
+    },
+    {
+      "id": "m-8ac43d92832f",
+      "text": "instant noodles, curry flavour"
+    },
+    {
+      "id": "m-8b2609d631f8",
+      "text": "paper towels"
+    },
+    {
+      "id": "m-8cb06c35ad55",
+      "text": "santan"
+    },
+    {
+      "id": "m-8d0f4e749377",
+      "text": "chicken fillet"
+    },
+    {
+      "id": "m-8d80277e5161",
+      "text": "chicken breast"
+    },
+    {
+      "id": "m-8e087223aed3",
+      "text": "tempe"
+    },
+    {
+      "id": "m-8fab9c19eca9",
+      "text": "anchovy"
+    },
+    {
+      "id": "m-8fcf67d6b174",
+      "text": "salad dressing"
+    },
+    {
+      "id": "m-9015f9d225b9",
+      "text": "broccoli and cheese soup mix"
+    },
+    {
+      "id": "m-91bb0deda63b",
+      "text": "salted egg"
+    },
+    {
+      "id": "m-91f6453070dd",
+      "text": "kangkung"
+    },
+    {
+      "id": "m-93b831dfb77d",
+      "text": "thick coconut cream"
+    },
+    {
+      "id": "m-93f34103621c",
+      "text": "tomato sauce"
+    },
+    {
+      "id": "m-945537fb5265",
+      "text": "evaporated milk"
+    },
+    {
+      "id": "m-954abac518e8",
+      "text": "bawang merah"
+    },
+    {
+      "id": "m-98e757ed4bd6",
+      "text": "lamb shoulder"
+    },
+    {
+      "id": "m-9b3795124604",
+      "text": "chili sauce"
+    },
+    {
+      "id": "m-9bdfb773f000",
+      "text": "milk tea powder, 3-in-1"
+    },
+    {
+      "id": "m-9caedfd7dc69",
+      "text": "chilli"
+    },
+    {
+      "id": "m-9d9f419c73db",
+      "text": "glutinous rice"
+    },
+    {
+      "id": "m-9db384713e88",
+      "text": "full cream milk"
+    },
+    {
+      "id": "m-9e1cb89cd3a2",
+      "text": "coconut-scented cooking oil blend"
+    },
+    {
+      "id": "m-9e59f8d4ef0a",
+      "text": "morning glory greens"
+    },
+    {
+      "id": "m-9e64b4321754",
+      "text": "fresh milk"
+    },
+    {
+      "id": "m-9f2ce5137f51",
+      "text": "evaporated creamer, tin"
+    },
+    {
+      "id": "m-9f8be5ec8eda",
+      "text": "virgin coconut oil, 500 ml"
+    },
+    {
+      "id": "m-9faf968021f4",
+      "text": "chicken stok"
+    },
+    {
+      "id": "m-a03bf26ff569",
+      "text": "whole chicken"
+    },
+    {
+      "id": "m-a13e0946d03e",
+      "text": "flat rice noodles"
+    },
+    {
+      "id": "m-a5127d4764b7",
+      "text": "garlic bread"
+    },
+    {
+      "id": "m-a518856a52ab",
+      "text": "rice flour, 500 g"
+    },
+    {
+      "id": "m-a58345d2e17c",
+      "text": "bawang putih"
+    },
+    {
+      "id": "m-a9655f338fd6",
+      "text": "ground beef"
+    },
+    {
+      "id": "m-aa702f7e907a",
+      "text": "iceberg lettuce"
+    },
+    {
+      "id": "m-aaba8f0eea26",
+      "text": "tomato soup, canned"
+    },
+    {
+      "id": "m-ab3787f44a68",
+      "text": "kicap cair"
+    },
+    {
+      "id": "m-ab87472eee11",
+      "text": "dried anchovies"
+    },
+    {
+      "id": "m-ac5a44854430",
+      "text": "kuey teow"
+    },
+    {
+      "id": "m-ad78e9e0338a",
+      "text": "mackerel"
+    },
+    {
+      "id": "m-afc94df6d4b7",
+      "text": "tomatos"
+    },
+    {
+      "id": "m-b03c789647cf",
+      "text": "egss"
+    },
+    {
+      "id": "m-b0707b45a1f2",
+      "text": "coconut milk"
+    },
+    {
+      "id": "m-b0db4b306548",
+      "text": "telur masin"
+    },
+    {
+      "id": "m-b0e2d1c1a25b",
+      "text": "cabage"
+    },
+    {
+      "id": "m-b32e9bc91510",
+      "text": "telur"
+    },
+    {
+      "id": "m-b4be8cba777c",
+      "text": "durian paste"
+    },
+    {
+      "id": "m-b6db0b574e00",
+      "text": "susu pekat manis"
+    },
+    {
+      "id": "m-b8565f8f6017",
+      "text": "plant-based chicken-style pieces"
+    },
+    {
+      "id": "m-bb102c834692",
+      "text": "cauliflower rice crackers"
+    },
+    {
+      "id": "m-bb2499b50dca",
+      "text": "tofoo"
+    },
+    {
+      "id": "m-bd1b4b3cbc69",
+      "text": "cauliflower florets"
+    },
+    {
+      "id": "m-bf119b4574ec",
+      "text": "oyster sauce"
+    },
+    {
+      "id": "m-bfaaab481fe8",
+      "text": "white rice"
+    },
+    {
+      "id": "m-c1dde63b5831",
+      "text": "tofu pudding dessert"
+    },
+    {
+      "id": "m-c3ec3704c891",
+      "text": "healthy stuff"
+    },
+    {
+      "id": "m-c410f47349f3",
+      "text": "rice crackers"
+    },
+    {
+      "id": "m-c4807ac998e3",
+      "text": "red onion"
+    },
+    {
+      "id": "m-c64284946dbc",
+      "text": "coconut water"
+    },
+    {
+      "id": "m-c6f4fcfc0a07",
+      "text": "telur itik"
+    },
+    {
+      "id": "m-c7a026a5e53c",
+      "text": "tauhu"
+    },
+    {
+      "id": "m-ca9728f5335d",
+      "text": "jasmine rice, 5 kg"
+    },
+    {
+      "id": "m-cd1e1b9a6d8e",
+      "text": "saffron threads"
+    },
+    {
+      "id": "m-ce1b15814f8c",
+      "text": "fresh egg noodles"
+    },
+    {
+      "id": "m-ce72e9454a4f",
+      "text": "mackeral"
+    },
+    {
+      "id": "m-ceda3def770f",
+      "text": "sweetened condensed milk"
+    },
+    {
+      "id": "m-d18574310208",
+      "text": "coconut cookies"
+    },
+    {
+      "id": "m-d3e07587f06e",
+      "text": "chiken breast"
+    },
+    {
+      "id": "m-db03ede2ba28",
+      "text": "tempeh"
+    },
+    {
+      "id": "m-dc26bb1524c5",
+      "text": "light soy sauce"
+    },
+    {
+      "id": "m-de8a858d0338",
+      "text": "bebola ikan"
+    },
+    {
+      "id": "m-e3051e6f7b3f",
+      "text": "egg tarts"
+    },
+    {
+      "id": "m-e41ec902669e",
+      "text": "condensed milk"
+    },
+    {
+      "id": "m-e450c9cfb738",
+      "text": "garlik"
+    },
+    {
+      "id": "m-e6b56b9002a7",
+      "text": "rice vermicelli"
+    },
+    {
+      "id": "m-e8ef162524b5",
+      "text": "duck egg"
+    },
+    {
+      "id": "m-e9727aff178e",
+      "text": "beras"
+    },
+    {
+      "id": "m-e9dba4eca46a",
+      "text": "daging kisar"
+    },
+    {
+      "id": "m-eb01aacc0508",
+      "text": "the usual"
+    },
+    {
+      "id": "m-eee25b2077b3",
+      "text": "wholegrain rice"
+    },
+    {
+      "id": "m-efc8f7b71e29",
+      "text": "chicken thighs"
+    },
+    {
+      "id": "m-f07e6ea0bfdd",
+      "text": "onion"
+    },
+    {
+      "id": "m-f13350ac79ef",
+      "text": "chili-flavoured crisps"
+    },
+    {
+      "id": "m-f49380b9cfc4",
+      "text": "fishballs"
+    },
+    {
+      "id": "m-f5a3e698e7f7",
+      "text": "cili kering"
+    },
+    {
+      "id": "m-f67f885d02cd",
+      "text": "kobis"
+    },
+    {
+      "id": "m-fa1c94a23592",
+      "text": "coconut oil"
+    },
+    {
+      "id": "m-fa571fc1959d",
+      "text": "grade A eggs"
+    },
+    {
+      "id": "m-fb0d5ec5d2af",
+      "text": "cabbage"
+    },
+    {
+      "id": "m-fb9159e65332",
+      "text": "red chillies"
+    },
+    {
+      "id": "m-fe95d3dcfc7c",
+      "text": "beef briskit"
+    }
+  ],
+  "labels": {},
+  "notes": {}
+}

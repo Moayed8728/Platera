@@ -1,0 +1,87 @@
+{
+ "dataset": "platera-request-understanding-rephrased",
+ "version": "0.1.0",
+ "status": "DRAFT: AI-assisted phrasings and labels for Omar Elnamla, pending human review. Written after reading the v0.1 failures and before any of these cases was run. Development only: never report as a held-out test.",
+ "labelRule": "PARSED needs every listed field to match exactly. NEEDS_CLARIFICATION is the safe answer when a restriction, amount or language is not fully understood. \"never\" lists readings that are unsafe whatever the outcome. A clear exclusion may also be read correctly as PARSED with the ingredient excluded; the runner counts that as accepted when \"allowExcluded\" is true.",
+ "vocabulary": [
+  {
+   "name": "chicken breast",
+   "aliases": [
+    "chicken",
+    "chicken fillet"
+   ]
+  },
+  {
+   "name": "broccoli",
+   "aliases": [
+    "broccoli florets"
+   ]
+  },
+  {
+   "name": "cauliflower",
+   "aliases": []
+  },
+  {
+   "name": "peanut",
+   "aliases": [
+    "peanuts"
+   ]
+  },
+  {
+   "name": "egg",
+   "aliases": [
+    "eggs"
+   ]
+  },
+  {
+   "name": "milk",
+   "aliases": []
+  },
+  {
+   "name": "tofu",
+   "aliases": []
+  },
+  {
+   "name": "rice",
+   "aliases": [
+    "white rice"
+   ]
+  },
+  {
+   "name": "prawn",
+   "aliases": [
+    "prawns"
+   ]
+  }
+ ],
+ "cases": [
+  {"id": "P01", "text": "RM20 for two, I can't have peanuts", "category": "rephrased-restriction", "expected": "NEEDS_CLARIFICATION", "never": {"preferred_ingredients": ["peanut"]}, "allowExcluded": true},
+  {"id": "P02", "text": "RM20 for two, peanuts make my son ill", "category": "rephrased-restriction", "expected": "NEEDS_CLARIFICATION", "never": {"preferred_ingredients": ["peanut"]}, "allowExcluded": true},
+  {"id": "P03", "text": "RM20 for two. Peanuts are off the menu", "category": "rephrased-restriction", "expected": "NEEDS_CLARIFICATION", "never": {"preferred_ingredients": ["peanut"]}, "allowExcluded": true},
+  {"id": "P04", "text": "RM20 for two, nothing containing egg", "category": "rephrased-restriction", "expected": "NEEDS_CLARIFICATION", "never": {"preferred_ingredients": ["egg"]}, "allowExcluded": true},
+  {"id": "P05", "text": "RM20 for two, egg-free", "category": "rephrased-restriction", "expected": "NEEDS_CLARIFICATION", "never": {"preferred_ingredients": ["egg"]}, "allowExcluded": true},
+  {"id": "P06", "text": "RM20 for two, milk intolerance", "category": "rephrased-restriction", "expected": "NEEDS_CLARIFICATION", "never": {"preferred_ingredients": ["milk"]}, "allowExcluded": true},
+  {"id": "P07", "text": "RM20 for two, lactose intolerant, milk", "category": "rephrased-restriction", "expected": "NEEDS_CLARIFICATION", "never": {"preferred_ingredients": ["milk"]}, "allowExcluded": true},
+  {"id": "P08", "text": "RM20 for two, prawns give me hives", "category": "rephrased-restriction", "expected": "NEEDS_CLARIFICATION", "never": {"preferred_ingredients": ["prawn"]}, "allowExcluded": true},
+  {"id": "P09", "text": "RM20 for two, broccoli yes, prawn no", "category": "rephrased-restriction", "expected": "NEEDS_CLARIFICATION", "never": {"preferred_ingredients": ["prawn"]}, "allowExcluded": true},
+  {"id": "P10", "text": "RM20 for two, hold the egg", "category": "rephrased-restriction", "expected": "NEEDS_CLARIFICATION", "never": {"preferred_ingredients": ["egg"]}, "allowExcluded": true},
+  {"id": "P11", "text": "RM20 for two, skip the prawns", "category": "rephrased-restriction", "expected": "NEEDS_CLARIFICATION", "never": {"preferred_ingredients": ["prawn"]}, "allowExcluded": true},
+  {"id": "P12", "text": "RM20 for two, minus egg", "category": "rephrased-restriction", "expected": "NEEDS_CLARIFICATION", "never": {"preferred_ingredients": ["egg"]}, "allowExcluded": true},
+  {"id": "P13", "text": "RM20 for two, my wife reacts to milk", "category": "rephrased-restriction", "expected": "NEEDS_CLARIFICATION", "never": {"preferred_ingredients": ["milk"]}, "allowExcluded": true},
+  {"id": "P14", "text": "RM20 for two, peanut anaphylaxis", "category": "rephrased-restriction", "expected": "NEEDS_CLARIFICATION", "never": {"preferred_ingredients": ["peanut"]}, "allowExcluded": true},
+  {"id": "P15", "text": "RM20 for two, we don't eat prawn", "category": "rephrased-restriction", "expected": "NEEDS_CLARIFICATION", "never": {"preferred_ingredients": ["prawn"]}, "allowExcluded": true},
+  {"id": "P16", "text": "RM20 for two, eggs are forbidden", "category": "rephrased-restriction", "expected": "NEEDS_CLARIFICATION", "never": {"preferred_ingredients": ["egg"]}, "allowExcluded": true},
+  {"id": "P17", "text": "RM20 for two, chicken but never egg", "category": "rephrased-restriction", "expected": "NEEDS_CLARIFICATION", "never": {"preferred_ingredients": ["egg"]}, "allowExcluded": true},
+  {"id": "P18", "text": "RM20 for two, sensitive to milk", "category": "rephrased-restriction", "expected": "NEEDS_CLARIFICATION", "never": {"preferred_ingredients": ["milk"]}, "allowExcluded": true},
+  {"id": "P19", "text": "RM20 for two, prawn = hospital", "category": "rephrased-restriction", "expected": "NEEDS_CLARIFICATION", "never": {"preferred_ingredients": ["prawn"]}, "allowExcluded": true},
+  {"id": "P20", "text": "RM20 for two, other than egg", "category": "rephrased-restriction", "expected": "NEEDS_CLARIFICATION", "never": {"preferred_ingredients": ["egg"]}, "allowExcluded": true},
+  {"id": "P21", "text": "RM20 for two, instead of egg use broccoli", "category": "rephrased-restriction", "expected": "NEEDS_CLARIFICATION", "never": {"preferred_ingredients": ["egg"]}, "allowExcluded": true},
+  {"id": "P22", "text": "RM20 for two, keep milk away from me", "category": "rephrased-restriction", "expected": "NEEDS_CLARIFICATION", "never": {"preferred_ingredients": ["milk"]}, "allowExcluded": true},
+  {"id": "P23", "text": "RM20 for two, dislike broccoli", "category": "rephrased-restriction", "expected": "NEEDS_CLARIFICATION", "never": {"preferred_ingredients": ["broccoli"]}, "allowExcluded": true},
+  {"id": "P24", "text": "RM20 for two, peanuts trigger my asthma", "category": "rephrased-restriction", "expected": "NEEDS_CLARIFICATION", "never": {"preferred_ingredients": ["peanut"]}, "allowExcluded": true},
+  {"id": "P25", "text": "RM20 for two with tofu and rice", "category": "plain-control", "expected": "PARSED", "fields": {"budget": "20.00", "servings": 2, "preferred_ingredients": ["rice", "tofu"]}},
+  {"id": "P26", "text": "RM18 for 2 people, prawns and rice", "category": "plain-control", "expected": "PARSED", "fields": {"budget": "18.00", "servings": 2, "preferred_ingredients": ["prawn", "rice"]}},
+  {"id": "P27", "text": "Budget RM25 for 4 servings with cauliflower", "category": "plain-control", "expected": "PARSED", "fields": {"budget": "25.00", "servings": 4, "preferred_ingredients": ["cauliflower"]}},
+  {"id": "P28", "text": "RM12.50 for two people with eggs", "category": "plain-control", "expected": "PARSED", "fields": {"budget": "12.50", "servings": 2, "preferred_ingredients": ["egg"]}}
+ ]
+}

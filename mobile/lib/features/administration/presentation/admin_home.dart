@@ -6,8 +6,9 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/shared_widgets.dart';
 import '../data/admin_api.dart';
 import 'account_detail_sheet.dart';
+import 'account_screen.dart';
+import 'admin_actions.dart';
 import 'admin_lists.dart';
-import 'change_password_screen.dart';
 
 /// Administrator workspace: overview, store approvals, listing moderation, the
 /// account directory and the audit log. Java enforces the ADMIN role; these
@@ -48,9 +49,9 @@ class _AdminHomeState extends ConsumerState<AdminHome> {
         title: Text(_titles[_tab]),
         actions: [
           IconButton(
-            onPressed: () => ChangePasswordScreen.open(context),
-            icon: const Icon(Icons.key_outlined),
-            tooltip: 'Change password',
+            onPressed: () => AccountScreen.open(context),
+            icon: const Icon(Icons.account_circle_outlined),
+            tooltip: 'Your account',
           ),
           IconButton(
             onPressed: () => ref.read(sessionProvider.notifier).signOut(),
@@ -115,104 +116,6 @@ class _AdminHomeState extends ConsumerState<AdminHome> {
   }
 }
 
-/// Asks for the reason that is shown to the merchant and kept in the audit log.
-Future<String?> _askReason(
-  BuildContext context, {
-  required String title,
-  required String action,
-  bool destructive = false,
-}) => showDialog<String>(
-  context: context,
-  builder: (_) =>
-      _ReasonDialog(title: title, action: action, destructive: destructive),
-);
-
-class _ReasonDialog extends StatefulWidget {
-  const _ReasonDialog({
-    required this.title,
-    required this.action,
-    required this.destructive,
-  });
-
-  final String title;
-  final String action;
-  final bool destructive;
-
-  @override
-  State<_ReasonDialog> createState() => _ReasonDialogState();
-}
-
-class _ReasonDialogState extends State<_ReasonDialog> {
-  final _form = GlobalKey<FormState>();
-  final _reason = TextEditingController();
-
-  @override
-  void dispose() {
-    _reason.dispose();
-    super.dispose();
-  }
-
-  void _submit() {
-    if (_form.currentState!.validate()) {
-      Navigator.pop(context, _reason.text.trim());
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return AlertDialog(
-      title: Text(widget.title),
-      content: Form(
-        key: _form,
-        child: TextFormField(
-          controller: _reason,
-          autofocus: true,
-          maxLength: 500,
-          minLines: 2,
-          maxLines: 4,
-          decoration: const InputDecoration(
-            labelText: 'Reason',
-            helperText: 'Saved in the activity log.',
-          ),
-          validator: (value) =>
-              (value ?? '').trim().isEmpty ? 'Enter a reason.' : null,
-        ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel'),
-        ),
-        FilledButton(
-          style: widget.destructive
-              ? FilledButton.styleFrom(backgroundColor: scheme.error)
-              : null,
-          onPressed: _submit,
-          child: Text(widget.action),
-        ),
-      ],
-    );
-  }
-}
-
-/// Runs an administrator change and reports the result.
-Future<void> _apply(
-  BuildContext context,
-  Future<void> Function() change,
-  String done,
-  VoidCallback reload,
-) async {
-  final messenger = ScaffoldMessenger.of(context);
-  try {
-    await change();
-    messenger.showSnackBar(SnackBar(content: Text(done)));
-  } on Object catch (error) {
-    messenger.showSnackBar(SnackBar(content: Text(adminMessage(error))));
-  }
-  reload();
-}
-
 class _OverviewTab extends ConsumerStatefulWidget {
   const _OverviewTab();
 
@@ -221,9 +124,15 @@ class _OverviewTab extends ConsumerStatefulWidget {
 }
 
 class _OverviewTabState extends ConsumerState<_OverviewTab> {
-  late Future<AdminOverview> _overview = _load();
+  late Future<(AdminOverview, AdminStatistics)> _overview = _load();
 
-  Future<AdminOverview> _load() => ref.read(adminApiProvider).overview();
+  Future<(AdminOverview, AdminStatistics)> _load() async {
+    final api = ref.read(adminApiProvider);
+    // Both start at once; ignore() only covers a failure while the overview is
+    // still loading. The await below reports it.
+    final orders = api.statistics()..ignore();
+    return (await api.overview(), await orders);
+  }
 
   void _reload() => setState(() {
     _overview = _load();
@@ -231,7 +140,7 @@ class _OverviewTabState extends ConsumerState<_OverviewTab> {
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<AdminOverview>(
+    return FutureBuilder<(AdminOverview, AdminStatistics)>(
       future: _overview,
       builder: (context, snapshot) {
         if (snapshot.connectionState != ConnectionState.done) {
@@ -246,7 +155,7 @@ class _OverviewTabState extends ConsumerState<_OverviewTab> {
             retry: _reload,
           );
         }
-        final overview = snapshot.requireData;
+        final (overview, orders) = snapshot.requireData;
         final scaler = MediaQuery.textScalerOf(context);
         final tiles = [
           ('Customers', overview['customers'], Icons.people_outline),
@@ -277,6 +186,8 @@ class _OverviewTabState extends ConsumerState<_OverviewTab> {
             overview['listingsHidden'],
             Icons.visibility_off_outlined,
           ),
+          ('Orders placed', orders.placed, Icons.receipt_long_outlined),
+          ('Orders collected', orders.collected, Icons.task_alt),
           (
             'Administrators',
             overview['admins'],
@@ -413,14 +324,14 @@ class _StoresTabState extends ConsumerState<_StoresTab> {
     bool approve,
     VoidCallback reload,
   ) async {
-    final reason = await _askReason(
+    final reason = await askAdminReason(
       context,
       title: approve ? 'Approve ${store.email}?' : 'Reject ${store.email}?',
       action: approve ? 'Approve' : 'Reject',
       destructive: !approve,
     );
     if (reason == null || !mounted) return;
-    await _apply(
+    await applyAdminChange(
       context,
       () => ref
           .read(adminApiProvider)
@@ -507,7 +418,7 @@ class _ListingsTabState extends ConsumerState<_ListingsTab> {
     bool hide,
     VoidCallback reload,
   ) async {
-    final reason = await _askReason(
+    final reason = await askAdminReason(
       context,
       title: hide
           ? 'Hide ${listing.productName} from customers?'
@@ -516,7 +427,7 @@ class _ListingsTabState extends ConsumerState<_ListingsTab> {
       destructive: hide,
     );
     if (reason == null || !mounted) return;
-    await _apply(
+    await applyAdminChange(
       context,
       () => ref
           .read(adminApiProvider)
@@ -537,7 +448,8 @@ enum _RoleFilter {
   final UserRole? role;
 }
 
-/// Read-only account directory with email search, role and status filters.
+/// Account directory with email search, role and status filters. Opening an
+/// account shows its details and the disable or enable action.
 class _UsersTab extends ConsumerStatefulWidget {
   const _UsersTab();
 
@@ -627,7 +539,7 @@ class _UsersTabState extends ConsumerState<_UsersTab> {
             ),
             idOf: (item) => item.id,
             emptyMessage: 'No accounts match.',
-            itemBuilder: (context, user, _) {
+            itemBuilder: (context, user, reload) {
               return ListTile(
                 leading: Icon(
                   user.active
@@ -637,7 +549,11 @@ class _UsersTabState extends ConsumerState<_UsersTab> {
                 title: Text(user.email),
                 subtitle: Text(_describe(user)),
                 trailing: const Icon(Icons.chevron_right),
-                onTap: () => AccountDetailSheet.open(context, user.id),
+                onTap: () => AccountDetailSheet.open(
+                  context,
+                  user.id,
+                  onChanged: reload,
+                ),
               );
             },
           ),
@@ -655,6 +571,8 @@ class _ActivityTab extends ConsumerWidget {
     'MERCHANT_REJECTED': ('Store rejected', Icons.block),
     'LISTING_HIDDEN': ('Listing hidden', Icons.visibility_off_outlined),
     'LISTING_SHOWN': ('Listing shown', Icons.visibility_outlined),
+    'ACCOUNT_DISABLED': ('Account disabled', Icons.person_off_outlined),
+    'ACCOUNT_ENABLED': ('Account enabled', Icons.person_outline),
   };
 
   @override

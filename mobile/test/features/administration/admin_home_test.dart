@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:platera/core/session/session.dart';
 import 'package:platera/features/administration/data/admin_api.dart';
+import 'package:platera/features/administration/presentation/auth_widgets.dart';
 
 import '../../support/fakes.dart';
 
@@ -70,6 +71,7 @@ class FakeAdminApi implements AdminApi {
   }
 
   AdminFailure? failNextDecision;
+  AdminFailure? failNextStatistics;
 
   @override
   Future<AdminOverview> overview() async => AdminOverview({
@@ -79,6 +81,14 @@ class FakeAdminApi implements AdminApi {
         .length,
     'listingsHidden': shelf.where((l) => l.hidden).length,
   });
+
+  @override
+  Future<AdminStatistics> statistics() async {
+    final failure = failNextStatistics;
+    failNextStatistics = null;
+    if (failure != null) throw failure;
+    return const AdminStatistics(placed: 41, collected: 29);
+  }
 
   @override
   Future<AdminPage<MerchantApplication>> merchants(
@@ -172,6 +182,29 @@ class FakeAdminApi implements AdminApi {
     );
   }
 
+  @override
+  Future<AdminUserDetail> setUserActive(
+    String id, {
+    required bool active,
+    required String reason,
+  }) async {
+    final failure = failNextDecision;
+    failNextDecision = null;
+    if (failure != null) throw failure;
+    final index = accounts.indexWhere((u) => u.id == id);
+    final old = accounts[index];
+    accounts[index] = AdminUser(
+      id: id,
+      email: old.email,
+      role: old.role,
+      active: active,
+      createdAt: old.createdAt,
+      merchantApproval: old.merchantApproval,
+    );
+    _log(active ? 'ACCOUNT_ENABLED' : 'ACCOUNT_DISABLED', id, reason);
+    return user(id);
+  }
+
   void _log(String action, String subject, String reason) => audits.add(
     AuditEntry(
       id: 'a${audits.length}',
@@ -206,6 +239,13 @@ Future<void> openTab(WidgetTester tester, String label) async {
   await tester.pumpAndSettle();
 }
 
+Future<void> tapInSheet(WidgetTester tester, String label) async {
+  await tester.ensureVisible(find.text(label));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text(label));
+  await tester.pumpAndSettle();
+}
+
 Future<void> giveReason(
   WidgetTester tester,
   String reason,
@@ -224,6 +264,27 @@ void main() {
     expect(find.text('Customers'), findsOneWidget);
     expect(find.text('12'), findsOneWidget);
     expect(find.text('Stores waiting'), findsOneWidget);
+  });
+
+  testWidgets('the overview shows order counts', (tester) async {
+    await openAdmin(tester);
+    await tester.scrollUntilVisible(find.text('Orders collected'), 200);
+    expect(find.text('Orders placed'), findsOneWidget);
+    expect(find.text('41'), findsOneWidget);
+    expect(find.text('29'), findsOneWidget);
+  });
+
+  testWidgets('failed order counts are an error, not zero', (tester) async {
+    final admin = await openAdmin(tester);
+    admin.failNextStatistics = const AdminFailure('NETWORK');
+    await tester.drag(find.byType(GridView), const Offset(0, 400));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.text('Orders placed'), findsNothing);
+    await tester.tap(find.text('Try again'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Orders placed'), 200);
+    expect(find.text('41'), findsOneWidget);
   });
 
   testWidgets('approving a store needs a reason and is logged', (tester) async {
@@ -354,6 +415,73 @@ void main() {
     expect(find.text('Disabled'), findsOneWidget);
     expect(find.text('Not set, so can\'t sign in'), findsOneWidget);
     expect(find.text('Store approval'), findsNothing);
+  });
+
+  testWidgets('disabling and enabling an account is logged', (tester) async {
+    final admin = await openAdmin(tester);
+    await openTab(tester, 'Accounts');
+    await tester.tap(find.text('shopper@example.com'));
+    await tester.pumpAndSettle();
+
+    await tapInSheet(tester, 'Disable account');
+    await tester.tap(find.widgetWithText(FilledButton, 'Disable'));
+    await tester.pumpAndSettle();
+    expect(find.text('Enter a reason.'), findsOneWidget);
+    await giveReason(tester, 'Repeated abuse', 'Disable');
+    expect(admin.accounts.first.active, isFalse);
+    expect(find.text('Enable account'), findsOneWidget);
+    expect(find.byType(FormErrorBanner), findsNothing);
+
+    await tapInSheet(tester, 'Enable account');
+    await giveReason(tester, 'Appeal accepted', 'Enable');
+    expect(admin.accounts.first.active, isTrue);
+    expect(find.text('Disable account'), findsOneWidget);
+
+    await tester.tapAt(const Offset(10, 10));
+    await tester.pumpAndSettle();
+    await openTab(tester, 'Activity');
+    expect(find.text('Account disabled'), findsOneWidget);
+    expect(find.text('Account enabled'), findsOneWidget);
+  });
+
+  testWidgets('a refused account change is explained', (tester) async {
+    final admin = await openAdmin(tester);
+    await openTab(tester, 'Accounts');
+    await tester.tap(find.text('shopper@example.com'));
+    await tester.pumpAndSettle();
+    admin.failNextDecision = const AdminFailure('STATUS_UNCHANGED');
+
+    await tapInSheet(tester, 'Disable account');
+    await giveReason(tester, 'Too late', 'Disable');
+
+    expect(
+      find.text('This account was already changed by someone else.'),
+      findsOneWidget,
+    );
+    expect(admin.audits, isEmpty);
+    expect(admin.detailRequests, 2);
+  });
+
+  testWidgets('administrators cannot disable themselves', (tester) async {
+    final admin = await openAdmin(tester);
+    admin.accounts.add(
+      AdminUser(
+        id: '00000000-0000-4000-8000-000000000009',
+        email: 'admin@example.com',
+        role: UserRole.admin,
+        active: true,
+        createdAt: DateTime.utc(2026, 11),
+      ),
+    );
+    await openTab(tester, 'Accounts');
+    await tester.tap(find.text('admin@example.com'));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('This is your account, so you can\'t disable it.'),
+      findsOneWidget,
+    );
+    expect(find.text('Disable account'), findsNothing);
   });
 
   testWidgets('store details show the last decision', (tester) async {
@@ -499,5 +627,11 @@ void main() {
     final overview = AdminOverview.fromJson({'customers': 3, 'admins': 1});
     expect(overview['customers'], 3);
     expect(overview['listingsHidden'], 0);
+    final orders = AdminStatistics.fromJson({
+      'ordersPlaced': 5,
+      'ordersCollected': 2,
+    });
+    expect((orders.placed, orders.collected), (5, 2));
+    expect(() => AdminStatistics.fromJson(const {}), throwsA(anything));
   });
 }

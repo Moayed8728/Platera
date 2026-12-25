@@ -25,7 +25,7 @@ class AuthenticationIntegrationTest extends PostgresIntegrationTest {
         var versions = jdbc.queryForList(
                 "SELECT coalesce(version, 'R') FROM flyway_schema_history WHERE success ORDER BY installed_rank",
                 String.class);
-        assertThat(versions).containsExactly("1", "2", "3", "4", "5", "6", "R", "R", "R", "R");
+        assertThat(versions).containsExactly("1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "R", "R", "R", "R");
         assertThat(jdbc.queryForObject(
                 "SELECT status || ' ' || merchant_approval FROM app_user WHERE email = 'merchant@example.invalid'",
                 String.class))
@@ -179,9 +179,25 @@ class AuthenticationIntegrationTest extends PostgresIntegrationTest {
                 .andExpect(status().isForbidden())
                 .andExpect(jsonPath("$.code").value("FORBIDDEN"));
         mvc.perform(get("/api/v1/admin/statistics").header("Authorization", "Bearer " + admin))
-                .andExpect(status().isNotFound());
+                .andExpect(status().isOk());
         mvc.perform(get("/api/v1/users/me").header("Authorization", "Bearer " + admin))
                 .andExpect(jsonPath("$.role").value("ADMIN"));
+    }
+
+    @Test
+    void customerCommerceRoutesRefuseOtherRolesBeforeAnyController() throws Exception {
+        for (var email : new String[] {"admin@example.invalid", "merchant@example.invalid"}) {
+            var token = signInToken(email, DEMO_PASSWORD);
+            // The last path has no controller: 403 instead of 404 shows that the route rule itself refuses the role.
+            for (var path : new String[] {"/api/v1/cart", "/api/v1/orders", "/api/v1/orders/" + UUID.randomUUID(),
+                    "/api/v1/checkout/not-a-route"}) {
+                mvc.perform(get(path).header("Authorization", "Bearer " + token))
+                        .andExpect(status().isForbidden())
+                        .andExpect(jsonPath("$.code").value("FORBIDDEN"));
+            }
+        }
+        var customer = signInToken("customer@example.invalid", DEMO_PASSWORD);
+        mvc.perform(get("/api/v1/orders").header("Authorization", "Bearer " + customer)).andExpect(status().isOk());
     }
 
     @Test
@@ -200,8 +216,10 @@ class AuthenticationIntegrationTest extends PostgresIntegrationTest {
         register("explorer@example.invalid", PASSWORD).andExpect(status().isCreated());
         var token = signInToken("explorer@example.invalid", PASSWORD);
 
-        mvc.perform(get("/api/v1/orders").header("Authorization", "Bearer " + token))
-                .andExpect(status().isForbidden());
+        for (var request : java.util.List.of(get("/api/v1/not-a-route"), post("/api/v1/users/me"),
+                get("/api/v1/users"), get("/actuator/env"))) {
+            mvc.perform(request.header("Authorization", "Bearer " + token)).andExpect(status().isForbidden());
+        }
     }
 
     @Test

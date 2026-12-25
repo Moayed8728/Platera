@@ -1,0 +1,53 @@
+{
+  "protocol": "eval-002-model-evidence-check-v1",
+  "passed": 24,
+  "total": 24,
+  "checks": {
+    "matching: report checksum": true,
+    "matching: ann export checksum": true,
+    "matching: ann checkpoint checksum": true,
+    "matching: dnn export checksum": true,
+    "matching: dnn checkpoint checksum": true,
+    "matching: trained on the frozen v0.2 splits": true,
+    "matching: train and validation pair files unchanged": true,
+    "matching: test pairs were not a training input": true,
+    "matching: test not scored": true,
+    "matching: production withheld": true,
+    "cnn: one checkpoint in every record": true,
+    "cnn: candidate names the committed calibration": true,
+    "cnn: candidate names the committed CPU replay": true,
+    "cnn: splits match the audited proposal": true,
+    "cnn: approval, calibration and audit name the same known validation set": true,
+    "cnn: approval, calibration and audit name the same unknown pool": true,
+    "cnn: accuracy and macro F1 follow from the confusion matrix": true,
+    "cnn: confusion rows match the validation class counts": true,
+    "cnn: best epoch has the lowest validation loss": true,
+    "cnn: baselines used the same train and validation sets": true,
+    "cnn: CPU replay equals the calibration": true,
+    "cnn: rejection rate is within the approved cap": true,
+    "cnn: protected test and OOD sets not scored": true,
+    "cnn: production withheld": true
+  },
+  "analysis": {
+    "unknownGroupFalseAcceptance": {
+      "accepted": 66,
+      "groups": 1333,
+      "rate": 0.04951237809452363,
+      "wilson95": [
+        0.039106151846400504,
+        0.06250758695889341
+      ]
+    },
+    "knownAccepted": {
+      "accepted": 360,
+      "images": 1190,
+      "rate": 0.3025210084033613,
+      "wilson95": [
+        0.2770920743596941,
+        0.32922081038106743
+      ]
+    },
+    "caution": "The threshold was chosen on these same images, so both intervals are optimistic."
+  },
+  "notVerified": "Image files and split membership lists are outside Git, so image checksums, grouping and the calibration scores themselves were not recomputed."
+}

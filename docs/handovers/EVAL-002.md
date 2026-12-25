@@ -68,3 +68,46 @@ Branch `docs/EVAL-002-scenarios`, from `main` `2354565`. Prepared with AI assist
 3. Malay matching needs curated aliases or different features, not a larger network.
 
 **Issue #40 remains partially covered.** Still open: Omar's label review, a second annotator and adjudication, catalog facts from Garrah, images, and the held-out neural test after label review. The search benchmark is generated from a seed. A held-out request set still has to be written by someone who has not seen these results.
+
+## Follow-up: human review workflow and model evidence (25 December 2026)
+
+Branch `docs/EVAL-002-human-review`, from `main` `af10dee`. Prepared with AI assistance (Claude Code); the human owner reviews it.
+
+- [Human review instructions](../evaluation/matching/HUMAN_REVIEW.md) and `scripts/annotation_review.py`: progress, agreement, adjudication sheet, attestation and the v0.3 release. Tested with simulated sheets only. **No human label exists yet.**
+- [CNN evidence review](../evaluation/images/cnn-mendeley-known-v1/REVIEW.md), `scripts/verify_model_evidence.py` and `scripts/cnn_rejection_probe.py`.
+- [Scenario rerun](../evaluation/responsible-ai/RESULTS.md#rerun-on-main-after-the-fixes) on `main`, with new phrasings.
+- `scripts/evaluation_data.py`: a dataset may carry a fixed `assignment` of families to splits. v0.1 and v0.2 still reproduce byte for byte.
+
+No model, threshold, production code, frozen dataset, contract, dependency or workflow is changed. The held-out matching test, the known-class image test and OOD data were not scored.
+
+### Findings
+
+1. **CNN rejection fails on images unlike its calibration set:** 275 of 600 generated images without a vegetable were accepted. The candidate must stay off.
+2. **33 of the 212 matching items are named in the annotation guidelines**, so agreement is also reported without them.
+3. Moayed's parser and shortfall fixes work, including on 24 new restriction phrasings.
+4. The ANN and DNN validation counts on `main` were reproduced exactly (F1 0.612 and 0.582; logistic regression 0.632).
+
+### Checks (Windows 11, Python 3.12.15, CPU)
+
+| Check | Result |
+|---|---|
+| `pytest scripts/tests` with numpy 2.5.5, scikit-learn 1.10.0, Pillow 12.3.0 and rapidfuzz 3.14.5 | 44 passed |
+| `uv run --locked pytest ../scripts/tests -q` in `ai-service` | 39 passed, 2 skipped (they need the packages above) |
+| `uv run --locked pytest -q` in `ai-service` | 250 passed |
+| `evaluation_data.py check` for v0.1 and v0.2 | Both pass |
+| `verify_model_evidence.py` | 24 of 24 |
+| `cnn_rejection_probe.py`, run three times | Identical output |
+
+Not run: remote CI, which does not include `scripts/tests` (open question for Moayed), and the backend and mobile suites (no files changed there).
+
+### Still needed
+
+| Who | Action |
+|---|---|
+| Omar Elnamla | Label 212 items in `C:/Platera-review/annotator-A`. Confirm or correct the two image approvals recorded in his name |
+| Omar Qaid | Accept or decline annotator B; if accepted, label the blank package |
+| Garrah Thabit | Confirm or replace the 43 non-catalog ingredients |
+| Moayed Mohamed | Adjudicate; accept or amend protocol EVAL-1; decide on the CNN rejection finding; provide an OOD set from another source; decide whether `scripts/tests` joins CI |
+| A person who has not seen the cases | Write a held-out request set |
+
+**Issue #40 remains partially covered.** Its independent annotation and held-out CNN criteria are not met.

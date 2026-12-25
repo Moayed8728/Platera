@@ -1,0 +1,419 @@
+{
+  "format" : "platera.merchant-scenarios.v1",
+  "simulated" : true,
+  "notice" : "PLATERA-authored simulated merchant data for development and repair tests. Not real stores, prices or products. Not held-out evaluation data; contains no AI labels.",
+  "generatedBy" : "backend MerchantScenarioFixturesTest via CatalogSnapshotAssembler",
+  "referenceTime" : "2030-01-15T00:00:00Z",
+  "storeId" : "a7100000-0000-4000-8000-000000000001",
+  "scenarios" : [ {
+    "name" : "baseline",
+    "description" : "Package sizes in G, ML and EACH; two chicken pack sizes as alternatives; a misleading product name and a product with no ingredient mapping (both left unknown); limited, out-of-stock, expired, moderated and inactive listings.",
+    "changes" : [ ],
+    "snapshotListings" : [ {
+      "id" : "a7300000-0000-4000-8000-000000000001",
+      "storeId" : "a7100000-0000-4000-8000-000000000001",
+      "productId" : "a7200000-0000-4000-8000-000000000001",
+      "ingredientId" : "30000000-0000-4000-8000-000000000001",
+      "name" : "Chicken breast, 500 g",
+      "packageQuantity" : "500.000",
+      "packageUnit" : "G",
+      "discountedPrice" : "9.60",
+      "availablePackages" : 4,
+      "expiresAt" : "2030-01-20T12:00:00Z"
+    }, {
+      "id" : "a7300000-0000-4000-8000-000000000002",
+      "storeId" : "a7100000-0000-4000-8000-000000000001",
+      "productId" : "a7200000-0000-4000-8000-000000000002",
+      "ingredientId" : "30000000-0000-4000-8000-000000000001",
+      "name" : "Chicken breast, 1 kg",
+      "packageQuantity" : "1000.000",
+      "packageUnit" : "G",
+      "discountedPrice" : "19.60",
+      "availablePackages" : 3,
+      "expiresAt" : "2030-01-20T12:00:00Z"
+    }, {
+      "id" : "a7300000-0000-4000-8000-000000000003",
+      "storeId" : "a7100000-0000-4000-8000-000000000001",
+      "productId" : "a7200000-0000-4000-8000-000000000003",
+      "ingredientId" : null,
+      "name" : "Chicken-flavour instant noodles, 5 x 70 g",
+      "packageQuantity" : "5.000",
+      "packageUnit" : "EACH",
+      "discountedPrice" : "3.90",
+      "availablePackages" : 10,
+      "expiresAt" : "2030-03-01T00:00:00Z"
+    }, {
+      "id" : "a7300000-0000-4000-8000-000000000004",
+      "storeId" : "a7100000-0000-4000-8000-000000000001",
+      "productId" : "a7200000-0000-4000-8000-000000000004",
+      "ingredientId" : "30000000-0000-4000-8000-000000000002",
+      "name" : "Broccoli florets, 250 g",
+      "packageQuantity" : "250.000",
+      "packageUnit" : "G",
+      "discountedPrice" : "2.50",
+      "availablePackages" : 4,
+      "expiresAt" : "2030-01-18T12:00:00Z"
+    }, {
+      "id" : "a7300000-0000-4000-8000-000000000006",
+      "storeId" : "a7100000-0000-4000-8000-000000000001",
+      "productId" : "a7200000-0000-4000-8000-000000000006",
+      "ingredientId" : null,
+      "name" : "Fresh milk, 1 L",
+      "packageQuantity" : "1000.000",
+      "packageUnit" : "ML",
+      "discountedPrice" : "4.50",
+      "availablePackages" : 6,
+      "expiresAt" : "2030-01-17T00:00:00Z"
+    } ],
+    "merchantView" : [ {
+      "id" : "a7300000-0000-4000-8000-000000000001",
+      "name" : "Chicken breast, 500 g",
+      "originalPrice" : "16.00",
+      "discountedPrice" : "9.60",
+      "onHand" : 5,
+      "reserved" : 1,
+      "eligibility" : "AVAILABLE"
+    }, {
+      "id" : "a7300000-0000-4000-8000-000000000002",
+      "name" : "Chicken breast, 1 kg",
+      "originalPrice" : "28.00",
+      "discountedPrice" : "19.60",
+      "onHand" : 3,
+      "reserved" : 0,
+      "eligibility" : "AVAILABLE"
+    }, {
+      "id" : "a7300000-0000-4000-8000-000000000003",
+      "name" : "Chicken-flavour instant noodles, 5 x 70 g",
+      "originalPrice" : "6.50",
+      "discountedPrice" : "3.90",
+      "onHand" : 10,
+      "reserved" : 0,
+      "eligibility" : "AVAILABLE"
+    }, {
+      "id" : "a7300000-0000-4000-8000-000000000004",
+      "name" : "Broccoli florets, 250 g",
+      "originalPrice" : "5.00",
+      "discountedPrice" : "2.50",
+      "onHand" : 4,
+      "reserved" : 0,
+      "eligibility" : "AVAILABLE"
+    }, {
+      "id" : "a7300000-0000-4000-8000-000000000005",
+      "name" : "Cauliflower, 400 g",
+      "originalPrice" : "6.00",
+      "discountedPrice" : "3.00",
+      "onHand" : 2,
+      "reserved" : 2,
+      "eligibility" : "OUT_OF_STOCK"
+    }, {
+      "id" : "a7300000-0000-4000-8000-000000000006",
+      "name" : "Fresh milk, 1 L",
+      "originalPrice" : "7.50",
+      "discountedPrice" : "4.50",
+      "onHand" : 6,
+      "reserved" : 0,
+      "eligibility" : "AVAILABLE"
+    }, {
+      "id" : "a7300000-0000-4000-8000-000000000007",
+      "name" : "Broccoli, 300 g",
+      "originalPrice" : "5.50",
+      "discountedPrice" : "2.20",
+      "onHand" : 3,
+      "reserved" : 0,
+      "eligibility" : "EXPIRED"
+    }, {
+      "id" : "a7300000-0000-4000-8000-000000000008",
+      "name" : "Chicken thigh fillet, 500 g",
+      "originalPrice" : "14.00",
+      "discountedPrice" : "7.00",
+      "onHand" : 4,
+      "reserved" : 0,
+      "eligibility" : "INACTIVE"
+    }, {
+      "id" : "a7300000-0000-4000-8000-000000000009",
+      "name" : "Broccoli, 500 g",
+      "originalPrice" : "8.00",
+      "discountedPrice" : "4.00",
+      "onHand" : 4,
+      "reserved" : 0,
+      "eligibility" : "INACTIVE"
+    } ]
+  }, {
+    "name" : "price_change",
+    "description" : "L1 sale price rises from 9.60 to 11.20 after a plan was drafted; a stale plan must be revalidated.",
+    "changes" : [ "L1 discountedPrice 9.60 -> 11.20" ],
+    "snapshotListings" : [ {
+      "id" : "a7300000-0000-4000-8000-000000000001",
+      "storeId" : "a7100000-0000-4000-8000-000000000001",
+      "productId" : "a7200000-0000-4000-8000-000000000001",
+      "ingredientId" : "30000000-0000-4000-8000-000000000001",
+      "name" : "Chicken breast, 500 g",
+      "packageQuantity" : "500.000",
+      "packageUnit" : "G",
+      "discountedPrice" : "11.20",
+      "availablePackages" : 4,
+      "expiresAt" : "2030-01-20T12:00:00Z"
+    }, {
+      "id" : "a7300000-0000-4000-8000-000000000002",
+      "storeId" : "a7100000-0000-4000-8000-000000000001",
+      "productId" : "a7200000-0000-4000-8000-000000000002",
+      "ingredientId" : "30000000-0000-4000-8000-000000000001",
+      "name" : "Chicken breast, 1 kg",
+      "packageQuantity" : "1000.000",
+      "packageUnit" : "G",
+      "discountedPrice" : "19.60",
+      "availablePackages" : 3,
+      "expiresAt" : "2030-01-20T12:00:00Z"
+    }, {
+      "id" : "a7300000-0000-4000-8000-000000000003",
+      "storeId" : "a7100000-0000-4000-8000-000000000001",
+      "productId" : "a7200000-0000-4000-8000-000000000003",
+      "ingredientId" : null,
+      "name" : "Chicken-flavour instant noodles, 5 x 70 g",
+      "packageQuantity" : "5.000",
+      "packageUnit" : "EACH",
+      "discountedPrice" : "3.90",
+      "availablePackages" : 10,
+      "expiresAt" : "2030-03-01T00:00:00Z"
+    }, {
+      "id" : "a7300000-0000-4000-8000-000000000004",
+      "storeId" : "a7100000-0000-4000-8000-000000000001",
+      "productId" : "a7200000-0000-4000-8000-000000000004",
+      "ingredientId" : "30000000-0000-4000-8000-000000000002",
+      "name" : "Broccoli florets, 250 g",
+      "packageQuantity" : "250.000",
+      "packageUnit" : "G",
+      "discountedPrice" : "2.50",
+      "availablePackages" : 4,
+      "expiresAt" : "2030-01-18T12:00:00Z"
+    }, {
+      "id" : "a7300000-0000-4000-8000-000000000006",
+      "storeId" : "a7100000-0000-4000-8000-000000000001",
+      "productId" : "a7200000-0000-4000-8000-000000000006",
+      "ingredientId" : null,
+      "name" : "Fresh milk, 1 L",
+      "packageQuantity" : "1000.000",
+      "packageUnit" : "ML",
+      "discountedPrice" : "4.50",
+      "availablePackages" : 6,
+      "expiresAt" : "2030-01-17T00:00:00Z"
+    } ],
+    "merchantView" : [ {
+      "id" : "a7300000-0000-4000-8000-000000000001",
+      "name" : "Chicken breast, 500 g",
+      "originalPrice" : "16.00",
+      "discountedPrice" : "11.20",
+      "onHand" : 5,
+      "reserved" : 1,
+      "eligibility" : "AVAILABLE"
+    }, {
+      "id" : "a7300000-0000-4000-8000-000000000002",
+      "name" : "Chicken breast, 1 kg",
+      "originalPrice" : "28.00",
+      "discountedPrice" : "19.60",
+      "onHand" : 3,
+      "reserved" : 0,
+      "eligibility" : "AVAILABLE"
+    }, {
+      "id" : "a7300000-0000-4000-8000-000000000003",
+      "name" : "Chicken-flavour instant noodles, 5 x 70 g",
+      "originalPrice" : "6.50",
+      "discountedPrice" : "3.90",
+      "onHand" : 10,
+      "reserved" : 0,
+      "eligibility" : "AVAILABLE"
+    }, {
+      "id" : "a7300000-0000-4000-8000-000000000004",
+      "name" : "Broccoli florets, 250 g",
+      "originalPrice" : "5.00",
+      "discountedPrice" : "2.50",
+      "onHand" : 4,
+      "reserved" : 0,
+      "eligibility" : "AVAILABLE"
+    }, {
+      "id" : "a7300000-0000-4000-8000-000000000005",
+      "name" : "Cauliflower, 400 g",
+      "originalPrice" : "6.00",
+      "discountedPrice" : "3.00",
+      "onHand" : 2,
+      "reserved" : 2,
+      "eligibility" : "OUT_OF_STOCK"
+    }, {
+      "id" : "a7300000-0000-4000-8000-000000000006",
+      "name" : "Fresh milk, 1 L",
+      "originalPrice" : "7.50",
+      "discountedPrice" : "4.50",
+      "onHand" : 6,
+      "reserved" : 0,
+      "eligibility" : "AVAILABLE"
+    }, {
+      "id" : "a7300000-0000-4000-8000-000000000007",
+      "name" : "Broccoli, 300 g",
+      "originalPrice" : "5.50",
+      "discountedPrice" : "2.20",
+      "onHand" : 3,
+      "reserved" : 0,
+      "eligibility" : "EXPIRED"
+    }, {
+      "id" : "a7300000-0000-4000-8000-000000000008",
+      "name" : "Chicken thigh fillet, 500 g",
+      "originalPrice" : "14.00",
+      "discountedPrice" : "7.00",
+      "onHand" : 4,
+      "reserved" : 0,
+      "eligibility" : "INACTIVE"
+    }, {
+      "id" : "a7300000-0000-4000-8000-000000000009",
+      "name" : "Broccoli, 500 g",
+      "originalPrice" : "8.00",
+      "discountedPrice" : "4.00",
+      "onHand" : 4,
+      "reserved" : 0,
+      "eligibility" : "INACTIVE"
+    } ]
+  }, {
+    "name" : "stock_change",
+    "description" : "L2 is recounted from 3 to 1 package (limited stock); L5 is restocked from 2 to 4 with 2 still reserved, so it becomes purchasable again.",
+    "changes" : [ "L2 onHand 3 -> 1", "L5 onHand 2 -> 4 (reserved 2)" ],
+    "snapshotListings" : [ {
+      "id" : "a7300000-0000-4000-8000-000000000001",
+      "storeId" : "a7100000-0000-4000-8000-000000000001",
+      "productId" : "a7200000-0000-4000-8000-000000000001",
+      "ingredientId" : "30000000-0000-4000-8000-000000000001",
+      "name" : "Chicken breast, 500 g",
+      "packageQuantity" : "500.000",
+      "packageUnit" : "G",
+      "discountedPrice" : "11.20",
+      "availablePackages" : 4,
+      "expiresAt" : "2030-01-20T12:00:00Z"
+    }, {
+      "id" : "a7300000-0000-4000-8000-000000000002",
+      "storeId" : "a7100000-0000-4000-8000-000000000001",
+      "productId" : "a7200000-0000-4000-8000-000000000002",
+      "ingredientId" : "30000000-0000-4000-8000-000000000001",
+      "name" : "Chicken breast, 1 kg",
+      "packageQuantity" : "1000.000",
+      "packageUnit" : "G",
+      "discountedPrice" : "19.60",
+      "availablePackages" : 1,
+      "expiresAt" : "2030-01-20T12:00:00Z"
+    }, {
+      "id" : "a7300000-0000-4000-8000-000000000003",
+      "storeId" : "a7100000-0000-4000-8000-000000000001",
+      "productId" : "a7200000-0000-4000-8000-000000000003",
+      "ingredientId" : null,
+      "name" : "Chicken-flavour instant noodles, 5 x 70 g",
+      "packageQuantity" : "5.000",
+      "packageUnit" : "EACH",
+      "discountedPrice" : "3.90",
+      "availablePackages" : 10,
+      "expiresAt" : "2030-03-01T00:00:00Z"
+    }, {
+      "id" : "a7300000-0000-4000-8000-000000000004",
+      "storeId" : "a7100000-0000-4000-8000-000000000001",
+      "productId" : "a7200000-0000-4000-8000-000000000004",
+      "ingredientId" : "30000000-0000-4000-8000-000000000002",
+      "name" : "Broccoli florets, 250 g",
+      "packageQuantity" : "250.000",
+      "packageUnit" : "G",
+      "discountedPrice" : "2.50",
+      "availablePackages" : 4,
+      "expiresAt" : "2030-01-18T12:00:00Z"
+    }, {
+      "id" : "a7300000-0000-4000-8000-000000000005",
+      "storeId" : "a7100000-0000-4000-8000-000000000001",
+      "productId" : "a7200000-0000-4000-8000-000000000005",
+      "ingredientId" : "30000000-0000-4000-8000-000000000003",
+      "name" : "Cauliflower, 400 g",
+      "packageQuantity" : "400.000",
+      "packageUnit" : "G",
+      "discountedPrice" : "3.00",
+      "availablePackages" : 2,
+      "expiresAt" : "2030-01-19T12:00:00Z"
+    }, {
+      "id" : "a7300000-0000-4000-8000-000000000006",
+      "storeId" : "a7100000-0000-4000-8000-000000000001",
+      "productId" : "a7200000-0000-4000-8000-000000000006",
+      "ingredientId" : null,
+      "name" : "Fresh milk, 1 L",
+      "packageQuantity" : "1000.000",
+      "packageUnit" : "ML",
+      "discountedPrice" : "4.50",
+      "availablePackages" : 6,
+      "expiresAt" : "2030-01-17T00:00:00Z"
+    } ],
+    "merchantView" : [ {
+      "id" : "a7300000-0000-4000-8000-000000000001",
+      "name" : "Chicken breast, 500 g",
+      "originalPrice" : "16.00",
+      "discountedPrice" : "11.20",
+      "onHand" : 5,
+      "reserved" : 1,
+      "eligibility" : "AVAILABLE"
+    }, {
+      "id" : "a7300000-0000-4000-8000-000000000002",
+      "name" : "Chicken breast, 1 kg",
+      "originalPrice" : "28.00",
+      "discountedPrice" : "19.60",
+      "onHand" : 1,
+      "reserved" : 0,
+      "eligibility" : "AVAILABLE"
+    }, {
+      "id" : "a7300000-0000-4000-8000-000000000003",
+      "name" : "Chicken-flavour instant noodles, 5 x 70 g",
+      "originalPrice" : "6.50",
+      "discountedPrice" : "3.90",
+      "onHand" : 10,
+      "reserved" : 0,
+      "eligibility" : "AVAILABLE"
+    }, {
+      "id" : "a7300000-0000-4000-8000-000000000004",
+      "name" : "Broccoli florets, 250 g",
+      "originalPrice" : "5.00",
+      "discountedPrice" : "2.50",
+      "onHand" : 4,
+      "reserved" : 0,
+      "eligibility" : "AVAILABLE"
+    }, {
+      "id" : "a7300000-0000-4000-8000-000000000005",
+      "name" : "Cauliflower, 400 g",
+      "originalPrice" : "6.00",
+      "discountedPrice" : "3.00",
+      "onHand" : 4,
+      "reserved" : 2,
+      "eligibility" : "AVAILABLE"
+    }, {
+      "id" : "a7300000-0000-4000-8000-000000000006",
+      "name" : "Fresh milk, 1 L",
+      "originalPrice" : "7.50",
+      "discountedPrice" : "4.50",
+      "onHand" : 6,
+      "reserved" : 0,
+      "eligibility" : "AVAILABLE"
+    }, {
+      "id" : "a7300000-0000-4000-8000-000000000007",
+      "name" : "Broccoli, 300 g",
+      "originalPrice" : "5.50",
+      "discountedPrice" : "2.20",
+      "onHand" : 3,
+      "reserved" : 0,
+      "eligibility" : "EXPIRED"
+    }, {
+      "id" : "a7300000-0000-4000-8000-000000000008",
+      "name" : "Chicken thigh fillet, 500 g",
+      "originalPrice" : "14.00",
+      "discountedPrice" : "7.00",
+      "onHand" : 4,
+      "reserved" : 0,
+      "eligibility" : "INACTIVE"
+    }, {
+      "id" : "a7300000-0000-4000-8000-000000000009",
+      "name" : "Broccoli, 500 g",
+      "originalPrice" : "8.00",
+      "discountedPrice" : "4.00",
+      "onHand" : 4,
+      "reserved" : 0,
+      "eligibility" : "INACTIVE"
+    } ]
+  } ]
+}

@@ -1,5 +1,6 @@
 package com.platera.administration.auth;
 
+import com.platera.administration.account.DisplayNames;
 import com.platera.administration.account.EmailAddresses;
 import com.platera.administration.account.UserAccount;
 import com.platera.administration.account.UserAccountRepository;
@@ -99,6 +100,30 @@ public class AuthService {
                 .map(AuthDtos.Profile::of)
                 .orElseThrow(() -> new ProblemException(
                         HttpStatus.UNAUTHORIZED, "UNAUTHENTICATED", "Sign in to continue."));
+    }
+
+    /**
+     * Changes only the caller's display name. The row is locked, so a concurrent status or password change is kept; for
+     * two name changes the last one wins.
+     */
+    @Transactional
+    public AuthDtos.Profile updateProfile(AuthenticatedUser user, AuthDtos.ProfileChange change) {
+        if (!change.hasDisplayName()) {
+            throw invalidDisplayName();
+        }
+        var name = change.displayName() == null ? null
+                : DisplayNames.normalize(change.displayName()).orElseThrow(AuthService::invalidDisplayName);
+        var account = accounts.findByIdForUpdate(user.id())
+                .filter(UserAccount::isActive)
+                .orElseThrow(() -> new ProblemException(
+                        HttpStatus.UNAUTHORIZED, "UNAUTHENTICATED", "Sign in to continue."));
+        account.changeDisplayName(name);
+        return AuthDtos.Profile.of(account);
+    }
+
+    private static ProblemException invalidDisplayName() {
+        return new ProblemException(HttpStatus.BAD_REQUEST, "VALIDATION_FAILED",
+                "displayName must have 1 to 80 characters, or be null to clear it.");
     }
 
     /**

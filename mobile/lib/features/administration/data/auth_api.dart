@@ -38,6 +38,9 @@ abstract interface class AuthApi {
   /// CURRENT_PASSWORD_INCORRECT, PASSWORD_UNCHANGED, PASSWORD_TOO_LONG,
   /// VALIDATION_FAILED or TOO_MANY_ATTEMPTS.
   Future<void> changePassword(String currentPassword, String newPassword);
+
+  /// Saves the signed-in user's display name; null clears it.
+  Future<AccountProfile> updateDisplayName(String? displayName);
 }
 
 class DioAuthApi implements AuthApi {
@@ -94,6 +97,17 @@ class DioAuthApi implements AuthApi {
         data: {'currentPassword': currentPassword, 'newPassword': newPassword},
       ),
     );
+  }
+
+  @override
+  Future<AccountProfile> updateDisplayName(String? displayName) async {
+    final response = await _send(
+      () => _client.patch<Object?>(
+        '/api/v1/users/me',
+        data: {'displayName': displayName},
+      ),
+    );
+    return AccountProfile.fromJson(response.data);
   }
 
   static Future<Response<Object?>> _send(

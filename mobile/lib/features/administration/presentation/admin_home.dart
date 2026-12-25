@@ -6,9 +6,9 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/shared_widgets.dart';
 import '../data/admin_api.dart';
 import 'account_detail_sheet.dart';
+import 'account_screen.dart';
 import 'admin_actions.dart';
 import 'admin_lists.dart';
-import 'change_password_screen.dart';
 
 /// Administrator workspace: overview, store approvals, listing moderation, the
 /// account directory and the audit log. Java enforces the ADMIN role; these
@@ -49,9 +49,9 @@ class _AdminHomeState extends ConsumerState<AdminHome> {
         title: Text(_titles[_tab]),
         actions: [
           IconButton(
-            onPressed: () => ChangePasswordScreen.open(context),
-            icon: const Icon(Icons.key_outlined),
-            tooltip: 'Change password',
+            onPressed: () => AccountScreen.open(context),
+            icon: const Icon(Icons.account_circle_outlined),
+            tooltip: 'Your account',
           ),
           IconButton(
             onPressed: () => ref.read(sessionProvider.notifier).signOut(),

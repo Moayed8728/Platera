@@ -1,0 +1,255 @@
+{
+  "version": "cog-006-ood-gate-v1",
+  "status": "DEVELOPMENT_ONLY",
+  "developmentScreenPassed": false,
+  "screen": {
+    "knownCoverageAboveOld": true,
+    "acceptedAccuracyAtLeast99Percent": false,
+    "newFamiliesAtMostFiveGroups": true,
+    "exposedProbeBelowOld": true,
+    "exposedNoiseAtMostFive": true
+  },
+  "knownManifest": {
+    "splits": {
+      "train": {
+        "sha256": "4aa0d0b080018df04c239a3e502168e1a277ac8d7ce9332883f56631113e054a",
+        "classCounts": {
+          "brinjal": 609,
+          "garlic": 633,
+          "potato": 575,
+          "tomato": 567,
+          "carrot": 583,
+          "ginger": 592
+        }
+      },
+      "validation": {
+        "sha256": "9a29b03ae1c29a173099185d10b1cce2a898baeddcffb8497bf07997c83cd404",
+        "classCounts": {
+          "garlic": 212,
+          "carrot": 195,
+          "potato": 192,
+          "brinjal": 203,
+          "tomato": 190,
+          "ginger": 198
+        }
+      },
+      "test": {
+        "sha256": "ebef3690071647b8b63c039e7c4d20b57c65ef4ef6579b14616015952ecd5863",
+        "classCounts": {
+          "garlic": 211,
+          "potato": 192,
+          "carrot": 195,
+          "ginger": 198,
+          "tomato": 190,
+          "brinjal": 203
+        }
+      }
+    },
+    "approval": "Moayed confirmed Garrah's class mapping and Elnamla's split approval for review revision 481b45a",
+    "captureSessionsVerified": false
+  },
+  "proceduralData": {
+    "fit": {
+      "groupsPerFamily": 250,
+      "imagesPerGroup": 2,
+      "orderedTensorHashesSha256": "8f377b8f1d2e5657b3488497ecc884d37126886a312b07cdfe4ce76e4d6e86d1"
+    },
+    "calibration": {
+      "groupsPerFamily": 100,
+      "imagesPerGroup": 2,
+      "orderedTensorHashesSha256": "99694dc18c407949767f1739f3ca823ebb3fdb92dee6ce3662eaaf3d92dcb192"
+    },
+    "development": {
+      "groupsPerFamily": 100,
+      "imagesPerGroup": 2,
+      "orderedTensorHashesSha256": "be4cb8734ba6a21a422f5b9839b5332bfee5f03f681b89ee1318b5c3de405bd4"
+    }
+  },
+  "fitIterations": 38,
+  "threshold": 1.125832009617843,
+  "checkpointSha256": "c2d015984337da42145242ddb37272932061d943c4cf43cdeed17765d1c3d219",
+  "gateSha256": "61061cbd78c61ec5a1f4a65abd0ec0f2661636393f66b2e7da311c9017935896",
+  "knownValidation": {
+    "totals": {
+      "images": 1190,
+      "accepted": 1160,
+      "correctAccepted": 1139,
+      "wrongAccepted": 21,
+      "coverage": 0.9747899159663865,
+      "acceptedAccuracy": 0.9818965517241379
+    },
+    "classes": {
+      "brinjal": {
+        "images": 203,
+        "accepted": 193,
+        "correctAccepted": 193
+      },
+      "carrot": {
+        "images": 195,
+        "accepted": 192,
+        "correctAccepted": 191
+      },
+      "garlic": {
+        "images": 212,
+        "accepted": 197,
+        "correctAccepted": 191
+      },
+      "ginger": {
+        "images": 198,
+        "accepted": 197,
+        "correctAccepted": 191
+      },
+      "potato": {
+        "images": 192,
+        "accepted": 192,
+        "correctAccepted": 186
+      },
+      "tomato": {
+        "images": 190,
+        "accepted": 189,
+        "correctAccepted": 187
+      }
+    }
+  },
+  "unknownCalibration": {
+    "sensor": {
+      "groups": 100,
+      "acceptedGroups": 0,
+      "images": 200,
+      "acceptedImages": 0
+    },
+    "softened": {
+      "groups": 100,
+      "acceptedGroups": 0,
+      "images": 200,
+      "acceptedImages": 0
+    },
+    "lighting": {
+      "groups": 100,
+      "acceptedGroups": 0,
+      "images": 200,
+      "acceptedImages": 0
+    },
+    "graphics": {
+      "groups": 100,
+      "acceptedGroups": 5,
+      "images": 200,
+      "acceptedImages": 9
+    },
+    "material": {
+      "groups": 100,
+      "acceptedGroups": 1,
+      "images": 200,
+      "acceptedImages": 2
+    },
+    "uniform": {
+      "groups": 100,
+      "acceptedGroups": 0,
+      "images": 200,
+      "acceptedImages": 0
+    }
+  },
+  "unknownDevelopment": {
+    "sensor": {
+      "groups": 100,
+      "acceptedGroups": 0,
+      "images": 200,
+      "acceptedImages": 0
+    },
+    "softened": {
+      "groups": 100,
+      "acceptedGroups": 0,
+      "images": 200,
+      "acceptedImages": 0
+    },
+    "lighting": {
+      "groups": 100,
+      "acceptedGroups": 0,
+      "images": 200,
+      "acceptedImages": 0
+    },
+    "graphics": {
+      "groups": 100,
+      "acceptedGroups": 4,
+      "images": 200,
+      "acceptedImages": 6
+    },
+    "material": {
+      "groups": 100,
+      "acceptedGroups": 2,
+      "images": 200,
+      "acceptedImages": 4
+    },
+    "uniform": {
+      "groups": 100,
+      "acceptedGroups": 0,
+      "images": 200,
+      "acceptedImages": 0
+    }
+  },
+  "exposedRegression": {
+    "flat colour": {
+      "groups": 100,
+      "acceptedGroups": 0,
+      "images": 100,
+      "acceptedImages": 0
+    },
+    "flat grey": {
+      "groups": 100,
+      "acceptedGroups": 0,
+      "images": 100,
+      "acceptedImages": 0
+    },
+    "two-colour gradient": {
+      "groups": 100,
+      "acceptedGroups": 2,
+      "images": 100,
+      "acceptedImages": 2
+    },
+    "pixel noise": {
+      "groups": 100,
+      "acceptedGroups": 0,
+      "images": 100,
+      "acceptedImages": 0
+    },
+    "blurred noise": {
+      "groups": 100,
+      "acceptedGroups": 0,
+      "images": 100,
+      "acceptedImages": 0
+    },
+    "random rectangles": {
+      "groups": 100,
+      "acceptedGroups": 6,
+      "images": 100,
+      "acceptedImages": 6
+    }
+  },
+  "priorExposedAccepted": 275,
+  "priorExposedNoiseAccepted": 100,
+  "cpuByteInference": [
+    {
+      "label": "garlic",
+      "outcome": "PREDICTED_REQUIRES_CONFIRMATION",
+      "requiresConfirmation": true
+    },
+    {
+      "label": null,
+      "outcome": "UNKNOWN",
+      "requiresConfirmation": true
+    }
+  ],
+  "defaultGuardStillAbstains": true,
+  "protectedKnownTestScored": false,
+  "protectedOodScored": false,
+  "reservedGroupsGenerated": false,
+  "elapsedSeconds": 88.79,
+  "device": "cpu",
+  "torchThreads": 2,
+  "environment": {
+    "python": "3.12.7",
+    "torch": "2.11.0+cu128",
+    "numpy": "2.5.5",
+    "scikitLearn": "1.10.0"
+  }
+}

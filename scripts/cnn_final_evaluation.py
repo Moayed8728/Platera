@@ -99,7 +99,15 @@ def load_model(directory, study):
     sys.path.insert(0, str(ROOT / "ai-service" / "training"))
     import torch
     from cnn import CameraClassifier
+    from ood_gate_review import REVIEW_MANIFEST, load_review_gate
+
     torch.set_num_threads(2)
+    if study["manifestFile"] == REVIEW_MANIFEST:
+        candidate = load_review_gate(directory, ROOT / "ai-service" / "models" / "cnn-mendeley-known-v1")
+        raw_model = candidate.model
+        argmax = CameraClassifier(raw_model.model, raw_model.classes, 0.0, candidate.parameters["version"],
+                                  "cpu", raw_model.temperature)
+        return argmax, lambda payload: candidate.predict(payload).label, lambda payload: argmax.predict(payload).label
     model = CameraClassifier.load(directory, "cpu", validation_candidate=study["manifestFile"] == "validation-manifest.json")
     if model.rejection_pending:
         raise ValueError("The declared model has no calibrated rejection")
@@ -112,14 +120,20 @@ def evaluate(protocol, known_manifest, known_images, ood, root=ROOT, loader=load
     if problems:
         raise ValueError("The final image test is closed: " + "; ".join(problems))
     study = protocol["image"]
+    model, predict, argmax = loader(root / study["modelDirectory"], study)
     frozen = gate.load(root / study["oodManifest"])
     rows = known_rows(known_manifest, known_images, study["knownSplitSha256"])
     for row in frozen["members"]:
         verified(ood / row["file"], row["sha256"])
-    model, predict, argmax = loader(root / study["modelDirectory"], study)
     classes = list(model.classes)
+    rejection = {"threshold": model.threshold}
+    if study["manifestFile"] == "ood-gate-v2-review-manifest.json":
+        directory = root / study["modelDirectory"]
+        metadata = gate.load(directory / study["manifestFile"])
+        parameters = gate.load(directory / "ood-gate-v1.json")
+        rejection = {"gateThreshold": parameters["threshold"], "confidenceFloor": metadata["confidenceFloor"]}
     return {"protocol": protocol["protocol"], "protocolSha256": gate.digest(protocol, "image"),
-            "modelVersion": model.version, "threshold": model.threshold, "manifestSha256": study["manifestSha256"],
+            "modelVersion": model.version, **rejection, "manifestSha256": study["manifestSha256"],
             "oodManifestSha256": study["oodManifestSha256"], "testScored": True, "oodScored": True,
             "knownTest": score_known(rows["test"], classes, predict, argmax),
             "unknown": score_unknown(ood, frozen["members"], predict),

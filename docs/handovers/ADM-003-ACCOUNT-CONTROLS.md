@@ -22,7 +22,24 @@
 
 Covered by tests: V6→V7 upgrade with existing audit rows, repeat migration, constraints and append-only trigger; rollback when the audit row fails; two administrators disabling each other at once; old, missing and wrongly typed versions; no revival after enable; 401/403/404/409 and refused extra fields.
 
-Not run: Docker Compose stack, browser or Android check, remote CI.
+Not run at that point: Docker Compose stack, browser or Android check, remote CI. The live check below followed after the merge.
+
+## Live browser check (25 December 2026)
+
+Branch `feature/administration-ADM-003-live-check`, from `main` `b8ef2ef` (V7 and V8 merged). An isolated Compose stack with synthetic accounts and the web build in headless Edge, at 1280×800 and 390×844. Covers V7 and V8.
+
+**Defect found and fixed.** Disabling or enabling an account succeeded in Java, but the account sheet then showed "Something went wrong. Please try again." `setState` was given a callback that returned a `Future`, which Flutter rejects in debug builds. The widget test did not look for the error; it now does, and it failed before the fix.
+
+After the fix all 18 checks passed, with no browser console errors:
+
+- Disable and enable through the app, no error shown, both reasons in Activity, no disable button on the administrator's own account.
+- The customer's old token is refused after disabling and stays refused after enabling. Sign-in is 403 `ACCOUNT_DISABLED` while disabled and works again after enabling.
+- A name saved in **Your account** is returned by Java.
+- A password change returns to sign-in with a message. The old tokens and old password are refused and the new password works.
+
+`flutter analyze` reported no issues and all 73 Flutter tests passed. Backend and Python code are unchanged, so those suites were not rerun. Android was not checked.
+
+Screenshots: [active account](../evidence/adm003-live-account-active.png), [disabled account](../evidence/adm003-live-account-disabled.png), [Activity](../evidence/adm003-live-account-activity.png), [Your account](../evidence/adm003-live-your-account.png), [signed out](../evidence/adm003-live-signed-out.png).
 
 ## For the lead and reviewers
 

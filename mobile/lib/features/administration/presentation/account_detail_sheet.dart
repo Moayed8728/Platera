@@ -67,7 +67,9 @@ class _AccountDetailSheetState extends ConsumerState<AccountDetailSheet> {
           .setUserActive(user.id, active: active, reason: reason);
       widget.onChanged?.call();
       if (!mounted) return;
-      setState(() => _detail = Future.value(updated));
+      setState(() {
+        _detail = Future.value(updated);
+      });
     } on Object catch (error) {
       if (!mounted) return;
       setState(() {

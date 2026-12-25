@@ -11,8 +11,13 @@ Photos stay outside Git. Instructions for the people taking them: docs/evaluatio
 
 `prepare` turns and shrinks each photo and saves a copy without location or camera data. `freeze` checks the set and
 writes its hashes. Neither opens a model.
+
+Photos the team did not take need `freeze --sources SOURCES.csv`, with the columns scene, source_page, author, licence and
+licence_url. The output then holds each licence and the checksum of that file, but no links or authors: they would let the
+model developer open the photos before scoring. Publish the CSV after scoring. Without it the set is recorded as team photos.
 """
 import argparse
+import csv
 import hashlib
 import json
 import sys
@@ -109,6 +114,19 @@ def check(folder, rows):
     return errors, warnings
 
 
+def read_sources(path, rows):
+    """Return ({scene: licence}, errors). Every scene needs exactly one complete row."""
+    with path.open(encoding="utf-8-sig", newline="") as file:
+        listed = list(csv.DictReader(file))
+    fields = ("source_page", "author", "licence", "licence_url")
+    scenes, names = {row["scene"] for row in rows}, Counter(row.get("scene") for row in listed)
+    errors = [f"{name}: {names[name]} rows in {path.name}, 1 needed" for name in sorted(scenes) if names[name] != 1]
+    errors += [f"{name}: in {path.name} but not in the set" for name in names if name not in scenes]
+    errors += [f"{row.get('scene')}: no {field}" for row in listed for field in fields
+               if not (row.get(field) or "").strip() and not (field == "licence_url" and row.get("licence") == "Public domain")]
+    return {row.get("scene"): (row.get("licence") or "").strip() for row in listed}, errors
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     commands = parser.add_subparsers(dest="command", required=True)
@@ -116,6 +134,7 @@ def main(argv=None):
     first.add_argument("--raw", type=Path, required=True)
     second = commands.add_parser("freeze")
     second.add_argument("--set", type=Path, required=True)
+    second.add_argument("--sources", type=Path, help="CSV with the origin of each scene, for photos the team did not take")
     for command in (first, second):
         command.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
@@ -127,9 +146,15 @@ def main(argv=None):
     else:
         rows = json.loads((args.set / "membership.json").read_text(encoding="utf-8"))
         errors, warnings = check(args.set, rows)
+        origin = {"licence": "team-original"}
+        if args.sources:
+            licences, problems = read_sources(args.sources, rows)
+            errors += problems
+            rows = [row | {"licence": licences.get(row["scene"])} for row in rows]
+            origin = {"licence": "third-party, recorded per photo", "sourcesSha256": idata.file_sha256(args.sources)}
         if not errors:
             args.out.write_text(render({
-                "status": "FROZEN_NOT_SCORED", "licence": "team-original", "images": len(rows),
+                "status": "FROZEN_NOT_SCORED", **origin, "images": len(rows),
                 "scenes": len({row["scene"] for row in rows}), "lookAlikeWarnings": len(warnings), "members": rows,
             }), encoding="utf-8", newline="\n")
     scenes = Counter(scene.split("/")[1] for scene in {row["scene"] for row in rows})

@@ -169,3 +169,19 @@ Branch `feature/evaluation-EVAL-002-ood-gate-review`, from `main` `569d04f`. Pre
 Not run: backend and mobile suites locally (no files changed there), and the known, onion and chilli photos, which are on Moayed's computer. No protected test was scored and no approval was filled in. The labels are still 0 of 212 on both sheets, and no unknown-photo set exists.
 
 **Next:** Moayed runs revision 2 on the onion and chilli pool. The other open actions in the table above are unchanged.
+
+## Follow-up: unknown-photo set frozen (26 December 2026)
+
+Branch `feature/evaluation-EVAL-002-unknown-photos`, from `3ec47bf`. Prepared with AI assistance (Claude Code).
+
+- [Unknown-photo record](../evaluation/images/ood-v1.json): 200 web photos. [Where they come from, what was replaced and what is still open](../evaluation/images/OOD_COLLECTION.md).
+- `ood_data.py freeze --sources` records third-party photos truthfully. Before this, every set was marked as taken by the team.
+
+| Check | Result |
+|---|---|
+| `pytest scripts/tests` with numpy, scikit-learn, Pillow and rapidfuzz | 53 passed, 2 skipped (torch is needed) |
+| `ood_data.py freeze` | 200 photos, 25 scenes per category, no look-alike warnings |
+
+Not run: backend, mobile and `ai-service` suites (no files changed there). No model was run on the photos and no test was scored. The final protocol's values and acceptances are still empty.
+
+**Still needed:** Omar Elnamla looks through all 200 photos. Moayed confirms the use of web photos and decides on onion and chilli in the mixed scenes. **Issue #40 remains partially covered.**

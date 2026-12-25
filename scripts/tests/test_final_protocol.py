@@ -117,6 +117,28 @@ def test_unknown_photos_are_cleaned_checked_and_frozen(unknown_set):
     assert not (root / "second.json").exists()
 
 
+def test_photos_from_the_web_are_frozen_with_their_licence_but_no_links(unknown_set, capsys):
+    ood, raw, root = unknown_set
+    ood.main(["prepare", "--raw", str(raw), "--out", str(root / "ood")])
+    scenes = sorted({row["scene"] for row in gate.load(root / "ood/membership.json")})
+    header, sources = "scene,source_page,author,licence,licence_url\n", root / "SOURCES.csv"
+    lines = [f"{name},https://example.org/{number},Someone,CC0,https://example.org/cc0\n" for number, name in enumerate(scenes)]
+
+    def freeze(name, text):
+        sources.write_text(header + text, encoding="utf-8")
+        return ood.main(["freeze", "--set", str(root / "ood"), "--sources", str(sources), "--out", str(root / name)])
+
+    assert freeze("bad.json", "".join(lines[2:]) + f"{scenes[1]},https://example.org/1,,CC0,x\nweb/none/01,a,b,CC0,d\n") == 1
+    printed = capsys.readouterr().err
+    assert f"{scenes[0]}: 0 rows" in printed and f"{scenes[1]}: no author" in printed and "not in the set" in printed
+    assert not (root / "bad.json").exists()
+    assert freeze("web.json", "".join(lines)) == 0
+    frozen = gate.load(root / "web.json")
+    assert frozen["licence"].startswith("third-party") and {row["licence"] for row in frozen["members"]} == {"CC0"}
+    assert frozen["sourcesSha256"] == gate.sha(sources)
+    assert "example.org" not in (root / "web.json").read_text(encoding="utf-8")
+
+
 def test_unusable_unknown_photo_folders_are_refused(unknown_set, capsys):
     ood, raw, root = unknown_set
     (raw / "c1/other-produce/00/b.heic").write_bytes(b"not supported")

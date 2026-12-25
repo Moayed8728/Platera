@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../features/marketplace/marketplace_routes.dart';
 import '../../features/administration/administration_routes.dart';
 import '../../features/administration/presentation/admin_home.dart';
+import '../../features/merchant/presentation/merchant_home.dart';
 import '../network/api_client.dart';
 import '../session/session.dart';
 import '../theme/app_theme.dart';
@@ -35,9 +36,13 @@ final routerProvider = Provider<GoRouter>((ref) {
         if (role != UserRole.customer)
           GoRoute(
             path: role.home,
-            builder: (_, _) => role == UserRole.admin
-                ? const AdminHome()
-                : RoleHome(role: role),
+            builder: (_, _) => switch (role) {
+              UserRole.admin => const AdminHome(),
+              // Approved merchants get the workspace; pending/rejected keep
+              // the RoleHome approval notice (MerchantHome decides).
+              UserRole.merchant => const MerchantHome(),
+              _ => RoleHome(role: role),
+            },
           ),
     ],
   );

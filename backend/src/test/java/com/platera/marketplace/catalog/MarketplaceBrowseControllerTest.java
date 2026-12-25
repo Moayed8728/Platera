@@ -52,7 +52,7 @@ class MarketplaceBrowseControllerTest {
 
     @Test
     void passesBrowseFiltersAndReturnsListingDetails() throws Exception {
-        var listing = new CatalogReadPort.Listing(LISTING_ID, STORE_ID, UUID.randomUUID(),
+        var listing = new CatalogReadPort.Listing(LISTING_ID, STORE_ID, UUID.randomUUID(), UUID.randomUUID(),
                 "Chicken breast", new BigDecimal("18.00"), new BigDecimal("12.00"),
                 Instant.parse("2030-01-01T00:00:00Z"), new BigDecimal("500.000"), "G", 4);
         when(catalog.findListings(eq(STORE_ID), eq(0), eq(20), eq("chicken"),
@@ -111,7 +111,7 @@ class MarketplaceBrowseControllerTest {
 
     @Test
     void passesPaginationParametersThroughToTheCatalogPort() throws Exception {
-        var listing = new CatalogReadPort.Listing(LISTING_ID, STORE_ID, UUID.randomUUID(),
+        var listing = new CatalogReadPort.Listing(LISTING_ID, STORE_ID, UUID.randomUUID(), UUID.randomUUID(),
                 "Jasmine rice", new BigDecimal("8.50"), new BigDecimal("5.50"),
                 Instant.parse("2030-01-01T00:00:00Z"), new BigDecimal("1"), "G", 7);
         when(catalog.findListings(eq(STORE_ID), eq(1), eq(2), isNull(), isNull(), isNull()))

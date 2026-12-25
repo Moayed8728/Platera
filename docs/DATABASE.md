@@ -41,7 +41,7 @@ status tracked separately for each migration.
 | V8 | `V8__administration_profile_display_name.sql` / Omar Elnamla, ADM-003 follow-up under CORE-005 #47 | Approved reservation for nullable `displayName`; agreed display name only; merged through PR #69 |
 | V9 | `V9__merchant_owned_products.sql` / Garrah Thabit, MER-002 #35 | Merged through PR #71. Nullable product owner referencing `app_user`; shared rows stay nullable. |
 | V10 | `V10__marketplace_cart_checkout_and_orders.sql` / Omar Qaid, MKT-002 #34 | Reserved on lead instruction. Add carts/revisions, intents, order and line snapshots, checkout replay receipts and unique consumed intent. |
-| V11 | `V11__merchant_order_reservations_and_pickup_bookings.sql` / Garrah Thabit, MER-002 #35 and INT-001 #41 | Reserved on lead instruction. Add order-linked stock and pickup receipts after V10 supplies order keys. |
+| V11 | `V11__merchant_order_reservations_and_pickup_bookings.sql` / Garrah Thabit, MER-002 #35 and INT-001 #41 | Implemented on `feature/merchant-MER-002-reservations` (stacked on V10). Adds `stock_reservation` and `pickup_booking` order receipts, plus append-only `inventory_adjustment` stock history (owner-reported approval, 25 December 2026). |
 | Next | Unallocated | Rescan before assigning. V9–V11 reservations take effect when this ledger merges. Apply in order after the Administration allocation is resolved. |
 
 See the [accepted implementation handoff](handovers/CORE-005-COORDINATION-PR.md). The latest

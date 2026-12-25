@@ -92,6 +92,7 @@ public class MerchantListingService {
         }
         jdbc.sql("INSERT INTO inventory (listing_id, on_hand, reserved) VALUES (:listing, :onHand, 0)")
                 .param("listing", listingId).param("onHand", input.onHand()).update();
+        recordAdjustment(listingId, merchant, "INITIAL", null, input.onHand(), 0, now);
         return view(listingId, now);
     }
 
@@ -133,7 +134,7 @@ public class MerchantListingService {
             }
         }
         if (change.onHand() != null) {
-            recount(listingId, change.onHand());
+            recount(listingId, change.onHand(), merchant, now);
         }
         jdbc.sql("""
                 UPDATE listing SET original_price = :original, discounted_price = :discounted,
@@ -147,7 +148,7 @@ public class MerchantListingService {
     }
 
     /** Absolute physical count. Reserved packages belong to orders and are never displaced by a recount. */
-    private void recount(UUID listingId, int onHand) {
+    private void recount(UUID listingId, int onHand, AuthenticatedUser merchant, Instant now) {
         var balance = jdbc.sql("SELECT on_hand, reserved FROM inventory WHERE listing_id = :listing FOR UPDATE")
                 .param("listing", listingId)
                 .query((row, index) -> new InventoryBalance(row.getInt("on_hand"), row.getInt("reserved")))
@@ -155,6 +156,7 @@ public class MerchantListingService {
         if (balance.isEmpty()) {
             jdbc.sql("INSERT INTO inventory (listing_id, on_hand, reserved) VALUES (:listing, :onHand, 0)")
                     .param("listing", listingId).param("onHand", onHand).update();
+            recordAdjustment(listingId, merchant, "INITIAL", null, onHand, 0, now);
             return;
         }
         InventoryBalance counted;
@@ -166,6 +168,49 @@ public class MerchantListingService {
         }
         jdbc.sql("UPDATE inventory SET on_hand = :onHand WHERE listing_id = :listing")
                 .param("onHand", counted.onHand()).param("listing", listingId).update();
+        recordAdjustment(listingId, merchant, "RECOUNT", balance.get().onHand(), counted.onHand(),
+                counted.reserved(), now);
+    }
+
+    /** Append-only stock history (V11 inventory_adjustment); order movements live in stock_reservation. */
+    private void recordAdjustment(UUID listingId, AuthenticatedUser actor, String kind, Integer previousOnHand,
+                                  int onHand, int reserved, Instant at) {
+        jdbc.sql("""
+                INSERT INTO inventory_adjustment
+                    (id, listing_id, actor_id, kind, previous_on_hand, on_hand, reserved, occurred_at)
+                VALUES (:id, :listing, :actor, :kind, :previous, :onHand, :reserved, :at)
+                """)
+                .param("id", UUID.randomUUID()).param("listing", listingId).param("actor", actor.id())
+                .param("kind", kind).param("previous", previousOnHand, java.sql.Types.INTEGER)
+                .param("onHand", onHand).param("reserved", reserved).param("at", utc(at))
+                .update();
+    }
+
+    public record InventoryAdjustment(UUID id, UUID listingId, String kind, Integer previousOnHand, int onHand,
+                                      int reserved, Instant occurredAt) {}
+
+    /** Stock history of one owned listing, newest first. */
+    @Transactional(readOnly = true)
+    public Page<InventoryAdjustment> history(AuthenticatedUser merchant, UUID storeId, UUID listingId, int page,
+                                             int size) {
+        stores.requireOwnedStore(merchant, storeId);
+        jdbc.sql("SELECT 1 FROM listing WHERE id = :listing AND store_id = :store")
+                .param("listing", listingId).param("store", storeId)
+                .query(Integer.class).optional().orElseThrow(MerchantProblem::listingNotFound);
+        long total = jdbc.sql("SELECT count(*) FROM inventory_adjustment WHERE listing_id = :listing")
+                .param("listing", listingId).query(Long.class).single();
+        var items = jdbc.sql("""
+                        SELECT id, listing_id, kind, previous_on_hand, on_hand, reserved, occurred_at
+                        FROM inventory_adjustment WHERE listing_id = :listing
+                        ORDER BY occurred_at DESC, id LIMIT :limit OFFSET :offset
+                        """)
+                .param("listing", listingId).param("limit", size).param("offset", (long) page * size)
+                .query((row, index) -> new InventoryAdjustment(row.getObject("id", UUID.class),
+                        row.getObject("listing_id", UUID.class), row.getString("kind"),
+                        row.getObject("previous_on_hand", Integer.class), row.getInt("on_hand"),
+                        row.getInt("reserved"), row.getObject("occurred_at", OffsetDateTime.class).toInstant()))
+                .list();
+        return new Page<>(items, page, size, total);
     }
 
     /** Shared products (no owner) and the caller's own products may be listed; another merchant's are concealed. */

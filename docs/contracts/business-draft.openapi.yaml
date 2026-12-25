@@ -536,6 +536,34 @@ paths:
         '404': {$ref: '#/components/responses/Problem'}
         '400': {$ref: '#/components/responses/Problem'}
         '409': {$ref: '#/components/responses/Problem'}
+  /api/v1/merchant/stores/{storeId}/listings/{listingId}/inventory-history:
+    parameters:
+      - name: storeId
+        in: path
+        required: true
+        schema: {$ref: '#/components/schemas/Id'}
+      - name: listingId
+        in: path
+        required: true
+        schema: {$ref: '#/components/schemas/Id'}
+    get:
+      operationId: listInventoryHistory
+      x-required-role: approved merchant
+      x-implementation-status: implemented-mer-002
+      security: [{Bearer: []}]
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: Stock counts for one owned listing, newest first. Order movements are reflected in reserved.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/InventoryAdjustmentPage'}
+        '401': {$ref: '#/components/responses/Problem'}
+        '403': {$ref: '#/components/responses/Problem'}
+        '404': {$ref: '#/components/responses/Problem'}
+        '400': {$ref: '#/components/responses/Problem'}
   /api/v1/cart:
     get:
       operationId: getCart
@@ -681,6 +709,7 @@ paths:
     get:
       operationId: listMerchantOrders
       x-required-role: approved merchant
+      x-implementation-status: implemented-mer-002
       security: [{Bearer: []}]
       parameters:
         - $ref: '#/components/parameters/Page'
@@ -708,6 +737,7 @@ paths:
     patch:
       operationId: fulfillOrder
       x-required-role: approved merchant
+      x-implementation-status: implemented-mer-002
       security: [{Bearer: []}]
       requestBody:
         required: true
@@ -794,6 +824,7 @@ paths:
     get:
       operationId: getMerchantStatistics
       x-required-role: approved merchant
+      x-implementation-status: implemented-mer-002
       security: [{Bearer: []}]
       responses:
         '200':
@@ -1693,6 +1724,25 @@ components:
       required: [items, page, size, total]
       properties:
         items: {type: array, items: {$ref: '#/components/schemas/MerchantProduct'}}
+        page: {type: integer, minimum: 0}
+        size: {type: integer, minimum: 1, maximum: 100}
+        total: {type: integer, minimum: 0}
+    InventoryAdjustment:
+      type: object
+      required: [id, listingId, kind, onHand, reserved, occurredAt]
+      properties:
+        id: {$ref: '#/components/schemas/Id'}
+        listingId: {$ref: '#/components/schemas/Id'}
+        kind: {type: string, enum: [INITIAL, RECOUNT]}
+        previousOnHand: {type: [integer, 'null'], minimum: 0}
+        onHand: {type: integer, minimum: 0}
+        reserved: {type: integer, minimum: 0}
+        occurredAt: {$ref: '#/components/schemas/Timestamp'}
+    InventoryAdjustmentPage:
+      type: object
+      required: [items, page, size, total]
+      properties:
+        items: {type: array, items: {$ref: '#/components/schemas/InventoryAdjustment'}}
         page: {type: integer, minimum: 0}
         size: {type: integer, minimum: 1, maximum: 100}
         total: {type: integer, minimum: 0}

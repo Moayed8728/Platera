@@ -11,6 +11,9 @@
 !.vscode/settings.json
 .claude/*
 !.claude/settings.json
+!.claude/rules/
+.claude/rules/*
+!.claude/rules/elnamla-progress.md
 target/
 .venv/
 __pycache__/

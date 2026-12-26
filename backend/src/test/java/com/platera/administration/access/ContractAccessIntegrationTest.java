@@ -72,6 +72,18 @@ class ContractAccessIntegrationTest extends PostgresIntegrationTest {
         assertThat(wrong).isEmpty();
     }
 
+    /** Public operations are open without an account, also before their provider exists, and only as declared. */
+    @Test
+    void publicOperationsNeedNoAccount() throws Exception {
+        var open = operations().stream().filter(operation -> operation.role().equals("guest")).toList();
+        assertThat(open).extracting(Operation::id).contains("getRecipe", "getAvailability", "listStores", "login");
+        for (var operation : open) {
+            assertThat(call(operation, null)).as(operation.toString()).isNotIn(401, 403);
+            var undeclared = new Operation(operation.id(), HttpMethod.DELETE, operation.path(), "none");
+            assertThat(call(undeclared, null)).as(undeclared.toString()).isEqualTo(401);
+        }
+    }
+
     @Test
     void customersPassTheRoleRuleOfEveryCognitiveOperation() throws Exception {
         var customer = newCustomer("access.customer@example.invalid");

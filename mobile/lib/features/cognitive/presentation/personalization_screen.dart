@@ -141,6 +141,9 @@ class _PersonalizationScreenState extends ConsumerState<PersonalizationScreen> {
             '• Your feedback on matches changes the order you see them in\n'
             '• It never overrides your budget, allergies or diet\n'
             '• While it\'s off, feedback isn\'t stored\n'
+            '• Feedback is deleted after 30 days. What was learned stays '
+            'until you turn this off or reset it\n'
+            '• After a change here, ask again to rate a fresh match\n'
             '• Shopping and the assistant work the same either way',
           ),
         ],

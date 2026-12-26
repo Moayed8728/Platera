@@ -9,6 +9,7 @@ import 'presentation/personalization_screen.dart';
 import 'presentation/plan_screen.dart';
 import 'presentation/planner_screen.dart';
 import 'presentation/result_screen.dart';
+import 'presentation/saved_plans_screen.dart';
 
 /// Children of the Meals destination, opened above the shell.
 List<RouteBase> cognitiveRoutes(GlobalKey<NavigatorState> root) => [
@@ -29,6 +30,7 @@ List<RouteBase> cognitiveRoutes(GlobalKey<NavigatorState> root) => [
         seed: state.extra is PlannerSeed ? state.extra as PlannerSeed : null,
       ),
     ),
+    ('plans', (_) => const SavedPlansScreen()),
     ('plan', (_) => const PlanScreen()),
     ('personalization', (_) => const PersonalizationScreen()),
     (

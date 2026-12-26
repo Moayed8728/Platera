@@ -37,6 +37,7 @@ class CognitivePage extends StatelessWidget {
     required this.children,
     this.onRefresh,
     this.floatingAction,
+    this.controller,
     super.key,
   });
 
@@ -44,6 +45,7 @@ class CognitivePage extends StatelessWidget {
   final List<Widget> children;
   final Future<void> Function()? onRefresh;
   final Widget? floatingAction;
+  final ScrollController? controller;
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -52,10 +54,26 @@ class CognitivePage extends StatelessWidget {
     body: SafeArea(
       child: ShoppingPage(
         onRefresh: onRefresh,
+        controller: controller,
         children: [const SyntheticBanner(), ...children],
       ),
     ),
   );
+}
+
+/// Results of an action appear at the top, while its button is often at the
+/// bottom of a long page.
+void showTop(BuildContext context, ScrollController scroll) {
+  if (!scroll.hasClients) return;
+  if (MediaQuery.disableAnimationsOf(context)) {
+    scroll.jumpTo(0);
+  } else {
+    scroll.animateTo(
+      0,
+      duration: const Duration(milliseconds: 250),
+      curve: Curves.easeOut,
+    );
+  }
 }
 
 /// Shown only while the debug fixtures replace Java.
@@ -501,3 +519,53 @@ void showNote(BuildContext context, String message) =>
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(content: Text(message)));
+
+/// No product has checked allergen information, and a match says nothing about
+/// it when the customer mentioned no allergy.
+class AllergenNote extends StatelessWidget {
+  const AllergenNote({super.key});
+
+  @override
+  Widget build(BuildContext context) => const Padding(
+    padding: EdgeInsets.symmetric(vertical: AppSpacing.small),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(Icons.info_outline, size: 18),
+        SizedBox(width: AppSpacing.small),
+        Expanded(
+          child: Text(
+            'Allergens weren\'t checked. Read the labels if anyone has an '
+            'allergy.',
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+/// Offers the customer's own food, saying how much of it can be counted.
+class PantrySwitch extends ConsumerWidget {
+  const PantrySwitch({required this.value, required this.onChanged, super.key});
+  final bool value;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final entries = value ? ref.watch(pantryProvider).value : null;
+    final now = DateTime.now();
+    final ready = entries?.where((entry) => entry.usable(now)).length;
+    return SwitchListTile(
+      contentPadding: EdgeInsets.zero,
+      title: const Text('Use my pantry'),
+      subtitle: Text(
+        ready == null
+            ? 'Nothing is deducted until you say you used it'
+            : '$ready of ${entries!.length} items have a date and storage '
+                  'you confirmed. Only those count.',
+      ),
+      value: value,
+      onChanged: onChanged,
+    );
+  }
+}

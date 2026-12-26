@@ -12,6 +12,7 @@ import '../../marketplace/presentation/cart_widgets.dart';
 import '../data/cognitive_models.dart';
 import '../data/cognitive_providers.dart';
 import '../data/plan_changes.dart';
+import '../recommendation.dart';
 import 'cognitive_widgets.dart';
 import 'result_screen.dart';
 
@@ -37,13 +38,24 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
 
   /// A retry after a lost answer confirms the same draft only once.
   final _keys = <String, String>{};
+  final _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
 
   @override
   void initState() {
     super.initState();
-    // A saved plan is compared with today's stock each time it is opened.
+    // A plan from the list is compared with today's stock when it is opened.
+    // One that was just created is already up to date.
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted && ref.read(planProvider)?.saved != null) _check();
+      if (mounted &&
+          ref.read(planProvider)?.result.outcome == PlanOutcome.current) {
+        _check();
+      }
     });
   }
 
@@ -59,7 +71,10 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
     } catch (error) {
       if (mounted) setState(() => _problem = cognitiveMessage(error));
     } finally {
-      if (mounted) setState(() => _busy = false);
+      if (mounted) {
+        setState(() => _busy = false);
+        showTop(context, _scroll);
+      }
     }
   }
 
@@ -71,27 +86,53 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
         _proposal = null;
         _checked = 'Checked against today\'s stock and prices. Still good.';
       } else {
-        _proposal = result;
-        _isRepair = true;
+        _repair(result);
       }
     });
   });
 
+  void _repair(PlanResult result) {
+    _proposal = result;
+    _isRepair = true;
+  }
+
+  /// Java prices a plan for the cart only when the customer confirms it, so
+  /// this checks the plan, confirms it unchanged and opens its basket.
+  Future<void> _reviewBasket() => _run((plan) async {
+    final checked = await plan.check();
+    if (!mounted) return;
+    if (checked.outcome != PlanOutcome.current) {
+      setState(() => _repair(checked));
+      return;
+    }
+    final draft = checked.drafts.first;
+    final quote = await plan.confirm(draft, checked, _key(checked, draft));
+    if (!mounted) return;
+    ref.read(basketRequestProvider.notifier).open((
+      basket: draft.basket!,
+      quote: quote,
+      budget: draft.budget,
+      source: null,
+    ));
+    context.push('/customer/meals/basket');
+  });
+
+  String _key(PlanResult from, PlanDraft draft) => _keys.putIfAbsent(
+    '${from.snapshotId}/${draft.id}',
+    newCheckoutIdempotencyKey,
+  );
+
   Future<void> _whatIf(PlanDraft saved) async {
-    final change =
-        await showModalBottomSheet<({String? budget, int? servings})>(
-          context: context,
-          isScrollControlled: true,
-          useSafeArea: true,
-          showDragHandle: true,
-          builder: (_) => _PlanChangeSheet(saved: saved),
-        );
+    final change = await showModalBottomSheet<PlanChange>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      showDragHandle: true,
+      builder: (_) => _PlanChangeSheet(saved: saved),
+    );
     if (change == null) return;
     await _run((plan) async {
-      final result = await plan.whatIf(
-        budget: change.budget,
-        servings: change.servings,
-      );
+      final result = await plan.whatIf(change);
       if (!mounted) return;
       setState(() {
         _proposal = result;
@@ -101,14 +142,7 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
   }
 
   Future<void> _confirm(PlanDraft draft, PlanResult from) => _run((plan) async {
-    await plan.confirm(
-      draft,
-      from,
-      _keys.putIfAbsent(
-        '${from.snapshotId}/${draft.id}',
-        newCheckoutIdempotencyKey,
-      ),
-    );
+    await plan.confirm(draft, from, _key(from, draft));
     HapticFeedback.mediumImpact();
     if (!mounted) return;
     setState(() {
@@ -138,6 +172,7 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
     final state = ref.watch(planProvider);
     return CognitivePage(
       title: 'Meal plan',
+      controller: _scroll,
       children: [
         if (_problem != null)
           NoticeCard(
@@ -155,9 +190,9 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
           EmptyState(
             icon: Icons.calendar_month,
             title: 'No plan open',
-            message: 'Create a two or three day plan to see it here.',
-            actionLabel: 'Plan meals',
-            onAction: () => context.pushReplacement('/customer/meals/planner'),
+            message: 'Open one of your saved plans or create a new one.',
+            actionLabel: 'See my plans',
+            onAction: () => context.go('/customer/meals/plans'),
           )
         else if (_proposal case final proposal?)
           ..._comparison(state, proposal)
@@ -208,26 +243,27 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
         busy: _busy,
         onPressed: () => _confirm(draft, result),
       ),
+      const SizedBox(height: AppSpacing.small),
+      const Text(
+        'Until you save it, this stays in your plans as a draft.',
+        textAlign: TextAlign.center,
+      ),
+      TextButton.icon(
+        onPressed: _busy ? null : _delete,
+        icon: const Icon(Icons.delete_outline),
+        label: const Text('Delete draft'),
+      ),
     ];
   }
 
   List<Widget> _saved(PlanDraft saved) => [
     ..._draft(saved),
-    if (saved.basket case final basket?)
+    if (saved.basket != null)
       PrimaryActionButton(
-        label: 'Review basket',
+        label: 'Confirm and review basket',
         icon: Icons.shopping_bag_outlined,
-        onPressed: _busy
-            ? null
-            : () {
-                ref.read(basketRequestProvider.notifier).open((
-                  basket: basket,
-                  quote: null,
-                  budget: saved.budget,
-                  source: null,
-                ));
-                context.push('/customer/meals/basket');
-              },
+        busy: _busy,
+        onPressed: _reviewBasket,
       ),
     const SizedBox(height: AppSpacing.small),
     Wrap(
@@ -314,12 +350,14 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
           title: 'Expected to be left over',
           children: [for (final item in draft.leftovers) AllocationRow(item)],
         ),
+      const AllergenNote(),
       const SectionCard(
         icon: Icons.info_outline,
         title: 'What this plan assumes',
         children: [
           Text(
             '• One meal a day for the same number of people\n'
+            '• The first meal is about 6 hours after you create the plan\n'
             '• Amounts are uncooked, and leftovers aren\'t cooked food\n'
             '• You store food as its label says\n'
             '• Nothing is reserved, and your pantry isn\'t deducted',
@@ -331,23 +369,17 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
   }
 
   List<Widget> _comparison(PlanState state, PlanResult proposal) {
-    final before = state.saved!;
+    final before = state.saved ?? state.result.drafts.first;
     final after = proposal.drafts.firstOrNull;
     final theme = Theme.of(context);
-    // Names the product where Java said which one; no reason is shown twice.
-    final products = {
-      for (final item in before.basket?.items ?? const []) item.listingId,
-    };
-    final named = [
-      for (final item in proposal.evidence)
-        if (products.contains(item.subjectId)) item,
-    ];
-    final reasons = [
-      for (final item in named)
-        '${_product(item.subjectId)}: ${planReason(item.reason)}',
+    final reasons = {
       for (final reason in proposal.reasons)
-        if (!named.any((item) => item.reason == reason)) planReason(reason),
-    ].join('\n');
+        // Java uses this code for any price change. A proposal that exists
+        // still fits the budget.
+        reason == 'BUDGET' && after != null
+            ? 'A price changed.'
+            : planReason(reason),
+    }.join('\n');
     final keep = OutlinedButton(
       onPressed: _busy ? null : () => setState(() => _proposal = null),
       child: const Text('Keep my current plan'),
@@ -360,6 +392,23 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
           message: '$reasons\nYour saved plan hasn\'t changed.',
         ),
         const SizedBox(height: AppSpacing.small),
+        if (_isRepair) ...[
+          PrimaryActionButton(
+            label: 'Make a new plan',
+            icon: Icons.calendar_month,
+            onPressed: () => context.pushReplacement(
+              '/customer/meals/planner',
+              extra: (
+                days: before.days.length,
+                servings: before.servings,
+                budget: before.budget,
+                allergies: const <String>{},
+                diets: const <String>{},
+              ),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.small),
+        ],
         keep,
       ];
     }
@@ -573,19 +622,32 @@ class AllocationRow extends ConsumerWidget {
   }
 }
 
-/// The contract accepts a new budget or number of people. Allergies and
-/// diets are never part of a what-if.
-class _PlanChangeSheet extends StatefulWidget {
+enum _Kind {
+  budget('Budget'),
+  people('People'),
+  pantry('Pantry'),
+  recipe('Meal');
+
+  const _Kind(this.label);
+  final String label;
+}
+
+/// Java accepts one change at a time. Allergies and diets are never part of
+/// a what-if.
+class _PlanChangeSheet extends ConsumerStatefulWidget {
   const _PlanChangeSheet({required this.saved});
   final PlanDraft saved;
 
   @override
-  State<_PlanChangeSheet> createState() => _PlanChangeSheetState();
+  ConsumerState<_PlanChangeSheet> createState() => _PlanChangeSheetState();
 }
 
-class _PlanChangeSheetState extends State<_PlanChangeSheet> {
+class _PlanChangeSheetState extends ConsumerState<_PlanChangeSheet> {
   late final _budget = TextEditingController(text: widget.saved.budget);
   late int _servings = widget.saved.servings;
+  late int _day = widget.saved.days.first;
+  String? _recipe;
+  _Kind _kind = _Kind.budget;
 
   @override
   void dispose() {
@@ -593,12 +655,44 @@ class _PlanChangeSheetState extends State<_PlanChangeSheet> {
     super.dispose();
   }
 
+  bool get _usesPantry => widget.saved.meals
+      .expand((meal) => meal.allocations)
+      .any((use) => use.fromPantry);
+
+  PlanChange? get _change {
+    final budget = BudgetField.parse(_budget.text);
+    return switch (_kind) {
+      _Kind.budget =>
+        budget == null || budget == widget.saved.budget
+            ? null
+            : PlanChange.budget(budget),
+      _Kind.people =>
+        _servings == widget.saved.servings
+            ? null
+            : PlanChange.servings(_servings),
+      _Kind.pantry => PlanChange.pantry(include: !_usesPantry),
+      _Kind.recipe =>
+        _recipe == null ? null : PlanChange.recipe(_day, _recipe!),
+    };
+  }
+
   @override
   Widget build(BuildContext context) {
-    final budget = BudgetField.parse(_budget.text);
-    final newBudget = budget != widget.saved.budget;
-    final newServings = _servings != widget.saved.servings;
+    // No API lists recipes, so only ones the customer has already seen in a
+    // match or in this plan can be chosen.
+    final matches =
+        ref.watch(assistantProvider).answer?.value?.results ??
+        const <Recommendation>[];
+    final known = {
+      for (final match in matches) match.recipeId,
+      for (final meal in widget.saved.meals) meal.recipeId,
+    };
+    final today = {
+      for (final meal in widget.saved.meals)
+        if (meal.day == _day) meal.recipeId,
+    };
     final base = moneyCents(widget.saved.budget) ~/ 100;
+    final change = _change;
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(
         16,
@@ -611,29 +705,79 @@ class _PlanChangeSheetState extends State<_PlanChangeSheet> {
         children: [
           Text('What if?', style: Theme.of(context).textTheme.titleLarge),
           const Text(
-            'See the result before anything changes. Allergies and diets '
-            'always stay.',
+            'Try one change and see the result before anything is saved. '
+            'Allergies and diets always stay.',
+          ),
+          const SizedBox(height: AppSpacing.small),
+          Wrap(
+            spacing: AppSpacing.small,
+            children: [
+              for (final kind in _Kind.values)
+                if (kind != _Kind.recipe || known.length > 1)
+                  ChoiceChip(
+                    label: Text(kind.label),
+                    selected: _kind == kind,
+                    onSelected: (_) => setState(() => _kind = kind),
+                  ),
+            ],
           ),
           const SizedBox(height: AppSpacing.regular),
-          BudgetField(
-            controller: _budget,
-            onChanged: () => setState(() {}),
-            quick: [base + 5, base + 10, base + 20],
-          ),
-          const SizedBox(height: AppSpacing.regular),
-          CountStepper(
-            label: 'People',
-            value: _servings,
-            onChanged: (value) => setState(() => _servings = value),
-          ),
+          switch (_kind) {
+            _Kind.budget => BudgetField(
+              controller: _budget,
+              onChanged: () => setState(() {}),
+              quick: [base + 5, base + 10, base + 20],
+            ),
+            _Kind.people => CountStepper(
+              label: 'People',
+              value: _servings,
+              onChanged: (value) => setState(() => _servings = value),
+            ),
+            _Kind.pantry => Text(
+              _usesPantry
+                  ? 'Buy everything and leave my pantry out of this plan.'
+                  : 'Use pantry items with a date and storage I confirmed.',
+            ),
+            _Kind.recipe => Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Wrap(
+                  spacing: AppSpacing.small,
+                  children: [
+                    for (final day in widget.saved.days)
+                      ChoiceChip(
+                        label: Text('Day $day'),
+                        selected: _day == day,
+                        onSelected: (_) => setState(() {
+                          _day = day;
+                          _recipe = null;
+                        }),
+                      ),
+                  ],
+                ),
+                for (final id in known.difference(today))
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: Icon(
+                      _recipe == id
+                          ? Icons.radio_button_checked
+                          : Icons.radio_button_off,
+                    ),
+                    selected: _recipe == id,
+                    title: Text(
+                      ref.watch(recipeProvider(id)).value?.name ??
+                          'Another recipe',
+                    ),
+                    onTap: () => setState(() => _recipe = id),
+                  ),
+              ],
+            ),
+          },
           const SizedBox(height: AppSpacing.regular),
           FilledButton(
-            onPressed: budget == null || !(newBudget || newServings)
+            onPressed: change == null
                 ? null
-                : () => Navigator.pop(context, (
-                    budget: newBudget ? budget : null,
-                    servings: newServings ? _servings : null,
-                  )),
+                : () => Navigator.pop(context, change),
             child: const Text('Check this change'),
           ),
         ],

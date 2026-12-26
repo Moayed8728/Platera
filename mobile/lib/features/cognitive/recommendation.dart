@@ -192,8 +192,7 @@ class Recommendation {
   /// Lets the customer move this basket into the cart. Java may leave it out.
   final CartQuote? quote;
 
-  /// The reference feedback needs. The approved recommendation response does
-  /// not carry one yet (open point for #33), so this is null with live Java.
+  /// The reference Java needs to accept feedback on this match.
   final ({String id, int version})? feedback;
 
   BasketCandidate get basket =>

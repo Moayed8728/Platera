@@ -75,7 +75,7 @@ class _PantryScreenState extends ConsumerState<PantryScreen> {
               entry.expiresAt!.difference(now).inDays < 3,
         )
         .length;
-    final undated = all.where((entry) => entry.expiresAt == null).length;
+    final ready = all.where((entry) => entry.usable(now)).length;
     return [
       AccentPanel(
         icon: Icons.kitchen,
@@ -84,7 +84,7 @@ class _PantryScreenState extends ConsumerState<PantryScreen> {
             : '${all.length} items at home',
         subtitle: all.isEmpty
             ? 'Saved to your account, not this phone'
-            : '$soon to use within 3 days · $undated with no date',
+            : '$ready ready for meals · $soon to use within 3 days',
       ),
       const SizedBox(height: AppSpacing.regular),
       Wrap(
@@ -123,7 +123,21 @@ class _PantryScreenState extends ConsumerState<PantryScreen> {
             entry: entry,
             name: _name(names, entry),
           ),
+        const SizedBox(height: AppSpacing.small),
       ],
+      const SectionCard(
+        icon: Icons.info_outline,
+        title: 'How your pantry is used and kept',
+        children: [
+          Text(
+            '• Meals only use items with a date and storage you confirmed\n'
+            '• Nothing is deducted until you say you used it\n'
+            '• After 90 days without a confirmation, meals leave an item out '
+            'and PLATERA may remove it from your pantry\n'
+            '• "Still have it" or an edit confirms it for another 90 days',
+          ),
+        ],
+      ),
     ];
   }
 
@@ -199,12 +213,34 @@ class _PantryCardState extends ConsumerState<_PantryCard> {
     );
   }
 
+  /// Same details, confirmed again today.
+  Future<void> _renew() {
+    final entry = widget.entry;
+    return _change(
+      (repository) => repository.correctPantry(
+        entry,
+        PantryInput(
+          ingredientId: entry.ingredientId,
+          quantity: entry.quantity,
+          unit: entry.unit,
+          expiresAt: entry.expiresAt,
+          storageUntil: entry.storageUntil,
+        ),
+      ),
+      '${widget.name} confirmed for another 90 days',
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final entry = widget.entry;
+    final now = DateTime.now();
+    final inactive = entry.inactive(now);
+    // Two weeks to answer before meals leave the item out.
+    final ending = entry.inactive(now.add(const Duration(days: 14)));
     final theme = Theme.of(context);
     final expiry = entry.expiresAt;
-    final past = expiry != null && !expiry.isAfter(DateTime.now());
+    final past = expiry != null && !expiry.isAfter(now);
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.regular),
@@ -241,8 +277,34 @@ class _PantryCardState extends ConsumerState<_PantryCard> {
                 ),
               ],
             ),
+            if (ending)
+              Text(
+                inactive
+                    ? 'You haven\'t confirmed this for 90 days, so meals leave '
+                          'it out and it may be removed.'
+                    : 'Confirm it by '
+                          '${klDay(entry.confirmedAt!.add(pantryActiveFor))} '
+                          'to keep using it.',
+                style: TextStyle(color: theme.colorScheme.error),
+              )
+            else if (!past)
+              Text(
+                entry.usable(now)
+                    ? 'Ready for meals'
+                    : 'Not used for meals until you confirm '
+                          '${expiry == null ? 'a date and ' : ''}storage',
+                style: theme.textTheme.bodySmall,
+              ),
             Wrap(
               children: [
+                if (ending)
+                  TextButton(
+                    onPressed: _busy ? null : _renew,
+                    child: Text(
+                      'Still have it',
+                      semanticsLabel: 'Still have ${widget.name}',
+                    ),
+                  ),
                 TextButton(
                   onPressed: _busy ? null : _use,
                   child: Text(
@@ -372,6 +434,9 @@ class _PantryFormState extends ConsumerState<PantryForm> {
   );
   late String _unit = widget.entry?.unit ?? 'G';
   late DateTime? _expiry = widget.entry?.expiresAt;
+
+  /// Set only by the customer's own tick, never from the date alone.
+  late DateTime? _storage = widget.entry?.storageUntil;
   bool _busy = false;
   bool _photoConfirmed = false;
   String? _problem;
@@ -379,6 +444,10 @@ class _PantryFormState extends ConsumerState<PantryForm> {
   /// One key per form: saving again after a lost answer can't add it twice.
   /// Editing any field makes it a new request with a new key.
   String _key = newCheckoutIdempotencyKey();
+
+  /// Allows one new item. Kept for the whole form: if an earlier try was
+  /// saved after all, Java refuses a changed one instead of adding a second.
+  String? _capability;
 
   void _edited(VoidCallback change) => setState(() {
     change();
@@ -409,16 +478,17 @@ class _PantryFormState extends ConsumerState<PantryForm> {
     );
     if (date == null) return;
     // The end of that day in Kuala Lumpur.
-    _edited(
-      () => _expiry = DateTime.utc(
+    _edited(() {
+      _expiry = DateTime.utc(
         date.year,
         date.month,
         date.day,
         23,
         59,
         59,
-      ).subtract(klOffset),
-    );
+      ).subtract(klOffset);
+      _storage = null;
+    });
   }
 
   Future<void> _save() async {
@@ -430,6 +500,7 @@ class _PantryFormState extends ConsumerState<PantryForm> {
       quantity: _quantity.text.trim(),
       unit: _unit,
       expiresAt: _expiry,
+      storageUntil: _storage,
       recognitionId: widget.recognition?.id,
     );
     setState(() {
@@ -444,18 +515,26 @@ class _PantryFormState extends ConsumerState<PantryForm> {
           await repository.confirmRecognition(recognition.id, input);
           _photoConfirmed = true;
         }
-        await repository.addPantry(input, _key);
+        await repository.addPantry(
+          input,
+          _capability ??= await repository.pantryCapability(),
+          _key,
+        );
       }
       HapticFeedback.lightImpact();
       ref.invalidate(pantryProvider);
       if (mounted) Navigator.pop(context, true);
     } on CognitiveFailure catch (failure) {
       ref.invalidate(pantryProvider);
+      if (failure.code == 'PANTRY_CAPABILITY_NOT_FOUND') _capability = null;
       if (mounted) {
         setState(
           () => _problem = failure.code == 'PANTRY_VERSION_CHANGED'
               ? 'This item was changed somewhere else, so nothing was saved. '
                     'Close this and open the latest version.'
+              : failure.code == 'IDEMPOTENCY_CONFLICT'
+              ? 'Your first try was saved after all. Close this and edit the '
+                    'item in your pantry.'
               : cognitiveMessage(failure),
         );
       }
@@ -550,10 +629,25 @@ class _PantryFormState extends ConsumerState<PantryForm> {
                     tooltip: 'Clear date',
                     onPressed: _busy
                         ? null
-                        : () => _edited(() => _expiry = null),
+                        : () => _edited(() => _expiry = _storage = null),
                     icon: const Icon(Icons.clear),
                   ),
           ),
+          if (_expiry != null)
+            CheckboxListTile(
+              contentPadding: EdgeInsets.zero,
+              controlAffinity: ListTileControlAffinity.leading,
+              title: const Text(
+                'I stored it as the label says, and it keeps until this date',
+              ),
+              subtitle: const Text('Meals only use items you confirm this for'),
+              value: _storage != null,
+              onChanged: _busy
+                  ? null
+                  : (value) => _edited(
+                      () => _storage = value ?? false ? _expiry : null,
+                    ),
+            ),
           if (_problem != null)
             Semantics(
               liveRegion: true,

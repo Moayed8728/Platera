@@ -192,10 +192,16 @@ class NoticeCard extends StatelessWidget {
 
 /// Scrolling page body at a readable width.
 class ShoppingPage extends StatelessWidget {
-  const ShoppingPage({required this.children, this.onRefresh, super.key});
+  const ShoppingPage({
+    required this.children,
+    this.onRefresh,
+    this.controller,
+    super.key,
+  });
 
   final List<Widget> children;
   final Future<void> Function()? onRefresh;
+  final ScrollController? controller;
 
   @override
   Widget build(BuildContext context) {
@@ -205,6 +211,7 @@ class ShoppingPage extends StatelessWidget {
             ? (constraints.maxWidth - 760) / 2
             : 0.0;
         return ListView(
+          controller: controller,
           physics: const AlwaysScrollableScrollPhysics(),
           padding: EdgeInsets.symmetric(
             horizontal: AppSpacing.medium + side,

@@ -32,6 +32,13 @@ class _BasketReviewScreenState extends ConsumerState<BasketReviewScreen> {
 
   /// Java no longer knows the quote; quotes last ten minutes at most.
   bool _expired = false;
+  final _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
 
   void _reload() {
     for (final item
@@ -79,15 +86,15 @@ class _BasketReviewScreenState extends ConsumerState<BasketReviewScreen> {
         _problem = switch (failure.code) {
           'PICKUP_UNAVAILABLE' =>
             'No open pickup time suits everything in this basket.',
-          'PRICE_CHANGED' => 'A price changed just now. Ask for a fresh match.',
-          'CART_QUOTE_NOT_FOUND' =>
-            'This match has expired. Ask for a fresh one.',
+          'PRICE_CHANGED' => 'A price changed just now.',
+          'CART_QUOTE_NOT_FOUND' => 'The price check for this has expired.',
           'CART_CHANGED' =>
             'Your cart changed, perhaps on another device. Check it below.',
           _ => shoppingMessage(failure),
         };
         _expired = failure.code == 'CART_QUOTE_NOT_FOUND';
       });
+      showTop(context, _scroll);
       _reload();
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -97,6 +104,7 @@ class _BasketReviewScreenState extends ConsumerState<BasketReviewScreen> {
   @override
   Widget build(BuildContext context) => CognitivePage(
     title: 'Review basket',
+    controller: _scroll,
     onRefresh: () async {
       _reload();
       await ref
@@ -143,6 +151,13 @@ class _BasketReviewScreenState extends ConsumerState<BasketReviewScreen> {
     final hasCart = review.cart.items.isNotEmpty;
     final quote = review.request.quote;
     final source = review.request.source;
+    // Only Java can price it again: through the same request, or the plan.
+    final again = source == null ? 'Back to my plan' : 'Get a fresh match';
+    void refresh() => source != null
+        ? _askAgain(source)
+        : context.canPop()
+        ? context.pop()
+        : context.go('/customer/meals/plan');
     return [
       Text(
         store == null ? 'From one store' : 'From $store',
@@ -193,22 +208,27 @@ class _BasketReviewScreenState extends ConsumerState<BasketReviewScreen> {
               ? 'This basket can\'t be bought now'
               : review.priceChanged
               ? 'Prices changed'
-              : 'This match has expired',
+              : 'This price check has expired',
           message: !review.buyable
               ? 'Something sold out or has too few packages left. PLATERA '
                     'won\'t swap or drop items for you.'
+              : source == null
+              ? 'Check your plan again to use today\'s stock and prices.'
               : 'A fresh match uses today\'s stock and prices.',
-          actionLabel: source == null ? null : 'Get a fresh match',
-          onAction: source == null ? null : () => _askAgain(source),
+          actionLabel: again,
+          onAction: refresh,
         )
       else if (quote == null)
-        const NoticeCard(
+        NoticeCard(
           title: 'Not ready for your cart',
           message:
-              'PLATERA can\'t move this basket to your cart in one step yet. '
-              'You can add the products yourself from Discover.',
+              'PLATERA couldn\'t price-check this basket. Try again, or add '
+              'the products yourself from Discover.',
+          actionLabel: again,
+          onAction: refresh,
         )
       else ...[
+        const AllergenNote(),
         if (hasCart)
           NoticeCard(
             icon: Icons.swap_horiz,

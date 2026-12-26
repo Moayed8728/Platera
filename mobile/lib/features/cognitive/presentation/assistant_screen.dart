@@ -13,6 +13,7 @@ import '../data/cognitive_models.dart';
 import '../data/cognitive_providers.dart';
 import '../recommendation.dart';
 import 'cognitive_widgets.dart';
+import 'result_screen.dart';
 
 /// The Meals destination: the assistant with pantry, camera and planner.
 class AssistantScreen extends ConsumerStatefulWidget {
@@ -32,6 +33,10 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
   Set<String> _allergies = const {};
   Set<String> _diets = const {};
   bool _usePantry = false;
+
+  /// Named exactly as Java knows them, for the end of the request.
+  List<String> _ingredients = const [];
+  bool _leaveOut = false;
   bool _sending = false;
   String? _error;
 
@@ -52,6 +57,10 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
     final budget = _budget.text.trim();
     if (newBasics && BudgetField.parse(budget) != null) {
       text = 'RM$budget for $_servings';
+      if (_ingredients.isNotEmpty) {
+        text +=
+            ' ${_leaveOut ? 'without' : 'using'} ${_ingredients.join(' and ')}';
+      }
     } else if (_needs.isNotEmpty && text.endsWith(_needs)) {
       text = text
           .substring(0, text.length - _needs.length)
@@ -92,12 +101,18 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
     setState(() => _sending = true);
     try {
       final pantry = _usePantry
-          ? await ref.read(pantryProvider.future)
-          : const <PantryEntry>[];
-      final request = MealRequest(
-        _text.text,
-        pantry: [for (final entry in pantry) entry.amount],
-      );
+          ? pantryAmounts(await ref.read(pantryProvider.future), DateTime.now())
+          : const <IngredientAmount>[];
+      final request = MealRequest(_text.text, pantry: pantry);
+      if (!mounted) return;
+      if (_usePantry && pantry.isEmpty) {
+        setState(
+          () => _error =
+              'Nothing in your pantry has a date and storage you confirmed, '
+              'so nothing was sent. Update it, or turn off "Use my pantry".',
+        );
+        return;
+      }
       setState(() => _error = null);
       await ref.read(assistantProvider.notifier).ask(request);
       if (ref.read(assistantProvider).answer?.value?.outcome ==
@@ -146,8 +161,9 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
     ref.listen(assistantProvider, (previous, next) {
       if (next.request case final request?) {
         // An applied what-if brings its own request.
-        if (request != previous?.request && request.text != _text.text.trim()) {
-          _text.text = request.text;
+        if (request != previous?.request) {
+          if (request.text != _text.text.trim()) _text.text = request.text;
+          setState(() => _usePantry = request.pantry.isNotEmpty);
         }
         return;
       }
@@ -158,6 +174,7 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
         _allergies = const {};
         _diets = const {};
         _usePantry = false;
+        _ingredients = const [];
       });
     });
     final assistant = ref.watch(assistantProvider);
@@ -310,8 +327,76 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
     ),
   );
 
+  /// Written into the request with the exact names Java matches.
+  List<Widget> _ingredientChoice() {
+    final ready = _days == 1 && BudgetField.parse(_budget.text) != null;
+    void change(VoidCallback edit) {
+      edit();
+      _compose(newBasics: true);
+    }
+
+    return [
+      Text('Ingredients', style: Theme.of(context).textTheme.titleSmall),
+      if (!ready)
+        Text(
+          _days > 1
+              ? 'You can choose these for one meal at a time.'
+              : 'Set a budget first, then choose what to use or leave out.',
+        )
+      else ...[
+        const SizedBox(height: AppSpacing.small),
+        SegmentedButton<bool>(
+          showSelectedIcon: false,
+          segments: const [
+            ButtonSegment(value: false, label: Text('Use')),
+            ButtonSegment(value: true, label: Text('Leave out')),
+          ],
+          selected: {_leaveOut},
+          onSelectionChanged: (value) => change(() => _leaveOut = value.single),
+        ),
+        const SizedBox(height: AppSpacing.small),
+        Wrap(
+          spacing: AppSpacing.small,
+          children: [
+            for (final name in _ingredients)
+              InputChip(
+                label: Text(titleCase(name)),
+                onDeleted: () => change(
+                  () => _ingredients = [
+                    for (final other in _ingredients)
+                      if (other != name) other,
+                  ],
+                ),
+              ),
+            if (_ingredients.length < 3)
+              ActionChip(
+                avatar: const Icon(Icons.add, size: 18),
+                label: const Text('Add'),
+                onPressed: () async {
+                  final chosen = await pickIngredient(
+                    context,
+                    title: 'Choose an ingredient',
+                  );
+                  if (chosen == null ||
+                      !mounted ||
+                      _ingredients.contains(chosen.name)) {
+                    return;
+                  }
+                  change(() => _ingredients = [..._ingredients, chosen.name]);
+                },
+              ),
+          ],
+        ),
+      ],
+    ];
+  }
+
   Widget _controls(MealRequest? sent) {
-    final extras = _allergies.length + _diets.length + (_usePantry ? 1 : 0);
+    final extras =
+        _allergies.length +
+        _diets.length +
+        (_usePantry ? 1 : 0) +
+        _ingredients.length;
     return SectionCard(
       // Closes when a request is sent, so its answer isn't below the fold.
       key: ObjectKey(sent),
@@ -348,10 +433,9 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
           selected: {_days},
           onSelectionChanged: (value) => setState(() => _days = value.single),
         ),
-        SwitchListTile(
-          contentPadding: EdgeInsets.zero,
-          title: const Text('Use my pantry'),
-          subtitle: const Text('Sends the amounts you confirmed'),
+        const SizedBox(height: AppSpacing.regular),
+        ..._ingredientChoice(),
+        PantrySwitch(
           value: _usePantry,
           onChanged: (value) => setState(() => _usePantry = value),
         ),
@@ -403,7 +487,7 @@ class _Shortcuts extends StatelessWidget {
           for (final (icon, title, detail, path) in const [
             (Icons.kitchen, 'Pantry', 'What you have', 'pantry'),
             (Icons.center_focus_strong, 'Scan', 'Add an ingredient', 'camera'),
-            (Icons.calendar_month, 'Meal plan', 'Two or three days', 'planner'),
+            (Icons.calendar_month, 'Meal plans', 'Two or three days', 'plans'),
             (Icons.takeout_dining, 'Ready meals', 'From restaurants', 'ready'),
           ])
             SizedBox(
@@ -493,19 +577,49 @@ class _Answer extends ConsumerWidget {
               : null,
         );
       case RecommendationOutcome.needsClarification:
-        final withoutPantry = response.clarifications.contains(
-          'CONFIRMED_INPUTS_NOT_SUPPORTED',
-        );
+        final codes = response.clarifications;
+        final (
+          title,
+          action,
+          onAction,
+        ) = codes.contains('CONFIRMED_INPUTS_NOT_SUPPORTED')
+            ? (
+                'Your pantry couldn\'t be used',
+                'Search without my pantry',
+                () => ref
+                    .read(assistantProvider.notifier)
+                    .ask(MealRequest(request.text)),
+              )
+            : codes.contains('USE_MEAL_PLAN_WORKFLOW')
+            ? (
+                'That\'s one for the meal planner',
+                'Plan meals',
+                () => context.push('/customer/meals/planner'),
+              )
+            : codes.contains('CONFIRM_PANTRY_QUANTITIES')
+            ? (
+                'Your pantry needs a budget too',
+                'Open my pantry',
+                () => context.push('/customer/meals/pantry'),
+              )
+            : ('PLATERA needs a clearer request', null, null);
         return NoticeCard(
           icon: Icons.help_outline,
-          title: 'PLATERA needs a clearer request',
+          title: title,
           message: _reasons(response),
-          actionLabel: withoutPantry ? 'Search without my pantry' : null,
-          onAction: withoutPantry
-              ? () => ref
-                    .read(assistantProvider.notifier)
-                    .ask(MealRequest(request.text))
-              : null,
+          actionLabel: action,
+          onAction: onAction,
+        );
+      case RecommendationOutcome.incomplete
+          when response.clarifications.contains(
+            'PANTRY_ONLY_OUTSIDE_BASKET_CONTRACT',
+          ):
+        return NoticeCard(
+          icon: Icons.kitchen,
+          title: 'Nothing to buy',
+          message: _reasons(response),
+          actionLabel: 'Open my pantry',
+          onAction: () => context.push('/customer/meals/pantry'),
         );
       case RecommendationOutcome.incomplete:
         return NoticeCard(

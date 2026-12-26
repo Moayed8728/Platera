@@ -27,11 +27,22 @@ abstract interface class CognitiveRepository {
   /// Null when Java offers no details for this recipe.
   Future<RecipeDetails?> recipe(String recipeId);
 
+  /// Reviewed swaps for one ingredient, for information.
+  Future<List<Substitution>> substitutions(String ingredientId);
+
   /// Canonical ingredients a customer can pick from.
   Future<List<IngredientRef>> ingredients();
 
   Future<PantryPage> pantry({int page = 0, int size = 100});
-  Future<void> addPantry(PantryInput input, String idempotencyKey);
+
+  /// Permission to create one entry. Reused with the same key and details
+  /// when an answer is lost, so an item is never added twice.
+  Future<String> pantryCapability();
+  Future<void> addPantry(
+    PantryInput input,
+    String capability,
+    String idempotencyKey,
+  );
   Future<void> correctPantry(PantryEntry entry, PantryInput input);
   Future<void> removePantry(PantryEntry entry);
   Future<void> consumePantry(
@@ -44,15 +55,16 @@ abstract interface class CognitiveRepository {
   Future<void> confirmRecognition(String recognitionId, PantryInput input);
 
   Future<PlanSnapshot> planSnapshot();
+  Future<List<PlanResult>> plans({int page = 0, int size = 20});
   Future<PlanResult> createPlan(PlanRequest request, PlanSnapshot snapshot);
+
+  /// The same plan again, or a repair proposal when it no longer works.
   Future<PlanResult> revalidatePlan(PlanRef plan, String snapshotId);
-  Future<PlanResult> repairPlan(PlanRef plan, String snapshotId);
   Future<PlanResult> planAlternatives(
     PlanRef plan,
-    String snapshotId, {
-    String? budget,
-    int? servings,
-  });
+    String snapshotId,
+    PlanChange change,
+  );
   Future<PlanResult> confirmPlan(
     PlanRef plan,
     String snapshotId,
@@ -114,21 +126,27 @@ class DioCognitiveRepository implements CognitiveRepository {
         RecipeDetails.fromJson,
       );
     } on CognitiveFailure catch (failure) {
-      // Java refuses unopened routes with 403 and unknown recipes with 404.
-      if (failure.code == 'FORBIDDEN' ||
-          failure.code == CognitiveFailure.notProvided ||
-          failure.code.endsWith('NOT_FOUND')) {
-        return null;
-      }
+      if (failure.code == 'RECIPE_NOT_FOUND') return null;
       rethrow;
     }
   }
 
-  /// No customer ingredient lookup is in the contracts yet; only merchants
-  /// have one. Names are never guessed from product titles.
   @override
-  Future<List<IngredientRef>> ingredients() =>
-      Future.error(const CognitiveFailure(CognitiveFailure.notProvided));
+  Future<List<Substitution>> substitutions(String ingredientId) => _json(
+    () => _client.get('/api/v1/ingredients/$ingredientId/substitutions'),
+    (Map<String, dynamic> body) =>
+        _list(body['items'] as List<dynamic>, Substitution.fromJson),
+  );
+
+  @override
+  Future<List<IngredientRef>> ingredients() => _json(
+    () => _client.get('/api/v1/pantry/ingredients'),
+    (List<dynamic> rows) => _list(
+      rows,
+      (row) =>
+          IngredientRef(id: row['id'] as String, name: row['name'] as String),
+    ),
+  );
 
   @override
   Future<PantryPage> pantry({int page = 0, int size = 100}) => _json(
@@ -140,10 +158,20 @@ class DioCognitiveRepository implements CognitiveRepository {
   );
 
   @override
-  Future<void> addPantry(PantryInput input, String idempotencyKey) => _send(
+  Future<String> pantryCapability() => _json(
+    () => _client.post('/api/v1/pantry/create-capabilities'),
+    (Map<String, dynamic> body) => body['id'] as String,
+  );
+
+  @override
+  Future<void> addPantry(
+    PantryInput input,
+    String capability,
+    String idempotencyKey,
+  ) => _send(
     () => _client.post(
       '/api/v1/pantry',
-      data: input.toJson(),
+      data: {...input.toJson(), 'createCapabilityId': capability},
       options: _once(idempotencyKey),
     ),
   );
@@ -215,6 +243,15 @@ class DioCognitiveRepository implements CognitiveRepository {
   );
 
   @override
+  Future<List<PlanResult>> plans({int page = 0, int size = 20}) => _json(
+    () => _client.get(
+      '/api/v1/meal-plans',
+      queryParameters: {'page': page, 'size': size},
+    ),
+    (List<dynamic> rows) => _list(rows, PlanResult.fromJson),
+  );
+
+  @override
   Future<PlanResult> createPlan(PlanRequest request, PlanSnapshot snapshot) =>
       _json(
         () =>
@@ -227,18 +264,11 @@ class DioCognitiveRepository implements CognitiveRepository {
       _plan(plan, snapshotId, 'revalidate');
 
   @override
-  Future<PlanResult> repairPlan(PlanRef plan, String snapshotId) =>
-      _plan(plan, snapshotId, 'repair');
-
-  @override
   Future<PlanResult> planAlternatives(
     PlanRef plan,
-    String snapshotId, {
-    String? budget,
-    int? servings,
-  }) => _plan(plan, snapshotId, 'alternatives', {
-    'change': {'budget': ?budget, 'servings': ?servings},
-  });
+    String snapshotId,
+    PlanChange change,
+  ) => _plan(plan, snapshotId, 'alternatives', {'change': change.toJson()});
 
   @override
   Future<PlanResult> confirmPlan(
@@ -328,13 +358,18 @@ class DioCognitiveRepository implements CognitiveRepository {
   static Options _once(String key) =>
       Options(headers: {'Idempotency-Key': key});
 
-  static Future<T> _json<T>(
-    Future<Response<Map<String, dynamic>>> Function() request,
+  static List<T> _list<T>(
+    List<dynamic> rows,
     T Function(Map<String, dynamic>) parse,
+  ) => List.unmodifiable(rows.map((row) => parse(row as Map<String, dynamic>)));
+
+  static Future<T> _json<T, B>(
+    Future<Response<dynamic>> Function() request,
+    T Function(B) parse,
   ) async {
     final response = await _send(request);
     try {
-      return parse(response.data!);
+      return parse(response.data as B);
     } on FormatException {
       throw const CognitiveFailure(CognitiveFailure.invalidResponse);
     } on TypeError {

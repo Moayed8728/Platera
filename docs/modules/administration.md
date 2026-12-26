@@ -171,6 +171,7 @@ In the app, the Overview tab shows **Orders placed** and **Orders collected**. I
 
 - **Routes.** `SecurityConfiguration` limits every customer cognitive route in the contracts to customers, before the providers exist. `ContractAccessIntegrationTest` reads the contracts, so a new operation is checked without editing the test.
 - **Consent.** `administration/privacy/PersonalizationConsent` holds the rules for consent, withdrawal and reset. It is not stored yet; that needs a migration from Moayed.
+- **Private Python service.** `scripts/tests/test_recommendation_privacy.py` starts the service and checks the token, identity fields and logs. CI does not run `scripts/tests`.
 - **Rules for providers** are in [ADR 0005](../decisions/0005-phase4-cognitive-access-and-privacy.md), the evaluation tools in [HARNESS.md](../evaluation/HARNESS.md), and the results and open points in the [handover](../handovers/PHASE4-RESPONSIBLE-AI.md).
 
 ## Pending

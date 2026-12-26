@@ -48,6 +48,11 @@ components:
             contractVersion: {const: 2}
             snapshotId: {$ref: '#/components/schemas/Id'}
             confirmedInputs: {$ref: './business-draft.openapi.yaml#/components/schemas/ConfirmedInputs'}
+            preferences:
+              type: object
+              maxProperties: 500
+              propertyNames: {format: uuid}
+              additionalProperties: {type: integer, minimum: -5, maximum: 5}
             safetyFacts:
               type: array
               maxItems: 1500

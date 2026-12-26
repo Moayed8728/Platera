@@ -19,16 +19,13 @@ import java.util.UUID;
 import org.assertj.core.api.ThrowableAssert.ThrowingCallable;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.test.context.jdbc.Sql;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
  * ADR 0005 section 1 on the pantry, plan and preference storage: a second customer can neither change nor detect the
- * first customer's rows. The tables come from the owner's test schemas until V12 to V14 exist, and no endpoint uses
- * them yet, so the HTTP answers still need their own test.
+ * first customer's rows after applying the Cognitive Flyway migrations.
  */
 @Transactional
-@Sql({"/pantry-storage-fixture.sql", "/meal-plan-storage-fixture.sql", "/preference-storage-fixture.sql"})
 class CognitiveStorageIsolationIntegrationTest extends PostgresIntegrationTest {
     private static final UUID OWNER = UUID.fromString("10000000-0000-4000-8000-000000000101");
     private static final UUID STRANGER = UUID.fromString("10000000-0000-4000-8000-000000000103");

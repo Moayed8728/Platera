@@ -8,11 +8,9 @@ import java.util.Map;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.test.context.jdbc.Sql;
 import org.springframework.transaction.annotation.Transactional;
 
 @Transactional
-@Sql("/preference-storage-fixture.sql")
 class PreferenceStorePostgresTest extends PostgresIntegrationTest {
     private static final UUID CUSTOMER = UUID.fromString("10000000-0000-4000-8000-000000000101");
     private static final UUID OTHER = UUID.fromString("10000000-0000-4000-8000-000000000103");

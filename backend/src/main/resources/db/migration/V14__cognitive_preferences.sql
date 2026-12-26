@@ -1,8 +1,9 @@
--- Disposable schema for validating the transaction boundary before V14 allocation merges.
+-- COG-012: consent generations, preference weights and idempotent feedback.
 CREATE TABLE adaptation_consent (
     owner_id uuid PRIMARY KEY REFERENCES app_user(id) ON DELETE CASCADE,
     enabled boolean NOT NULL DEFAULT false, version integer NOT NULL DEFAULT 0 CHECK (version >= 0),
-    learning_revision bigint NOT NULL DEFAULT 0 CHECK (learning_revision >= 0)
+    learning_revision bigint NOT NULL DEFAULT 0 CHECK (learning_revision >= 0),
+    updated_at timestamptz NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 CREATE TABLE adaptive_preference_state (
     owner_id uuid NOT NULL REFERENCES adaptation_consent(owner_id) ON DELETE CASCADE,
@@ -16,3 +17,4 @@ CREATE TABLE feedback_event (
     replay_until timestamptz NOT NULL, expires_at timestamptz NOT NULL,
     PRIMARY KEY (owner_id, idempotency_key), CHECK ((kind = 'CORRECT') = (correction IS NOT NULL))
 );
+CREATE INDEX feedback_event_expiry_idx ON feedback_event(expires_at);

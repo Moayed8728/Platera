@@ -3,6 +3,32 @@ info:
   title: PLATERA internal cognitive API
   version: 0.3.0
 paths:
+  /internal/v1/meal-plan-workflow:
+    post:
+      operationId: proposeValidatedMealPlan
+      security: [{ServiceToken: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: './meal-plan-workflow.schema.yaml#/$defs/Request'}
+      responses:
+        '200':
+          description: Transient workflow proposal for Java verification.
+          content:
+            application/json:
+              schema: {$ref: './meal-plan-workflow.schema.yaml#/$defs/Response'}
+        '401': {description: Service authentication required.}
+        '413': {description: Snapshot exceeds request limits.}
+        '422': {description: Invalid planning inputs.}
+  /internal/v1/cognitive-preferences/learn:
+    post:
+      operationId: updateValidatedIngredientWeights
+      security: [{ServiceToken: []}]
+      responses:
+        '200': {description: Bounded ingredient weights from the deterministic policy.}
+        '401': {description: Service authentication required.}
+        '422': {description: Invalid canonical feedback inputs.}
   /health/live:
     get:
       operationId: cognitiveLiveness

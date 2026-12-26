@@ -5,6 +5,8 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
 import java.util.Set;
+import java.util.HashSet;
+import java.util.UUID;
 import java.util.regex.Pattern;
 
 /** Java's independent admission grammar for the purchase-only recommendation path. */
@@ -18,6 +20,9 @@ final class RecommendationIntent {
             form(MONEY + " +for +" + SERVINGS + "(?: +servings?)?"),
             form("I +have +" + MONEY + " +and +want +" + MEAL + " +for +" + SERVINGS),
             form(MEAL + " +for +" + SERVINGS + " +under +" + MONEY));
+    private static final Pattern INGREDIENT_CLAUSE = Pattern.compile(
+            "^(?<base>.+?)[,;]? +(?<mode>without|must (?:include|use)|using) +(?<names>[a-z][a-z -]{0,120})[.!?]?$",
+            Pattern.CASE_INSENSITIVE);
 
     private RecommendationIntent() {}
 
@@ -34,6 +39,30 @@ final class RecommendationIntent {
             return Optional.of(new RecommendationClient.ConfirmedConstraints(budget, servings, Set.of(), Set.of(), null));
         }
         return Optional.empty();
+    }
+
+    static boolean hasIngredientClause(String text) {
+        var suffix = INGREDIENT_CLAUSE.matcher(text.strip());
+        return suffix.matches() && !suffix.group("names").toLowerCase(Locale.ROOT).matches(".*\\bseafood\\b.*")
+                && parse(suffix.group("base")).isPresent();
+    }
+
+    static Optional<RecommendationClient.ConfirmedConstraints> parse(String text, List<CognitiveSnapshot.Ingredient> ingredients) {
+        var suffix = INGREDIENT_CLAUSE.matcher(text.strip());
+        if (!suffix.matches()) return parse(text);
+        var base = parse(suffix.group("base"));
+        if (base.isEmpty()) return Optional.empty();
+        var ids = new HashSet<UUID>();
+        for (var name : suffix.group("names").toLowerCase(Locale.ROOT).split(" +and +")) {
+            var idsForName = ingredients.stream().filter(item -> item.name().equalsIgnoreCase(name.strip())
+                    || item.aliases().stream().anyMatch(alias -> alias.equalsIgnoreCase(name.strip())))
+                    .map(CognitiveSnapshot.Ingredient::id).distinct().toList();
+            if (idsForName.size() != 1 || !ids.add(idsForName.getFirst())) return Optional.empty();
+        }
+        var confirmed = base.orElseThrow();
+        boolean exclude = suffix.group("mode").equalsIgnoreCase("without");
+        return Optional.of(new RecommendationClient.ConfirmedConstraints(confirmed.budget(), confirmed.servings(),
+                exclude ? Set.of() : ids, exclude ? ids : Set.of(), null));
     }
 
     private static Pattern form(String expression) {

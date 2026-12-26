@@ -1,0 +1,101 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Private meal-plan workflow
+$defs:
+  Id: {type: string, format: uuid}
+  Timestamp: {type: string, format: date-time}
+  Unit: {enum: [G, ML, EACH]}
+  Quantity: {type: string, pattern: '^(0|[1-9][0-9]{0,8})(\.[0-9]{1,3})?$'}
+  Servings: {type: integer, minimum: 1, maximum: 20}
+  Budget: {type: integer, minimum: 1, maximum: 999999999999}
+  Request:
+    type: object
+    additionalProperties: false
+    required: [snapshotId, operation, catalog, times, servings, budgetCents, allergies, diets, pantry, offerStorage]
+    properties:
+      snapshotId: {$ref: '#/$defs/Id'}
+      operation: {enum: [PLAN, REPAIR, ALTERNATIVES]}
+      catalog: {$ref: './snapshot-validation.schema.yaml'}
+      times: {type: array, minItems: 2, maxItems: 3, items: {$ref: '#/$defs/Timestamp'}}
+      servings: {$ref: '#/$defs/Servings'}
+      budgetCents: {$ref: '#/$defs/Budget'}
+      allergies: {type: array, maxItems: 14, items: {type: string}}
+      diets: {type: array, maxItems: 5, items: {type: string}}
+      pantry:
+        type: array
+        maxItems: 100
+        items:
+          type: object
+          additionalProperties: false
+          required: [id, ingredient, unit, quantity, expiresAt]
+          properties:
+            id: {$ref: '#/$defs/Id'}
+            ingredient: {$ref: '#/$defs/Id'}
+            unit: {$ref: '#/$defs/Unit'}
+            quantity: {$ref: '#/$defs/Quantity'}
+            expiresAt: {$ref: '#/$defs/Timestamp'}
+            storageUntil: {anyOf: [{$ref: '#/$defs/Timestamp'}, {type: 'null'}]}
+      offerStorage:
+        type: object
+        maxProperties: 1000
+        propertyNames: {$ref: '#/$defs/Id'}
+        additionalProperties: {$ref: '#/$defs/Timestamp'}
+      previous: {anyOf: [{$ref: '#/$defs/Draft'}, {type: 'null'}]}
+      change:
+        anyOf:
+          - type: 'null'
+          - type: object
+            additionalProperties: false
+            properties:
+              budgetCents: {anyOf: [{$ref: '#/$defs/Budget'}, {type: 'null'}]}
+              servings: {anyOf: [{$ref: '#/$defs/Servings'}, {type: 'null'}]}
+              includePantry: {type: [boolean, 'null']}
+              recipe:
+                anyOf:
+                  - {type: 'null'}
+                  - type: object
+                    additionalProperties: false
+                    required: [day, recipeId]
+                    properties:
+                      day: {type: integer, minimum: 1, maximum: 3}
+                      recipeId: {$ref: '#/$defs/Id'}
+  Draft:
+    type: object
+    additionalProperties: false
+    required: [recipes, allocations, items, totalCents]
+    properties:
+      recipes: {type: array, minItems: 2, maxItems: 3, items: {$ref: '#/$defs/Id'}}
+      allocations:
+        type: array
+        maxItems: 400
+        items:
+          type: object
+          additionalProperties: false
+          required: [day, kind, sourceId, ingredientId, unit, quantity]
+          properties:
+            day: {type: integer, minimum: 0, maximum: 3}
+            kind: {enum: [PANTRY, LISTING]}
+            sourceId: {$ref: '#/$defs/Id'}
+            ingredientId: {$ref: '#/$defs/Id'}
+            unit: {$ref: '#/$defs/Unit'}
+            quantity: {$ref: '#/$defs/Quantity'}
+      storeId: {anyOf: [{$ref: '#/$defs/Id'}, {type: 'null'}]}
+      items:
+        type: array
+        maxItems: 100
+        items:
+          type: object
+          additionalProperties: false
+          required: [listingId, packages]
+          properties:
+            listingId: {$ref: '#/$defs/Id'}
+            packages: {type: integer, minimum: 1, maximum: 1000000}
+      totalCents: {type: integer, minimum: 0, maximum: 999999999999}
+  Response:
+    type: object
+    additionalProperties: false
+    required: [snapshotId, outcome, draft, problems]
+    properties:
+      snapshotId: {$ref: '#/$defs/Id'}
+      outcome: {enum: [FEASIBLE, INFEASIBLE, INCOMPLETE, NEEDS_CLARIFICATION]}
+      draft: {anyOf: [{$ref: '#/$defs/Draft'}, {type: 'null'}]}
+      problems: {type: array, maxItems: 20, items: {type: string}}

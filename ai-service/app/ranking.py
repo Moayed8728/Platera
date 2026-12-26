@@ -134,4 +134,5 @@ def rank_baskets(graph: KnowledgeGraph, candidates: tuple[RankCandidate, ...], b
             "surplus_use": utilization,
         }
         accepted.append(Ranked(candidate.identifier, tuple(features.items()), fuzzy_evaluate(features)))
-    return Ranking(tuple(sorted(accepted, key=lambda item: (-item.evaluation.score, item.identifier))), tuple(rejected))
+    return Ranking(tuple(sorted(accepted, key=lambda item: (
+        -item.evaluation.score, -item.evaluation.weighted_score, item.identifier))), tuple(rejected))

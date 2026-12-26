@@ -4,6 +4,7 @@ import com.platera.integration.CatalogSnapshotAssembler;
 import java.math.BigDecimal;
 import java.time.Clock;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
 import java.util.function.Function;
@@ -25,22 +26,36 @@ public class PublicRecommendations {
     }
 
     RecommendationClient.Result recommend(String text, boolean hasConfirmedInputs) {
-        return evaluate(text, hasConfirmedInputs).result();
+        return evaluate(text, hasConfirmedInputs, Map.of(), List.of(), () -> true, false).result();
     }
 
-    Assessment evaluate(String text, boolean hasConfirmedInputs) {
+    Assessment evaluate(String text, boolean hasConfirmedInputs, Map<UUID, Integer> weights,
+                        List<RecommendationClient.PantryAmount> pantry, java.util.function.BooleanSupplier stillCurrent) {
+        return evaluate(text, hasConfirmedInputs, weights, pantry, stillCurrent, true);
+    }
+
+    private Assessment evaluate(String text, boolean hasConfirmedInputs, Map<UUID, Integer> weights,
+                                List<RecommendationClient.PantryAmount> pantry, java.util.function.BooleanSupplier stillCurrent,
+                                boolean extended) {
         UUID snapshotId = UUID.randomUUID();
-        var confirmed = RecommendationIntent.parse(text);
+        var ingredientSnapshot = extended && !hasConfirmedInputs && RecommendationIntent.hasIngredientClause(text)
+                ? takeSnapshot(text) : null;
+        var confirmed = ingredientSnapshot == null ? RecommendationIntent.parse(text)
+                : RecommendationIntent.parse(text, ingredientSnapshot.ingredients());
         if (hasConfirmedInputs || confirmed.isEmpty()) {
-            var reason = hasConfirmedInputs ? "CONFIRMED_INPUTS_NOT_SUPPORTED" : "REQUEST_REQUIRES_CLARIFICATION";
+            var reason = clarification(text, hasConfirmedInputs, extended);
             var parsed = new RecommendationClient.Parsed(RecommendationClient.AllergyState.UNRESOLVED, null, null,
                     List.of(), List.of(), List.of(), List.of());
             return new Assessment(new RecommendationClient.Result(2, snapshotId, "java-recommendation-admission-v1",
                     null, null, null, RecommendationClient.Outcome.NEEDS_CLARIFICATION, parsed, List.of(reason), List.of()), null);
         }
         var constraints = confirmed.orElseThrow();
-        var original = takeSnapshot(text);
-        var result = cognitive.recommend(original, snapshotId, constraints);
+        var original = ingredientSnapshot == null ? takeSnapshot(text) : ingredientSnapshot;
+        var known = original.ingredients().stream().map(CognitiveSnapshot.Ingredient::id).collect(Collectors.toSet());
+        var applicable = weights.entrySet().stream().filter(weight -> known.contains(weight.getKey()))
+                .collect(Collectors.toUnmodifiableMap(Map.Entry::getKey, Map.Entry::getValue));
+        var result = applicable.isEmpty() && pantry.isEmpty() ? cognitive.recommend(original, snapshotId, constraints)
+                : cognitive.recommend(original, snapshotId, constraints, applicable, pantry);
         if (result.outcome() != RecommendationClient.Outcome.RECOMMENDED) return new Assessment(result, null);
         if (result.parsed().allergyStatement() != RecommendationClient.AllergyState.UNPROVIDED
                 || !result.parsed().preferredIngredientIds().isEmpty()) {
@@ -48,9 +63,9 @@ public class PublicRecommendations {
         }
 
         var current = takeSnapshot(text);
-        if (unchangedFacts(original, current, result)) {
+        if (stillCurrent.getAsBoolean() && unchangedFacts(original, current, result)) {
             try {
-                RecommendationClient.verify(current, snapshotId, constraints, result);
+                RecommendationClient.verify(current, snapshotId, constraints, result, pantry);
                 return new Assessment(result, current);
             } catch (RecommendationClient.Failure stale) {
                 // The same response passed validation against the original snapshot.
@@ -59,6 +74,18 @@ public class PublicRecommendations {
         return new Assessment(new RecommendationClient.Result(2, snapshotId, result.ruleVersion(),
                 result.modelVersion(), null, null, RecommendationClient.Outcome.INCOMPLETE, result.parsed(),
                 List.of("SNAPSHOT_CHANGED"), List.of()), null);
+    }
+
+    private static String clarification(String text, boolean unverifiedInputs, boolean extended) {
+        if (unverifiedInputs) return "CONFIRMED_INPUTS_NOT_SUPPORTED";
+        if (!extended) return "REQUEST_REQUIRES_CLARIFICATION";
+        var normalized = text.toLowerCase(java.util.Locale.ROOT);
+        if (normalized.matches("(?s).*\\b(?:two|three|2|3)[ -]+days\\b.*")) return "USE_MEAL_PLAN_WORKFLOW";
+        if (normalized.matches("(?s).*\\b(?:allerg(?:y|ies|ic)|seafood)\\b.*")) return "AUTHORITATIVE_EVIDENCE_REQUIRED";
+        if (normalized.matches("(?s).*\\b(?:using|cook|without|must include|must use)\\b.*")) {
+            return "CONFIRM_BUDGET_SERVINGS_AND_INGREDIENTS";
+        }
+        return "REQUEST_REQUIRES_CLARIFICATION";
     }
 
     private CognitiveSnapshot takeSnapshot(String text) {

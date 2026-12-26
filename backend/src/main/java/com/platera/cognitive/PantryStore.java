@@ -8,6 +8,7 @@ import java.time.Duration;
 import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
+import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
@@ -15,12 +16,13 @@ import java.util.regex.Pattern;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.annotation.Isolation;
 
 /** Owner-scoped pantry transactions. Provider activation requires the V12 schema. */
 @Repository
 public class PantryStore {
     private static final Duration REPLAY_WINDOW = Duration.ofHours(24);
-    private static final String FIELDS = "id, ingredient_id, quantity, unit, expires_at, last_confirmed_at, version";
+    private static final String FIELDS = "id, ingredient_id, quantity, unit, expires_at, storage_until, last_confirmed_at, version";
     private static final Pattern QUANTITY = Pattern.compile("(0|[1-9][0-9]{0,8})(\\.[0-9]{1,3})?");
     private final JdbcClient jdbc;
     private final Clock clock;
@@ -41,20 +43,28 @@ public class PantryStore {
     /** The capability is the initial lot identity and cannot create a second lot. */
     @Transactional
     public UUID create(UUID owner, UUID capability, UUID key, Input input) {
+        return createReceipt(owner, capability, key, input).id();
+    }
+
+    @Transactional
+    public Entry createReceipt(UUID owner, UUID capability, UUID key, Input input) {
         Objects.requireNonNull(key);
         jdbc.sql("SELECT id FROM app_user WHERE id = ? FOR UPDATE").param(owner).query(UUID.class).single();
         var pending = jdbc.sql("""
-                SELECT expires_at, consumed_key, command FROM pantry_create_capability
+                SELECT expires_at, consumed_key, command, created_at FROM pantry_create_capability
                 WHERE id = ? AND owner_id = ? FOR UPDATE
                 """).params(capability, owner).query((row, index) -> new Capability(
-                instant(row, "expires_at"), row.getObject("consumed_key", UUID.class), row.getString("command")))
+                instant(row, "expires_at"), row.getObject("consumed_key", UUID.class), row.getString("command"),
+                instant(row, "created_at")))
                 .optional().orElseThrow(() -> new Rejected("PANTRY_CAPABILITY_NOT_FOUND"));
-        var now = clock.instant();
+        var now = clock.instant().truncatedTo(ChronoUnit.MICROS);
         if (!pending.expiry().isAfter(now)) throw new Rejected("PANTRY_CAPABILITY_NOT_FOUND");
         String command = input.ingredient() + "|" + input.amount().toPlainString() + "|" + input.unit()
-                + "|" + input.expiry();
+                + "|" + input.expiry() + "|" + input.storageUntil();
         if (pending.consumedKey() != null) {
-            if (pending.consumedKey().equals(key) && pending.command().equals(command)) return capability;
+            if (pending.consumedKey().equals(key) && pending.command().equals(command)) {
+                return initialEntry(capability, input, pending.createdAt());
+            }
             throw new Rejected("IDEMPOTENCY_CONFLICT");
         }
         if (jdbc.sql("""
@@ -64,14 +74,26 @@ public class PantryStore {
         }
         validateIngredient(input.ingredient());
         jdbc.sql("""
-                UPDATE pantry_create_capability SET consumed_key = ?, command = ? WHERE id = ?
-                """).params(key, command, capability).update();
+                UPDATE pantry_create_capability SET consumed_key = ?, command = ?, created_at = ? WHERE id = ?
+                """).params(key, command, utc(now), capability).update();
         jdbc.sql("""
-                INSERT INTO pantry_entry (id, owner_id, ingredient_id, quantity, unit, expires_at, last_confirmed_at, version)
-                VALUES (?, ?, ?, ?, ?, ?, ?, 1)
+                INSERT INTO pantry_entry (id, owner_id, ingredient_id, quantity, unit, expires_at, storage_until, last_confirmed_at, version)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1)
                 """).param(capability).param(owner).param(input.ingredient()).param(input.amount())
-                .param(input.unit().name()).param(utc(input.expiry())).param(utc(now)).update();
-        return capability;
+                .param(input.unit().name()).param(utc(input.expiry())).param(utc(input.storageUntil())).param(utc(now)).update();
+        return initialEntry(capability, input, now);
+    }
+
+    private static Entry initialEntry(UUID id, Input input, Instant at) {
+        return new Entry(id, input.ingredient(), input.amount(), input.unit(), input.expiry(), at, 1, input.storageUntil());
+    }
+
+    @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
+    public Page page(UUID owner, int page, int size) {
+        var entries = list(owner, page, size);
+        var total = jdbc.sql("SELECT count(*) FROM pantry_entry WHERE owner_id = ? AND quantity > 0")
+                .param(owner).query(Long.class).single();
+        return new Page(entries, total);
     }
 
     @Transactional(readOnly = true)
@@ -106,10 +128,10 @@ public class PantryStore {
         checkVersion(previous, expectedVersion);
         validateIngredient(input.ingredient());
         jdbc.sql("""
-                UPDATE pantry_entry SET ingredient_id = ?, quantity = ?, unit = ?, expires_at = ?,
+                UPDATE pantry_entry SET ingredient_id = ?, quantity = ?, unit = ?, expires_at = ?, storage_until = ?,
                     last_confirmed_at = ?, version = version + 1 WHERE owner_id = ? AND id = ?
                 """).param(input.ingredient()).param(input.amount()).param(input.unit().name())
-                .param(utc(input.expiry())).param(utc(clock.instant())).param(owner).param(id).update();
+                .param(utc(input.expiry())).param(utc(input.storageUntil())).param(utc(clock.instant())).param(owner).param(id).update();
         return select(owner, id, false);
     }
 
@@ -117,6 +139,7 @@ public class PantryStore {
     public void delete(UUID owner, UUID id, int expectedVersion) {
         checkVersion(select(owner, id, true), expectedVersion);
         jdbc.sql("DELETE FROM pantry_entry WHERE owner_id = ? AND id = ?").params(owner, id).update();
+        jdbc.sql("DELETE FROM pantry_create_capability WHERE owner_id = ? AND id = ?").params(owner, id).update();
     }
 
     @Transactional
@@ -173,7 +196,7 @@ public class PantryStore {
     private static Entry entry(ResultSet row, int index) throws SQLException {
         return new Entry(row.getObject("id", UUID.class), row.getObject("ingredient_id", UUID.class),
                 row.getBigDecimal("quantity"), Unit.valueOf(row.getString("unit")), instant(row, "expires_at"),
-                instant(row, "last_confirmed_at"), row.getInt("version"));
+                instant(row, "last_confirmed_at"), row.getInt("version"), instant(row, "storage_until"));
     }
 
     private static BigDecimal amount(String text) {
@@ -193,9 +216,13 @@ public class PantryStore {
     }
 
     public enum Unit { G, ML, EACH }
-    public record Input(UUID ingredient, String quantity, Unit unit, Instant expiry, boolean confirmed) {
+    public record Input(UUID ingredient, String quantity, Unit unit, Instant expiry, boolean confirmed, Instant storageUntil) {
+        public Input(UUID ingredient, String quantity, Unit unit, Instant expiry, boolean confirmed) {
+            this(ingredient, quantity, unit, expiry, confirmed, null);
+        }
         public Input {
-            if (ingredient == null || unit == null || !confirmed) throw new Rejected("VALIDATION_FAILED");
+            if (ingredient == null || unit == null || !confirmed || (storageUntil != null
+                    && (expiry == null || storageUntil.isAfter(expiry)))) throw new Rejected("VALIDATION_FAILED");
             PantryStore.amount(quantity);
         }
 
@@ -204,9 +231,10 @@ public class PantryStore {
         }
     }
     public record Entry(UUID id, UUID ingredient, BigDecimal quantity, Unit unit, Instant expiry, Instant updatedAt,
-                        int version) {}
+                        int version, Instant storageUntil) {}
     public record Consumption(UUID eventId, UUID entryId, int version, BigDecimal remaining) {}
-    private record Capability(Instant expiry, UUID consumedKey, String command) {}
+    public record Page(List<Entry> entries, long total) {}
+    private record Capability(Instant expiry, UUID consumedKey, String command, Instant createdAt) {}
     private record Replay(int expectedVersion, BigDecimal amount, Instant expiry, Consumption result) {}
 
     public static final class Rejected extends RuntimeException {

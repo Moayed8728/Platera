@@ -40,6 +40,11 @@ public class PreferenceStore {
         return change(owner, consent -> consent.reset(generation));
     }
 
+    @Transactional(readOnly = true)
+    public boolean replayed(UUID owner, Feedback event) {
+        return repeat(owner, event, OffsetDateTime.ofInstant(clock.instant(), ZoneOffset.UTC));
+    }
+
     /**
      * Commit the result of the existing policy after the caller independently validates the
      * recommendation receipt and derives weights from the exact observed state revision.
@@ -51,19 +56,7 @@ public class PreferenceStore {
         current.consent().requireLearningAllowed();
         var now = OffsetDateTime.ofInstant(clock.instant(), ZoneOffset.UTC);
         if (generation != current.consent().version()) throw new Rejected("PREFERENCES_VERSION_CHANGED");
-        var replay = jdbc.sql("""
-                SELECT recommendation_id, recommendation_version, kind, correction, replay_until
-                FROM feedback_event WHERE owner_id = ? AND idempotency_key = ?
-                """).params(owner, event.key()).query((row, index) -> new Replay(
-                new Feedback(event.key(), row.getObject("recommendation_id", UUID.class),
-                        row.getInt("recommendation_version"), Kind.valueOf(row.getString("kind")),
-                        row.getObject("correction", UUID.class)), row.getObject("replay_until", OffsetDateTime.class)))
-                .optional();
-        if (replay.isPresent()) {
-            var previous = replay.orElseThrow();
-            if (previous.event().equals(event) && previous.deadline().isAfter(now)) return current;
-            throw new Rejected("REPLAY_CONFLICT");
-        }
+        if (repeat(owner, event, now)) return current;
         if (current.learningRevision() != expectedLearningRevision) throw new Rejected("PREFERENCES_VERSION_CHANGED");
         validateWeights(policyWeights);
         if (event.correction() != null) validateIngredient(event.correction());
@@ -88,6 +81,23 @@ public class PreferenceStore {
         return read(owner, false);
     }
 
+    private boolean repeat(UUID owner, Feedback event, OffsetDateTime now) {
+        var replay = jdbc.sql("""
+                SELECT recommendation_id, recommendation_version, kind, correction, replay_until
+                FROM feedback_event WHERE owner_id = ? AND idempotency_key = ?
+                """).params(owner, event.key()).query((row, index) -> new Replay(
+                new Feedback(event.key(), row.getObject("recommendation_id", UUID.class),
+                        row.getInt("recommendation_version"), Kind.valueOf(row.getString("kind")),
+                        row.getObject("correction", UUID.class)), row.getObject("replay_until", OffsetDateTime.class)))
+                .optional();
+        if (replay.isPresent()) {
+            var previous = replay.orElseThrow();
+            if (previous.event().equals(event) && previous.deadline().isAfter(now)) return true;
+            throw new Rejected("REPLAY_CONFLICT");
+        }
+        return false;
+    }
+
     private State change(UUID owner, UnaryOperator<PersonalizationConsent> update) {
         var previous = lock(owner);
         var consent = update.apply(previous.consent());
@@ -95,8 +105,8 @@ public class PreferenceStore {
             jdbc.sql("DELETE FROM feedback_event WHERE owner_id = ?").param(owner).update();
             jdbc.sql("DELETE FROM adaptive_preference_state WHERE owner_id = ?").param(owner).update();
             jdbc.sql("""
-                    UPDATE adaptation_consent SET enabled = ?, version = ?, learning_revision = 0 WHERE owner_id = ?
-                    """).params(consent.enabled(), consent.version(), owner).update();
+                    UPDATE adaptation_consent SET enabled = ?, version = ?, learning_revision = 0, updated_at = ? WHERE owner_id = ?
+                    """).params(consent.enabled(), consent.version(), OffsetDateTime.ofInstant(clock.instant(), ZoneOffset.UTC), owner).update();
         }
         return read(owner, false);
     }

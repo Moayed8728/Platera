@@ -8,17 +8,30 @@ import java.time.Instant;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.test.context.jdbc.Sql;
 import org.springframework.transaction.annotation.Transactional;
 
 @Transactional
-@Sql("/pantry-storage-fixture.sql")
 class PantryStorePostgresTest extends PostgresIntegrationTest {
     private static final UUID CUSTOMER = UUID.fromString("10000000-0000-4000-8000-000000000101");
     private static final UUID OTHER = UUID.fromString("10000000-0000-4000-8000-000000000103");
     private static final UUID BROCCOLI = UUID.fromString("30000000-0000-4000-8000-000000000002");
     private static final PantryStore.Input INPUT = new PantryStore.Input(BROCCOLI, "300.00", PantryStore.Unit.G, null, true);
     @Autowired PantryStore pantry;
+    @Autowired CognitiveRetention retention;
+
+    @Test
+    void retentionRemovesExpiredReplayRecordsAndPreservesTheOwnedLot() {
+        var id = pantry.create(CUSTOMER, pantry.issueCreateCapability(CUSTOMER), UUID.randomUUID(), INPUT);
+        pantry.consume(CUSTOMER, id, UUID.randomUUID(), 1, "10", true);
+        jdbc.update("UPDATE pantry_create_capability SET expires_at = now() - interval '1 hour' WHERE id = ?", id);
+        jdbc.update("UPDATE pantry_consumption_receipt SET expires_at = now() - interval '1 hour' WHERE entry_id = ?", id);
+
+        retention.expireRecords();
+
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM pantry_create_capability WHERE id = ?", Integer.class, id)).isZero();
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM pantry_consumption_receipt WHERE entry_id = ?", Integer.class, id)).isZero();
+        assertThat(pantry.get(CUSTOMER, id).quantity()).isEqualByComparingTo("290");
+    }
 
     @Test
     void createReplayOwnershipCorrectionAndDelete() {

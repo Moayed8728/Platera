@@ -1,7 +1,6 @@
 package com.platera.administration.access;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -21,7 +20,6 @@ import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.NoSuchElementException;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.jupiter.api.Test;
@@ -79,7 +77,7 @@ class RecommendationAccessIntegrationTest extends PostgresIntegrationTest {
         }
     }
 
-    /** The limit of one customer must not take quotes from another. The 33rd quote is refused, not swapped in. */
+    /** New results remain actionable and the customer's oldest quote is retired. */
     @Test
     void aCustomerAtTheQuoteLimitDoesNotAffectOthers() throws Exception {
         var busy = accountId(newCustomer());
@@ -87,8 +85,9 @@ class RecommendationAccessIntegrationTest extends PostgresIntegrationTest {
         for (int count = 0; count < 32; count++) {
             issued.add(TestQuotes.issue(quotes, jdbc, busy, List.of(CHICKEN), 1));
         }
-        assertThatThrownBy(() -> TestQuotes.issue(quotes, jdbc, busy, List.of(CHICKEN), 1))
-                .isInstanceOf(NoSuchElementException.class);
+        var newest = TestQuotes.issue(quotes, jdbc, busy, List.of(CHICKEN), 1);
+        assertThat(quotes.find(busy, newest)).isPresent();
+        assertThat(quotes.find(busy, issued.removeFirst())).isEmpty();
 
         var other = accountId(newCustomer());
         assertThat(quotes.find(other, TestQuotes.issue(quotes, jdbc, other, List.of(CHICKEN), 1))).isPresent();
@@ -109,7 +108,7 @@ class RecommendationAccessIntegrationTest extends PostgresIntegrationTest {
                 "{\"text\":\"%s")) {
             answers.add(send(token, post("/api/v1/recommendations"), body.formatted(SECRET)));
         }
-        assertThat(answers).extracting(MockHttpServletResponse::getStatus).containsExactly(200, 200, 200, 400, 400);
+        assertThat(answers).extracting(MockHttpServletResponse::getStatus).containsExactly(200, 200, 400, 400, 400);
         // This one passes Java's own check and goes on to the private service, which this test does not run.
         answers.add(send(token, post("/api/v1/recommendations"), "{\"text\":\"RM19.37 for two\"}"));
 

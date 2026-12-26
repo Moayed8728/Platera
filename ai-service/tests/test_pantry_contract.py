@@ -55,6 +55,12 @@ def test_small_and_fractional_household_quantities_remain_supported():
         validator("PantryEntryInput").validate({**FIXTURE["manual"], "quantity": quantity, "unit": unit})
 
 
+def test_create_request_requires_owner_capability():
+    assert not validator("PantryCreateRequest").is_valid(FIXTURE["manual"])
+    validator("PantryCreateRequest").validate(
+        {**FIXTURE["manual"], "createCapabilityId": "c0000000-0000-4000-8000-000000000001"})
+
+
 def test_corrections_require_concurrency_token_and_reject_injected_ownership():
     payload = copy.deepcopy(FIXTURE["correction"])
     payload.pop("expectedVersion")

@@ -2,6 +2,7 @@ package com.platera.integration;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -55,6 +56,48 @@ class CognitiveBasketCheckoutIntegrationTest {
     @DynamicPropertySource
     static void configureServices(DynamicPropertyRegistry registry) {
         PhaseTwoSnapshotIntegrationTest.configureServices(registry);
+    }
+
+    @Test
+    void aLiveRecommendationQuoteCheckoutsAndCollectsExactlyOnce() throws Exception {
+        var slot = newSlot();
+        var auth = login();
+        var result = customerPost("/api/v1/recommendations", auth, Map.of("contractVersion", 2, "text", "RM20 for two"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.outcome").value("RECOMMENDED"))
+                .andReturn().getResponse().getContentAsString();
+        var quote = uuid(result, "$.results[0].cartQuote.id");
+        var current = mvc.perform(get("/api/v1/cart").header("Authorization", auth)).andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        var revision = uuid(current, "$.revision");
+        var updated = mvc.perform(put("/api/v1/cart").header("Authorization", auth).contentType(MediaType.APPLICATION_JSON)
+                        .content(JSON.writeValueAsString(Map.of("recommendationQuoteId", quote,
+                                "expectedCartRevision", revision, "confirmed", true))))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.total").value("13.50"))
+                .andReturn().getResponse().getContentAsString();
+        assertThat(uuid(updated, "$.revision")).isNotEqualTo(revision);
+        var lines = JSON.readTree(result).path("results").get(0).path("items").valueStream()
+                .map(line -> new BasketReceiver.Selection(UUID.fromString(line.path("listingId").asString()),
+                        line.path("packages").asInt())).toList();
+        var basket = new BasketReceiver.Candidate(STORE, lines, new BigDecimal("13.50"));
+        var baseline = inventory(basket);
+        var intent = mvc.perform(post("/api/v1/checkout/intents").header("Authorization", auth))
+                .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
+        var prepared = new Prepared(auth, basket, baseline, slot, uuid(updated, "$.revision"), uuid(intent, "$.id"), UUID.randomUUID());
+        var order = checkout(prepared).andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
+        var orderId = uuid(order, "$.id");
+        checkout(prepared).andExpect(status().isOk()).andExpect(jsonPath("$.id").value(orderId.toString()));
+        var merchant = login("merchant@example.invalid");
+        fulfill(orderId, merchant, "READY_FOR_PICKUP");
+        fulfill(orderId, merchant, "COLLECTED");
+        fulfill(orderId, merchant, "COLLECTED");
+        for (int index = 0; index < lines.size(); index++) {
+            var previous = baseline.get(index);
+            var line = lines.get(index);
+            assertThat(stock(line.listingId())).isEqualTo(new Inventory(previous.onHand() - line.packages(), previous.reserved()));
+        }
+        assertThat(count("SELECT count(*) FROM pickup_booking WHERE order_id = ? AND status = 'COLLECTED'", orderId)).isOne();
+        assertThat(count("SELECT count(*) FROM stock_reservation WHERE order_id = ? AND status = 'COLLECTED'", orderId)).isEqualTo(lines.size());
+        assertThat(slotReserved(slot)).isOne();
     }
 
     @Test
@@ -130,12 +173,7 @@ class CognitiveBasketCheckoutIntegrationTest {
 
     private Prepared prepareCheckout() throws Exception {
         var now = clock.instant();
-        var slot = UUID.randomUUID();
-        jdbc.update("""
-                INSERT INTO pickup_slot (id, store_id, starts_at, ends_at, capacity, reserved)
-                VALUES (?, ?, ?, ?, 2, 0)
-                """, slot, STORE, Timestamp.from(now.plus(1, ChronoUnit.HOURS)),
-                Timestamp.from(now.plus(2, ChronoUnit.HOURS)));
+        var slot = newSlot();
         var auth = login();
         var snapshot = assembler.assemblePurchasable(now, "RM20 for two");
         var result = recommendations.recommend(snapshot, UUID.randomUUID(),
@@ -164,12 +202,36 @@ class CognitiveBasketCheckoutIntegrationTest {
     }
 
     private String login() throws Exception {
+        return login("customer@example.invalid");
+    }
+
+    private String login(String email) throws Exception {
         var login = mvc.perform(post("/api/v1/auth/login").contentType(MediaType.APPLICATION_JSON)
-                        .content("""
-                                {"email":"customer@example.invalid","password":"platera-demo-2026"}
-                                """))
+                        .content(JSON.writeValueAsString(Map.of("email", email, "password", "platera-demo-2026"))))
                 .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
         return "Bearer " + JsonPath.read(login, "$.accessToken");
+    }
+
+    private UUID newSlot() {
+        var now = clock.instant();
+        var slot = UUID.randomUUID();
+        jdbc.update("""
+                INSERT INTO pickup_slot (id, store_id, starts_at, ends_at, capacity, reserved)
+                VALUES (?, ?, ?, ?, 2, 0)
+                """, slot, STORE, Timestamp.from(now.plus(1, ChronoUnit.HOURS)),
+                Timestamp.from(now.plus(2, ChronoUnit.HOURS)));
+        return slot;
+    }
+
+    private ResultActions customerPost(String path, String auth, Object payload) throws Exception {
+        return mvc.perform(post(path).header("Authorization", auth).contentType(MediaType.APPLICATION_JSON)
+                .content(JSON.writeValueAsString(payload)));
+    }
+
+    private void fulfill(UUID orderId, String merchant, String orderStatus) throws Exception {
+        mvc.perform(patch("/api/v1/merchant/stores/{s}/orders/{o}", STORE, orderId).header("Authorization", merchant)
+                        .contentType(MediaType.APPLICATION_JSON).content(JSON.writeValueAsString(Map.of("status", orderStatus))))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.status").value(orderStatus));
     }
 
     private ResultActions checkout(Prepared prepared) throws Exception {

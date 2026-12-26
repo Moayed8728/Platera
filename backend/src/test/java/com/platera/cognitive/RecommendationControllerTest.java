@@ -27,7 +27,8 @@ class RecommendationControllerTest {
     private final PublicRecommendations service = mock(PublicRecommendations.class);
     private final AuthenticatedUser user = new AuthenticatedUser(UUID.randomUUID(), Role.CUSTOMER, false);
     private final MockMvc mvc = MockMvcBuilders
-            .standaloneSetup(new RecommendationController(service, mock(RecommendationQuotes.class)))
+            .standaloneSetup(new RecommendationController(service, mock(RecommendationQuotes.class),
+                    mock(PantryStore.class), mock(PreferenceStore.class), java.time.Clock.systemUTC()))
             .setCustomArgumentResolvers(new HandlerMethodArgumentResolver() {
                 @Override
                 public boolean supportsParameter(MethodParameter parameter) {

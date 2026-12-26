@@ -45,6 +45,7 @@ status tracked separately for each migration.
 | V12 | `V12__cognitive_pantry.sql` / Moayed Mohamed, COG-011 #30 | Reservation merged in #104. Implemented on the Phase 4 branch with owner-scoped lots, storage declarations and expiring creation and consumption receipts. |
 | V13 | `V13__cognitive_meal_plans.sql` / Moayed Mohamed, COG-011 #30 and COG-010 #29 | Reservation merged in #104. Implemented with private plans, draft allocations, per-listing prices, snapshot grants, confirmation replay and separately reviewed listing storage facts. |
 | V14 | `V14__cognitive_preferences.sql` / Moayed Mohamed, COG-012 #31 | Reservation merged in #104. Implemented with timestamped consent, learning revisions, reset and withdrawal, and expiring feedback records. |
+| V15 | Proposed `V15__cognitive_substitution_consent.sql` / Moayed Mohamed, #29 and #30 | Pending allocator decision on the final Phase 4 follow-up. Persist recipe-scoped curated substitution consent with rule fingerprint and draft cascade. V12–V14 remain immutable. No SQL is authorized by this reservation proposal alone. |
 | Next | Unallocated | Rescan before the next allocation. |
 
 See the [accepted implementation handoff](handovers/CORE-005-COORDINATION-PR.md). The latest

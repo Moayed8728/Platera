@@ -18,7 +18,11 @@ public class CognitiveHttpClient {
         var httpClient = java.net.http.HttpClient.newBuilder().connectTimeout(settings.timeout()).build();
         var factory = new JdkClientHttpRequestFactory(httpClient);
         factory.setReadTimeout(settings.timeout());
-        rest = builder.baseUrl(settings.url().toString()).requestFactory(factory)
+        var imageFactory = new JdkClientHttpRequestFactory(httpClient);
+        imageFactory.setReadTimeout(Duration.ofSeconds(4));
+        rest = builder.baseUrl(settings.url().toString()).requestFactory((uri, method) ->
+                        (uri.getPath().equals("/internal/v1/ingredient-recognitions") ? imageFactory : factory)
+                                .createRequest(uri, method))
                 .defaultHeader("X-Service-Token", settings.token()).build();
     }
 

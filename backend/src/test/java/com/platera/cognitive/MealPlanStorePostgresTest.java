@@ -7,6 +7,7 @@ import com.platera.administration.PostgresIntegrationTest;
 import java.math.BigDecimal;
 import java.time.Clock;
 import java.time.Duration;
+import java.sql.Timestamp;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
@@ -22,6 +23,18 @@ class MealPlanStorePostgresTest extends PostgresIntegrationTest {
     private static final UUID BROCCOLI = UUID.fromString("30000000-0000-4000-8000-000000000002");
     @Autowired MealPlanStore plans;
     @Autowired Clock clock;
+    @Autowired CognitiveRetention retention;
+
+    @Test
+    void retentionDeletesExpiredPlanAndEveryDependentDraft() {
+        var plan = plans.create(CUSTOMER, draft("20.00"));
+        plans.propose(CUSTOMER, plan.id(), 0, draft("18.00"));
+        jdbc.update("UPDATE meal_plan SET expires_at = ? WHERE id = ?",
+                Timestamp.from(clock.instant().minusSeconds(1)), plan.id());
+        retention.expireRecords();
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM meal_plan WHERE id = ?", Integer.class, plan.id())).isZero();
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM meal_plan_draft WHERE plan_id = ?", Integer.class, plan.id())).isZero();
+    }
 
     @Test
     void ownedDraftsRequireFreshExplicitConfirmationAndAdvanceVersionOnce() {

@@ -58,6 +58,27 @@ class CognitivePersistenceIntegrationTest {
     }
 
     @Test
+    void customerLanguageExamplesClarifyMissingFactsWithoutDiscardingRestrictions() throws Exception {
+        var auth = customer();
+        seedPickup();
+        send(post("/api/v1/recommendations"), auth,
+                Map.of("contractVersion", 2, "text", "I have RM20 and want dinner for two."))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.outcome").value("RECOMMENDED"));
+        var examples = Map.of(
+                "What can I cook using rice and eggs?", "CONFIRM_BUDGET_SERVINGS_AND_INGREDIENTS",
+                "Recommend a meal without seafood.", "AUTHORITATIVE_EVIDENCE_REQUIRED",
+                "Plan meals for three days under RM40.", "USE_MEAL_PLAN_WORKFLOW",
+                "Use ingredients already in my pantry.", "CONFIRM_PANTRY_QUANTITIES",
+                "Find a meal for someone with an allergy to broccoli.", "AUTHORITATIVE_EVIDENCE_REQUIRED");
+        for (var example : examples.entrySet()) {
+            send(post("/api/v1/recommendations"), auth, Map.of("contractVersion", 2, "text", example.getKey()))
+                    .andExpect(status().isOk()).andExpect(jsonPath("$.outcome").value("NEEDS_CLARIFICATION"))
+                    .andExpect(jsonPath("$.results.length()").value(0))
+                    .andExpect(jsonPath("$.clarifications[0]").value(example.getValue()));
+        }
+    }
+
+    @Test
     void pantryContributesToSavedPlanAndRepairStaysPendingUntilConfirmed() throws Exception {
         var auth = customer();
         seedPickup();
@@ -109,6 +130,12 @@ class CognitivePersistenceIntegrationTest {
         send(post(path + "/alternatives"), auth, Map.of("snapshotId", refresh, "expectedVersion", 0,
                 "change", Map.of("servings", 1))).andExpect(status().isOk())
                 .andExpect(jsonPath("$.drafts[0].servings").value(1));
+        send(post(path + "/alternatives"), auth, Map.of("snapshotId", refresh, "expectedVersion", 0,
+                "change", Map.of("budget", "40.00"))).andExpect(status().isOk())
+                .andExpect(jsonPath("$.drafts[0].budget").value("40.00"));
+        send(post(path + "/alternatives"), auth, Map.of("snapshotId", refresh, "expectedVersion", 0,
+                "change", Map.of("includePantry", true))).andExpect(status().isOk())
+                .andExpect(jsonPath("$.drafts[0].basket.total").value("10.50"));
         var broccoliRecipe = UUID.randomUUID();
         oneIngredient(broccoliRecipe, BROCCOLI, "Alternative broccoli", 250);
         send(post(path + "/alternatives"), auth, Map.of("snapshotId", refresh, "expectedVersion", 0, "change",

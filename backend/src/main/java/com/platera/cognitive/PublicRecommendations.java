@@ -82,6 +82,7 @@ public class PublicRecommendations {
         var normalized = text.toLowerCase(java.util.Locale.ROOT);
         if (normalized.matches("(?s).*\\b(?:two|three|2|3)[ -]+days\\b.*")) return "USE_MEAL_PLAN_WORKFLOW";
         if (normalized.matches("(?s).*\\b(?:allerg(?:y|ies|ic)|seafood)\\b.*")) return "AUTHORITATIVE_EVIDENCE_REQUIRED";
+        if (normalized.matches("(?s).*\\bpantry\\b.*")) return "CONFIRM_PANTRY_QUANTITIES";
         if (normalized.matches("(?s).*\\b(?:using|cook|without|must include|must use)\\b.*")) {
             return "CONFIRM_BUDGET_SERVINGS_AND_INGREDIENTS";
         }

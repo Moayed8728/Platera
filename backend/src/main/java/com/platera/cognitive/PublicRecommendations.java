@@ -25,19 +25,23 @@ public class PublicRecommendations {
     }
 
     RecommendationClient.Result recommend(String text, boolean hasConfirmedInputs) {
+        return evaluate(text, hasConfirmedInputs).result();
+    }
+
+    Assessment evaluate(String text, boolean hasConfirmedInputs) {
         UUID snapshotId = UUID.randomUUID();
         var confirmed = RecommendationIntent.parse(text);
         if (hasConfirmedInputs || confirmed.isEmpty()) {
             var reason = hasConfirmedInputs ? "CONFIRMED_INPUTS_NOT_SUPPORTED" : "REQUEST_REQUIRES_CLARIFICATION";
             var parsed = new RecommendationClient.Parsed(RecommendationClient.AllergyState.UNRESOLVED, null, null,
                     List.of(), List.of(), List.of(), List.of());
-            return new RecommendationClient.Result(2, snapshotId, "java-recommendation-admission-v1",
-                    null, null, null, RecommendationClient.Outcome.NEEDS_CLARIFICATION, parsed, List.of(reason), List.of());
+            return new Assessment(new RecommendationClient.Result(2, snapshotId, "java-recommendation-admission-v1",
+                    null, null, null, RecommendationClient.Outcome.NEEDS_CLARIFICATION, parsed, List.of(reason), List.of()), null);
         }
         var constraints = confirmed.orElseThrow();
         var original = takeSnapshot(text);
         var result = cognitive.recommend(original, snapshotId, constraints);
-        if (result.outcome() != RecommendationClient.Outcome.RECOMMENDED) return result;
+        if (result.outcome() != RecommendationClient.Outcome.RECOMMENDED) return new Assessment(result, null);
         if (result.parsed().allergyStatement() != RecommendationClient.AllergyState.UNPROVIDED
                 || !result.parsed().preferredIngredientIds().isEmpty()) {
             throw new RecommendationClient.Failure("INVALID_RESPONSE");
@@ -47,14 +51,14 @@ public class PublicRecommendations {
         if (unchangedFacts(original, current, result)) {
             try {
                 RecommendationClient.verify(current, snapshotId, constraints, result);
-                return result;
+                return new Assessment(result, current);
             } catch (RecommendationClient.Failure stale) {
                 // The same response passed validation against the original snapshot.
             }
         }
-        return new RecommendationClient.Result(2, snapshotId, result.ruleVersion(),
+        return new Assessment(new RecommendationClient.Result(2, snapshotId, result.ruleVersion(),
                 result.modelVersion(), null, null, RecommendationClient.Outcome.INCOMPLETE, result.parsed(),
-                List.of("SNAPSHOT_CHANGED"), List.of());
+                List.of("SNAPSHOT_CHANGED"), List.of()), null);
     }
 
     private CognitiveSnapshot takeSnapshot(String text) {
@@ -88,4 +92,6 @@ public class PublicRecommendations {
                 && new BigDecimal(before.packageQuantity()).compareTo(new BigDecimal(after.packageQuantity())) == 0
                 && new BigDecimal(before.discountedPrice()).compareTo(new BigDecimal(after.discountedPrice())) == 0;
     }
+
+    record Assessment(RecommendationClient.Result result, CognitiveSnapshot verifiedSnapshot) {}
 }

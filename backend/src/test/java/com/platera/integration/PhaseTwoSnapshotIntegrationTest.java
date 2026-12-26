@@ -10,6 +10,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.platera.cognitive.CognitiveSnapshot;
 import com.platera.cognitive.RecommendationClient;
+import com.platera.cognitive.RecommendationQuotes;
 import com.platera.cognitive.SnapshotValidationClient;
 import com.platera.marketplace.MarketplaceProblem;
 import com.platera.marketplace.domain.BasketReceiver;
@@ -47,6 +48,7 @@ class PhaseTwoSnapshotIntegrationTest {
     @Autowired CatalogSnapshotAssembler assembler;
     @Autowired SnapshotValidationClient client;
     @Autowired RecommendationClient recommendations;
+    @Autowired RecommendationQuotes quotes;
     @Autowired BasketReceiver basketReceiver;
     @Autowired JdbcTemplate jdbc;
     @Autowired MerchantCatalog catalog;
@@ -145,7 +147,7 @@ class PhaseTwoSnapshotIntegrationTest {
                 .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
         String auth = "Bearer " + JsonPath.read(login, "$.accessToken");
 
-        mvc.perform(post("/api/v1/recommendations").header("Authorization", auth).contentType(MediaType.APPLICATION_JSON)
+        var response = mvc.perform(post("/api/v1/recommendations").header("Authorization", auth).contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {"text":"I have RM20 and want dinner for two.","contractVersion":2}
                                 """))
@@ -154,12 +156,22 @@ class PhaseTwoSnapshotIntegrationTest {
                 .andExpect(jsonPath("$.outcome").value("RECOMMENDED"))
                 .andExpect(jsonPath("$.results[0].total").value("13.50"))
                 .andExpect(jsonPath("$.results[0].storeId").value(storeId.toString()))
-                .andExpect(jsonPath("$.results[0].requiresConfirmation").value(true));
+                .andExpect(jsonPath("$.results[0].requiresConfirmation").value(true))
+                .andExpect(jsonPath("$.results[0].cartQuote.items[0].unitPrice").isString())
+                .andExpect(jsonPath("$.results[0].cartQuote.planVersion").value(0))
+                .andReturn().getResponse().getContentAsString();
+        UUID quoteId = UUID.fromString(JsonPath.read(response, "$.results[0].cartQuote.id"));
+        var owner = jdbc.queryForObject("SELECT id FROM app_user WHERE email = 'customer@example.invalid'", UUID.class);
+        assertTrue(quotes.find(UUID.randomUUID(), quoteId).isEmpty());
+        var quote = quotes.find(owner, quoteId).orElseThrow();
+        assertEquals(JsonPath.read(response, "$.snapshotId"), quote.view().snapshotId().toString());
+        assertEquals("13.50", quote.view().total());
         mvc.perform(post("/api/v1/recommendations").header("Authorization", auth).contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {"text":"Dinner for two under RM20"}
                                 """))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.contractVersion").doesNotExist())
+                .andExpect(jsonPath("$.results[0].cartQuote").doesNotExist())
                 .andExpect(jsonPath("$.outcome").value("RECOMMENDED"))
                 .andExpect(jsonPath("$.results[0].allocationEvidence").doesNotExist())
                 .andExpect(jsonPath("$.results[0].total").value("13.50"));

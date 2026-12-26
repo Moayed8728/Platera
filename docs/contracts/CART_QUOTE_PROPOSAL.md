@@ -1,6 +1,6 @@
 # Price-checked recommendation cart import
 
-Proposed for Qaid, Garrah and Elnamla to review. Refs #41, #37 and #33. The current [commerce contract](COMMERCE.md) and [business OpenAPI](business-draft.openapi.yaml) remain authoritative. The [proposed schemas](cart-quote-proposal.schema.yaml) and [fixtures](fixtures/cart-quote-proposal.json) support review and consumer tests.
+On 27 December 2026 Moayed reported approval from Qaid, Garrah and Elnamla for the shared quote proposal on main `58177a1`. Refs #41, #37 and #33. Independent PR review still applies. The [schemas](cart-quote-proposal.schema.yaml) and [fixtures](fixtures/cart-quote-proposal.json) cover issuance and the planned Marketplace confirmation request.
 
 | Step | Proposed contract |
 |---|---|
@@ -11,8 +11,8 @@ Proposed for Qaid, Garrah and Elnamla to review. Refs #41, #37 and #33. The curr
 | Success and retry | Return the existing `Cart` view. A changed cart receives a new revision. Concurrent changes or a repeat after a committed revision change return `409 CART_CHANGED`; the client reloads the cart to reconcile a lost response. A repeated request that leaves the cart unchanged can return the same revision. The quote holds no stock or pickup capacity and creates no order. |
 | Rejection | Reuse `409 PRICE_CHANGED`, `LISTING_UNAVAILABLE`, `PICKUP_UNAVAILABLE` and `CART_CHANGED`. Even offsetting price changes with the same basket total require a fresh quote. Failed checks leave the previous cart intact. The recommendation engine need not be available during confirmation of a valid issued quote. |
 
-For review, cap quote lifetime at ten minutes and no later than the earliest selected listing expiry. Keep only owner, expiry and structured commerce facts needed to validate the quote. Omit the request text, pantry contents, restrictions and recipe evidence. Confirm the quote store, expiry cleanup and account deletion behavior before allocating any schema.
+The initial Java provider keeps bounded receipts in memory on the single Java instance. A restart or full store can require a fresh recommendation. Lookup excludes expired and foreign receipts. Lifetime is ten minutes at most and ends no later than the earliest selected listing expiry. A one-meal quote carries a transient `planId` and `planVersion: 0`, plus the recommendation's `snapshotId`. Keep only owner, expiry and structured commerce facts needed for validation. The Marketplace cart writer and any later durable or cross-instance receipt store remain separate implementations.
 
-The existing `BasketReceiver` validates the candidate's grand total and returns a read-only draft. The checkout intent already checks individual line prices later. The new confirmation check belongs inside the enclosing Marketplace cart transaction so the quote comparison and cart write use the same facts. Approval is required before extending the active OpenAPI, issuing quotes or changing the cart writer.
+The existing `BasketReceiver` validates the candidate's grand total and returns a read-only draft. The checkout intent already checks individual line prices later. Qaid's confirmation check belongs inside the enclosing Marketplace cart transaction so the quote comparison and cart write use the same facts. It can resolve an existing quote through `RecommendationQuotes.find(authenticatedCustomerId, quoteId)`.
 
 Qaid reviews the cart transaction, replacement dialog, revision and retry behavior. Garrah reviews the catalog locks, available stock and pickup eligibility. Elnamla reviews opaque receipt ownership, expiry, deletion and request boundaries. Moayed coordinates the recommendation DTO and schema if approved.

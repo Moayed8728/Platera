@@ -1504,6 +1504,8 @@ components:
           required: [allocationEvidence, requiresConfirmation]
           properties:
             requiresConfirmation: {const: true}
+            cartQuote:
+              $ref: './cart-quote-proposal.schema.yaml#/$defs/Quote'
             allocationEvidence:
               type: array
               maxItems: 100

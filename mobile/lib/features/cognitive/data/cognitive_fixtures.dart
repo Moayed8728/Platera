@@ -55,6 +55,12 @@ class SyntheticCognitiveRepository implements CognitiveRepository {
     ),
   ];
 
+  /// The assistant's own suggested prompts, so a preview can answer them.
+  static const _prompts = {
+    'I have RM20 and want dinner for two.': 'RM20 for 2',
+    'Lunch for one under RM10': 'RM10 for 1',
+  };
+
   final entries = <PantryEntry>[];
   final feedback = <FeedbackEvent>[];
 
@@ -92,7 +98,7 @@ class SyntheticCognitiveRepository implements CognitiveRepository {
   @override
   Future<RecommendationResponse> recommend(MealRequest request) async {
     final form = RegExp(r'^RM ?(\d+(?:\.\d{1,2})?) for (\d+)$')
-        .firstMatch(request.text);
+        .firstMatch(_prompts[request.text] ?? request.text);
     if (request.pantry.isNotEmpty || form == null) {
       return RecommendationResponse(
         RecommendationOutcome.needsClarification,

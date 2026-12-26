@@ -56,7 +56,37 @@ class BasketImportIntegrationTest extends PostgresIntegrationTest {
         for (var offer : originalOffers) {
             jdbc.update("UPDATE listing SET discounted_price = ?, expires_at = ? WHERE id = ?", offer);
         }
-        jdbc.update("DELETE FROM pickup_slot WHERE id = ?", slot);
+        // An order keeps its pickup time, so a used one is moved into the past instead.
+        jdbc.update("UPDATE pickup_slot SET starts_at = ?, ends_at = ? WHERE id = ?",
+                Timestamp.from(Instant.now().minus(2, ChronoUnit.HOURS)),
+                Timestamp.from(Instant.now().minus(1, ChronoUnit.HOURS)), slot);
+        jdbc.update("""
+                DELETE FROM pickup_slot s WHERE id = ?
+                AND NOT EXISTS (SELECT 1 FROM marketplace_order o WHERE o.pickup_slot_id = s.id)
+                """, slot);
+    }
+
+    @Test
+    void anOrderFromAQuoteKeepsItsTermsWhenPricesAndMatchesChange() throws Exception {
+        change(confirmation(quote(), revision())).andExpect(status().isOk());
+        String intent = JsonPath.read(mvc.perform(post("/api/v1/checkout/intents").header("Authorization", bearer(token)))
+                .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString(), "$.id");
+        String order = JsonPath.read(mvc.perform(post("/api/v1/checkout").header("Authorization", bearer(token))
+                        .header("Idempotency-Key", UUID.randomUUID().toString()).contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"intentId\":\"%s\",\"pickupSlotId\":\"%s\",\"expectedTotal\":\"13.50\"}"
+                                .formatted(intent, slot)))
+                .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString(), "$.id");
+        var placed = order(order);
+
+        jdbc.update("UPDATE listing SET discounted_price = discounted_price + 1 WHERE id = ?::uuid", CHICKEN);
+        change(confirmation(quote(), revision())).andExpect(status().isOk()).andExpect(jsonPath("$.total").value("14.50"));
+        assertThat(order(order)).isEqualTo(placed).contains("\"13.50\"", "PLACED", CHICKEN, BROCCOLI);
+
+        mvc.perform(post("/api/v1/orders/" + order + "/cancel").header("Authorization", bearer(token)))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.status").value("CANCELLED"))
+                .andExpect(jsonPath("$.total").value("13.50"));
+        assertThat(stock()).isEqualTo(originalStock);
+        cart().andExpect(jsonPath("$.total").value("14.50"));
     }
 
     @Test
@@ -181,6 +211,11 @@ class BasketImportIntegrationTest extends PostgresIntegrationTest {
 
     private ResultActions cart() throws Exception {
         return mvc.perform(get("/api/v1/cart").header("Authorization", bearer(token))).andExpect(status().isOk());
+    }
+
+    private String order(String id) throws Exception {
+        return mvc.perform(get("/api/v1/orders/" + id).header("Authorization", bearer(token)))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
     }
 
     private String revision() throws Exception {

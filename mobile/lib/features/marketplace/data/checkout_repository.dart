@@ -12,6 +12,9 @@ final checkoutRepositoryProvider = Provider<CheckoutRepository>(
 abstract interface class CheckoutRepository {
   Future<CartSnapshot> cart();
   Future<CartSnapshot> replaceCart(List<CartItem> items);
+
+  /// Imports a recommended basket the customer reviewed and confirmed.
+  Future<CartSnapshot> confirmQuote(String quoteId, String cartRevision);
   Future<CheckoutIntent> createIntent();
   Future<CustomerOrder> checkout({
     required CheckoutIntent intent,
@@ -54,6 +57,20 @@ class DioCheckoutRepository implements CheckoutRepository {
     ),
     CartSnapshot.fromJson,
   );
+
+  @override
+  Future<CartSnapshot> confirmQuote(String quoteId, String cartRevision) =>
+      _send(
+        () => _client.put(
+          '/api/v1/cart',
+          data: {
+            'recommendationQuoteId': quoteId,
+            'expectedCartRevision': cartRevision,
+            'confirmed': true,
+          },
+        ),
+        CartSnapshot.fromJson,
+      );
 
   @override
   Future<CheckoutIntent> createIntent() => _send(

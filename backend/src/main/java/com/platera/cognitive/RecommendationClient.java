@@ -1,5 +1,6 @@
 package com.platera.cognitive;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.platera.core.config.CognitiveHttpClient;
 import com.platera.marketplace.domain.BasketReceiver;
 import java.math.BigDecimal;
@@ -62,8 +63,7 @@ public class RecommendationClient {
         }
     }
 
-    private static void verify(CognitiveSnapshot snapshot, UUID snapshotId, ConfirmedConstraints constraints,
-                               Result result) {
+    static void verify(CognitiveSnapshot snapshot, UUID snapshotId, ConfirmedConstraints constraints, Result result) {
         require(result != null && Integer.valueOf(2).equals(result.contractVersion()) && snapshotId.equals(result.snapshotId()));
         require(result.ruleVersion() != null && !result.ruleVersion().isBlank() && result.ruleVersion().length() <= 80);
         require(result.parsed() != null && result.parsed().allergyStatement() != null
@@ -71,6 +71,10 @@ public class RecommendationClient {
         require(result.clarifications() != null && result.clarifications().size() <= 25
                 && result.clarifications().stream().allMatch(reason -> reason != null && !reason.isBlank() && reason.length() <= 80));
         var parsed = result.parsed();
+        require(parsed.servings() == null || (parsed.servings() >= 1 && parsed.servings() <= 100));
+        require(parsed.budget() == null || MONEY.matcher(parsed.budget()).matches());
+        require(validOptionalVersion(result.modelVersion()) && validOptionalVersion(result.pantryVersion())
+                && validOptionalVersion(result.planVersion()));
         var textLength = snapshot.text().codePointCount(0, snapshot.text().length());
         for (var observation : parsed.observations()) {
             var span = observation.span();
@@ -149,6 +153,10 @@ public class RecommendationClient {
         require(ids != null && ids.size() <= 100 && new HashSet<>(ids).size() == ids.size() && known.containsAll(ids));
     }
 
+    private static boolean validOptionalVersion(String version) {
+        return version == null || (!version.isBlank() && version.length() <= 80);
+    }
+
     private static BigDecimal decimal(String value, Pattern pattern) {
         require(value != null && pattern.matcher(value).matches());
         return new BigDecimal(value);
@@ -182,6 +190,7 @@ public class RecommendationClient {
     public record Result(Integer contractVersion, UUID snapshotId, String ruleVersion,
                          String modelVersion, String pantryVersion, String planVersion, Outcome outcome,
                          Parsed parsed, List<String> clarifications, List<Candidate> results) {}
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     public record Parsed(AllergyState allergyStatement, String budget, Integer servings, List<UUID> requiredIngredientIds,
                          List<UUID> preferredIngredientIds, List<UUID> excludedIngredientIds, List<Observation> observations) {}
     public record Observation(String field, Strength strength, String origin, List<Integer> span) {}

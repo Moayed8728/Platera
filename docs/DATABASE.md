@@ -42,7 +42,10 @@ status tracked separately for each migration.
 | V9 | `V9__merchant_owned_products.sql` / Garrah Thabit, MER-002 #35 | Merged through PR #71. Nullable product owner referencing `app_user`; shared rows stay nullable. |
 | V10 | `V10__marketplace_cart_checkout_and_orders.sql` / Omar Qaid, MKT-002 #34 | Reserved on lead instruction. Add carts/revisions, intents, order and line snapshots, checkout replay receipts and unique consumed intent. |
 | V11 | `V11__merchant_order_reservations_and_pickup_bookings.sql` / Garrah Thabit, MER-002 #35 and INT-001 #41 | Implemented on `feature/merchant-MER-002-reservations` (stacked on V10). Adds `stock_reservation` and `pickup_booking` order receipts, plus append-only `inventory_adjustment` stock history (owner-reported approval, 25 December 2026). |
-| Next | Unallocated | Rescan before assigning. V9–V11 reservations take effect when this ledger merges. Apply in order after the Administration allocation is resolved. |
+| V12 | `V12__cognitive_pantry.sql` / Moayed Mohamed, COG-011 #30 | Pantry lots, expiring create capabilities and mutation receipts. Reuses the current account and ingredient FKs. Owner-reported approval on 27 December 2026. Reservation takes effect when this ledger merges. |
+| V13 | `V13__cognitive_meal_plans.sql` / Moayed Mohamed, COG-011 #30 and COG-010 #29 | Versioned private plans, daily meals and conserved allocations. Depends on V12. Owner-reported approval on 27 December 2026. Reservation takes effect when this ledger merges. |
+| V14 | `V14__cognitive_preferences.sql` / Moayed Mohamed, COG-012 #31 | User-scoped consent generations, learning state and feedback replay. Depends on V13. Owner-reported approval on 27 December 2026. Reservation takes effect when this ledger merges. |
+| Next | Unallocated | Rescan before the next allocation. |
 
 See the [accepted implementation handoff](handovers/CORE-005-COORDINATION-PR.md). The latest
 inspection of main `fa458de` found only V1–V6 on main and no competing migration file in

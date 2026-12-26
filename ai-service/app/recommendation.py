@@ -13,7 +13,7 @@ from app.knowledge import Constraints, KnowledgeGraph, SafetyFact, SubstitutionC
 from app.ranking import RankCandidate, rank_baskets
 from app.search import Limits, search_basket
 from app.snapshot import Amount, Money, Note, PositiveCount, Quantity, Snapshot, Timestamp, Unit, WireModel
-from app.understanding import understand_request
+from app.understanding import UnderstoodRequest, understand_request
 
 
 class ReviewedSafetyFact(WireModel):
@@ -149,7 +149,8 @@ def _confirmed(snapshot, graph):
     return pantry, tuple(consents)
 
 
-def compute_recommendations(snapshot: RecommendationSnapshot | Snapshot) -> RecommendationResult | LegacyResult:
+def compute_recommendations(snapshot: RecommendationSnapshot | Snapshot,
+                            interpretation: UnderstoodRequest | None = None) -> RecommendationResult | LegacyResult:
     """Run bounded extraction, symbolic rules, search and fuzzy ranking without writes."""
     deadline = monotonic() + 0.9
     v2 = isinstance(snapshot, RecommendationSnapshot)
@@ -157,7 +158,7 @@ def compute_recommendations(snapshot: RecommendationSnapshot | Snapshot) -> Reco
     graph = KnowledgeGraph(Snapshot.model_validate(snapshot.model_dump(
         mode="json", include=set(Snapshot.model_fields))), facts)
     pantry, consents = _confirmed(snapshot, graph)
-    request = understand_request(snapshot.text, graph.snapshot.ingredients)
+    request = interpretation if interpretation is not None else understand_request(snapshot.text, graph.snapshot.ingredients)
 
     def resolve(names):
         return sorted({graph.resolve(name) for name in names} - {None})

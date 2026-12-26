@@ -1,0 +1,47 @@
+{
+  "quote": {
+    "id": "91000000-0000-4000-8000-000000000010",
+    "planId": "91000000-0000-4000-8000-000000000013",
+    "planVersion": 0,
+    "snapshotId": "91000000-0000-4000-8000-000000000014",
+    "expiresAt": "2027-01-10T00:10:00Z",
+    "storeId": "20000000-0000-4000-8000-000000000001",
+    "items": [
+      {"listingId": "50000000-0000-4000-8000-000000000001", "packages": 1, "unitPrice": "9.00"},
+      {"listingId": "50000000-0000-4000-8000-000000000002", "packages": 1, "unitPrice": "4.50"}
+    ],
+    "total": "13.50"
+  },
+  "confirmation": {
+    "recommendationQuoteId": "91000000-0000-4000-8000-000000000010",
+    "expectedCartRevision": "91000000-0000-4000-8000-000000000011",
+    "confirmed": true
+  },
+  "cart": {
+    "items": [
+      {"listingId": "50000000-0000-4000-8000-000000000001", "packages": 1},
+      {"listingId": "50000000-0000-4000-8000-000000000002", "packages": 1}
+    ],
+    "total": "13.50",
+    "currency": "MYR",
+    "revision": "91000000-0000-4000-8000-000000000012"
+  },
+  "changedPrices": {
+    "50000000-0000-4000-8000-000000000001": "10.00",
+    "50000000-0000-4000-8000-000000000002": "3.50"
+  },
+  "problems": {
+    "quoteUnavailable": {
+      "type": "about:blank", "title": "Not Found", "status": 404, "code": "CART_QUOTE_NOT_FOUND",
+      "detail": "Refresh your recommendation before confirming."
+    },
+    "changedCart": {
+      "type": "about:blank", "title": "Conflict", "status": 409, "code": "CART_CHANGED",
+      "detail": "Your cart changed. Review it before replacing its contents."
+    },
+    "changedPrice": {
+      "type": "about:blank", "title": "Conflict", "status": 409, "code": "PRICE_CHANGED",
+      "detail": "A quoted package price changed. Review a fresh quote."
+    }
+  }
+}

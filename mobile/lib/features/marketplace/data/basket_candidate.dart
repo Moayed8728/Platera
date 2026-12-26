@@ -54,3 +54,38 @@ class BasketCandidate {
     'total': total,
   };
 }
+
+/// A price-checked offer Java issued for one recommendation. Only its ID is
+/// sent back: Java keeps the products and prices it compares with.
+class CartQuote {
+  CartQuote({
+    required this.id,
+    required this.basket,
+    required List<String> unitPrices,
+  }) : unitPrices = List.unmodifiable(unitPrices) {
+    if (id.isEmpty || unitPrices.length != basket.items.length) {
+      throw const FormatException('Invalid cart quote.');
+    }
+  }
+
+  factory CartQuote.fromJson(Map<String, dynamic> json) {
+    try {
+      return CartQuote(
+        id: json['id'] as String,
+        basket: BasketCandidate.fromJson(json),
+        unitPrices: [
+          for (final item in json['items'] as List<dynamic>)
+            (item as Map<String, dynamic>)['unitPrice'] as String,
+        ],
+      );
+    } on TypeError {
+      throw const FormatException('Invalid cart quote.');
+    }
+  }
+
+  final String id;
+  final BasketCandidate basket;
+
+  /// The price per package the customer was quoted, in basket order.
+  final List<String> unitPrices;
+}

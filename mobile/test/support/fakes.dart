@@ -5,6 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:platera/core/session/session.dart';
 import 'package:platera/features/administration/data/auth_api.dart';
 import 'package:platera/main.dart';
+import 'package:platera/features/cognitive/data/cognitive_fixtures.dart';
+import 'package:platera/features/cognitive/data/cognitive_repository.dart';
 import 'package:platera/features/marketplace/data/checkout_repository.dart';
 import 'package:platera/features/marketplace/data/marketplace_repository.dart';
 
@@ -102,6 +104,7 @@ Future<ProviderContainer> startApp(
   FakeAuthApi? api,
   MarketplaceRepository? marketplace,
   CheckoutRepository? checkout,
+  CognitiveRepository? cognitive,
   Future<AccountProfile> Function(String token)? fetchProfile,
   List<Override> extra = const [],
 }) async {
@@ -111,6 +114,9 @@ Future<ProviderContainer> startApp(
         marketplace ?? SyntheticMarketplaceRepository(),
       ),
       checkoutRepositoryProvider.overrideWithValue(checkout ?? FakeCheckout()),
+      cognitiveRepositoryProvider.overrideWithValue(
+        cognitive ?? SyntheticCognitiveRepository(),
+      ),
       ...extra,
       tokenStoreProvider.overrideWithValue(tokens ?? MemoryTokenStore()),
       authApiProvider.overrideWithValue(api ?? FakeAuthApi()),

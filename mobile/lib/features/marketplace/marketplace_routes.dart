@@ -1,6 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
+import '../cognitive/cognitive_routes.dart';
+import '../cognitive/presentation/assistant_screen.dart';
 import 'data/marketplace_models.dart';
 import 'presentation/cart_screen.dart';
 import 'presentation/checkout_screen.dart';
@@ -55,7 +57,8 @@ List<RouteBase> marketplaceRoutes(GlobalKey<NavigatorState> root) => [
         routes: [
           GoRoute(
             path: '/customer/meals',
-            builder: (_, _) => const MealsComingScreen(),
+            builder: (_, _) => const AssistantScreen(),
+            routes: cognitiveRoutes(root),
           ),
         ],
       ),

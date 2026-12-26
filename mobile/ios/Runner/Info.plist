@@ -26,6 +26,10 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>PLATERA uses the camera only when you take a photo of an ingredient.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>PLATERA opens only the ingredient photo you choose.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

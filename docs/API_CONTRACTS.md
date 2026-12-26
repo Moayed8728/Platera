@@ -5,8 +5,10 @@
 | [Public health](contracts/public.openapi.yaml) | Implemented |
 | [Cognitive health and snapshot validation](contracts/cognitive.openapi.yaml) | Implemented and merged via PR #10 |
 | [Public business](contracts/business-draft.openapi.yaml) | Browse/auth/admin subset implemented, including the profile name and account status providers. The checkout intent and transaction providers are implemented in MKT-002. Other operations remain draft |
-| [Internal reasoning](contracts/reasoning-draft.openapi.yaml) | CORE-005 recommendation provider on the Cognitive Phase 4 branch. Java public activation and independent review are tracked in #33 |
+| [Internal reasoning](contracts/reasoning-draft.openapi.yaml) | CORE-005 private recommendation provider merged in PR #100. Public provider increments are tracked in #33 |
 | [Persistent pantry](contracts/pantry-draft.openapi.yaml) | Phase 2 pantry baseline accepted via owner-reported team review; schema/fixtures tested; retention/persistence activation decisions in CORE-005 #47; no runtime endpoint |
+| [Public recommendations](contracts/business-draft.openapi.yaml) | COG-003 purchase-only provider on the scoped branch. The merged CUSTOMER rule is reused, with independent Java checks and a fresh catalog read before quoting |
+| [Ingredient recognition](contracts/recognition.openapi.yaml) | Authenticated Java and private FastAPI return the manual-entry problem while recognition is withheld |
 
 The [Phase 4 contract baseline](contracts/PHASE4.md) indexes the existing wire versions, fixtures and affected-owner activation dependencies.
 
@@ -21,6 +23,8 @@ Implemented in ADM-001 (backend): register, login and profile, with the rules be
 The account role comes from the Java data store. Registration has no role field: `/auth/register` creates customers and `/auth/register/merchant` creates merchants awaiting approval. Privileged roles use an approved provisioning process. Approve merchants before exposing owned merchant operations. Admin permission alone never substitutes for store-specific merchant capability. Customers can read or cancel orders only under their account. JWT bearer access tokens require server verification of the configured algorithm, signature, issuer, audience, expiry and subject UUID. Return the current role in the profile. Proposed initial access expiry is 15 minutes, with sign-in on expiration. Passwords are hashed through Spring Security; verify password length and hashing parameters during ADM-001. Flutter persists only the access token in OS-protected storage, clears it on logout or invalidation and recovers session state from Java. Store and checkout permissions are recalculated in Java.
 
 ## Java module interfaces under review
+
+The [price-checked cart import proposal](contracts/CART_QUOTE_PROPOSAL.md) describes the pending INT-001 recommendation handoff. Its examples prepare producer and consumer review while the current cart contract stays active. Branch `feature/marketplace-phase4-ai-integration` implements the confirmation body for `PUT /cart`, pending independent review; see its [handover](handovers/MKT-004-CUSTOMER-COGNITIVE.md).
 
 - **Merchant → Marketplace/Cognitive.** Available listing projections provide listing, store and ingredient IDs, balance, package amount/unit, price and expiry. Checkout uses merchant-owned `reserve`, `release` and `collect` operations in the caller's Java transaction. Include an order UUID for auditability and duplicate protection. Inventory mutations are module methods inside Java.
 - **Marketplace → Merchant/Admin.** Merchant fulfillment changes the authoritative Marketplace order through a scoped interface. Reports use read-only projections, with administrator operations audited when implemented.
@@ -81,6 +85,8 @@ CORE-005 accepted checkout semantics and provider ownership are defined in [Comm
 [Ingredient recognition OpenAPI](contracts/recognition.openapi.yaml) specifies accepted D11–D13 public/private byte bounds and confirmation DTOs. Runtime activation belongs to Phase 4.
 
 D15–D17 use opt-in `contractVersion: 2` in the business recommendation operation and the [private reasoning contract](contracts/reasoning-draft.openapi.yaml). Legacy text-only requests keep the legacy outcome shape. V2 carries snapshot versions, reviewed facts, hard/soft evidence and bounded outcomes. A non-recommended outcome carries no purchasable basket. Java independently validates and hands an explicitly confirmed basket to Marketplace when the later provider is activated.
+
+The initial public recommendation provider recognizes a bounded MYR budget and servings for one meal, such as `I have RM20 and want dinner for two.` Java independently derives those hard constraints before calling Python. Unsupported text or nonempty confirmed inputs return clarification. A fresh Java catalog read checks selected listing and pickup eligibility, prices, package facts and recipe requirements before the quote is returned. Changed facts return v2 `INCOMPLETE` with `SNAPSHOT_CHANGED`, mapped to clarification for legacy clients. The accepted cart projection remains a quote for the later customer-confirmed Marketplace flow. See the [public provider handover](handovers/COG-003-PUBLIC.md).
 
 ## Merchant canonical ingredient picker
 

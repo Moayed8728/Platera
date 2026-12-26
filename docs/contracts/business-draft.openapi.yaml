@@ -829,8 +829,9 @@ paths:
   /api/v1/recommendations:
     post:
       operationId: recommend
-      x-implementation-status: accepted-contract-phase-4-provider
-      description: A text-only request keeps the legacy response. Explicit contractVersion 2 opts into typed evidence and INCOMPLETE. Java independently validates every returned basket against the current snapshot before showing it. Any basket action requires customer confirmation and Marketplace revalidation.
+      x-implementation-status: purchase-only-provider
+      x-max-request-bytes: 8192
+      description: A text-only request keeps the legacy response. Explicit contractVersion 2 opts into typed evidence and INCOMPLETE. The initial Java admission grammar covers a MYR budget and servings for one meal. Requests outside that grammar, including restrictions or confirmed pantry and substitution inputs, return clarification with an empty result list. Java independently validates every returned basket against the current snapshot before showing it. Any basket action requires customer confirmation and Marketplace revalidation.
       x-required-role: customer
       security: [{Bearer: []}]
       requestBody:
@@ -1316,10 +1317,18 @@ components:
         listingId: {$ref: '#/components/schemas/Id'}
         packages: {"type":"integer","minimum":1,"maximum":2147483647}
     CartChange:
-      type: object
-      required: [items]
-      properties:
-        items: {type: array, items: {$ref: '#/components/schemas/Line'}}
+      description: >-
+        Send either the customer's own items, or the confirmation of a recommendation quote (INT-001). A confirmed
+        quote replaces the whole cart after Java rechecks the revision, products, unit prices, stock and pickup.
+        Otherwise the cart stays unchanged with 404 CART_QUOTE_NOT_FOUND or 409 CART_CHANGED, PRICE_CHANGED,
+        LISTING_UNAVAILABLE or PICKUP_UNAVAILABLE. Nothing is reserved.
+      oneOf:
+        - type: object
+          required: [items]
+          properties:
+            items: {type: array, maxItems: 100, items: {$ref: '#/components/schemas/Line'}}
+          not: {required: [recommendationQuoteId]}
+        - $ref: './cart-quote-proposal.schema.yaml#/$defs/Confirmation'
     BasketCandidate:
       description: Phase 2 internal receiving contract. No cart persistence or public basket endpoint is enabled. Java revalidates all values.
       type: object
@@ -1393,6 +1402,7 @@ components:
         ingredients: {type: array, items: {$ref: '#/components/schemas/IngredientAmount'}}
     MealRequest:
       type: object
+      additionalProperties: false
       required: [text]
       not: {required: [contractVersion]}
       properties:
@@ -1502,6 +1512,8 @@ components:
           required: [allocationEvidence, requiresConfirmation]
           properties:
             requiresConfirmation: {const: true}
+            cartQuote:
+              $ref: './cart-quote-proposal.schema.yaml#/$defs/Quote'
             allocationEvidence:
               type: array
               maxItems: 100

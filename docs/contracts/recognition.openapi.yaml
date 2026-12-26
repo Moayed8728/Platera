@@ -9,7 +9,8 @@ paths:
       operationId: recognizeIngredient
       security: [{Bearer: []}]
       x-required-role: customer
-      description: Sends one transient JPEG or PNG. The provider checks the decoded image and discards image bytes and metadata after processing.
+      x-implementation-status: withheld-manual-entry-provider
+      description: While inference is withheld the authenticated Java provider returns RECOGNITION_UNAVAILABLE and manual entry before reading the upload. An enabled provider accepts one transient JPEG or PNG, checks the decoded image, and discards bytes and metadata after processing.
       x-max-request-bytes: 5242880
       x-max-decoded-pixels: 16000000
       x-per-user-limit-per-minute: 10

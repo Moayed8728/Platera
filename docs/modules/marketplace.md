@@ -14,6 +14,10 @@ The production Merchant adapter supplies CatalogReadPort and PickupReadPort, and
 
 The `feature/marketplace-MKT-003` task branch applies the shared store, offer, image-placeholder, price and search/filter components to customer store discovery, store listings and listing details. The existing browse paths, server filtering/paging, price strings, sign-out behavior and failure/retry states remain in place. Layouts switch between a compact offer list and a two/three-column offer grid. Browser evidence uses the explicitly synthetic Marketplace fixture; no food image assets or Barakah screen fidelity are claimed. Cart, pickup selection, checkout, order history and cancellation now use MKT-002's Java operations through the shared customer navigation; see the [handover](../handovers/MKT-003.md).
 
+## MKT-004 customer cognitive screens
+
+The Meals tab is the assistant. Its screens live in `mobile/lib/features/cognitive/` and call Java through `CognitiveRepository`; a missing provider shows as "not switched on yet". `MarketplaceCheckoutService.confirmQuote` replaces the cart with a quoted basket after rechecking the revision, products, unit prices, stock and pickup under the cart lock. For a preview without the pending Java providers, use a debug build with `PLATERA_COGNITIVE_FIXTURES=true`. Status and open contract points are in the [handover](../handovers/MKT-004-CUSTOMER-COGNITIVE.md).
+
 ## V3 delivery boundary
 
 V3 customer cognitive UI belongs to Omar Qaid, including the existing `features/cognitive/` files: meal request, camera permission/capture, ingredient confirmation, pantry, single/multi-day results, evidence, substitution, repair, what-if, basket and consent/reset/feedback. Moayed owns inference and Java cognitive APIs. Reuse the [shared design/navigation specification](../UI_UX_DESIGN_SYSTEM.md) and reviewed fixtures; do not duplicate backend reasoning. Qaid coordinates shared Flutter infrastructure and assigned search benchmarking; no stock writer.

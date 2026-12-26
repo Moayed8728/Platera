@@ -1317,10 +1317,18 @@ components:
         listingId: {$ref: '#/components/schemas/Id'}
         packages: {"type":"integer","minimum":1,"maximum":2147483647}
     CartChange:
-      type: object
-      required: [items]
-      properties:
-        items: {type: array, items: {$ref: '#/components/schemas/Line'}}
+      description: >-
+        Send either the customer's own items, or the confirmation of a recommendation quote (INT-001). A confirmed
+        quote replaces the whole cart after Java rechecks the revision, products, unit prices, stock and pickup.
+        Otherwise the cart stays unchanged with 404 CART_QUOTE_NOT_FOUND or 409 CART_CHANGED, PRICE_CHANGED,
+        LISTING_UNAVAILABLE or PICKUP_UNAVAILABLE. Nothing is reserved.
+      oneOf:
+        - type: object
+          required: [items]
+          properties:
+            items: {type: array, maxItems: 100, items: {$ref: '#/components/schemas/Line'}}
+          not: {required: [recommendationQuoteId]}
+        - $ref: './cart-quote-proposal.schema.yaml#/$defs/Confirmation'
     BasketCandidate:
       description: Phase 2 internal receiving contract. No cart persistence or public basket endpoint is enabled. Java revalidates all values.
       type: object

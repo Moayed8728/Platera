@@ -1,5 +1,6 @@
 package com.platera.marketplace.order;
 
+import com.platera.cognitive.RecommendationQuotes;
 import com.platera.marketplace.MarketplaceProblem;
 import com.platera.marketplace.catalog.CatalogReadPort;
 import com.platera.marketplace.catalog.PickupReadPort;
@@ -40,6 +41,7 @@ public class MarketplaceCheckoutService {
     private final CatalogReadPort catalog;
     private final PickupReadPort pickup;
     private final ObjectProvider<ReservationOperations> reservations;
+    private final RecommendationQuotes quotes;
     private final Clock clock;
 
     public MarketplaceCheckoutService(
@@ -47,11 +49,13 @@ public class MarketplaceCheckoutService {
             CatalogReadPort catalog,
             PickupReadPort pickup,
             ObjectProvider<ReservationOperations> reservations,
+            RecommendationQuotes quotes,
             Clock clock) {
         this.jdbc = jdbc;
         this.catalog = catalog;
         this.pickup = pickup;
         this.reservations = reservations;
+        this.quotes = quotes;
         this.clock = clock;
     }
 
@@ -85,6 +89,58 @@ public class MarketplaceCheckoutService {
             }
             snapshots.add(listing);
         }
+        return saveCart(cart, storeId, snapshots);
+    }
+
+    /**
+     * Replaces the cart with a recommendation the customer reviewed and confirmed. Everything in the quote is read
+     * again here: one changed fact rejects it and leaves the cart as it was. Like any cart change it reserves nothing.
+     */
+    @Transactional
+    public CartView confirmQuote(UUID customerId, UUID quoteId, UUID expectedCartRevision) {
+        var quote = quotes.find(customerId, quoteId).orElseThrow(() ->
+                notFound("CART_QUOTE_NOT_FOUND", "Refresh your recommendation before confirming."));
+        var cart = lockCart(customerId);
+        if (!cart.revision().equals(expectedCartRevision)) {
+            throw conflict("CART_CHANGED", "Your cart changed. Review it before replacing its contents.");
+        }
+        var storeId = quote.view().storeId();
+        var lines = new ArrayList<CartLineSnapshot>();
+        for (var expected : quote.expectedLines()) {
+            var current = currentListing(expected.listingId(), expected.packages());
+            if (!sameProduct(storeId, expected, current.listing())) {
+                throw conflict("LISTING_UNAVAILABLE", "A quoted product changed. Review a fresh quote.");
+            }
+            if (current.listing().discountedPrice().compareTo(new BigDecimal(expected.unitPrice())) != 0) {
+                throw conflict("PRICE_CHANGED", "A quoted package price changed. Review a fresh quote.");
+            }
+            lines.add(current);
+        }
+        requireCollectable(storeId, lines);
+        return saveCart(cart, storeId, lines);
+    }
+
+    private static boolean sameProduct(
+            UUID storeId, RecommendationQuotes.ExpectedLine expected, CatalogReadPort.Listing listing) {
+        return storeId.equals(listing.storeId())
+                && expected.productId().equals(listing.productId())
+                && Objects.equals(expected.ingredientId(), listing.ingredientId())
+                && expected.packageUnit().equals(listing.packageUnit())
+                && listing.packageQuantity().compareTo(new BigDecimal(expected.packageQuantity())) == 0;
+    }
+
+    /** At least one open pickup time must end before every line expires. Checkout checks the chosen time again. */
+    private void requireCollectable(UUID storeId, List<CartLineSnapshot> lines) {
+        var now = clock.instant();
+        var firstExpiry = lines.stream().map(line -> line.listing().expiresAt()).min(Comparator.naturalOrder()).orElseThrow();
+        boolean collectable = pickup.findPickupSlots(storeId).orElse(List.of()).stream()
+                .anyMatch(slot -> slot.remaining() > 0 && slot.startsAt().isAfter(now) && slot.endsAt().isBefore(firstExpiry));
+        if (!collectable) {
+            throw conflict("PICKUP_UNAVAILABLE", "No open pickup time suits everything in this basket.");
+        }
+    }
+
+    private CartView saveCart(CartRow cart, UUID storeId, List<CartLineSnapshot> snapshots) {
         snapshots.sort(Comparator.comparing(line -> line.listing().id().toString()));
 
         var oldLines = readCartLines(cart.id());

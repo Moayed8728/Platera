@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import '../../../core/session/session.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/customer_navigation.dart';
-import 'marketplace_discovery.dart';
 import '../../administration/presentation/account_screen.dart';
 import '../data/shopping_providers.dart';
 import 'cart_widgets.dart';
@@ -38,15 +37,6 @@ class CustomerShell extends ConsumerWidget {
     ],
     child: shell,
   );
-}
-
-/// Shows currently available prepared food from the catalog.
-class MealsComingScreen extends StatelessWidget {
-  const MealsComingScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) =>
-      const MarketplaceDiscovery(initialCategory: 'Restaurant');
 }
 
 class CustomerProfileScreen extends ConsumerWidget {
@@ -105,6 +95,20 @@ class CustomerProfileScreen extends ConsumerWidget {
           title: const Text('Order history'),
           trailing: const Icon(Icons.chevron_right),
           onTap: () => context.go('/customer/orders'),
+        ),
+        const Divider(height: 1),
+        ListTile(
+          leading: const Icon(Icons.kitchen_outlined),
+          title: const Text('My pantry'),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => context.push('/customer/meals/pantry'),
+        ),
+        const Divider(height: 1),
+        ListTile(
+          leading: const Icon(Icons.favorite_outline),
+          title: const Text('Personalization'),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => context.push('/customer/meals/personalization'),
         ),
         const Divider(height: 1),
         ListTile(

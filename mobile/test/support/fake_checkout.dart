@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:platera/features/marketplace/data/basket_candidate.dart';
 import 'package:platera/features/marketplace/data/checkout_repository.dart';
 import 'package:platera/features/marketplace/data/marketplace_models.dart';
 import 'package:platera/features/marketplace/data/marketplace_repository.dart';
@@ -102,6 +103,46 @@ class FakeCheckout implements CheckoutRepository {
       ..clear()
       ..addAll(next);
     _revision++;
+    return cart();
+  }
+
+  /// Quotes Java would know, and the ones the app confirmed.
+  Map<String, CartQuote> quotes = {};
+  final confirmed = <String>[];
+
+  /// The confirmation is saved but the answer is lost.
+  bool loseConfirmation = false;
+
+  /// Same order of checks and codes as Java's confirmQuote.
+  @override
+  Future<CartSnapshot> confirmQuote(String quoteId, String cartRevision) async {
+    confirmed.add(quoteId);
+    final quote = quotes[quoteId];
+    if (quote == null) throw const CheckoutFailure('CART_QUOTE_NOT_FOUND');
+    if (cartRevision != '$_revision') {
+      throw const CheckoutFailure('CART_CHANGED');
+    }
+    final next = <String, (int, String)>{};
+    for (final (index, item) in quote.basket.items.indexed) {
+      final listing = await _offer(
+        CartItem(listingId: item.listingId, packages: item.packages),
+      );
+      if (listing.discountedPrice != quote.unitPrices[index]) {
+        throw const CheckoutFailure('PRICE_CHANGED');
+      }
+      next[item.listingId] = (item.packages, listing.discountedPrice);
+    }
+    if (slots.every((slot) => slot.storeId != quote.basket.storeId)) {
+      throw const CheckoutFailure('PICKUP_UNAVAILABLE');
+    }
+    _lines
+      ..clear()
+      ..addAll(next);
+    _revision++;
+    if (loseConfirmation) {
+      loseConfirmation = false;
+      throw const CheckoutFailure(CheckoutFailure.network);
+    }
     return cart();
   }
 

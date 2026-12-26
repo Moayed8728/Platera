@@ -53,7 +53,11 @@ class EmptyState extends StatelessWidget {
                     Icon(icon, size: 40, color: theme.colorScheme.secondary),
                     if (title case final title?) ...[
                       const SizedBox(height: AppSpacing.medium),
-                      Text(title, style: theme.textTheme.titleLarge),
+                      Text(
+                        title,
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.titleLarge,
+                      ),
                     ],
                     const SizedBox(height: AppSpacing.small),
                     Text(message, textAlign: TextAlign.center),
@@ -110,7 +114,11 @@ class ErrorState extends StatelessWidget {
                       color: theme.colorScheme.error,
                     ),
                     const SizedBox(height: AppSpacing.medium),
-                    Text(title, style: theme.textTheme.titleLarge),
+                    Text(
+                      title,
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.titleLarge,
+                    ),
                     const SizedBox(height: AppSpacing.small),
                     Text(message, textAlign: TextAlign.center),
                     const SizedBox(height: AppSpacing.medium),

@@ -4,13 +4,47 @@ info:
   version: 0.1.0-draft
   x-platera-status: accepted-phase2-baseline-with-core005-activation-prerequisites
   description: >-
-    Accepted Phase 2 pantry baseline; CORE-005 activation decisions remain.
-    No endpoint, table or permission is enabled.
+    Authenticated Java provider for manual pantry entries and confirmed consumption.
     Java derives household ownership from the verified customer identity.
     Python receives confirmed snapshots only and never persists pantry data.
 security:
   - Bearer: []
 paths:
+  /api/v1/pantry/create-capabilities:
+    post:
+      operationId: issueOwnPantryCreateCapability
+      x-required-role: CUSTOMER
+      responses:
+        '201':
+          description: An owner-scoped create capability valid for 24 hours.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id]
+                properties:
+                  id: {$ref: './business-draft.openapi.yaml#/components/schemas/Id'}
+        '401': {$ref: '#/components/responses/Problem'}
+        '403': {$ref: '#/components/responses/Problem'}
+  /api/v1/pantry/ingredients:
+    get:
+      operationId: listCustomerPantryIngredients
+      x-required-role: CUSTOMER
+      responses:
+        '200':
+          description: Canonical ingredient IDs and names for the picker.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  required: [id, name]
+                  properties:
+                    id: {$ref: './business-draft.openapi.yaml#/components/schemas/Id'}
+                    name: {type: string}
+        '401': {$ref: '#/components/responses/Problem'}
+        '403': {$ref: '#/components/responses/Problem'}
   /api/v1/pantry:
     get:
       operationId: listOwnPantry
@@ -37,7 +71,7 @@ paths:
         required: true
         content:
           application/json:
-            schema: {$ref: '#/components/schemas/PantryEntryInput'}
+            schema: {$ref: '#/components/schemas/PantryCreateRequest'}
       responses:
         '201':
           description: Confirmed entry created; identical key/payload retries replay this result.
@@ -48,6 +82,7 @@ paths:
         '401': {$ref: '#/components/responses/Problem'}
         '403': {$ref: '#/components/responses/Problem'}
         '409': {$ref: '#/components/responses/Problem'}
+        '404': {$ref: '#/components/responses/Problem'}
         '503': {$ref: '#/components/responses/Problem'}
   /api/v1/pantry/{entryId}:
     parameters:
@@ -55,6 +90,19 @@ paths:
         in: path
         required: true
         schema: {$ref: './business-draft.openapi.yaml#/components/schemas/Id'}
+    get:
+      operationId: getOwnPantryEntry
+      x-required-role: CUSTOMER
+      responses:
+        '200':
+          description: Own pantry entry.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/PantryEntry'}
+        '401': {$ref: '#/components/responses/Problem'}
+        '403': {$ref: '#/components/responses/Problem'}
+        '404': {$ref: '#/components/responses/Problem'}
+        '503': {$ref: '#/components/responses/Problem'}
     patch:
       operationId: correctOwnPantryEntry
       x-required-role: CUSTOMER
@@ -129,11 +177,17 @@ components:
       allOf:
         - $ref: './business-draft.openapi.yaml#/components/schemas/Quantity'
         - not: {pattern: '^0(\.0{1,3})?$'}
+    PantryCreateRequest:
+      allOf:
+        - {$ref: '#/components/schemas/PantryEntryInput'}
+        - {required: [createCapabilityId]}
     PantryEntryInput:
       type: object
       required: [ingredientId, quantity, unit, source, confirmed]
       allOf:
         - $ref: '#/components/schemas/PantryOpenFields'
+      properties:
+        createCapabilityId: {$ref: './business-draft.openapi.yaml#/components/schemas/Id'}
       unevaluatedProperties: false
     PantryCorrection:
       description: Complete reconfirmation, not a partial merge patch. Omitted expiry becomes unknown.
@@ -152,6 +206,11 @@ components:
         quantity: {$ref: '#/components/schemas/PositiveQuantity'}
         unit: {$ref: './business-draft.openapi.yaml#/components/schemas/Unit'}
         expiresAt:
+          anyOf:
+            - {$ref: './business-draft.openapi.yaml#/components/schemas/Timestamp'}
+            - {type: 'null'}
+        storageUntil:
+          description: Optional user-confirmed storage validity. Must be within the entered expiry and is never inferred.
           anyOf:
             - {$ref: './business-draft.openapi.yaml#/components/schemas/Timestamp'}
             - {type: 'null'}

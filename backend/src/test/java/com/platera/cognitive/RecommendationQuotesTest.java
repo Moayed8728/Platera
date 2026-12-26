@@ -13,6 +13,20 @@ import org.junit.jupiter.api.Test;
 
 class RecommendationQuotesTest {
     @Test
+    void recommendationRateLimitIsScopedPerCustomerAndWindow() {
+        var clock = mock(Clock.class);
+        var now = Instant.parse("2027-01-10T00:00:00Z");
+        when(clock.instant()).thenReturn(now);
+        var quotes = new RecommendationQuotes(clock);
+        var owner = UUID.randomUUID();
+        for (int index = 0; index < 30; index++) assertThat(quotes.allowRequest(owner)).isTrue();
+        assertThat(quotes.allowRequest(owner)).isFalse();
+        assertThat(quotes.allowRequest(UUID.randomUUID())).isTrue();
+        when(clock.instant()).thenReturn(now.plusSeconds(60));
+        assertThat(quotes.allowRequest(owner)).isTrue();
+    }
+
+    @Test
     void quoteExpiresAtTheEarliestListingExpiryAndIsOnlyVisibleToTheOwner() {
         var clock = mock(Clock.class);
         var now = Instant.parse("2027-01-10T00:00:00Z");

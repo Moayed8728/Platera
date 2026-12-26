@@ -14,7 +14,7 @@ DOCUMENT = ROOT / "planning-adaptation-draft.openapi.yaml"
 SPEC = yaml.safe_load(DOCUMENT.read_text(encoding="utf-8"))
 REGISTRY = Registry().with_resources(
     (path.as_uri(), DRAFT202012.create_resource(yaml.safe_load(path.read_text(encoding="utf-8"))))
-    for path in ROOT.glob("*.openapi.yaml")
+    for path in ROOT.glob("*.yaml")
 )
 FIXTURES = json.loads((ROOT / "fixtures/planning-adaptation.json").read_text(encoding="utf-8"))
 REQUEST = FIXTURES["request"]
@@ -47,7 +47,8 @@ def test_contract_references_and_security():
     for ref in refs(SPEC):
         REGISTRY.resolver(DOCUMENT.as_uri()).lookup(ref)
     assert SPEC["security"] == [{"Bearer": []}]
-    workflow = SPEC["paths"]["/internal/v1/meal-plan-workflow"]["post"]
+    workflow_path = SPEC["paths"]["/internal/v1/meal-plan-workflow"]["$ref"]
+    workflow = REGISTRY.resolver(DOCUMENT.as_uri()).lookup(workflow_path).contents["post"]
     assert workflow["security"] == [{"ServiceToken": []}]
     statuses = SPEC["paths"]["/api/v1/meal-plans/{planId}/confirm"]["post"]["responses"]
     problem = Draft202012Validator(

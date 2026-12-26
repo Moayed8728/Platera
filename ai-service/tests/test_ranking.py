@@ -1,6 +1,7 @@
 import json
 from dataclasses import replace
 from pathlib import Path
+from uuid import uuid4
 
 import pytest
 
@@ -60,6 +61,24 @@ def test_hard_validation_precedes_fuzzy_scoring_and_ties_are_stable():
     assert rank_baskets(graph,(item,),2000,Constraints(allergies=frozenset({"peanut"}))).accepted == ()
     assert rank_baskets(graph,(item,),2000,Constraints(excluded=frozenset({graph.resolve("chicken breast")}))).accepted == ()
     assert rank_baskets(graph,(item,),2000,Constraints(maximum_minutes=1)).accepted == ()
+
+
+def test_affordability_breaks_fuzzy_tie_without_pantry():
+    graph, candidate_item = candidate()
+    source = graph.snapshot.model_dump(mode="json")
+    original = source["listings"][0]
+    cheaper = original | {"id": str(uuid4()), "storeId": str(uuid4()), "discountedPrice": "7.00"}
+    higher_graph = KnowledgeGraph(Snapshot.model_validate(source | {"listings": [original]}))
+    lower_graph = KnowledgeGraph(Snapshot.model_validate(source | {"listings": [cheaper]}))
+    combined = KnowledgeGraph(Snapshot.model_validate(source | {"listings": [original, cheaper]}))
+    derived = candidate_item.derivation
+    expensive = RankCandidate("a-expensive", derived, search_basket(higher_graph, derived, 4000))
+    affordable = RankCandidate("z-affordable", derived, search_basket(lower_graph, derived, 4000))
+
+    ranked = rank_baskets(combined, (expensive, affordable), 4000)
+
+    assert [row.identifier for row in ranked.accepted] == ["z-affordable", "a-expensive"]
+    assert ranked.accepted[0].evaluation.score == ranked.accepted[1].evaluation.score
 
 
 def test_tampered_basket_never_enters_ranker():

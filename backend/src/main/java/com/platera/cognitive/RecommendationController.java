@@ -7,6 +7,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonUnwrapped;
 import jakarta.servlet.http.HttpServletRequest;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
@@ -35,10 +36,17 @@ public class RecommendationController {
 
     private final PublicRecommendations recommendations;
     private final RecommendationQuotes quotes;
+    private final PantryStore pantry;
+    private final PreferenceStore preferences;
+    private final java.time.Clock clock;
 
-    public RecommendationController(PublicRecommendations recommendations, RecommendationQuotes quotes) {
+    public RecommendationController(PublicRecommendations recommendations, RecommendationQuotes quotes,
+                                    PantryStore pantry, PreferenceStore preferences, java.time.Clock clock) {
         this.recommendations = recommendations;
         this.quotes = quotes;
+        this.pantry = pantry;
+        this.preferences = preferences;
+        this.clock = clock;
     }
 
     @PostMapping(path = "/api/v1/recommendations", consumes = MediaType.APPLICATION_JSON_VALUE)
@@ -47,8 +55,10 @@ public class RecommendationController {
             return problem(HttpStatus.FORBIDDEN, "FORBIDDEN", "A customer account is required.");
         }
         var input = read(request);
-        Object body = input.v2() ? versioned(user.id(), recommendations.evaluate(input.text(), input.hasConfirmedInputs()))
-                : legacy(recommendations.recommend(input.text(), input.hasConfirmedInputs()));
+        if (input.v2() && !quotes.allowRequest(user.id())) {
+            return problem(HttpStatus.TOO_MANY_REQUESTS, "RECOMMENDATION_RATE_LIMIT", "Wait one minute and try again.");
+        }
+        Object body = input.v2() ? evaluate(user.id(), input) : legacy(recommendations.recommend(input.text(), false));
         return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(body);
     }
 
@@ -63,23 +73,47 @@ public class RecommendationController {
             var version = node.get("contractVersion");
             if (version == null) {
                 if (node.size() != 1) throw new InvalidRequest();
-                return new Request(text, false, false);
+                return new Request(text, false, false, List.of());
             }
             if (!version.isInt() || version.asInt() != 2 || !VERSIONED_FIELDS.containsAll(node.propertyNames())) {
                 throw new InvalidRequest();
             }
-            return new Request(text, true, hasConfirmedInputs(node.get("confirmedInputs")));
+            return versionedRequest(text, node.get("confirmedInputs"));
         } catch (IOException | JacksonException failure) {
             throw new InvalidRequest();
         }
     }
 
-    private static boolean hasConfirmedInputs(JsonNode inputs) {
-        if (inputs == null) return false;
+    private static Request versionedRequest(String text, JsonNode inputs) {
+        if (inputs == null) return new Request(text, true, false, List.of());
         if (!inputs.isObject() || !INPUT_FIELDS.containsAll(inputs.propertyNames())) throw new InvalidRequest();
-        var hasPantry = hasEntries(inputs.get("pantry"), 100);
+        var pantry = inputs.get("pantry");
+        var hasPantry = hasEntries(pantry, 100);
         var hasSubstitutions = hasEntries(inputs.get("substitutions"), 50);
-        return hasPantry || hasSubstitutions;
+        var requested = new java.util.ArrayList<RecommendationClient.PantryAmount>();
+        if (hasPantry) {
+            for (var amount : pantry) {
+                if (!amount.isObject() || amount.size() != 3 || !amount.path("ingredientId").isString()
+                        || !amount.path("quantity").isString() || !amount.path("unit").isString()
+                        || !Set.of("G", "ML", "EACH").contains(amount.path("unit").asString())
+                        || !amount.path("quantity").asString().matches("(0|[1-9][0-9]{0,8})(\\.[0-9]{1,3})?")) {
+                    throw new InvalidRequest();
+                }
+                try {
+                    var parsed = JSON.treeToValue(amount, RecommendationClient.PantryAmount.class);
+                    if (parsed.ingredientId() == null || new BigDecimal(parsed.quantity()).signum() <= 0) {
+                        throw new InvalidRequest();
+                    }
+                    requested.add(parsed);
+                } catch (JacksonException invalid) {
+                    throw new InvalidRequest();
+                }
+            }
+        }
+        if (requested.stream().map(item -> item.ingredientId() + "/" + item.unit()).distinct().count() != requested.size()) {
+            throw new InvalidRequest();
+        }
+        return new Request(text, true, hasSubstitutions, List.copyOf(requested));
     }
 
     private static boolean hasEntries(JsonNode values, int max) {
@@ -95,10 +129,32 @@ public class RecommendationController {
                 new LegacyCandidate(item.recipeId(), item.storeId(), item.items(), item.total(), item.explanation())).toList());
     }
 
-    private QuoteResponse versioned(UUID owner, PublicRecommendations.Assessment assessment) {
+    private QuoteResponse evaluate(UUID owner, Request input) {
+        var state = preferences.get(owner);
+        boolean admissible = !input.hasSubstitutions() && covers(owner, input.pantry());
+        var assessment = recommendations.evaluate(input.text(), !admissible, state.weights(), input.pantry(),
+                () -> covers(owner, input.pantry()) && preferences.get(owner).consent().version() == state.consent().version());
+        return versioned(owner, state.consent().version(), assessment);
+    }
+
+    private boolean covers(UUID owner, List<RecommendationClient.PantryAmount> amounts) {
+        if (amounts.isEmpty()) return true;
+        var now = clock.instant();
+        var lots = pantry.planningSources(owner, now);
+        return amounts.stream().allMatch(input -> lots.stream()
+                .filter(lot -> lot.ingredient().equals(input.ingredientId()) && lot.unit().name().equals(input.unit()))
+                .filter(lot -> lot.storageUntil() != null && lot.storageUntil().isAfter(now))
+                .map(PantryStore.Entry::quantity).reduce(BigDecimal.ZERO, BigDecimal::add)
+                .compareTo(new BigDecimal(input.quantity())) >= 0);
+    }
+
+    private QuoteResponse versioned(UUID owner, int generation, PublicRecommendations.Assessment assessment) {
         var result = assessment.result();
-        var candidates = result.results().stream().map(item -> new QuoteCandidate(item,
-                quotes.issue(owner, result.snapshotId(), item, assessment.verifiedSnapshot()).orElse(null))).toList();
+        var candidates = result.results().stream().map(item -> {
+            var quote = quotes.issue(owner, result.snapshotId(), item, assessment.verifiedSnapshot(), generation).orElse(null);
+            return new QuoteCandidate(item, quote, quote == null ? null : quote.planId(),
+                    quote == null ? null : quote.planVersion());
+        }).toList();
         return new QuoteResponse(result.contractVersion(), result.snapshotId(), result.ruleVersion(), result.modelVersion(),
                 result.pantryVersion(), result.planVersion(), result.outcome(), result.parsed(), result.clarifications(),
                 candidates);
@@ -117,16 +173,20 @@ public class RecommendationController {
     private static ResponseEntity<ProblemDetail> problem(HttpStatus status, String code, String detail) {
         var body = ProblemDetail.forStatusAndDetail(status, detail);
         body.setProperty("code", code);
-        return ResponseEntity.status(status).contentType(MediaType.APPLICATION_PROBLEM_JSON)
+        var response = ResponseEntity.status(status);
+        if (status == HttpStatus.TOO_MANY_REQUESTS) response.header("Retry-After", "60");
+        return response.contentType(MediaType.APPLICATION_PROBLEM_JSON)
                 .cacheControl(CacheControl.noStore()).body(body);
     }
 
-    private record Request(String text, boolean v2, boolean hasConfirmedInputs) {}
+    private record Request(String text, boolean v2, boolean hasSubstitutions,
+                           List<RecommendationClient.PantryAmount> pantry) {}
     record LegacyCandidate(UUID recipeId, UUID storeId, List<BasketReceiver.Selection> items,
                            String total, String explanation) {}
     record LegacyResponse(RecommendationClient.Outcome outcome, List<LegacyCandidate> results) {}
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    record QuoteCandidate(@JsonUnwrapped RecommendationClient.Candidate candidate, RecommendationQuotes.View cartQuote) {}
+    record QuoteCandidate(@JsonUnwrapped RecommendationClient.Candidate candidate, RecommendationQuotes.View cartQuote,
+                          UUID recommendationId, Integer recommendationVersion) {}
     record QuoteResponse(int contractVersion, UUID snapshotId, String ruleVersion, String modelVersion,
                          String pantryVersion, String planVersion, RecommendationClient.Outcome outcome,
                          RecommendationClient.Parsed parsed, List<String> clarifications, List<QuoteCandidate> results) {}

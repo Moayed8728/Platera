@@ -9,6 +9,7 @@ from uuid import UUID
 
 from pydantic import Field, StringConstraints, field_validator
 
+from app.adaptation import PreferenceState
 from app.knowledge import Constraints, KnowledgeGraph, SafetyFact, SubstitutionConsent
 from app.ranking import RankCandidate, rank_baskets
 from app.search import Limits, search_basket
@@ -54,6 +55,8 @@ class RecommendationSnapshot(Snapshot):
     snapshotId: UUID
     safetyFacts: list[ReviewedSafetyFact] = Field(max_length=1500)
     confirmedInputs: ConfirmedInputs = Field(default_factory=ConfirmedInputs)
+    preferences: dict[UUID, Annotated[int, Field(strict=True, ge=-5, le=5)]] = Field(
+        default_factory=dict, max_length=500)
 
     @field_validator("text")
     @classmethod
@@ -224,7 +227,10 @@ def compute_recommendations(snapshot: RecommendationSnapshot | Snapshot,
         candidate = RankCandidate(str(discovery.recipe), derivation, basket, consents)
         candidates[candidate.identifier] = candidate
 
-    ranking = rank_baskets(graph, tuple(candidates.values()), budget, restrictions, pantry, frozenset(preferred))
+    learning = PreferenceState(tuple(snapshot.preferences.items())) if v2 and snapshot.preferences else None
+    if learning and not set(snapshot.preferences) <= graph.ingredients.keys():
+        raise ValueError("Unknown learned ingredient")
+    ranking = rank_baskets(graph, tuple(candidates.values()), budget, restrictions, pantry, frozenset(preferred), learning)
     results = []
     for ranked in ranking.accepted[:request.meal_count or 3]:
         candidate = candidates[ranked.identifier]

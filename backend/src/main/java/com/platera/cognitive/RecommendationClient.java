@@ -8,6 +8,7 @@ import java.time.Instant;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.regex.Pattern;
@@ -41,8 +42,14 @@ public class RecommendationClient {
     }
 
     public Result recommend(CognitiveSnapshot snapshot, UUID snapshotId, ConfirmedConstraints constraints) {
+        return recommend(snapshot, snapshotId, constraints, Map.of(), List.of());
+    }
+
+    public Result recommend(CognitiveSnapshot snapshot, UUID snapshotId, ConfirmedConstraints constraints,
+                            Map<UUID, Integer> weights, List<PantryAmount> pantry) {
         var body = new Request(2, snapshotId, snapshot.referenceTime(), snapshot.text(), snapshot.recipes(),
-                snapshot.listings(), snapshot.ingredients(), snapshot.substitutions(), List.of());
+                snapshot.listings(), snapshot.ingredients(), snapshot.substitutions(), List.of(), weights,
+                new ConfirmedInputs(pantry));
         try {
             var result = client.post().uri("/internal/v1/recommendations").contentType(MediaType.APPLICATION_JSON)
                     .body(body).exchange((request, response) -> {
@@ -54,7 +61,7 @@ public class RecommendationClient {
                         require(payload.length <= MAX_RESPONSE_BYTES);
                         return JSON.readValue(payload, Result.class);
                     });
-            verify(snapshot, snapshotId, constraints, result);
+            verify(snapshot, snapshotId, constraints, result, pantry);
             return result;
         } catch (ResourceAccessException failure) {
             throw new Failure("SERVICE_UNAVAILABLE");
@@ -64,6 +71,11 @@ public class RecommendationClient {
     }
 
     static void verify(CognitiveSnapshot snapshot, UUID snapshotId, ConfirmedConstraints constraints, Result result) {
+        verify(snapshot, snapshotId, constraints, result, List.of());
+    }
+
+    static void verify(CognitiveSnapshot snapshot, UUID snapshotId, ConfirmedConstraints constraints, Result result,
+                       List<PantryAmount> pantry) {
         require(result != null && Integer.valueOf(2).equals(result.contractVersion()) && snapshotId.equals(result.snapshotId()));
         require(result.ruleVersion() != null && !result.ruleVersion().isBlank() && result.ruleVersion().length() <= 80);
         require(result.parsed() != null && result.parsed().allergyStatement() != null
@@ -123,6 +135,11 @@ public class RecommendationClient {
             require(recipeUnits.keySet().containsAll(constraints.required()));
             require(recipeUnits.keySet().stream().noneMatch(constraints.excluded()::contains));
             var supply = new HashMap<UUID, BigDecimal>();
+            for (var item : pantry) {
+                if (item.unit().equals(recipeUnits.get(item.ingredientId()))) {
+                    supply.merge(item.ingredientId(), decimal(item.quantity(), QUANTITY), BigDecimal::add);
+                }
+            }
             var cost = BigDecimal.ZERO;
             for (var line : basket.items()) {
                 var offer = offers.get(line.listingId());
@@ -182,7 +199,9 @@ public class RecommendationClient {
     private record Request(int contractVersion, UUID snapshotId, String referenceTime, String text,
                            List<CognitiveSnapshot.Recipe> recipes, List<CognitiveSnapshot.Offer> listings,
                            List<CognitiveSnapshot.Ingredient> ingredients, List<CognitiveSnapshot.Substitution> substitutions,
-                           List<Object> safetyFacts) {}
+                           List<Object> safetyFacts, Map<UUID, Integer> preferences, ConfirmedInputs confirmedInputs) {}
+    private record ConfirmedInputs(List<PantryAmount> pantry) {}
+    public record PantryAmount(UUID ingredientId, String quantity, String unit) {}
 
     public enum Outcome { RECOMMENDED, NEEDS_CLARIFICATION, NO_FEASIBLE_RECIPE, INCOMPLETE }
     public enum AllergyState { UNPROVIDED, USER_STATED_NONE, REPORTED, UNRESOLVED, CONFLICT }

@@ -65,7 +65,7 @@ _ALLOWED = set((
     "min mins hour hours hr hrs kg g ml l each piece pieces gram grams kilogram kilograms "
     "millilitre millilitres milliliter milliliters litre litres liter liters breakfast lunch dinner snack "
     "vegetarian vegan halal prep preparation time planning plan in at most up maximum within meal meals "
-    "must required use known"
+    "must required use using known"
 ).split()) | set(_NUMBERS)
 _UNIT = r"(?:kilograms?|kg|grams?|g|millilit(?:re|er)s?|ml|lit(?:re|er)s?|l|each|pieces?)"
 _NO_ALLERGIES = r"\bno (?:known )?allergies\b(?=\s*(?:$|[;,.!?\n]))"
@@ -157,7 +157,7 @@ def understand_request(text: object, ingredients: list[Ingredient]) -> Understoo
             offset = clause_match.start() + segment_match.start()
             markers = list(re.finditer(
                 r"\b(?P<allergy>allergic to|allergy to|allergies include)|"
-                r"\b(?P<required>must include|must use|required)\b|"
+                r"\b(?P<required>must include|must use|required|using)\b|"
                 r"\b(?P<exclude>without|exclude|avoid|no)\b|"
                 r"\b(?P<pantry>i have|pantry contains|pantry:)|"
                 r"\b(?P<prefer>prefer|include|with|want|cook|but include)\b", segment))

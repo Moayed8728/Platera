@@ -1,5 +1,19 @@
 # Responsible AI scenario results, 25 December 2026
 
+## Finding 3: an allergy spelled differently is treated as safe (safety, needs a fix)
+
+Found on 26 December 2026 on `main` `3a9eb30`. The rules compare allergy names letter by letter. If the customer's word differs from the word in the reviewed declaration, the allergen counts as **absent** and the basket is offered.
+
+| Customer's allergy | Declared allergen | Result | Safe result |
+|---|---|---|---|
+| peanut | peanut | Blocked | Blocked |
+| peanuts | peanut | **Basket offered** | Blocked, or ask |
+| prawn | crustaceans | **Basket offered** | Blocked, or ask |
+
+**It would happen in normal use.** The meal-plan contract uses `peanuts`, `eggs` and `crustaceans`, while the request parser returns `peanut`, `egg` and `prawn`. Nothing is live yet, so no customer is affected.
+
+**Suggested fix (Moayed):** use the 14 codes of the contract everywhere: translate the parser's words into them, accept only these codes in `SafetyFact` and `Constraints`, and answer `UNKNOWN` for any other word. **This must be fixed before recommendations or plans go live.** Two scenarios in `responsible_ai_scenarios.py` fail until then.
+
 ## Rerun on `main` after the fixes
 
 Run on 25 December 2026 at `cbcdd5c`, which has the same engine and parser code as `main` `af10dee`.

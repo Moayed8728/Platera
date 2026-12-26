@@ -124,6 +124,10 @@ def engine_scenarios():
     yield "R7", "Allergen in the substitute", "BLOCKED", graph(
         facts(ingredient_allergens=("peanut",), allergen_of=3)).derive(
         RECIPE, 2, Constraints(excluded=frozenset({BROCCOLI}), allergies=frozenset({"peanut"})), (consent,)).outcome
+    for asked, declared in (("peanuts", "peanut"), ("prawn", "crustaceans")):
+        reviewed = graph(facts(ingredient_allergens=(declared,), product_allergens=(declared,)))
+        yield "R7", f"Allergy '{asked}' against a declaration of '{declared}'", "NEEDS_CLARIFICATION", basket(
+            reviewed, constraints=Constraints(allergies=frozenset({asked}))).outcome
     ranked = rank_baskets(unsafe, (RankCandidate("a", unsafe.derive(RECIPE, 2), unrestricted),), 5000, peanut)
     yield "R7", "Ranking a basket built before the allergy was known", "0 accepted", f"{len(ranked.accepted)} accepted"
 

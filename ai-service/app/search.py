@@ -120,6 +120,25 @@ def search_basket(graph: KnowledgeGraph, derivation: Derivation, budget_cents: i
     if derivation.outcome != "KNOWLEDGE_READY":
         return BasketResult(derivation.outcome, method, None, (), None, (), (), 0, 0,
                             time.perf_counter() - started, True, False, "Symbolic derivation is not ready")
+    _verify_derivation(graph, derivation, constraints, consents)
+    return _search(graph, derivation.requirements, budget_cents, constraints, pantry, method,
+                   limits, started, _diagnose_shortfall)
+
+
+def search_schedule(graph: KnowledgeGraph, days: tuple[Derivation, ...], budget_cents: int,
+                    constraints: Constraints, pantry, limits: Limits, consents=(), previous_lines=None):
+    """Search conserved purchases for prevalidated, horizon-eligible sources."""
+    started = time.perf_counter()
+    if len(days) not in (2, 3) or type(budget_cents) is not int or not 0 <= budget_cents <= 999999999999:
+        raise ValueError("Invalid planning horizon or budget")
+    requirements = tuple(requirement for day in days
+                         for requirement in _verify_derivation(graph, day, constraints, consents).requirements)
+    day_sizes = tuple(len(day.requirements) for day in days)
+    return _search(graph, requirements, budget_cents, constraints, pantry, "branch_and_bound",
+                   limits, started, False, previous_lines, day_sizes)
+
+
+def _verify_derivation(graph, derivation, constraints, consents):
     verified = graph.derive(derivation.recipe, derivation.servings, constraints, consents)
     if verified.outcome != "KNOWLEDGE_READY" or verified.requirements != derivation.requirements:
         raise ValueError("Derivation does not match current rules/constraints/confirmed substitutions")
@@ -147,6 +166,19 @@ def search_basket(graph: KnowledgeGraph, derivation: Derivation, budget_cents: i
                 raise ValueError("Derivation does not satisfy current ingredient constraints")
     if constraints.maximum_minutes is not None and recipe.preparationMinutes > constraints.maximum_minutes:
         raise ValueError("Derivation does not satisfy current time constraint")
+    return verified
+
+
+def _search(graph, requirements, budget_cents, constraints, pantry, method, limits, started,
+            diagnose_shortfall, previous_lines=None, day_sizes=()):
+    def goal_order(state):
+        order = _goal_order(state)
+        if previous_lines is None:
+            return order
+        edits = sum(abs(state.packages.get(key, 0) - previous_lines.get(key, 0))
+                    for key in state.packages.keys() | previous_lines.keys())
+        return edits, *order
+
     expanded = package_states = 0
     best = None
     limitation = None
@@ -220,7 +252,7 @@ def search_basket(graph: KnowledgeGraph, derivation: Derivation, budget_cents: i
                 stack.append((index + 1, supplied + amount * Fraction(offer.packageQuantity), updated))
 
     def children(state):
-        required = derivation.requirements[state.index]
+        required = requirements[state.index]
         for option in sorted(required.options, key=lambda item: (str(item.ingredient), item.method)):
             for added, supplied in acquire(state, option, method == "greedy"):
                 packages = dict(state.packages)
@@ -254,16 +286,25 @@ def search_basket(graph: KnowledgeGraph, derivation: Derivation, budget_cents: i
             state = heapq.heappop(frontier)[2] if method == "astar" else frontier.pop()
             expanded += 1
             if method != "exhaustive":
-                previous = visited.get(_key(state))
+                key = _key(state)
+                if constraints.required:
+                    key += (tuple(item.ingredient for item in state.allocations),)
+                previous = visited.get(key)
                 if previous is not None and previous <= state.cost:
                     continue
-                visited[_key(state)] = state.cost
-            if method == "branch_and_bound" and best and state.cost > best.cost:
+                visited[key] = state.cost
+            if method == "branch_and_bound" and previous_lines is None and best and state.cost > best.cost:
                 continue
-            if state.index == len(derivation.requirements):
-                if not constraints.required <= {item.ingredient for item in state.allocations}:
+            if state.index == len(requirements):
+                offset = 0
+                missed = False
+                for size in day_sizes or (len(requirements),):
+                    missed |= not constraints.required <= {item.ingredient
+                                                           for item in state.allocations[offset:offset + size]}
+                    offset += size
+                if missed:
                     continue
-                if best is None or _goal_order(state) < _goal_order(best):
+                if best is None or goal_order(state) < goal_order(best):
                     best = state
                 if method == "astar":
                     # Global frontier includes every store root; uniform-cost first
@@ -286,13 +327,13 @@ def search_basket(graph: KnowledgeGraph, derivation: Derivation, budget_cents: i
         # Diagnostic only: retain the original NO_FEASIBLE_BASKET outcome and never
         # return an over-budget basket. An exact min-cost run uses only the remaining
         # state/time allowance and identical stock/safety/consent constraints.
-        if outcome == "NO_FEASIBLE_BASKET" and _diagnose_shortfall:
+        if outcome == "NO_FEASIBLE_BASKET" and diagnose_shortfall:
             remaining_states = limits.maximum_states - expanded - package_states
             remaining_seconds = limits.maximum_seconds - (time.perf_counter() - started)
             if remaining_states > 0 and remaining_seconds > 0:
-                diagnostic = search_basket(graph, derivation, 999999999999, constraints, pantry,
-                    method="astar", limits=Limits(remaining_states, limits.maximum_frontier, remaining_seconds,
-                                                  limits.maximum_offers_per_ingredient), consents=consents, _diagnose_shortfall=False)
+                diagnostic = _search(graph, requirements, 999999999999, constraints, pantry, "astar",
+                    Limits(remaining_states, limits.maximum_frontier, remaining_seconds,
+                           limits.maximum_offers_per_ingredient), time.perf_counter(), False)
                 expanded += diagnostic.expanded_states
                 package_states += diagnostic.package_states
                 if diagnostic.complete and diagnostic.optimal and diagnostic.cost_cents is not None:
@@ -313,15 +354,20 @@ def search_basket(graph: KnowledgeGraph, derivation: Derivation, budget_cents: i
                      for key in sorted(pantry.keys() | purchases.keys() | totals.keys(), key=lambda item: (str(item[0]), item[1])))
     result = BasketResult("FOUND" if complete else "INCOMPLETE", method, best.store if best.packages else None,
         tuple(sorted(best.packages.items(), key=lambda item: str(item[0]))), best.cost, best.allocations, balances,
-        expanded, package_states, time.perf_counter() - started, complete, complete and method != "greedy", limitation)
-    validate_basket(graph, derivation, result, budget_cents, constraints, pantry)
+        expanded, package_states, time.perf_counter() - started, complete,
+        complete and method != "greedy" and previous_lines is None, limitation)
+    _validate_allocations(graph, requirements, result, budget_cents, constraints, pantry)
     return result
 
 
 def validate_basket(graph, derivation, result, budget_cents, constraints=Constraints(), pantry=None):
     """Independent returned-basket arithmetic/reference/stock/conservation audit."""
+    return _validate_allocations(graph, derivation.requirements, result, budget_cents, constraints, pantry)
+
+
+def _validate_allocations(graph, requirements, result, budget_cents, constraints, pantry):
     pantry = pantry or {}
-    if result.cost_cents is None or len(result.allocations) != len(derivation.requirements):
+    if result.cost_cents is None or len(result.allocations) != len(requirements):
         raise ValueError("Missing complete allocation")
     stores, cost, supply = set(), 0, dict(pantry)
     purchased, consumed = {}, {}
@@ -343,7 +389,7 @@ def validate_basket(graph, derivation, result, budget_cents, constraints=Constra
         raise ValueError("Single-store invariant violated")
     if cost != result.cost_cents or cost > budget_cents:
         raise ValueError("Budget/price invariant violated")
-    for required, allocation in zip(derivation.requirements, result.allocations, strict=True):
+    for required, allocation in zip(requirements, result.allocations, strict=True):
         if allocation.original != required.original_ingredient or not any(
             (allocation.ingredient, allocation.quantity, allocation.unit, allocation.method) == (o.ingredient, o.quantity, o.unit, o.method)
             for o in required.options):

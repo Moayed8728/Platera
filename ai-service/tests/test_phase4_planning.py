@@ -1,0 +1,208 @@
+from dataclasses import replace
+from datetime import timedelta
+from fractions import Fraction
+import json
+from pathlib import Path
+from uuid import UUID
+
+import pytest
+
+from app.adaptation import PreferenceState, learn
+from app.knowledge import Constraints, KnowledgeGraph, SubstitutionConsent
+from app.planning import PantryLot, PlanningInput, plan_meals, repair_plan, what_if
+from app.ranking import RankCandidate, rank_baskets
+from app.search import Limits, search_basket
+from app.snapshot import Snapshot
+
+
+FIXTURE = json.loads((Path(__file__).resolve().parents[2] /
+                      "docs/contracts/fixtures/phase4-recommendations.json").read_text(encoding="utf-8"))
+
+
+@pytest.fixture
+def scenario():
+    data = dict(FIXTURE["snapshot"])
+    for field in ("contractVersion", "snapshotId", "safetyFacts"):
+        del data[field]
+    graph = KnowledgeGraph(Snapshot.model_validate(data))
+    start = graph.snapshot.referenceTime + timedelta(hours=4)
+    request = PlanningInput((start, start + timedelta(days=1)), 2, 3000)
+    storage = {key: start + timedelta(days=4) for key in graph.offers}
+    return graph, request, storage
+
+
+def changed(graph, index, **update):
+    raw = graph.snapshot.model_dump(mode="json")
+    if update:
+        raw["listings"][index].update(update)
+    else:
+        raw["listings"].pop(index)
+    return KnowledgeGraph(Snapshot.model_validate(raw))
+
+
+def eligible(graph, storage):
+    return {key: until for key, until in storage.items() if key in graph.offers}
+
+
+@pytest.mark.parametrize("days, total, broccoli_count", [(2, 2700, 2), (3, 4050, 3)])
+def test_single_basket_conserves_lots_packages_and_leftovers(scenario, days, total, broccoli_count):
+    graph, request, storage = scenario
+    request = replace(request, times=tuple(request.times[0] + timedelta(days=n) for n in range(days)),
+                      budget_cents=total)
+    result = plan_meals(graph, request, (), storage)
+    assert result.outcome == "FEASIBLE" and result.minimum_cost_proven
+    plan = result.plan
+    assert len(plan.meals) == days and all(len(meal.requirements) == 2 for meal in plan.meals)
+    assert plan.basket.cost_cents == total
+    broccoli = graph.snapshot.listings[1]
+    assert dict(plan.basket.lines)[broccoli.id] == broccoli_count
+    for listing, count in plan.basket.lines:
+        consumed = sum(use.quantity for meal in plan.meals for use in meal.sources if use.source == listing)
+        unused = sum(use.quantity for use in plan.unused if use.source == listing)
+        assert consumed + unused == Fraction(graph.offers[listing].packageQuantity) * count
+
+
+def test_partial_pantry_used_once_and_unknown_expiry_excluded(scenario):
+    graph, request, storage = scenario
+    offer = graph.snapshot.listings[0]
+    expiration = request.times[-1] + timedelta(days=1)
+    lot = PantryLot(UUID(int=99), offer.ingredientId, "G", Fraction(250), expiration, expiration)
+    result = plan_meals(graph, request, (lot,), storage)
+    assert result.plan.basket.cost_cents == 1800
+    uses = [use.quantity for meal in result.plan.meals for use in meal.sources if use.source == lot.id]
+    assert sum(uses) == 250
+    unknown = plan_meals(graph, request, (replace(lot, expires_at=None),), storage)
+    assert unknown.plan.basket.cost_cents == 2700
+    assert not any(use.kind == "PANTRY" for meal in unknown.plan.meals for use in meal.sources)
+    comparison = what_if(graph, request, (lot,), storage, include_pantry=True)
+    assert comparison.original.plan.basket.cost_cents == 2700
+    assert comparison.proposed.plan.basket.cost_cents == 1800
+
+
+def test_plan_distinguishes_infeasible_unknown_and_search_cap(scenario):
+    graph, request, storage = scenario
+    assert plan_meals(graph, replace(request, budget_cents=1), (), storage).outcome == "INFEASIBLE"
+    assert plan_meals(graph, request, (), {}).outcome == "NEEDS_CLARIFICATION"
+    assert plan_meals(graph, request, (), storage, limits=Limits(maximum_states=1)).outcome == "INCOMPLETE"
+
+
+def test_combined_quantity_can_share_a_package_between_meals(scenario):
+    graph, request, storage = scenario
+    graph = changed(graph, 1, packageQuantity="450.000", availablePackages=1)
+    result = plan_meals(graph, request, (), storage)
+    offer = graph.snapshot.listings[1]
+    assert dict(result.plan.basket.lines)[offer.id] == 1
+    assert sum(any(use.source == offer.id for use in meal.sources) for meal in result.plan.meals) == 2
+
+
+def test_plan_search_combines_distinct_recipes_when_stock_cannot_support_repeats(scenario):
+    graph, request, storage = scenario
+    raw = graph.snapshot.model_dump(mode="json")
+    recipe = raw["recipes"][0]
+    chicken, broccoli = recipe["ingredients"]
+    raw["recipes"] = [dict(recipe, ingredients=[chicken]), dict(
+        recipe, id=str(UUID(int=42)), name="Synthetic alternate", ingredients=[broccoli])]
+    for offer in raw["listings"]:
+        offer["availablePackages"] = 1
+    graph = KnowledgeGraph(Snapshot.model_validate(raw))
+    result = plan_meals(graph, request, (), storage)
+    assert result.outcome == "FEASIBLE"
+    assert {meal.recipe for meal in result.plan.meals} == graph.recipes.keys()
+    assert result.plan.basket.cost_cents == 1350
+
+
+def test_repair_tracks_price_stock_expiry_and_budget_without_mutating_original(scenario):
+    graph, request, storage = scenario
+    original = plan_meals(graph, request, (), storage).plan
+    graph = changed(graph, 0, discountedPrice="10.00")
+    repair = repair_plan(graph, original, (), storage)
+    assert repair.problems == ("PRICE_CHANGED",)
+    assert repair.cost_delta_cents == 200 and not repair.package_changes
+    reduced = repair_plan(graph, original, (), storage, budget_cents=100)
+    assert reduced.proposed.plan is None and "BUDGET_EXCEEDED" in reduced.problems
+    depleted = changed(graph, 0, availablePackages=1)
+    unavailable = repair_plan(depleted, original, (), storage)
+    assert unavailable.proposed.plan is None and "OFFER_OR_STOCK_CHANGED" in unavailable.problems
+    expiring = changed(graph, 0, expiresAt=(request.times[0] + timedelta(hours=1)).isoformat())
+    stale = repair_plan(expiring, original, (), storage)
+    assert stale.proposed.plan is None and "EXPIRY_OR_STORAGE_CHANGED" in stale.problems
+    assert original.basket.cost_cents == 2700
+
+
+def test_repair_replaces_unavailable_listing_and_preserves_unchanged_line(scenario):
+    graph, request, storage = scenario
+    original = plan_meals(graph, request, (), storage).plan
+    raw = graph.snapshot.model_dump(mode="json")
+    unavailable = raw["listings"].pop(0)
+    replacement = UUID(int=44)
+    raw["listings"].append(dict(unavailable, id=str(replacement), discountedPrice="10.00"))
+    updated = KnowledgeGraph(Snapshot.model_validate(raw))
+    storage = eligible(updated, storage) | {replacement: storage[UUID(unavailable["id"])]}
+    repair = repair_plan(updated, original, (), storage)
+    assert repair.problems == ("OFFER_OR_STOCK_CHANGED",)
+    assert set(repair.package_changes) == {(UUID(unavailable["id"]), 2, 0), (replacement, 0, 2)}
+    assert repair.changed_days == () and repair.cost_delta_cents == 200
+
+
+def test_repair_changes_only_quantities_needed_after_pantry_loss(scenario):
+    graph, request, storage = scenario
+    offer = graph.snapshot.listings[0]
+    expiry = request.times[-1] + timedelta(days=1)
+    lot = PantryLot(UUID(int=99), offer.ingredientId, "G", Fraction(250), expiry, expiry)
+    original = plan_meals(graph, request, (lot,), storage).plan
+    repaired = repair_plan(graph, original, (), storage)
+    assert repaired.problems == ("PANTRY_ALLOCATION_CHANGED",)
+    assert repaired.package_changes == ((offer.id, 1, 2),)
+    assert repaired.changed_days == () and repaired.cost_delta_cents == 900
+
+
+def test_budget_and_servings_what_ifs_and_proven_small_minimum(scenario):
+    graph, request, storage = scenario
+    request = replace(request, budget_cents=2000)
+    alternative = what_if(graph, request, (), storage, minimum_budget=True)
+    assert alternative.original.outcome == "INFEASIBLE"
+    assert alternative.proposed.plan.request.budget_cents == 2700
+    assert alternative.extra_cost_cents == 700 and alternative.minimum_extra_proven
+    assert what_if(graph, request, (), storage, budget_cents=2800).proposed.plan.basket.cost_cents == 2700
+    assert what_if(graph, request, (), storage, servings=1).proposed.plan.basket.cost_cents == 1350
+    hard = replace(request, constraints=Constraints(allergies=frozenset({"peanut"})))
+    assert what_if(graph, hard, (), storage, minimum_budget=True).proposed.plan is None
+
+
+def test_what_if_only_uses_confirmed_curated_substitution(scenario):
+    graph, request, storage = scenario
+    rule = graph.snapshot.substitutions[0]
+    raw = graph.snapshot.model_dump(mode="json")
+    raw["listings"][1].update(ingredientId=str(rule.replacementId))
+    graph = KnowledgeGraph(Snapshot.model_validate(raw))
+    request = replace(request, constraints=Constraints(required=frozenset({rule.replacementId})))
+    consent = SubstitutionConsent(next(iter(graph.recipes)), rule.ingredientId, rule.replacementId,
+                                  rule.condition, True, True)
+    alternative = what_if(graph, request, (), storage, requested_substitution=consent)
+    assert alternative.original.plan is None
+    assert alternative.proposed.plan is not None
+    assert any(item.method == "SUBSTITUTION" for item in alternative.proposed.plan.meals[0].requirements)
+    with pytest.raises(ValueError, match="confirmation"):
+        what_if(graph, request, (), storage, requested_substitution=replace(consent, user_confirmed=False))
+
+
+def test_adaptation_is_bounded_and_used_only_after_feasibility(scenario):
+    graph, _, _ = scenario
+    recipe = next(iter(graph.recipes))
+    derivation = graph.derive(recipe, 2)
+    basket = search_basket(graph, derivation, 2000)
+    candidate = (RankCandidate("fixture", derivation, basket),)
+    ingredients = frozenset(row.ingredient for row in basket.allocations)
+    known = frozenset(graph.ingredients)
+    neutral = PreferenceState()
+    with pytest.raises(ValueError, match="consent"):
+        learn(neutral, "ACCEPT", ingredients, known, consent=False)
+    positive = neutral
+    for _ in range(10):
+        positive = learn(positive, "ACCEPT", ingredients, known, consent=True)
+    negative = learn(neutral, "REJECT", ingredients, known, consent=True)
+    assert positive.fit(ingredients) == 1 and neutral.fit(ingredients) == 0.5 and negative.fit(ingredients) == 0.4
+    scored = rank_baskets(graph, candidate, 2000, preferences=positive)
+    assert dict(scored.accepted[0].features)["preferences"] == 1
+    assert not rank_baskets(graph, candidate, 1, preferences=positive).accepted
+    assert not rank_baskets(graph, candidate, 2000, Constraints(excluded=ingredients), preferences=positive).accepted

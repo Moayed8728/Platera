@@ -4,6 +4,7 @@ import math
 from dataclasses import dataclass
 from fractions import Fraction
 
+from app.adaptation import PreferenceState
 from app.knowledge import Constraints, Derivation, KnowledgeGraph
 from app.search import BasketResult, validate_basket
 
@@ -92,7 +93,8 @@ class Ranking:
 
 
 def rank_baskets(graph: KnowledgeGraph, candidates: tuple[RankCandidate, ...], budget_cents: int,
-                 constraints: Constraints = Constraints(), pantry=None, preferred=frozenset()) -> Ranking:
+                 constraints: Constraints = Constraints(), pantry=None, preferred=frozenset(),
+                 preferences: PreferenceState | None = None) -> Ranking:
     if type(budget_cents) is not int or budget_cents < 0 or len(candidates) > 100:
         raise ValueError("Invalid ranking budget or candidate count")
     if len({item.identifier for item in candidates}) != len(candidates) or any(not item.identifier or len(item.identifier) > 100 for item in candidates):
@@ -119,10 +121,14 @@ def rank_baskets(graph: KnowledgeGraph, candidates: tuple[RankCandidate, ...], b
         balances = [item for item in candidate.basket.balances if (item.ingredient, item.unit) in used_keys]
         coverage = sum(float(min(Fraction(1), item.pantry / item.consumed)) for item in balances) / len(balances)
         utilization = sum(float(item.consumed / (item.pantry + item.purchased)) for item in balances) / len(balances)
+        preference_fit = len(preferred & selected) / len(preferred) if preferred else 0.5
+        if preferences and preferences.weights:
+            learned_fit = preferences.fit(frozenset(selected))
+            preference_fit = (3 * preference_fit + learned_fit) / 4 if preferred else learned_fit
         features = {
             "affordability": 1 - cost / budget_cents if budget_cents else 1.0,
             "time_fit": max(0.0, 1 - recipe.preparationMinutes / (constraints.maximum_minutes or 60)),
-            "preferences": len(preferred & selected) / len(preferred) if preferred else 0.5,
+            "preferences": preference_fit,
             "coverage": coverage,
             "convenience": 1 / (1 + sum(amount for _, amount in candidate.basket.lines)),
             "surplus_use": utilization,

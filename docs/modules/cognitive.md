@@ -61,3 +61,7 @@ authoritative supplemental safety metadata remain gated. Neither neural scores n
 can authorize dietary/allergen compatibility. No Phase 4 workflow is activated.
 
 V3-01–12 are planned in [AI architecture](../AI_ARCHITECTURE_V3.md). Moayed implements the Python engine and Java cognitive boundary, including proposed Java-owned pantry/plans/history/feedback. No Flutter route/theme fork or direct Python database access. Phase 3 begins with dataset/feature baselines, neural training, rules/search/fuzzy components; later integration follows the roadmap.
+
+## Phase 4 provider development
+
+The [Phase 4 contract baseline](../contracts/PHASE4.md) records the approved interfaces and activation dependencies. Private recommendations compose deterministic text extraction, canonical knowledge, constrained package search and Mamdani ranking. Java can assemble a snapshot with current pickup eligibility and independently verify exact purchase-only candidates against trusted constraints. The [Phase 4 handover](../handovers/PHASE4-COGNITIVE-INTEGRATION.md) covers multi-day planning, repair, counterfactuals, the adaptive policy and the withheld camera gate.

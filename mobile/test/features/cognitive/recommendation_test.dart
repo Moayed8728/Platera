@@ -220,12 +220,131 @@ void main() {
       java(200, {'outcome': 'RECOMMENDED'}).$1.recommend(request),
       failsWith(CognitiveFailure.invalidResponse),
     );
-    // The recipe route isn't open yet, which must not break a result.
-    expect(await java(403, {'code': 'FORBIDDEN'}).$1.recipe('r'), isNull);
-    await expectLater(
-      java(200, null).$1.ingredients(),
-      failsWith(CognitiveFailure.notProvided),
+    // A recipe Java doesn't know must not break a result.
+    expect(
+      await java(404, {'code': 'RECIPE_NOT_FOUND'}).$1.recipe('r'),
+      isNull,
     );
+    await expectLater(
+      java(200, {'items': <Object>[]}).$1.ingredients(),
+      failsWith(CognitiveFailure.invalidResponse),
+    );
+  });
+
+  test('ingredients, swaps and new pantry items use the live routes', () async {
+    final (names, listed) = java(200, [
+      {'id': 'i', 'name': 'broccoli'},
+    ]);
+    expect((await names.ingredients()).single.name, 'broccoli');
+    expect(listed.request.path, '/api/v1/pantry/ingredients');
+
+    final (swaps, asked) = java(200, {
+      'items': [
+        {
+          'ingredientId': 'i',
+          'replacementId': 'j',
+          'rationale': 'why',
+          'condition': 'when',
+          'unit': 'G',
+          'ratio': '1',
+        },
+      ],
+    });
+    expect((await swaps.substitutions('i')).single.condition, 'when');
+    expect(asked.request.path, '/api/v1/ingredients/i/substitutions');
+
+    final until = DateTime.utc(2030, 1, 2);
+    final (pantry, created) = java(201, {'id': 'c'});
+    expect(await pantry.pantryCapability(), 'c');
+    await pantry.addPantry(
+      PantryInput(
+        ingredientId: 'i',
+        quantity: '5',
+        unit: 'G',
+        expiresAt: until,
+        storageUntil: until,
+      ),
+      'c',
+      'key',
+    );
+    expect(created.request.headers['Idempotency-Key'], 'key');
+    expect(created.request.data, {
+      'createCapabilityId': 'c',
+      'ingredientId': 'i',
+      'quantity': '5',
+      'unit': 'G',
+      'expiresAt': '2030-01-02T00:00:00.000Z',
+      'storageUntil': '2030-01-02T00:00:00.000Z',
+      'source': 'MANUAL',
+      'confirmed': true,
+    });
+  });
+
+  test('only confirmed, dated and stored lots count for meals', () {
+    final now = DateTime.utc(2030, 1, 1);
+    PantryEntry lot({
+      String quantity = '1.25',
+      String unit = 'G',
+      int? dated = 5,
+      int? stored = 5,
+      int confirmed = 0,
+    }) => PantryEntry(
+      id: 'e',
+      version: 1,
+      ingredientId: 'i',
+      quantity: quantity,
+      unit: unit,
+      expiresAt: dated == null ? null : now.add(Duration(days: dated)),
+      storageUntil: stored == null ? null : now.add(Duration(days: stored)),
+      confirmedAt: now.subtract(Duration(days: confirmed)),
+    );
+    final amounts = pantryAmounts([
+      lot(),
+      lot(quantity: '0.005'),
+      lot(quantity: '200', unit: 'ML'),
+      lot(dated: null, stored: null),
+      lot(stored: null),
+      lot(dated: -1, stored: -1),
+      lot(confirmed: 90),
+    ], now);
+    expect(
+      [for (final item in amounts) '${item.quantity} ${item.unit}'],
+      ['1.255 G', '200 ML'],
+    );
+  });
+
+  test('a saved plan is listed and one change is sent at a time', () async {
+    final shared = fixture('planning-adaptation');
+    final saved = {
+      'snapshotId': 's',
+      'outcome': 'CURRENT',
+      'plan': {'planId': 'p', 'version': 1},
+      'drafts': [shared['draft']],
+      'reasons': <String>[],
+    };
+    final (plans, listed) = java(200, [saved]);
+    expect((await plans.plans()).single.plan, (id: 'p', version: 1));
+    expect(listed.request.queryParameters, {'page': 0, 'size': 20});
+
+    final (repository, adapter) = java(200, saved);
+    for (final (change, body) in [
+      (const PlanChange.budget('30.00'), {'budget': '30.00'}),
+      (const PlanChange.servings(3), {'servings': 3}),
+      (const PlanChange.pantry(include: true), {'includePantry': true}),
+      (
+        PlanChange.recipe(2, 'r'),
+        {
+          'recipe': {'day': 2, 'recipeId': 'r'},
+        },
+      ),
+    ]) {
+      await repository.planAlternatives((id: 'p', version: 1), 's', change);
+      expect(adapter.request.data, {
+        'expectedVersion': 1,
+        'snapshotId': 's',
+        'change': body,
+      });
+    }
   });
 
   test('photos are checked by content and sent as raw bytes', () async {

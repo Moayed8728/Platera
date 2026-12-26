@@ -1,108 +1,105 @@
-# MKT-004 customer cognitive experience and basket import
+# MKT-004 customer cognitive experience
 
 Date: 27 December 2026
 Owner: Omar Qaid
-Implementation: `feature/marketplace-phase4-ai-integration`, commit `44a3361`, merged in PR #105 with no review recorded on it
-Verification: `feature/marketplace-MKT-004-verification`, rebased on main `bdcd6e6`
-Refs #37 (MKT-004) and #41 (INT-001). Related: #33, #29, #30, #31, #25.
+Branch: `feature/marketplace-MKT-004-verification`, synchronized with main `a89a8e4` (PR #113)
+Earlier parts: PR #105 (screens and cart confirmation) and PR #108 (Chrome checks). No review is recorded on #105.
+Refs #37 (MKT-004) and #41 (INT-001). Related: #29, #30, #31, #33, #25.
 
-## Cart confirmation contract
+All customer AI screens now use the Java APIs from the [live Cognitive handover](PHASE4-LIVE-COGNITIVE.md). The app keeps no pantry, plan or preference of its own and does no planning or matching.
 
-`PUT /api/v1/cart` now accepts the approved [quote confirmation](../contracts/CART_QUOTE_PROPOSAL.md): quote ID, expected cart revision and `confirmed: true`. `MarketplaceCheckoutService.confirmQuote` reads the owner's quote through `RecommendationQuotes.find`, then rechecks the revision, store, product, ingredient, package, unit price, stock, expiry and pickup in one transaction before replacing the cart. Any other field in a confirmation is refused. The `{items}` body behaves as before. No migration, security or Merchant change.
-
-Moayed reported the owners' approval on 27 December 2026. Independent review still applies: Garrah for the stock and pickup checks, Elnamla for quote ownership, Moayed for the OpenAPI change.
+This answers the customer app findings in the [acceptance record](PHASE4-ACCEPTANCE.md): problem 1 (the app could not add pantry food, which also broke the camera's manual alternative), the screen text in problem 5, and problem 7 (photos on Android) in code and tests only. It also adds the pantry notice that the [final follow-up](PHASE4-FINAL-ACCEPTANCE.md) waits for.
 
 ## What works with live Java
 
-- **Assistant (Meals tab):** text request, suggested prompts, budget, people, diet and allergy controls. Outcomes for matches, no match, clarification, changed stock and outage. Matches are hidden as soon as the request is edited, so an allergy added later never sits beside unchecked matches.
-- **Results:** products, store, total, budget left, Java's own explanation and match evidence. The recipe name and ingredients appear once the recipe route is open; until then the products name the match.
-- **What-if on one meal:** a new budget or number of people. Offered only when the request had nothing else in it, so allergies and diets can't be dropped.
-- **Basket to cart:** current prices and stock are shown first. An existing cart is replaced only after a separate confirmation. A changed price, sold-out product or expired quote leaves the cart alone and offers a fresh match. A lost answer is settled by reading the saved cart.
-
-## Built against the draft contracts, waiting for a Java provider
-
-These screens are complete and tested with the synthetic double. With live Java they say the feature isn't switched on yet.
-
-| Screen | Needs |
+| Area | Behaviour |
 |---|---|
-| Pantry: add, search, edit, use, remove, version conflicts | Pantry HTTP API (its storage was merged in #104), and an ingredient list customers can read (no contract exists) |
-| Camera: capture, gallery, preview, confirm, manual entry | Accepted recognition gate. Java answers `RECOGNITION_UNAVAILABLE` today and the screen explains it |
-| Two or three day planner, saved plan, repair comparison, plan what-if | Meal plan HTTP API, and a cart quote on saved plans. Until then a plan's basket can be reviewed but not moved to the cart |
-| Feedback, consent, withdrawal, reset | Feedback and preference APIs |
+| Pantry | Add, search, edit, use, remove. Ingredients come from `GET /pantry/ingredients`. A form asks for one create capability and keeps it, so a repeated save after a lost answer can't add an item twice |
+| Storage date | Sent only after the customer ticks that the item was stored as the label says. It is never taken from the use-by date alone |
+| Inactive pantry notice | The pantry explains the 90-day rule. An item warns 14 days before, and "Still have it" confirms it again |
+| Assistant | Budget, people, and ingredients to use or leave out, picked by their exact names. Only pantry lots with a confirmed date and storage are sent, added up per ingredient and unit |
+| Unsupported requests | Several days lead to the planner. Seafood, allergies and unclear ingredients get an explanation, never a match |
+| Allergen note | A match, a plan and a basket ready for the cart say that allergens weren't checked |
+| Results | Recipe name, time, ingredients, what comes from the pantry, reviewed swaps |
+| What-if, one meal | Budget, people or pantry. Offered only when the request held no other requirement |
+| Plans | Two or three days, one shared basket, saved list, reopen, delete. An unconfirmed plan is listed as a draft |
+| Check and repair | Opening a plan checks it. A change is shown before and after, and applied only when accepted |
+| What-if, plan | One change at a time: budget, people, pantry, or another meal |
+| Plan to cart | "Confirm and review basket" rechecks the plan, confirms it and uses its quote in the same revision-checked cart confirmation as a recommendation |
+| Feedback and consent | Accept, reject, correct, once each. Turning personalization on, off and reset. A match from before the choice can't be rated, so the app offers a fresh one |
+| Camera | Recognition stays off. Java answers `RECOGNITION_UNAVAILABLE` and the app leads to manual entry |
 
-Preview them with a debug build and `--dart-define=PLATERA_COGNITIVE_FIXTURES=true`. A banner marks the data as synthetic, and release builds refuse the flag.
+## Photo privacy fixes
 
-## Contract gaps for Moayed
+These answer problems 9 and 10 of the [responsible AI review](PHASE4-RESPONSIBLE-AI.md).
 
-1. The live request grammar accepts only a budget and people. "What can I cook using rice and eggs?", "Recommend affordable meals without seafood." and "Plan meals for three days." all return `REQUEST_REQUIRES_CLARIFICATION`. The app explains this and doesn't interpret text itself.
-2. `GET /recipes/{id}` is in the contract but security returns 403.
-3. Recommendations carry no feedback reference (the quote's transient plan ID isn't an accepted feedback receipt), so feedback can't refer to one. Its buttons stay disabled with live Java.
-4. Nothing lists a customer's saved plans. The app keeps the reference only until it closes, so a saved plan can't be reopened after a restart.
-5. Plan alternatives accept a budget, people and preferences. Choosing another recipe, a substitution or pantry items has no contract, so the app doesn't offer them. The free-text preferences field is unused because of the open privacy point.
+- Every copy the Android photo plugin makes in the app cache is deleted after reading, including ones left by an interrupted earlier try.
+- Place, time, phone model, captions, thumbnails and anything after the picture are removed from JPEG and PNG before sending. Only the direction to turn a JPEG is kept. A damaged file is refused.
 
-6. Quotes can run out ([review](PHASE4-RESPONSIBLE-AI.md), problem 2). A customer holds at most 32 for up to 10 minutes. After that, a match arrives without a quote: the app still shows the basket but says it can't move it to the cart.
+Both are covered by tests on files. **They still need a run on a real Android device or emulator** before the camera path is approved.
 
-## Other changes to review
+## The problems reported earlier
 
-- New dependency `image_picker` 1.2.4 and two iOS permission texts. Moayed coordinates dependencies.
-- The unrouted `recommendation_view.dart` and its test are replaced by the new screens.
-- The former Meals tab content (ready meals) moved to `/customer/meals/ready`, with a shortcut on the new tab.
-- Titles in the shared `EmptyState` and error widgets are now centred, because long ones wrapped to the left.
-
-## Verification against the full brief
-
-The first session saw a brief that ended partway through section 12. The complete brief was checked on 27 December 2026. Omar Qaid chose Google Chrome instead of the Android emulator for runtime evidence, so **section 14's Android evidence is not provided**.
-
-The verification branch adds tests for a revoked session, for an order placed from a match, and for the suggested prompts. It also makes two small fixes: the preview data now answers the app's own suggested prompts, and the selected day in a plan no longer has a check mark over its icon.
-
-| Section 13 item | Live Java in Chrome 159 | Automated tests |
+| Problem | Result with live services | Owner of what remains |
 |---|---|---|
-| Assistant navigation, valid request, clarification | Yes | Yes |
-| Recommendation results | Yes, without recipe names | Yes |
-| What-if confirmation | Yes, for one meal | Yes |
-| Basket import, existing cart kept until confirmed | Yes | Yes, Java and Flutter |
-| Changed stock and price | Price through the live API | Yes, Java and Flutter |
-| Checkout, order history, cancellation | Yes | Yes, Java and Flutter |
-| Confirmed order unaffected by later changes | Yes, listing price changed after ordering | Yes, Java and Flutter |
-| Revoked session returns to sign-in | Yes | Yes |
-| Photo upload with recognition off, manual entry form | Yes, Java answered 503 | Yes |
-| Camera capture, permission denied, unknown result | No | Yes, with a fake photo source |
-| Pantry actions, multi-day totals, plan repair and rejection, feedback, consent, reset | Not provided by Java; the app says so | Yes, synthetic data |
-| Pantry persistence after a restart or new sign-in | **Not possible yet** | **No** |
+| A dearer meal listed first | Fixed: RM2.00 came before RM12.50 | — |
+| Quotes running out | Fixed: 30 requests in a minute all had a quote and the newest reached the cart. The 31st gets 429, and the app says to wait | — |
+| Recipe details | Shown | — |
+| "RM20 for two using broccoli" | Works | — |
+| "What can I cook using rice and eggs?" | Clarification: needs a budget and people. Rice and eggs aren't in the ingredient list | Moayed: broader requests |
+| "Recommend affordable meals without seafood." | Clarification: no checked evidence | Moayed and Garrah: allergen evidence |
+| "Plan meals for three days." | Leads to the planner | — |
+| "Use ingredients already in my pantry." | Java answers `CONFIRM_PANTRY_QUANTITIES`. The app asks for a budget and people and points to "Use my pantry" | — |
 
-Merchant collection was also checked through the live API: a recommendation order went from placed to ready to collected, the customer saw each status, and it could no longer be cancelled.
+## Gaps to decide
 
-Security: the app holds no service token or evaluation data, and Java refuses a customer ID sent with a confirmation. The camera screen says a photo is sent only on Identify and isn't kept. Elnamla still needs to confirm that wording and the consent text.
+1. **Browser access (Omar Elnamla).** `SecurityConfiguration` puts `POST /api/v1/pantry/create-capabilities` under the `/api/v1/pantry/*` rule, which allows only GET, PATCH and DELETE. A browser preflight from `localhost:7357` gets 403, so adding a pantry item fails in the web preview. Expected: allow POST on that path. Android and iOS are not affected. Not changed here because security changes need the owner's review.
+2. **Storage evidence (Garrah and Moayed).** `cognitive_listing_storage_evidence` has no provider. Without a row for each product, any plan that needs a purchase returns `NEEDS_CLARIFICATION` with `UNVERIFIED_FACT`. The [Merchant evidence](PHASE4-MERCHANT-ACCEPTANCE.md) confirms there is no approved way to enter it yet. The checks below inserted synthetic rows.
+3. **Applying a substitution (Moayed).** `GET /ingredients/{id}/substitutions` works and the app shows the swap with its condition. Nothing accepts a confirmed one, and the proposed V15 migration only reserves the storage: recommendations always refuse `confirmedInputs.substitutions` and plan alternatives have no such change. Needed: for example `change: {substitution: {day, ingredientId, replacementId, condition, confirmed: true}}` on `POST /meal-plans/{id}/alternatives`, returning the usual `CHANGED` proposal.
+4. **Choosing another meal (Moayed).** `alternatives` accepts a recipe ID, but no endpoint lists recipes. The app offers only recipes already seen in a match or in the plan. Needed: for example `GET /api/v1/recipes?page&size` returning `{items: [{id, name}]}`.
+5. **Price change reason (Moayed).** A repair after a price change reports `BUDGET` even when the plan still fits. The app then says "A price changed". A separate `PRICE` reason would be clearer. `evidence.subjectId` is the old draft, so the app can't name the product.
+6. **Allergies and diets.** No plan or match can be made with one until reviewed evidence exists. The app says so and gives no result.
+7. **Pantry deletion after 90 days (Moayed).** The customer notice now exists, which the timed deletion was waiting for. Omar Elnamla should confirm its text.
 
-Evidence, all captured from the running app in Chrome at phone width:
+## Verification
 
-- [Live request to cancelled order](../evidence/mkt004-chrome-live-order.jpg)
-- [Live screens waiting for a service, and the photo fallback](../evidence/mkt004-chrome-live-unavailable.jpg)
-- [Pantry, planner, repair, results and feedback with synthetic data](../evidence/mkt004-chrome-preview.jpg). The app shows its synthetic-data banner.
+Live runs used an isolated Compose stack with synthetic data, storage evidence and pickup times. Because of gap 1, the browser reached the app and Java through one local address, so no cross-origin rule applied. No security setting was changed.
 
-## Checks
-
-On the verification branch. Java and both live API scripts were repeated after the rebase; the Chrome captures were taken just before it, and it changed nothing in `mobile` or `ai-service`.
-
-| Command | Result |
+| Check | Result |
 |---|---|
-| Java suite in two parallel halves, PostgreSQL 17.10 and live private FastAPI | 311 passed, 0 skipped |
-| `flutter test --concurrency=3` | 142 passed |
-| `flutter analyze`, `dart format --set-exit-if-changed`, `flutter pub get --enforce-lockfile` | Passed |
-| Live API script, recommendation to cancelled order | 17 of 17 passed. Covers unconfirmed, priced and mixed requests, wrong role, signed out, another customer's quote, stale cart, price change after review, five parallel confirmations (one succeeded) and repeated checkout (one order) |
-| Live API script, merchant collection | 9 of 9 passed |
+| `flutter test` | 167 passed |
+| `flutter analyze`, `dart format` | Clean |
+| Java suite in two halves, PostgreSQL 17.10 and live private FastAPI | 333 passed, 0 skipped |
+| `pytest` in `ai-service`; `pytest scripts/tests` | 312 passed; 86 passed, 8 skipped (optional image libraries) |
+| Live API script: ranking, limits, quotes, pantry replay and isolation, plans, four what-ifs, repair, feedback, consent, reset | 27 of 27 passed |
+| Chrome 159: pantry, new sign-in, assistant, details, consent, feedback | Worked |
+| Chrome: planner, save, what-if, plan basket to cart | Worked |
+| Chrome: allergy refusal, saved list, price change, reject and accept repair, delete | Worked |
+| Chrome: Java restarted, then signed in again | Pantry item and plan still there |
+| Chrome: recommendation, confirmed basket, pickup, order, then ready and collected through the Merchant API | Customer saw "Collected" |
+| Chrome: a second order cancelled | Customer saw "Cancelled" |
 
-On the merged implementation, not repeated because nothing they cover changed: `uv run --locked pytest -q` in `ai-service` (309 passed), and the isolated Compose checks `smoke_stack.py --exercise-failure`, `validate_browse_contract.py` and `test_maven_bootstrap.py` (passed).
+This branch changes no Java, Python, contract, migration or dependency. The suites were run because main changed. The ranking check used a second listing and a second recipe, both synthetic and local.
 
-Every new screen is also tested at 320 px with 2x text, 360 px, and 800 px with 1.3x text.
+Products show a placeholder instead of a photo because the development catalog has no product category.
 
-**Not checked:** an Android or iOS build or device, including the real camera and permission prompts.
+Every screen is also tested at 320 px with 2x text, 360 px, and 800 px with 1.3x text.
 
-**Existing issue, not changed:** in the web build, editing the address by hand after opening the cart changes the URL but not the screen. In-app navigation is unaffected.
+Evidence from the running app at phone width:
 
-## Coverage
+- [Pantry, request, match, consent and feedback](../evidence/mkt004-chrome-live-pantry-feedback.jpg)
+- [Planner, plan, what-if, repair, saved list and allergy refusal](../evidence/mkt004-chrome-live-plans.jpg)
+- [Plan basket, cart, pickup, collected and cancelled orders](../evidence/mkt004-chrome-live-orders.jpg)
 
-- **#37 MKT-004: partial.** The assistant, results and basket flow are live. The remaining screens need the Java providers above, then a live end-to-end check.
-- **#41 INT-001: partial.** Recommendation, confirmed quote, cart and order work live. Merchant collection of such an order was checked through the live API. Independent review remains.
+**Not checked:** the Android emulator. Camera and permission prompts are tested only with a fake photo source.
+
+**Existing issue, not changed:** in the web build, editing the address by hand after opening the cart changes the URL but not the screen.
+
+## Coverage and review
+
+- **#37 MKT-004: partial.** Remaining: Android evidence, the substitution workflow (gap 3), and review.
+- **#41 INT-001: partial.** The journey works. The joint run witnessed by Moayed, Omar Qaid and Garrah remains.
+
+Reviews needed: Garrah for the stock and pickup checks in `confirmQuote` (#105), Omar Elnamla for quote ownership, the camera and consent text, the pantry notice and gap 1, Moayed for the #105 cart contract and `image_picker` 1.2.4.
 
 The project lead owns the PR, reviews, merge and issue status. AI assistance was used for code, tests and documentation; Omar Qaid remains responsible for review and the assessed disclosure.

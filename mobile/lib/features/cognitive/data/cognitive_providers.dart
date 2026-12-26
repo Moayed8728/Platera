@@ -69,6 +69,12 @@ final recipeProvider = FutureProvider.autoDispose
       retry: _noRetry,
     );
 
+final substitutionsProvider = FutureProvider.autoDispose
+    .family<List<Substitution>, String>(
+      (ref, id) => ref.watch(cognitiveRepositoryProvider).substitutions(id),
+      retry: _noRetry,
+    );
+
 final ingredientsProvider = FutureProvider<List<IngredientRef>>((ref) {
   _customer(ref);
   return ref.watch(cognitiveRepositoryProvider).ingredients();
@@ -120,10 +126,25 @@ class RecognitionWithheld extends Notifier<bool> {
   void set(bool value) => state = value;
 }
 
-/// The plan being reviewed. [saved] is the draft the customer confirmed.
+/// Every plan Java keeps for this customer, newest first.
+final savedPlansProvider = FutureProvider.autoDispose<List<PlanResult>>((
+  ref,
+) async {
+  _customer(ref);
+  const size = 20;
+  final repository = ref.watch(cognitiveRepositoryProvider);
+  final plans = <PlanResult>[];
+  for (var page = 0; ; page++) {
+    final next = await repository.plans(page: page, size: size);
+    plans.addAll(next);
+    if (next.length < size) return plans;
+  }
+}, retry: _noRetry);
+
+/// The plan being reviewed: Java's latest answer about it, and the draft the
+/// customer confirmed. A plan nobody confirmed yet has version 0.
 class PlanState {
-  const PlanState({required this.request, required this.result, this.saved});
-  final PlanRequest request;
+  const PlanState(this.result, {this.saved});
   final PlanResult result;
   final PlanDraft? saved;
 }
@@ -144,75 +165,71 @@ class PlanController extends Notifier<PlanState?> {
   Future<void> create(PlanRequest request, PlanSnapshot snapshot) async {
     final customer = ref.read(sessionProvider).profile?.id;
     final result = await _repository.createPlan(request, snapshot);
-    if (_same(customer)) state = PlanState(request: request, result: result);
+    if (!_same(customer)) return;
+    ref.invalidate(savedPlansProvider);
+    state = PlanState(result);
   }
 
-  /// Saves one draft the customer chose. Carts and orders are not touched.
-  Future<void> confirm(PlanDraft draft, PlanResult from, String key) async {
-    final current = state!;
+  /// Shows a plan from the saved list. It still has to be checked.
+  void open(PlanResult plan) => state = _current(plan);
+
+  static PlanState _current(PlanResult plan) =>
+      PlanState(plan, saved: plan.plan!.version > 0 ? plan.drafts.first : null);
+
+  /// Saves one draft the customer chose and returns Java's cart quote for its
+  /// basket. Carts and orders are not touched.
+  Future<CartQuote?> confirm(
+    PlanDraft draft,
+    PlanResult from,
+    String key,
+  ) async {
     final customer = ref.read(sessionProvider).profile?.id;
     final result = await _repository.confirmPlan(
-      from.plan ?? current.result.plan!,
+      from.plan!,
       from.snapshotId,
       draft.id,
       key,
     );
-    if (!_same(customer)) return;
-    state = PlanState(
-      request: PlanRequest(
-        days: current.request.days,
-        servings: draft.servings,
-        budget: draft.budget,
-        allergies: current.request.allergies,
-        diets: current.request.diets,
-        pantry: current.request.pantry,
-      ),
-      result: PlanResult(
-        snapshotId: result.snapshotId,
-        outcome: result.outcome,
-        drafts: result.drafts,
-        reasons: result.reasons,
-        plan: result.plan ?? from.plan ?? current.result.plan,
-      ),
-      saved:
-          result.drafts.where((next) => next.id == draft.id).firstOrNull ??
-          draft,
-    );
+    if (!_same(customer)) return null;
+    ref.invalidate(savedPlansProvider);
+    state = PlanState(result, saved: result.drafts.first);
+    return result.quote;
   }
 
-  /// Compares the saved plan with today's stock, prices and pickup times.
-  /// Returns a proposal when something changed; the saved plan stays as is.
+  /// Compares the plan with today's stock, prices and pickup times. Returns
+  /// a proposal when something changed; the saved plan stays as is.
   Future<PlanResult> check() async {
+    final customer = ref.read(sessionProvider).profile?.id;
     final plan = state!.result.plan!;
     final snapshot = await _repository.planSnapshot();
     final checked = await _repository.revalidatePlan(plan, snapshot.id);
-    if (checked.outcome == PlanOutcome.current) return checked;
-    return _repository.repairPlan(checked.plan ?? plan, snapshot.id);
+    // The same plan with a fresh draft, which is the one to confirm now.
+    if (checked.outcome == PlanOutcome.current && _same(customer)) {
+      state = _current(checked);
+    }
+    return checked;
   }
 
-  Future<PlanResult> whatIf({String? budget, int? servings}) async {
+  Future<PlanResult> whatIf(PlanChange change) async {
     final plan = state!.result.plan!;
     final snapshot = await _repository.planSnapshot();
-    return _repository.planAlternatives(
-      plan,
-      snapshot.id,
-      budget: budget,
-      servings: servings,
-    );
+    return _repository.planAlternatives(plan, snapshot.id, change);
   }
 
   Future<void> delete() async {
     if (state?.result.plan case final plan?) await _repository.deletePlan(plan);
-    if (ref.mounted) state = null;
+    if (!ref.mounted) return;
+    ref.invalidate(savedPlansProvider);
+    state = null;
   }
 
   bool _same(String? customer) =>
       ref.mounted && ref.read(sessionProvider).profile?.id == customer;
 }
 
-/// The basket opened for review, from a recommendation or a plan.
-/// A basket to review. Without a [quote] it can be read but not confirmed.
-/// [source] is the request to repeat for a fresh quote.
+/// A basket to review, from a recommendation or a plan. Without a [quote] it
+/// can be read but not confirmed. [source] is the request to repeat for a
+/// fresh quote; a plan has none and is checked again instead.
 typedef BasketRequest = ({
   BasketCandidate basket,
   CartQuote? quote,
@@ -311,6 +328,23 @@ String cognitiveMessage(Object error) => switch (error) {
         'try again.',
   CognitiveFailure(code: 'PANTRY_ENTRY_NOT_FOUND') =>
     'This item is no longer in your pantry.',
+  CognitiveFailure(code: 'PANTRY_SNAPSHOT_TOO_LARGE') =>
+    'Your pantry has more than 100 items PLATERA could use. Remove some or '
+        'plan without it.',
+  CognitiveFailure(code: 'PLAN_VERSION_CHANGED' || 'REPLAY_CONFLICT') =>
+    'This plan was changed somewhere else. Open it again from your saved '
+        'plans.',
+  CognitiveFailure(code: 'MEAL_PLAN_NOT_FOUND') =>
+    'This plan was deleted or is older than 30 days.',
+  CognitiveFailure(code: 'MEAL_PLAN_DRAFT_NOT_FOUND') =>
+    'This version of the plan has expired. Check the plan again.',
+  CognitiveFailure(
+    code: 'RECOMMENDATION_NOT_FOUND' || 'RECOMMENDATION_VERSION_CHANGED',
+  ) =>
+    'This match has expired. Ask again to rate a fresh one.',
+  CognitiveFailure(code: 'RECOMMENDATION_RATE_LIMIT') =>
+    'That\'s a lot of requests in a short time. Wait a minute, then try '
+        'again.',
   CognitiveFailure(code: 'PANTRY_INSUFFICIENT_QUANTITY') =>
     'That is more than your pantry has.',
   CognitiveFailure(code: 'PREFERENCES_VERSION_CHANGED') =>
@@ -322,7 +356,7 @@ String cognitiveMessage(Object error) => switch (error) {
   CognitiveFailure(code: 'RECOGNITION_UNAVAILABLE') =>
     'Photo recognition is switched off. Enter the ingredient yourself.',
   CognitiveFailure(code: 'TOO_MANY_ATTEMPTS' || 'HTTP_429') =>
-    'Too many photos for now. Wait a minute or enter it yourself.',
+    'Too many tries for now. Wait a minute, then try again.',
   CognitiveFailure(code: 'UNAUTHENTICATED' || 'HTTP_401') =>
     'Sign in again to continue.',
   CognitiveFailure(code: 'FORBIDDEN') => 'Only customer accounts can use this.',
@@ -335,15 +369,24 @@ String cognitiveMessage(Object error) => switch (error) {
 /// Explains why Java asked for more detail or stopped early.
 String clarificationMessage(String code) => switch (code) {
   'REQUEST_REQUIRES_CLARIFICATION' =>
-    'For now PLATERA can match a budget and a number of people, like '
-        '"RM20 for 2". It can\'t check anything else yet, including '
-        'allergies and diets, so it recommended nothing.',
+    'PLATERA can match a budget, a number of people and ingredients, like '
+        '"RM20 for two using broccoli". It can\'t check allergies or diets '
+        'for one meal yet, so it recommended nothing.',
+  'CONFIRM_BUDGET_SERVINGS_AND_INGREDIENTS' =>
+    'Say your budget, how many people and the exact ingredient, like "RM20 '
+        'for two using broccoli". You can pick ingredients PLATERA knows '
+        'under "Budget and needs".',
   'CONFIRMED_INPUTS_NOT_SUPPORTED' =>
-    'Pantry items can\'t be used for a single meal yet.',
+    'Your pantry changed or something in it can\'t be used now, so nothing '
+        'was matched.',
+  'PANTRY_ONLY_OUTSIDE_BASKET_CONTRACT' =>
+    'Your pantry has everything for this meal, so there is nothing to buy.',
   'SNAPSHOT_CHANGED' =>
     'Stock or prices changed while PLATERA was checking. Try again.',
   'USE_MEAL_PLAN_WORKFLOW' => 'Use the meal planner for more than one day.',
-  'CONFIRM_PANTRY_QUANTITIES' => 'Confirm how much of each item you have.',
+  'CONFIRM_PANTRY_QUANTITIES' =>
+    'Set a budget and people, then turn on "Use my pantry" under "Budget and '
+        'needs". Only items with a date and storage you confirmed count.',
   'PANTRY_SAFETY_EVIDENCE_REQUIRED' || 'AUTHORITATIVE_EVIDENCE_REQUIRED' =>
     'There isn\'t enough checked allergy or diet information to recommend '
         'something safely.',
@@ -361,10 +404,13 @@ String clarificationMessage(String code) => switch (code) {
 String planReason(String code) => switch (code) {
   'BUDGET' => 'The cost no longer fits the budget.',
   'STOCK' => 'A product sold out or has fewer packages left.',
-  'EXPIRY' => 'Something would expire before it is used or collected.',
+  'EXPIRY' =>
+    'A meal time has passed, or something would expire before it is used.',
   'SAFETY' => 'An allergy or diet requirement can\'t be met.',
-  'UNVERIFIED_FACT' => 'Some product information hasn\'t been checked.',
+  'UNVERIFIED_FACT' =>
+    'PLATERA doesn\'t have enough checked storage, allergy or diet '
+        'information about today\'s food to plan this safely.',
   'INPUT_REQUIRED' => 'More information is needed from you.',
-  'PREFERENCE_CHANGED' => 'Your requirements changed.',
+  'PREFERENCE_CHANGED' => 'This is what your change would do.',
   _ => 'Something in this plan changed.',
 };

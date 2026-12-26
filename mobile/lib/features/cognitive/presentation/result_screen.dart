@@ -30,6 +30,13 @@ class ResultScreen extends ConsumerWidget {
     final store = ref.watch(storeNamesProvider).value?[result.storeId];
     final recipe = ref.watch(recipeProvider(result.recipeId)).value;
     final names = ref.watch(ingredientNamesProvider);
+    String name(String id) => titleCase(names[id] ?? 'Ingredient');
+    final sent = ref.watch(assistantProvider).request?.pantry ?? const [];
+    final bought = {for (final match in result.evidence) match.ingredientId};
+    final swaps = [
+      for (final item in recipe?.ingredients ?? const <IngredientAmount>[])
+        ...?ref.watch(substitutionsProvider(item.ingredientId)).value,
+    ];
     return CognitivePage(
       title: 'Meal match',
       children: [
@@ -68,7 +75,7 @@ class ResultScreen extends ConsumerWidget {
               ),
           ],
         ),
-        const SizedBox(height: AppSpacing.small),
+        const AllergenNote(),
         SectionCard(
           open: true,
           icon: Icons.lightbulb_outline,
@@ -88,21 +95,53 @@ class ResultScreen extends ConsumerWidget {
         SectionCard(
           icon: Icons.checklist,
           title: 'Ingredients',
-          subtitle: recipe == null ? null : 'For ${recipe.baseServings}',
+          subtitle: recipe == null
+              ? null
+              : [
+                  'Recipe for ${recipe.baseServings}',
+                  if (recipe.preparationMinutes case final minutes?)
+                    '$minutes min',
+                ].join(' · '),
           children: [
             if (recipe == null)
               const Text(
-                'PLATERA doesn\'t share recipe details with the app yet, so '
-                'only the products are shown.',
+                'The recipe couldn\'t be loaded, so only the products are '
+                'shown.',
               )
             else
               for (final item in recipe.ingredients)
                 FactRow(
-                  titleCase(names[item.ingredientId] ?? 'Ingredient'),
-                  amountText(item.quantity, item.unit),
+                  name(item.ingredientId),
+                  [
+                    amountText(item.quantity, item.unit),
+                    if (!bought.contains(item.ingredientId) &&
+                        sent.any(
+                          (own) => own.ingredientId == item.ingredientId,
+                        ))
+                      'from your pantry',
+                  ].join(' · '),
                 ),
           ],
         ),
+        if (swaps.isNotEmpty)
+          SectionCard(
+            icon: Icons.published_with_changes,
+            title: 'Reviewed swaps',
+            children: [
+              for (final swap in swaps) ...[
+                Text(
+                  '${name(swap.replacementId)} instead of '
+                  '${name(swap.ingredientId).toLowerCase()}',
+                  style: Theme.of(context).textTheme.titleSmall,
+                ),
+                Text('${swap.rationale} ${swap.condition}'),
+              ],
+              const Text(
+                'For your own cooking. PLATERA doesn\'t change the basket for '
+                'a swap yet.',
+              ),
+            ],
+          ),
         if (result.evidence.isNotEmpty)
           SectionCard(
             icon: Icons.fact_check_outlined,
@@ -181,6 +220,9 @@ class _FeedbackCardState extends ConsumerState<FeedbackCard> {
   String? _problem;
   bool _needsConsent = false;
 
+  /// Java no longer accepts feedback on this match, only on a new one.
+  bool _outdated = false;
+
   Future<void> _send(FeedbackEvent event) async {
     if (_busy || _sent != null) return;
     String? correction;
@@ -188,6 +230,16 @@ class _FeedbackCardState extends ConsumerState<FeedbackCard> {
       final chosen = await pickIngredient(
         context,
         title: 'What would you rather have?',
+        // Java refuses an ingredient the match already has.
+        except: {
+          for (final item
+              in ref
+                      .read(recipeProvider(widget.recommendation.recipeId))
+                      .value
+                      ?.ingredients ??
+                  const <IngredientAmount>[])
+            item.ingredientId,
+        },
       );
       if (chosen == null || !mounted) return;
       correction = chosen.id;
@@ -207,8 +259,13 @@ class _FeedbackCardState extends ConsumerState<FeedbackCard> {
     } on CognitiveFailure catch (failure) {
       if (mounted) {
         setState(() {
-          _problem = cognitiveMessage(failure);
           _needsConsent = failure.code == 'CONSENT_REQUIRED';
+          final changed = failure.code == 'PREFERENCES_VERSION_CHANGED';
+          _outdated = changed || failure.code.startsWith('RECOMMENDATION_');
+          _problem = changed
+              ? 'Your personalization setting changed after this match. Ask '
+                    'again to rate a fresh one.'
+              : cognitiveMessage(failure);
         });
       }
     } finally {
@@ -251,7 +308,7 @@ class _FeedbackCardState extends ConsumerState<FeedbackCard> {
               liveRegion: true,
               child: Text(
                 !available
-                    ? 'PLATERA can\'t receive feedback on matches yet.'
+                    ? 'Feedback isn\'t available for this match.'
                     : _sent != null
                     ? 'Thanks. This can shape your future matches.'
                     : _problem ?? 'Used only while personalization is on.',
@@ -262,6 +319,17 @@ class _FeedbackCardState extends ConsumerState<FeedbackCard> {
                 onPressed: () =>
                     context.push('/customer/meals/personalization'),
                 child: const Text('Personalization settings'),
+              ),
+            if (_outdated)
+              TextButton(
+                onPressed: () {
+                  final request = ref.read(assistantProvider).request;
+                  if (request != null) {
+                    ref.read(assistantProvider.notifier).ask(request);
+                  }
+                  context.go('/customer/meals');
+                },
+                child: const Text('Get a fresh match'),
               ),
           ],
         ),
@@ -274,17 +342,19 @@ class _FeedbackCardState extends ConsumerState<FeedbackCard> {
 Future<IngredientRef?> pickIngredient(
   BuildContext context, {
   required String title,
+  Set<String> except = const {},
 }) => showModalBottomSheet<IngredientRef>(
   context: context,
   isScrollControlled: true,
   useSafeArea: true,
   showDragHandle: true,
-  builder: (_) => _IngredientSheet(title: title),
+  builder: (_) => _IngredientSheet(title: title, except: except),
 );
 
 class _IngredientSheet extends ConsumerStatefulWidget {
-  const _IngredientSheet({required this.title});
+  const _IngredientSheet({required this.title, required this.except});
   final String title;
+  final Set<String> except;
 
   @override
   ConsumerState<_IngredientSheet> createState() => _IngredientSheetState();
@@ -336,7 +406,9 @@ class _IngredientSheetState extends ConsumerState<_IngredientSheet> {
                     data: (all) {
                       final items = [
                         for (final item in all)
-                          if (item.name.toLowerCase().contains(query)) item,
+                          if (!widget.except.contains(item.id) &&
+                              item.name.toLowerCase().contains(query))
+                            item,
                       ];
                       return items.isEmpty
                           ? const EmptyState(
@@ -362,7 +434,7 @@ class _IngredientSheetState extends ConsumerState<_IngredientSheet> {
   }
 }
 
-/// Tries a different budget or number of people for one meal. Only offered
+/// Tries another budget, number of people or the pantry for one meal. Only offered
 /// when the request had nothing else in it, so no requirement gets lost.
 class WhatIfScreen extends ConsumerStatefulWidget {
   const WhatIfScreen({super.key});
@@ -378,6 +450,9 @@ class _WhatIfScreenState extends ConsumerState<WhatIfScreen> {
       ?.value;
   late final _budget = TextEditingController(text: _original?.budget ?? '');
   late int _servings = _original?.servings ?? 1;
+  late final bool _hadPantry =
+      ref.read(assistantProvider).request?.pantry.isNotEmpty ?? false;
+  late bool _usePantry = _hadPantry;
   MealRequest? _asked;
   AsyncValue<RecommendationResponse>? _answer;
 
@@ -387,23 +462,35 @@ class _WhatIfScreenState extends ConsumerState<WhatIfScreen> {
     super.dispose();
   }
 
+  int _turn = 0;
+
   Future<void> _check() async {
-    final request = MealRequest(
-      'RM${BudgetField.parse(_budget.text)} for $_servings',
-    );
-    setState(() {
-      _asked = request;
-      _answer = const AsyncLoading();
+    final turn = ++_turn;
+    final text = 'RM${BudgetField.parse(_budget.text)} for $_servings';
+    setState(() => _answer = const AsyncLoading());
+    MealRequest? request;
+    final answer = await AsyncValue.guard(() async {
+      request = MealRequest(
+        text,
+        pantry: _usePantry
+            ? pantryAmounts(
+                await ref.read(pantryProvider.future),
+                DateTime.now(),
+              )
+            : const [],
+      );
+      return ref.read(cognitiveRepositoryProvider).recommend(request!);
     });
-    final answer = await AsyncValue.guard(
-      () => ref.read(cognitiveRepositoryProvider).recommend(request),
-    );
-    if (mounted && identical(_asked, request)) {
-      setState(() => _answer = answer);
+    if (mounted && turn == _turn) {
+      setState(() {
+        _asked = request;
+        _answer = answer;
+      });
     }
   }
 
   void _changed() => setState(() {
+    _turn++;
     _asked = null;
     _answer = null;
   });
@@ -416,7 +503,10 @@ class _WhatIfScreenState extends ConsumerState<WhatIfScreen> {
     }
     final before = original.results.firstOrNull;
     final budget = BudgetField.parse(_budget.text);
-    final changed = budget != original.budget || _servings != original.servings;
+    final changed =
+        budget != original.budget ||
+        _servings != original.servings ||
+        _usePantry != _hadPantry;
     final base = moneyCents(original.budget!) ~/ 100;
     return CognitivePage(
       title: 'What if?',
@@ -440,6 +530,13 @@ class _WhatIfScreenState extends ConsumerState<WhatIfScreen> {
           value: _servings,
           onChanged: (value) {
             _servings = value;
+            _changed();
+          },
+        ),
+        PantrySwitch(
+          value: _usePantry,
+          onChanged: (value) {
+            _usePantry = value;
             _changed();
           },
         ),

@@ -13,20 +13,49 @@ class RecipeDetails {
     required this.name,
     required this.baseServings,
     required this.ingredients,
+    this.preparationMinutes,
   });
 
   factory RecipeDetails.fromJson(Map<String, dynamic> json) => RecipeDetails(
     id: json['id'] as String,
     name: json['name'] as String,
     baseServings: json['baseServings'] as int,
+    preparationMinutes: json['preparationMinutes'] as int?,
     ingredients: _rows(json['ingredients'], IngredientAmount.fromJson),
   );
 
   final String id;
   final String name;
   final int baseServings;
+  final int? preparationMinutes;
   final List<IngredientAmount> ingredients;
 }
+
+/// A reviewed swap Java offers for one ingredient. Shown to the customer only:
+/// no API applies one yet.
+class Substitution {
+  const Substitution({
+    required this.ingredientId,
+    required this.replacementId,
+    required this.rationale,
+    required this.condition,
+  });
+
+  factory Substitution.fromJson(Map<String, dynamic> json) => Substitution(
+    ingredientId: json['ingredientId'] as String,
+    replacementId: json['replacementId'] as String,
+    rationale: json['rationale'] as String,
+    condition: json['condition'] as String,
+  );
+
+  final String ingredientId;
+  final String replacementId;
+  final String rationale;
+  final String condition;
+}
+
+/// Java leaves out lots that weren't confirmed for this long.
+const pantryActiveFor = Duration(days: 90);
 
 /// A confirmed pantry lot owned by Java. An unknown expiry stays unknown.
 class PantryEntry {
@@ -37,6 +66,8 @@ class PantryEntry {
     required this.quantity,
     required this.unit,
     this.expiresAt,
+    this.storageUntil,
+    this.confirmedAt,
     this.fromCamera = false,
   });
 
@@ -46,9 +77,9 @@ class PantryEntry {
     ingredientId: json['ingredientId'] as String,
     quantity: json['quantity'] as String,
     unit: json['unit'] as String,
-    expiresAt: json['expiresAt'] == null
-        ? null
-        : DateTime.parse(json['expiresAt'] as String),
+    expiresAt: _time(json['expiresAt']),
+    storageUntil: _time(json['storageUntil']),
+    confirmedAt: _time(json['updatedAt']),
     fromCamera: json['source'] == 'CAMERA_CONFIRMED',
   );
 
@@ -58,13 +89,46 @@ class PantryEntry {
   final String quantity;
   final String unit;
   final DateTime? expiresAt;
+
+  /// Until when the customer said it keeps. Never worked out from the date.
+  final DateTime? storageUntil;
+
+  /// When the customer last confirmed the details.
+  final DateTime? confirmedAt;
   final bool fromCamera;
 
-  IngredientAmount get amount => IngredientAmount(
-    ingredientId: ingredientId,
-    quantity: quantity,
-    unit: unit,
-  );
+  bool inactive(DateTime now) =>
+      confirmedAt != null && now.difference(confirmedAt!) >= pantryActiveFor;
+
+  /// Java only counts lots with a confirmed date and storage. Others stay in
+  /// the pantry but are never sent for a meal.
+  bool usable(DateTime now) =>
+      !inactive(now) &&
+      (expiresAt?.isAfter(now) ?? false) &&
+      (storageUntil?.isAfter(now) ?? false);
+}
+
+/// Usable lots as one amount per ingredient and unit, as Java requires.
+List<IngredientAmount> pantryAmounts(List<PantryEntry> entries, DateTime now) {
+  final thousandths = <(String, String), int>{};
+  for (final entry in entries.where((entry) => entry.usable(now))) {
+    final [whole, ...rest] = entry.quantity.split('.');
+    final part = (rest.firstOrNull ?? '').padRight(3, '0').substring(0, 3);
+    thousandths.update(
+      (entry.ingredientId, entry.unit),
+      (sum) => sum + int.parse('$whole$part'),
+      ifAbsent: () => int.parse('$whole$part'),
+    );
+  }
+  return [
+    for (final MapEntry(key: (id, unit), :value) in thousandths.entries)
+      IngredientAmount(
+        ingredientId: id,
+        quantity: '${value ~/ 1000}.${'${value % 1000}'.padLeft(3, '0')}'
+            .replaceFirst(RegExp(r'\.?0+$'), ''),
+        unit: unit,
+      ),
+  ];
 }
 
 class PantryPage {
@@ -86,6 +150,7 @@ class PantryInput {
     required this.quantity,
     required this.unit,
     this.expiresAt,
+    this.storageUntil,
     this.recognitionId,
   });
 
@@ -93,6 +158,7 @@ class PantryInput {
   final String quantity;
   final String unit;
   final DateTime? expiresAt;
+  final DateTime? storageUntil;
   final String? recognitionId;
 
   Map<String, dynamic> toJson() => {
@@ -100,6 +166,7 @@ class PantryInput {
     'quantity': quantity,
     'unit': unit,
     'expiresAt': expiresAt?.toUtc().toIso8601String(),
+    'storageUntil': ?storageUntil?.toUtc().toIso8601String(),
     'source': recognitionId == null ? 'MANUAL' : 'CAMERA_CONFIRMED',
     'confirmed': true,
     'recognitionId': ?recognitionId,
@@ -310,7 +377,7 @@ class PlanResult {
     required this.reasons,
     this.plan,
     this.evidence = const [],
-    this.previousDraftId,
+    this.quote,
   });
 
   factory PlanResult.fromJson(Map<String, dynamic> json) {
@@ -340,7 +407,9 @@ class PlanResult {
           subjectId: row['subjectId'] as String,
         ),
       ),
-      previousDraftId: json['previousDraftId'] as String?,
+      quote: json['cartQuote'] == null
+          ? null
+          : CartQuote.fromJson(json['cartQuote'] as Map<String, dynamic>),
     );
   }
 
@@ -350,7 +419,23 @@ class PlanResult {
   final List<String> reasons;
   final ({String id, int version})? plan;
   final List<({String reason, String subjectId})> evidence;
-  final String? previousDraftId;
+
+  /// Sent only after a confirmation, for moving the basket into the cart.
+  final CartQuote? quote;
+}
+
+/// One supported change to a saved plan. Java accepts exactly one at a time,
+/// so allergies and diets can never be part of it.
+class PlanChange {
+  const PlanChange.budget(String value) : json = ('budget', value);
+  const PlanChange.servings(int value) : json = ('servings', value);
+  const PlanChange.pantry({required bool include})
+    : json = ('includePantry', include);
+  PlanChange.recipe(int day, String recipeId)
+    : json = ('recipe', {'day': day, 'recipeId': recipeId});
+
+  final (String, Object) json;
+  Map<String, Object> toJson() => {json.$1: json.$2};
 }
 
 class Personalization {
@@ -380,6 +465,9 @@ enum FeedbackEvent {
   const FeedbackEvent(this.apiValue);
   final String apiValue;
 }
+
+DateTime? _time(Object? value) =>
+    value == null ? null : DateTime.parse(value as String);
 
 List<T> _rows<T>(Object? value, T Function(Map<String, dynamic>) parse) =>
     List.unmodifiable(

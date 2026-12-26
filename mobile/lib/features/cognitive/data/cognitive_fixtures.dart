@@ -24,6 +24,7 @@ class SyntheticCognitiveRepository implements CognitiveRepository {
   static const rice = '30000000-0000-4000-8000-000000000011';
   static const carrots = '30000000-0000-4000-8000-000000000012';
   static const eggs = '30000000-0000-4000-8000-000000000013';
+  static const greenBeans = '30000000-0000-4000-8000-000000000014';
   static const skillet = '60000000-0000-4000-8000-000000000011';
   static const friedRice = '60000000-0000-4000-8000-000000000012';
 
@@ -31,6 +32,7 @@ class SyntheticCognitiveRepository implements CognitiveRepository {
     IngredientRef(id: carrots, name: 'carrots'),
     IngredientRef(id: chicken, name: 'chicken breast'),
     IngredientRef(id: eggs, name: 'eggs'),
+    IngredientRef(id: greenBeans, name: 'green beans'),
     IngredientRef(id: rice, name: 'jasmine rice'),
   ];
 
@@ -39,6 +41,7 @@ class SyntheticCognitiveRepository implements CognitiveRepository {
       id: skillet,
       name: 'Chicken and carrot skillet',
       baseServings: 2,
+      preparationMinutes: 25,
       ingredients: [
         IngredientAmount(ingredientId: chicken, quantity: '300', unit: 'G'),
         IngredientAmount(ingredientId: carrots, quantity: '200', unit: 'G'),
@@ -48,6 +51,7 @@ class SyntheticCognitiveRepository implements CognitiveRepository {
       id: friedRice,
       name: 'Chicken fried rice',
       baseServings: 2,
+      preparationMinutes: 25,
       ingredients: [
         IngredientAmount(ingredientId: rice, quantity: '250', unit: 'G'),
         IngredientAmount(ingredientId: chicken, quantity: '200', unit: 'G'),
@@ -67,105 +71,205 @@ class SyntheticCognitiveRepository implements CognitiveRepository {
   /// Quotes this double issued, for tests that also fake the cart.
   final quotes = <String, CartQuote>{};
   final _receipts = <String>{};
+  final _capabilities = <String, String?>{};
+
+  /// Consent version each match was issued under.
+  final _issued = <String, int>{};
   var _personalization = const Personalization(
     enabled: false,
     version: 0,
     hasLearnedState: false,
   );
-  PlanRequest? _planned;
-  int _planVersion = 0;
+  final _plans = <String, _Plan>{};
   int _sequence = 0;
 
   String _id(String prefix) =>
       '$prefix-0000-4000-8000-${(++_sequence).toString().padLeft(12, '0')}';
 
-  CartQuote _quote(String listing, int packages, int cents) {
+  static const _prices = {
+    chickenListing: 1200,
+    riceListing: 550,
+    carrotListing: 250,
+  };
+
+  static BasketCandidate? _basket(Map<String, int> packages) => packages.isEmpty
+      ? null
+      : BasketCandidate(
+          storeId: store,
+          items: [
+            for (final MapEntry(:key, :value) in packages.entries)
+              (listingId: key, packages: value),
+          ],
+          total: moneyText(
+            packages.entries.fold(
+              0,
+              (sum, line) => sum + _prices[line.key]! * line.value,
+            ),
+          ),
+        );
+
+  CartQuote _quote(BasketCandidate basket) {
     final quote = CartQuote(
       id: _id('91000000'),
-      basket: BasketCandidate(
-        storeId: store,
-        items: [
-          (listingId: chickenListing, packages: packages),
-          (listingId: listing, packages: packages),
-        ],
-        total: moneyText(cents * packages),
-      ),
-      unitPrices: ['12.00', moneyText(cents - 1200)],
+      basket: basket,
+      unitPrices: [
+        for (final item in basket.items) moneyText(_prices[item.listingId]!),
+      ],
     );
     return quotes[quote.id] = quote;
   }
 
+  static RecommendationResponse _unanswered(
+    String code, {
+    RecommendationOutcome outcome = RecommendationOutcome.needsClarification,
+  }) => RecommendationResponse(
+    outcome,
+    const [],
+    allergyStatement: 'UNRESOLVED',
+    clarifications: [code],
+  );
+
+  /// The same sentence forms as Java, over the sample ingredients.
   @override
   Future<RecommendationResponse> recommend(MealRequest request) async {
-    final form = RegExp(r'^RM ?(\d+(?:\.\d{1,2})?) for (\d+)$')
-        .firstMatch(_prompts[request.text] ?? request.text);
-    if (request.pantry.isNotEmpty || form == null) {
-      return RecommendationResponse(
-        RecommendationOutcome.needsClarification,
-        const [],
-        allergyStatement: 'UNRESOLVED',
-        clarifications: [
-          request.pantry.isNotEmpty
-              ? 'CONFIRMED_INPUTS_NOT_SUPPORTED'
-              : 'REQUEST_REQUIRES_CLARIFICATION',
-        ],
+    final text = _prompts[request.text] ?? request.text;
+    final form = RegExp(
+      r'^RM ?(\d+(?:\.\d{1,2})?) for (\d+)(?: (using|without) (.+))?$',
+    ).firstMatch(text);
+    final clause = [
+      for (final name in form?.group(4)?.split(' and ') ?? const <String>[])
+        _ingredients
+            .where((item) => item.name == name.toLowerCase())
+            .firstOrNull
+            ?.id,
+    ];
+    final owned = {
+      for (final item in pantryAmounts(entries, DateTime.now()))
+        item.ingredientId: double.parse(item.quantity),
+    };
+    if (request.pantry.any(
+      (item) => double.parse(item.quantity) > (owned[item.ingredientId] ?? 0),
+    )) {
+      return _unanswered('CONFIRMED_INPUTS_NOT_SUPPORTED');
+    }
+    if (form == null || clause.contains(null)) {
+      return _unanswered(
+        RegExp(r'\b(two|three|2|3) days\b').hasMatch(text)
+            ? 'USE_MEAL_PLAN_WORKFLOW'
+            : RegExp(r'\b(seafood|allerg)').hasMatch(text)
+            ? 'AUTHORITATIVE_EVIDENCE_REQUIRED'
+            : text.contains('pantry')
+            ? 'CONFIRM_PANTRY_QUANTITIES'
+            : RegExp(r'\b(using|cook|without)\b').hasMatch(text)
+            ? 'CONFIRM_BUDGET_SERVINGS_AND_INGREDIENTS'
+            : 'REQUEST_REQUIRES_CLARIFICATION',
       );
     }
     final budget = normalizeMaximumPrice(form.group(1)!);
     final servings = int.parse(form.group(2)!);
     final packages = (servings / 2).ceil();
-    final options = [
-      (skillet, carrotListing, carrots, 1450, 'carrots'),
-      (friedRice, riceListing, rice, 1750, 'jasmine rice'),
-    ].where((option) => option.$4 * packages <= moneyCents(budget));
+    final options = <(RecipeDetails, BasketCandidate)>[];
+    for (final recipe in _recipes) {
+      final needed = {
+        for (final item in recipe.ingredients)
+          item.ingredientId: double.parse(item.quantity) * servings / 2,
+      };
+      if (clause.any(
+        (id) => needed.containsKey(id) != (form.group(3) == 'using'),
+      )) {
+        continue;
+      }
+      final basket = _basket({
+        for (final MapEntry(:key, :value) in needed.entries)
+          if (!request.pantry.any(
+            (item) =>
+                item.ingredientId == key &&
+                double.parse(item.quantity) >= value,
+          ))
+            _listingOf[key]!: packages,
+      });
+      if (basket == null) {
+        return _unanswered(
+          'PANTRY_ONLY_OUTSIDE_BASKET_CONTRACT',
+          outcome: RecommendationOutcome.incomplete,
+        );
+      }
+      if (moneyCents(basket.total) <= moneyCents(budget)) {
+        options.add((recipe, basket));
+      }
+    }
     return RecommendationResponse(
       options.isEmpty
           ? RecommendationOutcome.noFeasibleRecipe
           : RecommendationOutcome.recommended,
       [
-        for (final (recipe, listing, ingredient, cents, name) in options)
+        for (final (recipe, basket) in options)
           Recommendation(
-            recipeId: recipe,
+            recipeId: recipe.id,
             storeId: store,
-            items: [
-              (listingId: chickenListing, packages: packages),
-              (listingId: listing, packages: packages),
-            ],
-            total: moneyText(cents * packages),
+            items: basket.items,
+            total: basket.total,
             explanation:
-                'Synthetic sample: chicken breast and $name cover '
-                '$servings servings within your RM$budget budget.',
+                'Synthetic sample: this basket covers $servings servings '
+                'within your RM$budget budget.',
             evidence: [
-              (
-                ingredientId: chicken,
-                listingId: chickenListing,
-                suppliedQuantity: '${500 * packages}',
-                unit: 'G',
-                method: 'EXACT',
-              ),
-              (
-                ingredientId: ingredient,
-                listingId: listing,
-                suppliedQuantity:
-                    '${(ingredient == rice ? 1000 : 500) * packages}',
-                unit: 'G',
-                method: 'EXACT',
-              ),
+              for (final item in basket.items)
+                (
+                  ingredientId: _ingredientOf(item.listingId),
+                  listingId: item.listingId,
+                  suppliedQuantity:
+                      '${(item.listingId == riceListing ? 1000 : 500) * item.packages}',
+                  unit: 'G',
+                  method: 'EXACT',
+                ),
             ],
-            quote: _quote(listing, packages, cents),
-            feedback: (id: recipe.replaceFirst('6', '7'), version: 1),
+            quote: _quote(basket),
+            feedback: _reference(),
           ),
       ],
       budget: budget,
       servings: servings,
       allergyStatement: 'UNPROVIDED',
-      understoodFields: const {'budget', 'servings'},
+      understoodFields: {
+        'budget',
+        'servings',
+        if (clause.isNotEmpty)
+          form.group(3) == 'using'
+              ? 'required_ingredients'
+              : 'excluded_ingredients',
+      },
     );
+  }
+
+  static const _listingOf = {
+    chicken: chickenListing,
+    rice: riceListing,
+    carrots: carrotListing,
+  };
+
+  static String _ingredientOf(String listing) =>
+      _listingOf.entries.firstWhere((entry) => entry.value == listing).key;
+
+  ({String id, int version}) _reference() {
+    final id = _id('70000000');
+    _issued[id] = _personalization.version;
+    return (id: id, version: 0);
   }
 
   @override
   Future<RecipeDetails?> recipe(String recipeId) async =>
       _recipes.where((recipe) => recipe.id == recipeId).firstOrNull;
+
+  @override
+  Future<List<Substitution>> substitutions(String ingredientId) async => [
+    if (ingredientId == carrots)
+      const Substitution(
+        ingredientId: carrots,
+        replacementId: greenBeans,
+        rationale: 'Synthetic sample: green beans keep a similar bite.',
+        condition: 'Only for the sample skillet, with your approval.',
+      ),
+  ];
 
   @override
   Future<List<IngredientRef>> ingredients() async => _ingredients;
@@ -177,9 +281,28 @@ class SyntheticCognitiveRepository implements CognitiveRepository {
   );
 
   @override
-  Future<void> addPantry(PantryInput input, String idempotencyKey) async {
-    if (!_receipts.add(idempotencyKey)) return;
-    entries.add(_entry(_id('80000000'), 1, input));
+  Future<String> pantryCapability() async {
+    final id = _id('81000000');
+    _capabilities[id] = null;
+    return id;
+  }
+
+  @override
+  Future<void> addPantry(
+    PantryInput input,
+    String capability,
+    String idempotencyKey,
+  ) async {
+    if (!_capabilities.containsKey(capability)) {
+      throw const CognitiveFailure('PANTRY_CAPABILITY_NOT_FOUND');
+    }
+    final command = '$idempotencyKey ${input.toJson()}';
+    if (_capabilities[capability] case final used?) {
+      if (used == command) return;
+      throw const CognitiveFailure('IDEMPOTENCY_CONFLICT');
+    }
+    _capabilities[capability] = command;
+    entries.add(_entry(capability, 1, input));
   }
 
   static PantryEntry _entry(String id, int version, PantryInput input) =>
@@ -190,6 +313,8 @@ class SyntheticCognitiveRepository implements CognitiveRepository {
         quantity: input.quantity,
         unit: input.unit,
         expiresAt: input.expiresAt,
+        storageUntil: input.storageUntil,
+        confirmedAt: DateTime.now(),
         fromCamera: input.recognitionId != null,
       );
 
@@ -233,6 +358,8 @@ class SyntheticCognitiveRepository implements CognitiveRepository {
         quantity: left.toStringAsFixed(3).replaceFirst(RegExp(r'\.?0+$'), ''),
         unit: entry.unit,
         expiresAt: entry.expiresAt,
+        storageUntil: entry.storageUntil,
+        confirmedAt: entry.confirmedAt,
         fromCamera: entry.fromCamera,
       );
     }
@@ -258,155 +385,184 @@ class SyntheticCognitiveRepository implements CognitiveRepository {
         'up to 30 days. You can delete the plan earlier.',
   );
 
-  static const _planId = '91000000-0000-4000-8000-000000000001';
-
-  PlanDraft _draft(PlanRequest request, {required bool withCarrots}) =>
-      PlanDraft(
-        id: withCarrots
-            ? '92000000-0000-4000-8000-000000000001'
-            : '92000000-0000-4000-8000-000000000002',
-        budget: request.budget,
-        servings: request.servings,
-        basket: BasketCandidate(
-          storeId: store,
-          items: [
-            (listingId: chickenListing, packages: 1),
-            (listingId: riceListing, packages: 1),
-            if (withCarrots) (listingId: carrotListing, packages: 1),
-          ],
-          total: withCarrots ? '20.00' : '17.50',
-        ),
-        meals: [
-          for (var day = 1; day <= request.days; day++)
-            (
-              day: day,
-              recipeId: withCarrots && day == 1 ? skillet : friedRice,
-              allocations: [
-                const Allocation(
-                  fromPantry: false,
-                  sourceId: chickenListing,
-                  ingredientId: chicken,
-                  quantity: '150',
-                  unit: 'G',
-                ),
-                withCarrots && day == 1
-                    ? const Allocation(
-                        fromPantry: false,
-                        sourceId: carrotListing,
-                        ingredientId: carrots,
-                        quantity: '200',
-                        unit: 'G',
-                      )
-                    : const Allocation(
-                        fromPantry: false,
-                        sourceId: riceListing,
-                        ingredientId: rice,
-                        quantity: '250',
-                        unit: 'G',
-                      ),
-              ],
-            ),
-        ],
-        leftovers: [
-          Allocation(
-            fromPantry: false,
-            sourceId: chickenListing,
-            ingredientId: chicken,
-            quantity: '${500 - 150 * request.days}',
-            unit: 'G',
-          ),
-        ],
-      );
-
-  PlanResult _result(
-    String snapshotId,
-    PlanRequest request, {
-    PlanOutcome outcome = PlanOutcome.draft,
-    bool withCarrots = true,
-    bool repaired = false,
+  /// One sample dinner per day. Every day shares the same packages.
+  PlanDraft _draft(
+    List<String> recipes, {
+    required String budget,
+    required int servings,
+    bool pantryCarrots = false,
   }) {
-    final draft = _draft(request, withCarrots: withCarrots);
-    final fits = moneyCents(draft.total) <= moneyCents(request.budget);
-    return PlanResult(
-      snapshotId: snapshotId,
-      outcome: fits ? outcome : PlanOutcome.infeasible,
-      plan: (id: _planId, version: _planVersion),
-      drafts: [if (fits) draft],
-      reasons: [if (!fits) 'BUDGET' else if (repaired) 'STOCK'],
-      evidence: [if (repaired) (reason: 'STOCK', subjectId: carrotListing)],
-      previousDraftId: repaired ? _draft(request, withCarrots: true).id : null,
+    final packages = (servings / 2).ceil();
+    Allocation use(String ingredient, int grams) {
+      final home = pantryCarrots && ingredient == carrots;
+      return Allocation(
+        fromPantry: home,
+        sourceId: home
+            ? entries.firstWhere((entry) => entry.ingredientId == carrots).id
+            : _listingOf[ingredient]!,
+        ingredientId: ingredient,
+        quantity: '$grams',
+        unit: 'G',
+      );
+    }
+
+    return PlanDraft(
+      id: _id('92000000'),
+      budget: budget,
+      servings: servings,
+      basket: _basket({
+        chickenListing: packages,
+        if (recipes.contains(friedRice)) riceListing: packages,
+        if (recipes.contains(skillet) && !pantryCarrots)
+          carrotListing: packages,
+      }),
+      meals: [
+        for (final (index, recipe) in recipes.indexed)
+          (
+            day: index + 1,
+            recipeId: recipe,
+            allocations: [
+              use(chicken, 75 * servings),
+              recipe == skillet
+                  ? use(carrots, 100 * servings)
+                  : use(rice, 125 * servings),
+            ],
+          ),
+      ],
+      leftovers: [
+        use(chicken, 500 * packages - 75 * servings * recipes.length),
+      ],
     );
   }
 
-  PlanRequest _saved(PlanRef plan) {
-    final saved = _planned;
-    if (saved == null || plan.id != _planId) {
-      throw const CognitiveFailure('MEAL_PLAN_NOT_FOUND');
+  _Plan _owned(PlanRef ref) {
+    final plan = _plans[ref.id];
+    if (plan == null) throw const CognitiveFailure('MEAL_PLAN_NOT_FOUND');
+    if (plan.version != ref.version) {
+      throw const CognitiveFailure('PLAN_VERSION_CHANGED');
     }
-    if (plan.version != _planVersion) {
-      throw const CognitiveFailure('STALE_SNAPSHOT');
-    }
-    return saved;
+    return plan;
   }
 
-  bool _withCarrots = true;
+  /// Stores a draft the customer may confirm with this snapshot.
+  PlanResult _proposed(
+    String id,
+    String snapshotId,
+    PlanDraft draft,
+    PlanOutcome outcome, [
+    String? reason,
+  ]) {
+    final plan = _plans[id]!;
+    final fits = moneyCents(draft.total) <= moneyCents(draft.budget);
+    if (fits) plan.proposals[draft.id] = (snapshotId, plan.version, draft);
+    return PlanResult(
+      snapshotId: snapshotId,
+      outcome: fits ? outcome : PlanOutcome.infeasible,
+      plan: (id: id, version: plan.version),
+      drafts: [if (fits) draft],
+      reasons: [if (!fits) 'BUDGET' else ?reason],
+    );
+  }
+
+  static List<String> _recipesOf(PlanDraft draft) => [
+    for (final meal in draft.meals) meal.recipeId,
+  ];
+
+  static bool _carrotsAtHome(PlanDraft draft) => draft.meals
+      .expand((meal) => meal.allocations)
+      .any((use) => use.fromPantry);
+
+  @override
+  Future<List<PlanResult>> plans({int page = 0, int size = 20}) async => [
+    for (final MapEntry(:key, :value)
+        in _plans.entries.toList().reversed.skip(page * size).take(size))
+      PlanResult(
+        snapshotId: value.proposals[value.selected.id]!.$1,
+        outcome: PlanOutcome.current,
+        plan: (id: key, version: value.version),
+        drafts: [value.selected],
+        reasons: const [],
+      ),
+  ];
 
   @override
   Future<PlanResult> createPlan(
     PlanRequest request,
     PlanSnapshot snapshot,
   ) async {
-    _planned = request;
-    _planVersion = 1;
-    _withCarrots = true;
-    return _result(snapshot.id, request);
+    PlanResult refused(PlanOutcome outcome, String reason) => PlanResult(
+      snapshotId: snapshot.id,
+      outcome: outcome,
+      drafts: const [],
+      reasons: [reason],
+    );
+    // As with live Java: no reviewed allergy or diet facts, so no plan.
+    if (request.allergies.isNotEmpty || request.diets.isNotEmpty) {
+      return refused(PlanOutcome.needsClarification, 'UNVERIFIED_FACT');
+    }
+    final draft = _draft(
+      [skillet, for (var day = 2; day <= request.days; day++) friedRice],
+      budget: request.budget,
+      servings: request.servings,
+      pantryCarrots: request.pantry.any((e) => e.ingredientId == carrots),
+    );
+    if (moneyCents(draft.total) > moneyCents(request.budget)) {
+      return refused(PlanOutcome.infeasible, 'BUDGET');
+    }
+    final id = _id('93000000');
+    _plans[id] = _Plan(draft);
+    return _proposed(id, snapshot.id, draft, PlanOutcome.draft);
   }
 
   @override
   Future<PlanResult> revalidatePlan(PlanRef plan, String snapshotId) async {
-    final request = _saved(plan);
-    return changeOnFirstCheck
-        ? _repair(snapshotId, request)
-        : _result(
-            snapshotId,
-            request,
-            outcome: PlanOutcome.current,
-            withCarrots: _withCarrots,
-          );
-  }
-
-  PlanResult _repair(String snapshotId, PlanRequest request) => _result(
-    snapshotId,
-    request,
-    outcome: PlanOutcome.changed,
-    withCarrots: false,
-    repaired: true,
-  );
-
-  @override
-  Future<PlanResult> repairPlan(PlanRef plan, String snapshotId) async {
-    final request = _saved(plan);
-    changeOnFirstCheck = false;
-    return _repair(snapshotId, request);
+    final old = _owned(plan).selected;
+    final soldOut =
+        changeOnFirstCheck &&
+        (old.basket?.items.any((item) => item.listingId == carrotListing) ??
+            false);
+    if (soldOut) changeOnFirstCheck = false;
+    return _proposed(
+      plan.id,
+      snapshotId,
+      _draft(
+        soldOut ? [for (final _ in old.meals) friedRice] : _recipesOf(old),
+        budget: old.budget,
+        servings: old.servings,
+        pantryCarrots: _carrotsAtHome(old),
+      ),
+      soldOut ? PlanOutcome.changed : PlanOutcome.current,
+      soldOut ? 'STOCK' : null,
+    );
   }
 
   @override
   Future<PlanResult> planAlternatives(
     PlanRef plan,
-    String snapshotId, {
-    String? budget,
-    int? servings,
-  }) async {
-    final saved = _saved(plan);
-    return _result(
+    String snapshotId,
+    PlanChange change,
+  ) async {
+    final old = _owned(plan).selected;
+    final (name, value) = change.json;
+    final recipes = _recipesOf(old);
+    if (value case {'day': final int day, 'recipeId': final String recipe}) {
+      recipes[day - 1] = recipe;
+    }
+    final now = DateTime.now();
+    return _proposed(
+      plan.id,
       snapshotId,
-      PlanRequest(
-        days: saved.days,
-        servings: servings ?? saved.servings,
-        budget: budget ?? saved.budget,
-        allergies: saved.allergies,
-        diets: saved.diets,
+      _draft(
+        recipes,
+        budget: name == 'budget' ? value as String : old.budget,
+        servings: name == 'servings' ? value as int : old.servings,
+        pantryCarrots: name == 'includePantry'
+            ? value == true &&
+                  entries.any((e) => e.ingredientId == carrots && e.usable(now))
+            : _carrotsAtHome(old),
       ),
+      PlanOutcome.changed,
+      'PREFERENCE_CHANGED',
     );
   }
 
@@ -417,23 +573,38 @@ class SyntheticCognitiveRepository implements CognitiveRepository {
     String draftId,
     String idempotencyKey,
   ) async {
-    if (_receipts.add(idempotencyKey)) {
-      _saved(plan);
-      _planVersion++;
-      _withCarrots = draftId.endsWith('1');
+    final saved = _plans[plan.id];
+    if (saved == null) throw const CognitiveFailure('MEAL_PLAN_NOT_FOUND');
+    if (!_receipts.contains(idempotencyKey)) {
+      _owned(plan);
+      final proposal = saved.proposals[draftId];
+      if (proposal == null) {
+        throw const CognitiveFailure('MEAL_PLAN_DRAFT_NOT_FOUND');
+      }
+      final (snapshot, base, draft) = proposal;
+      if (snapshot != snapshotId || base != plan.version) {
+        throw const CognitiveFailure('STALE_SNAPSHOT');
+      }
+      _receipts.add(idempotencyKey);
+      saved
+        ..version += 1
+        ..selected = draft;
     }
-    return _result(
-      snapshotId,
-      _planned!,
+    final basket = saved.selected.basket;
+    return PlanResult(
+      snapshotId: snapshotId,
       outcome: PlanOutcome.current,
-      withCarrots: _withCarrots,
+      plan: (id: plan.id, version: saved.version),
+      drafts: [saved.selected],
+      reasons: const [],
+      quote: basket == null ? null : _quote(basket),
     );
   }
 
   @override
   Future<void> deletePlan(PlanRef plan) async {
-    _saved(plan);
-    _planned = null;
+    _owned(plan);
+    _plans.remove(plan.id);
   }
 
   @override
@@ -445,6 +616,13 @@ class SyntheticCognitiveRepository implements CognitiveRepository {
   }) async {
     if (!_personalization.enabled) {
       throw const CognitiveFailure('CONSENT_REQUIRED');
+    }
+    final issued = _issued[recommendation.id];
+    if (issued == null) {
+      throw const CognitiveFailure('RECOMMENDATION_NOT_FOUND');
+    }
+    if (issued != _personalization.version) {
+      throw const CognitiveFailure('PREFERENCES_VERSION_CHANGED');
     }
     if (!_receipts.add(idempotencyKey)) return;
     feedback.add(event);
@@ -479,4 +657,13 @@ class SyntheticCognitiveRepository implements CognitiveRepository {
   @override
   Future<Personalization> resetPersonalization(Personalization current) async =>
       _changed(current, enabled: current.enabled);
+}
+
+class _Plan {
+  _Plan(this.selected);
+  int version = 0;
+  PlanDraft selected;
+
+  /// Snapshot, base version and draft for everything still confirmable.
+  final proposals = <String, (String, int, PlanDraft)>{};
 }

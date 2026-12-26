@@ -16,7 +16,7 @@ The `feature/marketplace-MKT-003` task branch applies the shared store, offer, i
 
 ## MKT-004 customer cognitive screens
 
-The Meals tab is the assistant. Its screens live in `mobile/lib/features/cognitive/` and call Java through `CognitiveRepository`; a missing provider shows as "not switched on yet". `MarketplaceCheckoutService.confirmQuote` replaces the cart with a quoted basket after rechecking the revision, products, unit prices, stock and pickup under the cart lock. For a preview without the pending Java providers, use a debug build with `PLATERA_COGNITIVE_FIXTURES=true`. Status and open contract points are in the [handover](../handovers/MKT-004-CUSTOMER-COGNITIVE.md).
+The Meals tab is the assistant. Its screens live in `mobile/lib/features/cognitive/` and call Java through `CognitiveRepository`, using the live pantry, meal plan, feedback, preference and recipe APIs since 27 December 2026. `MarketplaceCheckoutService.confirmQuote` replaces the cart with a quoted basket after rechecking the revision, products, unit prices, stock and pickup under the cart lock. For a preview without the pending Java providers, use a debug build with `PLATERA_COGNITIVE_FIXTURES=true`. Status and open contract points are in the [handover](../handovers/MKT-004-CUSTOMER-COGNITIVE.md).
 
 ## V3 delivery boundary
 

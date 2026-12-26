@@ -72,7 +72,10 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
     });
     try {
       final pantry = _usePantry
-          ? await ref.read(pantryProvider.future)
+          ? [
+              for (final entry in await ref.read(pantryProvider.future))
+                if (entry.usable(DateTime.now())) entry,
+            ]
           : const <PantryEntry>[];
       await ref
           .read(planProvider.notifier)
@@ -181,10 +184,7 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
         selected: _diets,
         onChanged: (value) => setState(() => _diets = value),
       ),
-      SwitchListTile(
-        contentPadding: EdgeInsets.zero,
-        title: const Text('Use my pantry first'),
-        subtitle: const Text('Nothing is deducted until you say you used it'),
+      PantrySwitch(
         value: _usePantry,
         onChanged: (value) => setState(() => _usePantry = value),
       ),
@@ -195,6 +195,12 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
         value: _accepted,
         onChanged: (value) => setState(() => _accepted = value ?? false),
       ),
+      if (_diets.isNotEmpty || (_hasAllergies ?? false))
+        const Text(
+          'PLATERA only plans around allergies and diets when today\'s food '
+          'has checked information. If it doesn\'t, you get no plan rather '
+          'than a guess.',
+        ),
       if (_problem != null)
         NoticeCard(title: 'No plan yet', message: _problem!, error: true),
       const SizedBox(height: AppSpacing.small),

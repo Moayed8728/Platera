@@ -61,6 +61,56 @@ class TestCognitive extends SyntheticCognitiveRepository {
     String recognitionId,
     PantryInput input,
   ) async => confirmed.add('$recognitionId ${input.ingredientId}');
+
+  /// Capability and key of every create request.
+  final creates = <(String, String)>[];
+  bool loseAdd = false;
+
+  @override
+  Future<void> addPantry(
+    PantryInput input,
+    String capability,
+    String idempotencyKey,
+  ) async {
+    creates.add((capability, idempotencyKey));
+    await super.addPantry(input, capability, idempotencyKey);
+    if (loseAdd) {
+      loseAdd = false;
+      throw const CognitiveFailure(CognitiveFailure.network);
+    }
+  }
+
+  final changes = <PlanChange>[];
+
+  @override
+  Future<PlanResult> planAlternatives(
+    PlanRef plan,
+    String snapshotId,
+    PlanChange change,
+  ) {
+    changes.add(change);
+    return super.planAlternatives(plan, snapshotId, change);
+  }
+
+  /// An item at home, with a date and storage the customer confirmed.
+  Future<void> own(
+    String ingredient,
+    String quantity, {
+    bool stored = true,
+  }) async {
+    final until = DateTime.now().add(const Duration(days: 9));
+    await super.addPantry(
+      PantryInput(
+        ingredientId: ingredient,
+        quantity: quantity,
+        unit: 'G',
+        expiresAt: stored ? until : null,
+        storageUntil: stored ? until : null,
+      ),
+      await pantryCapability(),
+      'seed',
+    );
+  }
 }
 
 /// Asks through the app's own Java client.
@@ -202,25 +252,156 @@ void main() {
       expect(find.text('Review basket'), findsNothing);
     });
 
-    testWidgets('pantry amounts are dropped only when the customer says so', (
+    testWidgets('only confirmed pantry amounts are sent, added up', (
       tester,
     ) async {
       final cognitive = TestCognitive();
-      await cognitive.addPantry(
-        const PantryInput(
-          ingredientId: SyntheticCognitiveRepository.rice,
-          quantity: '500',
-          unit: 'G',
-        ),
-        'seed',
+      await cognitive.own(SyntheticCognitiveRepository.rice, '200.5');
+      await cognitive.own(SyntheticCognitiveRepository.rice, '100');
+      await cognitive.own(
+        SyntheticCognitiveRepository.chicken,
+        '900',
+        stored: false,
+      );
+      await openAt(tester, '/customer/meals', cognitive: cognitive);
+      await tapOn(tester, find.text('Budget and needs'));
+      await tapOn(tester, find.text('Use my pantry'));
+      expect(find.textContaining('2 of 3 items'), findsOneWidget);
+      await ask(tester, 'RM20 for 2');
+      expect(cognitive.requests.single.pantry.single.quantity, '300.5');
+      // The rice at home makes the rice meal cheaper: only chicken is bought.
+      expect(find.text('RM 12.00'), findsOneWidget);
+      await tapOn(tester, find.text('Why this meal?').last);
+      await tapOn(tester, find.text('Ingredients'));
+      expect(find.textContaining('from your pantry'), findsOneWidget);
+    });
+
+    testWidgets('a pantry that changed is dropped only by choice', (
+      tester,
+    ) async {
+      final cognitive = TestCognitive();
+      await cognitive.own(SyntheticCognitiveRepository.rice, '500');
+      final container = await openAt(
+        tester,
+        '/customer/meals',
+        cognitive: cognitive,
+      );
+      final request = MealRequest(
+        'RM20 for 2',
+        pantry: pantryAmounts(cognitive.entries, DateTime.now()),
+      );
+      cognitive.entries.clear();
+      await container.read(assistantProvider.notifier).ask(request);
+      await tester.pumpAndSettle();
+      expect(find.text('Your pantry couldn\'t be used'), findsOneWidget);
+      await tapOn(tester, find.text('Search without my pantry'));
+      expect(cognitive.requests.last.pantry, isEmpty);
+      expect(find.textContaining('2 matches'), findsOneWidget);
+    });
+
+    testWidgets('nothing is sent when no pantry item can be counted', (
+      tester,
+    ) async {
+      final cognitive = TestCognitive();
+      await cognitive.own(
+        SyntheticCognitiveRepository.rice,
+        '500',
+        stored: false,
       );
       await openAt(tester, '/customer/meals', cognitive: cognitive);
       await tapOn(tester, find.text('Budget and needs'));
       await tapOn(tester, find.text('Use my pantry'));
       await ask(tester, 'RM20 for 2');
-      expect(cognitive.requests.single.pantry.single.quantity, '500');
-      await tapOn(tester, find.text('Search without my pantry'));
-      expect(cognitive.requests.last.pantry, isEmpty);
+      expect(cognitive.requests, isEmpty);
+      expect(find.textContaining('so nothing was sent'), findsOneWidget);
+    });
+
+    testWidgets('a pantry that covers the meal leaves nothing to buy', (
+      tester,
+    ) async {
+      final cognitive = TestCognitive();
+      await cognitive.own(SyntheticCognitiveRepository.chicken, '900');
+      await cognitive.own(SyntheticCognitiveRepository.carrots, '900');
+      await openAt(tester, '/customer/meals', cognitive: cognitive);
+      await tapOn(tester, find.text('Budget and needs'));
+      await tapOn(tester, find.text('Use my pantry'));
+      await ask(tester, 'RM20 for 2');
+      expect(find.text('Nothing to buy'), findsOneWidget);
+      expect(find.text('Review basket'), findsNothing);
+    });
+
+    testWidgets('chosen ingredients are written with their exact names', (
+      tester,
+    ) async {
+      final cognitive = TestCognitive();
+      await openAt(tester, '/customer/meals', cognitive: cognitive);
+      await tapOn(tester, find.text('Budget and needs'));
+      expect(find.textContaining('Set a budget first'), findsOneWidget);
+      await tapOn(tester, find.text('RM20'));
+      await tapOn(tester, find.text('Add'));
+      await tester.tap(find.text('Carrots'));
+      await tester.pumpAndSettle();
+      await tapOn(tester, find.text('Leave out'));
+      await tapOn(tester, find.text('Find meals'));
+      expect(cognitive.requests.single.text, 'RM20 for 2 without carrots');
+      expect(find.text('Chicken fried rice'), findsOneWidget);
+      expect(find.text('Chicken and carrot skillet'), findsNothing);
+    });
+
+    for (final (text, title, button) in [
+      (
+        'Plan meals for three days.',
+        'That\'s one for the meal planner',
+        'Plan meals',
+      ),
+      (
+        'Recommend affordable meals without seafood.',
+        'PLATERA needs a clearer request',
+        null,
+      ),
+      (
+        'Use ingredients already in my pantry.',
+        'Your pantry needs a budget too',
+        null,
+      ),
+      (
+        'What can I cook using rice and eggs?',
+        'PLATERA needs a clearer request',
+        null,
+      ),
+    ]) {
+      testWidgets('answers "$text" without a guess', (tester) async {
+        await openAt(tester, '/customer/meals');
+        await ask(tester, text);
+        expect(find.text(title), findsOneWidget);
+        expect(find.text('Review basket'), findsNothing);
+        if (button != null) {
+          await tapOn(tester, find.text(button));
+          expect(find.text('One basket, several dinners'), findsOneWidget);
+        }
+      });
+    }
+
+    testWidgets('matches and baskets say allergens were not checked', (
+      tester,
+    ) async {
+      await openAt(tester, '/customer/meals');
+      await ask(tester, 'RM20 for 2');
+      await tapOn(tester, find.text('Why this meal?').first);
+      expect(find.textContaining('Allergens weren\'t checked'), findsOneWidget);
+      await tapOn(tester, find.text('Review basket'));
+      expect(find.textContaining('Allergens weren\'t checked'), findsOneWidget);
+    });
+
+    testWidgets('a request limit says to wait and can be retried', (
+      tester,
+    ) async {
+      final cognitive = TestCognitive()..fail = 'RECOMMENDATION_RATE_LIMIT';
+      await openAt(tester, '/customer/meals', cognitive: cognitive);
+      await ask(tester, 'RM20 for 2');
+      expect(find.textContaining('Wait a minute'), findsOneWidget);
+      cognitive.fail = null;
+      await tapOn(tester, find.text('Try again'));
       expect(find.textContaining('2 matches'), findsOneWidget);
     });
 
@@ -464,7 +645,7 @@ void main() {
       await reviewBasket(tester);
       cognitive.quotes.clear();
       await tapOn(tester, find.text('Add basket to cart'));
-      expect(find.text('This match has expired'), findsOneWidget);
+      expect(find.text('This price check has expired'), findsOneWidget);
       await tapOn(tester, find.text('Get a fresh match'));
       expect(cognitive.requests, hasLength(2));
       expect((await server.cart()).items, isEmpty);
@@ -515,6 +696,94 @@ void main() {
       expect(cognitive.entries, isEmpty);
     });
 
+    testWidgets('storage is confirmed by the customer, never assumed', (
+      tester,
+    ) async {
+      final cognitive = TestCognitive();
+      await openAt(tester, '/customer/meals/pantry', cognitive: cognitive);
+      await tapOn(tester, find.text('Add ingredient'));
+      await tester.tap(find.text('Choose an ingredient'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Jasmine rice'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).last, '500');
+      await tester.pumpAndSettle();
+      expect(find.textContaining('I stored it'), findsNothing);
+      await tester.tap(find.text('No use-by date'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<CheckboxListTile>(find.byType(CheckboxListTile)).value,
+        isFalse,
+      );
+      await tester.tap(find.byType(CheckboxListTile));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Confirm and save'));
+      await tester.pumpAndSettle();
+      final saved = cognitive.entries.single;
+      expect(saved.storageUntil, saved.expiresAt);
+      expect(find.text('Ready for meals'), findsOneWidget);
+    });
+
+    testWidgets('a lost answer can never add an item twice', (tester) async {
+      final cognitive = TestCognitive()..loseAdd = true;
+      await openAt(tester, '/customer/meals/pantry', cognitive: cognitive);
+      await tapOn(tester, find.text('Add ingredient'));
+      await tester.tap(find.text('Choose an ingredient'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Jasmine rice'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).last, '500');
+      await tester.pumpAndSettle();
+      Future<void> save() async {
+        await tester.ensureVisible(find.text('Confirm and save'));
+        await tester.tap(find.text('Confirm and save'));
+        await tester.pumpAndSettle();
+      }
+
+      await save();
+      expect(find.textContaining('Can\'t reach PLATERA'), findsOneWidget);
+      // Changing the amount doesn't turn the retry into a second item.
+      await tester.enterText(find.byType(TextField).last, '600');
+      await tester.pumpAndSettle();
+      await save();
+      expect(find.textContaining('was saved after all'), findsOneWidget);
+      expect(cognitive.creates.map((sent) => sent.$1).toSet(), hasLength(1));
+      expect(cognitive.creates.map((sent) => sent.$2).toSet(), hasLength(2));
+      expect(cognitive.entries.single.quantity, '500');
+    });
+
+    testWidgets('old items warn before meals leave them out', (tester) async {
+      final cognitive = TestCognitive();
+      final now = DateTime.now();
+      final until = now.add(const Duration(days: 30));
+      for (final (id, days) in [('a', 80), ('b', 95)]) {
+        cognitive.entries.add(
+          PantryEntry(
+            id: id,
+            version: 1,
+            ingredientId: SyntheticCognitiveRepository.rice,
+            quantity: '5',
+            unit: 'G',
+            expiresAt: until,
+            storageUntil: until,
+            confirmedAt: now.subtract(Duration(days: days)),
+          ),
+        );
+      }
+      await openAt(tester, '/customer/meals/pantry', cognitive: cognitive);
+      expect(find.textContaining('1 ready for meals'), findsOneWidget);
+      expect(find.textContaining('to keep using it'), findsOneWidget);
+      expect(find.textContaining('for 90 days, so meals'), findsOneWidget);
+      await tapOn(tester, find.text('Still have it').last);
+      expect(cognitive.entries.last.inactive(DateTime.now()), isFalse);
+      expect(cognitive.entries.last.storageUntil, until);
+      await tester.drag(_page, const Offset(0, 5000));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('2 ready for meals'), findsOneWidget);
+    });
+
     testWidgets('a change on another device is never overwritten', (
       tester,
     ) async {
@@ -524,7 +793,11 @@ void main() {
         quantity: '500',
         unit: 'G',
       );
-      await cognitive.addPantry(rice, 'seed');
+      await cognitive.addPantry(
+        rice,
+        await cognitive.pantryCapability(),
+        'seed',
+      );
       await openAt(tester, '/customer/meals/pantry', cognitive: cognitive);
       await tapOn(tester, find.text('Edit'));
       await cognitive.correctPantry(
@@ -655,7 +928,7 @@ void main() {
       final cognitive = TestCognitive();
       final server = await cartWith(eggs);
       final container = await savedPlan(tester, cognitive, server);
-      final savedId = container.read(planProvider)!.saved!.id;
+      final savedTotal = container.read(planProvider)!.saved!.total;
       cognitive.changeOnFirstCheck = true;
 
       await tapOn(tester, find.text('Check for changes'));
@@ -670,7 +943,7 @@ void main() {
         findsOneWidget,
       );
       await tapOn(tester, find.text('Keep my current plan'));
-      expect(container.read(planProvider)!.saved!.id, savedId);
+      expect(container.read(planProvider)!.saved!.total, savedTotal);
 
       cognitive.changeOnFirstCheck = true;
       await tapOn(tester, find.text('Check for changes'));
@@ -678,6 +951,113 @@ void main() {
       expect(container.read(planProvider)!.saved!.total, '17.50');
       expect((await server.cart()).items.single.listingId, eggs);
       expect(server.confirmed, isEmpty);
+    });
+
+    testWidgets('a plan is confirmed, price-checked and moved to the cart', (
+      tester,
+    ) async {
+      final server = await cartWith(eggs);
+      final container = await savedPlan(tester, TestCognitive(), server);
+      await tapOn(tester, find.text('Confirm and review basket'));
+      expect(find.text('Review basket'), findsOneWidget);
+      expect((await server.cart()).items.single.listingId, eggs);
+      await tapOn(tester, find.text('Replace cart with basket'));
+      await tester.tap(find.text('Replace cart'));
+      await tester.pumpAndSettle();
+      expect((await server.cart()).total, '20.00');
+      expect(server.confirmed, hasLength(1));
+      expect(container.read(planProvider)!.saved, isNotNull);
+    });
+
+    testWidgets('an expired plan price check leads back to the plan', (
+      tester,
+    ) async {
+      final server = await cartWith(eggs);
+      await savedPlan(tester, TestCognitive(), server);
+      await tapOn(tester, find.text('Confirm and review basket'));
+      server.quotes.clear();
+      await tapOn(tester, find.text('Replace cart with basket'));
+      await tester.tap(find.text('Replace cart'));
+      await tester.pumpAndSettle();
+      expect(find.text('This price check has expired'), findsOneWidget);
+      expect((await server.cart()).items.single.listingId, eggs);
+      await tapOn(tester, find.text('Back to my plan'));
+      await tapOn(tester, find.text('Confirm and review basket'));
+      expect(server.quotes, hasLength(1));
+    });
+
+    testWidgets('saved plans and drafts are listed, reopened and deleted', (
+      tester,
+    ) async {
+      final cognitive = TestCognitive();
+      const request = PlanRequest(days: 3, servings: 2, budget: '40.00');
+      final draft = await cognitive.createPlan(
+        request,
+        await cognitive.planSnapshot(),
+      );
+      final other = await cognitive.createPlan(
+        const PlanRequest(days: 2, servings: 2, budget: '50.00'),
+        await cognitive.planSnapshot(),
+      );
+      await cognitive.confirmPlan(
+        other.plan!,
+        other.snapshotId,
+        other.drafts.single.id,
+        'k',
+      );
+      await openAt(tester, '/customer/meals/plans', cognitive: cognitive);
+      expect(find.textContaining('· Draft'), findsOneWidget);
+      expect(find.textContaining('· Saved'), findsOneWidget);
+
+      await tapOn(tester, find.text('3 days for 2'));
+      expect(find.textContaining('Still good'), findsOneWidget);
+      // The old draft expired with its snapshot; the check made a new one.
+      await tapOn(tester, find.text('Save this plan'));
+      expect(find.textContaining('Plan saved'), findsOneWidget);
+      await tapOn(tester, find.text('Delete plan'));
+      await tester.tap(find.widgetWithText(FilledButton, 'Delete plan'));
+      await tester.pumpAndSettle();
+      await tapOn(tester, find.text('See my plans'));
+      expect(find.text('3 days for 2'), findsNothing);
+      expect(find.text('2 days for 2'), findsOneWidget);
+      expect(draft.plan!.version, 0);
+    });
+
+    testWidgets('a what-if sends one change and nothing is saved by it', (
+      tester,
+    ) async {
+      final cognitive = TestCognitive();
+      final container = await savedPlan(tester, cognitive, FakeCheckout());
+      await tapOn(tester, find.text('What if?'));
+      await tester.tap(find.widgetWithText(ChoiceChip, 'Meal'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(ListTile, 'Chicken fried rice'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Check this change'));
+      await tester.pumpAndSettle();
+      expect(cognitive.changes.single.toJson(), {
+        'recipe': {
+          'day': 1,
+          'recipeId': SyntheticCognitiveRepository.friedRice,
+        },
+      });
+      expect(find.text('This change works'), findsOneWidget);
+      expect(container.read(planProvider)!.saved!.total, '20.00');
+      await tapOn(tester, find.text('Accept new plan'));
+      expect(container.read(planProvider)!.saved!.total, '17.50');
+    });
+
+    testWidgets('an allergy without checked facts gives no plan', (
+      tester,
+    ) async {
+      await openAt(tester, '/customer/meals/planner');
+      await tapOn(tester, find.text('RM40'));
+      await tapOn(tester, find.text('Yes'));
+      await tapOn(tester, find.text('Peanuts'));
+      await tapOn(tester, find.byType(Checkbox));
+      await tapOn(tester, find.text('Create my plan'));
+      expect(find.text('More information is needed'), findsOneWidget);
+      expect(find.text('Save this plan'), findsNothing);
     });
 
     testWidgets('an impossible what-if explains the blocker', (tester) async {
@@ -714,6 +1094,11 @@ void main() {
       expect(find.text('On. Nothing learned yet.'), findsOneWidget);
       container.read(routerProvider).pop();
       await tester.pumpAndSettle();
+      // Java accepts feedback only on matches made after the choice.
+      await tapOn(tester, find.text('Yes'));
+      expect(cognitive.feedback, isEmpty);
+      await tapOn(tester, find.text('Get a fresh match'));
+      await tapOn(tester, find.text('Why this meal?').first);
       await tapOn(tester, find.text('Yes'));
       final no = find.widgetWithText(ChoiceChip, 'No');
       expect(tester.widget<ChoiceChip>(no).onSelected, isNull);
@@ -752,14 +1137,7 @@ void main() {
       addTearDown(tester.view.reset);
       addTearDown(tester.platformDispatcher.clearAllTestValues);
       final cognitive = TestCognitive();
-      await cognitive.addPantry(
-        const PantryInput(
-          ingredientId: SyntheticCognitiveRepository.rice,
-          quantity: '500',
-          unit: 'G',
-        ),
-        'seed',
-      );
+      await cognitive.own(SyntheticCognitiveRepository.rice, '500');
       final server = await cartWith(chicken);
       final container = await openAt(
         tester,
@@ -794,6 +1172,7 @@ void main() {
         '/pantry',
         '/camera',
         '/planner',
+        '/plans',
         '/plan',
         '/personalization',
       ]) {

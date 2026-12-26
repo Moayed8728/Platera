@@ -59,16 +59,18 @@ public class JdbcReservationOperations implements ReservationOperations {
             return sameLines(existing, request.lines()) ? Result.ALREADY_APPLIED : Result.STATE_CONFLICT;
         }
         var store = jdbc.sql("""
-                        SELECT s.active AND owner.role = 'MERCHANT' AND owner.status = 'ACTIVE'
+                        SELECT s.merchant_id, s.active AND owner.role = 'MERCHANT' AND owner.status = 'ACTIVE'
                                AND owner.merchant_approval = 'APPROVED' AS selling
                         FROM store s JOIN app_user owner ON owner.id = s.merchant_id
                         WHERE s.id = :store FOR SHARE OF s
                         """)
-                .param("store", request.storeId()).query(Boolean.class).optional();
+                .param("store", request.storeId())
+                .query((row, index) -> new SellingStore(row.getObject("merchant_id", UUID.class), row.getBoolean("selling")))
+                .optional();
         if (store.isEmpty()) {
             return Result.STORE_MISMATCH;
         }
-        if (!store.get()) {
+        if (!store.get().selling()) {
             return Result.LISTING_UNAVAILABLE;
         }
 
@@ -78,9 +80,12 @@ public class JdbcReservationOperations implements ReservationOperations {
                 .param("ids", listingIds).query(UUID.class).list();
         Map<UUID, Boolean> productActive = new HashMap<>();
         if (!productIds.isEmpty()) {
-            jdbc.sql("SELECT id, active FROM product WHERE id IN (:ids) ORDER BY id FOR SHARE")
-                    .param("ids", productIds)
-                    .query((row, index) -> productActive.put(row.getObject("id", UUID.class), row.getBoolean("active")))
+            jdbc.sql("""
+                            SELECT id, active AND (merchant_id IS NULL OR merchant_id = :owner) AS sellable
+                            FROM product WHERE id IN (:ids) ORDER BY id FOR SHARE
+                            """)
+                    .param("ids", productIds).param("owner", store.get().owner())
+                    .query((row, index) -> productActive.put(row.getObject("id", UUID.class), row.getBoolean("sellable")))
                     .list();
         }
         Map<UUID, ListingRow> listings = new HashMap<>();
@@ -125,8 +130,11 @@ public class JdbcReservationOperations implements ReservationOperations {
         }
 
         var slot = lockSlot(request.pickupSlotId());
+        // The request timestamp can be stale after waiting for stock or pickup row locks.
+        Instant lockedAt = clock.instant();
         if (slot.isEmpty() || !slot.get().storeId().equals(request.storeId())
-                || !slot.get().startsAt().isAfter(request.requestedAt()) || slot.get().capacity().remaining() == 0) {
+                || !slot.get().startsAt().isAfter(request.requestedAt()) || !slot.get().startsAt().isAfter(lockedAt)
+                || slot.get().capacity().remaining() == 0) {
             return Result.PICKUP_UNAVAILABLE;
         }
 
@@ -134,7 +142,7 @@ public class JdbcReservationOperations implements ReservationOperations {
             return Result.PICKUP_UNAVAILABLE;
         }
 
-        var at = utc(request.requestedAt());
+        var at = utc(lockedAt);
         for (var line : lines) {
             var reserved = stock.get(line.listingId()).reserve(line.packages());
             jdbc.sql("UPDATE inventory SET reserved = :reserved WHERE listing_id = :listing")
@@ -259,6 +267,8 @@ public class JdbcReservationOperations implements ReservationOperations {
     private record Receipt(UUID listingId, int packages, String status) {}
 
     private record Booking(UUID slotId, String status) {}
+
+    private record SellingStore(UUID owner, boolean selling) {}
 
     private record Slot(UUID storeId, Instant startsAt, Instant endsAt, PickupCapacity capacity) {}
 }

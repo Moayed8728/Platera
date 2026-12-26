@@ -28,6 +28,7 @@ public class MerchantCatalog {
                    COALESCE(i.on_hand, 0) AS on_hand, COALESCE(i.reserved, 0) AS reserved,
                    CASE
                        WHEN NOT l.active OR NOT s.active OR NOT p.active OR owner.role <> 'MERCHANT'
+                            OR (p.merchant_id IS NOT NULL AND p.merchant_id <> s.merchant_id)
                             OR owner.status <> 'ACTIVE' OR owner.merchant_approval IS DISTINCT FROM 'APPROVED'
                             OR l.moderation_status <> 'VISIBLE' THEN 'INACTIVE'
                        WHEN l.expires_at <= :at THEN 'EXPIRED'

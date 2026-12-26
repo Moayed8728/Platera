@@ -53,8 +53,8 @@ Both are covered by tests on files. **They still need a run on a real Android de
 
 ## Gaps to decide
 
-1. **Browser access (Omar Elnamla).** `SecurityConfiguration` puts `POST /api/v1/pantry/create-capabilities` under the `/api/v1/pantry/*` rule, which allows only GET, PATCH and DELETE. A browser preflight from `localhost:7357` gets 403, so adding a pantry item fails in the web preview. Expected: allow POST on that path. Android and iOS are not affected. Not changed here because security changes need the owner's review.
-2. **Storage evidence (Garrah and Moayed).** `cognitive_listing_storage_evidence` has no provider. Without a row for each product, any plan that needs a purchase returns `NEEDS_CLARIFICATION` with `UNVERIFIED_FACT`. The [Merchant evidence](PHASE4-MERCHANT-ACCEPTANCE.md) confirms there is no approved way to enter it yet. The checks below inserted synthetic rows.
+1. **Browser access: fixed** on `fix/phase4-closure`. See the [closure report](PHASE4-CLOSURE.md).
+2. **Storage evidence: fixed** on the same branch. The store enters the label date for each listing.
 3. **Applying a substitution (Moayed).** `GET /ingredients/{id}/substitutions` works and the app shows the swap with its condition. Nothing accepts a confirmed one, and the proposed V15 migration only reserves the storage: recommendations always refuse `confirmedInputs.substitutions` and plan alternatives have no such change. Needed: for example `change: {substitution: {day, ingredientId, replacementId, condition, confirmed: true}}` on `POST /meal-plans/{id}/alternatives`, returning the usual `CHANGED` proposal.
 4. **Choosing another meal (Moayed).** `alternatives` accepts a recipe ID, but no endpoint lists recipes. The app offers only recipes already seen in a match or in the plan. Needed: for example `GET /api/v1/recipes?page&size` returning `{items: [{id, name}]}`.
 5. **Price change reason (Moayed).** A repair after a price change reports `BUDGET` even when the plan still fits. The app then says "A price changed". A separate `PRICE` reason would be clearer. `evidence.subjectId` is the old draft, so the app can't name the product.

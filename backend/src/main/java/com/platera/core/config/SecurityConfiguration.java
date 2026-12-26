@@ -73,6 +73,9 @@ public class SecurityConfiguration {
                         .requestMatchers(HttpMethod.GET, HEALTH, READINESS).permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/stores", "/api/v1/stores/*/listings",
                                 "/api/v1/stores/*/pickup-slots", "/api/v1/listings", "/api/v1/listings/*").permitAll()
+                        // Declared public in docs/contracts; 404 until a provider exists.
+                        .requestMatchers(HttpMethod.GET, "/api/v1/listings/*/availability", "/api/v1/recipes/*")
+                                .permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/auth/register", "/api/v1/auth/register/merchant",
                                 "/api/v1/auth/login").permitAll()
                         .requestMatchers("/error").permitAll()

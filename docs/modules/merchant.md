@@ -41,3 +41,7 @@ Phase 2 is accepted, but live writers still require the affected CORE-005 #47 pa
 The current product schema has no verified dietary/allergen evidence, so ProductDetails explicitly reports UNKNOWN for both. Names, descriptions and categories never become safety evidence. These are isolated values, not entities, API DTOs, Spring beans or persistence; InventoryBalance, PickupCapacity and their 14 original tests remain unchanged.
 
 The [contract proposal](../handovers/MER-002-CONTRACT-PROPOSAL.md) is **PROPOSAL, NOT APPROVED**. It covers owned catalog/inventory/pickup operations, conceptual receipts, replay/rollback and a candidate cross-module lock hierarchy, with numbered decisions for Moayed, Qaid and Elnamla. In particular, the shared product table has no merchant ownership field; one referencing listing cannot authorize a shared product edit. No shared contract, SQL allocation, endpoint, writer or Flutter screen is added. Garrah's scoped implementation and documentation were prepared with Codex assistance and require human review/assessed disclosure. #35 remains partially addressed.
+
+## Phase 4 integration acceptance
+
+Merchant operations from PR #106 and live Cognitive integration from PR #110 are merged. The [Merchant acceptance handover](../handovers/PHASE4-MERCHANT-ACCEPTANCE.md) records the automated order and catalog evidence, the outstanding joint #41 witness, and the decisions needed for authoritative allergen declarations and reviewed storage evidence.

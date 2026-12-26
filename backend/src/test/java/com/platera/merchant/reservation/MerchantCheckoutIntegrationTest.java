@@ -86,11 +86,16 @@ class MerchantCheckoutIntegrationTest extends PostgresIntegrationTest {
         UUID listing = listing("8.00", "5.00", 4);
         UUID slot = slot(2);
         var customer = customer();
+        assertStock(listing, 4, 0);
+        assertSlot(slot, 0);
         UUID orderId = UUID.fromString(JsonPath.read(checkout(customer, listing, 3, slot, "15.00")
                 .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString(), "$.id"));
+        assertStock(listing, 4, 3);
+        assertSlot(slot, 1);
 
         mvc.perform(get("/api/v1/merchant/stores/{s}/orders", store).header("Authorization", bearer(merchant)))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.total").value(1))
+                .andExpect(jsonPath("$.items[0].id").value(orderId.toString()))
                 .andExpect(jsonPath("$.items[0].items[0].listingId").value(listing.toString()))
                 .andExpect(jsonPath("$.items[0].items[0].packages").value(3))
                 .andExpect(jsonPath("$.items[0].total").value("15.00"));
@@ -104,8 +109,22 @@ class MerchantCheckoutIntegrationTest extends PostgresIntegrationTest {
         assertStock(listing, 1, 0);
         assertSlot(slot, 1);
         // A retried collection returns the order unchanged and consumes nothing more.
-        fulfill(orderId, "COLLECTED").andExpect(status().isOk());
+        fulfill(orderId, "COLLECTED").andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("COLLECTED"));
         assertStock(listing, 1, 0);
+        assertThat(jdbc.queryForList("""
+                SELECT o.status AS order_status, r.status AS stock_status, b.status AS pickup_status
+                FROM marketplace_order o
+                JOIN marketplace_order_line line ON line.order_id = o.id
+                JOIN stock_reservation r ON r.order_id = o.id AND r.listing_id = line.listing_id
+                    AND r.packages = line.packages
+                JOIN listing l ON l.id = r.listing_id AND l.product_id = line.product_id
+                JOIN inventory i ON i.listing_id = l.id
+                JOIN pickup_booking b ON b.order_id = o.id
+                WHERE o.id = ? AND l.id = ? AND l.store_id = ? AND b.pickup_slot_id = ?
+                """, orderId, listing, store, slot))
+                .containsExactly(Map.of("order_status", "COLLECTED", "stock_status", "COLLECTED",
+                        "pickup_status", "COLLECTED"));
         mvc.perform(post("/api/v1/orders/{id}/cancel", orderId).header("Authorization", bearer(customer)))
                 .andExpect(status().isConflict());
         assertStock(listing, 1, 0);

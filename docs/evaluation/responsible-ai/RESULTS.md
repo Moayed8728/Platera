@@ -10,7 +10,9 @@ Found on 26 December 2026 on `main` `ec4d9a7`. When a customer has no food in th
 | The first meal is rejected five times | **Still first** | It moves down |
 | A simulated customer who likes one of three meals, 40 rounds | Liked meal first in **0 of 40** | More often than without learning |
 
-No budget, stock or allergy rule is broken, and nothing is live. But "learning" would have no visible effect for a customer who only rejects.
+**Update, 27 December 2026:** recommendations are now live in Java, still with this ranking (both cases fail on `main` `48a6457`). The live route never sends pantry food, so equal scores are its normal case and a customer can see the dearer basket first.
+
+No budget, stock or allergy rule is broken. Learning is not live, but "learning" would have no visible effect for a customer who only rejects.
 
 **Suggested fix (Moayed):** break ties with `weighted_score`, which `ranking.py` already calculates. In an unsaved trial on the same 40 rounds, the liked meal came first 38 times with learning and 15 times without, and the cheapest meal always came first without learning. These rounds are invented, so this shows that the fix works, not that customers benefit.
 

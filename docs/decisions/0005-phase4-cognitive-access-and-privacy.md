@@ -1,14 +1,14 @@
 # ADR 0005 — Phase 4: access, consent and privacy for the cognitive features
 
-Status: **proposed** by Omar Elnamla, 26 December 2026, prepared with AI assistance (Claude Code). Moayed, Omar Qaid and Garrah have not reviewed it. It applies the CORE-005 decisions (D11–D13, D22, D23) and [ADR 0004](0004-administration-security-and-privacy.md) decision 7 to the features built in Phase 4. It adds no new API.
+Status: **proposed** by Omar Elnamla, 26 December 2026, updated 27 December, prepared with AI assistance (Claude Code). Moayed, Omar Qaid and Garrah have not reviewed it. It applies the CORE-005 decisions (D11–D13, D22, D23) and [ADR 0004](0004-administration-security-and-privacy.md) decision 7 to the features built in Phase 4. It adds no new API.
 
 ## 1. Who may call what
 
-`SecurityConfiguration` now has the role rule for every customer operation in the contracts, before the providers exist. Until a controller is added, a customer gets `404`. **A provider needs no security change** if it uses these paths.
+`SecurityConfiguration` now has the role rule for every customer operation in the contracts. Recommendations and the switched-off photo route have a provider since 27 December. For the others a customer gets `404` until a controller is added. **A provider needs no security change** if it uses these paths.
 
 | Paths under `/api/v1` | Role | Belongs to |
 |---|---|---|
-| `recommendations`, `ingredients/{id}/substitutions` | Customer | Nobody: nothing is stored |
+| `recommendations`, `ingredients/{id}/substitutions` | Customer | Nobody: the request is not stored. A result can carry a cart quote, which belongs to the customer for up to 10 minutes |
 | `recommendations/{id}/feedback` | Customer | The customer who received that recommendation |
 | `ingredient-recognitions`, `.../confirm` | Customer | The customer who sent the photo, for 10 minutes |
 | `pantry`, `pantry/{id}`, `.../consumptions` | Customer | The customer |
@@ -36,7 +36,7 @@ Merchants and administrators are refused. There is no administrator access to a 
 
 ## 2. Consent to personalization
 
-[`PersonalizationConsent`](../../backend/src/main/java/com/platera/administration/privacy/PersonalizationConsent.java) holds the rules, with tests. It stores nothing yet, because no table has been allocated.
+[`PersonalizationConsent`](../../backend/src/main/java/com/platera/administration/privacy/PersonalizationConsent.java) holds the rules, with tests. Moayed's `PreferenceStore` applies them. Its tables are reserved as V14 and do not exist yet.
 
 | Situation | Result |
 |---|---|
@@ -76,16 +76,17 @@ Merchants and administrators are refused. There is no administrator access to a 
 |---|---|---|
 | Photo | The request only | — |
 | Recognition receipt | 10 minutes, in memory | — |
+| Cart quote: products, amounts and prices | Up to 10 minutes, in memory | A restart |
 | Recommendation text and history | Not stored | — |
 | Meal plan, including its allergy codes | 30 days | The customer |
 | Feedback events | 30 days | Turning off, or reset |
 | Learned preferences | Until turned off or reset | — |
 | Pantry entry | 90 days after its last confirmation, with notice | The customer |
-| Replay receipts | 24 hours | Deleting the plan |
+| Replay receipts, including `pantry_create_capability` | 24 hours | Deleting the plan or the pantry entry they describe |
 
 Each table's change must include the job that deletes expired rows, and a test for it.
 
 ## Open decisions
 
 1. **Disabled accounts (Moayed, Omar Elnamla).** Accounts can be disabled but not deleted. Proposed: disabling blocks access at once, keeps the data, and the periods above still apply.
-2. **Name of the version conflict (Moayed).** The preferences contract gives `409` no code. Proposed: `PREFERENCES_VERSION_CHANGED`, like `PANTRY_VERSION_CHANGED`.
+2. **Name of the version conflict (Moayed).** The preferences contract gives `409` no code. Proposed: `PREFERENCES_VERSION_CHANGED`, like `PANTRY_VERSION_CHANGED`. `PreferenceStore` already uses it for feedback; the endpoint must also translate `VERSION_CHANGED` from `PersonalizationConsent` into it.

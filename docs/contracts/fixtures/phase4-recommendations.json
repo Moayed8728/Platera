@@ -92,7 +92,7 @@
     "response": {
       "contractVersion": 2,
       "snapshotId": "91000000-0000-4000-8000-000000000001",
-      "ruleVersion": "english-rules-v2+symbolic-search-mamdani-v1",
+      "ruleVersion": "english-rules-v2+symbolic-search-mamdani-v2",
       "outcome": "RECOMMENDED",
       "parsed": {
         "allergyStatement": "UNPROVIDED",

@@ -10,6 +10,7 @@ from referencing import Registry
 from referencing.jsonschema import DRAFT202012
 import yaml
 
+from app.knowledge import ALLERGEN_CODES
 from app.main import create_app
 
 
@@ -78,6 +79,11 @@ def test_legacy_incomplete_returns_legacy_clarification(client):
 def test_shared_error_fixtures():
     for value in FIXTURE["problems"].values():
         validate("business-draft.openapi.yaml", "Problem", value)
+
+
+def test_symbolic_allergen_vocabulary_matches_the_planning_contract():
+    document = yaml.safe_load((CONTRACTS / "planning-adaptation-draft.openapi.yaml").read_text(encoding="utf-8"))
+    assert ALLERGEN_CODES == set(document["components"]["schemas"]["AllergyCode"]["enum"])
 
 
 def test_camera_gate_refuses_upload_before_reading_body(client):

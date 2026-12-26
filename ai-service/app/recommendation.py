@@ -119,7 +119,7 @@ class LegacyResult(WireModel):
 class RecommendationResult(WireModel):
     contractVersion: Literal[2] = 2
     snapshotId: UUID
-    ruleVersion: str = "english-rules-v2+symbolic-search-mamdani-v1"
+    ruleVersion: str = "english-rules-v2+symbolic-search-mamdani-v2"
     outcome: Literal["RECOMMENDED", "NEEDS_CLARIFICATION", "NO_FEASIBLE_RECIPE", "INCOMPLETE"]
     parsed: Parsed
     clarifications: list[str] = Field(max_length=25)

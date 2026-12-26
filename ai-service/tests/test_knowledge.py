@@ -78,6 +78,21 @@ def test_complete_reviewed_facts_and_conflicts(graph):
     assert KnowledgeGraph(graph.snapshot, allergens).derive(recipe, 2, Constraints(allergies=frozenset({"peanut"}))).outcome == "BLOCKED"
 
 
+@pytest.mark.parametrize("asked,declared", [
+    ("peanuts", "peanut"), ("peanut", "peanuts"), ("prawn", "crustaceans"), ("milk", "unreviewed-code"),
+])
+def test_unaligned_allergen_vocabulary_cannot_authorize_ingredients_or_products(graph, asked, declared):
+    offer = graph.snapshot.listings[0]
+    subject_ids = {"ingredient": offer.ingredientId, "product": offer.productId}
+    facts = tuple(SafetyFact(kind, key, "Synthetic", complete_allergens=frozenset({declared}))
+                  for kind, key in subject_ids.items())
+    guarded = KnowledgeGraph(graph.snapshot, facts)
+    constraints = Constraints(allergies=frozenset({asked}))
+    for kind, key in subject_ids.items():
+        assert guarded.decision(guarded.safety_evidence(kind, key, constraints)) == "UNKNOWN"
+    assert guarded.derive(next(iter(guarded.recipes)), 2, constraints).outcome == "NEEDS_CLARIFICATION"
+
+
 def test_substitution_requires_direction_condition_and_confirmation(graph):
     recipe = next(iter(graph.recipes))
     rule = graph.snapshot.substitutions[0]

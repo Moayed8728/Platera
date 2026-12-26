@@ -45,3 +45,5 @@ The [contract proposal](../handovers/MER-002-CONTRACT-PROPOSAL.md) is **PROPOSAL
 ## Phase 4 integration acceptance
 
 Merchant operations from PR #106 and live Cognitive integration from PR #110 are merged. The [Merchant acceptance handover](../handovers/PHASE4-MERCHANT-ACCEPTANCE.md) records the automated order and catalog evidence, the outstanding joint #41 witness, and the decisions needed for authoritative allergen declarations and reviewed storage evidence.
+
+**Label dates (Phase 4 closure).** `PUT` and `DELETE /api/v1/merchant/stores/{storeId}/listings/{listingId}/storage-evidence` record or withdraw how long the packages keep, as the store read it on the label. The merchant must confirm the check. The date is never taken from `expiresAt`. Adding packages or changing `expiresAt` withdraws it. Meal plans buy only listings with a date after the last meal.

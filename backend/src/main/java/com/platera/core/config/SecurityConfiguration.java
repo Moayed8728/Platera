@@ -123,6 +123,11 @@ public class SecurityConfiguration {
                 "/api/v1/recommendations/*/feedback")) {
             source.registerCorsConfiguration(path, replayable);
         }
+        // The first matching pattern wins, so this POST-only path goes before /api/v1/pantry/*.
+        source.registerCorsConfiguration("/api/v1/pantry/create-capabilities", checkout);
+        var replaceable = new CorsConfiguration(business);
+        replaceable.setAllowedMethods(List.of("PUT", "DELETE", "OPTIONS"));
+        source.registerCorsConfiguration("/api/v1/merchant/stores/*/listings/*/storage-evidence", replaceable);
         var erasable = new CorsConfiguration(business);
         erasable.setAllowedMethods(List.of("GET", "PATCH", "DELETE", "OPTIONS"));
         for (var path : List.of("/api/v1/pantry/*", "/api/v1/meal-plans/*", "/api/v1/cognitive-preferences")) {

@@ -37,12 +37,15 @@ public class MerchantListingService {
     private final JdbcClient jdbc;
     private final OwnedStoreLocks stores;
     private final MerchantCatalog catalog;
+    private final MerchantStorageEvidenceService storage;
     private final Clock clock;
 
-    public MerchantListingService(JdbcClient jdbc, OwnedStoreLocks stores, MerchantCatalog catalog, Clock clock) {
+    public MerchantListingService(JdbcClient jdbc, OwnedStoreLocks stores, MerchantCatalog catalog,
+                                  MerchantStorageEvidenceService storage, Clock clock) {
         this.jdbc = jdbc;
         this.stores = stores;
         this.catalog = catalog;
+        this.storage = storage;
         this.clock = clock;
     }
 
@@ -54,12 +57,16 @@ public class MerchantListingService {
         long total = jdbc.sql("SELECT count(*) FROM listing WHERE store_id = :store")
                 .param("store", storeId).query(Long.class).single();
         var rows = jdbc.sql("""
-                        SELECT id, active, moderation_status FROM listing WHERE store_id = :store
-                        ORDER BY expires_at, id LIMIT :limit OFFSET :offset
+                        SELECT l.id, l.active, l.moderation_status, e.valid_until
+                        FROM listing l LEFT JOIN cognitive_listing_storage_evidence e
+                            ON e.listing_id = l.id AND e.valid_until > :now
+                        WHERE l.store_id = :store
+                        ORDER BY l.expires_at, l.id LIMIT :limit OFFSET :offset
                         """)
-                .param("store", storeId).param("limit", size).param("offset", (long) page * size)
+                .param("store", storeId).param("now", utc(now))
+                .param("limit", size).param("offset", (long) page * size)
                 .query((row, index) -> new Flags(row.getObject("id", UUID.class), row.getBoolean("active"),
-                        row.getString("moderation_status")))
+                        row.getString("moderation_status"), row.getObject("valid_until", OffsetDateTime.class)))
                 .list();
         var items = rows.stream().map(flags -> catalog.offer(flags.id(), now)
                         .map(offer -> owned(offer, flags)).orElseThrow(MerchantProblem::listingNotFound))
@@ -133,8 +140,10 @@ public class MerchantListingService {
                         "A listing for an inactive product cannot be activated.");
             }
         }
-        if (change.onHand() != null) {
-            recount(listingId, change.onHand(), merchant, now);
+        boolean restocked = change.onHand() != null && recount(listingId, change.onHand(), merchant, now);
+        if (restocked || !terms.expiresAt().equals(current.expiresAt())) {
+            // Added packages or a new deadline may mean another batch, so its label has to be checked again.
+            storage.forget(listingId);
         }
         jdbc.sql("""
                 UPDATE listing SET original_price = :original, discounted_price = :discounted,
@@ -147,8 +156,12 @@ public class MerchantListingService {
         return view(listingId, now);
     }
 
-    /** Absolute physical count. Reserved packages belong to orders and are never displaced by a recount. */
-    private void recount(UUID listingId, int onHand, AuthenticatedUser merchant, Instant now) {
+    /**
+     * Absolute physical count. Reserved packages belong to orders and are never displaced by a recount.
+     *
+     * @return whether packages were added
+     */
+    private boolean recount(UUID listingId, int onHand, AuthenticatedUser merchant, Instant now) {
         var balance = jdbc.sql("SELECT on_hand, reserved FROM inventory WHERE listing_id = :listing FOR UPDATE")
                 .param("listing", listingId)
                 .query((row, index) -> new InventoryBalance(row.getInt("on_hand"), row.getInt("reserved")))
@@ -157,7 +170,7 @@ public class MerchantListingService {
             jdbc.sql("INSERT INTO inventory (listing_id, on_hand, reserved) VALUES (:listing, :onHand, 0)")
                     .param("listing", listingId).param("onHand", onHand).update();
             recordAdjustment(listingId, merchant, "INITIAL", null, onHand, 0, now);
-            return;
+            return onHand > 0;
         }
         InventoryBalance counted;
         try {
@@ -170,6 +183,7 @@ public class MerchantListingService {
                 .param("onHand", counted.onHand()).param("listing", listingId).update();
         recordAdjustment(listingId, merchant, "RECOUNT", balance.get().onHand(), counted.onHand(),
                 counted.reserved(), now);
+        return counted.onHand() > balance.get().onHand();
     }
 
     /** Append-only stock history (V11 inventory_adjustment); order movements live in stock_reservation. */
@@ -235,7 +249,8 @@ public class MerchantListingService {
                 terms.discountPercentage().setScale(2, RoundingMode.HALF_UP).toPlainString(),
                 offer.expiresAt(), offer.packageQuantity().stripTrailingZeros().toPlainString(), offer.packageUnit(),
                 flags.active(), flags.moderation(), offer.eligibility(), offer.onHand(), offer.reserved(),
-                offer.onHand() - offer.reserved(), offer.availablePackages());
+                offer.onHand() - offer.reserved(), offer.availablePackages(),
+                flags.storageUntil() == null ? null : flags.storageUntil().toInstant());
     }
 
     private ListingView view(UUID listingId, Instant now) {
@@ -271,5 +286,5 @@ public class MerchantListingService {
 
     private record ProductAccess(UUID owner, boolean active) {}
 
-    private record Flags(UUID id, boolean active, String moderation) {}
+    private record Flags(UUID id, boolean active, String moderation, OffsetDateTime storageUntil) {}
 }

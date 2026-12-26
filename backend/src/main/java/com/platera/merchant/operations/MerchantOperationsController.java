@@ -1,28 +1,32 @@
 package com.platera.merchant.operations;
 
 import com.platera.administration.auth.AuthenticatedUser;
-import com.platera.merchant.operations.MerchantOperationDtos.ListingChange;
-import com.platera.merchant.operations.MerchantOperationDtos.ListingInput;
-import com.platera.merchant.operations.MerchantOperationDtos.ListingView;
-import com.platera.merchant.operations.MerchantOperationDtos.PickupInput;
-import com.platera.merchant.operations.MerchantOperationDtos.PickupSlotView;
 import com.platera.merchant.operations.MerchantCatalogDtos.MerchantListing;
 import com.platera.merchant.operations.MerchantCatalogDtos.MerchantPickupSlot;
 import com.platera.merchant.operations.MerchantCatalogDtos.MerchantStore;
 import com.platera.merchant.operations.MerchantCatalogDtos.MerchantStoreSummary;
 import com.platera.merchant.operations.MerchantCatalogDtos.Page;
 import com.platera.merchant.operations.MerchantCatalogDtos.PickupChange;
+import com.platera.merchant.operations.MerchantCatalogDtos.StorageEvidence;
+import com.platera.merchant.operations.MerchantCatalogDtos.StorageEvidenceInput;
 import com.platera.merchant.operations.MerchantCatalogDtos.StoreChange;
+import com.platera.merchant.operations.MerchantOperationDtos.ListingChange;
+import com.platera.merchant.operations.MerchantOperationDtos.ListingInput;
+import com.platera.merchant.operations.MerchantOperationDtos.ListingView;
+import com.platera.merchant.operations.MerchantOperationDtos.PickupInput;
+import com.platera.merchant.operations.MerchantOperationDtos.PickupSlotView;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import java.util.UUID;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -39,13 +43,16 @@ import org.springframework.web.bind.annotation.RestController;
 public class MerchantOperationsController {
     private final MerchantStoreService stores;
     private final MerchantListingService listings;
+    private final MerchantStorageEvidenceService storage;
     private final MerchantPickupService pickups;
     private final MerchantFulfillmentService fulfillment;
 
     public MerchantOperationsController(MerchantStoreService stores, MerchantListingService listings,
+                                        MerchantStorageEvidenceService storage,
                                         MerchantPickupService pickups, MerchantFulfillmentService fulfillment) {
         this.stores = stores;
         this.listings = listings;
+        this.storage = storage;
         this.pickups = pickups;
         this.fulfillment = fulfillment;
     }
@@ -136,6 +143,20 @@ public class MerchantOperationsController {
                               @Valid @RequestBody ListingChange change,
                               @AuthenticationPrincipal AuthenticatedUser merchant) {
         return listings.update(merchant, storeId, listingId, change);
+    }
+
+    @PutMapping("/listings/{listingId}/storage-evidence")
+    StorageEvidence recordStorageEvidence(@PathVariable UUID storeId, @PathVariable UUID listingId,
+                                          @Valid @RequestBody StorageEvidenceInput input,
+                                          @AuthenticationPrincipal AuthenticatedUser merchant) {
+        return storage.record(merchant, storeId, listingId, input.storageUntil());
+    }
+
+    @DeleteMapping("/listings/{listingId}/storage-evidence")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void withdrawStorageEvidence(@PathVariable UUID storeId, @PathVariable UUID listingId,
+                                 @AuthenticationPrincipal AuthenticatedUser merchant) {
+        storage.withdraw(merchant, storeId, listingId);
     }
 
     @PostMapping("/pickup-slots")

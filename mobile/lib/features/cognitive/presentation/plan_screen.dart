@@ -359,6 +359,7 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
             '• One meal a day for the same number of people\n'
             '• The first meal is about 6 hours after you create the plan\n'
             '• Amounts are uncooked, and leftovers aren\'t cooked food\n'
+            '• Food to buy keeps until the date its store read on the label\n'
             '• You store food as its label says\n'
             '• Nothing is reserved, and your pantry isn\'t deducted',
           ),

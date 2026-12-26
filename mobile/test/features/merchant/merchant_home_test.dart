@@ -4,7 +4,9 @@ import 'package:platera/core/session/session.dart';
 import 'package:platera/features/administration/presentation/account_screen.dart';
 import 'package:platera/features/merchant/catalog_listing.dart';
 import 'package:platera/features/merchant/data/merchant_api.dart';
+import 'package:platera/features/merchant/presentation/merchant_fields.dart';
 import 'package:platera/features/merchant/presentation/merchant_format.dart';
+import 'package:platera/features/merchant/presentation/merchant_listings.dart';
 
 import '../../support/fakes.dart';
 
@@ -17,6 +19,7 @@ class FakeMerchantApi implements MerchantApi {
   final productList = <MerchantProduct>[];
   final fulfilled = <(String, OrderStatus)>[];
   final listingUpdates = <Map<String, Object?>>[];
+  final storageDates = <DateTime?>[];
   int pageSize = 50;
   final savedProducts = <ProductFields>[];
   MerchantFailure? failStores;
@@ -112,6 +115,17 @@ class FakeMerchantApi implements MerchantApi {
   }
 
   @override
+  Future<void> recordStorageDate(
+    String storeId,
+    String listingId,
+    DateTime storageUntil,
+  ) async => storageDates.add(storageUntil);
+
+  @override
+  Future<void> withdrawStorageDate(String storeId, String listingId) async =>
+      storageDates.add(null);
+
+  @override
   Future<MerchantPage<InventoryEntry>> inventoryHistory(
     String storeId,
     String listingId,
@@ -202,6 +216,7 @@ MerchantListing syntheticListing({
   String id = 'listing-1',
   int onHand = 6,
   int reserved = 2,
+  DateTime? storageUntil,
 }) => MerchantListing(
   id: id,
   storeId: 'store-1',
@@ -219,7 +234,20 @@ MerchantListing syntheticListing({
   onHand: onHand,
   reserved: reserved,
   availablePackages: onHand - reserved,
+  storageUntil: storageUntil,
 );
+
+Future<void> scrollSheet(WidgetTester tester, Finder target) =>
+    tester.scrollUntilVisible(
+      target,
+      200,
+      scrollable: find
+          .descendant(
+            of: find.byType(EditListingSheet),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
 
 Future<FakeMerchantApi> startMerchant(
   WidgetTester tester, {
@@ -369,6 +397,77 @@ void main() {
         'onHand': 8,
         'active': null,
       });
+    });
+
+    testWidgets('a label date needs its own date and a confirmed check', (
+      tester,
+    ) async {
+      final api = seeded();
+      await startMerchant(tester, api: api);
+      await tester.tap(find.text('Listings'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('No label date, so not used in meal plans'),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Synthetic chicken breast, 500 g'));
+      await tester.pumpAndSettle();
+      final save = find.widgetWithText(OutlinedButton, 'Save label date');
+      final check = find.byType(CheckboxListTile);
+      await scrollSheet(tester, save);
+      // The sale deadline is not offered as the label date.
+      expect(
+        find.descendant(
+          of: find.byType(KlDateTimeField).last,
+          matching: find.text('Choose'),
+        ),
+        findsOneWidget,
+      );
+      expect(tester.widget<OutlinedButton>(save).onPressed, isNull);
+      await tester.tap(check);
+      await tester.pumpAndSettle();
+      await tester.tap(save);
+      await tester.pumpAndSettle();
+      expect(find.text('Choose the date on the label'), findsOneWidget);
+      expect(api.storageDates, isEmpty);
+
+      await tester.tap(find.byType(KlDateTimeField).last);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Next month'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('15'));
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+      // Choosing another date clears the earlier confirmation.
+      expect(tester.widget<OutlinedButton>(save).onPressed, isNull);
+      await tester.tap(check);
+      await tester.pumpAndSettle();
+      await tester.tap(save);
+      await tester.pumpAndSettle();
+      expect(api.storageDates.single!.isAfter(DateTime.now()), isTrue);
+      expect(api.listingUpdates, isEmpty);
+    });
+
+    testWidgets('a saved label date is shown and can be removed', (
+      tester,
+    ) async {
+      final api = seeded();
+      api.listingsByStore['store-1'] = [
+        syntheticListing(storageUntil: DateTime.utc(2030, 1, 19, 4)),
+      ];
+      await startMerchant(tester, api: api);
+      await tester.tap(find.text('Listings'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Keeps until'), findsOneWidget);
+      await tester.tap(find.text('Synthetic chicken breast, 500 g'));
+      await tester.pumpAndSettle();
+      final remove = find.text('Remove label date');
+      await scrollSheet(tester, remove);
+      await tester.tap(remove);
+      await tester.pumpAndSettle();
+      expect(api.storageDates, [null]);
     });
 
     testWidgets('server conflicts are explained', (tester) async {
@@ -542,6 +641,14 @@ void main() {
       await tester.tap(find.text('Synthetic rice'));
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull, reason: 'product form');
+      Navigator.of(tester.element(find.byType(Form))).pop();
+      await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(Icons.inventory_2_outlined).last);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Synthetic chicken breast, 500 g'));
+      await tester.pumpAndSettle();
+      await scrollSheet(tester, find.text('Save label date'));
+      expect(tester.takeException(), isNull, reason: 'label date');
     });
 
     testWidgets('listed products keep their identity fields', (tester) async {

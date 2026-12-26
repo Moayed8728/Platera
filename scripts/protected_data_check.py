@@ -6,6 +6,7 @@ Reads only what is in Git, and prints no label or photo name. The held-out photo
 v0.3 labels are kept outside Git by their custodians, so their content is not checked here.
 """
 import argparse
+import ast
 import json
 import re
 import subprocess
@@ -86,11 +87,27 @@ def gate_checks(files):
         value.startswith("WITHHELD") for value in activation)
 
 
+def photo_routes(source):
+    """Functions registered on a path that contains `ingredient-recognitions`."""
+    return [node for node in ast.walk(ast.parse(source)) if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+            and any("ingredient-recognitions" in ast.unparse(decorator) for decorator in node.decorator_list)]
+
+
+def takes_input(route):
+    """True unless every parameter is a dependency, such as the service token. FastAPI reads the body for any other."""
+    given = route.args
+    parameters = [*given.posonlyargs, *given.args, *given.kwonlyargs]
+    return bool(given.vararg or given.kwarg) or any(
+        parameter.annotation is None or "Depends(" not in ast.unparse(parameter.annotation) for parameter in parameters)
+
+
 def runtime_checks(root=ROOT):
-    service = "\n".join(path.read_text(encoding="utf-8") for path in sorted((root / "ai-service/app").rglob("*.py")))
+    sources = [path.read_text(encoding="utf-8") for path in sorted((root / "ai-service/app").rglob("*.py"))]
     image = (root / "ai-service/Dockerfile").read_text(encoding="utf-8")
-    yield "recognition: the running service has no image model or upload route", not re.search(
-        r"\btorch\b|\bPIL\b|cnn\.pt|ingredient-recognitions|UploadFile", service)
+    yield "recognition: the running service has no image model or decoder", not any(re.search(
+        r"\b(torch|torchvision|PIL|cv2|onnxruntime|tensorflow)\b|cnn\.pt|UploadFile", source) for source in sources)
+    yield "recognition: the photo route cannot receive a photo", not any(
+        takes_input(route) for source in sources for route in photo_routes(source))
     yield "recognition: the service image contains no model files", not re.search(r"COPY.*models|torch", image)
 
 

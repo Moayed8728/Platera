@@ -34,6 +34,16 @@ public class SecurityConfiguration {
     private static final String HEALTH = "/api/v1/health";
     private static final String READINESS = HEALTH + "/ready";
 
+    /**
+     * Customer cognitive operations in docs/contracts that declare {@code x-required-role: customer}. The role rule is
+     * in place before the providers: until a controller exists, a customer gets 404 and everyone else is refused.
+     */
+    private static final String[] CUSTOMER_COGNITIVE = {
+            "/api/v1/recommendations/**", "/api/v1/ingredients/*/substitutions", "/api/v1/ingredient-recognitions/**",
+            "/api/v1/pantry/**", "/api/v1/meal-plan-snapshots", "/api/v1/meal-plans/**",
+            "/api/v1/cognitive-preferences"
+    };
+
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http, AccountJwtAuthenticationConverter accounts)
             throws Exception {
@@ -71,6 +81,7 @@ public class SecurityConfiguration {
                         .requestMatchers(HttpMethod.POST, "/api/v1/users/me/password").authenticated()
                         .requestMatchers("/api/v1/cart", "/api/v1/checkout/**", "/api/v1/orders/**")
                                 .hasRole(Role.CUSTOMER.name())
+                        .requestMatchers(CUSTOMER_COGNITIVE).hasRole(Role.CUSTOMER.name())
                         .requestMatchers("/api/v1/admin/**").hasRole(Role.ADMIN.name())
                         .requestMatchers("/api/v1/merchant/**")
                                 .hasAuthority(AuthenticatedUser.APPROVED_MERCHANT_AUTHORITY)
@@ -102,6 +113,18 @@ public class SecurityConfiguration {
         checkoutCommit.setAllowedHeaders(List.of("Authorization", "Content-Type", "Idempotency-Key"));
         source.registerCorsConfiguration("/api/v1/checkout", checkoutCommit);
         source.registerCorsConfiguration("/api/v1/orders/*/cancel", checkout);
+        var replayable = new CorsConfiguration(business);
+        replayable.setAllowedMethods(List.of("GET", "POST", "OPTIONS"));
+        replayable.setAllowedHeaders(List.of("Authorization", "Content-Type", "Idempotency-Key"));
+        for (var path : List.of("/api/v1/pantry", "/api/v1/pantry/*/consumptions", "/api/v1/meal-plans/*/confirm",
+                "/api/v1/recommendations/*/feedback")) {
+            source.registerCorsConfiguration(path, replayable);
+        }
+        var erasable = new CorsConfiguration(business);
+        erasable.setAllowedMethods(List.of("GET", "PATCH", "DELETE", "OPTIONS"));
+        for (var path : List.of("/api/v1/pantry/*", "/api/v1/meal-plans/*", "/api/v1/cognitive-preferences")) {
+            source.registerCorsConfiguration(path, erasable);
+        }
         source.registerCorsConfiguration("/api/v1/**", business);
         return source;
     }

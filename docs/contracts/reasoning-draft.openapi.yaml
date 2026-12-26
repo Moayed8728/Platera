@@ -1,14 +1,15 @@
 openapi: 3.1.0
 info:
   title: PLATERA candidate internal reasoning API
-  version: 0.1.0-draft
-  description: Accepted CORE-005 recommendation contract. The Java-to-Python provider is scheduled for Phase 4.
+  version: 0.2.0
+  description: CORE-005 recommendation contract using the Java snapshot DTO. The public Java provider follows independent validation.
 security:
   - ServiceToken: []
 paths:
   /internal/v1/recommendations:
     post:
       operationId: computeRecommendations
+      x-max-request-bytes: 8388608
       requestBody:
         required: true
         content:
@@ -24,6 +25,8 @@ paths:
                 oneOf: [{$ref: '#/components/schemas/Result'}, {$ref: './business-draft.openapi.yaml#/components/schemas/RecommendationsV2'}]
         '401':
           $ref: './cognitive.openapi.yaml#/paths/~1internal~1v1~1health/get/responses/401'
+        '413':
+          description: Snapshot exceeds the allowed wire size.
         '422':
           description: Invalid snapshot.
 components:
@@ -35,6 +38,7 @@ components:
       allOf:
         - $ref: '#/components/schemas/SnapshotFields'
         - not: {required: [contractVersion]}
+      unevaluatedProperties: false
     SnapshotV2:
       allOf:
         - $ref: '#/components/schemas/SnapshotFields'
@@ -72,36 +76,23 @@ components:
       required: [referenceTime, text, recipes, listings, ingredients, substitutions]
       properties:
         referenceTime: {type: string, format: date-time}
-        text: {type: string, minLength: 1, maxLength: 500}
+        text: {$ref: './snapshot-validation.schema.yaml#/$defs/Note'}
         recipes:
           type: array
           maxItems: 200
-          items: {$ref: './business-draft.openapi.yaml#/components/schemas/Recipe'}
+          items: {$ref: './snapshot-validation.schema.yaml#/$defs/Recipe'}
         listings:
           type: array
           maxItems: 1000
-          items:
-            allOf:
-              - $ref: './business-draft.openapi.yaml#/components/schemas/Listing'
-              - type: object
-                required: [ingredientId]
-                properties:
-                  ingredientId:
-                    anyOf: [{$ref: '#/components/schemas/Id'}, {type: 'null'}]
+          items: {$ref: './snapshot-validation.schema.yaml#/$defs/Offer'}
         ingredients:
           type: array
           maxItems: 500
-          items:
-            type: object
-            required: [id, name, aliases]
-            properties:
-              id: {$ref: '#/components/schemas/Id'}
-              name: {type: string}
-              aliases: {type: array, items: {type: string}}
+          items: {$ref: './snapshot-validation.schema.yaml#/$defs/Ingredient'}
         substitutions:
           type: array
           maxItems: 500
-          items: {$ref: './business-draft.openapi.yaml#/components/schemas/Substitution'}
+          items: {$ref: './snapshot-validation.schema.yaml#/$defs/Substitution'}
     Result:
       type: object
       required: [outcome, parsed, candidates]

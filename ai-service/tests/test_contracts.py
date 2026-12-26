@@ -22,6 +22,10 @@ def test_implemented_python_operations_match_contract(monkeypatch):
     live = create_app().openapi()["paths"]
     assert live.keys() == spec["paths"].keys()
     for path, operations in spec["paths"].items():
+        if "$ref" in operations:
+            linked, fragment = operations["$ref"].split("#/paths/", 1)
+            linked_spec, _ = read_from_filename(str(CONTRACTS / linked))
+            operations = linked_spec["paths"][fragment.replace("~1", "/").replace("~0", "~")]
         assert live[path].keys() == operations.keys()
         for method, operation in operations.items():
             assert operation["responses"].keys() <= live[path][method]["responses"].keys()

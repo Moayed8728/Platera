@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: PLATERA internal cognitive API
-  version: 0.2.0
+  version: 0.3.0
 paths:
   /health/live:
     get:
@@ -62,6 +62,16 @@ paths:
                 required: [detail]
                 properties:
                   detail: {const: Invalid snapshot}
+  /internal/v1/recommendations:
+    $ref: './reasoning-draft.openapi.yaml#/paths/~1internal~1v1~1recommendations'
+  /internal/v1/ingredient-recognitions:
+    post:
+      operationId: recognitionGate
+      description: Withheld recognition provider. The service checks the token and returns the manual-entry problem without reading the image.
+      security: [{ServiceToken: []}]
+      responses:
+        '401': {$ref: './recognition.openapi.yaml#/components/responses/Problem'}
+        '503': {$ref: './recognition.openapi.yaml#/components/responses/Problem'}
 components:
   securitySchemes:
     ServiceToken:

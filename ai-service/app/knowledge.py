@@ -12,6 +12,20 @@ from uuid import UUID
 from app.snapshot import Snapshot
 
 
+# Shared codes from the planning/adaptation contract. Legacy development data uses
+# both "peanut" and "peanuts"; disagreement about the spelling requires confirmation.
+ALLERGEN_CODES = frozenset({
+    "celery", "cereals-containing-gluten", "crustaceans", "eggs", "fish", "lupin", "milk",
+    "molluscs", "mustard", "peanuts", "sesame", "soy", "sulphites", "tree-nuts",
+})
+
+
+def _allergen_code(value: str) -> str | None:
+    if value == "peanut":
+        return "peanuts"
+    return value if value in ALLERGEN_CODES else None
+
+
 @dataclass(frozen=True)
 class Evidence:
     rule: str
@@ -171,11 +185,18 @@ class KnowledgeGraph:
                 decision, detail = "UNKNOWN", "Dietary evidence missing"
             evidence.append(Evidence("K-DIET", f"{kind}:{subject}:{diet}", decision, detail + (f"; {fact.source}" if fact else "")))
         for allergy in sorted(constraints.allergies):
-            if fact and fact.complete_allergens is not None:
-                decision = "BLOCK" if allergy in fact.complete_allergens else "PASS"
-                detail = "Reviewed complete allergen declaration; " + fact.source
-            else:
+            declarations = fact.complete_allergens if fact else None
+            if declarations is None:
                 decision, detail = "UNKNOWN", "Complete allergen declaration missing"
+            elif allergy in declarations:
+                decision, detail = "BLOCK", "Reviewed declaration reports the allergen"
+            else:
+                requested = _allergen_code(allergy)
+                declared = {_allergen_code(item) for item in declarations}
+                if requested is None or None in declared or requested in declared:
+                    decision, detail = "UNKNOWN", "Allergen codes need reviewed alignment"
+                else:
+                    decision, detail = "PASS", "Reviewed complete allergen declaration; " + fact.source
             evidence.append(Evidence("K-ALLERGY", f"{kind}:{subject}:{allergy}", decision, detail))
         return tuple(evidence)
 

@@ -5,18 +5,25 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.platera.cognitive.CognitiveSnapshot;
+import com.platera.cognitive.RecommendationClient;
 import com.platera.cognitive.SnapshotValidationClient;
+import com.platera.marketplace.MarketplaceProblem;
+import com.platera.marketplace.domain.BasketReceiver;
 import com.platera.merchant.MerchantCatalog;
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
+import org.springframework.transaction.annotation.Transactional;
 
 @SpringBootTest
 @ActiveProfiles("dev")
@@ -28,6 +35,9 @@ class PhaseTwoSnapshotIntegrationTest {
 
     @Autowired CatalogSnapshotAssembler assembler;
     @Autowired SnapshotValidationClient client;
+    @Autowired RecommendationClient recommendations;
+    @Autowired BasketReceiver basketReceiver;
+    @Autowired JdbcTemplate jdbc;
     @Autowired MerchantCatalog catalog;
 
     @DynamicPropertySource
@@ -68,5 +78,37 @@ class PhaseTwoSnapshotIntegrationTest {
                 List.of(invalidOffer), snapshot.ingredients(), snapshot.substitutions());
         var failure = assertThrows(SnapshotValidationClient.SnapshotFailure.class, () -> client.validate(invalid));
         assertEquals(SnapshotValidationClient.Failure.REJECTED, failure.failure());
+    }
+
+    @Test
+    @Transactional
+    void recommendationUsesEligibleDatabaseOffersAndReadOnlyCartHandoff() {
+        var storeId = UUID.fromString("20000000-0000-4000-8000-000000000001");
+        var customerId = UUID.randomUUID();
+        var text = "RM20 for two";
+        assertTrue(assembler.assemblePurchasable(REFERENCE_TIME, text).listings().stream()
+                .noneMatch(offer -> offer.storeId().equals(storeId)));
+        // Supply pickup for the existing synthetic store inside this rolled-back test.
+        jdbc.update("""
+                INSERT INTO pickup_slot (id, store_id, starts_at, ends_at, capacity, reserved)
+                VALUES (?, ?, '2027-01-10T04:00:00Z', '2027-01-10T05:00:00Z', 2, 0)
+                """, UUID.randomUUID(), storeId);
+        var stock = catalog.availableOffers(REFERENCE_TIME);
+        var cartCount = jdbc.queryForObject("SELECT count(*) FROM marketplace_cart", Long.class);
+        var snapshot = assembler.assemblePurchasable(REFERENCE_TIME, text);
+        var result = recommendations.recommend(snapshot, UUID.randomUUID(),
+                new RecommendationClient.ConfirmedConstraints(new BigDecimal("20.00"), 2, Set.of(), Set.of(), null));
+        assertEquals(RecommendationClient.Outcome.RECOMMENDED, result.outcome());
+        var basket = result.results().getFirst().basket();
+        assertEquals(storeId, basket.storeId());
+        assertEquals(new BigDecimal("13.50"), basket.total());
+        var draft = basketReceiver.receive(customerId, basket);
+        assertEquals(basket.total(), draft.total());
+        assertEquals(stock, catalog.availableOffers(REFERENCE_TIME));
+        jdbc.update("UPDATE listing SET discounted_price = discounted_price + 1 WHERE id = ?",
+                basket.items().getFirst().listingId());
+        var stale = assertThrows(MarketplaceProblem.class, () -> basketReceiver.receive(customerId, basket));
+        assertEquals("PRICE_CHANGED", stale.code());
+        assertEquals(cartCount, jdbc.queryForObject("SELECT count(*) FROM marketplace_cart", Long.class));
     }
 }

@@ -1,6 +1,8 @@
 # Responsible AI scenario results, 25 December 2026
 
-## Finding 4: the ranking often ignores the price and what the customer dislikes (open)
+## Finding 4: the ranking often ignored the price and what the customer dislikes (fixed)
+
+**Fixed by Moayed in `e343b00` on 27 December 2026.** Equal scores are now ordered by `weighted_score`. On `main` `62a5af3`, `evaluation_smoke.py` passes all ranking and learning cases: mean reward 0.95 with learning and 0.38 without, on invented rounds. The original finding follows.
 
 Found on 26 December 2026 on `main` `ec4d9a7`. When a customer has no food in the pantry, that one input already gives the lowest rating at full strength, and other low ratings cannot lower the score further. Many baskets then get exactly the same score, and equal scores are ordered by ID.
 

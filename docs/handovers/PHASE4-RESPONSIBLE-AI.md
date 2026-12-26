@@ -2,6 +2,8 @@
 
 For Moayed Mohamed (lead), Omar Qaid and Garrah Thabit. 27 December 2026. Part 1 was merged in PR #101. Part 2 measured the private service and part 3 covered the Java features of PRs #102 to #106; both were merged in PR #107. Part 4 is on `feature/admin-phase4-public-routes`, from `main` `943edcc`: public routes, and a review of the camera and consent text. Prepared for Omar Elnamla with AI assistance (Claude Code); no independent human review yet. Refs #31, #33, #41, #42.
 
+**This page describes `main` before PR #110.** The problems were tested again afterwards: see the [acceptance record](PHASE4-ACCEPTANCE.md) for the current state. Problems 1 and 3 to 7 are resolved, 2 partly, and 8 to 10 are open.
+
 **State of the project:** customers can now ask for a meal in Java and move the confirmed result to their cart. Photo recognition answers "enter it manually". Pantry, plans and preferences have tested storage classes, but no tables or endpoints. Cases that still need those are listed as not run.
 
 ## Open problems

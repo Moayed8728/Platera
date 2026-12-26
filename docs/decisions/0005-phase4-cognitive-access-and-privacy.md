@@ -4,7 +4,7 @@ Status: **proposed** by Omar Elnamla, 26 December 2026, updated 27 December, pre
 
 ## 1. Who may call what
 
-`SecurityConfiguration` now has the role rule for every customer operation in the contracts. Recommendations and the switched-off photo route have a provider since 27 December. For the others a customer gets `404` until a controller is added. **A provider needs no security change** if it uses these paths.
+`SecurityConfiguration` now has the role rule for every customer operation in the contracts. Since PR #110 every path has a provider except listing availability; the photo route has one that is switched off. `CognitiveAcceptanceIntegrationTest` checks the rules below on the live routes. **A new provider needs no security change** if it uses these paths.
 
 | Paths under `/api/v1` | Role | Belongs to |
 |---|---|---|
@@ -37,7 +37,7 @@ Merchants and administrators are refused. There is no administrator access to a 
 
 ## 2. Consent to personalization
 
-[`PersonalizationConsent`](../../backend/src/main/java/com/platera/administration/privacy/PersonalizationConsent.java) holds the rules, with tests. Moayed's `PreferenceStore` applies them. Its tables are reserved as V14 and do not exist yet.
+[`PersonalizationConsent`](../../backend/src/main/java/com/platera/administration/privacy/PersonalizationConsent.java) holds the rules, with tests. Moayed's `PreferenceStore` applies them, with the tables of V14.
 
 | Situation | Result |
 |---|---|
@@ -86,9 +86,9 @@ Merchants and administrators are refused. There is no administrator access to a 
 | Pantry entry | 90 days after its last confirmation, with notice | The customer |
 | Replay receipts, including `pantry_create_capability` | 24 hours | Deleting the plan or the pantry entry they describe |
 
-Each table's change must include the job that deletes expired rows, and a test for it.
+`CognitiveRetention` deletes expired rows every hour. **Not deleted yet:** pantry entries after 90 days, until the customer notice exists.
 
 ## Open decisions
 
 1. **Disabled accounts (Moayed, Omar Elnamla).** Accounts can be disabled but not deleted. Proposed: disabling blocks access at once, keeps the data, and the periods above still apply.
-2. **Name of the version conflict (Moayed).** The preferences contract gives `409` no code. Proposed: `PREFERENCES_VERSION_CHANGED`, like `PANTRY_VERSION_CHANGED`. `PreferenceStore` already uses it for feedback; the endpoint must also translate `VERSION_CHANGED` from `PersonalizationConsent` into it.
+2. **Name of the version conflict (Moayed).** The preferences contract gives `409` no code. **Used since PR #110:** `PREFERENCES_VERSION_CHANGED`, like `PANTRY_VERSION_CHANGED`.

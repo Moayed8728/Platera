@@ -170,8 +170,9 @@ In the app, the Overview tab shows **Orders placed** and **Orders collected**. I
 ## Prepared for Phase 4 (cognitive access, consent, evaluation)
 
 - **Routes.** `SecurityConfiguration` limits every customer cognitive route in the contracts to customers, before the providers exist. `ContractAccessIntegrationTest` reads the contracts, so a new operation is checked without editing the test. It also checks that public operations need no account.
-- **Consent.** `administration/privacy/PersonalizationConsent` holds the rules for consent, withdrawal and reset. `PreferenceStore` (Moayed) applies them; its tables wait for migration V14.
-- **Private Python service.** `scripts/tests/test_recommendation_privacy.py` starts the service and checks the token, identity fields and logs. CI does not run `scripts/tests`.
+- **Consent.** `administration/privacy/PersonalizationConsent` holds the rules for consent, withdrawal and reset. `PreferenceStore` (Moayed) applies them, with the tables of migration V14.
+- **Acceptance.** `CognitiveAcceptanceIntegrationTest` checks ownership, consent, deletion, replays, ended sessions and missing safety evidence on the live routes. It needs PostgreSQL and the Python service. Results: [acceptance record](../handovers/PHASE4-ACCEPTANCE.md).
+- **Private Python service.** `scripts/tests/test_recommendation_privacy.py` starts the service and checks the token, identity fields and logs. CI runs it in the Cognitive job.
 - **Rules for providers** are in [ADR 0005](../decisions/0005-phase4-cognitive-access-and-privacy.md), the evaluation tools in [HARNESS.md](../evaluation/HARNESS.md), and the results and open points in the [handover](../handovers/PHASE4-RESPONSIBLE-AI.md).
 
 ## Pending

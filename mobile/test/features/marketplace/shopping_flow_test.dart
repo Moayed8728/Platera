@@ -307,7 +307,7 @@ void main() {
     expect(find.text('Placed · RM 12.00'), findsOneWidget);
     await tester.tap(find.text('Meals'));
     await tester.pumpAndSettle();
-    expect(find.text('Matching offers'), findsOneWidget);
+    expect(find.text('What are we cooking?'), findsOneWidget);
     server.setStatus(order.id, 'READY_FOR_PICKUP');
     await tester.tap(find.text('Orders').last);
     await tester.pumpAndSettle();
@@ -368,6 +368,7 @@ void main() {
         '/customer/cart',
         '/customer/checkout',
         '/customer/meals',
+        '/customer/meals/ready',
         '/customer/orders',
         '/customer/orders/${order.id}?placed=1',
         '/customer/profile',
@@ -379,7 +380,9 @@ void main() {
             .byWidgetPredicate(
               (widget) =>
                   widget is Scrollable &&
-                  widget.axisDirection == AxisDirection.down,
+                  widget.axisDirection == AxisDirection.down &&
+                  // Text fields scroll too, but aren't the page.
+                  widget.restorationId != 'editable',
             )
             .last;
         await tester.drag(scrollable, const Offset(0, -500));

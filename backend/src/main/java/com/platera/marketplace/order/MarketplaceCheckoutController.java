@@ -41,7 +41,10 @@ public class MarketplaceCheckoutController {
 
     @PutMapping("/cart")
     public CartView replaceCart(@AuthenticationPrincipal AuthenticatedUser user, @Valid @RequestBody CartChange change) {
-        return checkout.replaceCart(customer(user), change.items());
+        var customerId = customer(user);
+        return change.recommendationQuoteId() == null
+                ? checkout.replaceCart(customerId, change.items())
+                : checkout.confirmQuote(customerId, change.recommendationQuoteId(), change.expectedCartRevision());
     }
 
     @PostMapping("/checkout/intents")

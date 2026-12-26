@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/session/session.dart';
+import 'basket_candidate.dart';
 import 'checkout_repository.dart';
 import 'marketplace_models.dart';
 import 'marketplace_repository.dart';
@@ -96,6 +97,35 @@ class CartController extends AsyncNotifier<CartSnapshot> {
           ),
     ],
   );
+
+  /// Replaces the cart with a reviewed recommendation. If the answer is lost,
+  /// the saved cart decides whether it worked, so the customer never guesses.
+  Future<void> confirmQuote(CartQuote quote, String cartRevision) {
+    final customer = ref.read(sessionProvider).profile?.id;
+    final change = _last.then((_) async {
+      final repository = ref.read(checkoutRepositoryProvider);
+      CartSnapshot next;
+      try {
+        next = await repository.confirmQuote(quote.id, cartRevision);
+      } on CheckoutFailure catch (failure) {
+        if (failure.code != CheckoutFailure.network) rethrow;
+        next = await repository.cart();
+        final items = quote.basket.items;
+        final saved =
+            next.items.length == items.length &&
+            items.every(
+              (item) =>
+                  _packagesOf(next.items, item.listingId) == item.packages,
+            );
+        if (!saved) rethrow;
+      }
+      if (ref.mounted && ref.read(sessionProvider).profile?.id == customer) {
+        state = AsyncData(next);
+      }
+    });
+    _last = change.then((_) {}, onError: (_) {});
+    return change;
+  }
 
   int _packagesOf(List<CartItem> items, String listingId) => items
       .where((item) => item.listingId == listingId)
@@ -198,6 +228,18 @@ Future<MarketplaceListing?> _currentOffer(
     rethrow;
   }
 }
+
+/// One current public offer, or null when it can no longer be bought.
+final currentOfferProvider = FutureProvider.autoDispose
+    .family<MarketplaceListing?, String>((ref, id) async {
+      final seen = ref.watch(seenCatalogProvider);
+      final offer = await _currentOffer(
+        ref.watch(marketplaceRepositoryProvider),
+        id,
+      );
+      if (offer != null) seen.listings[id] = offer;
+      return offer;
+    }, retry: _noRetry);
 
 final pickupSlotsProvider = FutureProvider.autoDispose
     .family<List<PickupSlot>, String>((ref, storeId) async {

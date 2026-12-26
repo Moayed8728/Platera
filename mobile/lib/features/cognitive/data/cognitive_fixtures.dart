@@ -391,7 +391,10 @@ class SyntheticCognitiveRepository implements CognitiveRepository {
     required String budget,
     required int servings,
     bool pantryCarrots = false,
+    List<PlanSwap> swaps = const [],
   }) {
+    // The sample's green beans come from the pantry, so nothing is bought.
+    final swapped = swaps.isNotEmpty && recipes.contains(skillet);
     final packages = (servings / 2).ceil();
     Allocation use(String ingredient, int grams) {
       final home = pantryCarrots && ingredient == carrots;
@@ -413,7 +416,7 @@ class SyntheticCognitiveRepository implements CognitiveRepository {
       basket: _basket({
         chickenListing: packages,
         if (recipes.contains(friedRice)) riceListing: packages,
-        if (recipes.contains(skillet) && !pantryCarrots)
+        if (recipes.contains(skillet) && !pantryCarrots && !swapped)
           carrotListing: packages,
       }),
       meals: [
@@ -424,7 +427,15 @@ class SyntheticCognitiveRepository implements CognitiveRepository {
             allocations: [
               use(chicken, 75 * servings),
               recipe == skillet
-                  ? use(carrots, 100 * servings)
+                  ? swapped
+                        ? Allocation(
+                            fromPantry: true,
+                            sourceId: '82000000-0000-4000-8000-0000000000aa',
+                            ingredientId: greenBeans,
+                            quantity: '${100 * servings}',
+                            unit: 'G',
+                          )
+                        : use(carrots, 100 * servings)
                   : use(rice, 125 * servings),
             ],
           ),
@@ -432,6 +443,7 @@ class SyntheticCognitiveRepository implements CognitiveRepository {
       leftovers: [
         use(chicken, 500 * packages - 75 * servings * recipes.length),
       ],
+      swaps: swapped ? swaps : const [],
     );
   }
 
@@ -470,7 +482,7 @@ class SyntheticCognitiveRepository implements CognitiveRepository {
 
   static bool _carrotsAtHome(PlanDraft draft) => draft.meals
       .expand((meal) => meal.allocations)
-      .any((use) => use.fromPantry);
+      .any((use) => use.fromPantry && use.ingredientId == carrots);
 
   @override
   Future<List<PlanResult>> plans({int page = 0, int size = 20}) async => [
@@ -530,6 +542,7 @@ class SyntheticCognitiveRepository implements CognitiveRepository {
         budget: old.budget,
         servings: old.servings,
         pantryCarrots: _carrotsAtHome(old),
+        swaps: old.swaps,
       ),
       soldOut ? PlanOutcome.changed : PlanOutcome.current,
       soldOut ? 'STOCK' : null,
@@ -560,6 +573,21 @@ class SyntheticCognitiveRepository implements CognitiveRepository {
             ? value == true &&
                   entries.any((e) => e.ingredientId == carrots && e.usable(now))
             : _carrotsAtHome(old),
+        swaps: switch (value) {
+          {
+            'recipeId': final String recipeId,
+            'ingredientId': final String ingredientId,
+            'replacementId': final String replacementId,
+          } =>
+            [
+              (
+                recipeId: recipeId,
+                ingredientId: ingredientId,
+                replacementId: replacementId,
+              ),
+            ],
+          _ => old.swaps,
+        },
       ),
       PlanOutcome.changed,
       'PREFERENCE_CHANGED',

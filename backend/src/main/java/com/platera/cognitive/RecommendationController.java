@@ -36,14 +36,16 @@ public class RecommendationController {
 
     private final PublicRecommendations recommendations;
     private final RecommendationQuotes quotes;
+    private final RequestLimits limits;
     private final PantryStore pantry;
     private final PreferenceStore preferences;
     private final java.time.Clock clock;
 
-    public RecommendationController(PublicRecommendations recommendations, RecommendationQuotes quotes,
+    RecommendationController(PublicRecommendations recommendations, RecommendationQuotes quotes, RequestLimits limits,
                                     PantryStore pantry, PreferenceStore preferences, java.time.Clock clock) {
         this.recommendations = recommendations;
         this.quotes = quotes;
+        this.limits = limits;
         this.pantry = pantry;
         this.preferences = preferences;
         this.clock = clock;
@@ -55,7 +57,8 @@ public class RecommendationController {
             return problem(HttpStatus.FORBIDDEN, "FORBIDDEN", "A customer account is required.");
         }
         var input = read(request);
-        if (input.v2() && !quotes.allowRequest(user.id())) {
+        // Both contract versions do the same work, so leaving out the version is not a way around the limit.
+        if (!limits.allow(user.id(), RequestLimits.Kind.RECOMMENDATION)) {
             return problem(HttpStatus.TOO_MANY_REQUESTS, "RECOMMENDATION_RATE_LIMIT", "Wait one minute and try again.");
         }
         Object body = input.v2() ? evaluate(user.id(), input) : legacy(recommendations.recommend(input.text(), false));

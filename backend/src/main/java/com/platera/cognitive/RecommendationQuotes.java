@@ -4,6 +4,7 @@ import com.platera.marketplace.domain.BasketReceiver;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -20,29 +21,12 @@ public class RecommendationQuotes {
     private static final Duration LIFETIME = Duration.ofMinutes(10);
     private static final int MAX_QUOTES = 2048;
     private static final int MAX_PER_CUSTOMER = 32;
-    private static final int MAX_REQUESTS_PER_MINUTE = 30;
-    private static final int MAX_REQUEST_WINDOWS = 4096;
 
     private final Clock clock;
     private final Map<UUID, OwnedQuote> receipts = new LinkedHashMap<>();
-    private final Map<UUID, RequestWindow> requests = new LinkedHashMap<>();
 
     public RecommendationQuotes(Clock clock) {
         this.clock = clock;
-    }
-
-    synchronized boolean allowRequest(UUID owner) {
-        var now = clock.instant();
-        requests.values().removeIf(window -> !window.expiresAt().isAfter(now));
-        var window = requests.get(owner);
-        if (window == null) {
-            if (requests.size() >= MAX_REQUEST_WINDOWS) return false;
-            requests.put(owner, new RequestWindow(now.plusSeconds(60), 1));
-        } else {
-            if (window.count() >= MAX_REQUESTS_PER_MINUTE) return false;
-            requests.put(owner, new RequestWindow(window.expiresAt(), window.count() + 1));
-        }
-        return true;
     }
 
     /** Called only after the candidate has been checked against the same fresh snapshot. */
@@ -81,10 +65,7 @@ public class RecommendationQuotes {
                 .reduce(maximumExpiry.isBefore(now.plus(LIFETIME)) ? maximumExpiry : now.plus(LIFETIME),
                         (first, second) -> first.isBefore(second) ? first : second);
         if (!expiresAt.isAfter(now)) return Optional.empty();
-        var owned = receipts.entrySet().stream().filter(entry -> entry.getValue().customerId().equals(customerId))
-                .map(Map.Entry::getKey).toList();
-        if (owned.size() >= MAX_PER_CUSTOMER) receipts.remove(owned.getFirst());
-        if (receipts.size() >= MAX_QUOTES) receipts.remove(receipts.keySet().iterator().next());
+        if (!makeRoom(customerId)) return Optional.empty();
         var expected = items.stream().map(item -> {
             var offer = offers.get(item.listingId());
             return new ExpectedLine(item.listingId(), item.packages(), offer.discountedPrice(), offer.productId(),
@@ -110,6 +91,30 @@ public class RecommendationQuotes {
                 && quote.receipt().view().planId().equals(recommendationId)).map(OwnedQuote::feedback).findFirst();
     }
 
+    /**
+     * A customer's newest quote replaces their own oldest one at their limit. When the store is full, the customer
+     * holding the most quotes gives up their oldest. Someone holding no more than the caller would is never touched,
+     * so many accounts cannot push out a customer's only quote; the caller then gets a match without a quote.
+     */
+    private boolean makeRoom(UUID customerId) {
+        var held = receipts.entrySet().stream().collect(Collectors.groupingBy(entry -> entry.getValue().customerId(),
+                LinkedHashMap::new, Collectors.mapping(Map.Entry::getKey, Collectors.toList())));
+        var own = held.getOrDefault(customerId, List.of());
+        if (own.size() >= MAX_PER_CUSTOMER) {
+            receipts.remove(own.getFirst());
+        } else if (receipts.size() >= MAX_QUOTES) {
+            var most = held.values().stream().max(Comparator.comparingInt(List::size)).orElseThrow();
+            if (most.size() > own.size() + 1) {
+                receipts.remove(most.getFirst());
+            } else if (!own.isEmpty()) {
+                receipts.remove(own.getFirst());
+            } else {
+                return false;
+            }
+        }
+        return true;
+    }
+
     private void prune(Instant now) {
         receipts.values().removeIf(quote -> !quote.expiresAt().isAfter(now));
     }
@@ -122,5 +127,4 @@ public class RecommendationQuotes {
     public record Receipt(View view, List<ExpectedLine> expectedLines) {}
     record FeedbackGrant(int version, int generation, Set<UUID> ingredients) {}
     private record OwnedQuote(UUID customerId, Instant expiresAt, Receipt receipt, FeedbackGrant feedback) {}
-    private record RequestWindow(Instant expiresAt, int count) {}
 }

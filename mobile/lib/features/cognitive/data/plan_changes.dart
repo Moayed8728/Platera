@@ -23,6 +23,14 @@ class PlanChanges {
           if (_recipes(before, day).join() != _recipes(after, day).join())
             (day, _recipes(before, day), _recipes(after, day)),
       ],
+      swapsAdded = [
+        for (final swap in after.swaps)
+          if (!before.swaps.contains(swap)) swap,
+      ],
+      swapsRemoved = [
+        for (final swap in before.swaps)
+          if (!after.swaps.contains(swap)) swap,
+      ],
       costDifference = moneyCents(after.total) - moneyCents(before.total);
 
   /// Listing ID and packages.
@@ -34,6 +42,8 @@ class PlanChanges {
 
   /// Day, recipes before and recipes after.
   final List<(int, List<String>, List<String>)> meals;
+  final List<PlanSwap> swapsAdded;
+  final List<PlanSwap> swapsRemoved;
   final int costDifference;
 
   static Map<String, int> _packages(PlanDraft draft) => {

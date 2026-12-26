@@ -79,6 +79,8 @@ class SubstitutionConsent:
     condition: str
     condition_confirmed: bool
     user_confirmed: bool
+    # The customer asked for the replacement, so the original is no longer an option.
+    exclusive: bool = False
 
 
 @dataclass(frozen=True)
@@ -267,6 +269,11 @@ class KnowledgeGraph:
                     replacement_quantity = quantity * Fraction(rule.ratio)
                     options.append(RequirementOption(rule.replacementId, replacement_quantity, rule.unit, "SUBSTITUTION"))
                     evidence.append(Evidence("K-SUB-DIRECTED", str(rule.replacementId), "PASS", rule.rationale))
+            chosen = {item.replacement for item in consents
+                      if item.exclusive and item.recipe == recipe_id and item.ingredient == amount.ingredientId}
+            if chosen:
+                options = [option for option in options
+                           if option.method == "SUBSTITUTION" and option.ingredient in chosen]
             if not options:
                 unknown |= unresolved_option
                 blocked |= not unresolved_option

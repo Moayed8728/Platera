@@ -37,19 +37,24 @@ class MealPlanController {
     private final MealPlanFacts facts;
     private final MealPlanWorkflow workflow;
     private final RecommendationQuotes quotes;
+    private final RequestLimits limits;
     private final Clock clock;
 
-    MealPlanController(MealPlanStore store, MealPlanFacts facts, MealPlanWorkflow workflow, RecommendationQuotes quotes, Clock clock) {
+    MealPlanController(MealPlanStore store, MealPlanFacts facts, MealPlanWorkflow workflow, RecommendationQuotes quotes,
+                       RequestLimits limits, Clock clock) {
         this.store = store;
         this.facts = facts;
         this.workflow = workflow;
         this.quotes = quotes;
+        this.limits = limits;
         this.clock = clock;
     }
 
     @PostMapping("/api/v1/meal-plan-snapshots")
     ResponseEntity<Issued> issue(@AuthenticationPrincipal AuthenticatedUser actor) {
-        var snapshot = store.issueSnapshot(CognitiveRequest.customer(actor));
+        var owner = CognitiveRequest.customer(actor);
+        limits.require(owner, RequestLimits.Kind.PLAN_SNAPSHOT);
+        var snapshot = store.issueSnapshot(owner);
         return ResponseEntity.status(HttpStatus.CREATED).cacheControl(CacheControl.noStore())
                 .body(new Issued(snapshot.id(), snapshot.expiry(), NOTICE_VERSION, NOTICE));
     }
@@ -88,6 +93,7 @@ class MealPlanController {
             if (item == null || item.entryId() == null || !ids.add(item.entryId())) throw CognitiveRequest.invalid();
             CognitiveRequest.version(item.version(), 0);
         }
+        limits.require(owner, RequestLimits.Kind.PLANNING);
         var now = clock.instant();
         var first = now.plus(Duration.ofHours(6)).truncatedTo(ChronoUnit.SECONDS);
         var captured = facts.capture(owner, now, first, ids);
@@ -107,7 +113,7 @@ class MealPlanController {
     ResponseEntity<Result> repair(@AuthenticationPrincipal AuthenticatedUser actor, @PathVariable UUID id,
                                   HttpServletRequest request) {
         var reference = CognitiveRequest.body(request, Reference.class);
-        return ok(reconsider(CognitiveRequest.customer(actor), id, reference, null));
+        return ok(reconsider(CognitiveRequest.customer(actor), id, reference, null, null));
     }
 
     @PostMapping(path = PLANS + "/{id}/alternatives", consumes = "application/json")
@@ -116,11 +122,13 @@ class MealPlanController {
         var input = CognitiveRequest.body(request, Alternative.class);
         var change = input.change();
         if (change == null) throw CognitiveRequest.invalid();
-        var values = java.util.stream.Stream.of(change.budget(), change.servings(), change.includePantry(), change.recipe());
+        var values = java.util.stream.Stream.of(change.budget(), change.servings(), change.includePantry(), change.recipe(),
+                change.substitution());
         if (values.filter(Objects::nonNull).count() != 1) throw CognitiveRequest.invalid();
         var option = new MealPlanWorkflow.Change(change.budget() == null ? null : MealPlanWorkflow.cents(money(change.budget())),
-                change.servings() == null ? null : servings(change.servings()), change.includePantry(), change.recipe());
-        return ok(reconsider(CognitiveRequest.customer(actor), id, new Reference(input.expectedVersion(), input.snapshotId()), option));
+                change.servings() == null ? null : servings(change.servings()), change.includePantry(), change.recipe(), null);
+        return ok(reconsider(CognitiveRequest.customer(actor), id, new Reference(input.expectedVersion(), input.snapshotId()),
+                option, change.substitution()));
     }
 
     @PostMapping(path = PLANS + "/{id}/confirm", consumes = "application/json")
@@ -147,7 +155,9 @@ class MealPlanController {
                 List.of(), null, null, null, quote));
     }
 
-    private Result reconsider(UUID owner, UUID id, Reference reference, MealPlanWorkflow.Change change) {
+    private Result reconsider(UUID owner, UUID id, Reference reference, MealPlanWorkflow.Change option, Swap swap) {
+        limits.require(owner, RequestLimits.Kind.PLANNING);
+        var change = option;
         int version = CognitiveRequest.version(reference.expectedVersion(), 0);
         var saved = store.get(owner, id);
         if (version != saved.version()) throw new MealPlanStore.Rejected("PLAN_VERSION_CHANGED");
@@ -159,7 +169,19 @@ class MealPlanController {
         }
         var desiredPantry = change == null || change.includePantry() == null ? pantryIds(old)
                 : change.includePantry() ? null : Set.<UUID>of();
-        var captured = capture(owner, old, desiredPantry);
+        var captured = capture(owner, old, swap == null ? desiredPantry : null);
+        if (swap != null) {
+            if (!Boolean.TRUE.equals(swap.confirmed()) || swap.recipeId() == null || swap.ingredientId() == null
+                    || swap.replacementId() == null || swap.condition() == null) throw CognitiveRequest.invalid();
+            // The condition must be the one the customer was shown, so a rule that changed since is refused.
+            var consent = MealPlanWorkflow.consent(captured.catalog(), swap.recipeId(), swap.ingredientId(),
+                    swap.replacementId(), swap.condition())
+                    .orElseThrow(() -> new MealPlanStore.Rejected("SUBSTITUTION_CHANGED"));
+            change = new MealPlanWorkflow.Change(null, null, null, null, consent);
+            // Pantry food already in the plan stays available, and so does the replacement if the customer has it.
+            captured = captured.withLots(lot -> desiredPantry.contains(lot.id())
+                    || lot.ingredient().equals(consent.replacementId()));
+        }
         if (change != null && change.recipe() != null) {
             var recipe = change.recipe();
             if (recipe.day() == null || recipe.day() < 1 || recipe.day() > old.meals().size() || recipe.recipeId() == null
@@ -170,7 +192,8 @@ class MealPlanController {
         if (change == null && workflow.valid(old, captured)) {
             // Refresh the draft capability if its earlier checkout/confirmation window has elapsed.
             var refreshed = new MealPlanStore.Draft(null, snapshot.id(), snapshot.expiry(), old.budget(),
-                    old.servings(), old.restrictions(), old.meals(), old.allocations(), old.firstMealAt(), old.basket());
+                    old.servings(), old.restrictions(), old.meals(), old.allocations(), old.firstMealAt(), old.basket(),
+                    old.consents());
             var proposal = store.propose(owner, id, version, refreshed);
             return new Result(snapshot.id(), "CURRENT", identity(saved), List.of(draft(proposal)), List.of(), null, null, null, null);
         }
@@ -179,7 +202,10 @@ class MealPlanController {
         var proposed = workflow.propose(snapshot.id(), snapshot.expiry(), operation, captured, spec, old, change);
         if (proposed.draft() == null) return failed(snapshot.id(), saved, proposed);
         var stored = store.propose(owner, id, version, proposed.draft());
-        var reasons = change != null ? List.of("PREFERENCE_CHANGED") : reasons(proposed.problems(), "STOCK");
+        var catalog = captured.catalog();
+        var withdrawn = old.consents().stream().anyMatch(consent -> !MealPlanWorkflow.current(consent, catalog));
+        var reasons = change != null ? List.of("PREFERENCE_CHANGED")
+                : withdrawn ? List.of("UNVERIFIED_FACT") : reasons(proposed.problems(), "STOCK");
         var evidence = reasons.stream().map(reason -> new Evidence(RULE, reason, old.id())).toList();
         return new Result(snapshot.id(), "CHANGED", identity(saved), List.of(draft(stored)), reasons, old.id(), evidence,
                 new BeforeAfter(draft(old), draft(stored)), null);
@@ -222,7 +248,8 @@ class MealPlanController {
         return new DraftView(draft.id(), draft.budget().toPlainString(), draft.servings(),
                 basket == null ? null : new Basket(basket.storeId(), basket.total().toPlainString(),
                         basket.items().stream().map(row -> new BasketReceiver.Selection(row.listingId(), row.packages())).toList()),
-                entries, allocations(draft, 0));
+                entries, allocations(draft, 0), draft.consents().stream().map(row -> new Swapped(row.recipeId(),
+                        row.ingredientId(), row.replacementId(), row.condition())).toList());
     }
 
     private static List<Allocation> allocations(MealPlanStore.Draft draft, int day) {
@@ -266,7 +293,10 @@ class MealPlanController {
     record Reference(Integer expectedVersion, UUID snapshotId) {}
     record Confirm(Integer expectedVersion, UUID snapshotId, UUID draftId, Boolean userConfirmed) {}
     record Alternative(Integer expectedVersion, UUID snapshotId, Option change) {}
-    record Option(String budget, Integer servings, Boolean includePantry, MealPlanWorkflow.RecipeChoice recipe) {}
+    record Option(String budget, Integer servings, Boolean includePantry, MealPlanWorkflow.RecipeChoice recipe,
+                  Swap substitution) {}
+    record Swap(UUID recipeId, UUID ingredientId, UUID replacementId, String condition, Boolean confirmed) {}
+    record Swapped(UUID recipeId, UUID ingredientId, UUID replacementId, String condition) {}
     record Identity(UUID planId, int version) {}
     record Result(UUID snapshotId, String outcome, Identity plan, List<DraftView> drafts, List<String> reasons,
                   @JsonInclude(JsonInclude.Include.NON_NULL) UUID previousDraftId,
@@ -275,7 +305,8 @@ class MealPlanController {
                   @JsonInclude(JsonInclude.Include.NON_NULL) RecommendationQuotes.View cartQuote) {}
     record Evidence(String ruleVersion, String reason, UUID subjectId) {}
     record BeforeAfter(DraftView before, DraftView after) {}
-    record DraftView(UUID draftId, String budget, int servings, Basket basket, List<Day> entries, List<Allocation> leftovers) {}
+    record DraftView(UUID draftId, String budget, int servings, Basket basket, List<Day> entries, List<Allocation> leftovers,
+                     List<Swapped> substitutions) {}
     record Basket(UUID storeId, String total, List<BasketReceiver.Selection> items) {}
     record Day(int day, UUID recipeId, List<Allocation> allocations) {}
     record Allocation(MealPlanStore.Source sourceKind, UUID sourceId, UUID ingredientId, String quantity, PantryStore.Unit unit) {}

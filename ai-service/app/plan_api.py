@@ -1,5 +1,6 @@
 """Private wire adapter for the existing planning workflow."""
 
+from dataclasses import replace
 from datetime import datetime
 from fractions import Fraction
 from typing import Annotated, Literal
@@ -7,7 +8,7 @@ from uuid import UUID
 
 from pydantic import AwareDatetime, Field
 
-from app.knowledge import Constraints, KnowledgeGraph
+from app.knowledge import Constraints, KnowledgeGraph, SubstitutionConsent
 from app.planning import Meal, PantryLot, Plan, PlanningInput, SourceUse
 from app.search import BasketResult
 from app.snapshot import Quantity, Snapshot, WireModel
@@ -57,11 +58,25 @@ class RecipeChoice(WireModel):
     recipeId: UUID
 
 
+class Consent(WireModel):
+    """A curated rule the customer confirmed. Java verifies it against the same catalog first."""
+    recipeId: UUID
+    ingredientId: UUID
+    replacementId: UUID
+    condition: Annotated[str, Field(min_length=1, max_length=500)]
+    confirmed: Literal[True]
+
+    def consent(self, exclusive):
+        return SubstitutionConsent(self.recipeId, self.ingredientId, self.replacementId, self.condition,
+                                   True, True, exclusive)
+
+
 class Change(WireModel):
     budgetCents: Budget | None = None
     servings: Servings | None = None
     includePantry: bool | None = None
     recipe: RecipeChoice | None = None
+    substitution: Consent | None = None
 
 
 class PlanRequest(WireModel):
@@ -77,6 +92,7 @@ class PlanRequest(WireModel):
     offerStorage: dict[UUID, datetime] = Field(max_length=1000)
     previous: Previous | None = None
     change: Change | None = None
+    consents: list[Consent] = Field(default_factory=list, max_length=30)
 
 
 class PlanResponse(WireModel):
@@ -99,7 +115,7 @@ def propose(request: PlanRequest) -> PlanResponse:
     desired = PlanningInput(tuple(request.times), request.servings, request.budgetCents, rule)
     facts = PlanningFacts(KnowledgeGraph(request.catalog), tuple(
         PantryLot(lot.id, lot.ingredient, lot.unit, Fraction(lot.quantity), lot.expiresAt, lot.storageUntil)
-        for lot in request.pantry), request.offerStorage)
+        for lot in request.pantry), request.offerStorage, tuple(item.consent(True) for item in request.consents))
     problems = []
     if request.operation == "REPAIR":
         old = request.previous
@@ -110,7 +126,12 @@ def propose(request: PlanRequest) -> PlanResponse:
         basket = BasketResult("FEASIBLE", "STORED", old.storeId,
                               tuple((line.listingId, line.packages) for line in old.items), old.totalCents,
                               (), (), 0, 0, 0., True, False)
-        repaired, _ = run_workflow(RepairCommand(facts, Plan(desired, meals, basket, (), ())))
+        previous = Plan(desired, meals, basket, (), ())
+        repaired, _ = run_workflow(RepairCommand(facts, previous))
+        if repaired.proposed.plan is None and request.consents:
+            # The replacement is gone. Offer the recipe's own ingredient again for the customer to review.
+            both = replace(facts, consents=tuple(item.consent(False) for item in request.consents))
+            repaired, _ = run_workflow(RepairCommand(both, previous))
         result, problems = repaired.proposed, list(repaired.problems)
     elif request.operation == "ALTERNATIVES":
         change = request.change
@@ -118,7 +139,8 @@ def propose(request: PlanRequest) -> PlanResponse:
             raise ValueError("Missing what-if change")
         choice = None if change.recipe is None else (change.recipe.day, change.recipe.recipeId)
         alternative, _ = run_workflow(WhatIfCommand(facts, desired, change.budgetCents, change.servings,
-                                                    change.includePantry, recipe_choice=choice))
+                                                    change.includePantry, recipe_choice=choice,
+                                                    substitution=change.substitution and change.substitution.consent(True)))
         result = alternative.proposed
     else:
         result, _ = run_workflow(PlanCommand(facts, desired))

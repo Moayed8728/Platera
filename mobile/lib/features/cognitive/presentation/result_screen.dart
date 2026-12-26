@@ -137,8 +137,8 @@ class ResultScreen extends ConsumerWidget {
                 Text('${swap.rationale} ${swap.condition}'),
               ],
               const Text(
-                'For your own cooking. PLATERA doesn\'t change the basket for '
-                'a swap yet.',
+                'This basket keeps the recipe\'s own ingredients. In a saved '
+                'meal plan, "What if?" can use a swap.',
               ),
             ],
           ),

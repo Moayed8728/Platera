@@ -31,8 +31,8 @@ class RecipeDetails {
   final List<IngredientAmount> ingredients;
 }
 
-/// A reviewed swap Java offers for one ingredient. Shown to the customer only:
-/// no API applies one yet.
+/// A reviewed swap Java offers for one ingredient. Only a saved plan can use
+/// one, after the customer agrees to its condition.
 class Substitution {
   const Substitution({
     required this.ingredientId,
@@ -317,6 +317,12 @@ typedef PlannedMeal = ({
   List<Allocation> allocations,
 });
 
+typedef PlanSwap = ({
+  String recipeId,
+  String ingredientId,
+  String replacementId,
+});
+
 class PlanDraft {
   const PlanDraft({
     required this.id,
@@ -325,6 +331,7 @@ class PlanDraft {
     required this.basket,
     required this.meals,
     required this.leftovers,
+    this.swaps = const [],
   });
 
   factory PlanDraft.fromJson(Map<String, dynamic> json) => PlanDraft(
@@ -343,6 +350,14 @@ class PlanDraft {
       ),
     ),
     leftovers: _rows(json['leftovers'], Allocation.fromJson),
+    swaps: _rows(
+      json['substitutions'] ?? const <dynamic>[],
+      (row) => (
+        recipeId: row['recipeId'] as String,
+        ingredientId: row['ingredientId'] as String,
+        replacementId: row['replacementId'] as String,
+      ),
+    ),
   );
 
   final String id;
@@ -353,6 +368,9 @@ class PlanDraft {
   final BasketCandidate? basket;
   final List<PlannedMeal> meals;
   final List<Allocation> leftovers;
+
+  /// Swaps the customer agreed to, each for one recipe.
+  final List<PlanSwap> swaps;
 
   List<int> get days => {for (final meal in meals) meal.day}.toList()..sort();
   String get total => basket?.total ?? '0.00';
@@ -433,6 +451,19 @@ class PlanChange {
     : json = ('includePantry', include);
   PlanChange.recipe(int day, String recipeId)
     : json = ('recipe', {'day': day, 'recipeId': recipeId});
+
+  /// Only after the customer agreed to the swap's condition.
+  PlanChange.swap(String recipeId, Substitution swap)
+    : json = (
+        'substitution',
+        {
+          'recipeId': recipeId,
+          'ingredientId': swap.ingredientId,
+          'replacementId': swap.replacementId,
+          'condition': swap.condition,
+          'confirmed': true,
+        },
+      );
 
   final (String, Object) json;
   Map<String, Object> toJson() => {json.$1: json.$2};

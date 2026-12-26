@@ -54,6 +54,8 @@ import tools.jackson.databind.json.JsonMapper;
 class CognitiveAcceptanceIntegrationTest {
     private static final JsonMapper JSON = JsonMapper.builder().build();
     private static final UUID STORE = UUID.fromString("20000000-0000-4000-8000-000000000001");
+    private static final UUID BROCCOLI = UUID.fromString("30000000-0000-4000-8000-000000000002");
+    private static final UUID CAULIFLOWER = UUID.fromString("30000000-0000-4000-8000-000000000003");
     private static final UUID CHICKEN = UUID.fromString("30000000-0000-4000-8000-000000000001");
     private static final UUID BROCCOLI_LISTING = UUID.fromString("50000000-0000-4000-8000-000000000002");
     private static final UUID SKILLET = UUID.fromString("60000000-0000-4000-8000-000000000001");
@@ -193,6 +195,89 @@ class CognitiveAcceptanceIntegrationTest {
         assertThat(rows("meal_plan", owner)).isZero();
         assertThat(jdbc.queryForObject("SELECT count(*) FROM meal_plan_draft WHERE plan_id = ?::uuid", Integer.class,
                 JsonPath.<String>read(plan, "$.plan.planId"))).isZero();
+    }
+
+    @Test
+    void aConfirmedSwapIsSavedCarriedOnAndDroppedWhenItsRuleChanges() throws Exception {
+        var plan = plan(owner);
+        var path = PLANS + "/" + JsonPath.read(plan, "$.plan.planId");
+        assertThat(JsonPath.<List<?>>read(plan, "$.drafts[0].substitutions")).isEmpty();
+        pantryLot(owner, CAULIFLOWER);
+        var condition = jdbc.queryForObject("SELECT condition FROM ingredient_substitution WHERE ingredient_id = ?",
+                String.class, BROCCOLI);
+
+        // Nothing is swapped without the exact rule, the customer's confirmation and ownership.
+        expect(alternative(owner, path, 0, swap(condition, false)), 400, "VALIDATION_FAILED");
+        expect(alternative(owner, path, 0, swap("another condition", true)), 409, "SUBSTITUTION_CHANGED");
+        var reversed = new HashMap<>(swap(condition, true));
+        reversed.put("ingredientId", CAULIFLOWER);
+        reversed.put("replacementId", BROCCOLI);
+        expect(alternative(owner, path, 0, reversed), 409, "SUBSTITUTION_CHANGED");
+        expect(alternative(stranger, path, 0, swap(condition, true)), 404, "MEAL_PLAN_NOT_FOUND");
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM meal_plan_substitution_consent", Integer.class)).isZero();
+
+        // The proposal shows the swap. The saved plan changes only when the customer accepts it.
+        var proposal = json(alternative(owner, path, 0, swap(condition, true)), 200);
+        assertThat(JsonPath.<String>read(proposal, "$.outcome")).isEqualTo("CHANGED");
+        assertSwapped(proposal, condition);
+        assertThat(JsonPath.<Object>read(proposal, "$.drafts[0].basket")).isNull();
+        assertThat(json(send(owner, get(path), null), 200)).doesNotContain(CAULIFLOWER.toString());
+        accept(path, 0, proposal);
+        assertSwapped(json(send(owner, get(path), null), 200), condition);
+
+        // Checking the plan and a later what-if keep the confirmed swap.
+        var checked = json(send(owner, post(path + "/revalidate"),
+                Map.of("snapshotId", snapshot(owner), "expectedVersion", 1)), 200);
+        assertThat(JsonPath.<String>read(checked, "$.outcome")).isEqualTo("CURRENT");
+        assertSwapped(checked, condition);
+        assertSwapped(json(send(owner, post(path + "/alternatives"), Map.of("snapshotId", snapshot(owner),
+                "expectedVersion", 1, "change", Map.of("servings", 1))), 200), condition);
+
+        // A draft made before the curated rule changed can no longer be saved, and a repair does not reuse the consent.
+        jdbc.update("UPDATE ingredient_substitution SET ratio = 1.5 WHERE ingredient_id = ?", BROCCOLI);
+        var old = new HashMap<String, Object>(Map.of("snapshotId", JsonPath.read(checked, "$.snapshotId"),
+                "expectedVersion", 1, "draftId", JsonPath.read(checked, "$.drafts[0].draftId"), "userConfirmed", true));
+        expect(send(owner, once(post(path + "/confirm"), UUID.randomUUID()), old), 409, "STALE_SNAPSHOT");
+        var repaired = json(send(owner, post(path + "/repair"),
+                Map.of("snapshotId", snapshot(owner), "expectedVersion", 1)), 200);
+        assertThat(JsonPath.<String>read(repaired, "$.outcome")).isEqualTo("CHANGED");
+        assertThat(JsonPath.<List<String>>read(repaired, "$.reasons")).containsExactly("UNVERIFIED_FACT");
+        assertThat(JsonPath.<List<?>>read(repaired, "$.drafts[0].substitutions")).isEmpty();
+        assertThat(JsonPath.<List<String>>read(repaired, "$.drafts[0].entries[*].allocations[*].ingredientId"))
+                .contains(BROCCOLI.toString()).doesNotContain(CAULIFLOWER.toString());
+
+        assertThat(send(owner, delete(path + "?expectedVersion=1"), null).getStatus()).isEqualTo(204);
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM meal_plan_substitution_consent", Integer.class)).isZero();
+    }
+
+    @Test
+    void aSwapNeverGetsPastAnAllergyWithoutCheckedFacts() throws Exception {
+        // No allergen facts exist, so a plan with a reported allergy is refused before any swap can be tried.
+        storageEvidence();
+        var request = planRequest(snapshot(owner), List.of(Map.of("entryId", pantryLot(owner), "version", 1)),
+                "REPORTED", List.of());
+        request.put("allergies", List.of("celery"));
+        var answer = json(send(owner, post(PLANS), request), 200);
+        assertThat(JsonPath.<String>read(answer, "$.outcome")).isEqualTo("NEEDS_CLARIFICATION");
+        assertThat(rows("meal_plan", owner)).isZero();
+    }
+
+    @Test
+    void privateWorkIsLimitedPerCustomerAndMinute() throws Exception {
+        for (var route : List.of("/api/v1/meal-plan-snapshots", PANTRY + "/create-capabilities")) {
+            var last = send(owner, post(route), null);
+            for (int index = 1; index < 31; index++) last = send(owner, post(route), null);
+            expect(last, 429, "REQUEST_RATE_LIMIT");
+            assertThat(last.getHeader("Retry-After")).isEqualTo("60");
+            assertThat(send(stranger, post(route), null).getStatus()).isEqualTo(201);
+        }
+        assertThat(rows("meal_plan_snapshot", owner)).isEqualTo(30);
+        // Leaving out the contract version is no way around the recommendation limit.
+        MockHttpServletResponse last = null;
+        for (int index = 0; index < 31; index++) {
+            last = send(owner, post(RECOMMENDATIONS), Map.of("text", "RM20 for two"));
+        }
+        expect(last, 429, "RECOMMENDATION_RATE_LIMIT");
     }
 
     @Test
@@ -450,8 +535,36 @@ class CognitiveAcceptanceIntegrationTest {
         return UUID.fromString(JsonPath.read(json(send(customer, post(PANTRY + "/create-capabilities"), null), 201), "$.id"));
     }
 
-    private UUID pantryLot(Customer customer) throws Exception {
+    private static Map<String, Object> swap(String condition, boolean confirmed) {
+        return Map.of("recipeId", SKILLET, "ingredientId", BROCCOLI, "replacementId", CAULIFLOWER,
+                "condition", condition, "confirmed", confirmed);
+    }
+
+    private MockHttpServletResponse alternative(Customer customer, String path, int version, Map<String, Object> swap)
+            throws Exception {
+        return send(customer, post(path + "/alternatives"), Map.of("snapshotId", snapshot(customer),
+                "expectedVersion", version, "change", Map.of("substitution", swap)));
+    }
+
+    private void accept(String path, int version, String proposal) throws Exception {
+        json(send(owner, once(post(path + "/confirm"), UUID.randomUUID()), Map.of("snapshotId",
+                JsonPath.read(proposal, "$.snapshotId"), "expectedVersion", version, "draftId",
+                JsonPath.read(proposal, "$.drafts[0].draftId"), "userConfirmed", true)), 200);
+    }
+
+    private static void assertSwapped(String answer, String condition) {
+        assertThat(JsonPath.<String>read(answer, "$.drafts[0].substitutions[0].replacementId"))
+                .isEqualTo(CAULIFLOWER.toString());
+        assertThat(JsonPath.<String>read(answer, "$.drafts[0].substitutions[0].condition")).isEqualTo(condition);
+        assertThat(JsonPath.<List<String>>read(answer, "$.drafts[0].entries[*].allocations[*].ingredientId"))
+                .contains(CAULIFLOWER.toString()).doesNotContain(BROCCOLI.toString());
+    }
+
+    private UUID pantryLot(Customer customer) throws Exception { return pantryLot(customer, CHICKEN); }
+
+    private UUID pantryLot(Customer customer, UUID ingredient) throws Exception {
         var body = new HashMap<>(food());
+        body.put("ingredientId", ingredient);
         body.put("createCapabilityId", capability(customer));
         return UUID.fromString(JsonPath.read(json(send(customer, once(post(PANTRY), UUID.randomUUID()), body), 201), "$.id"));
     }

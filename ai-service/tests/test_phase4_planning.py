@@ -5,10 +5,12 @@ import json
 from pathlib import Path
 from uuid import UUID
 
+from pydantic import ValidationError
 import pytest
 
 from app.adaptation import PreferenceState, learn
 from app.knowledge import Constraints, KnowledgeGraph, SubstitutionConsent
+from app.plan_api import PlanRequest, propose
 from app.planning import PantryLot, PlanningInput, plan_meals, repair_plan, what_if
 from app.ranking import RankCandidate, rank_baskets
 from app.search import Limits, search_basket
@@ -240,3 +242,68 @@ def test_adaptation_is_bounded_and_used_only_after_feasibility(scenario):
     assert dict(scored.accepted[0].features)["preferences"] == 1
     assert not rank_baskets(graph, candidate, 1, preferences=positive).accepted
     assert not rank_baskets(graph, candidate, 2000, Constraints(excluded=ingredients), preferences=positive).accepted
+
+
+def swap_request(graph, request, storage, operation, **update):
+    rule = graph.snapshot.substitutions[0]
+    consent = {"recipeId": str(next(iter(graph.recipes))), "ingredientId": str(rule.ingredientId),
+               "replacementId": str(rule.replacementId), "condition": rule.condition, "confirmed": True}
+    return consent, {
+        "snapshotId": "00000000-0000-4000-8000-000000000001", "operation": operation,
+        "catalog": graph.snapshot.model_dump(mode="json"), "times": [at.isoformat() for at in request.times],
+        "servings": request.servings, "budgetCents": request.budget_cents, "allergies": [], "diets": [], "pantry": [],
+        "offerStorage": {str(key): at.isoformat() for key, at in storage.items()}, **update}
+
+
+def with_replacement_offer(graph):
+    """The second offer sells the replacement, in addition to the original ingredient's offer."""
+    rule = graph.snapshot.substitutions[0]
+    raw = graph.snapshot.model_dump(mode="json")
+    original = next(row for row in raw["listings"] if row["ingredientId"] == str(rule.ingredientId))
+    raw["listings"].append({**original, "id": "50000000-0000-4000-8000-0000000000ff",
+                            "productId": "40000000-0000-4000-8000-0000000000ff",
+                            "ingredientId": str(rule.replacementId), "discountedPrice": "5.50"})
+    return KnowledgeGraph(Snapshot.model_validate(raw))
+
+
+def test_confirmed_swap_travels_the_wire_and_repair_prefers_it(scenario):
+    graph, request, _ = scenario
+    graph = with_replacement_offer(graph)
+    storage = {key: request.times[-1] + timedelta(days=1) for key in graph.offers}
+    rule = graph.snapshot.substitutions[0]
+
+    def used(answer):
+        return {row.ingredientId for row in answer.draft.allocations if row.day}
+
+    consent, wire = swap_request(graph, request, storage, "ALTERNATIVES")
+    asked = propose(PlanRequest.model_validate({**wire, "change": {"substitution": consent}}))
+    assert asked.outcome == "FEASIBLE"
+    # The dearer replacement is used because the customer asked for it.
+    assert rule.replacementId in used(asked) and rule.ingredientId not in used(asked)
+
+    _, wire = swap_request(graph, request, storage, "REPAIR", consents=[consent],
+                           previous=asked.draft.model_dump(mode="json"))
+    assert rule.replacementId in used(propose(PlanRequest.model_validate(wire)))
+    # Without the replacement on sale the original is proposed again; without consent it is the only choice.
+    gone = {**wire, "catalog": {**wire["catalog"], "listings": wire["catalog"]["listings"][:-1]},
+            "offerStorage": {key: at for key, at in wire["offerStorage"].items() if not key.endswith("ff")}}
+    assert rule.ingredientId in used(propose(PlanRequest.model_validate(gone)))
+    assert rule.ingredientId in used(propose(PlanRequest.model_validate({**wire, "consents": []})))
+
+
+@pytest.mark.parametrize("change", [{"confirmed": False}, {"condition": ""}, {"extra": 1}])
+def test_unconfirmed_swap_is_not_a_valid_request(scenario, change):
+    graph, request, storage = scenario
+    consent, wire = swap_request(graph, request, storage, "ALTERNATIVES")
+    with pytest.raises(ValidationError):
+        PlanRequest.model_validate({**wire, "change": {"substitution": {**consent, **change}}})
+
+
+def test_swap_with_another_condition_is_never_applied(scenario):
+    graph, request, _ = scenario
+    graph = with_replacement_offer(graph)
+    storage = {key: request.times[-1] + timedelta(days=1) for key in graph.offers}
+    consent, wire = swap_request(graph, request, storage, "ALTERNATIVES")
+    answer = propose(PlanRequest.model_validate(
+        {**wire, "change": {"substitution": {**consent, "condition": "Something else"}}}))
+    assert answer.draft is None

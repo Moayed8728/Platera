@@ -4,7 +4,7 @@ Status: **proposed** by Omar Elnamla, 26 December 2026, updated 27 December, pre
 
 ## 1. Who may call what
 
-`SecurityConfiguration` now has the role rule for every customer operation in the contracts. Since PR #110 every path has a provider except listing availability; the photo route has one that is switched off. `CognitiveAcceptanceIntegrationTest` checks the rules below on the live routes. **A new provider needs no security change** if it uses these paths.
+`SecurityConfiguration` now has the role rule for every customer operation in the contracts. Since PR #110 every path has a provider except listing availability and photo confirmation; the photo route has one that is switched off. `CognitiveAcceptanceIntegrationTest` checks the rules below on the live routes. **A new provider needs no security change** if it uses these paths.
 
 | Paths under `/api/v1` | Role | Belongs to |
 |---|---|---|

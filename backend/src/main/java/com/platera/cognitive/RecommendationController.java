@@ -3,6 +3,8 @@ package com.platera.cognitive;
 import com.platera.administration.account.Role;
 import com.platera.administration.auth.AuthenticatedUser;
 import com.platera.marketplace.domain.BasketReceiver;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonUnwrapped;
 import jakarta.servlet.http.HttpServletRequest;
 import java.io.IOException;
 import java.util.List;
@@ -32,9 +34,11 @@ public class RecommendationController {
             .build();
 
     private final PublicRecommendations recommendations;
+    private final RecommendationQuotes quotes;
 
-    public RecommendationController(PublicRecommendations recommendations) {
+    public RecommendationController(PublicRecommendations recommendations, RecommendationQuotes quotes) {
         this.recommendations = recommendations;
+        this.quotes = quotes;
     }
 
     @PostMapping(path = "/api/v1/recommendations", consumes = MediaType.APPLICATION_JSON_VALUE)
@@ -43,8 +47,8 @@ public class RecommendationController {
             return problem(HttpStatus.FORBIDDEN, "FORBIDDEN", "A customer account is required.");
         }
         var input = read(request);
-        var result = recommendations.recommend(input.text(), input.hasConfirmedInputs());
-        Object body = input.v2() ? result : legacy(result);
+        Object body = input.v2() ? versioned(user.id(), recommendations.evaluate(input.text(), input.hasConfirmedInputs()))
+                : legacy(recommendations.recommend(input.text(), input.hasConfirmedInputs()));
         return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(body);
     }
 
@@ -91,6 +95,15 @@ public class RecommendationController {
                 new LegacyCandidate(item.recipeId(), item.storeId(), item.items(), item.total(), item.explanation())).toList());
     }
 
+    private QuoteResponse versioned(UUID owner, PublicRecommendations.Assessment assessment) {
+        var result = assessment.result();
+        var candidates = result.results().stream().map(item -> new QuoteCandidate(item,
+                quotes.issue(owner, result.snapshotId(), item, assessment.verifiedSnapshot()).orElse(null))).toList();
+        return new QuoteResponse(result.contractVersion(), result.snapshotId(), result.ruleVersion(), result.modelVersion(),
+                result.pantryVersion(), result.planVersion(), result.outcome(), result.parsed(), result.clarifications(),
+                candidates);
+    }
+
     @ExceptionHandler(InvalidRequest.class)
     ResponseEntity<ProblemDetail> invalid() {
         return problem(HttpStatus.BAD_REQUEST, "VALIDATION_FAILED", "Send a valid recommendation request within the limits.");
@@ -112,5 +125,10 @@ public class RecommendationController {
     record LegacyCandidate(UUID recipeId, UUID storeId, List<BasketReceiver.Selection> items,
                            String total, String explanation) {}
     record LegacyResponse(RecommendationClient.Outcome outcome, List<LegacyCandidate> results) {}
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    record QuoteCandidate(@JsonUnwrapped RecommendationClient.Candidate candidate, RecommendationQuotes.View cartQuote) {}
+    record QuoteResponse(int contractVersion, UUID snapshotId, String ruleVersion, String modelVersion,
+                         String pantryVersion, String planVersion, RecommendationClient.Outcome outcome,
+                         RecommendationClient.Parsed parsed, List<String> clarifications, List<QuoteCandidate> results) {}
     private static final class InvalidRequest extends RuntimeException {}
 }

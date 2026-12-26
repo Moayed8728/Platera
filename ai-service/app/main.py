@@ -9,8 +9,9 @@ from fastapi.security import APIKeyHeader
 from pydantic import BaseModel, TypeAdapter, ValidationError
 from starlette.concurrency import run_in_threadpool
 
-from app.recommendation import LegacyResult, RecommendationResult, RecommendationSnapshot, compute_recommendations
+from app.recommendation import LegacyResult, RecommendationResult, RecommendationSnapshot
 from app.snapshot import Receipt, Snapshot
+from app.workflow import recommend as recommend_workflow
 
 
 MAX_RECOMMENDATION_BYTES = 8 * 1024 * 1024
@@ -76,7 +77,7 @@ def create_app() -> FastAPI:
         except ValidationError:
             raise HTTPException(status_code=422, detail="Invalid snapshot") from None
         try:
-            return await run_in_threadpool(compute_recommendations, snapshot)
+            return await run_in_threadpool(recommend_workflow, snapshot)
         except ValueError:
             raise HTTPException(status_code=422, detail="Invalid snapshot") from None
 

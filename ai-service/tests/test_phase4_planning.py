@@ -13,6 +13,7 @@ from app.planning import PantryLot, PlanningInput, plan_meals, repair_plan, what
 from app.ranking import RankCandidate, rank_baskets
 from app.search import Limits, search_basket
 from app.snapshot import Snapshot
+from app.workflow import FeedbackCommand, PlanCommand, PlanningFacts, RepairCommand, WhatIfCommand, run_workflow
 
 
 FIXTURE = json.loads((Path(__file__).resolve().parents[2] /
@@ -42,6 +43,39 @@ def changed(graph, index, **update):
 
 def eligible(graph, storage):
     return {key: until for key, until in storage.items() if key in graph.offers}
+
+
+def test_workflow_routes_plan_repair_and_what_if_through_existing_algorithms(scenario):
+    graph, request, storage = scenario
+    facts = PlanningFacts(graph, (), storage)
+    result, trace = run_workflow(PlanCommand(facts, request))
+    assert trace == ("plan",)
+    assert result.plan.basket.cost_cents == 2700
+    repaired, trace = run_workflow(RepairCommand(facts, result.plan, budget_cents=100))
+    assert trace == ("repair",)
+    assert repaired.proposed.plan is None
+    alternative, trace = run_workflow(WhatIfCommand(facts, request, servings=1))
+    assert trace == ("what_if",)
+    assert alternative.proposed.plan.basket.cost_cents == 1350
+    assert result.plan.request.servings == 2
+
+
+def test_workflow_refuses_multiple_simultaneous_what_if_changes(scenario):
+    graph, request, storage = scenario
+    with pytest.raises(ValueError, match="exactly one"):
+        run_workflow(WhatIfCommand(PlanningFacts(graph, (), storage), request, budget_cents=2500, servings=1))
+
+
+def test_feedback_workflow_requires_consent_and_reuses_the_bounded_policy(scenario):
+    graph, _, _ = scenario
+    known = frozenset(graph.ingredients)
+    selected = frozenset({next(iter(known))})
+    command = FeedbackCommand(PreferenceState(), "ACCEPT", selected, known, True)
+    learned, trace = run_workflow(command)
+    assert trace == ("feedback",)
+    assert learned == learn(command.state, "ACCEPT", selected, known, consent=True)
+    with pytest.raises(ValueError, match="Explicit consent"):
+        run_workflow(replace(command, consent=False))
 
 
 @pytest.mark.parametrize("days, total, broccoli_count", [(2, 2700, 2), (3, 4050, 3)])

@@ -1,13 +1,16 @@
 $schema: https://json-schema.org/draft/2020-12/schema
 title: Proposed recommendation-to-cart quote
-description: Review packet for INT-001. The live cart and recommendation schemas are unchanged.
+description: Quote issuance for recommendations. The cart confirmation shape remains a Marketplace implementation contract.
 $defs:
   Quote:
     type: object
     additionalProperties: false
-    required: [id, expiresAt, storeId, items, total]
+    required: [id, planId, planVersion, snapshotId, expiresAt, storeId, items, total]
     properties:
       id: {$ref: './business-draft.openapi.yaml#/components/schemas/Id'}
+      planId: {$ref: './business-draft.openapi.yaml#/components/schemas/Id'}
+      planVersion: {type: integer, minimum: 0}
+      snapshotId: {$ref: './business-draft.openapi.yaml#/components/schemas/Id'}
       expiresAt: {$ref: './business-draft.openapi.yaml#/components/schemas/Timestamp'}
       storeId: {$ref: './business-draft.openapi.yaml#/components/schemas/Id'}
       items:

@@ -12,6 +12,8 @@ import yaml
 
 from app.knowledge import ALLERGEN_CODES
 from app.main import create_app
+from app.recommendation import RecommendationSnapshot
+from app.workflow import RecommendationCommand, run_workflow
 
 
 CONTRACTS = Path(__file__).resolve().parents[2] / "docs" / "contracts"
@@ -103,3 +105,12 @@ def test_camera_gate_refuses_upload_before_reading_body(client):
 def test_recommendation_wire_limit(client):
     response = client.post(PATH, content=b" " * (8 * 1024 * 1024 + 1))
     assert response.status_code == 413
+
+
+def test_workflow_separates_clarification_from_recommendation():
+    payload = FIXTURE["snapshot"]
+    answered, path = run_workflow(RecommendationCommand(RecommendationSnapshot.model_validate(payload)))
+    assert answered.outcome == "RECOMMENDED" and path == ("interpret", "recommend")
+    clarification, path = run_workflow(RecommendationCommand(
+        RecommendationSnapshot.model_validate(payload | {"text": "Dinner for two"})))
+    assert clarification.outcome == "NEEDS_CLARIFICATION" and path == ("interpret", "clarify")

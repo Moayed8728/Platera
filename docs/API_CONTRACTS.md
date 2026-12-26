@@ -5,8 +5,10 @@
 | [Public health](contracts/public.openapi.yaml) | Implemented |
 | [Cognitive health and snapshot validation](contracts/cognitive.openapi.yaml) | Implemented and merged via PR #10 |
 | [Public business](contracts/business-draft.openapi.yaml) | Browse/auth/admin subset implemented, including the profile name and account status providers. The checkout intent and transaction providers are implemented in MKT-002. Other operations remain draft |
-| [Internal reasoning](contracts/reasoning-draft.openapi.yaml) | Proposed for module review |
+| [Internal reasoning](contracts/reasoning-draft.openapi.yaml) | CORE-005 recommendation provider on the Cognitive Phase 4 branch. Java public activation and independent review are tracked in #33 |
 | [Persistent pantry](contracts/pantry-draft.openapi.yaml) | Phase 2 pantry baseline accepted via owner-reported team review; schema/fixtures tested; retention/persistence activation decisions in CORE-005 #47; no runtime endpoint |
+
+The [Phase 4 contract baseline](contracts/PHASE4.md) indexes the existing wire versions, fixtures and affected-owner activation dependencies.
 
 The [recovery contract](PHASE_2_RECOVERY.md) records the implemented browse subset, guest GET authorization, standard errors, deterministic pagination/filtering and internal basket/pickup boundaries. `BasketCandidate` has a shared Java/Flutter/schema fixture. This is not blanket approval or activation of the remaining draft endpoints. The corrective implementation merged in PR #17; remaining draft operations and V3 additions still require explicit affected-owner approval. Merged code is not blanket sign-off on all draft operations.
 
@@ -23,7 +25,7 @@ The account role comes from the Java data store. Registration has no role field:
 - **Merchant → Marketplace/Cognitive.** Available listing projections provide listing, store and ingredient IDs, balance, package amount/unit, price and expiry. Checkout uses merchant-owned `reserve`, `release` and `collect` operations in the caller's Java transaction. Include an order UUID for auditability and duplicate protection. Inventory mutations are module methods inside Java.
 - **Marketplace → Merchant/Admin.** Merchant fulfillment changes the authoritative Marketplace order through a scoped interface. Reports use read-only projections, with administrator operations audited when implemented.
 - **Cognitive → Marketplace.** Recommendations return listing IDs and whole-package counts. The cart module revalidates the selection, checks prices and confirms the basket with the customer.
-- **Java → Python.** Java sends a bounded snapshot. Python returns the identifiers and reasoning evidence it used. Empty feasible sets and requests needing clarification have explicit outcomes. Java returns a structured unavailable response when Python fails. The Phase 2 private validation endpoint returns an acknowledgement with collection counts. The normal recommendation operation remains a draft. Java clients share timeouts and service authentication for health and validation.
+- **Java → Python.** Java sends a bounded snapshot. Python returns the identifiers and reasoning evidence it used. Empty feasible sets and requests needing clarification have explicit outcomes. The Phase 2 private validation endpoint returns an acknowledgement with collection counts. The Phase 4 private recommendation provider uses the same service authentication and Java timeout configuration. Public error translation and activation are tracked in #33.
 
 
 ## Approval, compatibility and independent development

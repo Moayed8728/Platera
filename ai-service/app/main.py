@@ -6,9 +6,15 @@ from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.security import APIKeyHeader
-from pydantic import BaseModel
+from pydantic import BaseModel, TypeAdapter, ValidationError
+from starlette.concurrency import run_in_threadpool
 
+from app.recommendation import LegacyResult, RecommendationResult, RecommendationSnapshot, compute_recommendations
 from app.snapshot import Receipt, Snapshot
+
+
+MAX_RECOMMENDATION_BYTES = 8 * 1024 * 1024
+RECOMMENDATION_REQUEST = TypeAdapter(RecommendationSnapshot | Snapshot)
 
 
 class Health(BaseModel):
@@ -25,12 +31,15 @@ def create_app() -> FastAPI:
         raise RuntimeError("COGNITIVE_SERVICE_TOKEN must contain at least 32 characters")
     expected_token = token.encode()
 
-    app = FastAPI(title="PLATERA Cognitive Service", version="0.2.0",
+    app = FastAPI(title="PLATERA Cognitive Service", version="0.3.0",
                   docs_url=None, redoc_url=None, openapi_url=None)
     token_header = APIKeyHeader(name="X-Service-Token", scheme_name="ServiceToken", auto_error=False)
 
+    def authorized(service_token: str | None) -> bool:
+        return service_token is not None and compare_digest(service_token.encode(), expected_token)
+
     def require_service_token(service_token: Annotated[str | None, Depends(token_header)]) -> None:
-        if service_token is None or not compare_digest(service_token.encode(), expected_token):
+        if not authorized(service_token):
             raise HTTPException(status_code=401, detail="Unauthorized")
 
     @app.exception_handler(RequestValidationError)
@@ -52,5 +61,35 @@ def create_app() -> FastAPI:
     def validate_snapshot(snapshot: Snapshot) -> Receipt:
         return Receipt(recipes=len(snapshot.recipes), listings=len(snapshot.listings),
                        ingredients=len(snapshot.ingredients), substitutions=len(snapshot.substitutions))
+
+    @app.post("/internal/v1/recommendations",
+              responses={401: {"model": Error}, 413: {"model": Error}, 422: {"model": Error}},
+              response_model_exclude_none=True, dependencies=[Depends(require_service_token)])
+    async def recommend(request: Request) -> RecommendationResult | LegacyResult:
+        body = bytearray()
+        async for chunk in request.stream():
+            if len(body) + len(chunk) > MAX_RECOMMENDATION_BYTES:
+                raise HTTPException(status_code=413, detail="Snapshot exceeds request limits")
+            body.extend(chunk)
+        try:
+            snapshot = RECOMMENDATION_REQUEST.validate_json(body)
+        except ValidationError:
+            raise HTTPException(status_code=422, detail="Invalid snapshot") from None
+        try:
+            return await run_in_threadpool(compute_recommendations, snapshot)
+        except ValueError:
+            raise HTTPException(status_code=422, detail="Invalid snapshot") from None
+
+    @app.post("/internal/v1/ingredient-recognitions", status_code=503, responses={401: {}})
+    def recognition_gate(service_token: Annotated[str | None, Depends(token_header)]) -> JSONResponse:
+        # The frozen CNN candidate is withheld pending the signed held-out acceptance.
+        # With no body parameter, the disabled provider does not read any image bytes.
+        if authorized(service_token):
+            status, title, code, detail = 503, "Service Unavailable", "RECOGNITION_UNAVAILABLE", "Enter the ingredient manually."
+        else:
+            status, title, code, detail = 401, "Unauthorized", "UNAUTHENTICATED", "Authentication is required."
+        return JSONResponse(status_code=status, media_type="application/problem+json", content={
+            "type": "about:blank", "status": status, "title": title, "code": code, "detail": detail,
+        })
 
     return app

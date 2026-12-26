@@ -247,6 +247,44 @@ class MerchantCheckoutIntegrationTest extends PostgresIntegrationTest {
                 store)).isZero();
     }
 
+    @Test
+    void checkoutReceiptWriteFailureRollsBackStockPickupAndOrder() throws Exception {
+        UUID listing = listing("10.00", "4.00", 2);
+        UUID slot = slot(1);
+        String customer = customer();
+        String intent = intent(customer, listing, 1);
+        UUID key = UUID.randomUUID();
+        // Target only this synthetic request, after Merchant has applied its writes in the transaction.
+        jdbc.execute("""
+                ALTER TABLE checkout_receipt ADD CONSTRAINT phase4_test_receipt_failure
+                CHECK (idempotency_key <> '%s'::uuid) NOT VALID
+                """.formatted(key));
+        try {
+            mvc.perform(post("/api/v1/checkout").header("Authorization", bearer(customer))
+                            .header("Idempotency-Key", key.toString()).contentType(MediaType.APPLICATION_JSON)
+                            .content(checkoutJson(intent, slot, "4.00")))
+                    .andExpect(status().isServiceUnavailable());
+        } finally {
+            jdbc.execute("ALTER TABLE checkout_receipt DROP CONSTRAINT phase4_test_receipt_failure");
+        }
+        assertStock(listing, 2, 0);
+        assertSlot(slot, 0);
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM marketplace_order WHERE checkout_intent_id = ?",
+                Integer.class, UUID.fromString(intent))).isZero();
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM stock_reservation WHERE listing_id = ?",
+                Integer.class, listing)).isZero();
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM pickup_booking WHERE pickup_slot_id = ?",
+                Integer.class, slot)).isZero();
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM checkout_receipt WHERE idempotency_key = ?",
+                Integer.class, key)).isZero();
+        mvc.perform(post("/api/v1/checkout").header("Authorization", bearer(customer))
+                        .header("Idempotency-Key", key.toString()).contentType(MediaType.APPLICATION_JSON)
+                        .content(checkoutJson(intent, slot, "4.00")))
+                .andExpect(status().isCreated());
+        assertStock(listing, 2, 1);
+        assertSlot(slot, 1);
+    }
+
     /**
      * Port-level rollback: a reservation whose last check fails after earlier lines were validated must write
      * nothing, and the caller's transaction (here a template that rolls back on a rejected result) discards the order.

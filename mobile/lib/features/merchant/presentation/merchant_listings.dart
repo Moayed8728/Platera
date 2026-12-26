@@ -170,6 +170,11 @@ class _ListingCard extends StatelessWidget {
                 'customers can buy ${listing.availablePackages}',
               ),
               Text('Expires ${klDateTime(listing.expiresAt)}'),
+              Text(
+                listing.storageUntil == null
+                    ? 'No label date, so not used in meal plans'
+                    : 'Keeps until ${klDateTime(listing.storageUntil!)}',
+              ),
               if (listing.hidden)
                 Text(
                   'Hidden by PLATERA moderation',
@@ -465,6 +470,8 @@ class _EditListingSheetState extends ConsumerState<EditListingSheet> {
               onPressed: _save,
             ),
             const SizedBox(height: AppSpacing.large),
+            _LabelDate(listing: listing),
+            const SizedBox(height: AppSpacing.large),
             Text('Stock history', style: theme.textTheme.titleMedium),
             FutureBuilder<MerchantPage<InventoryEntry>>(
               future: _history,
@@ -507,4 +514,100 @@ class _EditListingSheetState extends ConsumerState<EditListingSheet> {
       ),
     );
   }
+}
+
+/// The date on the package label, which lets customers plan meals with this
+/// listing. It is saved apart from the listing and never filled in from the
+/// sale deadline.
+class _LabelDate extends ConsumerStatefulWidget {
+  const _LabelDate({required this.listing});
+  final MerchantListing listing;
+
+  @override
+  ConsumerState<_LabelDate> createState() => _LabelDateState();
+}
+
+class _LabelDateState extends ConsumerState<_LabelDate> {
+  late DateTime? _until = widget.listing.storageUntil;
+  bool _checked = false;
+  bool _busy = false;
+  String? _error;
+
+  Future<void> _run(Future<void> Function() action, String success) async {
+    setState(() => _busy = true);
+    final ok = await runMerchantAction(context, action, success: success);
+    if (!mounted) return;
+    setState(() => _busy = false);
+    if (ok) Navigator.of(context).pop(true);
+  }
+
+  Future<void> _save() async {
+    final until = _until;
+    setState(
+      () => _error = until == null
+          ? 'Choose the date on the label'
+          : (until.isAfter(DateTime.now()) ? null : 'Must be in the future'),
+    );
+    if (_error != null) return;
+    await _run(
+      () => ref
+          .read(merchantApiProvider)
+          .recordStorageDate(widget.listing.storeId, widget.listing.id, until!),
+      'Label date saved',
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Text('Label date', style: Theme.of(context).textTheme.titleMedium),
+      const Text(
+        'Customers can plan meals for the next days only with food whose '
+        'label you checked. Adding packages or changing "Sell until" removes '
+        'the date, so check the label again.',
+      ),
+      const SizedBox(height: AppSpacing.regular),
+      KlDateTimeField(
+        label: 'Keeps until, from the label',
+        value: _until,
+        errorText: _error,
+        // A new date needs a new check.
+        onChanged: (value) => setState(() {
+          _until = value;
+          _checked = false;
+          _error = null;
+        }),
+      ),
+      CheckboxListTile(
+        contentPadding: EdgeInsets.zero,
+        controlAffinity: ListTileControlAffinity.leading,
+        title: const Text(
+          'I read this date on the packages, and they were stored as the '
+          'label says',
+        ),
+        value: _checked,
+        onChanged: _busy ? null : (value) => setState(() => _checked = value!),
+      ),
+      OutlinedButton(
+        onPressed: _checked && !_busy ? _save : null,
+        child: const Text('Save label date'),
+      ),
+      if (widget.listing.storageUntil != null)
+        TextButton(
+          onPressed: _busy
+              ? null
+              : () => _run(
+                  () => ref
+                      .read(merchantApiProvider)
+                      .withdrawStorageDate(
+                        widget.listing.storeId,
+                        widget.listing.id,
+                      ),
+                  'Label date removed',
+                ),
+          child: const Text('Remove label date'),
+        ),
+    ],
+  );
 }

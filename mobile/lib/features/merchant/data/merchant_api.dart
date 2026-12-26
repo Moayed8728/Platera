@@ -159,6 +159,7 @@ class MerchantListing {
     required this.onHand,
     required this.reserved,
     required this.availablePackages,
+    this.storageUntil,
   });
 
   factory MerchantListing.fromJson(Map<String, Object?> json) =>
@@ -179,6 +180,10 @@ class MerchantListing {
         onHand: json['onHand']! as int,
         reserved: json['reserved']! as int,
         availablePackages: json['availablePackages']! as int,
+        storageUntil: switch (json['storageUntil']) {
+          final String value => DateTime.parse(value).toUtc(),
+          _ => null,
+        },
       );
 
   final String id;
@@ -201,6 +206,10 @@ class MerchantListing {
 
   /// What customers can buy right now (zero unless on sale).
   final int availablePackages;
+
+  /// The label date the store confirmed, or null while it is unknown. Never
+  /// the same thing as [expiresAt], which is only the sale deadline.
+  final DateTime? storageUntil;
 
   int get unreserved => onHand - reserved;
 }
@@ -372,6 +381,14 @@ abstract interface class MerchantApi {
     int? onHand,
     bool? active,
   });
+
+  /// Call only after the merchant confirmed checking the label.
+  Future<void> recordStorageDate(
+    String storeId,
+    String listingId,
+    DateTime storageUntil,
+  );
+  Future<void> withdrawStorageDate(String storeId, String listingId);
   Future<MerchantPage<InventoryEntry>> inventoryHistory(
     String storeId,
     String listingId,
@@ -536,6 +553,25 @@ class DioMerchantApi implements MerchantApi {
         'onHand': ?onHand,
         'active': ?active,
       },
+    ),
+  );
+
+  @override
+  Future<void> recordStorageDate(
+    String storeId,
+    String listingId,
+    DateTime storageUntil,
+  ) => _map(
+    () => _client.put<Object?>(
+      '$_base/stores/$storeId/listings/$listingId/storage-evidence',
+      data: {'storageUntil': _time(storageUntil), 'confirmed': true},
+    ),
+  );
+
+  @override
+  Future<void> withdrawStorageDate(String storeId, String listingId) => _map(
+    () => _client.delete<Object?>(
+      '$_base/stores/$storeId/listings/$listingId/storage-evidence',
     ),
   );
 

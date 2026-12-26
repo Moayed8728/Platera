@@ -160,6 +160,13 @@ class ContractAccessIntegrationTest extends PostgresIntegrationTest {
                 "/api/v1/meal-plans/" + id + "/confirm", "/api/v1/recommendations/" + id + "/feedback")) {
             assertThat(preflight(path, "POST", "authorization,content-type,idempotency-key")).as(path).isEqualTo(200);
         }
+        assertThat(preflight("/api/v1/pantry/create-capabilities", "POST", "authorization,content-type")).isEqualTo(200);
+        assertThat(preflight("/api/v1/pantry/create-capabilities", "DELETE", "authorization")).isEqualTo(403);
+        assertThat(preflight("/api/v1/pantry/" + id, "POST", "authorization,content-type")).isEqualTo(403);
+        var storage = "/api/v1/merchant/stores/" + id + "/listings/" + id + "/storage-evidence";
+        assertThat(preflight(storage, "PUT", "authorization,content-type")).isEqualTo(200);
+        assertThat(preflight(storage, "DELETE", "authorization")).isEqualTo(200);
+        assertThat(preflight("/api/v1/merchant/stores/" + id, "DELETE", "authorization")).isEqualTo(403);
         assertThat(preflight("/api/v1/recommendations", "POST", "authorization,content-type")).isEqualTo(200);
         assertThat(preflight("/api/v1/ingredient-recognitions", "POST", "authorization,content-type")).isEqualTo(200);
         assertThat(preflight("/api/v1/orders/" + id, "DELETE", "authorization")).isEqualTo(403);

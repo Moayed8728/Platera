@@ -43,7 +43,18 @@ public final class MerchantCatalogDtos {
                                   String discountedPrice, String discountAmount, String discountPercentage,
                                   Instant expiresAt, String packageQuantity, MerchantCatalog.Unit packageUnit,
                                   boolean active, String moderation, MerchantCatalog.Eligibility eligibility,
-                                  int onHand, int reserved, int unreservedPackages, int availablePackages) {}
+                                  int onHand, int reserved, int unreservedPackages, int availablePackages,
+                                  Instant storageUntil) {}
+
+    /** The merchant confirms reading the date on the label and having stored the packages as the label says. */
+    public record StorageEvidenceInput(@NotNull Instant storageUntil, @NotNull Boolean confirmed) {
+        @AssertTrue(message = "The label check must be confirmed")
+        public boolean isLabelCheckConfirmed() {
+            return Boolean.TRUE.equals(confirmed);
+        }
+    }
+
+    public record StorageEvidence(UUID listingId, Instant storageUntil, Instant reviewedAt) {}
 
     /** Partial update of a pickup window. */
     public record PickupChange(Instant startsAt, Instant endsAt, @Min(1) Integer capacity) {

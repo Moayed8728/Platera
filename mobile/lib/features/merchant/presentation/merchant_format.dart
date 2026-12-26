@@ -32,6 +32,8 @@ String merchantMessage(Object? error) => switch (error) {
     'The sale price must be above zero and below the original price.',
   MerchantFailure(code: 'EXPIRY_NOT_FUTURE') =>
     'Choose an expiry time in the future.',
+  MerchantFailure(code: 'STORAGE_NOT_FUTURE') =>
+    'The date on the label must be in the future.',
   MerchantFailure(code: 'LISTING_EXPIRED') =>
     'This listing has expired. Set a new expiry before putting it on sale.',
   MerchantFailure(code: 'LISTING_EXISTS') =>

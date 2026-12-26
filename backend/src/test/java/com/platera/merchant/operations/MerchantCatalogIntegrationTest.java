@@ -1,9 +1,11 @@
 package com.platera.merchant.operations;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -244,6 +246,77 @@ class MerchantCatalogIntegrationTest extends PostgresIntegrationTest {
         send(post("/api/v1/merchant/stores"), "{\"name\":\"Late\",\"city\":\"JB\"}").andExpect(status().isForbidden());
         assertThat(jdbc.queryForObject("SELECT count(*) FROM store WHERE merchant_id = ?", Integer.class, merchantId))
                 .isZero();
+    }
+
+    @Test
+    void storageDateIsConfirmedByTheOwnerAndNeverOutlivesTheBatch() throws Exception {
+        UUID store = store("Label Shop", "JB");
+        Instant now = Instant.now().truncatedTo(ChronoUnit.SECONDS);
+        UUID listing = listing(store, "16.00", "9.60", now.plus(3, ChronoUnit.DAYS), 4, true);
+        assertStorage(store, null);
+
+        Instant label = now.plus(2, ChronoUnit.DAYS);
+        for (var body : List.of("{\"storageUntil\":\"" + label + "\"}",
+                "{\"storageUntil\":\"" + label + "\",\"confirmed\":false}", "{\"confirmed\":true}")) {
+            send(put(STORAGE, store, listing), body).andExpect(status().isBadRequest());
+        }
+        declare(store, listing, now.minus(1, ChronoUnit.HOURS)).andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("STORAGE_NOT_FUTURE"));
+        assertStorage(store, null);
+
+        declare(store, listing, label).andExpect(status().isOk())
+                .andExpect(jsonPath("$.listingId").value(listing.toString()))
+                .andExpect(jsonPath("$.storageUntil").value(label.toString()));
+        assertStorage(store, label);
+        assertThat(jdbc.queryForObject("SELECT source FROM cognitive_listing_storage_evidence WHERE listing_id = ?",
+                String.class, listing)).isEqualTo("MERCHANT_LABEL_CHECK:" + merchantId);
+        Instant corrected = now.plus(1, ChronoUnit.DAYS);
+        declare(store, listing, corrected).andExpect(status().isOk());
+
+        // The same packages at another price, or fewer of them, are still the ones that were checked.
+        change(store, listing, "{\"discountedPrice\":\"8.00\",\"onHand\":3}");
+        change(store, listing, "{\"expiresAt\":\"" + now.plus(3, ChronoUnit.DAYS) + "\"}");
+        assertStorage(store, corrected);
+        // More packages or a new deadline may be another batch.
+        change(store, listing, "{\"onHand\":5}");
+        assertStorage(store, null);
+        declare(store, listing, label).andExpect(status().isOk());
+        change(store, listing, "{\"expiresAt\":\"" + now.plus(4, ChronoUnit.DAYS) + "\"}");
+        assertStorage(store, null);
+
+        declare(store, listing, label).andExpect(status().isOk());
+        for (int attempt = 0; attempt < 2; attempt++) {
+            mvc.perform(auth(delete(STORAGE, store, listing))).andExpect(status().isNoContent());
+        }
+        assertStorage(store, null);
+    }
+
+    @Test
+    void storageDatesOfForeignListingsCannotBeSetOrRemoved() throws Exception {
+        UUID foreign = UUID.fromString("50000000-0000-4000-8000-000000000004");
+        UUID own = store("Own Shop", "JB");
+        Instant label = Instant.now().plus(2, ChronoUnit.DAYS);
+        for (var store : List.of(FOREIGN_STORE, own)) {
+            declare(store, foreign, label).andExpect(status().isNotFound());
+            mvc.perform(auth(delete(STORAGE, store, foreign))).andExpect(status().isNotFound());
+        }
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM cognitive_listing_storage_evidence WHERE source LIKE ?",
+                Integer.class, "%" + merchantId)).isZero();
+    }
+
+    private static final String STORAGE = "/api/v1/merchant/stores/{s}/listings/{l}/storage-evidence";
+
+    private ResultActions declare(UUID store, UUID listing, Instant until) throws Exception {
+        return send(put(STORAGE, store, listing), "{\"storageUntil\":\"" + until + "\",\"confirmed\":true}");
+    }
+
+    private void change(UUID store, UUID listing, String body) throws Exception {
+        send(patch("/api/v1/merchant/stores/{s}/listings/{l}", store, listing), body).andExpect(status().isOk());
+    }
+
+    private void assertStorage(UUID store, Instant expected) throws Exception {
+        mvc.perform(auth(get("/api/v1/merchant/stores/{id}/listings", store))).andExpect(status().isOk())
+                .andExpect(jsonPath("$.items[0].storageUntil").value(expected == null ? null : expected.toString()));
     }
 
     private UUID store(String name, String city) throws Exception {

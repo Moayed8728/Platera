@@ -5,6 +5,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -165,6 +166,61 @@ class CognitivePersistenceIntegrationTest {
         assertThat(jdbc.queryForObject("SELECT count(*) FROM pantry_create_capability WHERE id = ?", Integer.class, capability)).isZero();
     }
 
+    /** Nothing is inserted into the evidence table here: the store enters the dates through its own API. */
+    @Test
+    void aPlanBuysFoodOnlyWhileTheStoreHasConfirmedItsLabelDate() throws Exception {
+        var auth = customer();
+        seedPickup();
+        assertRefused(plan(auth));
+
+        var merchant = signIn(Map.of("email", "merchant@example.invalid", "password", "platera-demo-2026"));
+        declare(merchant, CHICKEN_LISTING, Duration.ofDays(4));
+        assertRefused(plan(auth));
+        // Two dinners: the last one is about 30 hours away.
+        declare(merchant, BROCCOLI_LISTING, Duration.ofHours(20));
+        assertRefused(plan(auth));
+        declare(merchant, BROCCOLI_LISTING, Duration.ofDays(4));
+
+        var draft = plan(auth).andExpect(jsonPath("$.outcome").value("DRAFT"))
+                .andExpect(jsonPath("$.drafts[0].basket.items.length()").value(2));
+        String path = PLANS + "/" + id(draft, "$.plan.planId");
+        var fresh = snapshot(auth);
+        var current = send(post(path + "/revalidate"), auth, Map.of("snapshotId", fresh, "expectedVersion", 0))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.outcome").value("CURRENT"));
+        var confirmed = send(post(path + "/confirm").header("Idempotency-Key", UUID.randomUUID()), auth,
+                Map.of("snapshotId", fresh, "expectedVersion", 0, "draftId", id(current, "$.drafts[0].draftId"),
+                        "userConfirmed", true)).andExpect(status().isOk());
+        var revision = id(mvc.perform(get("/api/v1/cart").header("Authorization", auth)), "$.revision");
+        send(put("/api/v1/cart"), auth, Map.of("recommendationQuoteId", id(confirmed, "$.cartQuote.id"),
+                "expectedCartRevision", revision, "confirmed", true)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.items.length()").value(2));
+
+        mvc.perform(delete(storage(BROCCOLI_LISTING)).header("Authorization", merchant))
+                .andExpect(status().isNoContent());
+        assertRefused(plan(auth));
+    }
+
+    private ResultActions plan(String auth) throws Exception {
+        return send(post(PLANS), auth, Map.of("snapshotId", snapshot(auth), "days", 2, "servings", 2, "budget", "60.00",
+                "allergyStatement", "USER_STATED_NONE", "allergies", List.of(), "dietaryRestrictions", List.of(),
+                "acceptedStorageNoticeVersion", "allergy-storage-v1", "pantry", List.of())).andExpect(status().isOk());
+    }
+
+    private static void assertRefused(ResultActions plan) throws Exception {
+        plan.andExpect(jsonPath("$.outcome").value("NEEDS_CLARIFICATION"))
+                .andExpect(jsonPath("$.reasons[0]").value("UNVERIFIED_FACT"))
+                .andExpect(jsonPath("$.drafts").isEmpty());
+    }
+
+    private void declare(String merchant, UUID listing, Duration keeps) throws Exception {
+        send(put(storage(listing)), merchant, Map.of("storageUntil", clock.instant().plus(keeps).toString(),
+                "confirmed", true)).andExpect(status().isOk());
+    }
+
+    private static String storage(UUID listing) {
+        return "/api/v1/merchant/stores/" + STORE + "/listings/" + listing + "/storage-evidence";
+    }
+
     @Test
     void feedbackChangesRankAndResetAndWithdrawalRestoreNeutralRanking() throws Exception {
         var auth = customer();
@@ -212,6 +268,10 @@ class CognitivePersistenceIntegrationTest {
     private String customer() throws Exception {
         var credentials = Map.of("email", UUID.randomUUID() + "@example.invalid", "password", "correct horse battery");
         send(post("/api/v1/auth/register"), null, credentials).andExpect(status().isCreated());
+        return signIn(credentials);
+    }
+
+    private String signIn(Map<String, String> credentials) throws Exception {
         var auth = send(post("/api/v1/auth/login"), null, credentials).andExpect(status().isOk())
                 .andReturn().getResponse().getContentAsString();
         return "Bearer " + JsonPath.read(auth, "$.accessToken");

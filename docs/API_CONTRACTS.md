@@ -22,6 +22,8 @@ The account role comes from the Java data store. Registration has no role field:
 
 ## Java module interfaces under review
 
+The [price-checked cart import proposal](contracts/CART_QUOTE_PROPOSAL.md) describes the pending INT-001 recommendation handoff. Its examples prepare producer and consumer review while the current cart contract stays active.
+
 - **Merchant → Marketplace/Cognitive.** Available listing projections provide listing, store and ingredient IDs, balance, package amount/unit, price and expiry. Checkout uses merchant-owned `reserve`, `release` and `collect` operations in the caller's Java transaction. Include an order UUID for auditability and duplicate protection. Inventory mutations are module methods inside Java.
 - **Marketplace → Merchant/Admin.** Merchant fulfillment changes the authoritative Marketplace order through a scoped interface. Reports use read-only projections, with administrator operations audited when implemented.
 - **Cognitive → Marketplace.** Recommendations return listing IDs and whole-package counts. The cart module revalidates the selection, checks prices and confirms the basket with the customer.

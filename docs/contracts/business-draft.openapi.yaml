@@ -829,8 +829,9 @@ paths:
   /api/v1/recommendations:
     post:
       operationId: recommend
-      x-implementation-status: accepted-contract-phase-4-provider
-      description: A text-only request keeps the legacy response. Explicit contractVersion 2 opts into typed evidence and INCOMPLETE. Java independently validates every returned basket against the current snapshot before showing it. Any basket action requires customer confirmation and Marketplace revalidation.
+      x-implementation-status: purchase-only-provider
+      x-max-request-bytes: 8192
+      description: A text-only request keeps the legacy response. Explicit contractVersion 2 opts into typed evidence and INCOMPLETE. The initial Java admission grammar covers a MYR budget and servings for one meal. Requests outside that grammar, including restrictions or confirmed pantry and substitution inputs, return clarification with an empty result list. Java independently validates every returned basket against the current snapshot before showing it. Any basket action requires customer confirmation and Marketplace revalidation.
       x-required-role: customer
       security: [{Bearer: []}]
       requestBody:
@@ -1393,6 +1394,7 @@ components:
         ingredients: {type: array, items: {$ref: '#/components/schemas/IngredientAmount'}}
     MealRequest:
       type: object
+      additionalProperties: false
       required: [text]
       not: {required: [contractVersion]}
       properties:

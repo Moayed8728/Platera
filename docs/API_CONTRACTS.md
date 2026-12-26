@@ -5,8 +5,10 @@
 | [Public health](contracts/public.openapi.yaml) | Implemented |
 | [Cognitive health and snapshot validation](contracts/cognitive.openapi.yaml) | Implemented and merged via PR #10 |
 | [Public business](contracts/business-draft.openapi.yaml) | Browse/auth/admin subset implemented, including the profile name and account status providers. The checkout intent and transaction providers are implemented in MKT-002. Other operations remain draft |
-| [Internal reasoning](contracts/reasoning-draft.openapi.yaml) | CORE-005 recommendation provider on the Cognitive Phase 4 branch. Java public activation and independent review are tracked in #33 |
+| [Internal reasoning](contracts/reasoning-draft.openapi.yaml) | CORE-005 private recommendation provider merged in PR #100. Public provider increments are tracked in #33 |
 | [Persistent pantry](contracts/pantry-draft.openapi.yaml) | Phase 2 pantry baseline accepted via owner-reported team review; schema/fixtures tested; retention/persistence activation decisions in CORE-005 #47; no runtime endpoint |
+| [Public recommendations](contracts/business-draft.openapi.yaml) | COG-003 purchase-only provider on the scoped branch. The merged CUSTOMER rule is reused, with independent Java checks and a fresh catalog read before quoting |
+| [Ingredient recognition](contracts/recognition.openapi.yaml) | Authenticated Java and private FastAPI return the manual-entry problem while recognition is withheld |
 
 The [Phase 4 contract baseline](contracts/PHASE4.md) indexes the existing wire versions, fixtures and affected-owner activation dependencies.
 
@@ -81,6 +83,8 @@ CORE-005 accepted checkout semantics and provider ownership are defined in [Comm
 [Ingredient recognition OpenAPI](contracts/recognition.openapi.yaml) specifies accepted D11–D13 public/private byte bounds and confirmation DTOs. Runtime activation belongs to Phase 4.
 
 D15–D17 use opt-in `contractVersion: 2` in the business recommendation operation and the [private reasoning contract](contracts/reasoning-draft.openapi.yaml). Legacy text-only requests keep the legacy outcome shape. V2 carries snapshot versions, reviewed facts, hard/soft evidence and bounded outcomes. A non-recommended outcome carries no purchasable basket. Java independently validates and hands an explicitly confirmed basket to Marketplace when the later provider is activated.
+
+The initial public recommendation provider recognizes a bounded MYR budget and servings for one meal, such as `I have RM20 and want dinner for two.` Java independently derives those hard constraints before calling Python. Unsupported text or nonempty confirmed inputs return clarification. A fresh Java catalog read checks selected listing and pickup eligibility, prices, package facts and recipe requirements before the quote is returned. Changed facts return v2 `INCOMPLETE` with `SNAPSHOT_CHANGED`, mapped to clarification for legacy clients. The accepted cart projection remains a quote for the later customer-confirmed Marketplace flow. See the [public provider handover](handovers/COG-003-PUBLIC.md).
 
 ## Merchant canonical ingredient picker
 

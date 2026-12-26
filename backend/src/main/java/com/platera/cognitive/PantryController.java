@@ -24,8 +24,12 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/v1/pantry")
 public class PantryController {
     private final PantryStore store;
+    private final RequestLimits limits;
 
-    public PantryController(PantryStore store) { this.store = store; }
+    PantryController(PantryStore store, RequestLimits limits) {
+        this.store = store;
+        this.limits = limits;
+    }
 
     @GetMapping
     ResponseEntity<Page> list(@AuthenticationPrincipal AuthenticatedUser actor, @RequestParam(defaultValue = "0") int page,
@@ -36,8 +40,10 @@ public class PantryController {
 
     @PostMapping("/create-capabilities")
     ResponseEntity<Capability> capability(@AuthenticationPrincipal AuthenticatedUser actor) {
+        var owner = CognitiveRequest.customer(actor);
+        limits.require(owner, RequestLimits.Kind.PANTRY_CAPABILITY);
         return ResponseEntity.status(HttpStatus.CREATED).cacheControl(CacheControl.noStore())
-                .body(new Capability(store.issueCreateCapability(CognitiveRequest.customer(actor))));
+                .body(new Capability(store.issueCreateCapability(owner)));
     }
 
     @PostMapping(consumes = "application/json")

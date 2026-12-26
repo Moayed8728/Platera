@@ -28,6 +28,7 @@ class RecommendationControllerTest {
     private final AuthenticatedUser user = new AuthenticatedUser(UUID.randomUUID(), Role.CUSTOMER, false);
     private final MockMvc mvc = MockMvcBuilders
             .standaloneSetup(new RecommendationController(service, mock(RecommendationQuotes.class),
+                    new RequestLimits(java.time.Clock.systemUTC()),
                     mock(PantryStore.class), mock(PreferenceStore.class), java.time.Clock.systemUTC()))
             .setCustomArgumentResolvers(new HandlerMethodArgumentResolver() {
                 @Override

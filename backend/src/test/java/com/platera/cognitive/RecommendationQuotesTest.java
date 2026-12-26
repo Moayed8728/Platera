@@ -51,17 +51,31 @@ class RecommendationQuotesTest {
     }
 
     @Test
-    void recommendationRateLimitIsScopedPerCustomerAndWindow() {
+    void manyOtherAccountsCannotPushOutACustomersOnlyQuote() {
         var clock = mock(Clock.class);
         var now = Instant.parse("2027-01-10T00:00:00Z");
         when(clock.instant()).thenReturn(now);
         var quotes = new RecommendationQuotes(clock);
-        var owner = UUID.randomUUID();
-        for (int index = 0; index < 30; index++) assertThat(quotes.allowRequest(owner)).isTrue();
-        assertThat(quotes.allowRequest(owner)).isFalse();
-        assertThat(quotes.allowRequest(UUID.randomUUID())).isTrue();
-        when(clock.instant()).thenReturn(now.plusSeconds(60));
-        assertThat(quotes.allowRequest(owner)).isTrue();
+        var store = UUID.randomUUID();
+        var listing = UUID.randomUUID();
+        var offer = new CognitiveSnapshot.Offer(listing, store, UUID.randomUUID(), UUID.randomUUID(), "Synthetic",
+                "400", "G", "9.00", 2, now.plusSeconds(3600).toString());
+        var snapshot = new CognitiveSnapshot(now.toString(), "RM20 for two", List.of(), List.of(offer), List.of(), List.of());
+        var candidate = new RecommendationClient.Candidate(UUID.randomUUID(), store,
+                List.of(new BasketReceiver.Selection(listing, 1)), "9.00", "Synthetic", true, List.of());
+        var customer = UUID.randomUUID();
+        var only = quotes.issue(customer, UUID.randomUUID(), candidate, snapshot).orElseThrow();
+        for (int account = 0; account < 70; account++) {
+            var owner = UUID.randomUUID();
+            for (int index = 0; index < 32; index++) quotes.issue(owner, UUID.randomUUID(), candidate, snapshot);
+        }
+        assertThat(quotes.find(customer, only.id())).isPresent();
+        // Even one quote for each of thousands of accounts stays inside the fixed capacity and evicts nobody's only one.
+        for (int account = 0; account < 3000; account++) {
+            quotes.issue(UUID.randomUUID(), UUID.randomUUID(), candidate, snapshot);
+        }
+        assertThat(quotes.find(customer, only.id())).isPresent();
+        assertThat(quotes.issue(UUID.randomUUID(), UUID.randomUUID(), candidate, snapshot)).isEmpty();
     }
 
     @Test

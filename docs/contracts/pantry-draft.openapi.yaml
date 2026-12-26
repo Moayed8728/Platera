@@ -26,6 +26,15 @@ paths:
                   id: {$ref: './business-draft.openapi.yaml#/components/schemas/Id'}
         '401': {$ref: '#/components/responses/Problem'}
         '403': {$ref: '#/components/responses/Problem'}
+        '429':
+          description: REQUEST_RATE_LIMIT. A customer can issue 30 create capabilities per minute.
+          headers:
+            Retry-After:
+              required: true
+              schema: {type: integer, minimum: 1}
+          content:
+            application/problem+json:
+              schema: {$ref: './business-draft.openapi.yaml#/components/schemas/Problem'}
   /api/v1/pantry/ingredients:
     get:
       operationId: listCustomerPantryIngredients

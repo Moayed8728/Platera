@@ -892,7 +892,7 @@ paths:
               schema:
                 oneOf: [{$ref: '#/components/schemas/Recommendations'}, {$ref: '#/components/schemas/RecommendationsV2'}]
         '429':
-          description: RECOMMENDATION_RATE_LIMIT. A customer can make 30 version 2 requests per minute.
+          description: RECOMMENDATION_RATE_LIMIT. A customer can make 30 requests per minute, in either contract version.
           headers:
             Retry-After:
               required: true

@@ -49,12 +49,15 @@ class WorkflowProblems {
             case BAD_REQUEST -> "Check the request fields.";
             case FORBIDDEN -> "A customer account is required.";
             case NOT_FOUND -> "The requested resource is unavailable.";
+            case TOO_MANY_REQUESTS -> "Wait one minute and try again.";
             case CONFLICT -> "The current state did not accept this change. Refresh and review.";
             default -> "The Cognitive operation is temporarily unavailable.";
         };
         var body = ProblemDetail.forStatusAndDetail(status, detail);
         body.setProperty("code", code);
-        return ResponseEntity.status(status).contentType(MediaType.APPLICATION_PROBLEM_JSON)
+        var response = ResponseEntity.status(status);
+        if (status == HttpStatus.TOO_MANY_REQUESTS) response.header("Retry-After", "60");
+        return response.contentType(MediaType.APPLICATION_PROBLEM_JSON)
                 .cacheControl(CacheControl.noStore()).body(body);
     }
 }

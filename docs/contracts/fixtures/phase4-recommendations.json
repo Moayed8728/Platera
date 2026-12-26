@@ -1,0 +1,220 @@
+{
+  "snapshot": {
+    "referenceTime": "2027-01-10T00:00:00Z",
+    "text": "RM20 for two; must include broccoli",
+    "recipes": [
+      {
+        "id": "60000000-0000-4000-8000-000000000001",
+        "name": "Chicken and broccoli skillet",
+        "baseServings": 2,
+        "preparationMinutes": 25,
+        "provenance": "Original synthetic PLATERA development fixture",
+        "ingredients": [
+          {
+            "ingredientId": "30000000-0000-4000-8000-000000000001",
+            "quantity": "300.000",
+            "unit": "G"
+          },
+          {
+            "ingredientId": "30000000-0000-4000-8000-000000000002",
+            "quantity": "200.000",
+            "unit": "G"
+          }
+        ]
+      }
+    ],
+    "listings": [
+      {
+        "id": "50000000-0000-4000-8000-000000000001",
+        "storeId": "20000000-0000-4000-8000-000000000001",
+        "productId": "40000000-0000-4000-8000-000000000001",
+        "ingredientId": "30000000-0000-4000-8000-000000000001",
+        "name": "Chicken breast, 400 g",
+        "packageQuantity": "400.000",
+        "packageUnit": "G",
+        "discountedPrice": "9.00",
+        "availablePackages": 4,
+        "expiresAt": "2030-01-20T12:00:00Z"
+      },
+      {
+        "id": "50000000-0000-4000-8000-000000000002",
+        "storeId": "20000000-0000-4000-8000-000000000001",
+        "productId": "40000000-0000-4000-8000-000000000002",
+        "ingredientId": "30000000-0000-4000-8000-000000000002",
+        "name": "Synthetic broccoli offer",
+        "packageQuantity": "250.000",
+        "packageUnit": "G",
+        "discountedPrice": "4.50",
+        "availablePackages": 4,
+        "expiresAt": "2030-01-20T12:00:00Z"
+      }
+    ],
+    "ingredients": [
+      {
+        "id": "30000000-0000-4000-8000-000000000001",
+        "name": "chicken breast",
+        "aliases": [
+          "chicken fillet"
+        ]
+      },
+      {
+        "id": "30000000-0000-4000-8000-000000000002",
+        "name": "broccoli",
+        "aliases": [
+          "broccoli florets"
+        ]
+      },
+      {
+        "id": "30000000-0000-4000-8000-000000000003",
+        "name": "cauliflower",
+        "aliases": [
+          "cauliflower florets"
+        ]
+      }
+    ],
+    "substitutions": [
+      {
+        "ingredientId": "30000000-0000-4000-8000-000000000002",
+        "replacementId": "30000000-0000-4000-8000-000000000003",
+        "unit": "G",
+        "ratio": "1.0000",
+        "condition": "Use only for the synthetic chicken and broccoli skillet with user approval.",
+        "rationale": "An equal mass of cauliflower florets is an optional texture variation for this example dish."
+      }
+    ],
+    "contractVersion": 2,
+    "snapshotId": "91000000-0000-4000-8000-000000000001",
+    "safetyFacts": []
+  },
+  "success": {
+    "text": "RM20 for two; must include broccoli",
+    "outcome": "RECOMMENDED",
+    "response": {
+      "contractVersion": 2,
+      "snapshotId": "91000000-0000-4000-8000-000000000001",
+      "ruleVersion": "english-rules-v2+symbolic-search-mamdani-v1",
+      "outcome": "RECOMMENDED",
+      "parsed": {
+        "allergyStatement": "UNPROVIDED",
+        "observations": [
+          {
+            "field": "budget",
+            "strength": "HARD",
+            "origin": "TEXT",
+            "span": [
+              0,
+              4
+            ]
+          },
+          {
+            "field": "servings",
+            "strength": "HARD",
+            "origin": "TEXT",
+            "span": [
+              5,
+              12
+            ]
+          },
+          {
+            "field": "required_ingredients",
+            "strength": "HARD",
+            "origin": "TEXT",
+            "span": [
+              27,
+              35
+            ]
+          }
+        ],
+        "budget": "20.00",
+        "servings": 2,
+        "requiredIngredientIds": [
+          "30000000-0000-4000-8000-000000000002"
+        ],
+        "preferredIngredientIds": [],
+        "excludedIngredientIds": []
+      },
+      "clarifications": [],
+      "results": [
+        {
+          "recipeId": "60000000-0000-4000-8000-000000000001",
+          "storeId": "20000000-0000-4000-8000-000000000001",
+          "items": [
+            {
+              "listingId": "50000000-0000-4000-8000-000000000001",
+              "packages": 1
+            },
+            {
+              "listingId": "50000000-0000-4000-8000-000000000002",
+              "packages": 1
+            }
+          ],
+          "total": "13.50",
+          "explanation": "This basket costs RM13.50 within your RM20.00 budget. It uses 0 confirmed pantry ingredient and unit combinations. Package quantities cover the remaining ingredients. Feasible baskets are ranked for suitability.",
+          "requiresConfirmation": true,
+          "allocationEvidence": [
+            {
+              "ingredientId": "30000000-0000-4000-8000-000000000001",
+              "listingId": "50000000-0000-4000-8000-000000000001",
+              "suppliedQuantity": "400.000",
+              "unit": "G",
+              "method": "EXACT"
+            },
+            {
+              "ingredientId": "30000000-0000-4000-8000-000000000002",
+              "listingId": "50000000-0000-4000-8000-000000000002",
+              "suppliedQuantity": "250.000",
+              "unit": "G",
+              "method": "EXACT"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "infeasible": {
+    "text": "RM1 for two",
+    "outcome": "NO_FEASIBLE_RECIPE"
+  },
+  "ambiguous": {
+    "text": "Dinner for two",
+    "outcome": "NEEDS_CLARIFICATION"
+  },
+  "contradictory": {
+    "text": "RM20 for two; must include broccoli; without broccoli",
+    "outcome": "NEEDS_CLARIFICATION"
+  },
+  "unknown": {
+    "text": "RM20 for two; allergic to peanuts",
+    "outcome": "NEEDS_CLARIFICATION"
+  },
+  "problems": {
+    "unauthorized": {
+      "type": "about:blank",
+      "status": 401,
+      "title": "Unauthorized",
+      "code": "UNAUTHENTICATED",
+      "detail": "Sign in to continue."
+    },
+    "stale": {
+      "type": "about:blank",
+      "status": 409,
+      "title": "Conflict",
+      "code": "STALE_SNAPSHOT",
+      "detail": "Refresh the snapshot before confirming."
+    },
+    "unavailable": {
+      "type": "about:blank",
+      "status": 503,
+      "title": "Service Unavailable",
+      "code": "COGNITIVE_UNAVAILABLE",
+      "detail": "Recommendations are temporarily unavailable."
+    },
+    "cameraDisabled": {
+      "type": "about:blank",
+      "status": 503,
+      "title": "Service Unavailable",
+      "code": "RECOGNITION_UNAVAILABLE",
+      "detail": "Enter the ingredient manually."
+    }
+  }
+}

@@ -1,16 +1,23 @@
 # Phase 4: responsible AI, security and evaluation preparation
 
-For Moayed Mohamed (lead), Omar Qaid and Garrah Thabit. Branch `feature/admin-phase4-responsible-ai` from `main` `3a9eb30`, 26 December 2026. Prepared for Omar Elnamla with AI assistance (Claude Code); no independent human review yet. Refs #31, #33, #41, #42.
+For Moayed Mohamed (lead), Omar Qaid and Garrah Thabit. Branch `feature/admin-phase4-responsible-ai`, 27 December 2026. Part 1 was merged in PR #101. Part 2 measured the private service. Part 3 covers the Java features merged on 27 December (PRs #102 to #106); the branch includes `main` `48a6457`. Prepared for Omar Elnamla with AI assistance (Claude Code); no independent human review yet. Refs #31, #33, #41, #42.
 
-**State of the project at this commit:** no recommendation, pantry, plan, photo, feedback or preference endpoint exists, in Java or in Python. This branch prepares the rules, tests and tools that those providers must pass. Cases that need a provider are listed as not run.
+**State of the project:** customers can now ask for a meal in Java and move the confirmed result to their cart. Photo recognition answers "enter it manually". Pantry, plans and preferences have tested storage classes, but no tables or endpoints. Cases that still need those are listed as not run.
 
-## Must be fixed before going live
+## Open problems
 
-1. **An allergy spelled differently is treated as safe (Moayed).** With "peanuts" declared as "peanut", or "prawn" as "crustaceans", the rules offer a basket that contains the allergen. The plan contract and the request parser already use different words. [Details and suggested fix](../evaluation/responsible-ai/RESULTS.md#finding-3-an-allergy-spelled-differently-is-treated-as-safe-safety-needs-a-fix).
-2. **Feedback cannot be sent (Moayed).** `POST /recommendations/{recommendationId}/feedback` needs an ID and a version, but no recommendation response returns them.
-3. **Free text can be stored with a plan (Moayed).** `preferences` in the alternatives request accepts any 80 characters, although plans may hold no raw text. Use fixed codes.
-4. **Photo time limit (Moayed).** Java waits 2 seconds for Python (`platera.cognitive.timeout`), while the photo contract allows 4. Give photos their own limit.
-5. **No request limit for recommendations (Moayed).** Photos have one; recommendations, which also run a search, have none.
+The first affects customers now.
+
+1. **The ranking often ignores the price (Moayed).** Without pantry food, the same meal for RM29.50 can come before RM13.50. The live route never sends pantry food, so this is its normal case. A one-line fix worked in a trial: break ties with `weighted_score`. [Details](../evaluation/responsible-ai/RESULTS.md).
+2. **Quotes can run out, and requests have no limit (Moayed).** A customer can hold 32 quotes, each for up to 10 minutes, and one request can use 3. After about 11 requests, new results cannot be moved to the cart. All customers share 2,048 places, so about 64 accounts could block everyone. Suggested: replace the customer's oldest quote, and limit requests per customer.
+3. **Deleted pantry food leaves a copy (Moayed, before V12).** `pantry_create_capability.command` keeps the ingredient, amount, unit and expiry after the entry is deleted. Confirmed with a test. Suggested: store a hash, or delete that row with the entry.
+4. **A plan cannot be deleted (Moayed, before the plan endpoint).** The contract has `DELETE /meal-plans/{planId}`; `MealPlanStore` has no such method. Plans contain allergy codes.
+5. **Consent has no date (Moayed, before V14).** The test schema has no `updated_at`. ADR 0005 relies on it, because consent is not written to the audit log.
+6. **Feedback cannot be sent (Moayed).** It needs a recommendation ID and version. The quote has a plan ID, but it is not accepted as a feedback reference.
+7. **Free text can be stored with a plan (Moayed).** `preferences` in the alternatives request accepts any 80 characters. The app does not use it. Use fixed codes.
+8. **Photo time limit (Moayed).** Java waits 2 seconds for Python, while the photo contract allows 4. Fix this before recognition is switched on.
+
+The unsafe allergy wording reported in part 1 is **fixed** (`e488f7e`), and all allergy scenarios pass.
 
 ## Delivered
 
@@ -19,43 +26,72 @@ For Moayed Mohamed (lead), Omar Qaid and Garrah Thabit. Branch `feature/admin-ph
 | Customer-only rule for all 21 cognitive operations; browser rules for `DELETE` and `Idempotency-Key` | `SecurityConfiguration` |
 | Test that compares every contract operation with the running security rules | `ContractAccessIntegrationTest` |
 | Test that customers cannot reach each other's cart, intent or order | `CustomerIsolationIntegrationTest` |
-| Consent, withdrawal and reset rules (not stored yet) | `PersonalizationConsent` |
+| Consent, withdrawal and reset rules, now used by Moayed's `PreferenceStore` | `PersonalizationConsent` |
 | Access, consent, photo, log and retention rules for providers | [ADR 0005](../decisions/0005-phase4-cognitive-access-and-privacy.md) |
 | Evaluation harness, smoke test and protected data check | [HARNESS.md](../evaluation/HARNESS.md) |
+| Part 2: planning, repair, what-if and learning compared with separate calculations | [HARNESS.md](../evaluation/HARNESS.md#smoke-test-26-december-2026) |
+| Part 2: access and log privacy of the running Python service | `scripts/tests/test_recommendation_privacy.py` |
+| Part 3: ended sessions, private text in the Java log, photos and the quote limit | `RecommendationAccessIntegrationTest` |
+| Part 3: pantry, plan and preference storage of another customer | `CognitiveStorageIsolationIntegrationTest` |
+| Part 2: progress of Omar Elnamla in every phase, read by Claude Code | [Progress page](../../.claude/rules/elnamla-progress.md); `.gitignore` now shares this one file |
 
-No migration, dependency, contract file, mobile screen or cognitive algorithm was changed. For a signed-in customer, the unbuilt routes now answer `404` instead of `403`.
+No migration, dependency, contract file, mobile screen or cognitive algorithm was changed. Part 3 adds tests and documents only.
+
+## Security review: recommendations, quotes and cart
+
+Moayed and Omar Qaid asked for this review. The code reading and tests were done with AI assistance. **Omar Elnamla still has to confirm it.**
+
+| Question | Answer |
+|---|---|
+| Whose request is it? | Always the signed-in account. A body that names a customer is refused |
+| Can a quote be used by someone else? | No. Another customer's quote gets the same `404` as an unknown one |
+| After a password change, or when the account is disabled? | `401`, and the cart stays unchanged. After a password change, the owner can sign in again and use the quote |
+| Can the app send its own price or product? | No. Extra fields are refused, and Java checks product, price, stock, expiry and pickup again |
+| Can a quote be used twice? | Only with the current cart revision, and every fact is checked again. Nothing is reserved |
+| Is private text kept? | No. Text, allergies and tokens appear in neither the Java log nor the answer |
+| Is a photo read? | No. Java answers without opening it |
+| What remains? | Problem 2. Quotes are kept in memory, so they are lost on a restart and work with one Java instance only |
+
+No problem was found that lets one customer reach another customer's data.
 
 ## Integration scenarios
 
-"Passed" means that a named test ran on this branch on 26 December.
+"Passed" means that a named test ran on this branch. The Java and Python tests were repeated on 27 December; the offline evaluation on 27 December gave the same results as on 26 December.
 
 | Scenario | Result | Evidence or reason |
 |---|---|---|
-| **Authentication:** signed out, expired, revoked, disabled, wrong role | Passed for every cognitive route | `ContractAccessIntegrationTest`. The routes have no provider, so this proves the entrance only |
-| **Ownership:** pantry, plan, feedback and preferences of another customer | **Not run** | No provider. ADR 0005 states the test each one needs |
+| **Authentication:** signed out, expired, revoked, disabled, wrong role | Passed for every cognitive route | `ContractAccessIntegrationTest`. Recommendations and photos have a provider; for the others this proves the entrance only |
+| **Ownership:** pantry, plan and preferences of another customer | Passed for storage; HTTP **not run** | `CognitiveStorageIsolationIntegrationTest`. No endpoints yet |
+| Ownership: recommendation quote of another customer | Passed | `BasketImportIntegrationTest` (Omar Qaid) |
 | Ownership: cart, checkout intent and order of another customer | Passed | `CustomerIsolationIntegrationTest` |
-| **Photos:** invalid, too large, unsupported, unknown, kept or not | **Not run** | No upload route |
-| Photos: recognition switched off | Passed | `protected_data_check.py`: every model is withheld, and the service has no image code |
-| **Personalization:** neutral start, consent, withdrawal, reset | Rules passed; storage **not run** | `PersonalizationConsentTest`. No table allocated |
-| Personalization: duplicate feedback, other customers | **Not run** | No storage |
+| **Photos:** invalid, too large, unknown, kept or not | **Not run** | Recognition is withheld, so no photo is processed |
+| Photos: recognition switched off | Passed | `RecommendationAccessIntegrationTest`: Java never reads the photo. `protected_data_check.py`: every model is withheld |
+| **Personalization:** neutral start, consent, withdrawal, reset | Passed for rules and storage; HTTP **not run** | `PersonalizationConsentTest`, `CognitiveStorageIsolationIntegrationTest`. Tested with a temporary schema until V14 exists |
+| Personalization: duplicate feedback, other customers | Passed for storage; HTTP **not run** | `PreferenceStorePostgresTest` (Moayed), `CognitiveStorageIsolationIntegrationTest` |
 | **Recommendations:** contradicting request | Passed offline | `responsible_ai_scenarios.py` R8 |
-| Recommendations: allergy | **Failed 2 of 7** | Point 1 above |
+| Recommendations: allergy | Passed, 7 of 7 | R7. Part 1 found 2 failures; Moayed fixed them |
+| Recommendations: cheaper or preferred meal first | **Failed** | Problem 1 above |
+| **Private service:** no token, wrong token, identity in the request | Passed | `test_recommendation_privacy.py`, on a running service |
+| Private service: request text, allergy, photo or token in the log | Passed: none found | Same test, with debug logging on |
+| Plans: repair and what-if keep budget, stock and allergy rules | Passed offline | `evaluation_smoke.py`: 0 broken rules in 74 cases |
 | Recommendations: budget, sold out, expired, unknown diet | Passed offline | R5, R9, R10, R11 |
-| Recommendations: a change needs confirmation | **Not run** | In the contract; no provider |
+| Recommendations: a basket needs confirmation | Passed | `BasketImportIntegrationTest` |
+| Recommendations: request text or token in the Java log | Passed: none found | `RecommendationAccessIntegrationTest`, at the normal log level |
 | **Shopping:** cart by a merchant, administrator or signed-out caller | Passed | `customerCommerceRoutesRefuseOtherRolesBeforeAnyController`, `customerRoutesRequireAuthenticationAndRejectNonCustomerAccounts` |
 | Shopping: changed stock, changed price, repeated checkout | Passed | `MerchantCheckoutIntegrationTest` |
-| Shopping: a placed order keeps its price and items | Passed for price and cart changes | `CustomerIsolationIntegrationTest`. Plan repair does not exist |
+| Shopping: a placed order keeps its price and items | Passed for price and cart changes | `CustomerIsolationIntegrationTest`. No saved plan exists yet |
 | **Merchants:** unapproved, or another merchant's store | Passed | `MerchantOperationsIntegrationTest`, `MerchantCheckoutIntegrationTest` |
 
 ## Checks
 
 | Check | Result |
 |---|---|
-| Java, with PostgreSQL 17.10 and a running FastAPI | 236 passed, 0 skipped |
-| `pytest` in `ai-service` | 266 passed |
-| `pytest scripts/tests`, with the image libraries | 70 passed, 2 skipped (they need torch) |
-| `responsible_ai_scenarios.py` | Rules **25 / 27** (point 1), requests 38 / 38, benchmark 37 / 37 |
-| `protected_data_check.py` | 41 / 41; both final tests closed |
+| Java on the merged code, with PostgreSQL 17.10 and a running FastAPI | 310 passed, 0 skipped (27 December) |
+| `pytest` in `ai-service` | 309 passed (27 December) |
+| `pytest scripts/tests` | 86 passed, 8 skipped without the image libraries (27 December). With them, on 26 December: 95 passed, 2 skipped |
+| `responsible_ai_scenarios.py` | Rules 27 / 27, requests 38 / 38, benchmark 37 / 37 |
+| `evaluation_smoke.py` | **2 cases fail** (problem 1), also on 27 December. Matching misses some names, as before. The rest is as expected |
+| `protected_data_check.py` | 42 / 42; both final tests closed |
 | `git diff --check` | Clean |
 
 Not run: Flutter (no mobile file changed), Docker Compose (Docker was not running) and GitHub CI, which starts with a pull request. CI does not run `scripts/tests`; Moayed owns that workflow. No protected test was scored.
@@ -64,10 +100,10 @@ Not run: Flutter (no mobile file changed), Docker Compose (Docker was not runnin
 
 | Who | Action |
 |---|---|
-| Moayed | Points 1 to 5. Allocate a migration for consent, learned state and feedback. Review ADR 0005 and the harness format |
+| Moayed | Problems 1 and 2 first, 3 to 5 with V12 to V14, then 6 to 8. Review ADR 0005 and the harness format |
 | Omar Qaid | Review sections 1 and 2 of ADR 0005: error answers and the consent switch |
-| Garrah | Confirm that merchants can declare allergens with the 14 contract codes. Today no product has a reviewed declaration, so every allergy leads to a question |
-| Omar Elnamla | Review this branch, then test each provider for ownership, photos and logs as it arrives |
+| Garrah | Decide with Moayed how merchants can declare allergens with the 14 contract codes. Today every product is `UNKNOWN`, and Java asks a question instead of recommending when a request mentions an allergy |
+| Omar Elnamla | Confirm the security review above. Test each new endpoint for ownership and logs as it arrives |
 
 **Rollback:** revert the branch. Nothing is stored and no API was added.
 
@@ -77,7 +113,7 @@ All partial; none is ready to close.
 
 | Issue | Covered here | Remaining |
 |---|---|---|
-| #31 Adaptive preferences | Consent and reset rules | Storage, learning, feedback, isolation |
-| #33 Java cognitive workflows | Role rules and their tests | All providers |
-| #41 Checkout and basket integration | Customer isolation, unchanged orders | Recommendation to cart |
+| #31 Adaptive preferences | Consent and reset rules; learning measured; storage isolation | V14, endpoints, feedback reference |
+| #33 Java cognitive workflows | Role rules; access, log and photo tests of the live routes | Pantry, plan and preference endpoints |
+| #41 Checkout and basket integration | Customer isolation, unchanged orders, quotes after a session ends | Independent human review |
 | #42 Evaluation | Harness and data checks | Every measured comparison (Phase 5) |

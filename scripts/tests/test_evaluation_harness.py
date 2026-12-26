@@ -186,8 +186,25 @@ def test_an_evaluation_photo_used_by_the_app_is_noticed(tmp_path, monkeypatch):
     assert checks["photos: no evaluation photo is committed or used as an app picture"] is False
 
 
-def test_an_image_route_is_noticed(tmp_path):
-    (tmp_path / "ai-service/app").mkdir(parents=True)
-    (tmp_path / "ai-service/app/main.py").write_text('@app.post("/internal/v1/ingredient-recognitions")')
-    (tmp_path / "ai-service/Dockerfile").write_text("COPY models/ models/")
-    assert not any(passed for _, passed in protected.runtime_checks(tmp_path))
+def service(root, code, dockerfile="FROM python:3.12-slim"):
+    (root / "ai-service/app").mkdir(parents=True)
+    (root / "ai-service/app/main.py").write_text(code)
+    (root / "ai-service/Dockerfile").write_text(dockerfile)
+    return [passed for _, passed in protected.runtime_checks(root)]
+
+
+ROUTE = '@app.post("/internal/v1/ingredient-recognitions")\n'
+
+
+@pytest.mark.parametrize("parameters", ["request: Request", "photo: UploadFile", "body: bytes", "photo", "**anything",
+                                        "token: Annotated[str, Depends(header)], photo: Annotated[bytes, Body()]"])
+def test_a_photo_route_that_can_receive_a_photo_is_noticed(tmp_path, parameters):
+    assert service(tmp_path, f"{ROUTE}async def recognise({parameters}): ...")[1] is False
+
+
+def test_an_image_model_is_noticed(tmp_path):
+    assert service(tmp_path, "import torch", "COPY models/ models/") == [False, True, False]
+
+
+def test_a_route_that_only_answers_switched_off_is_allowed(tmp_path):
+    assert all(service(tmp_path, f"{ROUTE}def gate(token: Annotated[str | None, Depends(header)]): ..."))

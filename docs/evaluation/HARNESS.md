@@ -72,23 +72,30 @@ Failures stay in the denominator. A component that could not be measured is `not
 ## Needed from Moayed
 
 1. Accept or change this record format.
-2. Model and rule versions in every output. Search has none today.
-3. For planning, repair, what-if and adaptation: the function to call and the measurements above.
-4. The adaptation reward definition and simulated customers, fixed before the first comparison.
+2. A version for the planner, repair and what-if. Only ranking, request parsing, learning and the models have one today.
+3. The adaptation reward and simulated customers, fixed before the first comparison. The smoke test uses its own: 1 when the liked meal comes first.
 
 ## Smoke test, 26 December 2026
 
-[Full record](harness/smoke-2026-12-26.json). **These are not results about quality**: the matching names are the ones the models were trained on, and the rest is invented.
+Commit `d8de29d`, which contains Moayed's Phase 4 code. [Full record](harness/smoke-2026-12-26-d8de29d.json). **These are not results about quality**: the matching names are the ones the models were trained on, and the rest is invented.
 
-| Component | As expected |
-|---|---|
-| Request fields | 9 / 9 |
-| Matching: exact, ANN, DNN | 53, 89 and 91 / 126 |
-| Rules | **14 / 16**: see [finding 3](responsible-ai/RESULTS.md#finding-3-an-allergy-spelled-differently-is-treated-as-safe-safety-needs-a-fix) |
-| Search: greedy, branch and bound | 30 / 30 each |
-| Fuzzy ranking | 2 / 2 |
-| Pantry balances | 5 / 5 |
-| Image model | Not run: recognition is withheld |
-| Multi-day plan, repair, what-if, adaptation | Not run: not built |
+| Component | As expected | Compared with |
+|---|---|---|
+| Request fields | 9 / 9 | Written answers |
+| Matching: exact, ANN, DNN | 53, 89 and 91 / 126 | Training labels |
+| Rules | 16 / 16 | Written answers |
+| Search: greedy, branch and bound | 30 / 30 each | Separate price calculation |
+| Fuzzy ranking | **1 / 2** | [Finding 4](responsible-ai/RESULTS.md) |
+| Pantry balances | 5 / 5 | Written answers |
+| Multi-day plan | 24 / 24; always the lowest price; 57 / 57 balances exact | Every combination of meals, priced separately |
+| Plan repair | 24 / 24; always the fewest package changes | Every possible basket |
+| What-if | 26 / 26; always the smallest extra budget | Separate price calculation |
+| Learning: consent, reset and limits | **4 / 5** | [Finding 4](responsible-ai/RESULTS.md) |
+| Learning: 40 simulated rounds | Ran; liked meal first in **0 / 40**, with and without learning | One simulated customer |
+| Image model | Not run | Recognition is withheld |
 
-[Protected data check](harness/protected-data-2026-12-26.json): 41 of 41 passed, and both final tests are closed. It cannot check the files kept outside Git: the photos, near-duplicate photos and the reviewed v0.3 labels.
+The plan, repair and what-if cases are small: at most two shops, three ingredients and two recipes.
+
+[Protected data check](harness/protected-data-2026-12-26-d8de29d.json): 42 of 42 passed, and both final tests are closed. It cannot check the files kept outside Git: the photos, near-duplicate photos and the reviewed v0.3 labels.
+
+An [earlier run](harness/smoke-2026-12-26.json) on `2d310d0` had no planning, repair, what-if or learning. Its ranking result, 2 / 2, was wrong: one case passed through an alphabetical tie.

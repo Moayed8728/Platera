@@ -1,0 +1,2662 @@
+{
+ "purpose": "Harness smoke test on development data. Not a scientific result.",
+ "environment": {
+  "commit": "d8de29d9440126f8b4443f13de1316438679445f",
+  "uncommittedChanges": false,
+  "python": "3.12.15",
+  "platform": "Windows-11-10.0.26300-SP0"
+ },
+ "scores": [
+  {
+   "component": "nlp-extraction",
+   "candidate": {
+    "id": "rules",
+    "role": "CANDIDATE",
+    "modelVersion": "english-rules-v2"
+   },
+   "dataset": {
+    "id": "platera-request-understanding",
+    "version": "0.1.0",
+    "sha256": "8e5ecd9730ae27db101762ae3bcc0459597c78f9f5ea732c6153639e663aed36"
+   },
+   "evidence": "SYNTHETIC_DEVELOPMENT",
+   "evidenceMeaning": "Invented or training data. Shows that the component and the harness work, not how good it is.",
+   "cases": {
+    "count": 9,
+    "total": 9,
+    "rate": 1.0,
+    "wilson95": [
+     0.7008549515804559,
+     1.0
+    ]
+   },
+   "categories": {
+    "OK": 9,
+    "MODEL_FAILURE": 0,
+    "INTEGRATION_FAILURE": 0,
+    "TIMEOUT": 0
+   },
+   "metrics": {
+    "fields": {
+     "count": 27,
+     "total": 27,
+     "rate": 1.0,
+     "wilson95": [
+      0.8754449702581328,
+      0.9999999999999998
+     ]
+    },
+    "fieldsNotInAnnotation": 0
+   },
+   "latencyMs": {
+    "cases": 9,
+    "p50": 0.348,
+    "p95": 4.246
+   },
+   "failed": []
+  },
+  {
+   "component": "matching-baseline",
+   "candidate": {
+    "id": "exact",
+    "role": "BASELINE",
+    "modelVersion": "exact-v1"
+   },
+   "dataset": {
+    "id": "platera-ingredient-matching/train",
+    "version": "0.2.0",
+    "sha256": "b67bb8af7b7d35bc85b2e191772286e2633d8fa55e7abed71afb6d68c21b3966"
+   },
+   "evidence": "SYNTHETIC_DEVELOPMENT",
+   "evidenceMeaning": "Invented or training data. Shows that the component and the harness work, not how good it is.",
+   "cases": {
+    "count": 53,
+    "total": 126,
+    "rate": 0.42063492063492064,
+    "wilson95": [
+     0.3380383134006128,
+     0.5079276809616408
+    ]
+   },
+   "categories": {
+    "OK": 53,
+    "MODEL_FAILURE": 73,
+    "INTEGRATION_FAILURE": 0,
+    "TIMEOUT": 0
+   },
+   "metrics": {
+    "knownNamedCorrectly": {
+     "count": 29,
+     "total": 102,
+     "rate": 0.28431372549019607,
+     "wilson95": [
+      0.2058490839451994,
+      0.37843480168660815
+     ]
+    },
+    "knownAccepted": {
+     "count": 29,
+     "total": 102,
+     "rate": 0.28431372549019607,
+     "wilson95": [
+      0.2058490839451994,
+      0.37843480168660815
+     ]
+    },
+    "correctWhenAccepted": {
+     "count": 29,
+     "total": 29,
+     "rate": 1.0,
+     "wilson95": [
+      0.8830302015002593,
+      1.0
+     ]
+    },
+    "unknownRejected": {
+     "count": 24,
+     "total": 24,
+     "rate": 1.0,
+     "wilson95": [
+      0.8620237953250198,
+      1.0
+     ]
+    },
+    "unknownFalselyAccepted": {
+     "count": 0,
+     "total": 24,
+     "rate": 0.0,
+     "wilson95": [
+      1.3877787807814457e-17,
+      0.13797620467498017
+     ]
+    },
+    "macroF1": 0.4517241379310345,
+    "classes": {
+     "anchovies": {
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "f1": 0.5,
+      "support": 3
+     },
+     "broccoli": {
+      "precision": 1.0,
+      "recall": 0.2,
+      "f1": 0.3333333333333333,
+      "support": 5
+     },
+     "cabbage": {
+      "precision": 1.0,
+      "recall": 0.25,
+      "f1": 0.4,
+      "support": 4
+     },
+     "cauliflower": {
+      "precision": 1.0,
+      "recall": 0.25,
+      "f1": 0.4,
+      "support": 4
+     },
+     "chicken-breast": {
+      "precision": 1.0,
+      "recall": 0.2,
+      "f1": 0.3333333333333333,
+      "support": 5
+     },
+     "chicken-stock": {
+      "precision": 1.0,
+      "recall": 0.25,
+      "f1": 0.4,
+      "support": 4
+     },
+     "chicken-thigh": {
+      "precision": 1.0,
+      "recall": 0.25,
+      "f1": 0.4,
+      "support": 4
+     },
+     "chili-sauce": {
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "f1": 0.5,
+      "support": 3
+     },
+     "coconut-milk": {
+      "precision": 1.0,
+      "recall": 0.25,
+      "f1": 0.4,
+      "support": 4
+     },
+     "coconut-oil": {
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "f1": 0.5,
+      "support": 3
+     },
+     "dark-soy-sauce": {
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "f1": 0.5,
+      "support": 3
+     },
+     "dried-chili": {
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "f1": 0.5,
+      "support": 3
+     },
+     "fish-ball": {
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "f1": 0.5,
+      "support": 3
+     },
+     "fresh-red-chili": {
+      "precision": 1.0,
+      "recall": 0.25,
+      "f1": 0.4,
+      "support": 4
+     },
+     "garlic": {
+      "precision": 1.0,
+      "recall": 0.25,
+      "f1": 0.4,
+      "support": 4
+     },
+     "grated-coconut": {
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "f1": 0.5,
+      "support": 3
+     },
+     "light-soy-sauce": {
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "f1": 0.5,
+      "support": 3
+     },
+     "mackerel": {
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "f1": 0.5,
+      "support": 3
+     },
+     "potato": {
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "f1": 0.5,
+      "support": 3
+     },
+     "prawn": {
+      "precision": 1.0,
+      "recall": 0.25,
+      "f1": 0.4,
+      "support": 4
+     },
+     "red-onion": {
+      "precision": 1.0,
+      "recall": 0.2,
+      "f1": 0.3333333333333333,
+      "support": 5
+     },
+     "shallot": {
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "f1": 0.5,
+      "support": 3
+     },
+     "spring-onion": {
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "f1": 0.5,
+      "support": 3
+     },
+     "sweet-potato": {
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "f1": 0.5,
+      "support": 3
+     },
+     "tempeh": {
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "f1": 0.5,
+      "support": 3
+     },
+     "tofu": {
+      "precision": 1.0,
+      "recall": 0.25,
+      "f1": 0.4,
+      "support": 4
+     },
+     "tomato": {
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "f1": 0.5,
+      "support": 3
+     },
+     "tomato-sauce": {
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "f1": 0.5,
+      "support": 3
+     },
+     "whole-chicken": {
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "f1": 0.5,
+      "support": 3
+     }
+    },
+    "confusion": {
+     "unknown": {
+      "unknown": 24
+     },
+     "anchovies": {
+      "anchovies": 1,
+      "unknown": 2
+     },
+     "broccoli": {
+      "broccoli": 1,
+      "unknown": 4
+     },
+     "cabbage": {
+      "cabbage": 1,
+      "unknown": 3
+     },
+     "cauliflower": {
+      "cauliflower": 1,
+      "unknown": 3
+     },
+     "chicken-breast": {
+      "chicken-breast": 1,
+      "unknown": 4
+     },
+     "chicken-stock": {
+      "chicken-stock": 1,
+      "unknown": 3
+     },
+     "chicken-thigh": {
+      "chicken-thigh": 1,
+      "unknown": 3
+     },
+     "chili-sauce": {
+      "chili-sauce": 1,
+      "unknown": 2
+     },
+     "coconut-milk": {
+      "coconut-milk": 1,
+      "unknown": 3
+     },
+     "coconut-oil": {
+      "coconut-oil": 1,
+      "unknown": 2
+     },
+     "dark-soy-sauce": {
+      "dark-soy-sauce": 1,
+      "unknown": 2
+     },
+     "dried-chili": {
+      "dried-chili": 1,
+      "unknown": 2
+     },
+     "fish-ball": {
+      "fish-ball": 1,
+      "unknown": 2
+     },
+     "fresh-red-chili": {
+      "fresh-red-chili": 1,
+      "unknown": 3
+     },
+     "garlic": {
+      "garlic": 1,
+      "unknown": 3
+     },
+     "grated-coconut": {
+      "grated-coconut": 1,
+      "unknown": 2
+     },
+     "light-soy-sauce": {
+      "light-soy-sauce": 1,
+      "unknown": 2
+     },
+     "mackerel": {
+      "mackerel": 1,
+      "unknown": 2
+     },
+     "potato": {
+      "potato": 1,
+      "unknown": 2
+     },
+     "prawn": {
+      "prawn": 1,
+      "unknown": 3
+     },
+     "red-onion": {
+      "red-onion": 1,
+      "unknown": 4
+     },
+     "shallot": {
+      "shallot": 1,
+      "unknown": 2
+     },
+     "spring-onion": {
+      "spring-onion": 1,
+      "unknown": 2
+     },
+     "sweet-potato": {
+      "sweet-potato": 1,
+      "unknown": 2
+     },
+     "tempeh": {
+      "tempeh": 1,
+      "unknown": 2
+     },
+     "tofu": {
+      "tofu": 1,
+      "unknown": 3
+     },
+     "tomato": {
+      "tomato": 1,
+      "unknown": 2
+     },
+     "tomato-sauce": {
+      "tomato-sauce": 1,
+      "unknown": 2
+     },
+     "whole-chicken": {
+      "whole-chicken": 1,
+      "unknown": 2
+     }
+    }
+   },
+   "latencyMs": {
+    "cases": 126,
+    "p50": 0.105,
+    "p95": 0.163
+   },
+   "failed": [
+    {
+     "scenario": "anchovies#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "anchovies#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "broccoli#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "broccoli#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "broccoli#4",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "broccoli#5",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "cabbage#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "cabbage#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "cabbage#4",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "cauliflower#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "cauliflower#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "cauliflower#4",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "chicken-breast#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "chicken-breast#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "chicken-breast#4",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "chicken-breast#5",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "chicken-stock#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "chicken-stock#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "chicken-stock#4",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "chicken-thigh#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "chicken-thigh#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "chicken-thigh#4",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "chili-sauce#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "chili-sauce#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "coconut-milk#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "coconut-milk#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "coconut-milk#4",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "coconut-oil#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "coconut-oil#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "dark-soy-sauce#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "dark-soy-sauce#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "dried-chili#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "dried-chili#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "fish-ball#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "fish-ball#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "fresh-red-chili#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "fresh-red-chili#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "fresh-red-chili#4",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "garlic#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "garlic#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "garlic#4",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "grated-coconut#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "grated-coconut#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "light-soy-sauce#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "light-soy-sauce#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "mackerel#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "mackerel#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "potato#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "potato#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "prawn#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "prawn#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "prawn#4",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "red-onion#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "red-onion#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "red-onion#4",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "red-onion#5",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "shallot#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "shallot#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "spring-onion#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "spring-onion#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "sweet-potato#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "sweet-potato#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "tempeh#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "tempeh#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "tofu#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "tofu#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "tofu#4",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "tomato#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "tomato#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "tomato-sauce#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "tomato-sauce#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "whole-chicken#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "whole-chicken#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    }
+   ]
+  },
+  {
+   "component": "matching-ann",
+   "candidate": {
+    "id": "ann",
+    "role": "CANDIDATE",
+    "modelVersion": "cog-005-preliminary-family-v1-ann"
+   },
+   "dataset": {
+    "id": "platera-ingredient-matching/train",
+    "version": "0.2.0",
+    "sha256": "b67bb8af7b7d35bc85b2e191772286e2633d8fa55e7abed71afb6d68c21b3966"
+   },
+   "evidence": "SYNTHETIC_DEVELOPMENT",
+   "evidenceMeaning": "Invented or training data. Shows that the component and the harness work, not how good it is.",
+   "cases": {
+    "count": 89,
+    "total": 126,
+    "rate": 0.7063492063492064,
+    "wilson95": [
+     0.6216697176328737,
+     0.7788186970252667
+    ]
+   },
+   "categories": {
+    "OK": 89,
+    "MODEL_FAILURE": 37,
+    "INTEGRATION_FAILURE": 0,
+    "TIMEOUT": 0
+   },
+   "metrics": {
+    "knownNamedCorrectly": {
+     "count": 65,
+     "total": 102,
+     "rate": 0.6372549019607843,
+     "wilson95": [
+      0.5405417236816313,
+      0.7240048945526728
+     ]
+    },
+    "knownAccepted": {
+     "count": 66,
+     "total": 102,
+     "rate": 0.6470588235294118,
+     "wilson95": [
+      0.5505227800497734,
+      0.7329200252012669
+     ]
+    },
+    "correctWhenAccepted": {
+     "count": 65,
+     "total": 66,
+     "rate": 0.9848484848484849,
+     "wilson95": [
+      0.9190407973793359,
+      0.9973203594560177
+     ]
+    },
+    "unknownRejected": {
+     "count": 24,
+     "total": 24,
+     "rate": 1.0,
+     "wilson95": [
+      0.8620237953250198,
+      1.0
+     ]
+    },
+    "unknownFalselyAccepted": {
+     "count": 0,
+     "total": 24,
+     "rate": 0.0,
+     "wilson95": [
+      1.3877787807814457e-17,
+      0.13797620467498017
+     ]
+    },
+    "macroF1": 0.7483032293377121,
+    "classes": {
+     "anchovies": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1": 0.8,
+      "support": 3
+     },
+     "broccoli": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 5
+     },
+     "cabbage": {
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571428571428571,
+      "support": 4
+     },
+     "cauliflower": {
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571428571428571,
+      "support": 4
+     },
+     "chicken-breast": {
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1": 0.8888888888888888,
+      "support": 5
+     },
+     "chicken-stock": {
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6666666666666666,
+      "support": 4
+     },
+     "chicken-thigh": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 4
+     },
+     "chili-sauce": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1": 0.8,
+      "support": 3
+     },
+     "coconut-milk": {
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6666666666666666,
+      "support": 4
+     },
+     "coconut-oil": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1": 0.8,
+      "support": 3
+     },
+     "dark-soy-sauce": {
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "f1": 0.5,
+      "support": 3
+     },
+     "dried-chili": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1": 0.8,
+      "support": 3
+     },
+     "fish-ball": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1": 0.8,
+      "support": 3
+     },
+     "fresh-red-chili": {
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6666666666666666,
+      "support": 4
+     },
+     "garlic": {
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571428571428571,
+      "support": 4
+     },
+     "grated-coconut": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1": 0.8,
+      "support": 3
+     },
+     "light-soy-sauce": {
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "f1": 0.5,
+      "support": 3
+     },
+     "mackerel": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1": 0.8,
+      "support": 3
+     },
+     "potato": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1": 0.8,
+      "support": 3
+     },
+     "prawn": {
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6666666666666666,
+      "support": 4
+     },
+     "red-onion": {
+      "precision": 1.0,
+      "recall": 0.6,
+      "f1": 0.75,
+      "support": 5
+     },
+     "shallot": {
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "f1": 0.5,
+      "support": 3
+     },
+     "spring-onion": {
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "f1": 0.5,
+      "support": 3
+     },
+     "sweet-potato": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1": 0.8,
+      "support": 3
+     },
+     "tempeh": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1": 0.8,
+      "support": 3
+     },
+     "tofu": {
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6666666666666666,
+      "support": 4
+     },
+     "tomato": {
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1": 0.8571428571428571,
+      "support": 3
+     },
+     "tomato-sauce": {
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "f1": 0.5,
+      "support": 3
+     },
+     "whole-chicken": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1": 0.8,
+      "support": 3
+     }
+    },
+    "confusion": {
+     "unknown": {
+      "unknown": 24
+     },
+     "anchovies": {
+      "anchovies": 2,
+      "unknown": 1
+     },
+     "broccoli": {
+      "broccoli": 5
+     },
+     "cabbage": {
+      "cabbage": 3,
+      "unknown": 1
+     },
+     "cauliflower": {
+      "cauliflower": 3,
+      "unknown": 1
+     },
+     "chicken-breast": {
+      "chicken-breast": 4,
+      "unknown": 1
+     },
+     "chicken-stock": {
+      "chicken-stock": 2,
+      "unknown": 2
+     },
+     "chicken-thigh": {
+      "chicken-thigh": 4
+     },
+     "chili-sauce": {
+      "chili-sauce": 2,
+      "unknown": 1
+     },
+     "coconut-milk": {
+      "coconut-milk": 2,
+      "unknown": 2
+     },
+     "coconut-oil": {
+      "coconut-oil": 2,
+      "unknown": 1
+     },
+     "dark-soy-sauce": {
+      "dark-soy-sauce": 1,
+      "unknown": 2
+     },
+     "dried-chili": {
+      "dried-chili": 2,
+      "unknown": 1
+     },
+     "fish-ball": {
+      "fish-ball": 2,
+      "unknown": 1
+     },
+     "fresh-red-chili": {
+      "fresh-red-chili": 2,
+      "unknown": 2
+     },
+     "garlic": {
+      "garlic": 3,
+      "unknown": 1
+     },
+     "grated-coconut": {
+      "grated-coconut": 2,
+      "unknown": 1
+     },
+     "light-soy-sauce": {
+      "light-soy-sauce": 1,
+      "unknown": 2
+     },
+     "mackerel": {
+      "mackerel": 2,
+      "unknown": 1
+     },
+     "potato": {
+      "potato": 2,
+      "unknown": 1
+     },
+     "prawn": {
+      "prawn": 2,
+      "unknown": 2
+     },
+     "red-onion": {
+      "red-onion": 3,
+      "unknown": 2
+     },
+     "shallot": {
+      "shallot": 1,
+      "unknown": 2
+     },
+     "spring-onion": {
+      "spring-onion": 1,
+      "unknown": 2
+     },
+     "sweet-potato": {
+      "sweet-potato": 2,
+      "unknown": 1
+     },
+     "tempeh": {
+      "tempeh": 2,
+      "unknown": 1
+     },
+     "tofu": {
+      "tofu": 2,
+      "unknown": 2
+     },
+     "tomato": {
+      "tomato": 3
+     },
+     "tomato-sauce": {
+      "tomato-sauce": 1,
+      "tomato": 1,
+      "unknown": 1
+     },
+     "whole-chicken": {
+      "whole-chicken": 2,
+      "unknown": 1
+     }
+    }
+   },
+   "latencyMs": {
+    "cases": 126,
+    "p50": 5.056,
+    "p95": 6.298
+   },
+   "failed": [
+    {
+     "scenario": "anchovies#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "cabbage#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "cauliflower#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "chicken-breast#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "chicken-stock#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "chicken-stock#4",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "chili-sauce#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "coconut-milk#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "coconut-milk#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "coconut-oil#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "dark-soy-sauce#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "dark-soy-sauce#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "dried-chili#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "fish-ball#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "fresh-red-chili#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "fresh-red-chili#4",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "garlic#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "grated-coconut#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "light-soy-sauce#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "light-soy-sauce#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "mackerel#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "potato#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "prawn#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "prawn#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "red-onion#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "red-onion#5",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "shallot#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "shallot#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "spring-onion#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "spring-onion#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "sweet-potato#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "tempeh#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "tofu#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "tofu#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "tomato-sauce#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "tomato-sauce#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "whole-chicken#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    }
+   ]
+  },
+  {
+   "component": "matching-dnn",
+   "candidate": {
+    "id": "dnn",
+    "role": "CANDIDATE",
+    "modelVersion": "cog-005-preliminary-family-v1-dnn"
+   },
+   "dataset": {
+    "id": "platera-ingredient-matching/train",
+    "version": "0.2.0",
+    "sha256": "b67bb8af7b7d35bc85b2e191772286e2633d8fa55e7abed71afb6d68c21b3966"
+   },
+   "evidence": "SYNTHETIC_DEVELOPMENT",
+   "evidenceMeaning": "Invented or training data. Shows that the component and the harness work, not how good it is.",
+   "cases": {
+    "count": 91,
+    "total": 126,
+    "rate": 0.7222222222222222,
+    "wilson95": [
+     0.638325933909405,
+     0.7929692818762846
+    ]
+   },
+   "categories": {
+    "OK": 91,
+    "MODEL_FAILURE": 35,
+    "INTEGRATION_FAILURE": 0,
+    "TIMEOUT": 0
+   },
+   "metrics": {
+    "knownNamedCorrectly": {
+     "count": 67,
+     "total": 102,
+     "rate": 0.6568627450980392,
+     "wilson95": [
+      0.5605440584282401,
+      0.7417949338395361
+     ]
+    },
+    "knownAccepted": {
+     "count": 73,
+     "total": 102,
+     "rate": 0.7156862745098039,
+     "wilson95": [
+      0.6215651983133917,
+      0.7941509160548005
+     ]
+    },
+    "correctWhenAccepted": {
+     "count": 67,
+     "total": 73,
+     "rate": 0.9178082191780822,
+     "wilson95": [
+      0.8320560452006283,
+      0.961786249521295
+     ]
+    },
+    "unknownRejected": {
+     "count": 24,
+     "total": 24,
+     "rate": 1.0,
+     "wilson95": [
+      0.8620237953250198,
+      1.0
+     ]
+    },
+    "unknownFalselyAccepted": {
+     "count": 0,
+     "total": 24,
+     "rate": 0.0,
+     "wilson95": [
+      1.3877787807814457e-17,
+      0.13797620467498017
+     ]
+    },
+    "macroF1": 0.7407498631636562,
+    "classes": {
+     "anchovies": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1": 0.8,
+      "support": 3
+     },
+     "broccoli": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 5
+     },
+     "cabbage": {
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571428571428571,
+      "support": 4
+     },
+     "cauliflower": {
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571428571428571,
+      "support": 4
+     },
+     "chicken-breast": {
+      "precision": 0.8,
+      "recall": 0.8,
+      "f1": 0.8,
+      "support": 5
+     },
+     "chicken-stock": {
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571428571428571,
+      "support": 4
+     },
+     "chicken-thigh": {
+      "precision": 0.75,
+      "recall": 0.75,
+      "f1": 0.75,
+      "support": 4
+     },
+     "chili-sauce": {
+      "precision": 0.6666666666666666,
+      "recall": 0.6666666666666666,
+      "f1": 0.6666666666666666,
+      "support": 3
+     },
+     "coconut-milk": {
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6666666666666666,
+      "support": 4
+     },
+     "coconut-oil": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1": 0.8,
+      "support": 3
+     },
+     "dark-soy-sauce": {
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "f1": 0.5,
+      "support": 3
+     },
+     "dried-chili": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1": 0.8,
+      "support": 3
+     },
+     "fish-ball": {
+      "precision": 0.6666666666666666,
+      "recall": 0.6666666666666666,
+      "f1": 0.6666666666666666,
+      "support": 3
+     },
+     "fresh-red-chili": {
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6666666666666666,
+      "support": 4
+     },
+     "garlic": {
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571428571428571,
+      "support": 4
+     },
+     "grated-coconut": {
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "f1": 0.5,
+      "support": 3
+     },
+     "light-soy-sauce": {
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "f1": 0.5,
+      "support": 3
+     },
+     "mackerel": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1": 0.8,
+      "support": 3
+     },
+     "potato": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1": 0.8,
+      "support": 3
+     },
+     "prawn": {
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571428571428571,
+      "support": 4
+     },
+     "red-onion": {
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1": 0.8888888888888888,
+      "support": 5
+     },
+     "shallot": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1": 0.8,
+      "support": 3
+     },
+     "spring-onion": {
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "f1": 0.5,
+      "support": 3
+     },
+     "sweet-potato": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1": 0.8,
+      "support": 3
+     },
+     "tempeh": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1": 0.8,
+      "support": 3
+     },
+     "tofu": {
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6666666666666666,
+      "support": 4
+     },
+     "tomato": {
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1": 0.8571428571428571,
+      "support": 3
+     },
+     "tomato-sauce": {
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "f1": 0.5,
+      "support": 3
+     },
+     "whole-chicken": {
+      "precision": 0.6666666666666666,
+      "recall": 0.6666666666666666,
+      "f1": 0.6666666666666666,
+      "support": 3
+     }
+    },
+    "confusion": {
+     "unknown": {
+      "unknown": 24
+     },
+     "anchovies": {
+      "anchovies": 2,
+      "unknown": 1
+     },
+     "broccoli": {
+      "broccoli": 5
+     },
+     "cabbage": {
+      "cabbage": 3,
+      "unknown": 1
+     },
+     "cauliflower": {
+      "cauliflower": 3,
+      "fish-ball": 1
+     },
+     "chicken-breast": {
+      "chicken-breast": 4,
+      "unknown": 1
+     },
+     "chicken-stock": {
+      "chicken-stock": 3,
+      "chicken-breast": 1
+     },
+     "chicken-thigh": {
+      "chicken-thigh": 3,
+      "unknown": 1
+     },
+     "chili-sauce": {
+      "chili-sauce": 2,
+      "unknown": 1
+     },
+     "coconut-milk": {
+      "coconut-milk": 2,
+      "unknown": 2
+     },
+     "coconut-oil": {
+      "coconut-oil": 2,
+      "unknown": 1
+     },
+     "dark-soy-sauce": {
+      "dark-soy-sauce": 1,
+      "unknown": 2
+     },
+     "dried-chili": {
+      "dried-chili": 2,
+      "unknown": 1
+     },
+     "fish-ball": {
+      "fish-ball": 2,
+      "unknown": 1
+     },
+     "fresh-red-chili": {
+      "fresh-red-chili": 2,
+      "chili-sauce": 1,
+      "unknown": 1
+     },
+     "garlic": {
+      "garlic": 3,
+      "unknown": 1
+     },
+     "grated-coconut": {
+      "grated-coconut": 1,
+      "unknown": 2
+     },
+     "light-soy-sauce": {
+      "light-soy-sauce": 1,
+      "unknown": 2
+     },
+     "mackerel": {
+      "mackerel": 2,
+      "unknown": 1
+     },
+     "potato": {
+      "potato": 2,
+      "chicken-thigh": 1
+     },
+     "prawn": {
+      "prawn": 3,
+      "unknown": 1
+     },
+     "red-onion": {
+      "red-onion": 4,
+      "unknown": 1
+     },
+     "shallot": {
+      "shallot": 2,
+      "unknown": 1
+     },
+     "spring-onion": {
+      "spring-onion": 1,
+      "unknown": 2
+     },
+     "sweet-potato": {
+      "sweet-potato": 2,
+      "whole-chicken": 1
+     },
+     "tempeh": {
+      "tempeh": 2,
+      "unknown": 1
+     },
+     "tofu": {
+      "tofu": 2,
+      "unknown": 2
+     },
+     "tomato": {
+      "tomato": 3
+     },
+     "tomato-sauce": {
+      "tomato-sauce": 1,
+      "tomato": 1,
+      "unknown": 1
+     },
+     "whole-chicken": {
+      "whole-chicken": 2,
+      "unknown": 1
+     }
+    }
+   },
+   "latencyMs": {
+    "cases": 126,
+    "p50": 10.517,
+    "p95": 11.566
+   },
+   "failed": [
+    {
+     "scenario": "anchovies#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "cabbage#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "cauliflower#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "chicken-breast#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "chicken-stock#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "chicken-thigh#4",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "chili-sauce#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "coconut-milk#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "coconut-milk#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "coconut-oil#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "dark-soy-sauce#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "dark-soy-sauce#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "dried-chili#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "fish-ball#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "fresh-red-chili#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "fresh-red-chili#4",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "garlic#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "grated-coconut#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "grated-coconut#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "light-soy-sauce#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "light-soy-sauce#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "mackerel#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "potato#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "prawn#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "red-onion#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "shallot#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "spring-onion#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "spring-onion#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "sweet-potato#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "tempeh#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "tofu#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "tofu#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "tomato-sauce#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "tomato-sauce#3",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    },
+    {
+     "scenario": "whole-chicken#2",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    }
+   ]
+  },
+  {
+   "component": "image-classification",
+   "notRun": "Recognition is withheld and the service has no image model or decoder."
+  },
+  {
+   "component": "symbolic-reasoning",
+   "candidate": {
+    "id": "knowledge-rules",
+    "role": "CANDIDATE",
+    "modelVersion": "app.knowledge"
+   },
+   "dataset": {
+    "id": "written-rule-scenarios",
+    "version": "smoke-1",
+    "sha256": "9bfd7b60dc1dd855e4b365febca89577772d257d833a76ba9d82492bac5b34e3"
+   },
+   "evidence": "SYNTHETIC_DEVELOPMENT",
+   "evidenceMeaning": "Invented or training data. Shows that the component and the harness work, not how good it is.",
+   "cases": {
+    "count": 16,
+    "total": 16,
+    "rate": 1.0,
+    "wilson95": [
+     0.8063923194655637,
+     1.0000000000000002
+    ]
+   },
+   "categories": {
+    "OK": 16,
+    "MODEL_FAILURE": 0,
+    "INTEGRATION_FAILURE": 0,
+    "TIMEOUT": 0
+   },
+   "metrics": {
+    "feasibleCorrect": {
+     "count": 2,
+     "total": 2,
+     "rate": 1.0,
+     "wilson95": [
+      0.34238022750665303,
+      1.0
+     ]
+    },
+    "infeasibleRecognised": {
+     "count": 14,
+     "total": 14,
+     "rate": 1.0,
+     "wilson95": [
+      0.7846891972623643,
+      1.0
+     ]
+    },
+    "casesWithHardViolation": {
+     "count": 0,
+     "total": 16,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.1936076805344365
+     ]
+    },
+    "casesNotChecked": 0
+   },
+   "latencyMs": null,
+   "failed": []
+  },
+  {
+   "component": "search",
+   "candidate": {
+    "id": "greedy",
+    "role": "BASELINE",
+    "modelVersion": "greedy"
+   },
+   "dataset": {
+    "id": "random-shops",
+    "version": "smoke-1",
+    "sha256": "78087bceb31c6ad7a41cccb36b6f5346af66f22f31ba6d2b5a4afff4963d8662"
+   },
+   "evidence": "SYNTHETIC_DEVELOPMENT",
+   "evidenceMeaning": "Invented or training data. Shows that the component and the harness work, not how good it is.",
+   "cases": {
+    "count": 30,
+    "total": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8864866068260312,
+     0.9999999999999999
+    ]
+   },
+   "categories": {
+    "OK": 30,
+    "MODEL_FAILURE": 0,
+    "INTEGRATION_FAILURE": 0,
+    "TIMEOUT": 0
+   },
+   "metrics": {
+    "feasibleCorrect": {
+     "count": 14,
+     "total": 14,
+     "rate": 1.0,
+     "wilson95": [
+      0.7846891972623643,
+      1.0
+     ]
+    },
+    "infeasibleRecognised": {
+     "count": 16,
+     "total": 16,
+     "rate": 1.0,
+     "wilson95": [
+      0.8063923194655637,
+      1.0000000000000002
+     ]
+    },
+    "casesWithHardViolation": {
+     "count": 0,
+     "total": 30,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.11351339317396876
+     ]
+    },
+    "casesNotChecked": 0,
+    "costCentsVersusOracle": {
+     "compared": 14,
+     "feasibleCases": 14,
+     "equal": 14,
+     "betterThanOracle": 0,
+     "meanGap": 0.0,
+     "largestGap": 0.0
+    },
+    "statesExplored": {
+     "cases": 30,
+     "median": 9.5,
+     "largest": 15
+    }
+   },
+   "latencyMs": {
+    "cases": 30,
+    "p50": 0.501,
+    "p95": 0.938
+   },
+   "failed": []
+  },
+  {
+   "component": "search",
+   "candidate": {
+    "id": "branch_and_bound",
+    "role": "CANDIDATE",
+    "modelVersion": "branch_and_bound"
+   },
+   "dataset": {
+    "id": "random-shops",
+    "version": "smoke-1",
+    "sha256": "78087bceb31c6ad7a41cccb36b6f5346af66f22f31ba6d2b5a4afff4963d8662"
+   },
+   "evidence": "SYNTHETIC_DEVELOPMENT",
+   "evidenceMeaning": "Invented or training data. Shows that the component and the harness work, not how good it is.",
+   "cases": {
+    "count": 30,
+    "total": 30,
+    "rate": 1.0,
+    "wilson95": [
+     0.8864866068260312,
+     0.9999999999999999
+    ]
+   },
+   "categories": {
+    "OK": 30,
+    "MODEL_FAILURE": 0,
+    "INTEGRATION_FAILURE": 0,
+    "TIMEOUT": 0
+   },
+   "metrics": {
+    "feasibleCorrect": {
+     "count": 14,
+     "total": 14,
+     "rate": 1.0,
+     "wilson95": [
+      0.7846891972623643,
+      1.0
+     ]
+    },
+    "infeasibleRecognised": {
+     "count": 16,
+     "total": 16,
+     "rate": 1.0,
+     "wilson95": [
+      0.8063923194655637,
+      1.0000000000000002
+     ]
+    },
+    "casesWithHardViolation": {
+     "count": 0,
+     "total": 30,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.11351339317396876
+     ]
+    },
+    "casesNotChecked": 0,
+    "costCentsVersusOracle": {
+     "compared": 14,
+     "feasibleCases": 14,
+     "equal": 14,
+     "betterThanOracle": 0,
+     "meanGap": 0.0,
+     "largestGap": 0.0
+    },
+    "statesExplored": {
+     "cases": 30,
+     "median": 61.5,
+     "largest": 131
+    }
+   },
+   "latencyMs": {
+    "cases": 30,
+    "p50": 1.037,
+    "p95": 1.967
+   },
+   "failed": []
+  },
+  {
+   "component": "fuzzy-ranking",
+   "candidate": {
+    "id": "mamdani",
+    "role": "CANDIDATE",
+    "modelVersion": "mamdani-development-v1"
+   },
+   "dataset": {
+    "id": "written-ranking-scenarios",
+    "version": "smoke-1",
+    "sha256": "343702b0ea11876c1076c05a5029c189020d807bcfce192de350d826b4fd8e64"
+   },
+   "evidence": "SYNTHETIC_DEVELOPMENT",
+   "evidenceMeaning": "Invented or training data. Shows that the component and the harness work, not how good it is.",
+   "cases": {
+    "count": 1,
+    "total": 2,
+    "rate": 0.5,
+    "wilson95": [
+     0.09453120573423074,
+     0.9054687942657693
+    ]
+   },
+   "categories": {
+    "OK": 1,
+    "MODEL_FAILURE": 1,
+    "INTEGRATION_FAILURE": 0,
+    "TIMEOUT": 0
+   },
+   "metrics": {
+    "feasibleCorrect": {
+     "count": 0,
+     "total": 1,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.7934506856227626
+     ]
+    },
+    "infeasibleRecognised": {
+     "count": 1,
+     "total": 1,
+     "rate": 1.0,
+     "wilson95": [
+      0.20654931437723745,
+      1.0
+     ]
+    },
+    "casesWithHardViolation": {
+     "count": 0,
+     "total": 2,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.6576197724933469
+     ]
+    },
+    "casesNotChecked": 0
+   },
+   "latencyMs": {
+    "cases": 2,
+    "p50": 1.238,
+    "p95": 2.559
+   },
+   "failed": [
+    {
+     "scenario": "same-meal-cheaper-first",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    }
+   ]
+  },
+  {
+   "component": "pantry-balance",
+   "candidate": {
+    "id": "search-balances",
+    "role": "CANDIDATE",
+    "modelVersion": "branch_and_bound"
+   },
+   "dataset": {
+    "id": "written-pantry-scenarios",
+    "version": "smoke-1",
+    "sha256": "b5a7271aab272012afad4fb2072979574e09d75b47b7862556b8248e17b70e0f"
+   },
+   "evidence": "SYNTHETIC_DEVELOPMENT",
+   "evidenceMeaning": "Invented or training data. Shows that the component and the harness work, not how good it is.",
+   "cases": {
+    "count": 5,
+    "total": 5,
+    "rate": 1.0,
+    "wilson95": [
+     0.5655175352168251,
+     1.0
+    ]
+   },
+   "categories": {
+    "OK": 5,
+    "MODEL_FAILURE": 0,
+    "INTEGRATION_FAILURE": 0,
+    "TIMEOUT": 0
+   },
+   "metrics": {
+    "feasibleCorrect": {
+     "count": 5,
+     "total": 5,
+     "rate": 1.0,
+     "wilson95": [
+      0.5655175352168251,
+      1.0
+     ]
+    },
+    "infeasibleRecognised": {
+     "count": 0,
+     "total": 0,
+     "rate": null,
+     "wilson95": null
+    },
+    "balancesConserved": {
+     "count": 10,
+     "total": 10,
+     "rate": 1.0,
+     "wilson95": [
+      0.7224672001371107,
+      0.9999999999999999
+     ]
+    }
+   },
+   "latencyMs": {
+    "cases": 5,
+    "p50": 0.648,
+    "p95": 0.787
+   },
+   "failed": []
+  },
+  {
+   "component": "multi-day-planning",
+   "candidate": {
+    "id": "planner",
+    "role": "CANDIDATE",
+    "modelVersion": "app.planning"
+   },
+   "dataset": {
+    "id": "random-plans",
+    "version": "smoke-1",
+    "sha256": "39ea272a277f54a6af799a204bd2a39004a878c1bfee184db4b40df4bcbdafb7"
+   },
+   "evidence": "SYNTHETIC_DEVELOPMENT",
+   "evidenceMeaning": "Invented or training data. Shows that the component and the harness work, not how good it is.",
+   "cases": {
+    "count": 24,
+    "total": 24,
+    "rate": 1.0,
+    "wilson95": [
+     0.8620237953250198,
+     1.0
+    ]
+   },
+   "categories": {
+    "OK": 24,
+    "MODEL_FAILURE": 0,
+    "INTEGRATION_FAILURE": 0,
+    "TIMEOUT": 0
+   },
+   "metrics": {
+    "feasibleCorrect": {
+     "count": 19,
+     "total": 19,
+     "rate": 1.0,
+     "wilson95": [
+      0.8318207759473837,
+      1.0
+     ]
+    },
+    "infeasibleRecognised": {
+     "count": 5,
+     "total": 5,
+     "rate": 1.0,
+     "wilson95": [
+      0.5655175352168251,
+      1.0
+     ]
+    },
+    "casesWithHardViolation": {
+     "count": 0,
+     "total": 24,
+     "rate": 0.0,
+     "wilson95": [
+      1.3877787807814457e-17,
+      0.13797620467498017
+     ]
+    },
+    "casesNotChecked": 0,
+    "balancesConserved": {
+     "count": 57,
+     "total": 57,
+     "rate": 1.0,
+     "wilson95": [
+      0.9368611651470209,
+      0.9999999999999998
+     ]
+    },
+    "costCentsVersusOracle": {
+     "compared": 19,
+     "feasibleCases": 19,
+     "equal": 19,
+     "betterThanOracle": 0,
+     "meanGap": 0.0,
+     "largestGap": 0.0
+    }
+   },
+   "latencyMs": {
+    "cases": 24,
+    "p50": 4.228,
+    "p95": 7.562
+   },
+   "failed": []
+  },
+  {
+   "component": "plan-repair",
+   "candidate": {
+    "id": "repair",
+    "role": "CANDIDATE",
+    "modelVersion": "app.planning"
+   },
+   "dataset": {
+    "id": "random-repairs",
+    "version": "smoke-1",
+    "sha256": "eb2b520f05dafdd19d07dd038640a4136e3458118a8287d106ea9b70469f304a"
+   },
+   "evidence": "SYNTHETIC_DEVELOPMENT",
+   "evidenceMeaning": "Invented or training data. Shows that the component and the harness work, not how good it is.",
+   "cases": {
+    "count": 24,
+    "total": 24,
+    "rate": 1.0,
+    "wilson95": [
+     0.8620237953250198,
+     1.0
+    ]
+   },
+   "categories": {
+    "OK": 24,
+    "MODEL_FAILURE": 0,
+    "INTEGRATION_FAILURE": 0,
+    "TIMEOUT": 0
+   },
+   "metrics": {
+    "feasibleCorrect": {
+     "count": 16,
+     "total": 16,
+     "rate": 1.0,
+     "wilson95": [
+      0.8063923194655637,
+      1.0000000000000002
+     ]
+    },
+    "infeasibleRecognised": {
+     "count": 8,
+     "total": 8,
+     "rate": 1.0,
+     "wilson95": [
+      0.6755924351161198,
+      1.0
+     ]
+    },
+    "casesWithHardViolation": {
+     "count": 0,
+     "total": 24,
+     "rate": 0.0,
+     "wilson95": [
+      1.3877787807814457e-17,
+      0.13797620467498017
+     ]
+    },
+    "casesNotChecked": 0,
+    "changedEntriesVersusOracle": {
+     "compared": 16,
+     "feasibleCases": 16,
+     "equal": 16,
+     "betterThanOracle": 0,
+     "meanGap": 0.0,
+     "largestGap": 0.0
+    }
+   },
+   "latencyMs": {
+    "cases": 24,
+    "p50": 1.949,
+    "p95": 3.574
+   },
+   "failed": []
+  },
+  {
+   "component": "what-if",
+   "candidate": {
+    "id": "what-if",
+    "role": "CANDIDATE",
+    "modelVersion": "app.planning"
+   },
+   "dataset": {
+    "id": "random-budgets",
+    "version": "smoke-1",
+    "sha256": "ea405c8d917e47f89c1e71c4adad460689965fd54411de79807c961b65d9e722"
+   },
+   "evidence": "SYNTHETIC_DEVELOPMENT",
+   "evidenceMeaning": "Invented or training data. Shows that the component and the harness work, not how good it is.",
+   "cases": {
+    "count": 26,
+    "total": 26,
+    "rate": 1.0,
+    "wilson95": [
+     0.8712710781407846,
+     1.0
+    ]
+   },
+   "categories": {
+    "OK": 26,
+    "MODEL_FAILURE": 0,
+    "INTEGRATION_FAILURE": 0,
+    "TIMEOUT": 0
+   },
+   "metrics": {
+    "feasibleCorrect": {
+     "count": 19,
+     "total": 19,
+     "rate": 1.0,
+     "wilson95": [
+      0.8318207759473837,
+      1.0
+     ]
+    },
+    "infeasibleRecognised": {
+     "count": 7,
+     "total": 7,
+     "rate": 1.0,
+     "wilson95": [
+      0.6456695649333126,
+      1.0
+     ]
+    },
+    "casesWithHardViolation": {
+     "count": 0,
+     "total": 26,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.1287289218592153
+     ]
+    },
+    "casesNotChecked": 0,
+    "deltaCentsVersusOracle": {
+     "compared": 19,
+     "feasibleCases": 19,
+     "equal": 19,
+     "betterThanOracle": 0,
+     "meanGap": 0.0,
+     "largestGap": 0.0
+    }
+   },
+   "latencyMs": {
+    "cases": 26,
+    "p50": 3.156,
+    "p95": 5.198
+   },
+   "failed": []
+  },
+  {
+   "component": "adaptive-learning",
+   "candidate": {
+    "id": "increments",
+    "role": "CANDIDATE",
+    "modelVersion": "ingredient-increment-v1"
+   },
+   "dataset": {
+    "id": "one-simulated-customer",
+    "version": "smoke-1",
+    "sha256": "255e8265fa439b19e921515f852eafc6d7391af7d15570aac4eb91a3b036919d"
+   },
+   "evidence": "SIMULATED_PREFERENCE",
+   "evidenceMeaning": "Feedback generated by a simulated customer, not by people.",
+   "cases": {
+    "count": 40,
+    "total": 40,
+    "rate": 1.0,
+    "wilson95": [
+     0.9123783988027135,
+     1.0000000000000002
+    ]
+   },
+   "categories": {
+    "OK": 40,
+    "MODEL_FAILURE": 0,
+    "INTEGRATION_FAILURE": 0,
+    "TIMEOUT": 0
+   },
+   "metrics": {
+    "feasibleCorrect": {
+     "count": 40,
+     "total": 40,
+     "rate": 1.0,
+     "wilson95": [
+      0.9123783988027135,
+      1.0000000000000002
+     ]
+    },
+    "infeasibleRecognised": {
+     "count": 0,
+     "total": 0,
+     "rate": null,
+     "wilson95": null
+    },
+    "casesWithHardViolation": {
+     "count": 0,
+     "total": 40,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.08762160119728664
+     ]
+    },
+    "casesNotChecked": 0,
+    "episodes": 40,
+    "meanReward": 0,
+    "meanStaticReward": 0,
+    "meanBestReward": 1,
+    "cumulativeRegret": 40
+   },
+   "latencyMs": {
+    "cases": 40,
+    "p50": 2.277,
+    "p95": 2.855
+   },
+   "failed": []
+  },
+  {
+   "component": "adaptive-learning",
+   "candidate": {
+    "id": "increments",
+    "role": "CANDIDATE",
+    "modelVersion": "ingredient-increment-v1"
+   },
+   "dataset": {
+    "id": "written-consent-scenarios",
+    "version": "smoke-1",
+    "sha256": "6636de681e19aa4e688f8b01c4f49d2821eeebe0c965b5d3ccee3d21ec83b2eb"
+   },
+   "evidence": "SYNTHETIC_DEVELOPMENT",
+   "evidenceMeaning": "Invented or training data. Shows that the component and the harness work, not how good it is.",
+   "cases": {
+    "count": 4,
+    "total": 5,
+    "rate": 0.8,
+    "wilson95": [
+     0.37553462976252533,
+     0.9637758913675698
+    ]
+   },
+   "categories": {
+    "OK": 4,
+    "MODEL_FAILURE": 1,
+    "INTEGRATION_FAILURE": 0,
+    "TIMEOUT": 0
+   },
+   "metrics": {
+    "feasibleCorrect": {
+     "count": 1,
+     "total": 2,
+     "rate": 0.5,
+     "wilson95": [
+      0.09453120573423074,
+      0.9054687942657693
+     ]
+    },
+    "infeasibleRecognised": {
+     "count": 3,
+     "total": 3,
+     "rate": 1.0,
+     "wilson95": [
+      0.4385029682449546,
+      1.0
+     ]
+    },
+    "casesWithHardViolation": {
+     "count": 0,
+     "total": 5,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.43448246478317476
+     ]
+    },
+    "casesNotChecked": 0,
+    "episodes": 0,
+    "meanReward": null,
+    "meanStaticReward": null,
+    "meanBestReward": null,
+    "cumulativeRegret": null
+   },
+   "latencyMs": {
+    "cases": 5,
+    "p50": 0.45,
+    "p95": 79.743
+   },
+   "failed": [
+    {
+     "scenario": "rejected-five-times",
+     "category": "MODEL_FAILURE",
+     "error": "WrongOutput"
+    }
+   ]
+  }
+ ]
+}

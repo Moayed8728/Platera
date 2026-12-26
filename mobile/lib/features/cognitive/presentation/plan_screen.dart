@@ -272,6 +272,8 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
               if (index > 0) const SizedBox(width: 20, child: Divider()),
               ChoiceChip(
                 avatar: const Icon(Icons.restaurant, size: 18),
+                // The check mark would cover the icon.
+                showCheckmark: false,
                 label: Text('Day $value'),
                 selected: value == day,
                 onSelected: (_) => setState(() => _day = value),

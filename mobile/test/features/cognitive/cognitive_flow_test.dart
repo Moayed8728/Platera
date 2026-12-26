@@ -1,10 +1,12 @@
 import 'dart:async';
 import 'dart:typed_data';
 
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:platera/core/network/api_client.dart';
 import 'package:platera/core/routing/app_router.dart';
 import 'package:platera/core/session/session.dart';
 import 'package:platera/features/cognitive/data/cognitive_fixtures.dart';
@@ -59,6 +61,39 @@ class TestCognitive extends SyntheticCognitiveRepository {
     String recognitionId,
     PantryInput input,
   ) async => confirmed.add('$recognitionId ${input.ingredientId}');
+}
+
+/// Asks through the app's own Java client.
+class ClientCognitive extends TestCognitive {
+  late Dio client;
+
+  @override
+  Future<RecommendationResponse> recommend(MealRequest request) =>
+      DioCognitiveRepository(client).recommend(request);
+}
+
+/// Java's answer once a session is revoked.
+class RevokedSession implements HttpClientAdapter {
+  final sent = <RequestOptions>[];
+
+  @override
+  Future<ResponseBody> fetch(
+    RequestOptions options,
+    Stream<Uint8List>? body,
+    Future<void>? cancel,
+  ) async {
+    sent.add(options);
+    return ResponseBody.fromString(
+      '{"code":"UNAUTHENTICATED"}',
+      401,
+      headers: {
+        Headers.contentTypeHeader: [Headers.jsonContentType],
+      },
+    );
+  }
+
+  @override
+  void close({bool force = false}) {}
 }
 
 class FakePhotos implements PhotoSource {
@@ -260,6 +295,38 @@ void main() {
     });
   });
 
+  testWidgets('a revoked session returns to sign-in and forgets the request', (
+    tester,
+  ) async {
+    final cognitive = ClientCognitive();
+    final container = await openAt(
+      tester,
+      '/customer/meals',
+      cognitive: cognitive,
+    );
+    final java = RevokedSession();
+    cognitive.client = container.read(apiClientProvider)
+      ..httpClientAdapter = java;
+    await ask(tester, 'RM20 for 2');
+    expect(
+      java.sent.single.headers['Authorization'],
+      'Bearer restored-customer',
+    );
+    expect(container.read(sessionProvider).status, SessionStatus.signedOut);
+    expect(await container.read(tokenStoreProvider).read(), isNull);
+    expect(find.text('Welcome back'), findsOneWidget);
+    expect(find.text('RM20 for 2'), findsNothing);
+    expect(container.read(assistantProvider).answer, isNull);
+  });
+
+  testWidgets('the suggested prompts can be previewed', (tester) async {
+    await openAt(tester, '/customer/meals');
+    await tapOn(tester, find.text('Dinner for two, RM20'));
+    expect(find.text('2 matches for RM 20.00 for 2'), findsOneWidget);
+    await tapOn(tester, find.text('Lunch for one under RM10'));
+    expect(find.text('Nothing fits RM 10.00 for 1'), findsOneWidget);
+  });
+
   testWidgets('shortcuts stay reachable by screen readers after going back', (
     tester,
   ) async {
@@ -294,6 +361,38 @@ void main() {
       expect(find.text('Your cart'), findsOneWidget);
       await tapOn(tester, find.text('Choose pickup time'));
       expect(find.text('17:00 – 18:00'), findsOneWidget);
+    });
+
+    testWidgets('an order from a match keeps its terms and can be cancelled', (
+      tester,
+    ) async {
+      final server = FakeCheckout();
+      final container = await openAt(tester, '/customer/meals', server: server);
+      await reviewBasket(tester);
+      await tapOn(tester, find.text('Add basket to cart'));
+      await tapOn(tester, find.text('Choose pickup time'));
+      await tapOn(tester, find.text('17:00 – 18:00'));
+      await tapOn(tester, find.text('Place order'));
+      expect(find.text('Order placed'), findsOneWidget);
+      final placed = server.placed.single;
+      expect(placed.items.map((item) => item.listingId), [chicken, carrots]);
+
+      // Later prices, matches and carts never reach a confirmed order.
+      server.catalog.prices[carrots] = '3.00';
+      container.read(routerProvider).go('/customer/meals');
+      await tester.pumpAndSettle();
+      await reviewBasket(tester);
+      expect(server.placed.single, same(placed));
+
+      container.read(routerProvider).go('/customer/orders');
+      await tester.pumpAndSettle();
+      await tapOn(tester, find.textContaining('RM 14.50'));
+      expect(find.text('1 × Carrots (500 G)'), findsOneWidget);
+      await tapOn(tester, find.text('Cancel order'));
+      await tester.tap(find.widgetWithText(FilledButton, 'Cancel order'));
+      await tester.pumpAndSettle();
+      expect(server.placed.single.status, 'CANCELLED');
+      expect(server.placed.single.total, '14.50');
     });
 
     for (final (name, listing) in [('same', chicken), ('another', eggs)]) {

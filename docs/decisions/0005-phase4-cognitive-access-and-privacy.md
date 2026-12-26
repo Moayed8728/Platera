@@ -14,6 +14,7 @@ Status: **proposed** by Omar Elnamla, 26 December 2026, updated 27 December, pre
 | `pantry`, `pantry/{id}`, `.../consumptions` | Customer | The customer |
 | `meal-plan-snapshots`, `meal-plans`, `meal-plans/{id}/...` | Customer | The customer |
 | `cognitive-preferences` | Customer | The customer |
+| `GET recipes/{id}`, `GET listings/{id}/availability` | Everyone, without an account | Nobody: public facts |
 
 Merchants and administrators are refused. There is no administrator access to a customer's pantry, plans, feedback or preferences. `/internal/v1` is never reachable through Java's public address, and Python accepts only calls with the service token.
 
@@ -56,7 +57,8 @@ Merchants and administrators are refused. There is no administrator access to a 
 
 - Check size, file signature and decoded dimensions before the model runs. Do not trust the `Content-Type` header.
 - Keep the photo in memory only. No temporary file, no database, no log, no evaluation dataset.
-- Drop EXIF data, which can contain a location.
+- Drop EXIF data, which can contain a location. The app removes it before sending, and the server does not rely on that.
+- Delete every temporary copy on the phone, including the ones the photo plugin makes.
 - When recognition is off, unsure or slow, offer manual entry.
 - **Recognition stays off** until the protected image test has been run and accepted. A working integration is not enough.
 

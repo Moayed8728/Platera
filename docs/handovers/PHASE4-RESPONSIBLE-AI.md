@@ -1,6 +1,6 @@
 # Phase 4: responsible AI, security and evaluation preparation
 
-For Moayed Mohamed (lead), Omar Qaid and Garrah Thabit. Branch `feature/admin-phase4-responsible-ai`, 27 December 2026. Part 1 was merged in PR #101. Part 2 measured the private service. Part 3 covers the Java features merged on 27 December (PRs #102 to #106); the branch includes `main` `48a6457`. Prepared for Omar Elnamla with AI assistance (Claude Code); no independent human review yet. Refs #31, #33, #41, #42.
+For Moayed Mohamed (lead), Omar Qaid and Garrah Thabit. 27 December 2026. Part 1 was merged in PR #101. Part 2 measured the private service and part 3 covered the Java features of PRs #102 to #106; both were merged in PR #107. Part 4 is on `feature/admin-phase4-public-routes`, from `main` `943edcc`: public routes, and a review of the camera and consent text. Prepared for Omar Elnamla with AI assistance (Claude Code); no independent human review yet. Refs #31, #33, #41, #42.
 
 **State of the project:** customers can now ask for a meal in Java and move the confirmed result to their cart. Photo recognition answers "enter it manually". Pantry, plans and preferences have tested storage classes, but no tables or endpoints. Cases that still need those are listed as not run.
 
@@ -16,6 +16,10 @@ The first affects customers now.
 6. **Feedback cannot be sent (Moayed).** It needs a recommendation ID and version. The quote has a plan ID, but it is not accepted as a feedback reference.
 7. **Free text can be stored with a plan (Moayed).** `preferences` in the alternatives request accepts any 80 characters. The app does not use it. Use fixed codes.
 8. **Photo time limit (Moayed).** Java waits 2 seconds for Python, while the photo contract allows 4. Fix this before recognition is switched on.
+9. **On Android, a gallery photo stays on the phone (Omar Qaid).** The app says PLATERA doesn't keep the photo. The photo plugin copies the chosen photo to the app's private cache and makes a smaller second file. The app deletes only the second one. For camera photos the plugin deletes the first file itself. Suggested: also delete the first copy, or empty the plugin's cache folders after reading.
+10. **On Android, a photo is sent with its details (Omar Qaid).** The smaller file keeps the phone model, the time and any location stored in the photo. Java does not read photos today, but they still leave the phone. Suggested: remove these details before sending and keep only the orientation. A comment in `photo_source.dart` says no location is requested, which is not enough.
+
+Problems 9 and 10 come from reading `photo_source.dart` and the locked plugin `image_picker_android` 0.8.13+26 (`ImagePickerDelegate`, `ImageResizer`, `ExifDataCopier`). They were not tried on a phone, and iOS was not checked. Newer Android versions may remove the location themselves; the app should not rely on it.
 
 The unsafe allergy wording reported in part 1 is **fixed** (`e488f7e`), and all allergy scenarios pass.
 
@@ -33,9 +37,10 @@ The unsafe allergy wording reported in part 1 is **fixed** (`e488f7e`), and all 
 | Part 2: access and log privacy of the running Python service | `scripts/tests/test_recommendation_privacy.py` |
 | Part 3: ended sessions, private text in the Java log, photos and the quote limit | `RecommendationAccessIntegrationTest` |
 | Part 3: pantry, plan and preference storage of another customer | `CognitiveStorageIsolationIntegrationTest` |
+| Part 4: public recipe and availability routes, with a test of every public operation in the contracts | `SecurityConfiguration`, `ContractAccessIntegrationTest` |
 | Part 2: progress of Omar Elnamla in every phase, read by Claude Code | [Progress page](../../.claude/rules/elnamla-progress.md); `.gitignore` now shares this one file |
 
-No migration, dependency, contract file, mobile screen or cognitive algorithm was changed. Part 3 adds tests and documents only.
+No migration, dependency, contract file, mobile screen or cognitive algorithm was changed. Part 3 adds tests and documents only. Part 4 opens two routes that the contract declares public: `GET /recipes/{id}`, which Omar Qaid reported as `403`, and `GET /listings/{id}/availability`. Both answer `404` until a provider exists. Moayed can add the recipe provider without a security change, and the app already handles `404`.
 
 ## Security review: recommendations, quotes and cart
 
@@ -53,6 +58,23 @@ Moayed and Omar Qaid asked for this review. The code reading and tests were done
 | What remains? | Problem 2. Quotes are kept in memory, so they are lost on a restart and work with one Java instance only |
 
 No problem was found that lets one customer reach another customer's data.
+
+## Review of the camera and consent text
+
+Omar Qaid asked for this. Prepared with AI assistance; **Omar Elnamla still has to confirm it.**
+
+| Text in the app | Result |
+|---|---|
+| "Your photo is sent only when you tap Identify" | Correct |
+| "PLATERA doesn't keep it" | Correct for the server. **Not yet correct on Android** for gallery photos: problem 9 |
+| "Your photo wasn't used or saved", while recognition is off | Correct for the server. The photo was sent, but Java does not read it |
+| "A photo can't show how much you have or whether it's safe to eat" | Correct, and important to keep |
+| Personalization is off at first, with a separate reset that asks first | Correct, as in ADR 0005 |
+| "This deletes what PLATERA learned and your feedback. Your orders, pantry and plans stay." | Correct; `PreferenceStore` does this |
+| "While it's off, feedback isn't stored" | Correct; tested |
+| "It never overrides your budget, allergies or diet" | Correct; these rules run before the ranking |
+
+**Suggested addition (Omar Qaid):** say how long data is kept, for example "Feedback is deleted after 30 days. What was learned stays until you turn this off or reset it." Add it only when the V14 cleanup job exists.
 
 ## Integration scenarios
 
@@ -86,7 +108,7 @@ No problem was found that lets one customer reach another customer's data.
 
 | Check | Result |
 |---|---|
-| Java on the merged code, with PostgreSQL 17.10 and a running FastAPI | 310 passed, 0 skipped (27 December) |
+| Java on the merged code, with PostgreSQL 17.10 and a running FastAPI | 312 passed, 0 skipped (27 December) |
 | `pytest` in `ai-service` | 309 passed (27 December) |
 | `pytest scripts/tests` | 86 passed, 8 skipped without the image libraries (27 December). With them, on 26 December: 95 passed, 2 skipped |
 | `responsible_ai_scenarios.py` | Rules 27 / 27, requests 38 / 38, benchmark 37 / 37 |
@@ -101,9 +123,9 @@ Not run: Flutter (no mobile file changed), Docker Compose (Docker was not runnin
 | Who | Action |
 |---|---|
 | Moayed | Problems 1 and 2 first, 3 to 5 with V12 to V14, then 6 to 8. Review ADR 0005 and the harness format |
-| Omar Qaid | Review sections 1 and 2 of ADR 0005: error answers and the consent switch |
+| Omar Qaid | Problems 9 and 10, before recognition is switched on. Review sections 1 and 2 of ADR 0005 |
 | Garrah | Decide with Moayed how merchants can declare allergens with the 14 contract codes. Today every product is `UNKNOWN`, and Java asks a question instead of recommending when a request mentions an allergy |
-| Omar Elnamla | Confirm the security review above. Test each new endpoint for ownership and logs as it arrives |
+| Omar Elnamla | Confirm the two reviews above. Test each new endpoint for ownership and logs as it arrives |
 
 **Rollback:** revert the branch. Nothing is stored and no API was added.
 

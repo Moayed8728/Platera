@@ -12,7 +12,7 @@ Last updated: 27 December 2026.
 | 2 Marketplace foundation | Done | ADM-002: merchant approval, listing moderation, audit log, overview, admin app (PRs #12, #14) | Same page |
 | 3 Administration | Merged; human security review not recorded | ADM-003: sign-in limit, accounts, disable and token revocation, password, profile name, order counts (#39; PRs #52–#57, #61, #68–#70, #72, #80) | [ADR 0004](../../docs/decisions/0004-administration-security-and-privacy.md), [handover](../../docs/handovers/ADM-003.md) |
 | 3 Evaluation | Merged; protected tests not run | EVAL-002: matching data and baselines, human labels, image review, 200 unknown photos, final test protocol (#40; PRs #56, #62, #73, #85, #86, #92, #96, #97) | [Handover](../../docs/handovers/EVAL-002.md), [limitations](../../docs/evaluation/LIMITATIONS.md) |
-| 4 Responsible AI | **In progress** | Part 1 merged in PR #101. Parts 2 and 3 are on `feature/admin-phase4-responsible-ai` | [Handover](../../docs/handovers/PHASE4-RESPONSIBLE-AI.md), [ADR 0005](../../docs/decisions/0005-phase4-cognitive-access-and-privacy.md) |
+| 4 Responsible AI | **In progress** | Merged in PRs #101 and #107. Part 4 is on `feature/admin-phase4-public-routes` | [Handover](../../docs/handovers/PHASE4-RESPONSIBLE-AI.md), [ADR 0005](../../docs/decisions/0005-phase4-cognitive-access-and-privacy.md) |
 | 5 Evaluation | Not started; 8–12 January 2027 | EVAL-001 (#42): run each protected test once | [Protocol](../../docs/evaluation/FINAL_TEST_PROTOCOL.md), [harness](../../docs/evaluation/HARNESS.md) |
 | 6 Quality, 7 Release | Not started; 13–21 January 2027 | Security and acceptance checks; own part of the report and demo | [Roadmap](../../docs/ROADMAP.md) |
 
@@ -28,7 +28,9 @@ Last updated: 27 December 2026.
 | Access and log privacy of the private Python service | Done | — |
 | Live recommendations and quotes: ended sessions, Java log, photo never read | Done | — |
 | Storage isolation for pantry, plans and preferences | Done on test schemas | — |
+| Public recipe and availability routes, with a test of every public operation | Done | — |
 | Security review of quotes and cart confirmation | Written, with AI assistance | **Omar Elnamla:** read and confirm it in the handover |
+| Review of the camera and consent text | Written, with AI assistance | **Omar Elnamla:** confirm it. **Omar Qaid:** problems 9 and 10 (photo copies and details on Android) |
 | Store consent, learned preferences and feedback | Blocked | **Moayed:** migration V14 (reserved for him, as are V12 and V13) |
 | The same isolation tests over HTTP | Blocked | **Moayed:** the pantry, plan and preference endpoints |
 | Feedback tests | Blocked | **Moayed:** a feedback reference in the recommendation response |
@@ -40,7 +42,7 @@ Last updated: 27 December 2026.
 
 ## Next
 
-1. Omar Elnamla confirms the security review in the [handover](../../docs/handovers/PHASE4-RESPONSIBLE-AI.md).
+1. Omar Elnamla confirms the security review and the text review in the [handover](../../docs/handovers/PHASE4-RESPONSIBLE-AI.md).
 2. When V12 to V14 arrive: check open problems 3 to 5 of the handover, and run `CognitiveStorageIsolationIntegrationTest` on the real tables.
 3. When Moayed adds an endpoint: test another customer's data and logs, following ADR 0005. `ContractAccessIntegrationTest` already covers sign-in and role.
 4. Before Phase 5: Omar Elnamla and Moayed accept the final test protocol. Until then `scripts/final_test_gate.py` stays closed.

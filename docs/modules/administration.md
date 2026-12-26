@@ -167,6 +167,12 @@ In the app, the Overview tab shows **Orders placed** and **Orders collected**. I
 
 **Customer routes.** `/api/v1/cart`, `/api/v1/checkout/**` and `/api/v1/orders/**` now require the `CUSTOMER` role in `SecurityConfiguration`. Other roles were already refused by the controller; the route rule also covers endpoints added later. Their `403` code is now `FORBIDDEN`, as on every other route, instead of `CUSTOMER_REQUIRED`.
 
+## Prepared for Phase 4 (cognitive access, consent, evaluation)
+
+- **Routes.** `SecurityConfiguration` limits every customer cognitive route in the contracts to customers, before the providers exist. `ContractAccessIntegrationTest` reads the contracts, so a new operation is checked without editing the test.
+- **Consent.** `administration/privacy/PersonalizationConsent` holds the rules for consent, withdrawal and reset. It is not stored yet; that needs a migration from Moayed.
+- **Rules for providers** are in [ADR 0005](../decisions/0005-phase4-cognitive-access-and-privacy.md), the evaluation tools in [HARNESS.md](../evaluation/HARNESS.md), and the results and open points in the [handover](../handovers/PHASE4-RESPONSIBLE-AI.md).
+
 ## Pending
 
 - `ordersCancelled` and customer savings, if Moayed adds them to the contract.

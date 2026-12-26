@@ -7,6 +7,17 @@ $defs:
   Quantity: {type: string, pattern: '^(0|[1-9][0-9]{0,8})(\.[0-9]{1,3})?$'}
   Servings: {type: integer, minimum: 1, maximum: 20}
   Budget: {type: integer, minimum: 1, maximum: 999999999999}
+  Consent:
+    description: A curated substitution rule that the customer confirmed for one recipe.
+    type: object
+    additionalProperties: false
+    required: [recipeId, ingredientId, replacementId, condition, confirmed]
+    properties:
+      recipeId: {$ref: '#/$defs/Id'}
+      ingredientId: {$ref: '#/$defs/Id'}
+      replacementId: {$ref: '#/$defs/Id'}
+      condition: {type: string, minLength: 1, maxLength: 500}
+      confirmed: {const: true}
   Request:
     type: object
     additionalProperties: false
@@ -58,6 +69,8 @@ $defs:
                     properties:
                       day: {type: integer, minimum: 1, maximum: 3}
                       recipeId: {$ref: '#/$defs/Id'}
+              substitution: {anyOf: [{$ref: '#/$defs/Consent'}, {type: 'null'}]}
+      consents: {type: array, maxItems: 30, items: {$ref: '#/$defs/Consent'}}
   Draft:
     type: object
     additionalProperties: false

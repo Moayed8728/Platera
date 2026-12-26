@@ -165,7 +165,8 @@ def _assemble(graph, request, schedule, basket, lots):
     ))
 
 
-def plan_meals(graph, request, lots, offer_storage, consents=(), *, original=None, recipe_choice=None, limits=Limits()):
+def plan_meals(graph, request, lots, offer_storage, consents=(), *, original=None, recipe_choice=None,
+               required_recipe=None, limits=Limits()):
     """Read-only planner. Provider must establish storage and pickup evidence before calling."""
     deadline = monotonic() + limits.maximum_seconds
     eligible, usable_lots, pantry = _plan_sources(graph, request, lots, offer_storage)
@@ -188,6 +189,8 @@ def plan_meals(graph, request, lots, offer_storage, consents=(), *, original=Non
         choices = [ready] * horizon
         choices[day - 1] = [selected] if selected is not None else []
         schedules = product(*choices)
+    if required_recipe is not None:
+        schedules = (days for days in schedules if any(day.recipe == required_recipe for day in days))
     if original and all(recipe in by_recipe for recipe in original_ids):
         first = tuple(by_recipe[recipe] for recipe in original_ids)
         schedules = _original_first(first, schedules)
@@ -298,14 +301,17 @@ def what_if(graph, request, lots, offer_storage, *, budget_cents=None, servings=
         if not requested_substitution.user_confirmed or not requested_substitution.condition_confirmed:
             raise ValueError("The substitution and its curated condition require confirmation")
         change = "CONFIRMED_SUBSTITUTION"
-        consents = (*consents, requested_substitution)
+        # A later choice for the same recipe ingredient replaces the earlier one.
+        consents = (*(item for item in consents if (item.recipe, item.ingredient)
+                      != (requested_substitution.recipe, requested_substitution.ingredient)), requested_substitution)
     elif recipe_choice is not None:
         change = "RECIPE"
     else:
         change = "USE_PANTRY" if include_pantry else "WITHOUT_PANTRY"
         if not include_pantry:
             lots = ()
-    result = plan_meals(graph, revised, lots, offer_storage, consents, recipe_choice=recipe_choice, limits=limits)
+    result = plan_meals(graph, revised, lots, offer_storage, consents, recipe_choice=recipe_choice,
+                        required_recipe=requested_substitution.recipe if requested_substitution else None, limits=limits)
     if requested_substitution is not None and result.plan and not any(
         meal.recipe == requested_substitution.recipe
         and any(need.method == "SUBSTITUTION" and need.original == requested_substitution.ingredient

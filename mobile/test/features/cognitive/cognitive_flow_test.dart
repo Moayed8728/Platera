@@ -1047,6 +1047,40 @@ void main() {
       expect(container.read(planProvider)!.saved!.total, '17.50');
     });
 
+    testWidgets('a swap needs its condition agreed and is saved on accept', (
+      tester,
+    ) async {
+      final cognitive = TestCognitive();
+      final container = await savedPlan(tester, cognitive, FakeCheckout());
+      await tapOn(tester, find.text('What if?'));
+      await tester.tap(find.widgetWithText(ChoiceChip, 'Ingredient'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.textContaining('Green beans instead of').last);
+      await tester.pumpAndSettle();
+      final send = find.widgetWithText(FilledButton, 'Check this change');
+      expect(tester.widget<FilledButton>(send).onPressed, isNull);
+      expect(
+        find.textContaining('Only for the sample skillet'),
+        findsOneWidget,
+      );
+      await tapOn(tester, find.text('I agree to this swap and its condition'));
+      await tapOn(tester, send);
+      expect(cognitive.changes.single.toJson(), {
+        'substitution': {
+          'recipeId': SyntheticCognitiveRepository.skillet,
+          'ingredientId': SyntheticCognitiveRepository.carrots,
+          'replacementId': SyntheticCognitiveRepository.greenBeans,
+          'condition': 'Only for the sample skillet, with your approval.',
+          'confirmed': true,
+        },
+      });
+      expect(find.text('Swapped ingredients'), findsOneWidget);
+      expect(container.read(planProvider)!.saved!.swaps, isEmpty);
+      await tapOn(tester, find.text('Accept new plan'));
+      expect(container.read(planProvider)!.saved!.swaps, hasLength(1));
+      expect(find.textContaining('as you agreed'), findsWidgets);
+    });
+
     testWidgets('an allergy without checked facts gives no plan', (
       tester,
     ) async {

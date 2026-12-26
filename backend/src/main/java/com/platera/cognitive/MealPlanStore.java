@@ -160,8 +160,15 @@ public class MealPlanStore {
                     INSERT INTO meal_plan_purchase(draft_id,listing_id,packages,unit_price) VALUES (?,?,?,?)
                     """).params(id, line.listingId(), line.packages(), line.unitPrice()).update());
         }
+        draft.consents().forEach(row -> jdbc.sql("""
+                INSERT INTO meal_plan_substitution_consent
+                    (draft_id, recipe_id, ingredient_id, replacement_id, unit, ratio, condition)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+                """).params(id, row.recipeId(), row.ingredientId(), row.replacementId(), row.unit(), row.ratio(),
+                row.condition()).update());
         return new Draft(id, draft.snapshotId(), draft.validUntil(), draft.budget(), draft.servings(),
-                draft.restrictions(), draft.meals(), draft.allocations(), draft.firstMealAt(), draft.basket());
+                draft.restrictions(), draft.meals(), draft.allocations(), draft.firstMealAt(), draft.basket(),
+                draft.consents());
     }
 
     private Entry readDraft(UUID plan, UUID id) {
@@ -187,9 +194,15 @@ public class MealPlanStore {
                 SELECT listing_id, packages, unit_price FROM meal_plan_purchase WHERE draft_id = ? ORDER BY listing_id
                 """).param(id).query((row, index) -> new Purchase(row.getObject("listing_id", UUID.class),
                 row.getInt("packages"), row.getBigDecimal("unit_price"))).list());
+        var consents = jdbc.sql("""
+                SELECT recipe_id, ingredient_id, replacement_id, unit, ratio, condition
+                FROM meal_plan_substitution_consent WHERE draft_id = ? ORDER BY recipe_id, ingredient_id
+                """).param(id).query((row, index) -> new Consent(row.getObject("recipe_id", UUID.class),
+                row.getObject("ingredient_id", UUID.class), row.getObject("replacement_id", UUID.class),
+                row.getString("unit"), row.getBigDecimal("ratio"), row.getString("condition"))).list();
         return new Entry(head.baseVersion(), new Draft(id, head.snapshotId(), head.validUntil(), head.budget(),
                 head.servings(), head.restrictions(), meals, allocations,
-                head.first() == null ? null : head.first().toInstant(), basket));
+                head.first() == null ? null : head.first().toInstant(), basket, consents));
     }
 
     private Header owned(UUID owner, UUID plan, boolean lock) {
@@ -248,14 +261,15 @@ public class MealPlanStore {
     }
     public record Draft(UUID id, UUID snapshotId, Instant validUntil, BigDecimal budget, int servings,
                         Restrictions restrictions, List<Meal> meals, List<Allocation> allocations,
-                        Instant firstMealAt, Basket basket) {
+                        Instant firstMealAt, Basket basket, List<Consent> consents) {
         public Draft(UUID id, UUID snapshotId, Instant validUntil, BigDecimal budget, int servings,
                      Restrictions restrictions, List<Meal> meals, List<Allocation> allocations) {
-            this(id, snapshotId, validUntil, budget, servings, restrictions, meals, allocations, null, null);
+            this(id, snapshotId, validUntil, budget, servings, restrictions, meals, allocations, null, null, List.of());
         }
         public Draft {
             meals = List.copyOf(meals);
             allocations = List.copyOf(allocations);
+            consents = List.copyOf(consents);
             int dayCount = meals.size();
             var days = new HashSet<Integer>();
             if (snapshotId == null || validUntil == null || restrictions == null || budget == null || budget.signum() <= 0
@@ -271,6 +285,9 @@ public class MealPlanStore {
             }
         }
     }
+    /** The exact curated rule the customer confirmed for one recipe. */
+    public record Consent(UUID recipeId, UUID ingredientId, UUID replacementId, String unit, BigDecimal ratio,
+                          String condition) {}
     public record Purchase(UUID listingId, int packages, BigDecimal unitPrice) {}
     public record Basket(UUID storeId, BigDecimal total, List<Purchase> items) {
         public Basket { items = List.copyOf(items); }

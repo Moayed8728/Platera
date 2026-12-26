@@ -19,6 +19,7 @@ paths:
               schema: {$ref: '#/components/schemas/IssuedSnapshot'}
         '401': {$ref: '#/components/responses/Problem'}
         '403': {$ref: '#/components/responses/Problem'}
+        '429': {$ref: '#/components/responses/RateLimited'}
         '503': {$ref: '#/components/responses/Problem'}
   /api/v1/meal-plans:
     get:
@@ -47,6 +48,7 @@ paths:
         '401': {$ref: '#/components/responses/Problem'}
         '403': {$ref: '#/components/responses/Problem'}
         '409': {$ref: '#/components/responses/Problem'}
+        '429': {$ref: '#/components/responses/RateLimited'}
         '503': {$ref: '#/components/responses/Problem'}
   /api/v1/meal-plans/{planId}:
     parameters: [{$ref: '#/components/parameters/PlanId'}]
@@ -88,6 +90,7 @@ paths:
         '403': {$ref: '#/components/responses/Problem'}
         '404': {$ref: '#/components/responses/Problem'}
         '409': {$ref: '#/components/responses/Problem'}
+        '429': {$ref: '#/components/responses/RateLimited'}
         '503': {$ref: '#/components/responses/Problem'}
   /api/v1/meal-plans/{planId}/repair:
     parameters: [{$ref: '#/components/parameters/PlanId'}]
@@ -201,6 +204,15 @@ components:
         application/json:
           schema: {$ref: '#/components/schemas/PlanReference'}
   responses:
+    RateLimited:
+      description: REQUEST_RATE_LIMIT. A customer can issue 30 snapshots and start 30 planning operations per minute.
+      headers:
+        Retry-After:
+          required: true
+          schema: {type: integer, minimum: 1}
+      content:
+        application/problem+json:
+          schema: {$ref: './business-draft.openapi.yaml#/components/schemas/Problem'}
     Problem: {$ref: './business-draft.openapi.yaml#/components/responses/Problem'}
     PlanResult:
       description: Java validates the structured result. Failed planning outcomes carry zero drafts.
@@ -304,6 +316,19 @@ components:
               properties:
                 day: {type: integer, minimum: 1, maximum: 3}
                 recipeId: {$ref: '#/components/schemas/Id'}
+            substitution:
+              description: >-
+                A curated swap the customer confirmed for one recipe. The condition is the exact text they were shown.
+                409 SUBSTITUTION_CHANGED when no current rule matches. Restrictions are never relaxed.
+              type: object
+              additionalProperties: false
+              required: [recipeId, ingredientId, replacementId, condition, confirmed]
+              properties:
+                recipeId: {$ref: '#/components/schemas/Id'}
+                ingredientId: {$ref: '#/components/schemas/Id'}
+                replacementId: {$ref: '#/components/schemas/Id'}
+                condition: {type: string, minLength: 1, maxLength: 500}
+                confirmed: {const: true}
     Allocation:
       type: object
       additionalProperties: false
@@ -337,6 +362,19 @@ components:
               recipeId: {$ref: '#/components/schemas/Id'}
               allocations: {type: array, maxItems: 100, items: {$ref: '#/components/schemas/Allocation'}}
         leftovers: {type: array, maxItems: 100, items: {$ref: '#/components/schemas/Allocation'}}
+        substitutions:
+          description: Confirmed swaps this draft uses. A changed rule makes the draft stale and is never reused.
+          type: array
+          maxItems: 30
+          items:
+            type: object
+            additionalProperties: false
+            required: [recipeId, ingredientId, replacementId, condition]
+            properties:
+              recipeId: {$ref: '#/components/schemas/Id'}
+              ingredientId: {$ref: '#/components/schemas/Id'}
+              replacementId: {$ref: '#/components/schemas/Id'}
+              condition: {type: string, minLength: 1, maxLength: 500}
     PlanResult:
       type: object
       additionalProperties: false

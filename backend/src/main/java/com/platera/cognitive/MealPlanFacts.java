@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.Predicate;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Isolation;
@@ -55,5 +56,9 @@ class MealPlanFacts {
                 catalog.ingredients(), catalog.substitutions()), lots, Map.copyOf(storage));
     }
 
-    record Facts(CognitiveSnapshot catalog, List<PantryStore.Entry> lots, Map<UUID, Instant> storage) {}
+    record Facts(CognitiveSnapshot catalog, List<PantryStore.Entry> lots, Map<UUID, Instant> storage) {
+        Facts withLots(Predicate<PantryStore.Entry> wanted) {
+            return new Facts(catalog, lots.stream().filter(wanted).toList(), storage);
+        }
+    }
 }

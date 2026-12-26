@@ -342,7 +342,10 @@ String cognitiveMessage(Object error) => switch (error) {
     code: 'RECOMMENDATION_NOT_FOUND' || 'RECOMMENDATION_VERSION_CHANGED',
   ) =>
     'This match has expired. Ask again to rate a fresh one.',
-  CognitiveFailure(code: 'RECOMMENDATION_RATE_LIMIT') =>
+  CognitiveFailure(code: 'SUBSTITUTION_CHANGED') =>
+    'This swap was changed or withdrawn. Open "What if?" again to see the '
+        'current ones.',
+  CognitiveFailure(code: 'RECOMMENDATION_RATE_LIMIT' || 'REQUEST_RATE_LIMIT') =>
     'That\'s a lot of requests in a short time. Wait a minute, then try '
         'again.',
   CognitiveFailure(code: 'PANTRY_INSUFFICIENT_QUANTITY') =>

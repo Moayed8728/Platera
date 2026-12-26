@@ -324,7 +324,7 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
           key: ValueKey((draft.id, day)),
           children: [
             for (final meal in draft.meals)
-              if (meal.day == day) _MealCard(meal: meal),
+              if (meal.day == day) _MealCard(meal: meal, swaps: draft.swaps),
           ],
         ),
       ),
@@ -484,6 +484,15 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
                   ],
                 ),
                 (
+                  'Swapped ingredients',
+                  Icons.published_with_changes,
+                  [
+                    for (final swap in changes.swapsAdded) swapText(ref, swap),
+                    for (final swap in changes.swapsRemoved)
+                      'No longer: ${swapText(ref, swap)}',
+                  ],
+                ),
+                (
                   'Different meals',
                   Icons.restaurant,
                   [
@@ -567,9 +576,16 @@ class _CostTile extends StatelessWidget {
   }
 }
 
+String swapText(WidgetRef ref, PlanSwap swap) {
+  final names = ref.watch(ingredientNamesProvider);
+  return '${titleCase(names[swap.replacementId] ?? 'Another ingredient')} '
+      'instead of ${names[swap.ingredientId] ?? 'the original'}';
+}
+
 class _MealCard extends ConsumerWidget {
-  const _MealCard({required this.meal});
+  const _MealCard({required this.meal, required this.swaps});
   final PlannedMeal meal;
+  final List<PlanSwap> swaps;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -584,6 +600,9 @@ class _MealCard extends ConsumerWidget {
               recipe?.name ?? 'Meal for day ${meal.day}',
               style: Theme.of(context).textTheme.titleLarge,
             ),
+            for (final swap in swaps)
+              if (swap.recipeId == meal.recipeId)
+                Text('${swapText(ref, swap)}, as you agreed'),
             for (final (title, fromPantry) in const [
               ('From your pantry', true),
               ('From the basket', false),
@@ -627,7 +646,8 @@ enum _Kind {
   budget('Budget'),
   people('People'),
   pantry('Pantry'),
-  recipe('Meal');
+  recipe('Meal'),
+  swap('Ingredient');
 
   const _Kind(this.label);
   final String label;
@@ -648,6 +668,8 @@ class _PlanChangeSheetState extends ConsumerState<_PlanChangeSheet> {
   late int _servings = widget.saved.servings;
   late int _day = widget.saved.days.first;
   String? _recipe;
+  (String, Substitution)? _swap;
+  bool _agreed = false;
   _Kind _kind = _Kind.budget;
 
   @override
@@ -674,6 +696,13 @@ class _PlanChangeSheetState extends ConsumerState<_PlanChangeSheet> {
       _Kind.pantry => PlanChange.pantry(include: !_usesPantry),
       _Kind.recipe =>
         _recipe == null ? null : PlanChange.recipe(_day, _recipe!),
+      _Kind.swap => switch (_swap) {
+        (final recipeId, final swap) when _agreed => PlanChange.swap(
+          recipeId,
+          swap,
+        ),
+        _ => null,
+      },
     };
   }
 
@@ -692,6 +721,22 @@ class _PlanChangeSheetState extends ConsumerState<_PlanChangeSheet> {
       for (final meal in widget.saved.meals)
         if (meal.day == _day) meal.recipeId,
     };
+    final names = ref.watch(ingredientNamesProvider);
+    final swaps = [
+      for (final id in {for (final meal in widget.saved.meals) meal.recipeId})
+        for (final item
+            in ref.watch(recipeProvider(id)).value?.ingredients ??
+                const <IngredientAmount>[])
+          for (final swap
+              in ref.watch(substitutionsProvider(item.ingredientId)).value ??
+                  const <Substitution>[])
+            if (!widget.saved.swaps.contains((
+              recipeId: id,
+              ingredientId: swap.ingredientId,
+              replacementId: swap.replacementId,
+            )))
+              (id, swap),
+    ];
     final base = moneyCents(widget.saved.budget) ~/ 100;
     final change = _change;
     return SingleChildScrollView(
@@ -714,7 +759,11 @@ class _PlanChangeSheetState extends ConsumerState<_PlanChangeSheet> {
             spacing: AppSpacing.small,
             children: [
               for (final kind in _Kind.values)
-                if (kind != _Kind.recipe || known.length > 1)
+                if (switch (kind) {
+                  _Kind.recipe => known.length > 1,
+                  _Kind.swap => swaps.isNotEmpty,
+                  _ => true,
+                })
                   ChoiceChip(
                     label: Text(kind.label),
                     selected: _kind == kind,
@@ -771,6 +820,51 @@ class _PlanChangeSheetState extends ConsumerState<_PlanChangeSheet> {
                     ),
                     onTap: () => setState(() => _recipe = id),
                   ),
+              ],
+            ),
+            _Kind.swap => Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (final (id, swap) in swaps)
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: Icon(
+                      _swap?.$1 == id && _swap?.$2 == swap
+                          ? Icons.radio_button_checked
+                          : Icons.radio_button_off,
+                    ),
+                    selected: _swap?.$1 == id && _swap?.$2 == swap,
+                    title: Text(
+                      '${titleCase(names[swap.replacementId] ?? 'Another ingredient')} '
+                      'instead of ${names[swap.ingredientId] ?? 'the original'}',
+                    ),
+                    subtitle: Text(
+                      [
+                        ?ref.watch(recipeProvider(id)).value?.name,
+                        swap.rationale,
+                      ].join(' · '),
+                    ),
+                    onTap: () => setState(() {
+                      _swap = (id, swap);
+                      // Each swap has its own condition to agree to.
+                      _agreed = false;
+                    }),
+                  ),
+                if (_swap case (_, final swap)) ...[
+                  Text('Condition: ${swap.condition}'),
+                  CheckboxListTile(
+                    contentPadding: EdgeInsets.zero,
+                    controlAffinity: ListTileControlAffinity.leading,
+                    value: _agreed,
+                    onChanged: (value) =>
+                        setState(() => _agreed = value ?? false),
+                    title: const Text('I agree to this swap and its condition'),
+                  ),
+                ],
+                const Text(
+                  'PLATERA hasn\'t checked the replacement for allergens. Read '
+                  'its label.',
+                ),
               ],
             ),
           },

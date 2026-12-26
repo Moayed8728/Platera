@@ -125,3 +125,19 @@ def test_planning_privacy_revision():
     assert not valid("NewPlan", {**REQUEST, "allergyStatement": "REPORTED", "allergies": ["free text"]})
     assert valid("NewPlan", {**REQUEST, "allergyStatement": "REPORTED", "allergies": ["peanuts"]})
     assert not valid("NewPlan", {**REQUEST, "dietaryRestrictions": ["anything"]})
+
+
+def test_swap_needs_the_shown_condition_and_confirmation():
+    ids = [f"00000000-0000-4000-8000-00000000001{index}" for index in range(3)]
+    shown = dict(zip(("recipeId", "ingredientId", "replacementId"), ids, strict=True), condition="Synthetic condition")
+    swap = {**shown, "confirmed": True}
+
+    def request(change):
+        return valid("AlternativeRequest", {**REFERENCE, "change": change})
+
+    assert request({"substitution": swap})
+    assert not request({"substitution": {**swap, "confirmed": False}})
+    assert not request({"substitution": shown})
+    assert not request({"substitution": swap, "servings": 2})
+    assert valid("PlanResult", {**PLAN, "drafts": [{**DRAFT, "substitutions": [shown]}]})
+    assert not valid("PlanResult", {**PLAN, "drafts": [{**DRAFT, "substitutions": [swap]}]})

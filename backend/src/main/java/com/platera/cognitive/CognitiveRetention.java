@@ -39,5 +39,6 @@ class CognitiveRetention {
                     WHERE c.plan_id = d.plan_id AND c.draft_id = d.id)
                 """).param(now).update();
         jdbc.sql("DELETE FROM feedback_event WHERE expires_at <= ?").param(now).update();
+        jdbc.sql("DELETE FROM cognitive_listing_storage_evidence WHERE valid_until <= ?").param(now).update();
     }
 }

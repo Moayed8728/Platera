@@ -65,7 +65,7 @@ _ALLOWED = set((
     "min mins hour hours hr hrs kg g ml l each piece pieces gram grams kilogram kilograms "
     "millilitre millilitres milliliter milliliters litre litres liter liters breakfast lunch dinner snack "
     "vegetarian vegan halal prep preparation time planning plan in at most up maximum within meal meals "
-    "must required use using known"
+    "must required use using known what can recommend affordable someone ingredients already"
 ).split()) | set(_NUMBERS)
 _UNIT = r"(?:kilograms?|kg|grams?|g|millilit(?:re|er)s?|ml|lit(?:re|er)s?|l|each|pieces?)"
 _NO_ALLERGIES = r"\bno (?:known )?allergies\b(?=\s*(?:$|[;,.!?\n]))"

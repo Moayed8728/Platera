@@ -87,6 +87,8 @@ class CognitiveBasketCheckoutIntegrationTest {
         var orderId = uuid(order, "$.id");
         checkout(prepared).andExpect(status().isOk()).andExpect(jsonPath("$.id").value(orderId.toString()));
         var merchant = login("merchant@example.invalid");
+        mvc.perform(get("/api/v1/merchant/stores/{id}/orders", STORE).header("Authorization", merchant))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.items[0].id").value(orderId.toString()));
         fulfill(orderId, merchant, "READY_FOR_PICKUP");
         fulfill(orderId, merchant, "COLLECTED");
         fulfill(orderId, merchant, "COLLECTED");
@@ -98,6 +100,11 @@ class CognitiveBasketCheckoutIntegrationTest {
         assertThat(count("SELECT count(*) FROM pickup_booking WHERE order_id = ? AND status = 'COLLECTED'", orderId)).isOne();
         assertThat(count("SELECT count(*) FROM stock_reservation WHERE order_id = ? AND status = 'COLLECTED'", orderId)).isEqualTo(lines.size());
         assertThat(slotReserved(slot)).isOne();
+        mvc.perform(get("/api/v1/orders/{id}", orderId).header("Authorization", auth))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.status").value("COLLECTED"));
+        mvc.perform(get("/api/v1/orders").header("Authorization", auth))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.items[0].id").value(orderId.toString()))
+                .andExpect(jsonPath("$.items[0].status").value("COLLECTED"));
     }
 
     @Test

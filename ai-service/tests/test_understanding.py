@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+from uuid import UUID
 from time import perf_counter
 
 import pytest
@@ -16,6 +17,23 @@ def knowledge():
 
 def reasons(result):
     return {(c.field, c.reason) for c in result.clarifications}
+
+
+def test_phase_four_customer_requests_keep_extraction_separate_from_feasibility(knowledge):
+    augmented = [*knowledge, Ingredient(id=UUID(int=100), name="rice", aliases=[]),
+                 Ingredient(id=UUID(int=101), name="eggs", aliases=[])]
+    request = understand_request("What can I cook using rice and eggs?", augmented)
+    assert request.required_ingredients == ["rice", "eggs"]
+    assert reasons(request) == {("budget", "MISSING"), ("servings", "MISSING")}
+    planning = understand_request("Plan meals for three days under RM40.", augmented)
+    assert planning.planning_days == 3 and planning.budget == "40.00"
+    assert planning.servings is None
+    seafood = understand_request("Recommend a meal without seafood.", augmented)
+    assert seafood.outcome == "NEEDS_CLARIFICATION"
+    assert any(row.field == "excluded_ingredients" for row in seafood.unresolved_mentions)
+    allergy = understand_request("Find a meal for someone with an allergy to broccoli.", augmented)
+    assert allergy.allergies == ["broccoli"] and allergy.allergy_statement == "REPORTED"
+    assert allergy.outcome == "NEEDS_CLARIFICATION"
 
 
 def test_existing_development_fields(knowledge):

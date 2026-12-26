@@ -66,8 +66,8 @@ def test_hard_validation_precedes_fuzzy_scoring_and_ties_are_stable():
 def test_affordability_breaks_fuzzy_tie_without_pantry():
     graph, candidate_item = candidate()
     source = graph.snapshot.model_dump(mode="json")
-    original = source["listings"][0]
-    cheaper = original | {"id": str(uuid4()), "storeId": str(uuid4()), "discountedPrice": "7.00"}
+    original = source["listings"][0] | {"discountedPrice": "29.50"}
+    cheaper = original | {"id": str(uuid4()), "storeId": str(uuid4()), "discountedPrice": "13.50"}
     higher_graph = KnowledgeGraph(Snapshot.model_validate(source | {"listings": [original]}))
     lower_graph = KnowledgeGraph(Snapshot.model_validate(source | {"listings": [cheaper]}))
     combined = KnowledgeGraph(Snapshot.model_validate(source | {"listings": [original, cheaper]}))

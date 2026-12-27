@@ -1,0 +1,19 @@
+{
+  "rules": {
+    "prompts": 40,
+    "providedCorrect": 105,
+    "providedTotal": 105,
+    "clarificationOutcomeCorrect": 40
+  },
+  "keyword": {
+    "prompts": 40,
+    "providedCorrect": 70,
+    "providedTotal": 105,
+    "clarificationOutcomeCorrect": 40
+  },
+  "objectiveFeasibility": {
+    "cases": 40,
+    "candidateCorrect": 40,
+    "keywordValidatedCorrect": 40
+  }
+}

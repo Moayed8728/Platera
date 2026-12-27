@@ -1,0 +1,5 @@
+metric,correct,total,evidence
+rules-provided-fields,105,105,GENERATED_OBJECTIVE_PILOT
+keyword-provided-fields,70,105,GENERATED_OBJECTIVE_PILOT
+candidate-feasibility,40,40,GENERATED_OBJECTIVE_PILOT
+keyword-exact-validated-feasibility,40,40,GENERATED_OBJECTIVE_PILOT

@@ -2,7 +2,11 @@
   "protocol": "EVAL-1-final-v1",
   "matching": {
     "datasetDirectory": "artifacts/evaluation/matching-v0.3",
-    "splitSha256": null,
+    "splitSha256": {
+      "train": "a411d39296f8814719e2541c0e114e735ff5601e190bb29e7c6b3ca4c9b5a834",
+      "validation": "34460c6a7da9f820c218ab43ce42fcae8d290b2b96d69533f3d61717465f535a",
+      "test": "dcc840587066e1f62c071a5492d129ea437298be63917b3f51f978de27951f8d"
+    },
     "neuralDirectory": "artifacts/evaluation/matching-v0.3-neural",
     "neuralManifestSha256": "16032c0a9b12181a912aa9a188ed76d2abb04198ba43a85f4318315d4d56f8bf",
     "resultFile": "docs/evaluation/matching/final-result.json",

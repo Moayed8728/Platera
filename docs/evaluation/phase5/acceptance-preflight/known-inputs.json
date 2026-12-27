@@ -1,0 +1,19 @@
+{
+  "known": {
+    "train": {
+      "photos": 3559,
+      "hashesMatch": true,
+      "refusedByTheModel": {}
+    },
+    "validation": {
+      "photos": 1190,
+      "hashesMatch": true,
+      "refusedByTheModel": {}
+    },
+    "test": {
+      "photos": 1189,
+      "hashesMatch": true,
+      "refusedByTheModel": {}
+    }
+  }
+}

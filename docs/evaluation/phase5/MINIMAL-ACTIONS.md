@@ -1,0 +1,13 @@
+# Minimal personal actions for Phase 5 acceptance
+
+Completed technical preparation is in [the amendment](ACCEPTANCE-AMENDMENT.md). Models remain withheld. Completed experiments are preserved. This card is an instruction/template, not an approval.
+
+1. **Moayed and Elnamla, one personal record each:** after checking the actual academic scope and the objective pilot, accept/reject amendment SHA-256 `55c5df5d740e79191da0607c5d5096efdbb636964949dd0871943250d361bfe8`. State explicitly whether generated objective labels replace the manual sheets for extraction/feasibility, with no subjective preference/satisfaction claim. If not accepted, retain the existing two-reviewer workflow; do not fabricate human answers. No new 156-label workload needs to be started before this explicit scope decision.
+2. **The same two records can cover the models:** each owner personally accepts matching digest `20911054317797490073d047d1a60c829dbab2f35ec675d68f25cb0876f5c093` and image digest `2be93d3c8a7ec074db26bca177f2d90fe5ae7753ccf65bf6fdd369c5528b0fba`. Moayed names the final candidate and authorizes each run; Elnamla supplies his genuine split/calibration confirmations. Actual dates and links go in the existing protocol fields. Do not sign obsolete template hashes. Hashes only apply while the frozen files match.
+3. **Elnamla:** bring both private photo custody folders together, complete the remaining cross-set near-duplicate check and run/witness the one-time protected scorers after gates OPEN. Reuse the existing known/unknown format/hash checks. Review actual results independently, retain failures and report aggregates without labels. **Moayed:** record model acceptance/rejection based on those results, and complete normal human PR/review/merge and final Foundation acceptance. Passing the scorer gate is not model activation.
+
+Private release/refit artifacts are already staged at the documented ignored artifact paths on the lead's machine; no labels are committed. All three matching split hashes and 5,938 known-photo checks passed. No private labels or personal signatures need to be copied into this file or an AI chat.
+
+Suggested structure for each person's own record: actual name/date; exact amendment decision and scope; exact study hashes accepted/rejected; own custody/authorization facts; evidence links and findings. Do not fill facts for another person. The method decision and protected-run decisions are distinct even if one comment records both.
+
+Until these genuine actions are complete: **PHASE 5 BLOCKED**, not complete. Objective scores are pilot evidence, neural protected scores are unmeasured, all three models stay off, and Phase 6 has not started.

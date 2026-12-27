@@ -453,11 +453,13 @@ def everything():
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--seed", type=int, default=rai.SEED, help="a new seed gives cases nobody has seen")
     args = parser.parse_args(argv)
     if args.out and args.out.exists():
         parser.error("Refusing to overwrite evidence")
+    rai.SEED = args.seed
     runs = list(everything())
-    report = {"purpose": "Harness smoke test on development data. Not a scientific result.",
+    report = {"purpose": "Harness smoke test on development data. Not a scientific result.", "seed": args.seed,
               "environment": next(run["environment"] for run in runs if "environment" in run),
               "scores": [harness.score(run) for run in runs]}
     for row in report["scores"]:

@@ -1,6 +1,6 @@
 # Human review of the ingredient labels
 
-Task [EVAL-002 #40](https://github.com/Moayed8728/Platera/issues/40). **No name has been labelled by a person yet.** The labels in [v0.2](v0.2/DATASHEET.md) are AI-assisted drafts. This page turns them into labels that people have checked.
+Task [EVAL-002 #40](https://github.com/Moayed8728/Platera/issues/40). **Finished on 26 December 2026, as recorded by Moayed.** Garrah Thabit completed sheet A on Omar Elnamla's laptop, Omar Qaid completed sheet B, and Moayed decided the 40 open items with AI-assisted suggestions. Version 0.3.0 is private and on Moayed's computer. See the [record](../../handovers/COG-005-ADJUDICATED-PREVIEW.md) and its [limits](../LIMITATIONS.md). The labels in [v0.2](v0.2/DATASHEET.md) are still AI-assisted drafts. The plan below is unchanged and names Omar Elnamla as annotator A.
 
 | Step | Who | Result |
 |---|---|---|

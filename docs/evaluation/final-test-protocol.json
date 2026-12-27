@@ -1,25 +1,47 @@
 {
   "protocol": "EVAL-1-final-v1",
   "matching": {
-    "datasetDirectory": null,
+    "datasetDirectory": "artifacts/evaluation/matching-v0.3",
     "splitSha256": null,
-    "neuralDirectory": null,
-    "neuralManifestSha256": null,
-    "resultFile": null,
+    "neuralDirectory": "artifacts/evaluation/matching-v0.3-neural",
+    "neuralManifestSha256": "16032c0a9b12181a912aa9a188ed76d2abb04198ba43a85f4318315d4d56f8bf",
+    "resultFile": "docs/evaluation/matching/final-result.json",
+    "scorerSha256": {
+      "scripts/matching_baselines.py": "4ff07c6ccaeaf6df4f7cf4aa55de5134ede8def12110ff61802c9f0ce2f63c64",
+      "scripts/matching_baselines.py.lock": "8fba1be2d2927590d12447479bae3c427c3e461f5a20878100981225f406a27b",
+      "scripts/evaluation_data.py": "1be3166b86e7c86a52422dab9b023163691690c4259a942475bb2b4d658f5d17",
+      "ai-service/app/matching.py": "7d2aa1e667bbaee5de2de8415c316cc1377cad0f9767afb05ee45a466ade3d7b",
+      "scripts/final_test_gate.py": "2e379665d48cf265dd0d57e7409983d6705aeb7673a262514759655f82ac4d69",
+      "scripts/verify_model_evidence.py": "6c80d431df8456e87d90f3f9e2748ea11a3bd14e09de25defd90635dc8ad7dfe"
+    },
     "methods": ["exact", "keyword", "rapidfuzz", "logistic_regression", "ann", "dnn"],
     "selection": "Thresholds and settings chosen on validation only. Neural models keep the thresholds in their frozen export.",
     "primaryMetric": "Share of names answered correctly, including no match, with a 95% Wilson interval",
-    "secondaryMetrics": "Pair precision, recall and F1; results by kind of name and pair, with counts; latency",
+    "secondaryMetrics": "Pair accuracy, precision, recall, F1, confusion, false-positive and false-negative rates; results by kind of name and pair and for names marked uncertain, with counts; right, wrong and asked for the neural models with their margin rule; latency",
+    "targets": "Proposal minimum: 80% of names answered correctly. Team target: 85%. The measured share is compared with both, and its interval is reported.",
+    "activationRule": "Each neural model is judged alone against the proposal minimum of 80% of names. Below it, the model stays off. At or above it, the model may be considered, and only a separate written decision by the project lead switches it on. No rule that it must beat the simple methods was agreed before the test, so that comparison is reported and does not decide by itself.",
     "conclusionRule": "Call one method better only if its interval does not overlap the other's. Otherwise report no clear difference.",
-    "disclosure": "The v0.2 test was scored once for the four conventional methods on 24 December 2026, and its labels are public in Git."
+    "disclosure": "The v0.2 test was scored once for the four conventional methods on 24 December 2026, and its labels are public in Git. v0.3 keeps the same 43 test names. Moayed Mohamed, who trains the neural models, also decided the disputed v0.3 labels, and three test labels changed. Each name is scored against its own answer and a few other names, not against all 48 ingredients."
   },
   "image": {
-    "modelDirectory": null,
-    "manifestFile": "validation-manifest.json",
-    "manifestSha256": null,
-    "oodManifest": null,
-    "oodManifestSha256": null,
-    "resultFile": null,
+    "modelDirectory": "ai-service/models/cnn-ood-gate-v3",
+    "manifestFile": "ood-gate-v3-review-manifest.json",
+    "manifestSha256": "cec1f10afe36f1efdea2ecf4b6913d2697401bf66d2fa0ba785350dd8e394d19",
+    "oodManifest": "docs/evaluation/images/ood-v3.json",
+    "oodManifestSha256": "7e65f411915013c7c293a53c27b36272a3a5e271237c63c47c94f97496cb49b8",
+    "resultFile": "docs/evaluation/images/final-result.json",
+    "scorerSha256": {
+      "scripts/cnn_final_evaluation.py": "ff9da1b748f984dcf97baddbc868762a82449995c7808fcbdcdba6f819aa1c2b",
+      "scripts/image_baselines.py": "8a025108669c0f6cb86fe2a0210c94d164dc0f44a82ce67eb6cee292a8e2acc4",
+      "scripts/image_data.py": "81fc1229555323ba08e74631f6218ea62cf07afafc4e72d7c8cc8945caaf6204",
+      "ai-service/training/cnn.py": "514b4510094d633e461ec3caab4a2258e5afc96fe34affaefb6b285ff83d4ef6",
+      "ai-service/training/ood_gate.py": "2acf5bd8c15b6be60c7fc552e45ca7aaa0c0484b91beac36b2b5abbf5dd4b4d3",
+      "ai-service/training/ood_gate_review.py": "2ecd25065a94623d2788eefe825d949a8b3bc40614fba21e0e13f2531e303b8a",
+      "ai-service/training/ood_gate_v3_review.py": "2b0e589b336713d2444af977a07433d0c9f6db65e03968e9c00cc10dbdb61c06",
+      "ai-service/training/uv.lock": "c62e301d1328585d3cfed7577a54010cffd36ac214069000f382c0c362a64bb8",
+      "scripts/final_test_gate.py": "2e379665d48cf265dd0d57e7409983d6705aeb7673a262514759655f82ac4d69",
+      "scripts/verify_model_evidence.py": "6c80d431df8456e87d90f3f9e2748ea11a3bd14e09de25defd90635dc8ad7dfe"
+    },
     "knownSplitSha256": {
       "train": "4aa0d0b080018df04c239a3e502168e1a277ac8d7ce9332883f56631113e054a",
       "validation": "9a29b03ae1c29a173099185d10b1cce2a898baeddcffb8497bf07997c83cd404",
@@ -29,7 +51,8 @@
     "primaryMetrics": "Macro F1 on the known test without rejection; share of unknown scenes accepted, with a 95% Wilson interval",
     "secondaryMetrics": "Known photos accepted, overall and per class; accuracy when accepted; unknown scenes accepted per category; confusion; latency",
     "rejectionCriterion": "The approved cap: at most 5% of unknown scenes accepted. Report the interval with it.",
-    "disclosure": "Capture sessions are unverified, and the known photos come from one source."
+    "activationRule": "More than 10 of the 200 unknown scenes accepted: the model stays off. At most 10: it may be considered, and only a separate written decision by the project lead switches it on. No minimum share of known photos was agreed before the test, so that share is reported and does not decide by itself.",
+    "disclosure": "Capture sessions are unverified, and the known photos come from one source. The confidence floor was chosen on the onion and chilli pool, so its 4.95% there is not a test result."
   },
   "signatures": {
     "matching": {

@@ -1,0 +1,70 @@
+{
+  "protocol": "eval-002-cnn-generated-rejection-probe-v1",
+  "status": "DEVELOPMENT_PROBE_NOT_OOD_EVALUATION",
+  "seed": 512270391,
+  "modelVersion": "cog-006-ood-gate-v3",
+  "gateThreshold": 1.125832009617843,
+  "confidenceFloor": 0.9993990063667297,
+  "checkpointSha256": "c2d015984337da42145242ddb37272932061d943c4cf43cdeed17765d1c3d219",
+  "protectedTestScored": false,
+  "protectedOodScored": false,
+  "usedForTuning": false,
+  "images": 600,
+  "accepted": 3,
+  "kinds": {
+    "flat colour": {
+      "images": 100,
+      "accepted": 0,
+      "acceptedAs": {},
+      "medianConfidence": 0.9997374415397644,
+      "pixelsSha256": "b3ce9804ef917dd616344da4ab616037278c056addb6ebc842d74520ca6500be"
+    },
+    "flat grey": {
+      "images": 100,
+      "accepted": 0,
+      "acceptedAs": {},
+      "medianConfidence": 0.9947932064533234,
+      "pixelsSha256": "0c78c9c2d43ba4434d7ccecb7ec580c6734d454b0a122cbafeb42c3c8daf86ef"
+    },
+    "two-colour gradient": {
+      "images": 100,
+      "accepted": 2,
+      "acceptedAs": {
+        "potato": 1,
+        "brinjal": 1
+      },
+      "medianConfidence": 0.9999701976776123,
+      "pixelsSha256": "9329ae15183372e91b8343ae16cf7938ecdb2de7b9b6ba2a907dc674a25a796e"
+    },
+    "pixel noise": {
+      "images": 100,
+      "accepted": 0,
+      "acceptedAs": {},
+      "medianConfidence": 1.0,
+      "pixelsSha256": "55c7896d21e3c34d073796a74fa98f24520671a9ffd65552756422edc72bd893"
+    },
+    "blurred noise": {
+      "images": 100,
+      "accepted": 0,
+      "acceptedAs": {},
+      "medianConfidence": 0.9971052408218384,
+      "pixelsSha256": "25f2da24085adf738858bacc75c827ef9a12b518b8e7b8ca71d93de68fca75f7"
+    },
+    "random rectangles": {
+      "images": 100,
+      "accepted": 1,
+      "acceptedAs": {
+        "brinjal": 1
+      },
+      "medianConfidence": 0.9999998807907104,
+      "pixelsSha256": "4bda3050e4470699fa8cebe1383c4ea9a7bce46945ad376b6670df00aad7cbda"
+    }
+  },
+  "defaultManifestStillAbstains": true,
+  "environment": {
+    "python": "3.12.15",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.11.0+cu128",
+    "numpy": "2.5.5"
+  }
+}

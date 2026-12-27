@@ -4,7 +4,7 @@ Omar Elnamla (GitHub `OmarElnamla`) owns Administration, authentication, securit
 
 **Working for Omar Elnamla:** check `git log origin/main` first, continue at "Next", and update this page in the same branch when a step is finished. **Working for someone else:** use it as background only.
 
-Last updated: 27 December 2026.
+Last updated: 28 December 2026.
 
 | Phase | State | Work | Evidence |
 |---|---|---|---|
@@ -12,30 +12,19 @@ Last updated: 27 December 2026.
 | 2 Marketplace foundation | Done | ADM-002: merchant approval, listing moderation, audit log, overview, admin app (PRs #12, #14) | Same page |
 | 3 Administration | Merged; human security review not recorded | ADM-003: sign-in limit, accounts, disable and token revocation, password, profile name, order counts (#39; PRs #52–#57, #61, #68–#70, #72, #80) | [ADR 0004](../../docs/decisions/0004-administration-security-and-privacy.md), [handover](../../docs/handovers/ADM-003.md) |
 | 3 Evaluation | Merged; protected tests not run | EVAL-002: matching data and baselines, human labels, image review, 200 unknown photos, final test protocol (#40; PRs #56, #62, #73, #85, #86, #92, #96, #97) | [Handover](../../docs/handovers/EVAL-002.md), [limitations](../../docs/evaluation/LIMITATIONS.md) |
-| 4 Responsible AI | **Tested; human acceptance open** | Merged in PRs #101, #107 and #109. The final tests are on `feature/admin-phase4-acceptance` | [Acceptance record](../../docs/handovers/PHASE4-ACCEPTANCE.md), [ADR 0005](../../docs/decisions/0005-phase4-cognitive-access-and-privacy.md) |
-| 5 Evaluation | Not started; 8–12 January 2027 | EVAL-001 (#42): run each protected test once | [Protocol](../../docs/evaluation/FINAL_TEST_PROTOCOL.md), [harness](../../docs/evaluation/HARNESS.md) |
+| 4 Responsible AI | **Merged** (PRs #101, #107, #109, #111); [closure record](../../docs/handovers/PHASE4-CLOSURE.md) still says "blocked" | Security tests, privacy, consent, retention | [Acceptance record](../../docs/handovers/PHASE4-ACCEPTANCE.md), [ADR 0005](../../docs/decisions/0005-phase4-cognitive-access-and-privacy.md) |
+| 5 Evaluation | **Preparation done; protected tests not run**, on `feature/admin-phase5-independent-evaluation` | EVAL-001 (#42): inputs, pass rules and scoring code frozen, checks on development data, security tests, Moayed's experiments rechecked, decisions, freezing and scoring added to Moayed's judgment packet | [Phase 5 report](../../docs/handovers/PHASE5-INDEPENDENT-EVALUATION.md), [protocol](../../docs/evaluation/FINAL_TEST_PROTOCOL.md) |
 | 6 Quality, 7 Release | Not started; 13–21 January 2027 | Security and acceptance checks; own part of the report and demo | [Roadmap](../../docs/ROADMAP.md) |
-
-## Phase 4 steps
-
-| Step | State | Waiting for |
-|---|---|---|
-| Role rules, consent rules, isolation, evaluation on development data, log privacy | Done | — |
-| Earlier findings tested again after PR #110 | Done: 8 resolved, 1 partly (retention: pantry food stays), 2 still open, 1 needs more evidence | See the acceptance record |
-| Tests of pantry, plan, feedback and preference routes over HTTP | Done: `CognitiveAcceptanceIntegrationTest` | — |
-| Security, recipe route and camera text reviews | Written, with AI assistance | **Omar Elnamla:** read and confirm them |
-| The app can add pantry food, also as the camera's alternative | Blocked | **Omar Qaid:** problem 1 |
-| Photo copies and details on Android | Blocked | **Omar Qaid:** problem 7 |
-| Request limits | Blocked | **Moayed:** fix or accept problems 2 and 3 |
-| Storage dates and allergen declarations | Blocked | **Garrah and Moayed:** problems 4 and 5 |
-| Photo upload tests | Blocked | **Moayed:** image checks in Java; recognition is withheld |
-| Independent review of this work | Blocked | **A person** other than Omar Elnamla |
 
 ## Next
 
-1. Omar Elnamla confirms the reviews listed in the [acceptance record](../../docs/handovers/PHASE4-ACCEPTANCE.md).
-2. Before 8 January 2027: Omar Elnamla and Moayed accept the final test protocol. Until then `scripts/final_test_gate.py` stays closed.
-3. When a listed problem is fixed: repeat only its test, and update the acceptance record.
+1. Omar Elnamla: write the 40 requests in `C:/Platera-review/phase5-acceptance-ec8ee6b` without AI, then send Qaid and Garrah their folders ([steps](../../docs/evaluation/HUMAN_JUDGMENTS.md)). Moayed answers the three questions there first. Never put a finished sheet in Git or show it to Moayed.
+2. Image test first: Moayed confirms CNN version 3 and checks the photos, Omar Elnamla confirms the two image items, both accept the image checksum.
+3. Moayed: supply the v0.3 dataset and models and the split hashes (steps 3 and 4 of the [Phase 5 report](../../docs/handovers/PHASE5-INDEPENDENT-EVALUATION.md)). Omar Elnamla enters them, then both accept the matching checksum.
+4. After Moayed authorises it: run each protected test **once**, then fill in the model decisions in the report.
+5. Changing a scoring script changes the checksum. Put the new hash in `final-test-protocol.json` or `human-judgments-protocol.json` and ask both people again.
+
+Still open from Phase 4: Omar Elnamla confirms the reviews in the [acceptance record](../../docs/handovers/PHASE4-ACCEPTANCE.md), and a person other than Omar Elnamla reviews this work.
 
 ## Do not
 

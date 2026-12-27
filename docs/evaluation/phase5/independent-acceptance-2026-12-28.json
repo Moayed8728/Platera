@@ -1,0 +1,136 @@
+{
+ "record": "phase5-independent-acceptance-status",
+ "date": "2026-12-28",
+ "evaluatedMain": "d6021bd66dc9f2f9c262a1211d5248769a4a065c",
+ "testScored": false,
+ "oodScored": false,
+ "note": "No protected test was scored and no human judgment exists. A null result means not measured.",
+ "protocols": {
+  "docs/evaluation/final-test-protocol.json": "8cbf29fa750fb88050f7356ef30a2c3369ce30d6611590a4e37d749e091453a1",
+  "docs/evaluation/human-judgments-protocol.json": "c0cbfc7bb6d595377c0356ef82fadd8d8ba6a7bf5d55420fe38b82f5eb5b08b4"
+ },
+ "checksumsToAccept": {
+  "matching": "4da47ff3fa8e61bad28ece5bd3b60cdde5cead84fb1e15718a6dd64dcce329b8",
+  "image": "2be93d3c8a7ec074db26bca177f2d90fe5ae7753ccf65bf6fdd369c5528b0fba",
+  "packet": "aceda4ea27bc23ea31da3df516289a9d193483551d3ddaf7b4309bb7fa010fca",
+  "meals": "96dfdcf490448b958f1c2fd5a32fbd6a5b3140be84f378f55c0dca09918c5838"
+ },
+ "matchingChecksumWillChange": "Yes: the three split hashes are still missing. The checksums of the human sets change when the answers are frozen.",
+ "openConditions": {
+  "matching": [
+   "splitSha256 is not frozen yet",
+   "the dataset is missing here or is not a human-reviewed release",
+   "the neural models are missing here or differ from the frozen hash",
+   "Omar Elnamla has not accepted the protocol",
+   "Moayed Mohamed has not accepted the protocol",
+   "the project lead has not authorised the Phase 5 run"
+  ],
+  "image": [
+   "Omar Elnamla has not personally confirmed: the six-class split at revision 481b45a",
+   "Omar Elnamla has not personally confirmed: the onion and chilli pool used for calibration",
+   "Omar Elnamla has not accepted the protocol",
+   "Moayed Mohamed has not accepted the protocol",
+   "the project lead has not authorised the Phase 5 run"
+  ],
+  "packet": [
+   "the people's answers are not frozen yet",
+   "Omar Elnamla has not accepted the protocol",
+   "Moayed Mohamed has not accepted the protocol",
+   "the project lead has not authorised the Phase 5 run"
+  ],
+  "meals": [
+   "the people's answers are not frozen yet",
+   "Omar Elnamla has not accepted the protocol",
+   "Moayed Mohamed has not accepted the protocol",
+   "the project lead has not authorised the Phase 5 run"
+  ]
+ },
+ "recordedPrivateMatchingRelease": {
+  "version": "0.3.0",
+  "manifestSha256": "7c4349e5cd09cb3fa6b6b74f43fd460c7a96c8d1a3623c8ced5e930016879939",
+  "source": "docs/handovers/COG-005-ADJUDICATED-PREVIEW.md",
+  "seenHere": false
+ },
+ "frozenModels": {
+  "ann-dnn-refit-manifest": {
+   "sha256": "16032c0a9b12181a912aa9a188ed76d2abb04198ba43a85f4318315d4d56f8bf",
+   "seenHere": false
+  },
+  "cnn-ood-gate-v3-manifest": {
+   "sha256": "cec1f10afe36f1efdea2ecf4b6913d2697401bf66d2fa0ba785350dd8e394d19",
+   "seenHere": true
+  }
+ },
+ "checkOfDevelopmentEvidence": {
+  "commit": "ec8ee6b1cb4ebd3e786ec4b94bfa9e381ca794c6",
+  "scoreRecordsRecomputedEqual": [
+   19,
+   19
+  ],
+  "artifactHashesEqual": [
+   21,
+   21
+  ],
+  "matchingInputsFromTrainingNames": [
+   378,
+   378
+  ],
+  "trainingNameLatencyMs": {
+   "matching-ann": {
+    "cases": 126,
+    "p50": 10.865,
+    "p95": 14.694
+   },
+   "matching-dnn": {
+    "cases": 126,
+    "p50": 22.055,
+    "p95": 32.301
+   }
+  },
+  "trainingNameLatencyNote": "Reported by Moayed on training names. Development figures, not the protected latency."
+ },
+ "models": {
+  "ann": {
+   "protectedResult": {
+    "accuracy": null,
+    "precision": null,
+    "recall": null,
+    "f1": null,
+    "confusion": null,
+    "latency": null
+   },
+   "criterion": "At least 80% of names",
+   "criterionMet": null,
+   "recommendation": "KEEP_OFF",
+   "reason": "Not measured"
+  },
+  "dnn": {
+   "protectedResult": {
+    "accuracy": null,
+    "precision": null,
+    "recall": null,
+    "f1": null,
+    "confusion": null,
+    "latency": null
+   },
+   "criterion": "At least 80% of names",
+   "criterionMet": null,
+   "recommendation": "KEEP_OFF",
+   "reason": "Not measured"
+  },
+  "cnn-ood-gate-v3": {
+   "protectedResult": {
+    "accuracy": null,
+    "precision": null,
+    "recall": null,
+    "f1": null,
+    "confusion": null,
+    "latency": null
+   },
+   "criterion": "At most 10 of 200 unknown scenes accepted",
+   "criterionMet": null,
+   "recommendation": "KEEP_OFF",
+   "reason": "Not measured"
+  }
+ }
+}

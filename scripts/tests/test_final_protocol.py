@@ -36,6 +36,12 @@ def test_committed_protocol_is_closed_and_not_signed():
         assert any("authorised" in problem for problem in problems)
 
 
+def test_the_protocol_names_the_scoring_code_in_this_checkout():
+    """If this fails, the scoring code changed: put the new hash in the protocol. Earlier acceptances then no longer count."""
+    for study in ("matching", "image"):
+        assert COMMITTED[study]["scorerSha256"] and gate.scorer_conditions(COMMITTED[study]) == []
+
+
 @pytest.fixture()
 def matching(tmp_path):
     protocol = copy.deepcopy(COMMITTED)
@@ -59,10 +65,17 @@ def test_matching_opens_once_and_any_change_closes_it(matching):
     assert sum("different version" in problem for problem in gate.matching_conditions(changed, root)) == 2
 
     write(root / "data/dataset.json", {"status": "DRAFT_PENDING_HUMAN_REVIEW"})
-    assert "the dataset is not a human-reviewed release" in gate.matching_conditions(protocol, root)
+    assert "the dataset is missing here or is not a human-reviewed release" in gate.matching_conditions(protocol, root)
     write(root / "data/dataset.json", {"status": "HUMAN_REVIEWED_PENDING_PROTOCOL_FREEZE"})
     write(root / "data/final.json", {})
     assert gate.matching_conditions(protocol, root) == ["the test was already scored once"]
+
+
+def test_a_changed_scorer_closes_the_gate_even_when_it_is_signed_again(matching):
+    protocol, root = matching
+    protocol["matching"]["scorerSha256"] = {"scripts/matching_baselines.py": "0" * 64, "scripts/missing.py": "0" * 64}
+    problems = gate.matching_conditions(sign(protocol, "matching"), root)
+    assert len(problems) == 2 and all("differs from the scoring code" in problem for problem in problems)
 
 
 def test_matching_refuses_models_trained_on_other_splits(matching):
@@ -172,7 +185,7 @@ def test_image_scorer_counts_rejection_by_scene_and_needs_an_open_gate(unknown_s
     write(root / "split/memberships.json", membership)
     protocol = copy.deepcopy(COMMITTED)
     protocol["image"].update(
-        modelDirectory="model", manifestSha256=write(root / "model/validation-manifest.json", {}), oodManifest="ood.json",
+        modelDirectory="model", manifestFile="manifest.json", manifestSha256=write(root / "model/manifest.json", {}), oodManifest="ood.json",
         oodManifestSha256=gate.sha(root / "ood.json"), resultFile="final.json", baselineAlphas=[1.0, 0.01],
         knownSplitSha256={split: hashlib.sha256(json.dumps(rows, sort_keys=True).encode()).hexdigest()
                           for split, rows in membership.items()})
@@ -201,10 +214,66 @@ def test_image_scorer_counts_rejection_by_scene_and_needs_an_open_gate(unknown_s
     assert (report["unknown"]["scenesAccepted"]["count"], report["unknown"]["scenesAccepted"]["of"]) == (1, 16)
     assert set(report["baselinesWithoutRejection"]) == {"majority", "colour_histogram", "gradient_histogram"}
 
+    checked = final.check_inputs(protocol, *arguments[:4])
+    assert checked["unknown"] == {"photos": 17, "scenes": 16, "hashesMatch": True, "refusedByTheModel": {}}
+    assert checked["known"]["test"]["photos"] == 4 and set(checked["unknownPhotosThatLookLikeAKnownOne"]) == set(membership)
+    assert set(final.check_inputs(protocol, None, None, root / "ood", root)) == {"unknown"}
+
     membership["test"][0]["label"] = "potato"
     write(root / "split/memberships.json", membership)
     with pytest.raises(ValueError, match="approved membership"):
         final.evaluate(protocol, *arguments)
+
+
+def test_rehearsal_of_the_complete_image_run_on_generated_photos(tmp_path, monkeypatch, capsys):
+    """The real command and the real candidate. Only the photos are invented, so the numbers mean nothing."""
+    pytest.importorskip("torch")
+    pytest.importorskip("sklearn")
+    import cnn_final_evaluation as final
+    membership = {}
+    for split, count in (("train", 4), ("validation", 2), ("test", 2)):
+        membership[split] = []
+        for index in range(count):
+            path = tmp_path / "known/new.jpg"
+            photo(path, ((230, 120, 20), (150, 130, 90))[index % 2], f"{split}{index}")
+            digest = gate.sha(path)
+            path.replace(path.with_name(f"{digest}.jpg"))
+            membership[split].append({"sha256": digest, "label": ("carrot", "potato")[index % 2]})
+    write(tmp_path / "split/memberships.json", membership)
+    photo(tmp_path / "ood/one.jpg", (20, 90, 200), "unknown")
+    members = [{"category": "other-objects", "scene": "s1", "file": "one.jpg", "sha256": gate.sha(tmp_path / "ood/one.jpg")}]
+    write(tmp_path / "ood.json", {"members": members})
+    protocol = copy.deepcopy(COMMITTED)
+    protocol["image"].update(oodManifest=str(tmp_path / "ood.json"), resultFile=str(tmp_path / "new/result.json"),
+                             baselineAlphas=[1.0], knownSplitSha256={split: hashlib.sha256(json.dumps(
+                                 rows, sort_keys=True).encode()).hexdigest() for split, rows in membership.items()})
+    arguments = ["--known-manifest", str(tmp_path / "split"), "--known-images", str(tmp_path / "known"), "--ood", str(tmp_path / "ood")]
+    load = gate.load
+    monkeypatch.setattr(gate, "load", lambda path: protocol if path == gate.PROTOCOL else load(path))
+    assert final.main(arguments) == 1 and "closed" in capsys.readouterr().err
+    assert not (tmp_path / "new/result.json").exists()
+    monkeypatch.setattr(gate, "image_conditions", lambda *_: [])
+    assert final.main(arguments) == 0
+    report = load(tmp_path / "new/result.json")
+    assert report["modelVersion"] == "cog-006-ood-gate-v3" and report["knownTest"]["withRejection"]["accepted"]["of"] == 2
+    assert report["unknown"]["scenesAccepted"]["of"] == 1 and report["knownTest"]["unreadable"] == 0
+    with pytest.raises(FileExistsError):
+        final.main(arguments)
+
+
+def test_a_photo_the_model_cannot_read_is_counted_and_not_fatal(tmp_path):
+    pytest.importorskip("PIL.Image")
+    import cnn_final_evaluation as final
+
+    def predict(payload):
+        if payload == b"broken":
+            raise ValueError("Invalid image content")
+        return "carrot"
+    assert final.answers(predict, [b"good", b"broken"]) == (["carrot", final.UNKNOWN], 1)
+    photo(tmp_path / "good.jpg", (200, 60, 40), 1)
+    photo(tmp_path / "other.bmp", (200, 60, 40), 1)
+    (tmp_path / "broken.jpg").write_bytes(b"broken")
+    assert final.input_problems(sorted(tmp_path.iterdir())) == {"unreadable": 1, "not JPEG or PNG": 1}
 
 
 def test_probe_images_are_repeatable_and_unfamiliar_kinds_stay_separate():

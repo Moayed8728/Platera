@@ -30,6 +30,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.support.TransactionTemplate;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * Merchant reservation provider through Marketplace's real checkout, cancel and the merchant fulfillment routes, on
@@ -41,6 +42,7 @@ class MerchantCheckoutIntegrationTest extends PostgresIntegrationTest {
 
     @Autowired ReservationOperations reservations;
     @Autowired PlatformTransactionManager transactions;
+    @Autowired ObjectMapper json;
 
     private String merchant;
     private UUID store;
@@ -63,6 +65,7 @@ class MerchantCheckoutIntegrationTest extends PostgresIntegrationTest {
         UUID listing = listing("16.00", "9.60", 5);
         UUID slot = slot(3);
         var customer = customer();
+        var before = evaluationState(listing, slot);
         var order = checkout(customer, listing, 2, slot, "19.20").andExpect(status().isCreated())
                 .andExpect(jsonPath("$.status").value("PLACED")).andReturn().getResponse().getContentAsString();
         UUID orderId = UUID.fromString(JsonPath.read(order, "$.id"));
@@ -70,15 +73,21 @@ class MerchantCheckoutIntegrationTest extends PostgresIntegrationTest {
         assertSlot(slot, 1);
         assertThat(jdbc.queryForObject("SELECT status FROM stock_reservation WHERE order_id = ?", String.class, orderId))
                 .isEqualTo("RESERVED");
+        var placed = evaluationState(listing, slot);
 
+        long started = System.nanoTime();
         mvc.perform(post("/api/v1/orders/{id}/cancel", orderId).header("Authorization", bearer(customer)))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.status").value("CANCELLED"));
+        long elapsed = System.nanoTime() - started;
         assertStock(listing, 5, 0);
         assertSlot(slot, 0);
+        var cancelled = evaluationState(listing, slot);
         mvc.perform(post("/api/v1/orders/{id}/cancel", orderId).header("Authorization", bearer(customer)))
                 .andExpect(status().isConflict());
         assertStock(listing, 5, 0);
         assertSlot(slot, 0);
+        evaluationResult("MER5-T01", Map.of("before", before, "placed", placed, "cancelled", cancelled,
+                "afterRetry", evaluationState(listing, slot), "cancelNanos", elapsed));
     }
 
     @Test
@@ -88,10 +97,12 @@ class MerchantCheckoutIntegrationTest extends PostgresIntegrationTest {
         var customer = customer();
         assertStock(listing, 4, 0);
         assertSlot(slot, 0);
+        var before = evaluationState(listing, slot);
         UUID orderId = UUID.fromString(JsonPath.read(checkout(customer, listing, 3, slot, "15.00")
                 .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString(), "$.id"));
         assertStock(listing, 4, 3);
         assertSlot(slot, 1);
+        var placed = evaluationState(listing, slot);
 
         mvc.perform(get("/api/v1/merchant/stores/{s}/orders", store).header("Authorization", bearer(merchant)))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.total").value(1))
@@ -105,9 +116,12 @@ class MerchantCheckoutIntegrationTest extends PostgresIntegrationTest {
         fulfill(orderId, "READY_FOR_PICKUP").andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("READY_FOR_PICKUP"));
         assertStock(listing, 4, 3);
+        long started = System.nanoTime();
         fulfill(orderId, "COLLECTED").andExpect(status().isOk()).andExpect(jsonPath("$.status").value("COLLECTED"));
+        long elapsed = System.nanoTime() - started;
         assertStock(listing, 1, 0);
         assertSlot(slot, 1);
+        var collected = evaluationState(listing, slot);
         // A retried collection returns the order unchanged and consumes nothing more.
         fulfill(orderId, "COLLECTED").andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("COLLECTED"));
@@ -125,6 +139,8 @@ class MerchantCheckoutIntegrationTest extends PostgresIntegrationTest {
                 """, orderId, listing, store, slot))
                 .containsExactly(Map.of("order_status", "COLLECTED", "stock_status", "COLLECTED",
                         "pickup_status", "COLLECTED"));
+        evaluationResult("MER5-T02", Map.of("before", before, "placed", placed, "collected", collected,
+                "afterRetry", evaluationState(listing, slot), "collectNanos", elapsed));
         mvc.perform(post("/api/v1/orders/{id}/cancel", orderId).header("Authorization", bearer(customer)))
                 .andExpect(status().isConflict());
         assertStock(listing, 1, 0);
@@ -197,7 +213,10 @@ class MerchantCheckoutIntegrationTest extends PostgresIntegrationTest {
             var customer = customer();
             intents.add(new String[] {customer, intent(customer, listing, 1)});
         }
+        var before = evaluationState(listing, slot);
+        long started = System.nanoTime();
         var statuses = race(intents, request -> checkoutIntent(request[0], request[1], slot, "4.00"));
+        long elapsed = System.nanoTime() - started;
 
         assertThat(statuses).as("statuses").filteredOn(code -> code == 201).hasSize(3);
         assertThat(statuses).containsOnly(201, 409);
@@ -207,6 +226,8 @@ class MerchantCheckoutIntegrationTest extends PostgresIntegrationTest {
                 store)).isEqualTo(3);
         assertThat(jdbc.queryForObject("SELECT count(*) FROM stock_reservation WHERE listing_id = ?", Integer.class,
                 listing)).isEqualTo(3);
+        evaluationResult("MER5-T03", Map.of("before", before, "afterRace", evaluationState(listing, slot),
+                "statuses", statuses.stream().sorted().toList(), "raceNanos", elapsed));
     }
 
     /** Eight buyers race for a two-place pickup window: two orders, no overbooking, no stranded stock. */
@@ -219,13 +240,18 @@ class MerchantCheckoutIntegrationTest extends PostgresIntegrationTest {
             var customer = customer();
             intents.add(new String[] {customer, intent(customer, listing, 1)});
         }
+        var before = evaluationState(listing, slot);
+        long started = System.nanoTime();
         var statuses = race(intents, request -> checkoutIntent(request[0], request[1], slot, "4.00"));
+        long elapsed = System.nanoTime() - started;
 
         assertThat(statuses.stream().filter(code -> code == 201)).hasSize(2);
         assertThat(statuses).containsOnly(201, 409);
         assertSlot(slot, 2);
         // Losers rolled back completely: only the two winners hold stock.
         assertStock(listing, 100, 2);
+        evaluationResult("MER5-T04", Map.of("before", before, "afterRace", evaluationState(listing, slot),
+                "statuses", statuses.stream().sorted().toList(), "raceNanos", elapsed));
     }
 
     /** The same idempotency key retried concurrently creates one order and one reservation. */
@@ -240,15 +266,20 @@ class MerchantCheckoutIntegrationTest extends PostgresIntegrationTest {
         for (int i = 0; i < 5; i++) {
             requests.add(new String[] {customer, intent});
         }
+        var before = evaluationState(listing, slot);
+        long started = System.nanoTime();
         var statuses = race(requests, request -> mvc.perform(post("/api/v1/checkout")
                         .header("Authorization", bearer(request[0])).header("Idempotency-Key", key)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(checkoutJson(request[1], slot, "8.00")))
                 .andReturn().getResponse().getStatus());
+        long elapsed = System.nanoTime() - started;
 
         assertThat(statuses).containsOnly(200, 201).filteredOn(code -> code == 201).hasSize(1);
         assertStock(listing, 5, 2);
         assertSlot(slot, 1);
+        evaluationResult("MER5-T05", Map.of("before", before, "afterRace", evaluationState(listing, slot),
+                "statuses", statuses.stream().sorted().toList(), "raceNanos", elapsed));
     }
 
     @Test
@@ -532,5 +563,21 @@ class MerchantCheckoutIntegrationTest extends PostgresIntegrationTest {
     private void assertSlot(UUID slot, int reserved) {
         assertThat(jdbc.queryForObject("SELECT reserved FROM pickup_slot WHERE id = ?", Integer.class, slot))
                 .as("pickup reserved").isEqualTo(reserved);
+    }
+
+    private Map<String, Object> evaluationState(UUID listing, UUID slot) {
+        if (!Boolean.getBoolean("platera.measureMerchantEvaluation")) return Map.of();
+        return jdbc.queryForMap("""
+                SELECT i.on_hand, i.reserved AS stock_reserved, s.reserved AS pickup_reserved
+                FROM inventory i CROSS JOIN pickup_slot s
+                WHERE i.listing_id = ? AND s.id = ?
+                """, listing, slot);
+    }
+
+    private void evaluationResult(String scenario, Map<String, Object> values) {
+        if (Boolean.getBoolean("platera.measureMerchantEvaluation")) {
+            System.out.println("MERCHANT_EVALUATION " + json.writeValueAsString(Map.of(
+                    "scenario", scenario, "observed", values)));
+        }
     }
 }

@@ -26,6 +26,9 @@ String klDay(DateTime instant) {
   return '${_days[kl.weekday - 1]} ${kl.day} ${_months[kl.month - 1]} ${kl.year}';
 }
 
+/// `Sun 20 Jan 2030, 17:00`
+String klDayTime(DateTime instant) => '${klDay(instant)}, ${klTime(instant)}';
+
 /// `Sun 20 Jan 2030, 17:00 – 18:00`
 String klRange(DateTime start, DateTime end) =>
     '${klDay(start)}, ${klTime(start)} – '

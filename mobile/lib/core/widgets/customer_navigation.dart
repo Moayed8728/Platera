@@ -1,5 +1,12 @@
 import 'package:flutter/material.dart';
 
+const _destinations = [
+  (Icons.explore_outlined, Icons.explore, 'Discover'),
+  (Icons.restaurant_menu_outlined, Icons.restaurant_menu, 'Meals'),
+  (Icons.receipt_long_outlined, Icons.receipt_long, 'Orders'),
+  (Icons.person_outline, Icons.person, 'Profile'),
+];
+
 /// Customer destinations from the approved PLATERA navigation specification.
 /// Route registration and session redirects remain owned by GoRouter.
 class CustomerNavigationBar extends StatelessWidget {
@@ -18,32 +25,17 @@ class CustomerNavigationBar extends StatelessWidget {
     final media = MediaQuery.of(context);
     final compactLargeText =
         media.size.width < 420 && media.textScaler.scale(1) > 1.3;
-    final destinations = const [
-      NavigationDestination(
-        icon: Icon(Icons.explore_outlined),
-        selectedIcon: Icon(Icons.explore),
-        label: 'Discover',
-      ),
-      NavigationDestination(
-        icon: Icon(Icons.restaurant_menu_outlined),
-        selectedIcon: Icon(Icons.restaurant_menu),
-        label: 'Meals',
-      ),
-      NavigationDestination(
-        icon: Icon(Icons.receipt_long_outlined),
-        selectedIcon: Icon(Icons.receipt_long),
-        label: 'Orders',
-      ),
-      NavigationDestination(
-        icon: Icon(Icons.person_outline),
-        selectedIcon: Icon(Icons.person),
-        label: 'Profile',
-      ),
-    ];
     return NavigationBar(
       selectedIndex: selectedIndex,
       onDestinationSelected: onDestinationSelected,
-      destinations: destinations,
+      destinations: [
+        for (final (icon, selected, label) in _destinations)
+          NavigationDestination(
+            icon: Icon(icon),
+            selectedIcon: Icon(selected),
+            label: label,
+          ),
+      ],
       labelBehavior: compactLargeText
           ? NavigationDestinationLabelBehavior.onlyShowSelected
           : NavigationDestinationLabelBehavior.alwaysShow,
@@ -99,6 +91,8 @@ class CustomerNavigationShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // A tablet on its side has width to spare and little height.
+    final wide = MediaQuery.sizeOf(context).width >= 840;
     return Scaffold(
       appBar: AppBar(
         title: Text(title),
@@ -108,11 +102,37 @@ class CustomerNavigationShell extends StatelessWidget {
           ...actions,
         ],
       ),
-      body: child,
-      bottomNavigationBar: CustomerNavigationBar(
-        selectedIndex: selectedIndex,
-        onDestinationSelected: onDestinationSelected,
+      body: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (wide)
+            SafeArea(
+              right: false,
+              child: NavigationRail(
+                scrollable: true,
+                labelType: NavigationRailLabelType.all,
+                selectedIndex: selectedIndex,
+                onDestinationSelected: onDestinationSelected,
+                destinations: [
+                  for (final (icon, selected, label) in _destinations)
+                    NavigationRailDestination(
+                      icon: Icon(icon),
+                      selectedIcon: Icon(selected),
+                      label: Text(label),
+                    ),
+                ],
+              ),
+            ),
+          // Keyed so that turning the device keeps the page and its state.
+          Expanded(key: const ValueKey('page'), child: child),
+        ],
       ),
+      bottomNavigationBar: wide
+          ? null
+          : CustomerNavigationBar(
+              selectedIndex: selectedIndex,
+              onDestinationSelected: onDestinationSelected,
+            ),
     );
   }
 }

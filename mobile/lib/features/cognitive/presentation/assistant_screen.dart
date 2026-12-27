@@ -602,6 +602,12 @@ class _Answer extends ConsumerWidget {
                 'Open my pantry',
                 () => context.push('/customer/meals/pantry'),
               )
+            : codes.contains('AUTHORITATIVE_EVIDENCE_REQUIRED')
+            ? (
+                'No meal can be checked yet',
+                'Browse offers',
+                () => context.go('/customer'),
+              )
             : ('PLATERA needs a clearer request', null, null);
         return NoticeCard(
           icon: Icons.help_outline,

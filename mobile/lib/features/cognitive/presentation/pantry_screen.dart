@@ -83,7 +83,7 @@ class _PantryScreenState extends ConsumerState<PantryScreen> {
             ? '1 item at home'
             : '${all.length} items at home',
         subtitle: all.isEmpty
-            ? 'Saved to your account, not this phone'
+            ? 'Saved to your account, not this device'
             : '$ready ready for meals · $soon to use within 3 days',
       ),
       const SizedBox(height: AppSpacing.regular),

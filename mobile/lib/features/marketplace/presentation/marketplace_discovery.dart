@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -122,6 +123,13 @@ class _MarketplaceDiscoveryState extends ConsumerState<MarketplaceDiscovery> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final initialStores = ref.watch(storePageProvider(0));
+    final key = (
+      catalog: (search: _query, category: _category, page: _offerPage),
+      maxPrice: _maxPrice,
+      sort: _sort,
+    );
+    // Requested together with the stores, not after them.
+    final offers = ref.watch(_offers(key));
     if (initialStores.isLoading && !initialStores.hasValue) {
       return const Center(child: LoadingState());
     }
@@ -133,12 +141,6 @@ class _MarketplaceDiscoveryState extends ConsumerState<MarketplaceDiscovery> {
     }
     final storeKey = (search: _query, category: _category, page: _storePage);
     final stores = ref.watch(_stores(storeKey));
-    final key = (
-      catalog: (search: _query, category: _category, page: _offerPage),
-      maxPrice: _maxPrice,
-      sort: _sort,
-    );
-    final offers = ref.watch(_offers(key));
     final filterCount = (_maxPrice.isEmpty ? 0 : 1) + (_sort == null ? 0 : 1);
     final showingAll = _query.isEmpty && _category == null && filterCount == 0;
     final hasCategories =
@@ -208,22 +210,24 @@ class _MarketplaceDiscoveryState extends ConsumerState<MarketplaceDiscovery> {
               ),
             ),
             const SizedBox(height: 12),
+          ],
+          // Offers don't depend on the stores having a known category.
+          if (hasCategories ||
+              !showingAll ||
+              (offers.value?.items.isNotEmpty ?? false)) ...[
             Text(switch (_sort) {
               ListingSort.priceAscending => 'Lowest prices',
               ListingSort.savingsDescending => 'Biggest savings',
               _ => showingAll ? 'Offers ending soon' : 'Matching offers',
             }, style: theme.textTheme.titleLarge),
             const SizedBox(height: 8),
-            offers.when(
-              loading: () => const Padding(
-                padding: EdgeInsets.all(20),
-                child: LoadingState(),
-              ),
-              error: (_, _) => ErrorState(
+            RefreshingResults(
+              value: offers,
+              error: () => ErrorState(
                 message: 'Offers could not be loaded.',
                 retry: () => ref.invalidate(_offers(key)),
               ),
-              data: (page) {
+              builder: (page) {
                 final items = page.items;
                 return items.isEmpty
                     ? const Padding(
@@ -263,7 +267,16 @@ class _MarketplaceDiscoveryState extends ConsumerState<MarketplaceDiscovery> {
                                       crossAxisCount: columns,
                                       crossAxisSpacing: 10,
                                       mainAxisSpacing: 10,
-                                      mainAxisExtent: cardWidth / 1.85 + 178,
+                                      mainAxisExtent: offerCardExtent(
+                                        context,
+                                        cardWidth,
+                                        showsPackage: items.any(
+                                          (item) => packageAddsToName(
+                                            item.name,
+                                            item.packageLabel,
+                                          ),
+                                        ),
+                                      ),
                                     ),
                                 itemBuilder: (context, index) {
                                   final item = items[index];
@@ -284,14 +297,15 @@ class _MarketplaceDiscoveryState extends ConsumerState<MarketplaceDiscovery> {
                               );
                             },
                           ),
-                          PageControls(
-                            label: 'Offer page ${_offerPage + 1}',
-                            canGoBack: _offerPage > 0,
-                            canGoForward:
-                                (page.page + 1) * page.size < page.total,
-                            onBack: () => setState(() => _offerPage--),
-                            onForward: () => setState(() => _offerPage++),
-                          ),
+                          if (page.page > 0 || page.total > page.size)
+                            PageControls(
+                              label: 'Offer page ${page.page + 1}',
+                              canGoBack: page.page > 0,
+                              canGoForward:
+                                  (page.page + 1) * page.size < page.total,
+                              onBack: () => setState(() => _offerPage--),
+                              onForward: () => setState(() => _offerPage++),
+                            ),
                         ],
                       );
               },
@@ -300,28 +314,33 @@ class _MarketplaceDiscoveryState extends ConsumerState<MarketplaceDiscovery> {
           const SizedBox(height: 12),
           Text('Pickup stores', style: theme.textTheme.titleLarge),
           const SizedBox(height: 8),
-          stores.when(
-            loading: () => const Center(child: LoadingState()),
-            error: (_, _) => ErrorState(
+          RefreshingResults(
+            value: stores,
+            error: () => ErrorState(
               message: 'Stores could not be loaded.',
               retry: () => ref.invalidate(_stores(storeKey)),
             ),
-            data: (page) {
+            builder: (page) {
               return Column(
                 children: [
                   if (page.items.isEmpty) const Text('No matching stores.'),
-                  for (final store in page.items)
-                    StoreCard(
-                      name: store.name,
-                      locationLabel: store.city,
-                      offerSummary: storeCategory(store.description),
-                      image: marketplacePhoto(storeCategory(store.description)),
-                      imageSemanticLabel: 'Category illustration',
-                      onTap: () => context.push(
-                        '/customer/stores/${store.id}/listings',
-                        extra: store,
-                      ),
-                    ),
+                  LayoutBuilder(
+                    builder: (context, constraints) {
+                      final columns = constraints.maxWidth >= 650 ? 2 : 1;
+                      return Wrap(
+                        spacing: 10,
+                        children: [
+                          for (final store in page.items)
+                            SizedBox(
+                              width:
+                                  (constraints.maxWidth - (columns - 1) * 10) /
+                                  columns,
+                              child: _StoreTile(store),
+                            ),
+                        ],
+                      );
+                    },
+                  ),
                   if (page.total > page.size || page.page > 0)
                     PageControls(
                       label: 'Store page ${page.page + 1}',
@@ -342,6 +361,22 @@ class _MarketplaceDiscoveryState extends ConsumerState<MarketplaceDiscovery> {
   }
 }
 
+class _StoreTile extends StatelessWidget {
+  const _StoreTile(this.store);
+  final MarketplaceStore store;
+
+  @override
+  Widget build(BuildContext context) => StoreCard(
+    name: store.name,
+    locationLabel: store.city,
+    offerSummary: storeCategory(store.description),
+    image: marketplacePhoto(storeCategory(store.description)),
+    imageSemanticLabel: 'Category illustration',
+    onTap: () =>
+        context.push('/customer/stores/${store.id}/listings', extra: store),
+  );
+}
+
 class _MarketBanner extends StatelessWidget {
   const _MarketBanner();
 
@@ -350,7 +385,7 @@ class _MarketBanner extends StatelessWidget {
     borderRadius: BorderRadius.circular(16),
     child: Container(
       constraints: BoxConstraints(
-        minHeight: MediaQuery.sizeOf(context).width / 3.1,
+        minHeight: math.min(MediaQuery.sizeOf(context).width / 3.1, 170),
       ),
       decoration: const BoxDecoration(
         image: DecorationImage(image: marketHeroPhoto, fit: BoxFit.cover),

@@ -466,6 +466,12 @@ class PlanChange {
       );
 
   final (String, Object) json;
+
+  /// The day whose meal the customer asked to change, if that was the change.
+  int? get day => switch (json) {
+    ('recipe', {'day': final int day}) => day,
+    _ => null,
+  };
   Map<String, Object> toJson() => {json.$1: json.$2};
 }
 

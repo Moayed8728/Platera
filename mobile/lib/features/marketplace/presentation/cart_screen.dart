@@ -207,7 +207,9 @@ class _CartLineCard extends ConsumerWidget {
                 Expanded(child: Text(name, style: theme.textTheme.titleMedium)),
               ],
             ),
-            if (listing != null) Text('Package · ${listing.packageLabel}'),
+            if (listing != null &&
+                packageAddsToName(listing.name, listing.packageLabel))
+              Text('Package · ${listing.packageLabel}'),
             if (problem != null)
               Text(problem, style: TextStyle(color: theme.colorScheme.error)),
             if (line.listing case final offer?) ...[

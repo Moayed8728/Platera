@@ -89,8 +89,17 @@ class TestCognitive extends SyntheticCognitiveRepository {
     PlanChange change,
   ) {
     changes.add(change);
-    return super.planAlternatives(plan, snapshotId, change);
+    return super.planAlternatives(
+      plan,
+      snapshotId,
+      otherDayMoves
+          ? PlanChange.recipe(2, SyntheticCognitiveRepository.skillet)
+          : change,
+    );
   }
+
+  /// Like the service today: another meal on one day can move another day.
+  bool otherDayMoves = false;
 
   /// An item at home, with a date and storage the customer confirmed.
   Future<void> own(
@@ -247,9 +256,11 @@ void main() {
       // Deleting the words but leaving the chip selected must not drop it.
       await ask(tester, 'RM20 for 2');
       expect(cognitive.requests.single.text, 'RM20 for 2; allergic to peanuts');
-      expect(find.text('PLATERA needs a clearer request'), findsOneWidget);
+      expect(find.text('No meal can be checked yet'), findsOneWidget);
       expect(find.text('Try a what-if'), findsNothing);
       expect(find.text('Review basket'), findsNothing);
+      await tapOn(tester, find.text('Browse offers'));
+      expect(find.text('Pickup stores'), findsOneWidget);
     });
 
     testWidgets('only confirmed pantry amounts are sent, added up', (
@@ -356,7 +367,7 @@ void main() {
       ),
       (
         'Recommend affordable meals without seafood.',
-        'PLATERA needs a clearer request',
+        'No meal can be checked yet',
         null,
       ),
       (
@@ -568,7 +579,7 @@ void main() {
       container.read(routerProvider).go('/customer/orders');
       await tester.pumpAndSettle();
       await tapOn(tester, find.textContaining('RM 14.50'));
-      expect(find.text('1 × Carrots (500 G)'), findsOneWidget);
+      expect(find.text('1 × Carrots (500 g)'), findsOneWidget);
       await tapOn(tester, find.text('Cancel order'));
       await tester.tap(find.widgetWithText(FilledButton, 'Cancel order'));
       await tester.pumpAndSettle();
@@ -934,6 +945,7 @@ void main() {
       await tapOn(tester, find.text('Check for changes'));
       expect(find.text('Your plan needs a change'), findsOneWidget);
       expect(find.textContaining('sold out'), findsOneWidget);
+      expect(find.textContaining('may not be the cheapest'), findsOneWidget);
       expect(find.text('−RM 2.50'), findsOneWidget);
       expect(find.text('1 × Carrots'), findsOneWidget);
       expect(
@@ -1042,9 +1054,29 @@ void main() {
         },
       });
       expect(find.text('This change works'), findsOneWidget);
+      expect(find.text('Other days change too'), findsNothing);
+      expect(find.textContaining('may not be the cheapest'), findsNothing);
       expect(container.read(planProvider)!.saved!.total, '20.00');
       await tapOn(tester, find.text('Accept new plan'));
       expect(container.read(planProvider)!.saved!.total, '17.50');
+    });
+
+    testWidgets('a meal change that spreads to other days says so', (
+      tester,
+    ) async {
+      final cognitive = TestCognitive()..otherDayMoves = true;
+      await savedPlan(tester, cognitive, FakeCheckout());
+      await tapOn(tester, find.text('What if?'));
+      await tester.tap(find.widgetWithText(ChoiceChip, 'Meal'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(ListTile, 'Chicken fried rice'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Check this change'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('You asked about day 1, but this also changes day 2.'),
+        findsOneWidget,
+      );
     });
 
     testWidgets('a swap needs its condition agreed and is saved on accept', (

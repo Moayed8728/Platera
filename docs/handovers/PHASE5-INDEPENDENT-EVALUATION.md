@@ -2,32 +2,32 @@
 
 For Moayed Mohamed (lead), for the consolidated Phase 5 report. Updated 28 December 2026 on `main` `b7dccee`, which contains your experiments (`ec8ee6b`), Qaid's and Garrah's results, and your acceptance preparation (PR #125). Refs #24, #25, #40, #42.
 
-**Result: the protected tests have not been run, so there is no final score for the ANN, DNN or CNN.** Nobody has signed the test protocol. The matching data, models and known photos you sent are now checked on Omar Elnamla's computer ([record](../evaluation/phase5/input-verification-2026-12-28.json)), so only the approvals are missing. No person has judged new requests or meals yet. All three models stay switched off.
+**Result: the CNN failed its one protected test on 28 December and stays off.** It accepted 19 of 200 unknown scenes; the limit is 10 ([result](#cnn-final-test)). The ANN and DNN are not tested yet, because the label declarations are missing ([problem 4](#problems-found)). All three models stay switched off.
 
-Prepared for Omar Elnamla with AI assistance (Claude Code). **This is not a human approval**, and no signature or judgment was filled in.
+Prepared for Omar Elnamla with AI assistance (Claude Code). **This is not a human approval of the results.** The approvals of the image test are in the [protocol file](../evaluation/final-test-protocol.json), with where each was given.
 
 ## What each person must do
 
 | Who | Action | Unblocks |
 |---|---|---|
-| Moayed | 1. Confirm that `cog-006-ood-gate-v3` is the final CNN version | Image test |
+| Moayed | 1. **Done** on #42: confirm that `cog-006-ood-gate-v3` is the final CNN version | Image test |
 | Moayed, Omar Elnamla | 2. **Done:** all 5,938 known and 200 unknown photos match their hashes and can be read. Two unknown photos were flagged as similar to a training photo, none to a validation or test photo. Omar Elnamla looked at both pairs: they are different photos | Image test |
 | Moayed | 3. **Done:** the private copy arrived on 28 December, 5,962 files undamaged | Matching test |
 | Moayed | 4. **Done in PR #125:** all three split hashes match the refit's report and are in the protocol ([record](../evaluation/phase5/acceptance-preflight/matching-metadata.json)) | Matching test |
 | Omar Elnamla | 5. **Done:** the release hash `7c4349e5…`, the models hash `16032c0a…` and the three split hashes, recalculated from the data, all match | Matching test |
-| Omar Elnamla | 6. Confirm in person the six-class split and the onion and chilli pool | Image test |
-| Both | 7. Read the [protocol](../evaluation/FINAL_TEST_PROTOCOL.md), then accept each checksum with a date and a link | Both tests |
-| Moayed | 8. Authorise each run. Omar Elnamla then runs it once | Both tests |
+| Omar Elnamla | 6. **Done** on 28 December: confirm in person the six-class split and the onion and chilli pool | Image test |
+| Both | 7. **Image: done by both. Matching: done by Moayed, still open for Omar Elnamla.** Read the [protocol](../evaluation/FINAL_TEST_PROTOCOL.md), then accept each checksum with a date and a link | Both tests |
+| Moayed | 8. **Image: authorised and run once. Matching: authorised on condition that the declarations are settled.** Authorise each run. Omar Elnamla then runs it once | Both tests |
 | Moayed | 9. Answer the three questions in [HUMAN_JUDGMENTS.md](../evaluation/HUMAN_JUDGMENTS.md) | Language and suitability scores |
 | Omar Elnamla | 10. **Skipped, agreed with you on 28 December:** the 40 new requests | Language and suitability scores |
 | Qaid, Garrah | 11. Judge the 38 cases alone, unless these are skipped too. The 40 requests are skipped. A third person, not you, then decides the differences | Language and suitability scores |
 | A person other than Omar Elnamla | 12. Review this branch | Acceptance |
 
-**The image test can go first:** it needs only steps 1, 6, 7 and 8. The matching test needs steps 7 and 8 and the label declarations ([problem 4](#problems-found)).
+**The image test is finished and must not be repeated.** The matching test needs Omar Elnamla's acceptance in step 7 and the label declarations ([problem 4](#problems-found)).
 
 | Checksum to accept today | Value |
 |---|---|
-| Image | `2be93d3c8a7ec074db26bca177f2d90fe5ae7753ccf65bf6fdd369c5528b0fba` |
+| Image | `2be93d3c8a7ec074db26bca177f2d90fe5ae7753ccf65bf6fdd369c5528b0fba`: accepted by both, used |
 | Matching | `20911054317797490073d047d1a60c829dbab2f35ec675d68f25cb0876f5c093`. It replaces `4da47ff3…`, because the split hashes are filled in. Step 5 is finished |
 | Requests and 38 cases | Do not sign yet: it changes when the answers are frozen |
 
@@ -121,6 +121,34 @@ Dataset v0.2, committed models, 209 pairs and 43 names. These data also chose th
 - With its rule to ask when unsure, the ANN proposed 15 right and 1 wrong and asked 27 times. The DNN proposed 15 right and 2 wrong and asked 26 times.
 - **Times are not reported.** Other work was running on the computer. The final run needs an idle one.
 
+## CNN final test
+
+Run once on 28 December 2026 on Omar Elnamla's computer, by Claude Code on their instruction, after the approvals were pushed in `b14cadf`. Data, model, threshold and scoring code are the frozen ones. [Summary](../evaluation/phase5/final-results.json), [full record](../evaluation/images/final-result.json).
+
+| Measure | Result | 95% interval |
+|---|---|---|
+| **Unknown scenes accepted (limit 10 of 200)** | **19 of 200, 9.5%: failed** | 6.2–14.4% |
+| Known photos named correctly, without rejection | 1,167 of 1,189, 98.1%; macro F1 0.982 | 97.2–98.8% |
+| Known photos accepted, with rejection | 533 of 1,189, 44.8% | 42.0–47.7% |
+| Correct when accepted | 532 of 533, 99.8% | 99.0–100% |
+| Time per photo, CPU with 2 threads | 2.7 ms median, 3.7 ms at the 95th percentile | |
+
+| Vegetable | Precision | Recall | F1 | Accepted with rejection |
+|---|---|---|---|---|
+| Brinjal | 0.962 | 1.000 | 0.981 | 151 of 203 |
+| Carrot | 0.990 | 0.985 | 0.987 | 89 of 195 |
+| Garlic | 0.986 | 0.976 | 0.981 | 73 of 211 |
+| Ginger | 0.964 | 0.955 | 0.959 | 21 of 198 |
+| Potato | 0.990 | 0.984 | 0.987 | 90 of 192 |
+| Tomato | 1.000 | 0.989 | 0.995 | 109 of 190 |
+
+Precision, recall and F1 are without rejection. Baselines without rejection, macro F1: majority 0.050, gradient 0.722, colour 0.921. The CNN names known vegetables better than the best of them: 98.1% against 92.2% correct.
+
+- **Why it fails:** it often takes other things for a vegetable, mostly ginger (8) and carrot (7). The errors are in seven of the eight kinds of scene; only empty surfaces had none. Even the lower end of the interval, 6.2%, is above the 5% limit.
+- **It would also rarely help:** it answers for fewer than half of the vegetables it knows, and for ginger in 21 of 198.
+- **Limits of this result:** the known photos come from one source and photo sessions are unverified, so 98.1% may be too high for real use. The unknown photos are web photos. The colour baseline again chose the last setting in its range, so a wider range might have helped it.
+- **What happens next:** the 200 photos are now used. A changed CNN needs a new set of unknown photos and new approvals. Do not tune on these.
+
 ## CNN version 3: generated images only
 
 None of these images contains a vegetable, so each accepted one is an error.
@@ -133,7 +161,7 @@ None of these images contains a vegetable, so each accepted one is an error.
 
 Version 3 used a different new seed (512270391) from versions 1 and 2, so compare those rows only roughly. **This says little about real photos of other foods or objects**, which is what the 200 unknown photos test.
 
-Your validation figures were not recomputed: 497 of 1,190 known photos accepted, all named correctly, and 66 of 1,333 onion and chilli groups accepted. The threshold was chosen on those groups. **Ginger is accepted in only 11 of 198 photos**, so the feature would rarely work for ginger even if it passes.
+Your validation figures were not recomputed: 497 of 1,190 known photos accepted, all named correctly, and 66 of 1,333 onion and chilli groups accepted. The threshold was chosen on those groups. **Ginger is accepted in only 11 of 198 validation photos.**
 
 ## Model decisions
 
@@ -143,11 +171,11 @@ Your validation figures were not recomputed: 497 of 1,190 known photos accepted,
 | Data | Matching v0.3 (private) | Same | Six-class split `481b45a`; unknown photos `ood-v3` |
 | Threshold | In the refit export; not seen here | Same | Confidence 0.99940, plus the fixed gate |
 | Existing criterion | 80% of names correct (proposal); 85% is a team target | Same | At most 5% of unknown scenes accepted: 10 of 200 |
-| Protected result | **Not measured** | **Not measured** | **Not measured** |
+| Protected result | **Not measured** | **Not measured** | **19 of 200 accepted: failed** |
 | Recommendation | **Keep off** | **Keep off** | **Keep off** |
 | Approval needed | Moayed, after an independent review of the result | Same | Same |
 
-**None of the models meets its criterion, because none has been measured.** Accuracy, precision, recall, F1, confusion, rejection and time on the protected sets are empty in the [evidence record](../evaluation/phase5/independent-acceptance-2026-12-28.json), not zero.
+**No model meets its criterion:** the CNN failed its test, and the ANN and DNN are not measured. Their fields are empty in the results [summary](../evaluation/phase5/final-results.json), not zero. The [earlier record](../evaluation/phase5/independent-acceptance-2026-12-28.json) shows the state before the CNN run.
 
 There is no approved rule that a neural model must beat the simple methods, and no minimum share of known photos the CNN must accept. The signed text now says so. **To add such a rule, do it before signing.** On validation neither neural model beat RapidFuzz on correct names or F1, so passing 80% alone would be a weak reason to switch one on.
 
@@ -209,6 +237,7 @@ Java suite with PostgreSQL 17.10 and the Python service: **343 of 343 passed.** 
 | The same image, model and protocol tests in the training environment, 28 December | 37 passed; 2 could not run there because a package of the AI service is missing. Both passed in the row above |
 | `scripts/tests` with the new results summary, 28 December | 132 passed, 11 skipped |
 | Practice run of both final tests on Omar Elnamla's computer, in a throwaway copy with stand-in data and simulated approvals | Both finished: 11 s (ANN and DNN), 28 s (CNN, with 300 validation photos and 200 generated images). A second run was refused. No protected name or photo was used, and the practice scores mean nothing |
+| `protected_data_check.py` and `scripts/tests` after the CNN run, 28 December | 42 of 42; 134 passed, 11 skipped |
 | Flutter, Docker Compose, GitHub CI | Not run: no app or service code changed, and CI starts with a pull request |
 
 No evaluation dashboard was added, because the requirements do not ask for one. The aggregate record below has the run ID, versions, counts and hashes for your report.

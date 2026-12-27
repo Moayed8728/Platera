@@ -1,4 +1,4 @@
-"""Show that the protected evaluation data is intact and unscored, and that image recognition is still switched off.
+"""Show that the protected evaluation data is intact and scored only as authorised, and that image recognition is still switched off.
 
     uv run --no-project --python 3.12 python scripts/protected_data_check.py [--out <new file>.json]
 
@@ -73,14 +73,22 @@ def photo_checks(files, root=ROOT):
         name.startswith(("docs/evaluation/", "ai-service/")) for name in pictures)
 
 
+def approved_results(protocol, root=ROOT):
+    """Declared final results of studies whose current rules both people accepted and the lead authorised."""
+    return {protocol[study]["resultFile"] for study in ("matching", "image")
+            if (root / protocol[study]["resultFile"]).is_file() and not gate.people_conditions(protocol, study)
+            and gate.load(root / protocol[study]["resultFile"]).get("protocolSha256") == gate.digest(protocol, study)}
+
+
 def gate_checks(files):
     protocol = gate.load(gate.PROTOCOL)
+    disclosed = DISCLOSED | approved_results(protocol)
     yield "gate: matching test closed", bool(gate.matching_conditions(protocol))
     yield "gate: image test closed", bool(gate.image_conditions(protocol))
     reports = {name: gate.load(ROOT / name) for name in files if name.endswith(".json") and name.startswith(
         ("docs/evaluation/", "ai-service/models/", "ai-service/review/", "docs/handovers/"))}
-    yield "gate: no protected result is recorded", not any(
-        value is not False for name, report in reports.items() if name not in DISCLOSED
+    yield "gate: no protected result is recorded without approval", not any(
+        value is not False for name, report in reports.items() if name not in disclosed
         for key in ("testScored", "oodScored", "protectedTestScored") for value in values(report, key))
     activation = [value for report in reports.values() for value in values(report, "productionActivation")]
     yield "recognition: every model record is withheld", bool(activation) and all(

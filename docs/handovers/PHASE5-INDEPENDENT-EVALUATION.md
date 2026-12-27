@@ -19,8 +19,8 @@ Prepared for Omar Elnamla with AI assistance (Claude Code). **This is not a huma
 | Both | 7. Read the [protocol](../evaluation/FINAL_TEST_PROTOCOL.md), then accept each checksum with a date and a link | Both tests |
 | Moayed | 8. Authorise each run. Omar Elnamla then runs it once | Both tests |
 | Moayed | 9. Answer the three questions in [HUMAN_JUDGMENTS.md](../evaluation/HUMAN_JUDGMENTS.md) | Language and suitability scores |
-| Omar Elnamla | 10. Write the 40 new requests, freeze them and send the two private folders | Language and suitability scores |
-| Qaid, Garrah | 11. Judge the 40 requests and 38 cases alone. A third person, not you, then decides the differences | Language and suitability scores |
+| Omar Elnamla | 10. **Skipped, agreed with you on 28 December:** the 40 new requests | Language and suitability scores |
+| Qaid, Garrah | 11. Judge the 38 cases alone, unless these are skipped too. The 40 requests are skipped. A third person, not you, then decides the differences | Language and suitability scores |
 | A person other than Omar Elnamla | 12. Review this branch | Acceptance |
 
 **The image test can go first:** it needs only steps 1, 6, 7 and 8. The matching test needs steps 7 and 8 and the label declarations ([problem 4](#problems-found)).
@@ -45,7 +45,7 @@ These replace the checksums of 27 December. The existing pass rules are now insi
 
 ## Proposed change of method (PR #125)
 
-Your [amendment](../evaluation/phase5/ACCEPTANCE-AMENDMENT.md) would replace the people's sheets with generated cases for request reading and basket feasibility. **It is not active, and no decision is recorded here.** You and Omar Elnamla each accept or reject it. Steps 9 to 11 stay as they are until then.
+Your [amendment](../evaluation/phase5/ACCEPTANCE-AMENDMENT.md) would replace the people's sheets with generated cases for request reading and basket feasibility. **28 December: Omar Elnamla asked you on WhatsApp to skip the 40 human-written requests, and you said yes.** They will not be written, so step 10 and the request part of step 11 stop. The message did not mention the 38 meal cases or the exact amendment text, so both are still open. No score for real customer language can be claimed: the report can only cite the generated tests and their 8 sentence patterns.
 
 | Check, 28 December | Result |
 |---|---|

@@ -1,0 +1,781 @@
+{
+  "evidence": "SYNTHETIC_DEVELOPMENT",
+  "records": [
+    {
+      "family": "joint-vs-independent",
+      "case": 0,
+      "days": 2,
+      "jointOutcome": "FEASIBLE",
+      "jointCostCents": 3480,
+      "jointMs": 2.136500086635351,
+      "dailyMs": 1.836199895478785,
+      "dailyCostCents": 2260,
+      "dailyAggregateViolations": 1,
+      "jointViolations": 0
+    },
+    {
+      "family": "repair-vs-regeneration",
+      "case": 0,
+      "mutation": "stock",
+      "repairOutcome": "INFEASIBLE",
+      "regenerationOutcome": "INFEASIBLE",
+      "repairMs": 1.6924000810831785,
+      "regenerationMs": 1.8378999084234238,
+      "repairCostCents": null,
+      "regenerationCostCents": null,
+      "repairChangedPackages": 0,
+      "expiryScope": "Expired listing excluded by authoritative snapshot, same as stock; no expiry-reason claim."
+    },
+    {
+      "family": "joint-vs-independent",
+      "case": 1,
+      "days": 3,
+      "jointOutcome": "FEASIBLE",
+      "jointCostCents": 1890,
+      "jointMs": 7.857799995690584,
+      "dailyMs": 4.24469995778054,
+      "dailyCostCents": 1260,
+      "dailyAggregateViolations": 1,
+      "jointViolations": 0
+    },
+    {
+      "family": "repair-vs-regeneration",
+      "case": 1,
+      "mutation": "price",
+      "repairOutcome": "FEASIBLE",
+      "regenerationOutcome": "FEASIBLE",
+      "repairMs": 7.459399988874793,
+      "regenerationMs": 7.269000052474439,
+      "repairCostCents": 2670,
+      "regenerationCostCents": 2090,
+      "repairChangedPackages": 0,
+      "expiryScope": "Expired listing excluded by authoritative snapshot, same as stock; no expiry-reason claim."
+    },
+    {
+      "family": "joint-vs-independent",
+      "case": 2,
+      "days": 2,
+      "jointOutcome": "FEASIBLE",
+      "jointCostCents": 2410,
+      "jointMs": 3.7742999847978354,
+      "dailyMs": 2.341900020837784,
+      "dailyCostCents": 2900,
+      "dailyAggregateViolations": 1,
+      "jointViolations": 0
+    },
+    {
+      "family": "repair-vs-regeneration",
+      "case": 2,
+      "mutation": "expiry",
+      "repairOutcome": "FEASIBLE",
+      "regenerationOutcome": "FEASIBLE",
+      "repairMs": 2.0704999333247542,
+      "regenerationMs": 1.9446000223979354,
+      "repairCostCents": 3080,
+      "regenerationCostCents": 3080,
+      "repairChangedPackages": 3,
+      "expiryScope": "Expired listing excluded by authoritative snapshot, same as stock; no expiry-reason claim."
+    },
+    {
+      "family": "joint-vs-independent",
+      "case": 3,
+      "days": 3,
+      "jointOutcome": "FEASIBLE",
+      "jointCostCents": 2940,
+      "jointMs": 5.687299999408424,
+      "dailyMs": 5.593699985183775,
+      "dailyCostCents": 2670,
+      "dailyAggregateViolations": 1,
+      "jointViolations": 0
+    },
+    {
+      "family": "repair-vs-regeneration",
+      "case": 3,
+      "mutation": "budget",
+      "repairOutcome": "INFEASIBLE",
+      "regenerationOutcome": "INFEASIBLE",
+      "repairMs": 1.3378000585362315,
+      "regenerationMs": 1.2506999773904681,
+      "repairCostCents": null,
+      "regenerationCostCents": null,
+      "repairChangedPackages": 0,
+      "expiryScope": "Expired listing excluded by authoritative snapshot, same as stock; no expiry-reason claim."
+    },
+    {
+      "family": "joint-vs-independent",
+      "case": 4,
+      "days": 2,
+      "jointOutcome": "FEASIBLE",
+      "jointCostCents": 1640,
+      "jointMs": 1.8406999297440052,
+      "dailyMs": 1.7279000021517277,
+      "dailyCostCents": 1640,
+      "dailyAggregateViolations": 0,
+      "jointViolations": 0
+    },
+    {
+      "family": "repair-vs-regeneration",
+      "case": 4,
+      "mutation": "pantry",
+      "repairOutcome": "FEASIBLE",
+      "regenerationOutcome": "FEASIBLE",
+      "repairMs": 1.7302000196650624,
+      "regenerationMs": 1.660900074057281,
+      "repairCostCents": 1350,
+      "regenerationCostCents": 1350,
+      "repairChangedPackages": 1,
+      "expiryScope": "Expired listing excluded by authoritative snapshot, same as stock; no expiry-reason claim."
+    },
+    {
+      "family": "joint-vs-independent",
+      "case": 5,
+      "days": 3,
+      "jointOutcome": "FEASIBLE",
+      "jointCostCents": 3380,
+      "jointMs": 4.13949997164309,
+      "dailyMs": 3.6282999208196998,
+      "dailyCostCents": 4620,
+      "dailyAggregateViolations": 1,
+      "jointViolations": 0
+    },
+    {
+      "family": "repair-vs-regeneration",
+      "case": 5,
+      "mutation": "stock",
+      "repairOutcome": "INFEASIBLE",
+      "regenerationOutcome": "INFEASIBLE",
+      "repairMs": 1.5386000741273165,
+      "regenerationMs": 1.827700063586235,
+      "repairCostCents": null,
+      "regenerationCostCents": null,
+      "repairChangedPackages": 0,
+      "expiryScope": "Expired listing excluded by authoritative snapshot, same as stock; no expiry-reason claim."
+    },
+    {
+      "family": "joint-vs-independent",
+      "case": 6,
+      "days": 2,
+      "jointOutcome": "FEASIBLE",
+      "jointCostCents": 2040,
+      "jointMs": 2.289599971845746,
+      "dailyMs": 2.6207000482827425,
+      "dailyCostCents": 2620,
+      "dailyAggregateViolations": 1,
+      "jointViolations": 0
+    },
+    {
+      "family": "repair-vs-regeneration",
+      "case": 6,
+      "mutation": "price",
+      "repairOutcome": "FEASIBLE",
+      "regenerationOutcome": "FEASIBLE",
+      "repairMs": 4.335899953730404,
+      "regenerationMs": 2.6041000382974744,
+      "repairCostCents": 2410,
+      "regenerationCostCents": 2410,
+      "repairChangedPackages": 0,
+      "expiryScope": "Expired listing excluded by authoritative snapshot, same as stock; no expiry-reason claim."
+    },
+    {
+      "family": "joint-vs-independent",
+      "case": 7,
+      "days": 3,
+      "jointOutcome": "INFEASIBLE",
+      "jointCostCents": null,
+      "jointMs": 2.8608000138774514,
+      "dailyMs": 3.2452999148517847,
+      "dailyCostCents": 2880,
+      "dailyAggregateViolations": 1,
+      "jointViolations": null
+    },
+    {
+      "family": "joint-vs-independent",
+      "case": 8,
+      "days": 2,
+      "jointOutcome": "FEASIBLE",
+      "jointCostCents": 990,
+      "jointMs": 3.5723999608308077,
+      "dailyMs": 2.3496000794693828,
+      "dailyCostCents": 1380,
+      "dailyAggregateViolations": 1,
+      "jointViolations": 0
+    },
+    {
+      "family": "repair-vs-regeneration",
+      "case": 8,
+      "mutation": "budget",
+      "repairOutcome": "INFEASIBLE",
+      "regenerationOutcome": "INFEASIBLE",
+      "repairMs": 1.1393000604584813,
+      "regenerationMs": 1.0725000174716115,
+      "repairCostCents": null,
+      "regenerationCostCents": null,
+      "repairChangedPackages": 0,
+      "expiryScope": "Expired listing excluded by authoritative snapshot, same as stock; no expiry-reason claim."
+    },
+    {
+      "family": "joint-vs-independent",
+      "case": 9,
+      "days": 3,
+      "jointOutcome": "FEASIBLE",
+      "jointCostCents": 930,
+      "jointMs": 3.929500002413988,
+      "dailyMs": 3.2892999006435275,
+      "dailyCostCents": 1920,
+      "dailyAggregateViolations": 1,
+      "jointViolations": 0
+    },
+    {
+      "family": "repair-vs-regeneration",
+      "case": 9,
+      "mutation": "pantry",
+      "repairOutcome": "FEASIBLE",
+      "regenerationOutcome": "FEASIBLE",
+      "repairMs": 4.498799913562834,
+      "regenerationMs": 2.786800032481551,
+      "repairCostCents": 930,
+      "regenerationCostCents": 930,
+      "repairChangedPackages": 0,
+      "expiryScope": "Expired listing excluded by authoritative snapshot, same as stock; no expiry-reason claim."
+    },
+    {
+      "family": "joint-vs-independent",
+      "case": 10,
+      "days": 2,
+      "jointOutcome": "FEASIBLE",
+      "jointCostCents": 1410,
+      "jointMs": 3.409499884583056,
+      "dailyMs": 4.304100060835481,
+      "dailyCostCents": 1740,
+      "dailyAggregateViolations": 0,
+      "jointViolations": 0
+    },
+    {
+      "family": "repair-vs-regeneration",
+      "case": 10,
+      "mutation": "stock",
+      "repairOutcome": "FEASIBLE",
+      "regenerationOutcome": "FEASIBLE",
+      "repairMs": 4.994599963538349,
+      "regenerationMs": 2.838499960489571,
+      "repairCostCents": 1740,
+      "regenerationCostCents": 1740,
+      "repairChangedPackages": 3,
+      "expiryScope": "Expired listing excluded by authoritative snapshot, same as stock; no expiry-reason claim."
+    },
+    {
+      "family": "joint-vs-independent",
+      "case": 11,
+      "days": 3,
+      "jointOutcome": "INFEASIBLE",
+      "jointCostCents": null,
+      "jointMs": 2.4854999501258135,
+      "dailyMs": 2.85499996971339,
+      "dailyCostCents": 1830,
+      "dailyAggregateViolations": 1,
+      "jointViolations": null
+    },
+    {
+      "family": "joint-vs-independent",
+      "case": 12,
+      "days": 2,
+      "jointOutcome": "INFEASIBLE",
+      "jointCostCents": null,
+      "jointMs": 1.154000055976212,
+      "dailyMs": 1.513900002464652,
+      "dailyCostCents": 3800,
+      "dailyAggregateViolations": 1,
+      "jointViolations": null
+    },
+    {
+      "family": "joint-vs-independent",
+      "case": 13,
+      "days": 3,
+      "jointOutcome": "FEASIBLE",
+      "jointCostCents": 1360,
+      "jointMs": 2.6822000509127975,
+      "dailyMs": 2.5650999741628766,
+      "dailyCostCents": 2040,
+      "dailyAggregateViolations": 1,
+      "jointViolations": 0
+    },
+    {
+      "family": "repair-vs-regeneration",
+      "case": 13,
+      "mutation": "budget",
+      "repairOutcome": "INFEASIBLE",
+      "regenerationOutcome": "INFEASIBLE",
+      "repairMs": 1.0708000045269728,
+      "regenerationMs": 0.9527999209240079,
+      "repairCostCents": null,
+      "regenerationCostCents": null,
+      "repairChangedPackages": 0,
+      "expiryScope": "Expired listing excluded by authoritative snapshot, same as stock; no expiry-reason claim."
+    },
+    {
+      "family": "joint-vs-independent",
+      "case": 14,
+      "days": 2,
+      "jointOutcome": "FEASIBLE",
+      "jointCostCents": 1740,
+      "jointMs": 3.497400088235736,
+      "dailyMs": 2.83109990414232,
+      "dailyCostCents": 1500,
+      "dailyAggregateViolations": 1,
+      "jointViolations": 0
+    },
+    {
+      "family": "repair-vs-regeneration",
+      "case": 14,
+      "mutation": "pantry",
+      "repairOutcome": "FEASIBLE",
+      "regenerationOutcome": "FEASIBLE",
+      "repairMs": 4.631299991160631,
+      "regenerationMs": 2.8970000566914678,
+      "repairCostCents": 1740,
+      "regenerationCostCents": 1740,
+      "repairChangedPackages": 0,
+      "expiryScope": "Expired listing excluded by authoritative snapshot, same as stock; no expiry-reason claim."
+    },
+    {
+      "family": "joint-vs-independent",
+      "case": 15,
+      "days": 3,
+      "jointOutcome": "INFEASIBLE",
+      "jointCostCents": null,
+      "jointMs": 0.9568000677973032,
+      "dailyMs": 1.8542999168857932,
+      "dailyCostCents": null,
+      "dailyAggregateViolations": 1,
+      "jointViolations": null
+    },
+    {
+      "family": "joint-vs-independent",
+      "case": 16,
+      "days": 2,
+      "jointOutcome": "INFEASIBLE",
+      "jointCostCents": null,
+      "jointMs": 1.422800007276237,
+      "dailyMs": 1.7120999982580543,
+      "dailyCostCents": 2280,
+      "dailyAggregateViolations": 1,
+      "jointViolations": null
+    },
+    {
+      "family": "joint-vs-independent",
+      "case": 17,
+      "days": 3,
+      "jointOutcome": "FEASIBLE",
+      "jointCostCents": 1440,
+      "jointMs": 6.673999945633113,
+      "dailyMs": 3.895399975590408,
+      "dailyCostCents": 1710,
+      "dailyAggregateViolations": 1,
+      "jointViolations": 0
+    },
+    {
+      "family": "repair-vs-regeneration",
+      "case": 17,
+      "mutation": "expiry",
+      "repairOutcome": "FEASIBLE",
+      "regenerationOutcome": "FEASIBLE",
+      "repairMs": 5.292200017720461,
+      "regenerationMs": 5.47610002104193,
+      "repairCostCents": 2110,
+      "regenerationCostCents": 2110,
+      "repairChangedPackages": 7,
+      "expiryScope": "Expired listing excluded by authoritative snapshot, same as stock; no expiry-reason claim."
+    },
+    {
+      "family": "joint-vs-independent",
+      "case": 18,
+      "days": 2,
+      "jointOutcome": "INFEASIBLE",
+      "jointCostCents": null,
+      "jointMs": 1.5932000242173672,
+      "dailyMs": 1.4929999597370625,
+      "dailyCostCents": 5340,
+      "dailyAggregateViolations": 1,
+      "jointViolations": null
+    },
+    {
+      "family": "joint-vs-independent",
+      "case": 19,
+      "days": 3,
+      "jointOutcome": "INFEASIBLE",
+      "jointCostCents": null,
+      "jointMs": 1.4941999688744545,
+      "dailyMs": 2.4411999620497227,
+      "dailyCostCents": 3090,
+      "dailyAggregateViolations": 1,
+      "jointViolations": null
+    },
+    {
+      "family": "joint-vs-independent",
+      "case": 20,
+      "days": 2,
+      "jointOutcome": "FEASIBLE",
+      "jointCostCents": 1630,
+      "jointMs": 4.2715000454336405,
+      "dailyMs": 5.259500001557171,
+      "dailyCostCents": 2220,
+      "dailyAggregateViolations": 0,
+      "jointViolations": 0
+    },
+    {
+      "family": "repair-vs-regeneration",
+      "case": 20,
+      "mutation": "stock",
+      "repairOutcome": "FEASIBLE",
+      "regenerationOutcome": "FEASIBLE",
+      "repairMs": 3.7258999655023217,
+      "regenerationMs": 4.209200036711991,
+      "repairCostCents": 1680,
+      "regenerationCostCents": 1680,
+      "repairChangedPackages": 2,
+      "expiryScope": "Expired listing excluded by authoritative snapshot, same as stock; no expiry-reason claim."
+    },
+    {
+      "family": "joint-vs-independent",
+      "case": 21,
+      "days": 3,
+      "jointOutcome": "FEASIBLE",
+      "jointCostCents": 2000,
+      "jointMs": 2.2069000406190753,
+      "dailyMs": 3.8299000589177012,
+      "dailyCostCents": 2040,
+      "dailyAggregateViolations": 1,
+      "jointViolations": 0
+    },
+    {
+      "family": "repair-vs-regeneration",
+      "case": 21,
+      "mutation": "price",
+      "repairOutcome": "FEASIBLE",
+      "regenerationOutcome": "FEASIBLE",
+      "repairMs": 3.4281000262126327,
+      "regenerationMs": 2.6371999410912395,
+      "repairCostCents": 2640,
+      "regenerationCostCents": 2640,
+      "repairChangedPackages": 0,
+      "expiryScope": "Expired listing excluded by authoritative snapshot, same as stock; no expiry-reason claim."
+    },
+    {
+      "family": "joint-vs-independent",
+      "case": 22,
+      "days": 2,
+      "jointOutcome": "FEASIBLE",
+      "jointCostCents": 2360,
+      "jointMs": 2.4166000075638294,
+      "dailyMs": 2.626699977554381,
+      "dailyCostCents": 3140,
+      "dailyAggregateViolations": 0,
+      "jointViolations": 0
+    },
+    {
+      "family": "repair-vs-regeneration",
+      "case": 22,
+      "mutation": "expiry",
+      "repairOutcome": "FEASIBLE",
+      "regenerationOutcome": "FEASIBLE",
+      "repairMs": 2.9917999636381865,
+      "regenerationMs": 2.814300009049475,
+      "repairCostCents": 2630,
+      "regenerationCostCents": 2630,
+      "repairChangedPackages": 2,
+      "expiryScope": "Expired listing excluded by authoritative snapshot, same as stock; no expiry-reason claim."
+    },
+    {
+      "family": "joint-vs-independent",
+      "case": 23,
+      "days": 3,
+      "jointOutcome": "INFEASIBLE",
+      "jointCostCents": null,
+      "jointMs": 3.6250000121071935,
+      "dailyMs": 5.598800024017692,
+      "dailyCostCents": 2670,
+      "dailyAggregateViolations": 1,
+      "jointViolations": null
+    },
+    {
+      "family": "fuzzy-vs-weighted",
+      "case": 0,
+      "fuzzyTop": "60000000-0000-4000-8000-000000000003",
+      "weightedTop": "60000000-0000-4000-8000-000000000003",
+      "oracle": "None: no independent human suitability labels; report agreement only."
+    },
+    {
+      "family": "fuzzy-vs-weighted",
+      "case": 1,
+      "fuzzyTop": "60000000-0000-4000-8000-000000000001",
+      "weightedTop": "60000000-0000-4000-8000-000000000001",
+      "oracle": "None: no independent human suitability labels; report agreement only."
+    },
+    {
+      "family": "fuzzy-vs-weighted",
+      "case": 2,
+      "fuzzyTop": "60000000-0000-4000-8000-000000000003",
+      "weightedTop": "60000000-0000-4000-8000-000000000003",
+      "oracle": "None: no independent human suitability labels; report agreement only."
+    },
+    {
+      "family": "fuzzy-vs-weighted",
+      "case": 3,
+      "fuzzyTop": "60000000-0000-4000-8000-000000000002",
+      "weightedTop": "60000000-0000-4000-8000-000000000002",
+      "oracle": "None: no independent human suitability labels; report agreement only."
+    },
+    {
+      "family": "fuzzy-vs-weighted",
+      "case": 4,
+      "fuzzyTop": "60000000-0000-4000-8000-000000000001",
+      "weightedTop": "60000000-0000-4000-8000-000000000001",
+      "oracle": "None: no independent human suitability labels; report agreement only."
+    },
+    {
+      "family": "fuzzy-vs-weighted",
+      "case": 5,
+      "fuzzyTop": "60000000-0000-4000-8000-000000000001",
+      "weightedTop": "60000000-0000-4000-8000-000000000001",
+      "oracle": "None: no independent human suitability labels; report agreement only."
+    },
+    {
+      "family": "fuzzy-vs-weighted",
+      "case": 6,
+      "fuzzyTop": "60000000-0000-4000-8000-000000000002",
+      "weightedTop": "60000000-0000-4000-8000-000000000002",
+      "oracle": "None: no independent human suitability labels; report agreement only."
+    },
+    {
+      "family": "fuzzy-vs-weighted",
+      "case": 7,
+      "fuzzyTop": "60000000-0000-4000-8000-000000000003",
+      "weightedTop": "60000000-0000-4000-8000-000000000003",
+      "oracle": "None: no independent human suitability labels; report agreement only."
+    },
+    {
+      "family": "fuzzy-vs-weighted",
+      "case": 8,
+      "fuzzyTop": "60000000-0000-4000-8000-000000000003",
+      "weightedTop": "60000000-0000-4000-8000-000000000003",
+      "oracle": "None: no independent human suitability labels; report agreement only."
+    },
+    {
+      "family": "fuzzy-vs-weighted",
+      "case": 9,
+      "fuzzyTop": "60000000-0000-4000-8000-000000000003",
+      "weightedTop": "60000000-0000-4000-8000-000000000003",
+      "oracle": "None: no independent human suitability labels; report agreement only."
+    },
+    {
+      "family": "fuzzy-vs-weighted",
+      "case": 10,
+      "fuzzyTop": "60000000-0000-4000-8000-000000000002",
+      "weightedTop": "60000000-0000-4000-8000-000000000002",
+      "oracle": "None: no independent human suitability labels; report agreement only."
+    },
+    {
+      "family": "fuzzy-vs-weighted",
+      "case": 11,
+      "fuzzyTop": "60000000-0000-4000-8000-000000000002",
+      "weightedTop": "60000000-0000-4000-8000-000000000002",
+      "oracle": "None: no independent human suitability labels; report agreement only."
+    },
+    {
+      "family": "fuzzy-vs-weighted",
+      "case": 12,
+      "fuzzyTop": "60000000-0000-4000-8000-000000000001",
+      "weightedTop": "60000000-0000-4000-8000-000000000001",
+      "oracle": "None: no independent human suitability labels; report agreement only."
+    },
+    {
+      "family": "fuzzy-vs-weighted",
+      "case": 13,
+      "fuzzyTop": "60000000-0000-4000-8000-000000000001",
+      "weightedTop": "60000000-0000-4000-8000-000000000001",
+      "oracle": "None: no independent human suitability labels; report agreement only."
+    },
+    {
+      "family": "fuzzy-vs-weighted",
+      "case": 14,
+      "fuzzyTop": "60000000-0000-4000-8000-000000000003",
+      "weightedTop": "60000000-0000-4000-8000-000000000003",
+      "oracle": "None: no independent human suitability labels; report agreement only."
+    },
+    {
+      "family": "fuzzy-vs-weighted",
+      "case": 15,
+      "fuzzyTop": "60000000-0000-4000-8000-000000000003",
+      "weightedTop": "60000000-0000-4000-8000-000000000003",
+      "oracle": "None: no independent human suitability labels; report agreement only."
+    },
+    {
+      "family": "fuzzy-vs-weighted",
+      "case": 16,
+      "fuzzyTop": "60000000-0000-4000-8000-000000000001",
+      "weightedTop": "60000000-0000-4000-8000-000000000001",
+      "oracle": "None: no independent human suitability labels; report agreement only."
+    },
+    {
+      "family": "fuzzy-vs-weighted",
+      "case": 17,
+      "fuzzyTop": "60000000-0000-4000-8000-000000000002",
+      "weightedTop": "60000000-0000-4000-8000-000000000002",
+      "oracle": "None: no independent human suitability labels; report agreement only."
+    },
+    {
+      "family": "fuzzy-vs-weighted",
+      "case": 18,
+      "fuzzyTop": "60000000-0000-4000-8000-000000000002",
+      "weightedTop": "60000000-0000-4000-8000-000000000002",
+      "oracle": "None: no independent human suitability labels; report agreement only."
+    },
+    {
+      "family": "fuzzy-vs-weighted",
+      "case": 19,
+      "fuzzyTop": "60000000-0000-4000-8000-000000000002",
+      "weightedTop": "60000000-0000-4000-8000-000000000002",
+      "oracle": "None: no independent human suitability labels; report agreement only."
+    },
+    {
+      "family": "fuzzy-vs-weighted",
+      "case": 20,
+      "fuzzyTop": "60000000-0000-4000-8000-000000000002",
+      "weightedTop": "60000000-0000-4000-8000-000000000002",
+      "oracle": "None: no independent human suitability labels; report agreement only."
+    },
+    {
+      "family": "fuzzy-vs-weighted",
+      "case": 21,
+      "fuzzyTop": "60000000-0000-4000-8000-000000000003",
+      "weightedTop": "60000000-0000-4000-8000-000000000003",
+      "oracle": "None: no independent human suitability labels; report agreement only."
+    },
+    {
+      "family": "fuzzy-vs-weighted",
+      "case": 22,
+      "fuzzyTop": "60000000-0000-4000-8000-000000000001",
+      "weightedTop": "60000000-0000-4000-8000-000000000001",
+      "oracle": "None: no independent human suitability labels; report agreement only."
+    },
+    {
+      "family": "fuzzy-vs-weighted",
+      "case": 23,
+      "fuzzyTop": "60000000-0000-4000-8000-000000000001",
+      "weightedTop": "60000000-0000-4000-8000-000000000001",
+      "oracle": "None: no independent human suitability labels; report agreement only."
+    },
+    {
+      "family": "fuzzy-vs-weighted",
+      "case": 24,
+      "fuzzyTop": "60000000-0000-4000-8000-000000000002",
+      "weightedTop": "60000000-0000-4000-8000-000000000002",
+      "oracle": "None: no independent human suitability labels; report agreement only."
+    },
+    {
+      "family": "fuzzy-vs-weighted",
+      "case": 25,
+      "fuzzyTop": "60000000-0000-4000-8000-000000000001",
+      "weightedTop": "60000000-0000-4000-8000-000000000001",
+      "oracle": "None: no independent human suitability labels; report agreement only."
+    },
+    {
+      "family": "fuzzy-vs-weighted",
+      "case": 26,
+      "fuzzyTop": "60000000-0000-4000-8000-000000000001",
+      "weightedTop": "60000000-0000-4000-8000-000000000001",
+      "oracle": "None: no independent human suitability labels; report agreement only."
+    },
+    {
+      "family": "fuzzy-vs-weighted",
+      "case": 27,
+      "fuzzyTop": "60000000-0000-4000-8000-000000000003",
+      "weightedTop": "60000000-0000-4000-8000-000000000003",
+      "oracle": "None: no independent human suitability labels; report agreement only."
+    },
+    {
+      "family": "fuzzy-vs-weighted",
+      "case": 28,
+      "fuzzyTop": "60000000-0000-4000-8000-000000000002",
+      "weightedTop": "60000000-0000-4000-8000-000000000002",
+      "oracle": "None: no independent human suitability labels; report agreement only."
+    },
+    {
+      "family": "fuzzy-vs-weighted",
+      "case": 29,
+      "fuzzyTop": "60000000-0000-4000-8000-000000000003",
+      "weightedTop": "60000000-0000-4000-8000-000000000003",
+      "oracle": "None: no independent human suitability labels; report agreement only."
+    },
+    {
+      "family": "fuzzy-vs-weighted",
+      "case": 30,
+      "fuzzyTop": "60000000-0000-4000-8000-000000000002",
+      "weightedTop": "60000000-0000-4000-8000-000000000002",
+      "oracle": "None: no independent human suitability labels; report agreement only."
+    },
+    {
+      "family": "fuzzy-vs-weighted",
+      "case": 31,
+      "fuzzyTop": "60000000-0000-4000-8000-000000000001",
+      "weightedTop": "60000000-0000-4000-8000-000000000001",
+      "oracle": "None: no independent human suitability labels; report agreement only."
+    },
+    {
+      "family": "fuzzy-vs-weighted",
+      "case": 32,
+      "fuzzyTop": "60000000-0000-4000-8000-000000000002",
+      "weightedTop": "60000000-0000-4000-8000-000000000002",
+      "oracle": "None: no independent human suitability labels; report agreement only."
+    },
+    {
+      "family": "fuzzy-vs-weighted",
+      "case": 33,
+      "fuzzyTop": "60000000-0000-4000-8000-000000000003",
+      "weightedTop": "60000000-0000-4000-8000-000000000003",
+      "oracle": "None: no independent human suitability labels; report agreement only."
+    },
+    {
+      "family": "fuzzy-vs-weighted",
+      "case": 34,
+      "fuzzyTop": "60000000-0000-4000-8000-000000000002",
+      "weightedTop": "60000000-0000-4000-8000-000000000002",
+      "oracle": "None: no independent human suitability labels; report agreement only."
+    },
+    {
+      "family": "fuzzy-vs-weighted",
+      "case": 35,
+      "fuzzyTop": "60000000-0000-4000-8000-000000000003",
+      "weightedTop": "60000000-0000-4000-8000-000000000003",
+      "oracle": "None: no independent human suitability labels; report agreement only."
+    },
+    {
+      "family": "fuzzy-vs-weighted",
+      "case": 36,
+      "fuzzyTop": "60000000-0000-4000-8000-000000000003",
+      "weightedTop": "60000000-0000-4000-8000-000000000003",
+      "oracle": "None: no independent human suitability labels; report agreement only."
+    },
+    {
+      "family": "fuzzy-vs-weighted",
+      "case": 37,
+      "fuzzyTop": "60000000-0000-4000-8000-000000000002",
+      "weightedTop": "60000000-0000-4000-8000-000000000002",
+      "oracle": "None: no independent human suitability labels; report agreement only."
+    },
+    {
+      "family": "fuzzy-vs-weighted",
+      "case": 38,
+      "fuzzyTop": "60000000-0000-4000-8000-000000000003",
+      "weightedTop": "60000000-0000-4000-8000-000000000003",
+      "oracle": "None: no independent human suitability labels; report agreement only."
+    },
+    {
+      "family": "fuzzy-vs-weighted",
+      "case": 39,
+      "fuzzyTop": "60000000-0000-4000-8000-000000000001",
+      "weightedTop": "60000000-0000-4000-8000-000000000001",
+      "oracle": "None: no independent human suitability labels; report agreement only."
+    }
+  ]
+}

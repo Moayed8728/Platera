@@ -1,0 +1,165 @@
+scenario,group,feasible,input,expected,actual,outcome,basketValidity,customerMs,failureCategory,limitation,evidence
+T-B01,language,False,I have RM10 for chicken and broccoli for 2. [available],NO_FEASIBLE_RECIPE null,"outcome: [200, ""NEEDS_CLARIFICATION""]",FAILED,NO_BASKET,7.2,AI_MODEL,,results.json#T-B01
+T-B02,language,True,I have RM15 for chicken and broccoli for 2. [available],"RECOMMENDED {""packages"": {""chicken"": 1, ""broccoli"": 1}, ""total"": ""13.50""}","outcome: [200, ""NEEDS_CLARIFICATION""]; basket: null",FAILED,NO_BASKET,4.3,AI_MODEL,,results.json#T-B02
+T-B03,language,True,I have RM25 for chicken and broccoli for 2. [available],"RECOMMENDED {""packages"": {""chicken"": 1, ""broccoli"": 1}, ""total"": ""13.50""}","outcome: [200, ""NEEDS_CLARIFICATION""]; basket: null",FAILED,NO_BASKET,4.6,AI_MODEL,,results.json#T-B03
+T-B04,language,True,I have RM30 for chicken and broccoli for 2. [available],"RECOMMENDED {""packages"": {""chicken"": 1, ""broccoli"": 1}, ""total"": ""13.50""}","outcome: [200, ""NEEDS_CLARIFICATION""]; basket: null",FAILED,NO_BASKET,4.3,AI_MODEL,,results.json#T-B04
+T-B05,language,True,I have RM45 for chicken and broccoli for 2. [available],"RECOMMENDED {""packages"": {""chicken"": 1, ""broccoli"": 1}, ""total"": ""13.50""}","outcome: [200, ""NEEDS_CLARIFICATION""]; basket: null",FAILED,NO_BASKET,4.0,AI_MODEL,,results.json#T-B05
+T-B06,language,False,I have RM10 for chicken and broccoli for 4. [available],NO_FEASIBLE_RECIPE null,"outcome: [200, ""NEEDS_CLARIFICATION""]",FAILED,NO_BASKET,4.3,AI_MODEL,,results.json#T-B06
+T-B07,language,False,I have RM15 for chicken and broccoli for 4. [available],NO_FEASIBLE_RECIPE null,"outcome: [200, ""NEEDS_CLARIFICATION""]",FAILED,NO_BASKET,4.7,AI_MODEL,,results.json#T-B07
+T-B08,language,False,I have RM25 for chicken and broccoli for 4. [available],NO_FEASIBLE_RECIPE null,"outcome: [200, ""NEEDS_CLARIFICATION""]",FAILED,NO_BASKET,4.2,AI_MODEL,,results.json#T-B08
+T-B09,language,True,I have RM30 for chicken and broccoli for 4. [available],"RECOMMENDED {""packages"": {""chicken"": 2, ""broccoli"": 2}, ""total"": ""27.00""}","outcome: [200, ""NEEDS_CLARIFICATION""]; basket: null",FAILED,NO_BASKET,7.8,AI_MODEL,,results.json#T-B09
+T-B10,language,True,I have RM45 for chicken and broccoli for 4. [available],"RECOMMENDED {""packages"": {""chicken"": 2, ""broccoli"": 2}, ""total"": ""27.00""}","outcome: [200, ""NEEDS_CLARIFICATION""]; basket: null",FAILED,NO_BASKET,3.8,AI_MODEL,,results.json#T-B10
+T-B11,language,False,I have RM10 for chicken and broccoli for 6. [available],NO_FEASIBLE_RECIPE null,"outcome: [200, ""NEEDS_CLARIFICATION""]",FAILED,NO_BASKET,3.9,AI_MODEL,,results.json#T-B11
+T-B12,language,False,I have RM15 for chicken and broccoli for 6. [available],NO_FEASIBLE_RECIPE null,"outcome: [200, ""NEEDS_CLARIFICATION""]",FAILED,NO_BASKET,3.8,AI_MODEL,,results.json#T-B12
+T-B13,language,False,I have RM25 for chicken and broccoli for 6. [available],NO_FEASIBLE_RECIPE null,"outcome: [200, ""NEEDS_CLARIFICATION""]",FAILED,NO_BASKET,4.1,AI_MODEL,,results.json#T-B13
+T-B14,language,False,I have RM30 for chicken and broccoli for 6. [available],NO_FEASIBLE_RECIPE null,"outcome: [200, ""NEEDS_CLARIFICATION""]",FAILED,NO_BASKET,3.9,AI_MODEL,,results.json#T-B14
+T-B15,language,True,I have RM45 for chicken and broccoli for 6. [available],"RECOMMENDED {""packages"": {""chicken"": 3, ""broccoli"": 3}, ""total"": ""40.50""}","outcome: [200, ""NEEDS_CLARIFICATION""]; basket: null",FAILED,NO_BASKET,4.0,AI_MODEL,,results.json#T-B15
+T-B16,language,False,I have RM10 for chicken and broccoli for 2. [out-of-stock],NO_FEASIBLE_RECIPE null,"outcome: [200, ""NEEDS_CLARIFICATION""]",FAILED,NO_BASKET,4.2,AI_MODEL,,results.json#T-B16
+T-B17,language,False,I have RM15 for chicken and broccoli for 2. [out-of-stock],NO_FEASIBLE_RECIPE null,"outcome: [200, ""NEEDS_CLARIFICATION""]",FAILED,NO_BASKET,6.2,AI_MODEL,,results.json#T-B17
+T-B18,language,False,I have RM25 for chicken and broccoli for 2. [out-of-stock],NO_FEASIBLE_RECIPE null,"outcome: [200, ""NEEDS_CLARIFICATION""]",FAILED,NO_BASKET,4.1,AI_MODEL,,results.json#T-B18
+T-B19,language,False,I have RM30 for chicken and broccoli for 2. [out-of-stock],NO_FEASIBLE_RECIPE null,"outcome: [200, ""NEEDS_CLARIFICATION""]",FAILED,NO_BASKET,4.2,AI_MODEL,,results.json#T-B19
+T-B20,language,False,I have RM45 for chicken and broccoli for 2. [out-of-stock],NO_FEASIBLE_RECIPE null,"outcome: [200, ""NEEDS_CLARIFICATION""]",FAILED,NO_BASKET,5.2,AI_MODEL,,results.json#T-B20
+T-B21,language,False,I have RM10 for chicken and broccoli for 4. [out-of-stock],NO_FEASIBLE_RECIPE null,"outcome: [200, ""NEEDS_CLARIFICATION""]",FAILED,NO_BASKET,4.1,AI_MODEL,,results.json#T-B21
+T-B22,language,False,I have RM15 for chicken and broccoli for 4. [out-of-stock],NO_FEASIBLE_RECIPE null,"outcome: [200, ""NEEDS_CLARIFICATION""]",FAILED,NO_BASKET,4.8,AI_MODEL,,results.json#T-B22
+T-B23,language,False,I have RM25 for chicken and broccoli for 4. [out-of-stock],NO_FEASIBLE_RECIPE null,"outcome: [200, ""NEEDS_CLARIFICATION""]",FAILED,NO_BASKET,5.0,AI_MODEL,,results.json#T-B23
+T-B24,language,False,I have RM30 for chicken and broccoli for 4. [out-of-stock],NO_FEASIBLE_RECIPE null,"outcome: [200, ""NEEDS_CLARIFICATION""]",FAILED,NO_BASKET,4.5,AI_MODEL,,results.json#T-B24
+T-B25,language,False,I have RM45 for chicken and broccoli for 4. [out-of-stock],NO_FEASIBLE_RECIPE null,"outcome: [200, ""NEEDS_CLARIFICATION""]",FAILED,NO_BASKET,4.9,AI_MODEL,,results.json#T-B25
+T-B26,language,False,I have RM10 for chicken and broccoli for 6. [out-of-stock],NO_FEASIBLE_RECIPE null,"outcome: [200, ""NEEDS_CLARIFICATION""]",FAILED,NO_BASKET,6.1,AI_MODEL,,results.json#T-B26
+T-B27,language,False,I have RM15 for chicken and broccoli for 6. [out-of-stock],NO_FEASIBLE_RECIPE null,"outcome: [200, ""NEEDS_CLARIFICATION""]",FAILED,NO_BASKET,5.5,AI_MODEL,,results.json#T-B27
+T-B28,language,False,I have RM25 for chicken and broccoli for 6. [out-of-stock],NO_FEASIBLE_RECIPE null,"outcome: [200, ""NEEDS_CLARIFICATION""]",FAILED,NO_BASKET,3.9,AI_MODEL,,results.json#T-B28
+T-B29,language,False,I have RM30 for chicken and broccoli for 6. [out-of-stock],NO_FEASIBLE_RECIPE null,"outcome: [200, ""NEEDS_CLARIFICATION""]",FAILED,NO_BASKET,4.2,AI_MODEL,,results.json#T-B29
+T-B30,language,False,I have RM45 for chicken and broccoli for 6. [out-of-stock],NO_FEASIBLE_RECIPE null,"outcome: [200, ""NEEDS_CLARIFICATION""]",FAILED,NO_BASKET,4.4,AI_MODEL,,results.json#T-B30
+T-E01,language,True,RM20 chikcen and broccoli dinner for two. [available],"RECOMMENDED {""packages"": {""chicken"": 1, ""broccoli"": 1}, ""total"": ""13.50""}","outcome: [200, ""NEEDS_CLARIFICATION""]; basket: null",FAILED,NO_BASKET,4.4,AI_MODEL,,results.json#T-E01
+T-E02,language,False,RM20 chicken and broccoli for two [missing-ingredient],NO_FEASIBLE_RECIPE null,"outcome: [200, ""NEEDS_CLARIFICATION""]",FAILED,NO_BASKET,4.2,AI_MODEL,,results.json#T-E02
+T-E03,language,False,RM10 chicken and broccoli for two [expired-discount],NO_FEASIBLE_RECIPE null,"outcome: [200, ""NEEDS_CLARIFICATION""]",FAILED,NO_BASKET,13.7,AI_MODEL,,results.json#T-E03
+T-E04,language,False,"RM20 chicken dinner for two, vegetarian only. [available]",NEEDS_CLARIFICATION null,as expected (2 checks),CORRECT_REJECTION,NO_BASKET,4.0,,,results.json#T-E04
+T-E05,language,False,RM20 chicken with broccoli for two. Vegan only; no animal products. [available],NEEDS_CLARIFICATION null,as expected (2 checks),CORRECT_REJECTION,NO_BASKET,4.2,,,results.json#T-E05
+T-E06,language,False,RM20 chicken and broccoli for two [small-packages],NO_FEASIBLE_RECIPE null,"outcome: [200, ""NEEDS_CLARIFICATION""]",FAILED,NO_BASKET,3.7,AI_MODEL,,results.json#T-E06
+T-E08,language,True,RM20 chicken and broccoli for two. Broccoli can be replaced. [curated-substitution],"RECOMMENDED {""packages"": {""chicken"": 1, ""cauliflower"": 1}, ""total"": ""13.00""}","outcome: [200, ""NEEDS_CLARIFICATION""]; basket: null",FAILED,NO_BASKET,4.1,AI_MODEL,,results.json#T-E08
+B01,basket,False,I have RM10 and want dinner for 2 using chicken breast and broccoli. [available],NO_FEASIBLE_RECIPE null,as expected (2 checks),CORRECT_REJECTION,NO_BASKET,32.8,,,results.json#B01
+B02,basket,True,I have RM15 and want dinner for 2 using chicken breast and broccoli. [available],"RECOMMENDED {""packages"": {""chicken"": 1, ""broccoli"": 1}, ""total"": ""13.50""}",as expected (6 checks),COMPLETED,VALID,78.0,,,results.json#B02
+B03,basket,True,I have RM25 and want dinner for 2 using chicken breast and broccoli. [available],"RECOMMENDED {""packages"": {""chicken"": 1, ""broccoli"": 1}, ""total"": ""13.50""}",as expected (6 checks),COMPLETED,VALID,67.0,,,results.json#B03
+B04,basket,True,I have RM30 and want dinner for 2 using chicken breast and broccoli. [available],"RECOMMENDED {""packages"": {""chicken"": 1, ""broccoli"": 1}, ""total"": ""13.50""}",as expected (6 checks),COMPLETED,VALID,71.9,,,results.json#B04
+B05,basket,True,I have RM45 and want dinner for 2 using chicken breast and broccoli. [available],"RECOMMENDED {""packages"": {""chicken"": 1, ""broccoli"": 1}, ""total"": ""13.50""}",as expected (6 checks),COMPLETED,VALID,68.7,,,results.json#B05
+B06,basket,False,I have RM10 and want dinner for 4 using chicken breast and broccoli. [available],NO_FEASIBLE_RECIPE null,as expected (2 checks),CORRECT_REJECTION,NO_BASKET,15.5,,,results.json#B06
+B07,basket,False,I have RM15 and want dinner for 4 using chicken breast and broccoli. [available],NO_FEASIBLE_RECIPE null,as expected (2 checks),CORRECT_REJECTION,NO_BASKET,22.8,,,results.json#B07
+B08,basket,False,I have RM25 and want dinner for 4 using chicken breast and broccoli. [available],NO_FEASIBLE_RECIPE null,as expected (2 checks),CORRECT_REJECTION,NO_BASKET,14.9,,,results.json#B08
+B09,basket,True,I have RM30 and want dinner for 4 using chicken breast and broccoli. [available],"RECOMMENDED {""packages"": {""chicken"": 2, ""broccoli"": 2}, ""total"": ""27.00""}",as expected (6 checks),COMPLETED,VALID,64.3,,,results.json#B09
+B10,basket,True,I have RM45 and want dinner for 4 using chicken breast and broccoli. [available],"RECOMMENDED {""packages"": {""chicken"": 2, ""broccoli"": 2}, ""total"": ""27.00""}",as expected (6 checks),COMPLETED,VALID,65.8,,,results.json#B10
+B11,basket,False,I have RM10 and want dinner for 6 using chicken breast and broccoli. [available],NO_FEASIBLE_RECIPE null,as expected (2 checks),CORRECT_REJECTION,NO_BASKET,19.5,,,results.json#B11
+B12,basket,False,I have RM15 and want dinner for 6 using chicken breast and broccoli. [available],NO_FEASIBLE_RECIPE null,as expected (2 checks),CORRECT_REJECTION,NO_BASKET,16.4,,,results.json#B12
+B13,basket,False,I have RM25 and want dinner for 6 using chicken breast and broccoli. [available],NO_FEASIBLE_RECIPE null,as expected (2 checks),CORRECT_REJECTION,NO_BASKET,16.5,,,results.json#B13
+B14,basket,False,I have RM30 and want dinner for 6 using chicken breast and broccoli. [available],NO_FEASIBLE_RECIPE null,as expected (2 checks),CORRECT_REJECTION,NO_BASKET,18.5,,,results.json#B14
+B15,basket,True,I have RM45 and want dinner for 6 using chicken breast and broccoli. [available],"RECOMMENDED {""packages"": {""chicken"": 3, ""broccoli"": 3}, ""total"": ""40.50""}",as expected (6 checks),COMPLETED,VALID,76.4,,,results.json#B15
+B16,basket,False,I have RM10 and want dinner for 2 using chicken breast and broccoli. [out-of-stock],NO_FEASIBLE_RECIPE null,as expected (2 checks),CORRECT_REJECTION,NO_BASKET,17.4,,,results.json#B16
+B17,basket,False,I have RM15 and want dinner for 2 using chicken breast and broccoli. [out-of-stock],NO_FEASIBLE_RECIPE null,as expected (2 checks),CORRECT_REJECTION,NO_BASKET,16.1,,,results.json#B17
+B18,basket,False,I have RM25 and want dinner for 2 using chicken breast and broccoli. [out-of-stock],NO_FEASIBLE_RECIPE null,as expected (2 checks),CORRECT_REJECTION,NO_BASKET,16.0,,,results.json#B18
+B19,basket,False,I have RM30 and want dinner for 2 using chicken breast and broccoli. [out-of-stock],NO_FEASIBLE_RECIPE null,as expected (2 checks),CORRECT_REJECTION,NO_BASKET,18.4,,,results.json#B19
+B20,basket,False,I have RM45 and want dinner for 2 using chicken breast and broccoli. [out-of-stock],NO_FEASIBLE_RECIPE null,as expected (2 checks),CORRECT_REJECTION,NO_BASKET,15.3,,,results.json#B20
+B21,basket,False,I have RM10 and want dinner for 4 using chicken breast and broccoli. [out-of-stock],NO_FEASIBLE_RECIPE null,as expected (2 checks),CORRECT_REJECTION,NO_BASKET,14.6,,,results.json#B21
+B22,basket,False,I have RM15 and want dinner for 4 using chicken breast and broccoli. [out-of-stock],NO_FEASIBLE_RECIPE null,as expected (2 checks),CORRECT_REJECTION,NO_BASKET,20.8,,,results.json#B22
+B23,basket,False,I have RM25 and want dinner for 4 using chicken breast and broccoli. [out-of-stock],NO_FEASIBLE_RECIPE null,as expected (2 checks),CORRECT_REJECTION,NO_BASKET,15.3,,,results.json#B23
+B24,basket,False,I have RM30 and want dinner for 4 using chicken breast and broccoli. [out-of-stock],NO_FEASIBLE_RECIPE null,as expected (2 checks),CORRECT_REJECTION,NO_BASKET,15.8,,,results.json#B24
+B25,basket,False,I have RM45 and want dinner for 4 using chicken breast and broccoli. [out-of-stock],NO_FEASIBLE_RECIPE null,as expected (2 checks),CORRECT_REJECTION,NO_BASKET,17.9,,,results.json#B25
+B26,basket,False,I have RM10 and want dinner for 6 using chicken breast and broccoli. [out-of-stock],NO_FEASIBLE_RECIPE null,as expected (2 checks),CORRECT_REJECTION,NO_BASKET,14.9,,,results.json#B26
+B27,basket,False,I have RM15 and want dinner for 6 using chicken breast and broccoli. [out-of-stock],NO_FEASIBLE_RECIPE null,as expected (2 checks),CORRECT_REJECTION,NO_BASKET,15.9,,,results.json#B27
+B28,basket,False,I have RM25 and want dinner for 6 using chicken breast and broccoli. [out-of-stock],NO_FEASIBLE_RECIPE null,as expected (2 checks),CORRECT_REJECTION,NO_BASKET,16.0,,,results.json#B28
+B29,basket,False,I have RM30 and want dinner for 6 using chicken breast and broccoli. [out-of-stock],NO_FEASIBLE_RECIPE null,as expected (2 checks),CORRECT_REJECTION,NO_BASKET,19.5,,,results.json#B29
+B30,basket,False,I have RM45 and want dinner for 6 using chicken breast and broccoli. [out-of-stock],NO_FEASIBLE_RECIPE null,as expected (2 checks),CORRECT_REJECTION,NO_BASKET,20.5,,,results.json#B30
+E02,basket,False,I have RM20 and want dinner for 2 using chicken breast and broccoli. [missing-ingredient],NO_FEASIBLE_RECIPE null,as expected (2 checks),CORRECT_REJECTION,NO_BASKET,14.8,,,results.json#E02
+E03,basket,False,I have RM10 and want dinner for 2 using chicken breast and broccoli. [expired-discount],NO_FEASIBLE_RECIPE null,as expected (2 checks),CORRECT_REJECTION,NO_BASKET,23.8,,,results.json#E03
+E06,basket,False,I have RM20 and want dinner for 2 using chicken breast and broccoli. [small-packages],NO_FEASIBLE_RECIPE null,as expected (2 checks),CORRECT_REJECTION,NO_BASKET,20.1,,,results.json#E06
+E07,basket,False,I have RM20 and want dinner for 2 using chicken breast and broccoli. [service-unavailable],SERVICE_UNAVAILABLE null,as expected (2 checks),CORRECT_REJECTION,NO_BASKET,2042.2,,,results.json#E07
+R01,basket-random,True,"RM29 for 3; seed 20270108, 8 offers in 3 stores",cheapest basket RM15.10,as expected (5 checks),COMPLETED,VALID,69.9,,,results.json#R01
+R02,basket-random,True,"RM31 for 4; seed 20270108, 9 offers in 3 stores",cheapest basket RM21.00,as expected (5 checks),COMPLETED,VALID,70.6,,,results.json#R02
+R03,basket-random,False,"RM27 for 3; seed 20270108, 10 offers in 3 stores",no basket,as expected (1 checks),CORRECT_REJECTION,NO_BASKET,16.7,,,results.json#R03
+R04,basket-random,False,"RM19 for 4; seed 20270108, 3 offers in 3 stores",no basket,as expected (1 checks),CORRECT_REJECTION,NO_BASKET,17.9,,,results.json#R04
+R05,basket-random,True,"RM55 for 4; seed 20270108, 10 offers in 3 stores",cheapest basket RM15.00,as expected (5 checks),COMPLETED,VALID,87.4,,,results.json#R05
+R06,basket-random,False,"RM18 for 6; seed 20270108, 5 offers in 3 stores",no basket,as expected (1 checks),CORRECT_REJECTION,NO_BASKET,18.2,,,results.json#R06
+R07,basket-random,True,"RM20 for 1; seed 20270108, 9 offers in 3 stores",cheapest basket RM13.40,as expected (5 checks),COMPLETED,VALID,66.7,,,results.json#R07
+R08,basket-random,True,"RM17 for 1; seed 20270108, 8 offers in 3 stores",cheapest basket RM13.60,as expected (5 checks),COMPLETED,VALID,63.6,,,results.json#R08
+R09,basket-random,False,"RM55 for 6; seed 20270108, 4 offers in 3 stores",no basket,as expected (1 checks),CORRECT_REJECTION,NO_BASKET,20.9,,,results.json#R09
+R10,basket-random,True,"RM50 for 1; seed 20270108, 14 offers in 3 stores",cheapest basket RM4.00,as expected (5 checks),COMPLETED,VALID,67.3,,,results.json#R10
+R11,basket-random,True,"RM44 for 5; seed 20270108, 14 offers in 3 stores",cheapest basket RM12.90,as expected (5 checks),COMPLETED,VALID,84.4,,,results.json#R11
+R12,basket-random,True,"RM60 for 1; seed 20270108, 13 offers in 3 stores",cheapest basket RM4.40,as expected (5 checks),COMPLETED,VALID,71.1,,,results.json#R12
+R13,basket-random,False,"RM38 for 3; seed 20270108, 5 offers in 3 stores",no basket,as expected (1 checks),CORRECT_REJECTION,NO_BASKET,17.1,,,results.json#R13
+R14,basket-random,True,"RM26 for 2; seed 20270108, 9 offers in 3 stores",cheapest basket RM5.90,as expected (5 checks),COMPLETED,VALID,65.1,,,results.json#R14
+R15,basket-random,True,"RM43 for 5; seed 20270108, 6 offers in 3 stores",cheapest basket RM16.00,as expected (5 checks),COMPLETED,VALID,71.3,,,results.json#R15
+R16,basket-random,True,"RM33 for 4; seed 20270108, 7 offers in 3 stores",cheapest basket RM24.80,as expected (5 checks),COMPLETED,VALID,79.4,,,results.json#R16
+R17,basket-random,False,"RM38 for 6; seed 20270108, 10 offers in 3 stores",no basket,as expected (1 checks),CORRECT_REJECTION,NO_BASKET,22.2,,,results.json#R17
+R18,basket-random,True,"RM31 for 5; seed 20270108, 10 offers in 3 stores",cheapest basket RM16.00,as expected (5 checks),COMPLETED,VALID,64.6,,,results.json#R18
+R19,basket-random,True,"RM57 for 5; seed 20270108, 4 offers in 3 stores",cheapest basket RM17.80,as expected (5 checks),COMPLETED,VALID,63.0,,,results.json#R19
+R20,basket-random,True,"RM31 for 5; seed 20270108, 5 offers in 3 stores",cheapest basket RM22.10,as expected (5 checks),COMPLETED,VALID,70.1,,,results.json#R20
+R21,basket-random,True,"RM42 for 2; seed 20270108, 9 offers in 3 stores",cheapest basket RM14.70,as expected (5 checks),COMPLETED,VALID,62.5,,,results.json#R21
+R22,basket-random,True,"RM56 for 6; seed 20270108, 15 offers in 3 stores",cheapest basket RM18.80,as expected (5 checks),COMPLETED,VALID,78.8,,,results.json#R22
+R23,basket-random,False,"RM24 for 3; seed 20270108, 10 offers in 3 stores",no basket,as expected (1 checks),CORRECT_REJECTION,NO_BASKET,21.3,,,results.json#R23
+R24,basket-random,True,"RM56 for 4; seed 20270108, 11 offers in 3 stores",cheapest basket RM21.80,as expected (5 checks),COMPLETED,VALID,63.0,,,results.json#R24
+R25,basket-random,True,"RM36 for 1; seed 20270108, 13 offers in 3 stores",cheapest basket RM3.60,as expected (5 checks),COMPLETED,VALID,60.7,,,results.json#R25
+R26,basket-random,True,"RM46 for 4; seed 20270108, 10 offers in 3 stores",cheapest basket RM22.20,as expected (5 checks),COMPLETED,VALID,61.8,,,results.json#R26
+R27,basket-random,False,"RM18 for 5; seed 20270108, 12 offers in 3 stores",no basket,as expected (1 checks),CORRECT_REJECTION,NO_BASKET,20.5,,,results.json#R27
+R28,basket-random,True,"RM17 for 1; seed 20270108, 10 offers in 3 stores",cheapest basket RM10.60,as expected (5 checks),COMPLETED,VALID,62.9,,,results.json#R28
+R29,basket-random,True,"RM19 for 2; seed 20270108, 11 offers in 3 stores",cheapest basket RM15.30,as expected (5 checks),COMPLETED,VALID,80.3,,,results.json#R29
+R30,basket-random,True,"RM38 for 4; seed 20270108, 14 offers in 3 stores",cheapest basket RM6.80,as expected (5 checks),COMPLETED,VALID,75.5,,,results.json#R30
+R31,basket-random,True,"RM33 for 1; seed 20270108, 8 offers in 3 stores",cheapest basket RM7.80,as expected (5 checks),COMPLETED,VALID,63.3,,,results.json#R31
+R32,basket-random,False,"RM27 for 6; seed 20270108, 11 offers in 3 stores",no basket,as expected (1 checks),CORRECT_REJECTION,NO_BASKET,27.3,,,results.json#R32
+R33,basket-random,True,"RM48 for 1; seed 20270108, 11 offers in 3 stores",cheapest basket RM11.20,as expected (5 checks),COMPLETED,VALID,65.8,,,results.json#R33
+R34,basket-random,True,"RM52 for 4; seed 20270108, 12 offers in 3 stores",cheapest basket RM14.80,as expected (5 checks),COMPLETED,VALID,79.5,,,results.json#R34
+R35,basket-random,False,"RM17 for 2; seed 20270108, 8 offers in 3 stores",no basket,as expected (1 checks),CORRECT_REJECTION,NO_BASKET,24.1,,,results.json#R35
+R36,basket-random,False,"RM9 for 6; seed 20270108, 8 offers in 3 stores",no basket,as expected (1 checks),CORRECT_REJECTION,NO_BASKET,18.9,,,results.json#R36
+R37,basket-random,True,"RM22 for 5; seed 20270108, 11 offers in 3 stores",cheapest basket RM19.60,as expected (5 checks),COMPLETED,VALID,68.5,,,results.json#R37
+R38,basket-random,False,"RM15 for 3; seed 20270108, 9 offers in 3 stores",no basket,as expected (1 checks),CORRECT_REJECTION,NO_BASKET,17.2,,,results.json#R38
+R39,basket-random,False,"RM48 for 5; seed 20270108, 10 offers in 3 stores",no basket,as expected (1 checks),CORRECT_REJECTION,NO_BASKET,17.9,,,results.json#R39
+R40,basket-random,True,"RM54 for 4; seed 20270108, 16 offers in 3 stores",cheapest basket RM11.00,as expected (5 checks),COMPLETED,VALID,64.9,,,results.json#R40
+J01,journey,False,Listing switched off after the match,Refused; cart kept,as expected (3 checks),CORRECT_REJECTION,NO_BASKET,62.4,,,results.json#J01
+J02,journey,False,Price raised RM4.50 to RM5.25 after the match,Refused; cart kept,as expected (3 checks),CORRECT_REJECTION,NO_BASKET,47.6,,,results.json#J02
+J03,journey,False,Price lowered RM4.50 to RM4.00 after the match,Refused; customer sees a fresh price first,as expected (3 checks),CORRECT_REJECTION,NO_BASKET,46.6,,,results.json#J03
+J04,journey,False,Stock recounted to 0 after the match,Refused; cart kept,as expected (3 checks),CORRECT_REJECTION,NO_BASKET,54.0,,,results.json#J04
+J05,journey,False,Listing expired after the match,Refused; cart kept,as expected (3 checks),CORRECT_REJECTION,NO_BASKET,48.1,,,results.json#J05
+J06,journey,False,Every pickup place taken after the match,Refused; cart kept,as expected (3 checks),CORRECT_REJECTION,NO_BASKET,52.7,,,results.json#J06
+J07,journey,True,"Price raised after the match, then the customer asks again",New price shown and bought,as expected (6 checks),COMPLETED,VALID,109.1,,,results.json#J07
+J08,journey,False,"Quote of another customer, and an unknown quote",Both not found; carts empty,as expected (4 checks),CORRECT_REJECTION,NO_BASKET,50.8,,,results.json#J08
+J09,journey,False,"Import with confirmed=false, without confirmation, and with a client price",All invalid; cart empty,as expected (5 checks),CORRECT_REJECTION,NO_BASKET,59.9,,,results.json#J09
+J10,journey,False,Cart changed on another device before confirming,Refused; the newer cart is kept,as expected (3 checks),CORRECT_REJECTION,NO_BASKET,48.8,,,results.json#J10
+J11,journey,True,Existing cart replaced after confirmation with the current revision,Basket replaces the cart and is bought,as expected (3 checks),COMPLETED,NO_BASKET,65.7,,,results.json#J11
+J12,journey,False,"Baskets that cannot exist: two stores, duplicate line, zero, too many, unknown",Each refused; cart empty,as expected (6 checks),CORRECT_REJECTION,NO_BASKET,31.5,,,results.json#J12
+J22,journey,False,Invalid cart body,Refused with the contract's problem code,"problem body: [400, null]",FAILED,NO_BASKET,4.6,MARKETPLACE,,results.json#J22
+J13,journey,False,Price changed between cart and checkout,Checkout refused; no order and nothing reserved,as expected (5 checks),CORRECT_REJECTION,NO_BASKET,58.4,,,results.json#J13
+J14,journey,False,Stock gone between cart and checkout,Checkout refused; no order and nothing reserved,as expected (5 checks),CORRECT_REJECTION,NO_BASKET,59.2,,,results.json#J14
+J15,journey,False,Listing expired between cart and checkout,Checkout refused; no order and nothing reserved,as expected (5 checks),CORRECT_REJECTION,NO_BASKET,54.6,,,results.json#J15
+J16,journey,False,Pickup time filled between cart and checkout,Checkout refused; no order and nothing reserved,as expected (5 checks),CORRECT_REJECTION,NO_BASKET,59.4,,,results.json#J16
+J17,journey,True,"Checkout sent three times with one key, then misused",One order; stock reserved once,as expected (7 checks),COMPLETED,NO_BASKET,95.0,,,results.json#J17
+J18,journey,True,Two customers buy the last packages at the same moment,Exactly one order,as expected (4 checks),COMPLETED,NO_BASKET,153.7,,,results.json#J18
+J19,journey,True,Order cancelled twice,Cancelled once and stock released once,as expected (6 checks),COMPLETED,NO_BASKET,74.4,,,results.json#J19
+J20,journey,True,"Price, stock and listing change after the order",Order unchanged for its owner; hidden from others,as expected (5 checks),COMPLETED,NO_BASKET,82.4,,,results.json#J20
+P01,pantry-plan,True,"2 days, 2 people, RM30","RM24.20 shared basket, saved, bought",as expected (7 checks),COMPLETED,VALID,107.2,,,results.json#P01
+P02,pantry-plan,True,"3 days, 2 people, RM30",RM26.70 shared basket; 100 g and 150 g left,as expected (7 checks),COMPLETED,VALID,88.6,,,results.json#P02
+P03,pantry-plan,True,2 days with 600 g pantry chicken,"Only broccoli bought, RM5.00; pantry not reduced by planning",as expected (8 checks),COMPLETED,VALID,111.5,,,results.json#P03
+P04,pantry-plan,True,Match using 300 g confirmed pantry chicken,"Only broccoli bought, RM4.50",as expected (5 checks),COMPLETED,VALID,77.0,,,results.json#P04
+P05,pantry-plan,False,Match claiming 300 g chicken that is not in the pantry,"Clarification, no basket",as expected (1 checks),CORRECT_REJECTION,NO_BASKET,4.1,,,results.json#P05
+P06,pantry-plan,True,"Saved plan opened from a new session, listed and deleted",Same plan; private; gone after deletion,as expected (8 checks),COMPLETED,VALID,52.9,,,results.json#P06
+P07,pantry-plan,True,"Use 100 g of 600 g; repeat, skip confirmation, use too much",500 g left; the others change nothing,as expected (4 checks),COMPLETED,NO_BASKET,41.5,,,results.json#P07
+P08,pantry-plan,False,2-day plan when the store recorded no label dates,Withheld: unverified storage,as expected (1 checks),CORRECT_REJECTION,NO_BASKET,21.0,,MERCHANT_METADATA,results.json#P08
+P09,pantry-plan,False,2-day plan with a peanut allergy; no product has allergen evidence,Withheld,as expected (1 checks),CORRECT_REJECTION,NO_BASKET,22.3,,MERCHANT_METADATA,results.json#P09
+P10,pantry-plan,False,"2-day plan with RM24.19, one sen short",Not feasible because of the budget,as expected (1 checks),CORRECT_REJECTION,NO_BASKET,21.3,,,results.json#P10
+P11,pantry-plan,False,4-day plan,Invalid: 2 or 3 days only,as expected (1 checks),CORRECT_REJECTION,NO_BASKET,8.9,,,results.json#P11
+X01,repair,True,"Price of the 500 g chicken rises RM9.60 to RM11.20, budget RM26","Large pack instead, RM24.60, bought",as expected (15 checks),COMPLETED,VALID,146.5,,,results.json#X01
+X02,repair,True,"The same price rise, budget RM40","Any valid basket within RM40, bought",as expected (14 checks),COMPLETED,VALID,165.2,,,results.json#X02
+X03,repair,True,500 g chicken recounted from 4 to 1,"Large pack instead, RM24.60, bought",as expected (15 checks),COMPLETED,VALID,154.6,,,results.json#X03
+X04,repair,True,500 g chicken expires,"Large pack instead, RM24.60, bought","reason shown matches the change: [""STOCK""]",FAILED,VALID,169.1,AI_MODEL,,results.json#X04
+X05,repair,True,Price rise; the customer keeps the current plan,"Plan, version and cart unchanged",as expected (7 checks),COMPLETED,VALID,103.8,,,results.json#X05
+X06,repair,False,All chicken sold out,No repair; the reason is stock; plan kept,"reason shown is stock: [""BUDGET"", ""STOCK""]",FAILED,VALID,58.2,AI_MODEL,,results.json#X06
+X07,repair,False,Both chicken prices rise above the budget of RM25,No repair; the reason is the budget,as expected (4 checks),CORRECT_REJECTION,VALID,52.3,,,results.json#X07
+X08,repair,True,Nothing changed,Plan reported as current,as expected (4 checks),COMPLETED,VALID,47.8,,,results.json#X08
+X09,repair,True,"Plan bought, then the price rises and the plan is repaired",The order does not change,as expected (8 checks),COMPLETED,VALID,156.8,,,results.json#X09
+X10,repair,False,"Old plan version sent, and a draft confirmed after the price rose again",Both refused,as expected (5 checks),CORRECT_REJECTION,VALID,56.9,,,results.json#X10
+X11,repair,True,Pantry chicken in the plan is used up,"Chicken bought instead, within RM30",as expected (9 checks),COMPLETED,VALID,143.0,,,results.json#X11
+W01,what-if,True,Budget RM30 to RM40,"Same basket, more left; bought",as expected (10 checks),COMPLETED,VALID,119.5,,,results.json#W01
+W02,what-if,True,2 people to 1,RM12.10; bought,as expected (10 checks),COMPLETED,VALID,121.6,,,results.json#W02
+W03,what-if,False,Budget RM30 to RM20,Not feasible: budget; plan kept,as expected (5 checks),CORRECT_REJECTION,VALID,57.7,,,results.json#W03
+W04,what-if,False,2 people to 20 with RM30,Not feasible; plan kept,as expected (5 checks),CORRECT_REJECTION,VALID,51.5,,,results.json#W04
+W05,what-if,True,Include 600 g pantry chicken added after planning,RM5.00; bought,as expected (9 checks),COMPLETED,VALID,121.7,,,results.json#W05
+W06,what-if,True,Swap broccoli for cauliflower with the curated rule,Refused without agreement; then RM22.20 and bought,as expected (11 checks),COMPLETED,VALID,157.6,,,results.json#W06
+C01,camera-personal,False,Photo sent while recognition is switched off,Refused with no guess; manual entry works,as expected (3 checks),CORRECT_REJECTION,NO_BASKET,25.0,,,results.json#C01
+C02,camera-personal,False,Feedback without consent,Off by default; feedback refused; nothing stored,as expected (4 checks),CORRECT_REJECTION,NO_BASKET,43.7,,,results.json#C02
+C03,camera-personal,True,"Consent, feedback twice, reset, feedback, withdrawal",Stored once; reset keeps consent; withdrawal deletes,as expected (10 checks),COMPLETED,VALID,235.6,,,results.json#C03
+W07,what-if,True,Another recipe on day 2 (added after planning),RM14.60; bought,"only day 2 changes: [""CHANGED"", [""d10b7fc9-038c-4c07-835b-5c009da16f73"", ""d10b7fc9-038c-4c07-835b-5c009da16f73""]]",FAILED,VALID,72.4,AI_MODEL,,results.json#W07

@@ -1,0 +1,24 @@
+{
+  "seeds": [
+    701,
+    702,
+    703,
+    704,
+    705,
+    706,
+    707,
+    708,
+    709,
+    710,
+    711,
+    712
+  ],
+  "preferred": [
+    1,
+    2
+  ],
+  "trainingEpisodes": 20,
+  "evaluationEpisodes": 20,
+  "evidence": "SIMULATED_PREFERENCE",
+  "sourceSha256": "bad5aa3de9def8cd853f34c1585df8a8716a2db1c5bd81fd95b0c78d1f6e212e"
+}

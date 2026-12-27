@@ -1,0 +1,550 @@
+{
+  "version" : "platera.merchant-evaluation.v1",
+  "scope" : "Synthetic development evaluation only; no real product safety evidence",
+  "referenceTime" : "2030-01-15T00:00:00Z",
+  "allergenEvidence" : "UNKNOWN",
+  "stores" : [ {
+    "id" : "a7100000-0000-4000-8000-000000000001",
+    "name" : "Simulated Scenario Grocer",
+    "city" : "Johor Bahru"
+  }, {
+    "id" : "a7100000-0000-4000-8000-000000000002",
+    "name" : "Simulated Second Grocer",
+    "city" : "Johor Bahru"
+  } ],
+  "baselineStock" : [ {
+    "listingId" : "a7300000-0000-4000-8000-000000000001",
+    "storeId" : "a7100000-0000-4000-8000-000000000001",
+    "productId" : "a7200000-0000-4000-8000-000000000001",
+    "ingredientId" : "30000000-0000-4000-8000-000000000001",
+    "name" : "Chicken breast, 500 g",
+    "packageQuantity" : 500.000,
+    "packageUnit" : "G",
+    "originalPrice" : 16.00,
+    "discountedPrice" : 9.60,
+    "expiresAt" : "2030-01-20T12:00:00Z",
+    "onHand" : 5,
+    "reserved" : 1,
+    "eligibility" : "AVAILABLE",
+    "category" : "Meat",
+    "description" : null
+  }, {
+    "listingId" : "a7300000-0000-4000-8000-000000000002",
+    "storeId" : "a7100000-0000-4000-8000-000000000001",
+    "productId" : "a7200000-0000-4000-8000-000000000002",
+    "ingredientId" : "30000000-0000-4000-8000-000000000001",
+    "name" : "Chicken breast, 1 kg",
+    "packageQuantity" : 1000.000,
+    "packageUnit" : "G",
+    "originalPrice" : 28.00,
+    "discountedPrice" : 19.60,
+    "expiresAt" : "2030-01-20T12:00:00Z",
+    "onHand" : 3,
+    "reserved" : 0,
+    "eligibility" : "AVAILABLE",
+    "category" : "Meat",
+    "description" : null
+  }, {
+    "listingId" : "a7300000-0000-4000-8000-000000000003",
+    "storeId" : "a7100000-0000-4000-8000-000000000001",
+    "productId" : "a7200000-0000-4000-8000-000000000003",
+    "ingredientId" : null,
+    "name" : "Chicken-flavour instant noodles, 5 x 70 g",
+    "packageQuantity" : 5.000,
+    "packageUnit" : "EACH",
+    "originalPrice" : 6.50,
+    "discountedPrice" : 3.90,
+    "expiresAt" : "2030-03-01T00:00:00Z",
+    "onHand" : 10,
+    "reserved" : 0,
+    "eligibility" : "AVAILABLE",
+    "category" : "Pantry",
+    "description" : null
+  }, {
+    "listingId" : "a7300000-0000-4000-8000-000000000004",
+    "storeId" : "a7100000-0000-4000-8000-000000000001",
+    "productId" : "a7200000-0000-4000-8000-000000000004",
+    "ingredientId" : "30000000-0000-4000-8000-000000000002",
+    "name" : "Broccoli florets, 250 g",
+    "packageQuantity" : 250.000,
+    "packageUnit" : "G",
+    "originalPrice" : 5.00,
+    "discountedPrice" : 2.50,
+    "expiresAt" : "2030-01-18T12:00:00Z",
+    "onHand" : 4,
+    "reserved" : 0,
+    "eligibility" : "AVAILABLE",
+    "category" : "Vegetables",
+    "description" : null
+  }, {
+    "listingId" : "a7300000-0000-4000-8000-000000000005",
+    "storeId" : "a7100000-0000-4000-8000-000000000001",
+    "productId" : "a7200000-0000-4000-8000-000000000005",
+    "ingredientId" : "30000000-0000-4000-8000-000000000003",
+    "name" : "Cauliflower, 400 g",
+    "packageQuantity" : 400.000,
+    "packageUnit" : "G",
+    "originalPrice" : 6.00,
+    "discountedPrice" : 3.00,
+    "expiresAt" : "2030-01-19T12:00:00Z",
+    "onHand" : 2,
+    "reserved" : 2,
+    "eligibility" : "OUT_OF_STOCK",
+    "category" : "Vegetables",
+    "description" : null
+  }, {
+    "listingId" : "a7300000-0000-4000-8000-000000000006",
+    "storeId" : "a7100000-0000-4000-8000-000000000001",
+    "productId" : "a7200000-0000-4000-8000-000000000006",
+    "ingredientId" : null,
+    "name" : "Fresh milk, 1 L",
+    "packageQuantity" : 1000.000,
+    "packageUnit" : "ML",
+    "originalPrice" : 7.50,
+    "discountedPrice" : 4.50,
+    "expiresAt" : "2030-01-17T00:00:00Z",
+    "onHand" : 6,
+    "reserved" : 0,
+    "eligibility" : "AVAILABLE",
+    "category" : "Dairy",
+    "description" : null
+  }, {
+    "listingId" : "a7300000-0000-4000-8000-000000000007",
+    "storeId" : "a7100000-0000-4000-8000-000000000001",
+    "productId" : "a7200000-0000-4000-8000-000000000007",
+    "ingredientId" : "30000000-0000-4000-8000-000000000002",
+    "name" : "Broccoli, 300 g",
+    "packageQuantity" : 300.000,
+    "packageUnit" : "G",
+    "originalPrice" : 5.50,
+    "discountedPrice" : 2.20,
+    "expiresAt" : "2030-01-14T00:00:00Z",
+    "onHand" : 3,
+    "reserved" : 0,
+    "eligibility" : "EXPIRED",
+    "category" : "Vegetables",
+    "description" : null
+  }, {
+    "listingId" : "a7300000-0000-4000-8000-000000000008",
+    "storeId" : "a7100000-0000-4000-8000-000000000001",
+    "productId" : "a7200000-0000-4000-8000-000000000008",
+    "ingredientId" : "30000000-0000-4000-8000-000000000001",
+    "name" : "Chicken thigh fillet, 500 g",
+    "packageQuantity" : 500.000,
+    "packageUnit" : "G",
+    "originalPrice" : 14.00,
+    "discountedPrice" : 7.00,
+    "expiresAt" : "2030-01-20T12:00:00Z",
+    "onHand" : 4,
+    "reserved" : 0,
+    "eligibility" : "INACTIVE",
+    "category" : "Meat",
+    "description" : null
+  }, {
+    "listingId" : "a7300000-0000-4000-8000-000000000009",
+    "storeId" : "a7100000-0000-4000-8000-000000000001",
+    "productId" : "a7200000-0000-4000-8000-000000000009",
+    "ingredientId" : "30000000-0000-4000-8000-000000000002",
+    "name" : "Broccoli, 500 g",
+    "packageQuantity" : 500.000,
+    "packageUnit" : "G",
+    "originalPrice" : 8.00,
+    "discountedPrice" : 4.00,
+    "expiresAt" : "2030-01-20T12:00:00Z",
+    "onHand" : 4,
+    "reserved" : 0,
+    "eligibility" : "INACTIVE",
+    "category" : "Vegetables",
+    "description" : null
+  }, {
+    "listingId" : "a7300000-0000-4000-8000-000000000010",
+    "storeId" : "a7100000-0000-4000-8000-000000000001",
+    "productId" : "a7200000-0000-4000-8000-000000000001",
+    "ingredientId" : "30000000-0000-4000-8000-000000000001",
+    "name" : "Chicken breast, 500 g",
+    "packageQuantity" : 500.000,
+    "packageUnit" : "G",
+    "originalPrice" : 16.00,
+    "discountedPrice" : 8.50,
+    "expiresAt" : "2030-01-19T12:00:00Z",
+    "onHand" : 1,
+    "reserved" : 0,
+    "eligibility" : "AVAILABLE",
+    "category" : "Meat",
+    "description" : null
+  }, {
+    "listingId" : "a7300000-0000-4000-8000-000000000011",
+    "storeId" : "a7100000-0000-4000-8000-000000000002",
+    "productId" : "a7200000-0000-4000-8000-000000000004",
+    "ingredientId" : "30000000-0000-4000-8000-000000000002",
+    "name" : "Broccoli florets, 250 g",
+    "packageQuantity" : 250.000,
+    "packageUnit" : "G",
+    "originalPrice" : 5.00,
+    "discountedPrice" : 2.00,
+    "expiresAt" : "2030-01-19T12:00:00Z",
+    "onHand" : 4,
+    "reserved" : 0,
+    "eligibility" : "AVAILABLE",
+    "category" : "Vegetables",
+    "description" : null
+  } ],
+  "labelDates" : [ {
+    "listingId" : "a7300000-0000-4000-8000-000000000001",
+    "validUntil" : "2030-01-17T00:00:00Z",
+    "reviewedAt" : "2030-01-14T12:00:00Z",
+    "source" : "SYNTHETIC_EVALUATION_ONLY"
+  }, {
+    "listingId" : "a7300000-0000-4000-8000-000000000002",
+    "validUntil" : "2030-01-17T00:00:00Z",
+    "reviewedAt" : "2030-01-14T12:00:00Z",
+    "source" : "SYNTHETIC_EVALUATION_ONLY"
+  }, {
+    "listingId" : "a7300000-0000-4000-8000-000000000004",
+    "validUntil" : "2030-01-17T00:00:00Z",
+    "reviewedAt" : "2030-01-14T12:00:00Z",
+    "source" : "SYNTHETIC_EVALUATION_ONLY"
+  }, {
+    "listingId" : "a7300000-0000-4000-8000-000000000010",
+    "validUntil" : "2030-01-17T00:00:00Z",
+    "reviewedAt" : "2030-01-14T12:00:00Z",
+    "source" : "SYNTHETIC_EVALUATION_ONLY"
+  } ],
+  "planMealTimes" : {
+    "MER5-P01" : [ "2030-01-15T06:00:00Z", "2030-01-16T06:00:00Z" ],
+    "MER5-P02" : [ "2030-01-15T06:00:00Z", "2030-01-16T06:00:00Z" ],
+    "MER5-P03" : [ "2030-01-15T06:00:00Z", "2030-01-17T00:00:00Z" ]
+  },
+  "dailyDemandGrams" : {
+    "MER5-P01" : [ {
+      "30000000-0000-4000-8000-000000000001" : 300,
+      "30000000-0000-4000-8000-000000000002" : 125
+    }, {
+      "30000000-0000-4000-8000-000000000001" : 300,
+      "30000000-0000-4000-8000-000000000002" : 125
+    } ],
+    "MER5-P02" : [ {
+      "30000000-0000-4000-8000-000000000001" : 200,
+      "30000000-0000-4000-8000-000000000002" : 600
+    }, {
+      "30000000-0000-4000-8000-000000000001" : 200,
+      "30000000-0000-4000-8000-000000000002" : 600
+    } ]
+  },
+  "substitutionCandidates" : [ {
+    "ingredientId" : "30000000-0000-4000-8000-000000000002",
+    "replacementId" : "30000000-0000-4000-8000-000000000003",
+    "unit" : "G",
+    "ratio" : "1.0000",
+    "condition" : "Use only for the synthetic chicken and broccoli skillet with user approval.",
+    "rationale" : "An equal mass of cauliflower florets is an optional texture variation for this example dish."
+  } ],
+  "pickupSlots" : [ {
+    "capacity" : 1,
+    "endsAt" : "2030-01-15T02:00:00Z",
+    "id" : "a7400000-0000-4000-8000-000000000001",
+    "reserved" : 0,
+    "startsAt" : "2030-01-15T01:00:00Z",
+    "storeId" : "a7100000-0000-4000-8000-000000000001"
+  }, {
+    "capacity" : 1,
+    "endsAt" : "2030-01-15T03:00:00Z",
+    "id" : "a7400000-0000-4000-8000-000000000002",
+    "reserved" : 0,
+    "startsAt" : "2030-01-15T02:00:00Z",
+    "storeId" : "a7100000-0000-4000-8000-000000000002"
+  } ],
+  "snapshots" : {
+    "MER5-S00" : [ {
+      "id" : "a7300000-0000-4000-8000-000000000001",
+      "storeId" : "a7100000-0000-4000-8000-000000000001",
+      "productId" : "a7200000-0000-4000-8000-000000000001",
+      "ingredientId" : "30000000-0000-4000-8000-000000000001",
+      "name" : "Chicken breast, 500 g",
+      "packageQuantity" : "500.000",
+      "packageUnit" : "G",
+      "discountedPrice" : "9.60",
+      "availablePackages" : 4,
+      "expiresAt" : "2030-01-20T12:00:00Z"
+    }, {
+      "id" : "a7300000-0000-4000-8000-000000000002",
+      "storeId" : "a7100000-0000-4000-8000-000000000001",
+      "productId" : "a7200000-0000-4000-8000-000000000002",
+      "ingredientId" : "30000000-0000-4000-8000-000000000001",
+      "name" : "Chicken breast, 1 kg",
+      "packageQuantity" : "1000.000",
+      "packageUnit" : "G",
+      "discountedPrice" : "19.60",
+      "availablePackages" : 3,
+      "expiresAt" : "2030-01-20T12:00:00Z"
+    }, {
+      "id" : "a7300000-0000-4000-8000-000000000003",
+      "storeId" : "a7100000-0000-4000-8000-000000000001",
+      "productId" : "a7200000-0000-4000-8000-000000000003",
+      "ingredientId" : null,
+      "name" : "Chicken-flavour instant noodles, 5 x 70 g",
+      "packageQuantity" : "5.000",
+      "packageUnit" : "EACH",
+      "discountedPrice" : "3.90",
+      "availablePackages" : 10,
+      "expiresAt" : "2030-03-01T00:00:00Z"
+    }, {
+      "id" : "a7300000-0000-4000-8000-000000000004",
+      "storeId" : "a7100000-0000-4000-8000-000000000001",
+      "productId" : "a7200000-0000-4000-8000-000000000004",
+      "ingredientId" : "30000000-0000-4000-8000-000000000002",
+      "name" : "Broccoli florets, 250 g",
+      "packageQuantity" : "250.000",
+      "packageUnit" : "G",
+      "discountedPrice" : "2.50",
+      "availablePackages" : 4,
+      "expiresAt" : "2030-01-18T12:00:00Z"
+    }, {
+      "id" : "a7300000-0000-4000-8000-000000000006",
+      "storeId" : "a7100000-0000-4000-8000-000000000001",
+      "productId" : "a7200000-0000-4000-8000-000000000006",
+      "ingredientId" : null,
+      "name" : "Fresh milk, 1 L",
+      "packageQuantity" : "1000.000",
+      "packageUnit" : "ML",
+      "discountedPrice" : "4.50",
+      "availablePackages" : 6,
+      "expiresAt" : "2030-01-17T00:00:00Z"
+    }, {
+      "id" : "a7300000-0000-4000-8000-000000000010",
+      "storeId" : "a7100000-0000-4000-8000-000000000001",
+      "productId" : "a7200000-0000-4000-8000-000000000001",
+      "ingredientId" : "30000000-0000-4000-8000-000000000001",
+      "name" : "Chicken breast, 500 g",
+      "packageQuantity" : "500.000",
+      "packageUnit" : "G",
+      "discountedPrice" : "8.50",
+      "availablePackages" : 1,
+      "expiresAt" : "2030-01-19T12:00:00Z"
+    }, {
+      "id" : "a7300000-0000-4000-8000-000000000011",
+      "storeId" : "a7100000-0000-4000-8000-000000000002",
+      "productId" : "a7200000-0000-4000-8000-000000000004",
+      "ingredientId" : "30000000-0000-4000-8000-000000000002",
+      "name" : "Broccoli florets, 250 g",
+      "packageQuantity" : "250.000",
+      "packageUnit" : "G",
+      "discountedPrice" : "2.00",
+      "availablePackages" : 4,
+      "expiresAt" : "2030-01-19T12:00:00Z"
+    } ],
+    "MER5-S01" : {
+      "relativeTo" : "MER5-S00",
+      "removed" : [ "a7300000-0000-4000-8000-000000000010" ],
+      "upserted" : [ ]
+    },
+    "MER5-S02" : {
+      "relativeTo" : "MER5-S00",
+      "removed" : [ "a7300000-0000-4000-8000-000000000010" ],
+      "upserted" : [ {
+        "id" : "a7300000-0000-4000-8000-000000000001",
+        "storeId" : "a7100000-0000-4000-8000-000000000001",
+        "productId" : "a7200000-0000-4000-8000-000000000001",
+        "ingredientId" : "30000000-0000-4000-8000-000000000001",
+        "name" : "Chicken breast, 500 g",
+        "packageQuantity" : "500.000",
+        "packageUnit" : "G",
+        "discountedPrice" : "11.20",
+        "availablePackages" : 4,
+        "expiresAt" : "2030-01-20T12:00:00Z"
+      } ]
+    },
+    "MER5-S03" : {
+      "relativeTo" : "MER5-S00",
+      "removed" : [ "a7300000-0000-4000-8000-000000000002", "a7300000-0000-4000-8000-000000000010" ],
+      "upserted" : [ {
+        "id" : "a7300000-0000-4000-8000-000000000001",
+        "storeId" : "a7100000-0000-4000-8000-000000000001",
+        "productId" : "a7200000-0000-4000-8000-000000000001",
+        "ingredientId" : "30000000-0000-4000-8000-000000000001",
+        "name" : "Chicken breast, 500 g",
+        "packageQuantity" : "500.000",
+        "packageUnit" : "G",
+        "discountedPrice" : "11.20",
+        "availablePackages" : 4,
+        "expiresAt" : "2030-01-20T12:00:00Z"
+      } ]
+    },
+    "MER5-S04" : {
+      "relativeTo" : "MER5-S00",
+      "removed" : [ "a7300000-0000-4000-8000-000000000001", "a7300000-0000-4000-8000-000000000002", "a7300000-0000-4000-8000-000000000010" ],
+      "upserted" : [ ]
+    },
+    "MER5-S05" : {
+      "relativeTo" : "MER5-S00",
+      "removed" : [ "a7300000-0000-4000-8000-000000000001", "a7300000-0000-4000-8000-000000000002", "a7300000-0000-4000-8000-000000000010" ],
+      "upserted" : [ {
+        "id" : "a7300000-0000-4000-8000-000000000005",
+        "storeId" : "a7100000-0000-4000-8000-000000000001",
+        "productId" : "a7200000-0000-4000-8000-000000000005",
+        "ingredientId" : "30000000-0000-4000-8000-000000000003",
+        "name" : "Cauliflower, 400 g",
+        "packageQuantity" : "400.000",
+        "packageUnit" : "G",
+        "discountedPrice" : "3.00",
+        "availablePackages" : 2,
+        "expiresAt" : "2030-01-19T12:00:00Z"
+      } ]
+    },
+    "MER5-S06" : {
+      "relativeTo" : "MER5-S00",
+      "removed" : [ "a7300000-0000-4000-8000-000000000001", "a7300000-0000-4000-8000-000000000002", "a7300000-0000-4000-8000-000000000003", "a7300000-0000-4000-8000-000000000004", "a7300000-0000-4000-8000-000000000006", "a7300000-0000-4000-8000-000000000010" ],
+      "upserted" : [ ]
+    }
+  },
+  "snapshotChanges" : {
+    "MER5-S01" : "Recount listing 10 from one package to zero",
+    "MER5-S02" : "Raise listing 1 from MYR 9.60 to 11.20",
+    "MER5-S03" : "Set listing 2 expiry to the snapshot reference time",
+    "MER5-S04" : "Deactivate listing 1",
+    "MER5-S05" : "Recount listing 5 from two to four with two reserved",
+    "MER5-S06" : "Fill the first store's only pickup place"
+  },
+  "basketCases" : {
+    "MER5-Q01" : {
+      "snapshot" : "MER5-S00",
+      "demandGrams" : {
+        "30000000-0000-4000-8000-000000000001" : 600,
+        "30000000-0000-4000-8000-000000000002" : 400
+      },
+      "budgetMyr" : "23.10",
+      "expectedMinimumMyr" : "23.10",
+      "expectedPackages" : {
+        "a7300000-0000-4000-8000-000000000001" : 1,
+        "a7300000-0000-4000-8000-000000000004" : 2,
+        "a7300000-0000-4000-8000-000000000010" : 1
+      }
+    },
+    "MER5-Q02" : {
+      "snapshot" : "MER5-S00",
+      "demandGrams" : {
+        "30000000-0000-4000-8000-000000000001" : 600,
+        "30000000-0000-4000-8000-000000000002" : 400
+      },
+      "budgetMyr" : "23.09",
+      "expectedMinimumMyr" : null
+    },
+    "MER5-Q03" : {
+      "snapshot" : "MER5-S00",
+      "demandGrams" : {
+        "30000000-0000-4000-8000-000000000001" : 600,
+        "30000000-0000-4000-8000-000000000002" : 1250
+      },
+      "budgetMyr" : "80.00",
+      "expectedMinimumMyr" : null
+    },
+    "MER5-Q04" : {
+      "snapshot" : "MER5-S00",
+      "demandGrams" : {
+        "30000000-0000-4000-8000-000000000001" : 600,
+        "30000000-0000-4000-8000-000000000002" : 400
+      },
+      "budgetMyr" : "22.10",
+      "expectedMinimumMyr" : null
+    },
+    "MER5-P01" : {
+      "snapshot" : "MER5-S00",
+      "demandGrams" : {
+        "30000000-0000-4000-8000-000000000001" : 600,
+        "30000000-0000-4000-8000-000000000002" : 250
+      },
+      "budgetMyr" : "20.60",
+      "expectedMinimumMyr" : "20.60",
+      "expectedPackages" : {
+        "a7300000-0000-4000-8000-000000000001" : 1,
+        "a7300000-0000-4000-8000-000000000004" : 1,
+        "a7300000-0000-4000-8000-000000000010" : 1
+      }
+    },
+    "MER5-P02" : {
+      "snapshot" : "MER5-S00",
+      "demandGrams" : {
+        "30000000-0000-4000-8000-000000000001" : 400,
+        "30000000-0000-4000-8000-000000000002" : 1200
+      },
+      "budgetMyr" : "80.00",
+      "expectedMinimumMyr" : null
+    },
+    "MER5-P03" : {
+      "snapshot" : "MER5-S00",
+      "demandGrams" : {
+        "30000000-0000-4000-8000-000000000001" : 600,
+        "30000000-0000-4000-8000-000000000002" : 250
+      },
+      "budgetMyr" : "80.00",
+      "expectedMinimumMyr" : null
+    },
+    "MER5-Q05" : {
+      "snapshot" : "MER5-S01",
+      "demandGrams" : {
+        "30000000-0000-4000-8000-000000000001" : 600,
+        "30000000-0000-4000-8000-000000000002" : 400
+      },
+      "budgetMyr" : "30.00",
+      "expectedMinimumMyr" : "24.20",
+      "expectedPackages" : {
+        "a7300000-0000-4000-8000-000000000001" : 2,
+        "a7300000-0000-4000-8000-000000000004" : 2
+      }
+    },
+    "MER5-Q06" : {
+      "snapshot" : "MER5-S02",
+      "demandGrams" : {
+        "30000000-0000-4000-8000-000000000001" : 600,
+        "30000000-0000-4000-8000-000000000002" : 400
+      },
+      "budgetMyr" : "30.00",
+      "expectedMinimumMyr" : "24.60",
+      "expectedPackages" : {
+        "a7300000-0000-4000-8000-000000000002" : 1,
+        "a7300000-0000-4000-8000-000000000004" : 2
+      }
+    },
+    "MER5-Q07" : {
+      "snapshot" : "MER5-S03",
+      "demandGrams" : {
+        "30000000-0000-4000-8000-000000000001" : 600,
+        "30000000-0000-4000-8000-000000000002" : 400
+      },
+      "budgetMyr" : "30.00",
+      "expectedMinimumMyr" : "27.40",
+      "expectedPackages" : {
+        "a7300000-0000-4000-8000-000000000001" : 2,
+        "a7300000-0000-4000-8000-000000000004" : 2
+      }
+    },
+    "MER5-Q08" : {
+      "snapshot" : "MER5-S04",
+      "demandGrams" : {
+        "30000000-0000-4000-8000-000000000001" : 600,
+        "30000000-0000-4000-8000-000000000002" : 400
+      },
+      "budgetMyr" : "30.00",
+      "expectedMinimumMyr" : null
+    },
+    "MER5-Q09" : {
+      "snapshot" : "MER5-S05",
+      "demandGrams" : {
+        "30000000-0000-4000-8000-000000000003" : 400
+      },
+      "budgetMyr" : "3.00",
+      "expectedMinimumMyr" : "3.00",
+      "expectedPackages" : {
+        "a7300000-0000-4000-8000-000000000005" : 1
+      }
+    },
+    "MER5-Q10" : {
+      "snapshot" : "MER5-S06",
+      "demandGrams" : {
+        "30000000-0000-4000-8000-000000000003" : 400
+      },
+      "budgetMyr" : "3.00",
+      "expectedMinimumMyr" : null
+    }
+  }
+}

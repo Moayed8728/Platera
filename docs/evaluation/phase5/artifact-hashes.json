@@ -1,0 +1,23 @@
+{
+  "ai-service\\models\\cnn-mendeley-known-v1\\cnn.pt": "c2d015984337da42145242ddb37272932061d943c4cf43cdeed17765d1c3d219",
+  "ai-service\\models\\cnn-mendeley-known-v1\\inference.json": "e2fac25ed3ee83eb8851e08e8c8f152497395ac244938ba31d384efa3e13a8dd",
+  "ai-service\\models\\cnn-mendeley-known-v1\\known-baselines.json": "3de59f6c3f65832d0e76b73bcdc64c4eacebcf4297257e94d994e8cb13384c45",
+  "ai-service\\models\\cnn-mendeley-known-v1\\manifest.json": "9f0fc2dce4770fd06fe2ab9634f152f9351c233a2e706712f952667707b18656",
+  "ai-service\\models\\cnn-mendeley-known-v1\\rejection-approval.json": "1d06c0a35c95f66a67b96c87a27153b93576ede376029283ca706bc020ddec21",
+  "ai-service\\models\\cnn-mendeley-known-v1\\rejection-cpu-replay.json": "5b5a4ab66f083b4912b7bf7fb1a0e981b9d7407e2319ac512f61fbcb0520382a",
+  "ai-service\\models\\cnn-mendeley-known-v1\\rejection-validation.json": "a9ee3cf78746b89d09358213286e57f191d536104a87448dffd6c382c8730ab2",
+  "ai-service\\models\\cnn-mendeley-known-v1\\report.json": "378e048c2465f5f347e7de65668406f020a9c97c74d5d5c410fe3bf008829cf8",
+  "ai-service\\models\\cnn-mendeley-known-v1\\validation-manifest.json": "0bfdb54c961f967a98a92af6e529d86749f5f8d715dc55b0953fc84f52da862a",
+  "ai-service\\models\\cnn-ood-gate-v3\\gate.json": "3052c2fee9ccd9a9889f03a2993d1f8330c404af5776c7455a5ac0b672ba57fc",
+  "ai-service\\models\\cnn-ood-gate-v3\\ood-gate-v3-review-manifest.json": "cec1f10afe36f1efdea2ecf4b6913d2697401bf66d2fa0ba785350dd8e394d19",
+  "ai-service\\models\\cnn-ood-gate-v3\\README.md": "b77eed024a5a3361fb0c7ce99f7f2b0837fb76709edbb869fff92526cf6360ce",
+  "ai-service\\models\\cnn-ood-gate-v3\\report.json": "fc9464aabf347e312b6efa70ba45c88a3faa49783c07962636f94dcd90d0bcf5",
+  "ai-service\\models\\matching-v0.1\\experiment\\ann.json": "319b47ecca80935520ff8fdca5f9bcbf4d39f35645ffbdec510bdf1c62f18f4c",
+  "ai-service\\models\\matching-v0.1\\experiment\\ann.pt": "864c1b77c8fbd361aca335fdc3fc8d627b51535df3e3de809d450c3dad04cbb2",
+  "ai-service\\models\\matching-v0.1\\experiment\\dnn.json": "2407428f4f0d3ef0e38e1a69bdc50dc7f83483e55f4422d26ee725e7366c4f04",
+  "ai-service\\models\\matching-v0.1\\experiment\\dnn.pt": "8cc333c5db00078a7d2e01c0941b952bbe4c8a7f227877e402771667275697f9",
+  "ai-service\\models\\matching-v0.1\\experiment\\manifest.json": "7192ea99fb284678187d8a2843fc25df93b033288e617c7d96dc9355e21b3b8e",
+  "ai-service\\models\\matching-v0.1\\experiment\\report.json": "569a7b2e9b56af67a53a1e0747d03662211e6dd1029d6bfa006fa8249b5a112b",
+  "ai-service\\models\\matching-v0.1\\hardware.json": "96bfc8baca70c6c4686fb7066c5ab73c69b33fddfb408c8761404cb01c51550c",
+  "ai-service\\models\\matching-v0.1\\RESULTS.md": "55aa96b933c2d2caadd00abc8b6455a369edf011646e96584be0474ce506daea"
+}

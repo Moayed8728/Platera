@@ -1,0 +1,26 @@
+{
+  "format": "platera-phase5-development-v1",
+  "environment": {
+    "commit": "d55a3cd8f673477a9d2d9c2e1b68e4c3ae7bb5a2",
+    "uncommittedChanges": true,
+    "python": "3.12.7",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "seeds": [
+    20261225
+  ],
+  "inputs": {
+    "scripts\\phase5_components.py": "e9b9a6da1cebd9dc5a787d3c497a66a232178876e1a7df38fd416f98aed791e5",
+    "scripts\\evaluation_smoke.py": "12dbd4018e635fe985e352025f12e7f7a894a84d8ddacc0ad5106efbeb5d803a",
+    "scripts\\evaluation_harness.py": "7ac190e87925d9406cfc2dfcc6b1d85c972c69c9c91429b7d922d5f808d15fe8",
+    "docs\\evaluation\\requests\\v0.1\\requests.json": "8e5ecd9730ae27db101762ae3bcc0459597c78f9f5ea732c6153639e663aed36",
+    "docs\\evaluation\\requests\\rephrased-v0.1\\requests.json": "50e629cca6659617458efc63e987f42f699e714aee17346c525d072202f83c76",
+    "docs\\contracts\\fixtures\\phase4-recommendations.json": "13dafb3ea57b096e47a9117b7725af5c66a26f073cd3babd400cb78054edeb2d",
+    "ai-service\\uv.lock": "53f2b82e9fa0459413bb48af6d5fc4557d6207216f02c0a2d7898af10aedf244"
+  },
+  "limitations": [
+    "Exposed developer fixtures; expected labels require independent review.",
+    "No protected data, tuning, activation or human acceptance.",
+    "Smoke matching uses historical training artifacts, not current held-out acceptance."
+  ]
+}

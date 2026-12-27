@@ -1,0 +1,2 @@
+scenario,group,feasible,input,expected,actual,outcome,basketValidity,customerMs,failureCategory,limitation,evidence
+J21,journey,False,Quote used after its ten minutes (real wait),Not found; a fresh quote works,as expected (5 checks),CORRECT_REJECTION,NO_BASKET,135.1,,,quote-expiry.json#J21

@@ -1,0 +1,231 @@
+{
+  "format": "platera.merchant-evaluation-results.v1",
+  "baseline": "1bb8c88b6c3de5e8da8256e7c21acfcf23a0a148",
+  "measuredOn": "2026-12-27",
+  "datasetSha256": "c8350b6204665e7665dedd2a7e5a90379d79733e21288abdd7acc92c8dd75ba7",
+  "scope": "Synthetic development evaluation, single local run, no protected samples",
+  "environment": {
+    "operatingSystem": "Windows",
+    "processor": "AMD Ryzen 7 7435HS",
+    "java": "21.0.7",
+    "postgres": "17.10",
+    "api": "Spring MockMvc with real PostgreSQL; Cognitive over loopback FastAPI"
+  },
+  "tests": {
+    "focused": {
+      "run": 46,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "fullBackend": {
+      "run": 344,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "focusedPythonPassed": 74
+  },
+  "catalog": {
+    "verifiedSnapshotVersions": 7,
+    "exactFixtureReplay": true,
+    "stores": 2,
+    "listingBatches": 11,
+    "pickupSlots": 2,
+    "mappedVariants": 7,
+    "variants": 9,
+    "expectedCases": 13,
+    "acceptedWitnesses": 6,
+    "stockCompliantWitnesses": 6,
+    "expiryCompliantWitnesses": 6,
+    "priceCorrectWitnesses": 6,
+    "quantityCorrectWitnesses": 6,
+    "expectedInfeasibleAndRejectedByOracle": 7
+  },
+  "measuredCognitiveAndCommerce": [
+    {
+      "outcome": "RECOMMENDED",
+      "clarifications": [],
+      "scenario": "MER5-S00",
+      "totalsMyr": [
+        "11.00"
+      ]
+    },
+    {
+      "outcome": "RECOMMENDED",
+      "clarifications": [],
+      "scenario": "MER5-S01",
+      "totalsMyr": [
+        "12.10"
+      ]
+    },
+    {
+      "outcome": "RECOMMENDED",
+      "clarifications": [],
+      "scenario": "MER5-S02",
+      "totalsMyr": [
+        "13.70"
+      ]
+    },
+    {
+      "outcome": "RECOMMENDED",
+      "clarifications": [],
+      "scenario": "MER5-S03",
+      "totalsMyr": [
+        "13.70"
+      ]
+    },
+    {
+      "outcome": "NEEDS_CLARIFICATION",
+      "clarifications": [
+        "AUTHORITATIVE_EVIDENCE_REQUIRED"
+      ],
+      "scenario": "MER5-S04",
+      "totalsMyr": []
+    },
+    {
+      "outcome": "NEEDS_CLARIFICATION",
+      "clarifications": [
+        "AUTHORITATIVE_EVIDENCE_REQUIRED"
+      ],
+      "scenario": "MER5-S05",
+      "totalsMyr": []
+    },
+    {
+      "outcome": "NO_FEASIBLE_RECIPE",
+      "clarifications": [],
+      "scenario": "MER5-S06",
+      "totalsMyr": []
+    },
+    {
+      "observed": {
+        "afterRetry": {
+          "on_hand": 5,
+          "stock_reserved": 0,
+          "pickup_reserved": 0
+        },
+        "cancelled": {
+          "on_hand": 5,
+          "stock_reserved": 0,
+          "pickup_reserved": 0
+        },
+        "cancelNanos": 6777500,
+        "before": {
+          "on_hand": 5,
+          "stock_reserved": 0,
+          "pickup_reserved": 0
+        },
+        "placed": {
+          "on_hand": 5,
+          "stock_reserved": 2,
+          "pickup_reserved": 1
+        }
+      },
+      "scenario": "MER5-T01"
+    },
+    {
+      "observed": {
+        "afterRetry": {
+          "on_hand": 1,
+          "stock_reserved": 0,
+          "pickup_reserved": 1
+        },
+        "collectNanos": 5598900,
+        "collected": {
+          "on_hand": 1,
+          "stock_reserved": 0,
+          "pickup_reserved": 1
+        },
+        "before": {
+          "on_hand": 4,
+          "stock_reserved": 0,
+          "pickup_reserved": 0
+        },
+        "placed": {
+          "on_hand": 4,
+          "stock_reserved": 3,
+          "pickup_reserved": 1
+        }
+      },
+      "scenario": "MER5-T02"
+    },
+    {
+      "observed": {
+        "afterRace": {
+          "on_hand": 3,
+          "stock_reserved": 3,
+          "pickup_reserved": 3
+        },
+        "raceNanos": 51138400,
+        "before": {
+          "on_hand": 3,
+          "stock_reserved": 0,
+          "pickup_reserved": 0
+        },
+        "statuses": [
+          201,
+          201,
+          201,
+          409,
+          409,
+          409,
+          409,
+          409,
+          409,
+          409
+        ]
+      },
+      "scenario": "MER5-T03"
+    },
+    {
+      "observed": {
+        "afterRace": {
+          "on_hand": 100,
+          "stock_reserved": 2,
+          "pickup_reserved": 2
+        },
+        "raceNanos": 44260400,
+        "before": {
+          "on_hand": 100,
+          "stock_reserved": 0,
+          "pickup_reserved": 0
+        },
+        "statuses": [
+          201,
+          201,
+          409,
+          409,
+          409,
+          409,
+          409,
+          409
+        ]
+      },
+      "scenario": "MER5-T04"
+    },
+    {
+      "observed": {
+        "afterRace": {
+          "on_hand": 5,
+          "stock_reserved": 2,
+          "pickup_reserved": 1
+        },
+        "raceNanos": 73663300,
+        "before": {
+          "on_hand": 5,
+          "stock_reserved": 0,
+          "pickup_reserved": 0
+        },
+        "statuses": [
+          200,
+          200,
+          200,
+          200,
+          201
+        ]
+      },
+      "scenario": "MER5-T05"
+    }
+  ],
+  "latencySemantics": "Nanoseconds from System.nanoTime. Cancel/collect are single MockMvc operations; races measure the entire request batch including executor overhead."
+}

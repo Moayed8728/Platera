@@ -7,6 +7,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.MissingRequestHeaderException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.HandlerMethodValidationException;
@@ -21,9 +24,15 @@ public class MarketplaceProblemHandler {
     }
 
     @ExceptionHandler({ConstraintViolationException.class, HandlerMethodValidationException.class,
-            MethodArgumentTypeMismatchException.class})
+            MethodArgumentTypeMismatchException.class, MethodArgumentNotValidException.class,
+            MissingRequestHeaderException.class})
     ResponseEntity<ProblemDetail> invalid(Exception error) {
-        return problem(HttpStatus.BAD_REQUEST, "VALIDATION_FAILED", "One or more parameters are invalid.");
+        return problem(HttpStatus.BAD_REQUEST, "VALIDATION_FAILED", "One or more values are missing or invalid.");
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    ResponseEntity<ProblemDetail> unreadable(HttpMessageNotReadableException error) {
+        return problem(HttpStatus.BAD_REQUEST, "MALFORMED_REQUEST", "The request body could not be read.");
     }
 
     @ExceptionHandler({DataAccessException.class, TransactionException.class})

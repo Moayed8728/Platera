@@ -18,7 +18,7 @@ Prepared for Omar Elnamla with AI assistance (Claude Code). **This is not a huma
 | Omar Elnamla | 6. Confirm in person the six-class split and the onion and chilli pool | Image test |
 | Both | 7. Read the [protocol](../evaluation/FINAL_TEST_PROTOCOL.md), then accept each checksum with a date and a link | Both tests |
 | Moayed | 8. Authorise each run. Omar Elnamla then runs it once | Both tests |
-| Moayed | 9. Merge the packet branch `feature/phase5-independent-acceptance` and answer the three questions in [HUMAN_JUDGMENTS.md](../evaluation/HUMAN_JUDGMENTS.md) | Language and suitability scores |
+| Moayed | 9. Answer the three questions in [HUMAN_JUDGMENTS.md](../evaluation/HUMAN_JUDGMENTS.md) | Language and suitability scores |
 | Omar Elnamla | 10. Write the 40 new requests, freeze them and send the two private folders | Language and suitability scores |
 | Qaid, Garrah | 11. Judge the 40 requests and 38 cases alone. A third person, not you, then decides the differences | Language and suitability scores |
 | A person other than Omar Elnamla | 12. Review this branch | Acceptance |

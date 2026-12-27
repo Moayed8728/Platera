@@ -2,13 +2,13 @@
 
 For Omar Elnamla (custodian), Omar Qaid, Garrah Thabit and Moayed Mohamed. Task [EVAL-001 #42](https://github.com/Moayed8728/Platera/issues/42). Prepared on 28 December 2026 with AI assistance (Claude Code). **No sentence has been written and nothing has been judged.**
 
-**The team uses Moayed's packet:** 40 new requests and 38 existing cases, each judged by Qaid and Garrah. Its instructions are in `docs/evaluation/phase5/review` on `feature/phase5-independent-acceptance` (`2291785`, not merged yet). This page adds the steps after both sheets are back, and the answers that Qaid asked for.
+**The team uses Moayed's packet:** 40 new requests and 38 existing cases, each judged by Qaid and Garrah. Its [instructions](phase5/review/README.md) are on main since PR #124. This page adds the steps after both sheets are back, and the answers that Qaid asked for.
 
 ## Steps
 
 | # | Who | Action |
 |---|---|---|
-| 1 | Moayed | Merge the packet branch and answer the three questions below |
+| 1 | Moayed | Answer the three questions below |
 | 2 | Omar Elnamla | Write 40 different requests in `inputs-to-author.json` and complete `custodian.json`. The blank files are in `C:/Platera-review/phase5-acceptance-ec8ee6b` |
 | 3 | Omar Elnamla | Run `distribute`, then send Qaid only `qaid` and Garrah only `garrah`, privately |
 | 4 | Qaid, Garrah | Judge all 78 cases alone and return the folder privately to Omar Elnamla. Qaid's [form](../handovers/qaid-phase5-review/review-form.html) can be used |

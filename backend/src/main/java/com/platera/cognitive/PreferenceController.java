@@ -23,13 +23,15 @@ class PreferenceController {
     private final RecommendationQuotes quotes;
     private final KnowledgeRepository knowledge;
     private final FeedbackPolicyClient policy;
+    private final RequestLimits limits;
 
     PreferenceController(PreferenceStore store, RecommendationQuotes quotes, KnowledgeRepository knowledge,
-                         FeedbackPolicyClient policy) {
+                         FeedbackPolicyClient policy, RequestLimits limits) {
         this.store = store;
         this.quotes = quotes;
         this.knowledge = knowledge;
         this.policy = policy;
+        this.limits = limits;
     }
 
     @GetMapping("/api/v1/cognitive-preferences")
@@ -58,6 +60,7 @@ class PreferenceController {
         var event = new PreferenceStore.Feedback(key, id, CognitiveRequest.version(input.recommendationVersion(), 0),
                 input.event(), input.correction() == null ? null : input.correction().ingredientId());
         if (store.replayed(owner, event)) return ResponseEntity.noContent().build();
+        limits.require(owner, RequestLimits.Kind.FEEDBACK);
         var grant = quotes.feedback(owner, id).orElseThrow(() ->
                 new CognitiveRequest.Problem(HttpStatus.NOT_FOUND, "RECOMMENDATION_NOT_FOUND"));
         if (event.recommendationVersion() != grant.version()) {

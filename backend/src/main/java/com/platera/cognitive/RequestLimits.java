@@ -23,7 +23,7 @@ class RequestLimits {
     /** What a full table of customers at their limit could already ask for. */
     static final int MAX_TOTAL_PER_MINUTE = MAX_WINDOWS * PER_MINUTE;
 
-    enum Kind { RECOMMENDATION, PLAN_SNAPSHOT, PLANNING, PANTRY_CAPABILITY }
+    enum Kind { RECOMMENDATION, PLAN_SNAPSHOT, PLANNING, PANTRY_CAPABILITY, FEEDBACK }
 
     private final Clock clock;
     private final Map<Key, Window> windows = new LinkedHashMap<>();

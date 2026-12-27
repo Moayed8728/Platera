@@ -79,6 +79,8 @@ Decisions and limits are in [ADR 0004](../decisions/0004-administration-security
 
 Throttle state is in memory per instance and is configured under `platera.security.login-throttle`. Hashed keys only; emails are never logged.
 
+**Added on 28 December 2026, for Moayed to add to the OpenAPI contracts:** `413 REQUEST_TOO_LARGE` on every route with a body (64 KiB, photos 5 MiB), `503 SERVICE_UNAVAILABLE` on administration and account routes, and `429` on recommendation feedback after 30 new events in a minute. See [ADR 0004, 1a](../decisions/0004-administration-security-and-privacy.md).
+
 In Flutter, the admin workspace has an **Accounts** tab (email search, role filter, waiting/rejected/disabled markers) and a key icon that opens **Change password**. `ChangePasswordScreen.open(context)` needs no shared route, so the customer and merchant homes can link to it once their owners agree. Sign-in explains `TOO_MANY_ATTEMPTS`.
 
 ## Implemented in ADM-003 (admin app on shared components, overview metrics)

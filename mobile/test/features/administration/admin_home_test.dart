@@ -75,6 +75,7 @@ class FakeAdminApi implements AdminApi {
 
   @override
   Future<AdminOverview> overview() async => AdminOverview({
+    for (final key in AdminOverview.keys) key: 0,
     'customers': 12,
     'merchantsPending': stores
         .where((s) => s.approval == MerchantApproval.pending)
@@ -272,6 +273,17 @@ void main() {
     expect(find.text('Orders placed'), findsOneWidget);
     expect(find.text('41'), findsOneWidget);
     expect(find.text('29'), findsOneWidget);
+  });
+
+  testWidgets('the overview opens the model test report', (tester) async {
+    await openAdmin(tester);
+    await tester.scrollUntilVisible(find.text('AI model tests'), 200);
+    await tester.tap(find.text('AI model tests'));
+    await tester.pumpAndSettle();
+    expect(find.text('No model passed'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.text('Customers'), findsOneWidget);
   });
 
   testWidgets('failed order counts are an error, not zero', (tester) async {
@@ -624,9 +636,11 @@ void main() {
       'createdAt': '2026-12-01T00:00:00Z',
     });
     expect(customer.merchantApproval, isNull);
-    final overview = AdminOverview.fromJson({'customers': 3, 'admins': 1});
-    expect(overview['customers'], 3);
-    expect(overview['listingsHidden'], 0);
+    final overview = AdminOverview.fromJson({
+      for (final (index, key) in AdminOverview.keys.indexed) key: index,
+    });
+    expect(overview['customers'], 0);
+    expect(overview['listingsAvailable'], 9);
     final orders = AdminStatistics.fromJson({
       'ordersPlaced': 5,
       'ordersCollected': 2,

@@ -93,15 +93,6 @@ public class UserAccount {
         this.merchantDecidedAt = Objects.requireNonNull(now);
     }
 
-    /** Replaces the password hash and revokes every earlier token. The caller has verified the current password. */
-    public void changePasswordHash(String newPasswordHash) {
-        if (passwordHash == null) {
-            throw new IllegalStateException("Accounts without a password cannot change it");
-        }
-        this.passwordHash = Objects.requireNonNull(newPasswordHash);
-        this.tokenVersion++;
-    }
-
     /** Expects a name from {@link DisplayNames#normalize(String)}, or {@code null} to clear it. */
     public void changeDisplayName(String normalizedName) {
         this.displayName = normalizedName;

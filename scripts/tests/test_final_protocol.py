@@ -30,10 +30,13 @@ def write(path, value):
     return gate.sha(path)
 
 
-def test_committed_protocol_is_closed_and_not_signed():
-    for conditions in (gate.matching_conditions, gate.image_conditions):
-        problems = conditions(COMMITTED)
-        assert any("authorised" in problem for problem in problems)
+def test_the_committed_matching_test_is_closed():
+    assert any("authorised" in problem for problem in gate.matching_conditions(COMMITTED))
+
+
+def test_the_committed_image_approvals_cover_the_current_rules():
+    assert gate.people_conditions(COMMITTED, "image") == []
+    assert all(COMMITTED["signatures"]["image"]["personalConfirmations"].values())
 
 
 def test_the_protocol_names_the_scoring_code_in_this_checkout():

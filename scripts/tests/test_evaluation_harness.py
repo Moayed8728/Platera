@@ -174,6 +174,20 @@ def test_committed_protected_data_is_intact(capsys):
     assert '"passed"' in capsys.readouterr().out
 
 
+def test_only_a_result_under_the_signed_rules_counts_as_approved(tmp_path):
+    protocol = protected.gate.load(protected.gate.PROTOCOL)
+    result = tmp_path / protocol["image"]["resultFile"]
+    assert protected.approved_results(protocol, tmp_path) == set()
+    result.parent.mkdir(parents=True)
+    result.write_text(json.dumps({"protocolSha256": protected.gate.digest(protocol, "image")}), encoding="utf-8")
+    assert protected.approved_results(protocol, tmp_path) == {protocol["image"]["resultFile"]}
+    protocol["signatures"]["image"]["runAuthorizedOn"] = ""
+    assert protected.approved_results(protocol, tmp_path) == set()
+    protocol["signatures"]["image"]["runAuthorizedOn"] = "2026-12-28"
+    result.write_text(json.dumps({"protocolSha256": "0" * 64}), encoding="utf-8")
+    assert protected.approved_results(protocol, tmp_path) == set()
+
+
 def test_an_evaluation_photo_used_by_the_app_is_noticed(tmp_path, monkeypatch):
     picture = tmp_path / "mobile/assets/hero.webp"
     picture.parent.mkdir(parents=True)

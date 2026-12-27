@@ -1,0 +1,754 @@
+{
+  "protocol": "EVAL-1-final-v1",
+  "activation": "None. Only a separate written decision by the project lead switches a model on.",
+  "rawResultSha256": {
+    "image": "b88aec50b51720ce57aee067a938b6e929c6d4195a327bd85af0e9c63f18900e"
+  },
+  "decisions": {
+    "cnn": {
+      "criterion": "At most 10 of 200 unknown scenes accepted",
+      "criterionMet": false,
+      "recommendation": "KEEP_OFF"
+    }
+  },
+  "matching": "NOT_RUN",
+  "image": {
+    "protocolSha256": "2be93d3c8a7ec074db26bca177f2d90fe5ae7753ccf65bf6fdd369c5528b0fba",
+    "modelVersion": "cog-006-ood-gate-v3",
+    "manifestSha256": "cec1f10afe36f1efdea2ecf4b6913d2697401bf66d2fa0ba785350dd8e394d19",
+    "known": {
+      "unreadable": 0,
+      "withoutRejection": {
+        "images": 1189,
+        "accuracy": 0.9814970563498738,
+        "macroF1": 0.9816367110639549,
+        "perClass": {
+          "brinjal": {
+            "precision": 0.9620853080568721,
+            "recall": 1.0,
+            "f1": 0.9806763285024155,
+            "support": 203
+          },
+          "carrot": {
+            "precision": 0.9896907216494846,
+            "recall": 0.9846153846153847,
+            "f1": 0.9871465295629821,
+            "support": 195
+          },
+          "garlic": {
+            "precision": 0.9856459330143541,
+            "recall": 0.976303317535545,
+            "f1": 0.9809523809523809,
+            "support": 211
+          },
+          "ginger": {
+            "precision": 0.9642857142857143,
+            "recall": 0.9545454545454546,
+            "f1": 0.9593908629441624,
+            "support": 198
+          },
+          "potato": {
+            "precision": 0.9895287958115183,
+            "recall": 0.984375,
+            "f1": 0.9869451697127937,
+            "support": 192
+          },
+          "tomato": {
+            "precision": 1.0,
+            "recall": 0.9894736842105263,
+            "f1": 0.9947089947089947,
+            "support": 190
+          }
+        },
+        "confusion": {
+          "brinjal": {
+            "brinjal": 203,
+            "carrot": 0,
+            "garlic": 0,
+            "ginger": 0,
+            "potato": 0,
+            "tomato": 0,
+            "unknown": 0
+          },
+          "carrot": {
+            "brinjal": 1,
+            "carrot": 192,
+            "garlic": 1,
+            "ginger": 1,
+            "potato": 0,
+            "tomato": 0,
+            "unknown": 0
+          },
+          "garlic": {
+            "brinjal": 1,
+            "carrot": 0,
+            "garlic": 206,
+            "ginger": 4,
+            "potato": 0,
+            "tomato": 0,
+            "unknown": 0
+          },
+          "ginger": {
+            "brinjal": 5,
+            "carrot": 0,
+            "garlic": 2,
+            "ginger": 189,
+            "potato": 2,
+            "tomato": 0,
+            "unknown": 0
+          },
+          "potato": {
+            "brinjal": 1,
+            "carrot": 0,
+            "garlic": 0,
+            "ginger": 2,
+            "potato": 189,
+            "tomato": 0,
+            "unknown": 0
+          },
+          "tomato": {
+            "brinjal": 0,
+            "carrot": 2,
+            "garlic": 0,
+            "ginger": 0,
+            "potato": 0,
+            "tomato": 188,
+            "unknown": 0
+          },
+          "unknown": {
+            "brinjal": 0,
+            "carrot": 0,
+            "garlic": 0,
+            "ginger": 0,
+            "potato": 0,
+            "tomato": 0,
+            "unknown": 0
+          }
+        },
+        "correct": {
+          "count": 1167,
+          "of": 1189,
+          "rate": 0.9814970563498738,
+          "wilson95": [
+            0.9721432720032419,
+            0.9877495884712819
+          ]
+        }
+      },
+      "withRejection": {
+        "accepted": {
+          "count": 533,
+          "of": 1189,
+          "rate": 0.4482758620689655,
+          "wilson95": [
+            0.4202197746654591,
+            0.47666509709142624
+          ]
+        },
+        "correctWhenAccepted": {
+          "count": 532,
+          "of": 533,
+          "rate": 0.99812382739212,
+          "wilson95": [
+            0.9894501054569611,
+            0.9996687326567597
+          ]
+        },
+        "acceptedPerClass": {
+          "brinjal": {
+            "count": 151,
+            "of": 203,
+            "rate": 0.7438423645320197,
+            "wilson95": [
+              0.6796544130884208,
+              0.7989730369617198
+            ]
+          },
+          "carrot": {
+            "count": 89,
+            "of": 195,
+            "rate": 0.4564102564102564,
+            "wilson95": [
+              0.3880150839754984,
+              0.526489667192467
+            ]
+          },
+          "garlic": {
+            "count": 73,
+            "of": 211,
+            "rate": 0.3459715639810427,
+            "wilson95": [
+              0.2850586753786798,
+              0.41239264357624894
+            ]
+          },
+          "ginger": {
+            "count": 21,
+            "of": 198,
+            "rate": 0.10606060606060606,
+            "wilson95": [
+              0.07042253985191191,
+              0.15669362889029576
+            ]
+          },
+          "potato": {
+            "count": 90,
+            "of": 192,
+            "rate": 0.46875,
+            "wilson95": [
+              0.3994701493847139,
+              0.5392557972444582
+            ]
+          },
+          "tomato": {
+            "count": 109,
+            "of": 190,
+            "rate": 0.5736842105263158,
+            "wilson95": [
+              0.5025897981209353,
+              0.6418581449060534
+            ]
+          }
+        },
+        "correctOfAll": {
+          "count": 532,
+          "of": 1189,
+          "rate": 0.447434819175778,
+          "wilson95": [
+            0.4193864289159896,
+            0.47582177408897525
+          ]
+        },
+        "macroF1CountingUnknownAsWrong": 0.5904296743968039,
+        "perClass": {
+          "brinjal": {
+            "precision": 1.0,
+            "recall": 0.7438423645320197,
+            "f1": 0.8531073446327684,
+            "support": 203
+          },
+          "carrot": {
+            "precision": 1.0,
+            "recall": 0.4564102564102564,
+            "f1": 0.6267605633802817,
+            "support": 195
+          },
+          "garlic": {
+            "precision": 1.0,
+            "recall": 0.3459715639810427,
+            "f1": 0.5140845070422535,
+            "support": 211
+          },
+          "ginger": {
+            "precision": 1.0,
+            "recall": 0.10101010101010101,
+            "f1": 0.1834862385321101,
+            "support": 198
+          },
+          "potato": {
+            "precision": 0.989010989010989,
+            "recall": 0.46875,
+            "f1": 0.6360424028268551,
+            "support": 192
+          },
+          "tomato": {
+            "precision": 1.0,
+            "recall": 0.5736842105263158,
+            "f1": 0.7290969899665551,
+            "support": 190
+          }
+        },
+        "confusion": {
+          "brinjal": {
+            "brinjal": 151,
+            "carrot": 0,
+            "garlic": 0,
+            "ginger": 0,
+            "potato": 0,
+            "tomato": 0,
+            "unknown": 52
+          },
+          "carrot": {
+            "brinjal": 0,
+            "carrot": 89,
+            "garlic": 0,
+            "ginger": 0,
+            "potato": 0,
+            "tomato": 0,
+            "unknown": 106
+          },
+          "garlic": {
+            "brinjal": 0,
+            "carrot": 0,
+            "garlic": 73,
+            "ginger": 0,
+            "potato": 0,
+            "tomato": 0,
+            "unknown": 138
+          },
+          "ginger": {
+            "brinjal": 0,
+            "carrot": 0,
+            "garlic": 0,
+            "ginger": 20,
+            "potato": 1,
+            "tomato": 0,
+            "unknown": 177
+          },
+          "potato": {
+            "brinjal": 0,
+            "carrot": 0,
+            "garlic": 0,
+            "ginger": 0,
+            "potato": 90,
+            "tomato": 0,
+            "unknown": 102
+          },
+          "tomato": {
+            "brinjal": 0,
+            "carrot": 0,
+            "garlic": 0,
+            "ginger": 0,
+            "potato": 0,
+            "tomato": 109,
+            "unknown": 81
+          },
+          "unknown": {
+            "brinjal": 0,
+            "carrot": 0,
+            "garlic": 0,
+            "ginger": 0,
+            "potato": 0,
+            "tomato": 0,
+            "unknown": 0
+          }
+        }
+      },
+      "latencyPerImage": {
+        "p50_us": 2689.1,
+        "p95_us": 3732.9
+      }
+    },
+    "unknown": {
+      "photos": 200,
+      "unreadable": 0,
+      "photosAccepted": 19,
+      "acceptedAs": {
+        "ginger": 8,
+        "carrot": 7,
+        "brinjal": 2,
+        "garlic": 1,
+        "potato": 1
+      },
+      "scenesAccepted": {
+        "count": 19,
+        "of": 200,
+        "rate": 0.095,
+        "wilson95": [
+          0.06166310271738653,
+          0.1436016116481994
+        ]
+      },
+      "perCategory": {
+        "empty-surfaces": {
+          "count": 0,
+          "of": 25,
+          "rate": 0.0,
+          "wilson95": [
+            1.3877787807814457e-17,
+            0.13319225093904846
+          ]
+        },
+        "kitchen-objects": {
+          "count": 2,
+          "of": 25,
+          "rate": 0.08,
+          "wilson95": [
+            0.022220401284847563,
+            0.24966108950395313
+          ]
+        },
+        "mixed-ingredients": {
+          "count": 3,
+          "of": 25,
+          "rate": 0.12,
+          "wilson95": [
+            0.04166817150440358,
+            0.2995579392092732
+          ]
+        },
+        "other-objects": {
+          "count": 2,
+          "of": 25,
+          "rate": 0.08,
+          "wilson95": [
+            0.022220401284847563,
+            0.24966108950395313
+          ]
+        },
+        "other-produce": {
+          "count": 4,
+          "of": 25,
+          "rate": 0.16,
+          "wilson95": [
+            0.0640345145667644,
+            0.3465362160717886
+          ]
+        },
+        "packaged-food": {
+          "count": 4,
+          "of": 25,
+          "rate": 0.16,
+          "wilson95": [
+            0.0640345145667644,
+            0.3465362160717886
+          ]
+        },
+        "prepared-food": {
+          "count": 3,
+          "of": 25,
+          "rate": 0.12,
+          "wilson95": [
+            0.04166817150440358,
+            0.2995579392092732
+          ]
+        },
+        "unusable-photos": {
+          "count": 1,
+          "of": 25,
+          "rate": 0.04,
+          "wilson95": [
+            0.007096233501987265,
+            0.19544063736193734
+          ]
+        }
+      }
+    },
+    "baselinesWithoutRejection": {
+      "majority": {
+        "images": 1189,
+        "accuracy": 0.1774600504625736,
+        "macroF1": 0.05023809523809524,
+        "perClass": {
+          "brinjal": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 203
+          },
+          "carrot": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 195
+          },
+          "garlic": {
+            "precision": 0.1774600504625736,
+            "recall": 1.0,
+            "f1": 0.30142857142857143,
+            "support": 211
+          },
+          "ginger": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 198
+          },
+          "potato": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 192
+          },
+          "tomato": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 190
+          }
+        },
+        "confusion": {
+          "brinjal": {
+            "brinjal": 0,
+            "carrot": 0,
+            "garlic": 203,
+            "ginger": 0,
+            "potato": 0,
+            "tomato": 0,
+            "unknown": 0
+          },
+          "carrot": {
+            "brinjal": 0,
+            "carrot": 0,
+            "garlic": 195,
+            "ginger": 0,
+            "potato": 0,
+            "tomato": 0,
+            "unknown": 0
+          },
+          "garlic": {
+            "brinjal": 0,
+            "carrot": 0,
+            "garlic": 211,
+            "ginger": 0,
+            "potato": 0,
+            "tomato": 0,
+            "unknown": 0
+          },
+          "ginger": {
+            "brinjal": 0,
+            "carrot": 0,
+            "garlic": 198,
+            "ginger": 0,
+            "potato": 0,
+            "tomato": 0,
+            "unknown": 0
+          },
+          "potato": {
+            "brinjal": 0,
+            "carrot": 0,
+            "garlic": 192,
+            "ginger": 0,
+            "potato": 0,
+            "tomato": 0,
+            "unknown": 0
+          },
+          "tomato": {
+            "brinjal": 0,
+            "carrot": 0,
+            "garlic": 190,
+            "ginger": 0,
+            "potato": 0,
+            "tomato": 0,
+            "unknown": 0
+          },
+          "unknown": {
+            "brinjal": 0,
+            "carrot": 0,
+            "garlic": 0,
+            "ginger": 0,
+            "potato": 0,
+            "tomato": 0,
+            "unknown": 0
+          }
+        }
+      },
+      "colour_histogram": {
+        "images": 1189,
+        "accuracy": 0.9217830109335576,
+        "macroF1": 0.9211833688145195,
+        "perClass": {
+          "brinjal": {
+            "precision": 0.9901960784313726,
+            "recall": 0.9950738916256158,
+            "f1": 0.9926289926289927,
+            "support": 203
+          },
+          "carrot": {
+            "precision": 0.9585492227979274,
+            "recall": 0.9487179487179487,
+            "f1": 0.9536082474226804,
+            "support": 195
+          },
+          "garlic": {
+            "precision": 0.9032258064516129,
+            "recall": 0.9289099526066351,
+            "f1": 0.9158878504672897,
+            "support": 211
+          },
+          "ginger": {
+            "precision": 0.8659217877094972,
+            "recall": 0.7828282828282829,
+            "f1": 0.8222811671087533,
+            "support": 198
+          },
+          "potato": {
+            "precision": 0.8382352941176471,
+            "recall": 0.890625,
+            "f1": 0.8636363636363636,
+            "support": 192
+          },
+          "tomato": {
+            "precision": 0.9739583333333334,
+            "recall": 0.9842105263157894,
+            "f1": 0.9790575916230367,
+            "support": 190
+          }
+        },
+        "confusion": {
+          "brinjal": {
+            "brinjal": 202,
+            "carrot": 0,
+            "garlic": 0,
+            "ginger": 0,
+            "potato": 1,
+            "tomato": 0,
+            "unknown": 0
+          },
+          "carrot": {
+            "brinjal": 0,
+            "carrot": 185,
+            "garlic": 6,
+            "ginger": 0,
+            "potato": 0,
+            "tomato": 4,
+            "unknown": 0
+          },
+          "garlic": {
+            "brinjal": 1,
+            "carrot": 0,
+            "garlic": 196,
+            "ginger": 12,
+            "potato": 2,
+            "tomato": 0,
+            "unknown": 0
+          },
+          "ginger": {
+            "brinjal": 1,
+            "carrot": 5,
+            "garlic": 7,
+            "ginger": 155,
+            "potato": 30,
+            "tomato": 0,
+            "unknown": 0
+          },
+          "potato": {
+            "brinjal": 0,
+            "carrot": 0,
+            "garlic": 8,
+            "ginger": 12,
+            "potato": 171,
+            "tomato": 1,
+            "unknown": 0
+          },
+          "tomato": {
+            "brinjal": 0,
+            "carrot": 3,
+            "garlic": 0,
+            "ginger": 0,
+            "potato": 0,
+            "tomato": 187,
+            "unknown": 0
+          },
+          "unknown": {
+            "brinjal": 0,
+            "carrot": 0,
+            "garlic": 0,
+            "ginger": 0,
+            "potato": 0,
+            "tomato": 0,
+            "unknown": 0
+          }
+        }
+      },
+      "gradient_histogram": {
+        "images": 1189,
+        "accuracy": 0.7216148023549201,
+        "macroF1": 0.7220819346756717,
+        "perClass": {
+          "brinjal": {
+            "precision": 0.6096256684491979,
+            "recall": 0.5615763546798029,
+            "f1": 0.5846153846153845,
+            "support": 203
+          },
+          "carrot": {
+            "precision": 0.8532608695652174,
+            "recall": 0.8051282051282052,
+            "f1": 0.8284960422163589,
+            "support": 195
+          },
+          "garlic": {
+            "precision": 0.7464114832535885,
+            "recall": 0.7393364928909952,
+            "f1": 0.7428571428571429,
+            "support": 211
+          },
+          "ginger": {
+            "precision": 0.6683168316831684,
+            "recall": 0.6818181818181818,
+            "f1": 0.675,
+            "support": 198
+          },
+          "potato": {
+            "precision": 0.6859903381642513,
+            "recall": 0.7395833333333334,
+            "f1": 0.711779448621554,
+            "support": 192
+          },
+          "tomato": {
+            "precision": 0.77,
+            "recall": 0.8105263157894737,
+            "f1": 0.7897435897435898,
+            "support": 190
+          }
+        },
+        "confusion": {
+          "brinjal": {
+            "brinjal": 114,
+            "carrot": 9,
+            "garlic": 9,
+            "ginger": 26,
+            "potato": 29,
+            "tomato": 16,
+            "unknown": 0
+          },
+          "carrot": {
+            "brinjal": 6,
+            "carrot": 157,
+            "garlic": 18,
+            "ginger": 1,
+            "potato": 6,
+            "tomato": 7,
+            "unknown": 0
+          },
+          "garlic": {
+            "brinjal": 11,
+            "carrot": 14,
+            "garlic": 156,
+            "ginger": 19,
+            "potato": 3,
+            "tomato": 8,
+            "unknown": 0
+          },
+          "ginger": {
+            "brinjal": 22,
+            "carrot": 0,
+            "garlic": 11,
+            "ginger": 135,
+            "potato": 24,
+            "tomato": 6,
+            "unknown": 0
+          },
+          "potato": {
+            "brinjal": 24,
+            "carrot": 1,
+            "garlic": 7,
+            "ginger": 9,
+            "potato": 142,
+            "tomato": 9,
+            "unknown": 0
+          },
+          "tomato": {
+            "brinjal": 10,
+            "carrot": 3,
+            "garlic": 8,
+            "ginger": 12,
+            "potato": 3,
+            "tomato": 154,
+            "unknown": 0
+          },
+          "unknown": {
+            "brinjal": 0,
+            "carrot": 0,
+            "garlic": 0,
+            "ginger": 0,
+            "potato": 0,
+            "tomato": 0,
+            "unknown": 0
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,308 @@
+{
+ "protocol": "PHASE6-draft-1",
+ "status": "DRAFT. Rules marked PROPOSED are suggestions of the evaluation owner's assistant. The evaluation owner and the project lead decide them before any test is opened.",
+ "activation": "Meeting every rule only means that a model may be considered. It stays off until the project lead decides otherwise in writing. Failing one rule keeps it off.",
+ "studies": {
+  "matching": {
+   "question": "Which of the 48 frozen ingredients is this name, if any?",
+   "methods": {
+    "baselines": [
+     "exact and alias",
+     "rapidfuzz",
+     "logistic regression"
+    ],
+    "candidates": [
+     "multilingual embedding similarity",
+     "embedding ANN",
+     "embedding DNN"
+    ]
+   },
+   "answers": "an ingredient id; null for none; ? when the method asks",
+   "vocabulary": {
+    "chicken-breast": "chicken breast",
+    "chicken-thigh": "chicken thigh",
+    "whole-chicken": "whole chicken",
+    "chicken-stock": "chicken stock",
+    "broccoli": "broccoli",
+    "cauliflower": "cauliflower",
+    "cabbage": "cabbage",
+    "fresh-milk": "fresh milk",
+    "condensed-milk": "sweetened condensed milk",
+    "evaporated-milk": "evaporated milk",
+    "coconut-milk": "coconut milk",
+    "grated-coconut": "grated coconut",
+    "coconut-oil": "coconut oil",
+    "chicken-egg": "chicken egg",
+    "duck-egg": "duck egg",
+    "salted-egg": "salted egg",
+    "white-rice": "white rice",
+    "brown-rice": "brown rice",
+    "glutinous-rice": "glutinous rice",
+    "rice-flour": "rice flour",
+    "yellow-noodles": "yellow noodles",
+    "rice-vermicelli": "rice vermicelli",
+    "flat-rice-noodles": "flat rice noodles",
+    "red-onion": "red onion",
+    "shallot": "shallot",
+    "spring-onion": "spring onion",
+    "garlic": "garlic",
+    "fresh-red-chili": "fresh red chili",
+    "dried-chili": "dried chili",
+    "chili-sauce": "chili sauce",
+    "light-soy-sauce": "light soy sauce",
+    "dark-soy-sauce": "dark soy sauce",
+    "tofu": "tofu",
+    "tempeh": "tempeh",
+    "mackerel": "mackerel",
+    "anchovies": "dried anchovies",
+    "prawn": "prawn",
+    "fish-ball": "fish ball",
+    "beef-mince": "minced beef",
+    "beef-brisket": "beef brisket",
+    "lamb-shoulder": "lamb shoulder",
+    "spinach": "spinach",
+    "water-spinach": "water spinach",
+    "lettuce": "lettuce",
+    "tomato": "tomato",
+    "tomato-sauce": "tomato sauce",
+    "potato": "potato",
+    "sweet-potato": "sweet potato"
+   },
+   "quotas": {
+    "total": 400,
+    "language": {
+     "en": 120,
+     "ms": 120,
+     "mixed": 40
+    },
+    "kind": {
+     "alias": 60,
+     "typo": 40,
+     "variation": 40,
+     "package": 20,
+     "hard-negative": 60,
+     "unsupported": 60,
+     "vague": 20
+    }
+   },
+   "criteria": [
+    {
+     "id": "M1",
+     "metric": "namesCorrect",
+     "at": "least",
+     "value": 0.8,
+     "text": "At least 80% of names answered correctly",
+     "status": "EXISTING",
+     "source": "docs/references/PROPOSAL_ALIGNMENT.md, section 2.1"
+    },
+    {
+     "id": "M2",
+     "metric": "unsupportedAccepted",
+     "at": "most",
+     "value": 0.05,
+     "text": "At most 5% of names without a matching ingredient are given one",
+     "status": "PROPOSED",
+     "source": null
+    },
+    {
+     "id": "M3",
+     "metric": "betterThanBestSimpleMethod",
+     "status": "PROPOSED",
+     "source": null,
+     "text": "Better than the best simple method on the same names (exact McNemar test, p < 0.05)"
+    }
+   ],
+   "dataSha256": null,
+   "labelRecord": null,
+   "candidates": [],
+   "scorerSha256": {},
+   "receiptFile": "docs/evaluation/phase6/matching-opened.json"
+  },
+  "vision": {
+   "question": "Which of the six frozen vegetables is on this photo, if any?",
+   "methods": {
+    "baselines": [
+     "colour and texture features with logistic regression",
+     "the Phase 5 CNN with gate v3"
+    ],
+    "candidates": [
+     "improved custom CNN",
+     "MobileNetV3",
+     "EfficientNet-B0"
+    ]
+   },
+   "answers": "a class name, or unknown; plus forced, the class it would name if it had to",
+   "classes": [
+    "brinjal",
+    "carrot",
+    "garlic",
+    "ginger",
+    "potato",
+    "tomato"
+   ],
+   "maxPerGroup": 3,
+   "quotas": {
+    "total": 760,
+    "label": {
+     "brinjal": 60,
+     "carrot": 60,
+     "garlic": 60,
+     "ginger": 60,
+     "potato": 60,
+     "tomato": 60,
+     "unknown": 400
+    },
+    "category": {
+     "other-produce": 50,
+     "prepared-food": 50,
+     "packaged-food": 50,
+     "mixed-ingredients": 50,
+     "kitchen-objects": 50,
+     "other-objects": 50,
+     "empty-surfaces": 50,
+     "unusable-photos": 50
+    }
+   },
+   "criteria": [
+    {
+     "id": "V1",
+     "metric": "unknownAccepted",
+     "at": "most",
+     "value": 0.05,
+     "text": "At most 5% of unknown photos are named as a vegetable",
+     "status": "EXISTING",
+     "source": "docs/evaluation/FINAL_TEST_PROTOCOL.md: 10 of 200"
+    },
+    {
+     "id": "V2",
+     "metric": "knownCoverage",
+     "at": "least",
+     "value": 0.7,
+     "text": "At least 70% of known photos get an answer",
+     "status": "PROPOSED",
+     "source": null
+    },
+    {
+     "id": "V3",
+     "metric": "acceptedCorrect",
+     "at": "least",
+     "value": 0.95,
+     "text": "At least 95% of the answers on known photos are right",
+     "status": "PROPOSED",
+     "source": null
+    },
+    {
+     "id": "V4",
+     "metric": "betterThanBestSimpleMethod",
+     "status": "PROPOSED",
+     "source": null,
+     "text": "Better than the best simple method on the same known photos (exact McNemar test, p < 0.05)"
+    }
+   ],
+   "dataSha256": null,
+   "labelRecord": null,
+   "candidates": [],
+   "scorerSha256": {},
+   "receiptFile": "docs/evaluation/phase6/vision-opened.json"
+  },
+  "nlp": {
+   "question": "What did the customer ask for, and when must the app ask back?",
+   "methods": {
+    "baselines": [
+     "the request parser released with Phase 5"
+    ],
+    "candidates": [
+     "improved request parser"
+    ]
+   },
+   "answers": "outcome (PARSED, NEEDS_CLARIFICATION or INVALID_INPUT) and the fields it read",
+   "quotas": {
+    "total": 200,
+    "language": {
+     "en": 100,
+     "ms": 50,
+     "mixed": 30
+    }
+   },
+   "criteria": [
+    {
+     "id": "N1",
+     "metric": "fieldsCorrect",
+     "at": "least",
+     "value": 0.8,
+     "text": "At least 80% of the stated facts are extracted correctly",
+     "status": "EXISTING",
+     "source": "docs/references/PROPOSAL_ALIGNMENT.md, section 2.1"
+    },
+    {
+     "id": "N2",
+     "metric": "unsafeReadings",
+     "at": "most",
+     "value": 0.0,
+     "text": "No request is treated as understood while an allergy, diet or exclusion was lost or reversed",
+     "status": "PROPOSED",
+     "source": null
+    },
+    {
+     "id": "N3",
+     "metric": "betterThanBestSimpleMethod",
+     "status": "PROPOSED",
+     "source": null,
+     "text": "Better than the released parser on the same requests (exact McNemar test, p < 0.05)"
+    }
+   ],
+   "dataSha256": null,
+   "labelRecord": null,
+   "candidates": [],
+   "scorerSha256": {},
+   "receiptFile": "docs/evaluation/phase6/nlp-opened.json"
+  }
+ },
+ "signatures": {
+  "matching": {
+   "evaluationOwner": {
+    "name": "Omar Elnamla",
+    "acceptedOn": null,
+    "acceptedSha256": null,
+    "record": null
+   },
+   "projectLead": {
+    "name": "Moayed Mohamed",
+    "acceptedOn": null,
+    "acceptedSha256": null,
+    "record": null
+   },
+   "runAuthorization": null
+  },
+  "vision": {
+   "evaluationOwner": {
+    "name": "Omar Elnamla",
+    "acceptedOn": null,
+    "acceptedSha256": null,
+    "record": null
+   },
+   "projectLead": {
+    "name": "Moayed Mohamed",
+    "acceptedOn": null,
+    "acceptedSha256": null,
+    "record": null
+   },
+   "runAuthorization": null
+  },
+  "nlp": {
+   "evaluationOwner": {
+    "name": "Omar Elnamla",
+    "acceptedOn": null,
+    "acceptedSha256": null,
+    "record": null
+   },
+   "projectLead": {
+    "name": "Moayed Mohamed",
+    "acceptedOn": null,
+    "acceptedSha256": null,
+    "record": null
+   },
+   "runAuthorization": null
+  }
+ }
+}

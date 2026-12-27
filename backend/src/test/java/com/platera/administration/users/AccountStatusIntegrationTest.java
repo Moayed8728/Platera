@@ -259,7 +259,7 @@ class AccountStatusIntegrationTest extends PostgresIntegrationTest {
             // Statistics are otherwise cached for the whole transaction.
             jdbc.execute("SELECT pg_stat_clear_snapshot()");
             if (jdbc.queryForObject("SELECT count(*) FROM pg_stat_activity WHERE wait_event_type = 'Lock' "
-                    + "AND query ILIKE '%for no key update%'", Integer.class) == expected) {
+                    + "AND (query ILIKE '%for no key update%' OR query ILIKE 'update app_user%')", Integer.class) == expected) {
                 return;
             }
             try {

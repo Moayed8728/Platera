@@ -8,6 +8,8 @@ import '../data/admin_api.dart';
 String adminMessage(Object? error) => switch (error) {
   AdminFailure(code: 'NETWORK') =>
     'Can\'t reach PLATERA. Check your connection.',
+  AdminFailure(code: 'SERVICE_UNAVAILABLE') =>
+    'PLATERA is temporarily unavailable. Try again soon.',
   AdminFailure(code: 'ALREADY_DECIDED') =>
     'Another administrator already decided this store.',
   AdminFailure(code: 'MODERATION_UNCHANGED') =>

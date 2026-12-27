@@ -9,6 +9,7 @@ import 'account_detail_sheet.dart';
 import 'account_screen.dart';
 import 'admin_actions.dart';
 import 'admin_lists.dart';
+import 'evaluation_report_screen.dart';
 
 /// Administrator workspace: overview, store approvals, listing moderation, the
 /// account directory and the audit log. Java enforces the ADMIN role; these
@@ -214,6 +215,16 @@ class _OverviewTabState extends ConsumerState<_OverviewTab> {
                   for (final i in [3, 4, 5, 6, 7, 10, 11]) tiles[i],
                 ],
                 detailLabel: 'Marketplace and account details',
+              ),
+              const SizedBox(height: AppSpacing.medium),
+              Card(
+                child: ListTile(
+                  leading: const Icon(Icons.fact_check_outlined),
+                  title: const Text('AI model tests'),
+                  subtitle: const Text('Results and decisions'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => EvaluationReportScreen.open(context),
+                ),
               ),
             ],
           ),

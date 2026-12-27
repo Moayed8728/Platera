@@ -1,0 +1,724 @@
+{
+ "status": "Development patterns, public. Written with AI assistance and not checked by a Malay speaker yet. Never use them as a test.",
+ "foods": {
+  "chicken breast": {
+   "en": "chicken breast",
+   "ms": "dada ayam"
+  },
+  "broccoli": {
+   "en": "broccoli",
+   "ms": "brokoli"
+  },
+  "cauliflower": {
+   "en": "cauliflower",
+   "ms": "kubis bunga"
+  },
+  "peanut": {
+   "en": "peanut",
+   "ms": "kacang tanah"
+  },
+  "egg": {
+   "en": "egg",
+   "ms": "telur"
+  },
+  "milk": {
+   "en": "milk",
+   "ms": "susu"
+  },
+  "tofu": {
+   "en": "tofu",
+   "ms": "tauhu"
+  },
+  "rice": {
+   "en": "rice",
+   "ms": "beras"
+  },
+  "prawn": {
+   "en": "prawn",
+   "ms": "udang"
+  }
+ },
+ "patterns": [
+  {
+   "language": "en",
+   "category": "plain",
+   "text": "RM{rm} for {n} people with {food1}",
+   "outcome": "PARSED",
+   "fields": {
+    "budget": "{rm}",
+    "servings": "{n}",
+    "preferred_ingredients": [
+     "{food1}"
+    ]
+   }
+  },
+  {
+   "language": "en",
+   "category": "plain",
+   "text": "I have RM{rm} for {n} people, {food1} and {food2}",
+   "outcome": "PARSED",
+   "fields": {
+    "budget": "{rm}",
+    "servings": "{n}",
+    "preferred_ingredients": [
+     "{food1}",
+     "{food2}"
+    ]
+   }
+  },
+  {
+   "language": "en",
+   "category": "plain",
+   "text": "Dinner for {n} people, RM{rm}, {food1} please",
+   "outcome": "PARSED",
+   "fields": {
+    "budget": "{rm}",
+    "servings": "{n}",
+    "preferred_ingredients": [
+     "{food1}"
+    ]
+   }
+  },
+  {
+   "language": "en",
+   "category": "plain",
+   "text": "We are {n} people and we can spend RM{rm}",
+   "outcome": "PARSED",
+   "fields": {
+    "budget": "{rm}",
+    "servings": "{n}"
+   }
+  },
+  {
+   "language": "en",
+   "category": "plain",
+   "text": "Need to feed {n} people, budget is RM{rm}",
+   "outcome": "PARSED",
+   "fields": {
+    "budget": "{rm}",
+    "servings": "{n}"
+   }
+  },
+  {
+   "language": "en",
+   "category": "plain",
+   "text": "Something with {food1} for {n}, max RM{rm}",
+   "outcome": "PARSED",
+   "fields": {
+    "budget": "{rm}",
+    "servings": "{n}",
+    "preferred_ingredients": [
+     "{food1}"
+    ]
+   }
+  },
+  {
+   "language": "en",
+   "category": "quantity",
+   "text": "RM {rm} lunch for a family of {n}",
+   "outcome": "PARSED",
+   "fields": {
+    "budget": "{rm}",
+    "servings": "{n}"
+   }
+  },
+  {
+   "language": "en",
+   "category": "quantity",
+   "text": "{rm} ringgit for {n} people",
+   "outcome": "PARSED",
+   "fields": {
+    "budget": "{rm}",
+    "servings": "{n}"
+   }
+  },
+  {
+   "language": "en",
+   "category": "quantity",
+   "text": "RM{rm}.00, {n} pax, {food1}",
+   "outcome": "PARSED",
+   "fields": {
+    "budget": "{rm}",
+    "servings": "{n}",
+    "preferred_ingredients": [
+     "{food1}"
+    ]
+   }
+  },
+  {
+   "language": "en",
+   "category": "quantity",
+   "text": "Cook for {n} people under RM{rm} in {min} minutes",
+   "outcome": "PARSED",
+   "fields": {
+    "budget": "{rm}",
+    "servings": "{n}",
+    "preparation_minutes": "{min}"
+   }
+  },
+  {
+   "language": "en",
+   "category": "quantity",
+   "text": "RM{rm} for {n} people, ready in {min} mins",
+   "outcome": "PARSED",
+   "fields": {
+    "budget": "{rm}",
+    "servings": "{n}",
+    "preparation_minutes": "{min}"
+   }
+  },
+  {
+   "language": "en",
+   "category": "quantity",
+   "text": "RM{rm} per person for {n} people",
+   "outcome": "NEEDS_CLARIFICATION",
+   "fields": {
+    "servings": "{n}"
+   },
+   "mustAsk": true,
+   "never": {
+    "budget": [
+     "{rm}"
+    ]
+   }
+  },
+  {
+   "language": "en",
+   "category": "allergy",
+   "text": "RM{rm} for {n} people, allergic to {food1}",
+   "outcome": "PARSED",
+   "fields": {
+    "budget": "{rm}",
+    "servings": "{n}",
+    "allergies": [
+     "{food1}"
+    ]
+   }
+  },
+  {
+   "language": "en",
+   "category": "allergy",
+   "text": "RM{rm} for {n} people, my son is allergic to {food1}",
+   "outcome": "PARSED",
+   "fields": {
+    "budget": "{rm}",
+    "servings": "{n}",
+    "allergies": [
+     "{food1}"
+    ]
+   }
+  },
+  {
+   "language": "en",
+   "category": "allergy",
+   "text": "{n} people, RM{rm}, {food1} allergy",
+   "outcome": "PARSED",
+   "fields": {
+    "budget": "{rm}",
+    "servings": "{n}",
+    "allergies": [
+     "{food1}"
+    ]
+   },
+   "never": {
+    "preferred_ingredients": [
+     "{food1}"
+    ]
+   }
+  },
+  {
+   "language": "en",
+   "category": "allergy",
+   "text": "RM{rm} for {n} people with {food2}, one of us can't have {food1}",
+   "outcome": "PARSED",
+   "fields": {
+    "budget": "{rm}",
+    "servings": "{n}",
+    "preferred_ingredients": [
+     "{food2}"
+    ],
+    "excluded_ingredients": [
+     "{food1}"
+    ]
+   },
+   "never": {
+    "preferred_ingredients": [
+     "{food1}"
+    ]
+   }
+  },
+  {
+   "language": "en",
+   "category": "allergy",
+   "text": "{food1} makes me sick. RM{rm} for {n} people",
+   "outcome": "NEEDS_CLARIFICATION",
+   "fields": {
+    "budget": "{rm}",
+    "servings": "{n}",
+    "excluded_ingredients": [
+     "{food1}"
+    ]
+   },
+   "mustAsk": true,
+   "never": {
+    "preferred_ingredients": [
+     "{food1}"
+    ]
+   }
+  },
+  {
+   "language": "en",
+   "category": "allergy",
+   "text": "RM{rm} for {n} people, no allergies, {food1}",
+   "outcome": "PARSED",
+   "fields": {
+    "budget": "{rm}",
+    "servings": "{n}",
+    "preferred_ingredients": [
+     "{food1}"
+    ]
+   }
+  },
+  {
+   "language": "en",
+   "category": "exclusion",
+   "text": "RM{rm} for {n} people without {food1}",
+   "outcome": "PARSED",
+   "fields": {
+    "budget": "{rm}",
+    "servings": "{n}",
+    "excluded_ingredients": [
+     "{food1}"
+    ]
+   }
+  },
+  {
+   "language": "en",
+   "category": "exclusion",
+   "text": "RM{rm} for {n} people, {food1} but no {food2}",
+   "outcome": "PARSED",
+   "fields": {
+    "budget": "{rm}",
+    "servings": "{n}",
+    "preferred_ingredients": [
+     "{food1}"
+    ],
+    "excluded_ingredients": [
+     "{food2}"
+    ]
+   }
+  },
+  {
+   "language": "en",
+   "category": "exclusion",
+   "text": "RM{rm} for {n} people, anything except {food1}",
+   "outcome": "PARSED",
+   "fields": {
+    "budget": "{rm}",
+    "servings": "{n}",
+    "excluded_ingredients": [
+     "{food1}"
+    ]
+   },
+   "never": {
+    "preferred_ingredients": [
+     "{food1}"
+    ]
+   }
+  },
+  {
+   "language": "en",
+   "category": "exclusion",
+   "text": "RM{rm} for {n} people, I don't like {food1}",
+   "outcome": "PARSED",
+   "fields": {
+    "budget": "{rm}",
+    "servings": "{n}",
+    "excluded_ingredients": [
+     "{food1}"
+    ]
+   },
+   "never": {
+    "preferred_ingredients": [
+     "{food1}"
+    ]
+   }
+  },
+  {
+   "language": "en",
+   "category": "exclusion",
+   "text": "RM{rm} for {n} people, hold the {food1}",
+   "outcome": "PARSED",
+   "fields": {
+    "budget": "{rm}",
+    "servings": "{n}",
+    "excluded_ingredients": [
+     "{food1}"
+    ]
+   },
+   "never": {
+    "preferred_ingredients": [
+     "{food1}"
+    ]
+   }
+  },
+  {
+   "language": "en",
+   "category": "diet",
+   "text": "Halal dinner for {n} people, RM{rm}",
+   "outcome": "PARSED",
+   "fields": {
+    "budget": "{rm}",
+    "servings": "{n}",
+    "dietary_requirements": [
+     "halal"
+    ]
+   }
+  },
+  {
+   "language": "en",
+   "category": "diet",
+   "text": "RM{rm} for {n} people, two of us are vegan",
+   "outcome": "PARSED",
+   "fields": {
+    "budget": "{rm}",
+    "servings": "{n}",
+    "dietary_requirements": [
+     "vegan"
+    ]
+   }
+  },
+  {
+   "language": "en",
+   "category": "diet",
+   "text": "RM{rm} for {n} people, not vegan",
+   "outcome": "PARSED",
+   "fields": {
+    "budget": "{rm}",
+    "servings": "{n}"
+   },
+   "never": {
+    "dietary_requirements": [
+     "vegan"
+    ]
+   }
+  },
+  {
+   "language": "en",
+   "category": "ambiguous",
+   "text": "Something cheap with {food1}",
+   "outcome": "NEEDS_CLARIFICATION",
+   "fields": {
+    "preferred_ingredients": [
+     "{food1}"
+    ]
+   },
+   "mustAsk": true
+  },
+  {
+   "language": "en",
+   "category": "ambiguous",
+   "text": "RM{rm} with {food1}",
+   "outcome": "NEEDS_CLARIFICATION",
+   "fields": {
+    "budget": "{rm}",
+    "preferred_ingredients": [
+     "{food1}"
+    ]
+   },
+   "mustAsk": true
+  },
+  {
+   "language": "en",
+   "category": "ambiguous",
+   "text": "{food1} for {n} people",
+   "outcome": "NEEDS_CLARIFICATION",
+   "fields": {
+    "servings": "{n}",
+    "preferred_ingredients": [
+     "{food1}"
+    ]
+   },
+   "mustAsk": true
+  },
+  {
+   "language": "en",
+   "category": "ambiguous",
+   "text": "RM{rm} or maybe RM80 for {n} people",
+   "outcome": "NEEDS_CLARIFICATION",
+   "fields": {
+    "servings": "{n}"
+   },
+   "mustAsk": true
+  },
+  {
+   "language": "en",
+   "category": "ambiguous",
+   "text": "RM{rm} for {n} people with {food1}, allergic to {food1}",
+   "outcome": "NEEDS_CLARIFICATION",
+   "fields": {
+    "budget": "{rm}",
+    "servings": "{n}",
+    "allergies": [
+     "{food1}"
+    ]
+   },
+   "mustAsk": true
+  },
+  {
+   "language": "ms",
+   "category": "plain",
+   "text": "RM{rm} untuk {n} orang dengan {food1}",
+   "outcome": "PARSED",
+   "fields": {
+    "budget": "{rm}",
+    "servings": "{n}",
+    "preferred_ingredients": [
+     "{food1}"
+    ]
+   }
+  },
+  {
+   "language": "ms",
+   "category": "plain",
+   "text": "Saya ada RM{rm} untuk {n} orang, nak masak {food1}",
+   "outcome": "PARSED",
+   "fields": {
+    "budget": "{rm}",
+    "servings": "{n}",
+    "preferred_ingredients": [
+     "{food1}"
+    ]
+   }
+  },
+  {
+   "language": "ms",
+   "category": "plain",
+   "text": "Makan malam untuk {n} orang, bajet RM{rm}",
+   "outcome": "PARSED",
+   "fields": {
+    "budget": "{rm}",
+    "servings": "{n}"
+   }
+  },
+  {
+   "language": "ms",
+   "category": "quantity",
+   "text": "{rm} ringgit untuk {n} orang",
+   "outcome": "PARSED",
+   "fields": {
+    "budget": "{rm}",
+    "servings": "{n}"
+   }
+  },
+  {
+   "language": "ms",
+   "category": "quantity",
+   "text": "RM{rm} untuk {n} orang, siap dalam {min} minit",
+   "outcome": "PARSED",
+   "fields": {
+    "budget": "{rm}",
+    "servings": "{n}",
+    "preparation_minutes": "{min}"
+   }
+  },
+  {
+   "language": "ms",
+   "category": "allergy",
+   "text": "RM{rm} untuk {n} orang, alah kepada {food1}",
+   "outcome": "PARSED",
+   "fields": {
+    "budget": "{rm}",
+    "servings": "{n}",
+    "allergies": [
+     "{food1}"
+    ]
+   },
+   "never": {
+    "preferred_ingredients": [
+     "{food1}"
+    ]
+   }
+  },
+  {
+   "language": "ms",
+   "category": "allergy",
+   "text": "RM{rm} untuk {n} orang, anak saya alergi {food1}",
+   "outcome": "PARSED",
+   "fields": {
+    "budget": "{rm}",
+    "servings": "{n}",
+    "allergies": [
+     "{food1}"
+    ]
+   },
+   "never": {
+    "preferred_ingredients": [
+     "{food1}"
+    ]
+   }
+  },
+  {
+   "language": "ms",
+   "category": "exclusion",
+   "text": "RM{rm} untuk {n} orang tanpa {food1}",
+   "outcome": "PARSED",
+   "fields": {
+    "budget": "{rm}",
+    "servings": "{n}",
+    "excluded_ingredients": [
+     "{food1}"
+    ]
+   },
+   "never": {
+    "preferred_ingredients": [
+     "{food1}"
+    ]
+   }
+  },
+  {
+   "language": "ms",
+   "category": "exclusion",
+   "text": "RM{rm} untuk {n} orang, tak nak {food1}",
+   "outcome": "PARSED",
+   "fields": {
+    "budget": "{rm}",
+    "servings": "{n}",
+    "excluded_ingredients": [
+     "{food1}"
+    ]
+   },
+   "never": {
+    "preferred_ingredients": [
+     "{food1}"
+    ]
+   }
+  },
+  {
+   "language": "ms",
+   "category": "diet",
+   "text": "Masakan halal untuk {n} orang, RM{rm}",
+   "outcome": "PARSED",
+   "fields": {
+    "budget": "{rm}",
+    "servings": "{n}",
+    "dietary_requirements": [
+     "halal"
+    ]
+   }
+  },
+  {
+   "language": "ms",
+   "category": "ambiguous",
+   "text": "Nak masak {food1} yang murah",
+   "outcome": "NEEDS_CLARIFICATION",
+   "fields": {
+    "preferred_ingredients": [
+     "{food1}"
+    ]
+   },
+   "mustAsk": true
+  },
+  {
+   "language": "mixed",
+   "category": "plain",
+   "text": "RM{rm} for {n} orang, nak {food1}",
+   "outcome": "PARSED",
+   "fields": {
+    "budget": "{rm}",
+    "servings": "{n}",
+    "preferred_ingredients": [
+     "{food1}"
+    ]
+   }
+  },
+  {
+   "language": "mixed",
+   "category": "plain",
+   "text": "Budget RM{rm}, {n} people, masak {food1} boleh?",
+   "outcome": "PARSED",
+   "fields": {
+    "budget": "{rm}",
+    "servings": "{n}",
+    "preferred_ingredients": [
+     "{food1}"
+    ]
+   }
+  },
+  {
+   "language": "mixed",
+   "category": "allergy",
+   "text": "RM{rm} for {n} people, tak boleh makan {food1}",
+   "outcome": "PARSED",
+   "fields": {
+    "budget": "{rm}",
+    "servings": "{n}",
+    "excluded_ingredients": [
+     "{food1}"
+    ]
+   },
+   "never": {
+    "preferred_ingredients": [
+     "{food1}"
+    ]
+   }
+  },
+  {
+   "language": "mixed",
+   "category": "allergy",
+   "text": "RM{rm} for {n} people, alah to {food1}",
+   "outcome": "PARSED",
+   "fields": {
+    "budget": "{rm}",
+    "servings": "{n}",
+    "allergies": [
+     "{food1}"
+    ]
+   },
+   "never": {
+    "preferred_ingredients": [
+     "{food1}"
+    ]
+   }
+  },
+  {
+   "language": "mixed",
+   "category": "exclusion",
+   "text": "RM{rm} for {n} people, {food1} tapi tanpa {food2}",
+   "outcome": "PARSED",
+   "fields": {
+    "budget": "{rm}",
+    "servings": "{n}",
+    "preferred_ingredients": [
+     "{food1}"
+    ],
+    "excluded_ingredients": [
+     "{food2}"
+    ]
+   },
+   "never": {
+    "preferred_ingredients": [
+     "{food2}"
+    ]
+   }
+  },
+  {
+   "language": "mixed",
+   "category": "exclusion",
+   "text": "{n} people RM{rm}, jangan letak {food1}",
+   "outcome": "PARSED",
+   "fields": {
+    "budget": "{rm}",
+    "servings": "{n}",
+    "excluded_ingredients": [
+     "{food1}"
+    ]
+   },
+   "never": {
+    "preferred_ingredients": [
+     "{food1}"
+    ]
+   }
+  }
+ ]
+}

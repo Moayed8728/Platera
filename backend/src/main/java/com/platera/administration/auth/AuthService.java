@@ -8,14 +8,21 @@ import com.platera.administration.web.ProblemException;
 import java.nio.charset.StandardCharsets;
 import java.time.Clock;
 import java.util.UUID;
+import java.util.function.Supplier;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataAccessException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.TransactionException;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Customer registration and password sign-in. */
+/**
+ * Customer registration and password sign-in. Hashing a password takes far longer than any query here, so no method
+ * hashes while it holds a database connection: a burst of sign-ins would otherwise use up the connections that every
+ * other request needs.
+ */
 @Service
 public class AuthService {
     static final int MAX_PASSWORD_BYTES = 72;
@@ -44,13 +51,11 @@ public class AuthService {
         this.unusedHash = passwords.encode(UUID.randomUUID().toString());
     }
 
-    @Transactional
     public UserAccount registerCustomer(String email, String password) {
         return register(email, password, UserAccount::newCustomer);
     }
 
     /** Creates a MERCHANT awaiting administrator approval; it gains merchant capability only once approved. */
-    @Transactional
     public UserAccount registerMerchant(String email, String password) {
         return register(email, password, UserAccount::newPendingMerchant);
     }
@@ -73,17 +78,18 @@ public class AuthService {
      * Throttled per normalised email, registered or not: a locked key gets {@code 429} before any password check, so
      * the lockout neither reveals whether the account exists nor costs a BCrypt comparison.
      */
-    @Transactional(readOnly = true)
     public AuthDtos.Session signIn(String email, String password) {
         var normalized = EmailAddresses.normalize(email);
         var throttleKey = "sign-in:" + normalized;
-        throttle.check(throttleKey);
+        return counted(throttleKey, () -> signIn(normalized, password, throttleKey));
+    }
+
+    private AuthDtos.Session signIn(String normalized, String password, String throttleKey) {
         var account = accounts.findByEmail(normalized).orElse(null);
         var withinLimit = password.getBytes(StandardCharsets.UTF_8).length <= MAX_PASSWORD_BYTES;
         var hasHash = account != null && account.getPasswordHash() != null;
         var matches = withinLimit && passwords.matches(password, hasHash ? account.getPasswordHash() : unusedHash);
         if (!hasHash || !matches) {
-            throttle.recordFailure(throttleKey);
             throw new ProblemException(HttpStatus.UNAUTHORIZED, "INVALID_CREDENTIALS", "Email or password is incorrect.");
         }
         throttle.recordSuccess(throttleKey);
@@ -131,19 +137,22 @@ public class AuthService {
      * account, so a stolen access token cannot be used to guess the password. Success revokes every existing token,
      * including the caller's, so the client signs in again; see ADR 0004.
      */
-    @Transactional
     public void changePassword(AuthenticatedUser user, String currentPassword, String newPassword) {
         requirePasswordWithinLimit(newPassword);
         var throttleKey = "password-change:" + user.id();
-        throttle.check(throttleKey);
-        var account = accounts.findByIdForUpdate(user.id())
+        counted(throttleKey, () -> {
+            changePassword(user, currentPassword, newPassword, throttleKey);
+            return null;
+        });
+    }
+
+    private void changePassword(AuthenticatedUser user, String currentPassword, String newPassword, String throttleKey) {
+        var account = accounts.findById(user.id())
                 .filter(UserAccount::isActive)
-                .orElseThrow(() -> new ProblemException(
-                        HttpStatus.UNAUTHORIZED, "UNAUTHENTICATED", "Sign in to continue."));
+                .orElseThrow(AuthService::signedOut);
         var withinLimit = currentPassword.getBytes(StandardCharsets.UTF_8).length <= MAX_PASSWORD_BYTES;
         var hasHash = account.getPasswordHash() != null;
         if (!withinLimit || !hasHash || !passwords.matches(currentPassword, account.getPasswordHash())) {
-            throttle.recordFailure(throttleKey);
             throw new ProblemException(HttpStatus.BAD_REQUEST, "CURRENT_PASSWORD_INCORRECT",
                     "The current password is incorrect.");
         }
@@ -152,7 +161,28 @@ public class AuthService {
             throw new ProblemException(HttpStatus.BAD_REQUEST, "PASSWORD_UNCHANGED",
                     "Choose a password different from the current one.");
         }
-        account.changePasswordHash(passwords.encode(newPassword));
+        // Nothing changes when the account was disabled or got another password meanwhile; both end this session.
+        if (accounts.replacePassword(user.id(), account.getPasswordHash(), passwords.encode(newPassword)) != 1) {
+            throw signedOut();
+        }
+    }
+
+    /**
+     * Counts the attempt before the password is compared, so requests that arrive together cannot all pass the check.
+     * The attempt stays counted unless the caller records a success, or the database could not answer.
+     */
+    private <T> T counted(String throttleKey, Supplier<T> attempt) {
+        throttle.begin(throttleKey);
+        try {
+            return attempt.get();
+        } catch (DataAccessException | TransactionException unavailable) {
+            throttle.release(throttleKey);
+            throw unavailable;
+        }
+    }
+
+    private static ProblemException signedOut() {
+        return new ProblemException(HttpStatus.UNAUTHORIZED, "UNAUTHENTICATED", "Sign in to continue.");
     }
 
     private static void requirePasswordWithinLimit(String password) {

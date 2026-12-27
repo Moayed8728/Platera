@@ -187,16 +187,31 @@ class AdminUserDetail {
 class AdminOverview {
   const AdminOverview(this.counts);
 
+  /// A missing figure is an error, never a zero.
   factory AdminOverview.fromJson(Map<String, Object?> json) => AdminOverview({
-    for (final entry in json.entries)
-      if (entry.value is num) entry.key: (entry.value! as num).toInt(),
+    for (final key in keys)
+      key: switch (json[key]) {
+        final int count => count,
+        _ => throw const AdminFailure('INVALID_RESPONSE'),
+      },
   });
 
-  /// customers, merchantsApproved, merchantsPending, merchantsRejected,
-  /// admins, disabledAccounts, listingsVisible, listingsHidden, storesActive,
-  /// listingsAvailable (what customers can buy now).
+  /// `listingsAvailable` is what customers can buy now.
+  static const keys = [
+    'customers',
+    'merchantsApproved',
+    'merchantsPending',
+    'merchantsRejected',
+    'admins',
+    'disabledAccounts',
+    'listingsVisible',
+    'listingsHidden',
+    'storesActive',
+    'listingsAvailable',
+  ];
+
   final Map<String, int> counts;
-  int operator [](String key) => counts[key] ?? 0;
+  int operator [](String key) => counts[key]!;
 }
 
 /// Platform-wide order counts. [placed] includes orders cancelled later.

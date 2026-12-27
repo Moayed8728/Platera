@@ -1,0 +1,699 @@
+{
+ "command": "python scripts/reliability_probe.py --origin http://127.0.0.1:18080 --label <before|after> --out <file>",
+ "before": {
+  "commit": "84b5097",
+  "label": "before",
+  "environment": {
+   "system": "Windows",
+   "machine": "AMD64",
+   "note": "one computer runs the client, Java, Python and PostgreSQL"
+  },
+  "latency": {
+   "stores": {
+    "one": {
+     "requests": 20,
+     "statuses": {
+      "200": 20
+     },
+     "p50Ms": 4.7,
+     "p95Ms": 5.8,
+     "maxMs": 6.5
+    },
+    "sixteen": {
+     "requests": 96,
+     "statuses": {
+      "200": 96
+     },
+     "p50Ms": 16.1,
+     "p95Ms": 25.9,
+     "maxMs": 42.3
+    }
+   },
+   "listings": {
+    "one": {
+     "requests": 20,
+     "statuses": {
+      "200": 20
+     },
+     "p50Ms": 10.4,
+     "p95Ms": 15.5,
+     "maxMs": 34.5
+    },
+    "sixteen": {
+     "requests": 96,
+     "statuses": {
+      "200": 96
+     },
+     "p50Ms": 25.6,
+     "p95Ms": 36.9,
+     "maxMs": 43.5
+    }
+   },
+   "storeListings": {
+    "one": {
+     "requests": 20,
+     "statuses": {
+      "200": 20
+     },
+     "p50Ms": 8.5,
+     "p95Ms": 20.2,
+     "maxMs": 25.5
+    },
+    "sixteen": {
+     "requests": 96,
+     "statuses": {
+      "200": 96
+     },
+     "p50Ms": 21.4,
+     "p95Ms": 34.9,
+     "maxMs": 44.5
+    }
+   },
+   "profile": {
+    "one": {
+     "requests": 20,
+     "statuses": {
+      "200": 20
+     },
+     "p50Ms": 6.8,
+     "p95Ms": 8.2,
+     "maxMs": 8.5
+    },
+    "sixteen": {
+     "requests": 96,
+     "statuses": {
+      "200": 96
+     },
+     "p50Ms": 19.9,
+     "p95Ms": 38.2,
+     "maxMs": 41.8
+    }
+   },
+   "cart": {
+    "one": {
+     "requests": 20,
+     "statuses": {
+      "200": 20
+     },
+     "p50Ms": 9.2,
+     "p95Ms": 26.7,
+     "maxMs": 31.6
+    },
+    "sixteen": {
+     "requests": 96,
+     "statuses": {
+      "200": 96
+     },
+     "p50Ms": 34.1,
+     "p95Ms": 49.0,
+     "maxMs": 57.0
+    }
+   },
+   "orders": {
+    "one": {
+     "requests": 20,
+     "statuses": {
+      "200": 20
+     },
+     "p50Ms": 6.2,
+     "p95Ms": 8.8,
+     "maxMs": 21.8
+    },
+    "sixteen": {
+     "requests": 96,
+     "statuses": {
+      "200": 96
+     },
+     "p50Ms": 19.4,
+     "p95Ms": 28.8,
+     "maxMs": 40.7
+    }
+   },
+   "adminOverview": {
+    "one": {
+     "requests": 20,
+     "statuses": {
+      "200": 20
+     },
+     "p50Ms": 11.7,
+     "p95Ms": 15.5,
+     "maxMs": 29.9
+    },
+    "sixteen": {
+     "requests": 96,
+     "statuses": {
+      "200": 96
+     },
+     "p50Ms": 25.7,
+     "p95Ms": 38.2,
+     "maxMs": 48.0
+    }
+   },
+   "adminUsers": {
+    "one": {
+     "requests": 20,
+     "statuses": {
+      "200": 20
+     },
+     "p50Ms": 5.4,
+     "p95Ms": 27.0,
+     "maxMs": 29.8
+    },
+    "sixteen": {
+     "requests": 96,
+     "statuses": {
+      "200": 96
+     },
+     "p50Ms": 13.4,
+     "p95Ms": 19.2,
+     "maxMs": 26.3
+    }
+   },
+   "adminAudit": {
+    "one": {
+     "requests": 20,
+     "statuses": {
+      "200": 20
+     },
+     "p50Ms": 5.6,
+     "p95Ms": 21.9,
+     "maxMs": 26.3
+    },
+    "sixteen": {
+     "requests": 96,
+     "statuses": {
+      "200": 96
+     },
+     "p50Ms": 13.3,
+     "p95Ms": 26.4,
+     "maxMs": 34.4
+    }
+   },
+   "adminListings": {
+    "one": {
+     "requests": 20,
+     "statuses": {
+      "200": 20
+     },
+     "p50Ms": 7.9,
+     "p95Ms": 24.4,
+     "maxMs": 27.8
+    },
+    "sixteen": {
+     "requests": 96,
+     "statuses": {
+      "200": 96
+     },
+     "p50Ms": 18.6,
+     "p95Ms": 27.7,
+     "maxMs": 34.9
+    }
+   }
+  },
+  "checkouts": {
+   "requests": 12,
+   "statuses": {
+    "201": 4,
+    "409": 8
+   },
+   "p50Ms": 60.9,
+   "p95Ms": 80.1,
+   "maxMs": 80.1,
+   "packages": 4,
+   "perOrder": 1,
+   "pickupPlaces": 18,
+   "placed": 4,
+   "oversold": false
+  },
+  "feedback": {
+   "requests": 90,
+   "statuses": {
+    "204": 90
+   },
+   "p50Ms": 19.8,
+   "p95Ms": 41.7,
+   "maxMs": 51.8
+  },
+  "largeBodies": {
+   "1MB": {
+    "status": 400,
+    "code": "VALIDATION_FAILED",
+    "ms": 18.0
+   },
+   "8MB": {
+    "status": 400,
+    "code": "VALIDATION_FAILED",
+    "ms": 106.3
+   },
+   "19MB": {
+    "status": 400,
+    "code": "VALIDATION_FAILED",
+    "ms": 288.8
+   }
+  },
+  "registrations": {
+   "requests": 60,
+   "statuses": {
+    "201": 60
+   },
+   "p50Ms": 73.1,
+   "p95Ms": 89.7,
+   "maxMs": 92.9
+  },
+  "parallelGuesses": {
+   "requests": 64,
+   "statuses": {
+    "401": 14,
+    "429": 50
+   },
+   "p50Ms": 95.8,
+   "p95Ms": 145.0,
+   "maxMs": 185.0,
+   "compared": 14
+  },
+  "signInLoad": {
+   "profileQuiet": {
+    "requests": 80,
+    "statuses": {
+     "200": 80
+    },
+    "p50Ms": 14.6,
+    "p95Ms": 27.7,
+    "maxMs": 37.4
+   },
+   "profileDuringSignIns": {
+    "requests": 80,
+    "statuses": {
+     "200": 80
+    },
+    "p50Ms": 11.2,
+    "p95Ms": 727.7,
+    "maxMs": 1068.0
+   },
+   "signIns": {
+    "requests": 400,
+    "statuses": {
+     "401": 400
+    },
+    "p50Ms": 420.7,
+    "p95Ms": 506.8,
+    "maxMs": 787.2
+   }
+  },
+  "passwordChanges": {
+   "others": {
+    "requests": 40,
+    "statuses": {
+     "200": 18,
+     "500": 22
+    },
+    "p50Ms": 1720.7,
+    "p95Ms": 1896.1,
+    "maxMs": 1902.8
+   },
+   "changes": {
+    "requests": 144,
+    "statuses": {
+     "400": 75,
+     "500": 69
+    },
+    "p50Ms": 2032.9,
+    "p95Ms": 2949.9,
+    "maxMs": 3189.2
+   }
+  },
+  "orderHistory": {
+   "orders": 20,
+   "one": {
+    "requests": 20,
+    "statuses": {
+     "200": 20
+    },
+    "p50Ms": 12.3,
+    "p95Ms": 14.2,
+    "maxMs": 34.8
+   },
+   "sixteen": {
+    "requests": 96,
+    "statuses": {
+     "200": 96
+    },
+    "p50Ms": 27.7,
+    "p95Ms": 42.8,
+    "maxMs": 48.8
+   }
+  },
+  "seconds": 20.9
+ },
+ "after": {
+  "commit": "the commit that adds this file",
+  "label": "after",
+  "environment": {
+   "system": "Windows",
+   "machine": "AMD64",
+   "note": "one computer runs the client, Java, Python and PostgreSQL"
+  },
+  "latency": {
+   "stores": {
+    "one": {
+     "requests": 20,
+     "statuses": {
+      "200": 20
+     },
+     "p50Ms": 9.7,
+     "p95Ms": 24.5,
+     "maxMs": 25.6
+    },
+    "sixteen": {
+     "requests": 96,
+     "statuses": {
+      "200": 96
+     },
+     "p50Ms": 32.2,
+     "p95Ms": 52.2,
+     "maxMs": 61.1
+    }
+   },
+   "listings": {
+    "one": {
+     "requests": 20,
+     "statuses": {
+      "200": 20
+     },
+     "p50Ms": 28.4,
+     "p95Ms": 50.6,
+     "maxMs": 54.2
+    },
+    "sixteen": {
+     "requests": 96,
+     "statuses": {
+      "200": 96
+     },
+     "p50Ms": 50.3,
+     "p95Ms": 76.6,
+     "maxMs": 115.5
+    }
+   },
+   "storeListings": {
+    "one": {
+     "requests": 20,
+     "statuses": {
+      "200": 20
+     },
+     "p50Ms": 14.5,
+     "p95Ms": 18.8,
+     "maxMs": 37.7
+    },
+    "sixteen": {
+     "requests": 96,
+     "statuses": {
+      "200": 96
+     },
+     "p50Ms": 30.6,
+     "p95Ms": 49.0,
+     "maxMs": 51.0
+    }
+   },
+   "profile": {
+    "one": {
+     "requests": 20,
+     "statuses": {
+      "200": 20
+     },
+     "p50Ms": 10.1,
+     "p95Ms": 22.0,
+     "maxMs": 33.7
+    },
+    "sixteen": {
+     "requests": 96,
+     "statuses": {
+      "200": 96
+     },
+     "p50Ms": 21.7,
+     "p95Ms": 32.4,
+     "maxMs": 45.6
+    }
+   },
+   "cart": {
+    "one": {
+     "requests": 20,
+     "statuses": {
+      "200": 20
+     },
+     "p50Ms": 10.6,
+     "p95Ms": 26.0,
+     "maxMs": 29.8
+    },
+    "sixteen": {
+     "requests": 96,
+     "statuses": {
+      "200": 96
+     },
+     "p50Ms": 37.6,
+     "p95Ms": 55.4,
+     "maxMs": 62.5
+    }
+   },
+   "orders": {
+    "one": {
+     "requests": 20,
+     "statuses": {
+      "200": 20
+     },
+     "p50Ms": 8.0,
+     "p95Ms": 27.4,
+     "maxMs": 28.2
+    },
+    "sixteen": {
+     "requests": 96,
+     "statuses": {
+      "200": 96
+     },
+     "p50Ms": 17.0,
+     "p95Ms": 28.9,
+     "maxMs": 41.1
+    }
+   },
+   "adminOverview": {
+    "one": {
+     "requests": 20,
+     "statuses": {
+      "200": 20
+     },
+     "p50Ms": 14.9,
+     "p95Ms": 32.5,
+     "maxMs": 33.4
+    },
+    "sixteen": {
+     "requests": 96,
+     "statuses": {
+      "200": 96
+     },
+     "p50Ms": 31.9,
+     "p95Ms": 51.8,
+     "maxMs": 59.3
+    }
+   },
+   "adminUsers": {
+    "one": {
+     "requests": 20,
+     "statuses": {
+      "200": 20
+     },
+     "p50Ms": 6.5,
+     "p95Ms": 26.6,
+     "maxMs": 26.9
+    },
+    "sixteen": {
+     "requests": 96,
+     "statuses": {
+      "200": 96
+     },
+     "p50Ms": 20.2,
+     "p95Ms": 30.9,
+     "maxMs": 40.3
+    }
+   },
+   "adminAudit": {
+    "one": {
+     "requests": 20,
+     "statuses": {
+      "200": 20
+     },
+     "p50Ms": 7.8,
+     "p95Ms": 24.0,
+     "maxMs": 25.7
+    },
+    "sixteen": {
+     "requests": 96,
+     "statuses": {
+      "200": 96
+     },
+     "p50Ms": 19.6,
+     "p95Ms": 31.6,
+     "maxMs": 36.6
+    }
+   },
+   "adminListings": {
+    "one": {
+     "requests": 20,
+     "statuses": {
+      "200": 20
+     },
+     "p50Ms": 8.0,
+     "p95Ms": 29.2,
+     "maxMs": 29.5
+    },
+    "sixteen": {
+     "requests": 96,
+     "statuses": {
+      "200": 96
+     },
+     "p50Ms": 19.5,
+     "p95Ms": 28.9,
+     "maxMs": 52.5
+    }
+   }
+  },
+  "checkouts": {
+   "requests": 12,
+   "statuses": {
+    "201": 4,
+    "409": 8
+   },
+   "p50Ms": 172.4,
+   "p95Ms": 179.9,
+   "maxMs": 179.9,
+   "packages": 4,
+   "perOrder": 1,
+   "pickupPlaces": 17,
+   "placed": 4,
+   "oversold": false
+  },
+  "feedback": {
+   "requests": 90,
+   "statuses": {
+    "204": 30,
+    "429": 60
+   },
+   "p50Ms": 8.7,
+   "p95Ms": 41.4,
+   "maxMs": 66.5
+  },
+  "largeBodies": {
+   "1MB": {
+    "status": 413,
+    "code": "REQUEST_TOO_LARGE",
+    "ms": 10.3
+   },
+   "8MB": {
+    "status": 413,
+    "code": "REQUEST_TOO_LARGE",
+    "ms": 5.4
+   },
+   "19MB": {
+    "status": 413,
+    "code": "REQUEST_TOO_LARGE",
+    "ms": 8.2
+   }
+  },
+  "registrations": {
+   "requests": 60,
+   "statuses": {
+    "201": 60
+   },
+   "p50Ms": 75.9,
+   "p95Ms": 92.4,
+   "maxMs": 96.2
+  },
+  "parallelGuesses": {
+   "requests": 64,
+   "statuses": {
+    "401": 5,
+    "429": 59
+   },
+   "p50Ms": 26.9,
+   "p95Ms": 127.0,
+   "maxMs": 137.4,
+   "compared": 5
+  },
+  "signInLoad": {
+   "profileQuiet": {
+    "requests": 80,
+    "statuses": {
+     "200": 80
+    },
+    "p50Ms": 8.4,
+    "p95Ms": 11.3,
+    "maxMs": 17.1
+   },
+   "profileDuringSignIns": {
+    "requests": 80,
+    "statuses": {
+     "200": 80
+    },
+    "p50Ms": 28.1,
+    "p95Ms": 57.8,
+    "maxMs": 75.3
+   },
+   "signIns": {
+    "requests": 400,
+    "statuses": {
+     "401": 400
+    },
+    "p50Ms": 328.4,
+    "p95Ms": 646.0,
+    "maxMs": 829.4
+   }
+  },
+  "passwordChanges": {
+   "others": {
+    "requests": 40,
+    "statuses": {
+     "200": 40
+    },
+    "p50Ms": 36.5,
+    "p95Ms": 68.5,
+    "maxMs": 70.4
+   },
+   "changes": {
+    "requests": 144,
+    "statuses": {
+     "400": 76,
+     "429": 68
+    },
+    "p50Ms": 206.4,
+    "p95Ms": 866.0,
+    "maxMs": 942.7
+   }
+  },
+  "orderHistory": {
+   "orders": 20,
+   "one": {
+    "requests": 20,
+    "statuses": {
+     "200": 20
+    },
+    "p50Ms": 15.8,
+    "p95Ms": 34.6,
+    "maxMs": 35.3
+   },
+   "sixteen": {
+    "requests": 96,
+    "statuses": {
+     "200": 96
+    },
+    "p50Ms": 33.7,
+    "p95Ms": 58.4,
+    "maxMs": 65.0
+   }
+  },
+  "seconds": 14.9
+ },
+ "databaseStopped": {
+  "GET /api/v1/listings": 503,
+  "GET /api/v1/health/ready": 503,
+  "POST /api/v1/auth/login": 503,
+  "recoveredWithoutRestart": true
+ }
+}

@@ -2,16 +2,1135 @@
   "protocol": "EVAL-1-final-v1",
   "activation": "None. Only a separate written decision by the project lead switches a model on.",
   "rawResultSha256": {
+    "matching": "f7dad2f931bed6ba63e466851faa2d05f9caf46011cbd19e1a30bfba93ab656c",
     "image": "b88aec50b51720ce57aee067a938b6e929c6d4195a327bd85af0e9c63f18900e"
   },
   "decisions": {
+    "ann": {
+      "criterion": "At least 80% of names answered correctly",
+      "criterionMet": false,
+      "teamTarget85Met": false,
+      "recommendation": "KEEP_OFF",
+      "againstSimpleMethods": {
+        "exact": "no clear difference",
+        "keyword": "no clear difference",
+        "rapidfuzz": "no clear difference",
+        "logistic_regression": "no clear difference"
+      }
+    },
+    "dnn": {
+      "criterion": "At least 80% of names answered correctly",
+      "criterionMet": false,
+      "teamTarget85Met": false,
+      "recommendation": "KEEP_OFF",
+      "againstSimpleMethods": {
+        "exact": "no clear difference",
+        "keyword": "no clear difference",
+        "rapidfuzz": "no clear difference",
+        "logistic_regression": "no clear difference"
+      }
+    },
     "cnn": {
       "criterion": "At most 10 of 200 unknown scenes accepted",
       "criterionMet": false,
       "recommendation": "KEEP_OFF"
     }
   },
-  "matching": "NOT_RUN",
+  "matching": {
+    "protocolSha256": "20911054317797490073d047d1a60c829dbab2f35ec675d68f25cb0876f5c093",
+    "methods": {
+      "exact": {
+        "names": {
+          "correct": 22,
+          "mentions": 43,
+          "accuracy": 0.5116279069767442,
+          "wilson95": [
+            0.3675230846944931,
+            0.6538255245328142
+          ]
+        },
+        "pairs": {
+          "pairs": 225,
+          "accuracy": 0.9066666666666666,
+          "precision": 1.0,
+          "recall": 0.3225806451612903,
+          "f1": 0.4878048780487805,
+          "confusion": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 21,
+            "tn": 194
+          }
+        },
+        "errorRates": {
+          "falsePositive": {
+            "count": 0,
+            "of": 194,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.019416854503563286
+            ]
+          },
+          "falseNegative": {
+            "count": 21,
+            "of": 31,
+            "rate": 0.6774193548387096,
+            "wilson95": [
+              0.5014100930808565,
+              0.8143057343364082
+            ]
+          }
+        },
+        "namesByKind": {
+          "alias": {
+            "count": 0,
+            "of": 6,
+            "rate": 0.0,
+            "wilson95": [
+              2.7755575615628914e-17,
+              0.3903342879021653
+            ]
+          },
+          "canonical": {
+            "count": 10,
+            "of": 10,
+            "rate": 1.0,
+            "wilson95": [
+              0.7224672001371107,
+              0.9999999999999999
+            ]
+          },
+          "category-difference": {
+            "count": 6,
+            "of": 6,
+            "rate": 1.0,
+            "wilson95": [
+              0.6096657120978346,
+              1.0
+            ]
+          },
+          "flavoured": {
+            "count": 1,
+            "of": 1,
+            "rate": 1.0,
+            "wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          },
+          "local": {
+            "count": 0,
+            "of": 8,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.32440756488388023
+            ]
+          },
+          "marked uncertain": {
+            "count": 0,
+            "of": 1,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "misleading-name": {
+            "count": 1,
+            "of": 1,
+            "rate": 1.0,
+            "wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          },
+          "misspelling": {
+            "count": 0,
+            "of": 4,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.4898908364545973
+            ]
+          },
+          "out-of-scope": {
+            "count": 3,
+            "of": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.4385029682449546,
+              1.0
+            ]
+          },
+          "package": {
+            "count": 0,
+            "of": 2,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.6576197724933469
+            ]
+          },
+          "spelling-variant": {
+            "count": 0,
+            "of": 1,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "unsupported-claim": {
+            "count": 1,
+            "of": 1,
+            "rate": 1.0,
+            "wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          }
+        },
+        "latencyPerPair": {
+          "p50_us": 2.0,
+          "p95_us": 2.3,
+          "samples": 1125
+        }
+      },
+      "keyword": {
+        "names": {
+          "correct": 23,
+          "mentions": 43,
+          "accuracy": 0.5348837209302325,
+          "wilson95": [
+            0.38915640472313967,
+            0.6748894229587816
+          ]
+        },
+        "pairs": {
+          "pairs": 225,
+          "accuracy": 0.9066666666666666,
+          "precision": 0.9166666666666666,
+          "recall": 0.3548387096774194,
+          "f1": 0.5116279069767442,
+          "confusion": {
+            "tp": 11,
+            "fp": 1,
+            "fn": 20,
+            "tn": 193
+          }
+        },
+        "errorRates": {
+          "falsePositive": {
+            "count": 1,
+            "of": 194,
+            "rate": 0.005154639175257732,
+            "wilson95": [
+              0.0009105006415127785,
+              0.028615458454797276
+            ]
+          },
+          "falseNegative": {
+            "count": 20,
+            "of": 31,
+            "rate": 0.6451612903225806,
+            "wilson95": [
+              0.46947954064368874,
+              0.788833409061346
+            ]
+          }
+        },
+        "namesByKind": {
+          "alias": {
+            "count": 0,
+            "of": 6,
+            "rate": 0.0,
+            "wilson95": [
+              2.7755575615628914e-17,
+              0.3903342879021653
+            ]
+          },
+          "canonical": {
+            "count": 10,
+            "of": 10,
+            "rate": 1.0,
+            "wilson95": [
+              0.7224672001371107,
+              0.9999999999999999
+            ]
+          },
+          "category-difference": {
+            "count": 6,
+            "of": 6,
+            "rate": 1.0,
+            "wilson95": [
+              0.6096657120978346,
+              1.0
+            ]
+          },
+          "flavoured": {
+            "count": 1,
+            "of": 1,
+            "rate": 1.0,
+            "wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          },
+          "local": {
+            "count": 0,
+            "of": 8,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.32440756488388023
+            ]
+          },
+          "marked uncertain": {
+            "count": 0,
+            "of": 1,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "misleading-name": {
+            "count": 1,
+            "of": 1,
+            "rate": 1.0,
+            "wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          },
+          "misspelling": {
+            "count": 0,
+            "of": 4,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.4898908364545973
+            ]
+          },
+          "out-of-scope": {
+            "count": 3,
+            "of": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.4385029682449546,
+              1.0
+            ]
+          },
+          "package": {
+            "count": 1,
+            "of": 2,
+            "rate": 0.5,
+            "wilson95": [
+              0.09453120573423074,
+              0.9054687942657693
+            ]
+          },
+          "spelling-variant": {
+            "count": 0,
+            "of": 1,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "unsupported-claim": {
+            "count": 1,
+            "of": 1,
+            "rate": 1.0,
+            "wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          }
+        },
+        "latencyPerPair": {
+          "p50_us": 2.6,
+          "p95_us": 3.0,
+          "samples": 1125
+        }
+      },
+      "rapidfuzz": {
+        "names": {
+          "correct": 28,
+          "mentions": 43,
+          "accuracy": 0.6511627906976745,
+          "wilson95": [
+            0.5017178199285205,
+            0.775814100026473
+          ]
+        },
+        "pairs": {
+          "pairs": 225,
+          "accuracy": 0.9288888888888889,
+          "precision": 0.9411764705882353,
+          "recall": 0.5161290322580645,
+          "f1": 0.6666666666666666,
+          "confusion": {
+            "tp": 16,
+            "fp": 1,
+            "fn": 15,
+            "tn": 193
+          }
+        },
+        "errorRates": {
+          "falsePositive": {
+            "count": 1,
+            "of": 194,
+            "rate": 0.005154639175257732,
+            "wilson95": [
+              0.0009105006415127785,
+              0.028615458454797276
+            ]
+          },
+          "falseNegative": {
+            "count": 15,
+            "of": 31,
+            "rate": 0.4838709677419355,
+            "wilson95": [
+              0.31970251562417307,
+              0.651596045519712
+            ]
+          }
+        },
+        "namesByKind": {
+          "alias": {
+            "count": 1,
+            "of": 6,
+            "rate": 0.16666666666666666,
+            "wilson95": [
+              0.030053369748306635,
+              0.5635028221864702
+            ]
+          },
+          "canonical": {
+            "count": 10,
+            "of": 10,
+            "rate": 1.0,
+            "wilson95": [
+              0.7224672001371107,
+              0.9999999999999999
+            ]
+          },
+          "category-difference": {
+            "count": 6,
+            "of": 6,
+            "rate": 1.0,
+            "wilson95": [
+              0.6096657120978346,
+              1.0
+            ]
+          },
+          "flavoured": {
+            "count": 1,
+            "of": 1,
+            "rate": 1.0,
+            "wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          },
+          "local": {
+            "count": 0,
+            "of": 8,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.32440756488388023
+            ]
+          },
+          "marked uncertain": {
+            "count": 1,
+            "of": 1,
+            "rate": 1.0,
+            "wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          },
+          "misleading-name": {
+            "count": 1,
+            "of": 1,
+            "rate": 1.0,
+            "wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          },
+          "misspelling": {
+            "count": 4,
+            "of": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454027,
+              1.0
+            ]
+          },
+          "out-of-scope": {
+            "count": 3,
+            "of": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.4385029682449546,
+              1.0
+            ]
+          },
+          "package": {
+            "count": 1,
+            "of": 2,
+            "rate": 0.5,
+            "wilson95": [
+              0.09453120573423074,
+              0.9054687942657693
+            ]
+          },
+          "spelling-variant": {
+            "count": 0,
+            "of": 1,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "unsupported-claim": {
+            "count": 1,
+            "of": 1,
+            "rate": 1.0,
+            "wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          }
+        },
+        "latencyPerPair": {
+          "p50_us": 3.3,
+          "p95_us": 4.4,
+          "samples": 1125
+        }
+      },
+      "logistic_regression": {
+        "names": {
+          "correct": 28,
+          "mentions": 43,
+          "accuracy": 0.6511627906976745,
+          "wilson95": [
+            0.5017178199285205,
+            0.775814100026473
+          ]
+        },
+        "pairs": {
+          "pairs": 225,
+          "accuracy": 0.92,
+          "precision": 0.782608695652174,
+          "recall": 0.5806451612903226,
+          "f1": 0.6666666666666667,
+          "confusion": {
+            "tp": 18,
+            "fp": 5,
+            "fn": 13,
+            "tn": 189
+          }
+        },
+        "errorRates": {
+          "falsePositive": {
+            "count": 5,
+            "of": 194,
+            "rate": 0.02577319587628866,
+            "wilson95": [
+              0.011057900221985672,
+              0.05890447724531146
+            ]
+          },
+          "falseNegative": {
+            "count": 13,
+            "of": 31,
+            "rate": 0.41935483870967744,
+            "wilson95": [
+              0.2641554306731223,
+              0.5923373750463029
+            ]
+          }
+        },
+        "namesByKind": {
+          "alias": {
+            "count": 3,
+            "of": 6,
+            "rate": 0.5,
+            "wilson95": [
+              0.1876163064826506,
+              0.8123836935173494
+            ]
+          },
+          "canonical": {
+            "count": 10,
+            "of": 10,
+            "rate": 1.0,
+            "wilson95": [
+              0.7224672001371107,
+              0.9999999999999999
+            ]
+          },
+          "category-difference": {
+            "count": 5,
+            "of": 6,
+            "rate": 0.8333333333333334,
+            "wilson95": [
+              0.43649717781352987,
+              0.9699466302516935
+            ]
+          },
+          "flavoured": {
+            "count": 1,
+            "of": 1,
+            "rate": 1.0,
+            "wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          },
+          "local": {
+            "count": 0,
+            "of": 8,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.32440756488388023
+            ]
+          },
+          "marked uncertain": {
+            "count": 1,
+            "of": 1,
+            "rate": 1.0,
+            "wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          },
+          "misleading-name": {
+            "count": 0,
+            "of": 1,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "misspelling": {
+            "count": 4,
+            "of": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454027,
+              1.0
+            ]
+          },
+          "out-of-scope": {
+            "count": 3,
+            "of": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.4385029682449546,
+              1.0
+            ]
+          },
+          "package": {
+            "count": 1,
+            "of": 2,
+            "rate": 0.5,
+            "wilson95": [
+              0.09453120573423074,
+              0.9054687942657693
+            ]
+          },
+          "spelling-variant": {
+            "count": 0,
+            "of": 1,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "unsupported-claim": {
+            "count": 1,
+            "of": 1,
+            "rate": 1.0,
+            "wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          }
+        },
+        "latencyPerPair": {
+          "p50_us": 147.3,
+          "p95_us": 180.1,
+          "samples": 1125
+        }
+      },
+      "ann": {
+        "names": {
+          "correct": 26,
+          "mentions": 43,
+          "accuracy": 0.6046511627906976,
+          "wilson95": [
+            0.45579063062873904,
+            0.7363468524170255
+          ]
+        },
+        "pairs": {
+          "pairs": 225,
+          "accuracy": 0.9244444444444444,
+          "precision": 1.0,
+          "recall": 0.45161290322580644,
+          "f1": 0.6222222222222222,
+          "confusion": {
+            "tp": 14,
+            "fp": 0,
+            "fn": 17,
+            "tn": 194
+          }
+        },
+        "errorRates": {
+          "falsePositive": {
+            "count": 0,
+            "of": 194,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.019416854503563286
+            ]
+          },
+          "falseNegative": {
+            "count": 17,
+            "of": 31,
+            "rate": 0.5483870967741935,
+            "wilson95": [
+              0.37772167637354503,
+              0.7083826401947998
+            ]
+          }
+        },
+        "namesByKind": {
+          "alias": {
+            "count": 0,
+            "of": 6,
+            "rate": 0.0,
+            "wilson95": [
+              2.7755575615628914e-17,
+              0.3903342879021653
+            ]
+          },
+          "canonical": {
+            "count": 10,
+            "of": 10,
+            "rate": 1.0,
+            "wilson95": [
+              0.7224672001371107,
+              0.9999999999999999
+            ]
+          },
+          "category-difference": {
+            "count": 6,
+            "of": 6,
+            "rate": 1.0,
+            "wilson95": [
+              0.6096657120978346,
+              1.0
+            ]
+          },
+          "flavoured": {
+            "count": 1,
+            "of": 1,
+            "rate": 1.0,
+            "wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          },
+          "local": {
+            "count": 0,
+            "of": 8,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.32440756488388023
+            ]
+          },
+          "marked uncertain": {
+            "count": 0,
+            "of": 1,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "misleading-name": {
+            "count": 1,
+            "of": 1,
+            "rate": 1.0,
+            "wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          },
+          "misspelling": {
+            "count": 3,
+            "of": 4,
+            "rate": 0.75,
+            "wilson95": [
+              0.30064184258240184,
+              0.9544127391902995
+            ]
+          },
+          "out-of-scope": {
+            "count": 3,
+            "of": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.4385029682449546,
+              1.0
+            ]
+          },
+          "package": {
+            "count": 1,
+            "of": 2,
+            "rate": 0.5,
+            "wilson95": [
+              0.09453120573423074,
+              0.9054687942657693
+            ]
+          },
+          "spelling-variant": {
+            "count": 0,
+            "of": 1,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "unsupported-claim": {
+            "count": 1,
+            "of": 1,
+            "rate": 1.0,
+            "wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          }
+        },
+        "latencyPerPair": {
+          "p50_us": 799.8,
+          "p95_us": 1132.6,
+          "samples": 1125
+        },
+        "proposalsByKind": {
+          "canonical": {
+            "right": 10,
+            "wrong": 0,
+            "asked": 0,
+            "hasMatch": 10
+          },
+          "alias": {
+            "right": 0,
+            "wrong": 0,
+            "asked": 6,
+            "hasMatch": 6
+          },
+          "misspelling": {
+            "right": 3,
+            "wrong": 0,
+            "asked": 1,
+            "hasMatch": 4
+          },
+          "local": {
+            "right": 0,
+            "wrong": 0,
+            "asked": 8,
+            "hasMatch": 8
+          },
+          "spelling-variant": {
+            "right": 0,
+            "wrong": 0,
+            "asked": 1,
+            "hasMatch": 1
+          },
+          "flavoured": {
+            "right": 0,
+            "wrong": 0,
+            "asked": 1,
+            "hasMatch": 0
+          },
+          "category-difference": {
+            "right": 0,
+            "wrong": 0,
+            "asked": 6,
+            "hasMatch": 0
+          },
+          "unsupported-claim": {
+            "right": 0,
+            "wrong": 0,
+            "asked": 1,
+            "hasMatch": 0
+          },
+          "package": {
+            "right": 1,
+            "wrong": 0,
+            "asked": 1,
+            "hasMatch": 2
+          },
+          "misleading-name": {
+            "right": 0,
+            "wrong": 0,
+            "asked": 1,
+            "hasMatch": 0
+          },
+          "out-of-scope": {
+            "right": 0,
+            "wrong": 0,
+            "asked": 3,
+            "hasMatch": 0
+          }
+        }
+      },
+      "dnn": {
+        "names": {
+          "correct": 25,
+          "mentions": 43,
+          "accuracy": 0.5813953488372093,
+          "wilson95": [
+            0.4332857738696422,
+            0.7161544907215082
+          ]
+        },
+        "pairs": {
+          "pairs": 225,
+          "accuracy": 0.8666666666666667,
+          "precision": 0.5151515151515151,
+          "recall": 0.5483870967741935,
+          "f1": 0.53125,
+          "confusion": {
+            "tp": 17,
+            "fp": 16,
+            "fn": 14,
+            "tn": 178
+          }
+        },
+        "errorRates": {
+          "falsePositive": {
+            "count": 16,
+            "of": 194,
+            "rate": 0.08247422680412371,
+            "wilson95": [
+              0.051401668450207424,
+              0.12976085953730415
+            ]
+          },
+          "falseNegative": {
+            "count": 14,
+            "of": 31,
+            "rate": 0.45161290322580644,
+            "wilson95": [
+              0.29161735980520015,
+              0.6222783236264549
+            ]
+          }
+        },
+        "namesByKind": {
+          "alias": {
+            "count": 2,
+            "of": 6,
+            "rate": 0.3333333333333333,
+            "wilson95": [
+              0.09677141110578041,
+              0.700006684861608
+            ]
+          },
+          "canonical": {
+            "count": 10,
+            "of": 10,
+            "rate": 1.0,
+            "wilson95": [
+              0.7224672001371107,
+              0.9999999999999999
+            ]
+          },
+          "category-difference": {
+            "count": 3,
+            "of": 6,
+            "rate": 0.5,
+            "wilson95": [
+              0.1876163064826506,
+              0.8123836935173494
+            ]
+          },
+          "flavoured": {
+            "count": 1,
+            "of": 1,
+            "rate": 1.0,
+            "wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          },
+          "local": {
+            "count": 0,
+            "of": 8,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.32440756488388023
+            ]
+          },
+          "marked uncertain": {
+            "count": 1,
+            "of": 1,
+            "rate": 1.0,
+            "wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          },
+          "misleading-name": {
+            "count": 0,
+            "of": 1,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "misspelling": {
+            "count": 4,
+            "of": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454027,
+              1.0
+            ]
+          },
+          "out-of-scope": {
+            "count": 3,
+            "of": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.4385029682449546,
+              1.0
+            ]
+          },
+          "package": {
+            "count": 1,
+            "of": 2,
+            "rate": 0.5,
+            "wilson95": [
+              0.09453120573423074,
+              0.9054687942657693
+            ]
+          },
+          "spelling-variant": {
+            "count": 0,
+            "of": 1,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "unsupported-claim": {
+            "count": 1,
+            "of": 1,
+            "rate": 1.0,
+            "wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          }
+        },
+        "latencyPerPair": {
+          "p50_us": 1696.7,
+          "p95_us": 2513.3,
+          "samples": 1125
+        },
+        "proposalsByKind": {
+          "canonical": {
+            "right": 10,
+            "wrong": 0,
+            "asked": 0,
+            "hasMatch": 10
+          },
+          "alias": {
+            "right": 2,
+            "wrong": 1,
+            "asked": 3,
+            "hasMatch": 6
+          },
+          "misspelling": {
+            "right": 4,
+            "wrong": 0,
+            "asked": 0,
+            "hasMatch": 4
+          },
+          "local": {
+            "right": 0,
+            "wrong": 1,
+            "asked": 7,
+            "hasMatch": 8
+          },
+          "spelling-variant": {
+            "right": 0,
+            "wrong": 0,
+            "asked": 1,
+            "hasMatch": 1
+          },
+          "flavoured": {
+            "right": 0,
+            "wrong": 0,
+            "asked": 1,
+            "hasMatch": 0
+          },
+          "category-difference": {
+            "right": 0,
+            "wrong": 3,
+            "asked": 3,
+            "hasMatch": 0
+          },
+          "unsupported-claim": {
+            "right": 0,
+            "wrong": 0,
+            "asked": 1,
+            "hasMatch": 0
+          },
+          "package": {
+            "right": 1,
+            "wrong": 0,
+            "asked": 1,
+            "hasMatch": 2
+          },
+          "misleading-name": {
+            "right": 0,
+            "wrong": 0,
+            "asked": 1,
+            "hasMatch": 0
+          },
+          "out-of-scope": {
+            "right": 0,
+            "wrong": 0,
+            "asked": 3,
+            "hasMatch": 0
+          }
+        }
+      }
+    }
+  },
   "image": {
     "protocolSha256": "2be93d3c8a7ec074db26bca177f2d90fe5ae7753ccf65bf6fdd369c5528b0fba",
     "modelVersion": "cog-006-ood-gate-v3",

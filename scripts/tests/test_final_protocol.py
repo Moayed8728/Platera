@@ -30,12 +30,8 @@ def write(path, value):
     return gate.sha(path)
 
 
-def test_the_committed_matching_test_is_closed():
-    assert any("authorised" in problem for problem in gate.matching_conditions(COMMITTED))
-
-
-def test_the_committed_image_approvals_cover_the_current_rules():
-    assert gate.people_conditions(COMMITTED, "image") == []
+def test_the_committed_approvals_cover_the_current_rules():
+    assert gate.people_conditions(COMMITTED, "matching") == gate.people_conditions(COMMITTED, "image") == []
     assert all(COMMITTED["signatures"]["image"]["personalConfirmations"].values())
 
 

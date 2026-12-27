@@ -1,0 +1,18 @@
+{
+  "checkedOn": "2026-12-28",
+  "scope": "Metadata-only reconciliation; no experiments or model inference",
+  "frozenReviewSha256": "ab264a8fad7598ec0a447c5ba30d098706a67dc43ea83670ddba20e1e44fd4ca",
+  "frozenReleaseAndModelsUnchanged": true,
+  "allDeclarationMachineFieldsPresent": true,
+  "pendingNarrativeAndProvenanceRecordsPresent": true,
+  "supersedingIndividualPersonalRecordsVerified": null,
+  "handoverFinalCompletion": "lead-reported; retained source still requires owner verification",
+  "actualMissingRecordCount": null,
+  "missingRecordCountExplanation": "The retained files do not establish whether confirmations exist elsewhere. Custodian should link existing records; obtain only those actually unavailable.",
+  "protectedLabelsExposed": false,
+  "approvalCommentsPosted": false,
+  "experimentsExecuted": false,
+  "independentInputVerificationBranch": "feature/admin-phase5-input-verification",
+  "independentInputVerificationCommit": "198dc73",
+  "independentInputRecordApprovalsRecorded": false
+}

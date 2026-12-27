@@ -6,6 +6,8 @@ import com.platera.administration.PostgresIntegrationTest;
 import com.platera.administration.account.Role;
 import com.platera.administration.auth.AuthenticatedUser;
 import com.platera.cognitive.CognitiveSnapshot;
+import com.platera.cognitive.RecommendationClient;
+import com.platera.core.config.CognitiveHttpClient;
 import com.platera.integration.CatalogSnapshotAssembler;
 import com.platera.merchant.MerchantCatalog;
 import com.platera.merchant.ReservationOperations;
@@ -14,21 +16,28 @@ import com.platera.merchant.operations.MerchantListingService;
 import com.platera.merchant.reservation.JdbcReservationOperations;
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Clock;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.support.TransactionTemplate;
+import org.springframework.web.client.RestClient;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.SerializationFeature;
@@ -46,6 +55,7 @@ import tools.jackson.databind.SerializationFeature;
  */
 class MerchantScenarioFixturesTest extends PostgresIntegrationTest {
     static final Path FIXTURE = Path.of("src/test/resources/merchant/scenarios/merchant-scenarios.v1.json");
+    private static final Path EVALUATION = FIXTURE.resolveSibling("merchant-evaluation.v1.json");
     /** Fixed reference time so expiry is reproducible; listing L7 expires one day before it. */
     static final Instant REFERENCE = Instant.parse("2030-01-15T00:00:00Z");
 
@@ -58,6 +68,10 @@ class MerchantScenarioFixturesTest extends PostgresIntegrationTest {
     static final UUID L1 = listing(1);
     static final UUID L2 = listing(2);
     static final UUID L5 = listing(5);
+    private static final UUID OTHER_STORE = id("a7100000-0000-4000-8000-000000000002");
+    private static final UUID EVAL_SLOT = id("a7400000-0000-4000-8000-000000000001");
+    private static final UUID OTHER_SLOT = id("a7400000-0000-4000-8000-000000000002");
+    private static final Instant SECOND_MEAL = REFERENCE.plusSeconds(30 * 3600);
 
     @Autowired CatalogSnapshotAssembler assembler;
     @Autowired MerchantCatalog catalog;
@@ -82,6 +96,276 @@ class MerchantScenarioFixturesTest extends PostgresIntegrationTest {
         assertThat(actual).isEqualTo(expected);
         assertThat(jdbc.queryForObject("SELECT count(*) FROM store WHERE id = ?", Integer.class, STORE)).isZero();
     }
+
+    @Test
+    void evaluationCatalogMatchesTheCommittedFixture() throws IOException {
+        JsonNode actual = new TransactionTemplate(transactions).execute(transaction -> {
+            transaction.setRollbackOnly();
+            return evaluationCatalog();
+        });
+        String rendered = json.writer(SerializationFeature.INDENT_OUTPUT).writeValueAsString(actual)
+                .replace("\r\n", "\n") + "\n";
+        if (Boolean.getBoolean("platera.writeMerchantEvaluation")) {
+            Files.writeString(EVALUATION, rendered);
+        }
+        assertThat(Files.readString(EVALUATION).replace("\r\n", "\n")).isEqualTo(rendered);
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM store WHERE id IN (?, ?)",
+                Integer.class, STORE, OTHER_STORE)).isZero();
+    }
+
+    private JsonNode evaluationCatalog() {
+        seed();
+        jdbc.update("INSERT INTO store (id, merchant_id, name, city) VALUES (?, ?, ?, ?)",
+                OTHER_STORE, MERCHANT, "Simulated Second Grocer", "Johor Bahru");
+        jdbc.update("""
+                INSERT INTO pickup_slot (id, store_id, starts_at, ends_at, capacity) VALUES
+                (?, ?, '2030-01-15T01:00:00Z', '2030-01-15T02:00:00Z', 1),
+                (?, ?, '2030-01-15T02:00:00Z', '2030-01-15T03:00:00Z', 1)
+                """, EVAL_SLOT, STORE, OTHER_SLOT, OTHER_STORE);
+        listing(10, 1, "16.00", "8.50", "2030-01-19T12:00:00Z", true, "VISIBLE", 1, 0);
+        listing(11, 4, "5.00", "2.00", "2030-01-19T12:00:00Z", true, "VISIBLE", 4, 0);
+        jdbc.update("UPDATE listing SET store_id = ? WHERE id = ?", OTHER_STORE, listing(11));
+        jdbc.update("""
+                INSERT INTO cognitive_listing_storage_evidence (listing_id, valid_until, reviewed_at, source)
+                SELECT id, '2030-01-17T00:00:00Z', '2030-01-14T12:00:00Z', 'SYNTHETIC_EVALUATION_ONLY'
+                FROM listing WHERE id IN (?, ?, ?, ?)
+                """, L1, L2, listing(4), listing(10));
+
+        var base = evaluationOffers();
+        probeCognitive("MER5-S00", base, "11.00");
+        var pickupSlots = List.of(pickupState(EVAL_SLOT), pickupState(OTHER_SLOT));
+        var baselineStock = new ArrayList<>(catalog.storeOffers(STORE, REFERENCE));
+        baselineStock.addAll(catalog.storeOffers(OTHER_STORE, REFERENCE));
+        var storage = jdbc.query("""
+                SELECT e.listing_id, e.valid_until, e.reviewed_at, e.source
+                FROM cognitive_listing_storage_evidence e
+                JOIN listing l ON l.id = e.listing_id
+                WHERE l.store_id = ?
+                ORDER BY e.listing_id
+                """, (row, index) -> new LabelDate(row.getObject("listing_id", UUID.class),
+                row.getTimestamp("valid_until").toInstant(), row.getTimestamp("reviewed_at").toInstant(),
+                row.getString("source")), STORE);
+        var snapshots = new LinkedHashMap<String, Object>();
+        snapshots.put("MER5-S00", base);
+        var demand = Map.of(CHICKEN, 600, BROCCOLI, 400);
+        var cases = new LinkedHashMap<String, Object>();
+        verifyCase(cases, "MER5-Q01", "MER5-S00", base, demand, "23.10", "23.10");
+        verifyCase(cases, "MER5-Q02", "MER5-S00", base, demand, "23.09", null);
+        verifyCase(cases, "MER5-Q03", "MER5-S00", base, Map.of(CHICKEN, 600, BROCCOLI, 1250), "80.00", null);
+        verifyCase(cases, "MER5-Q04", "MER5-S00", base, Map.of(CHICKEN, 600, BROCCOLI, 400), "22.10", null);
+        var planOffers = plannedOffers(base, storage, SECOND_MEAL);
+        verifyCase(cases, "MER5-P01", "MER5-S00", planOffers,
+                Map.of(CHICKEN, 300 + 300, BROCCOLI, 125 + 125), "20.60", "20.60");
+        verifyCase(cases, "MER5-P02", "MER5-S00", planOffers,
+                Map.of(CHICKEN, 200 + 200, BROCCOLI, 600 + 600), "80.00", null);
+        var labelDeadline = Instant.parse("2030-01-17T00:00:00Z");
+        verifyCase(cases, "MER5-P03", "MER5-S00", plannedOffers(base, storage, labelDeadline),
+                Map.of(CHICKEN, 600, BROCCOLI, 250), "80.00", null);
+        var substitutions = assembler.assemblePurchasable(REFERENCE, "Merchant development evaluation")
+                .substitutions().stream().filter(rule -> rule.ingredientId().equals(BROCCOLI)
+                        && rule.replacementId().equals(CAULIFLOWER)).toList();
+        assertThat(substitutions).hasSize(1);
+
+        var actor = new AuthenticatedUser(MERCHANT, Role.MERCHANT, true);
+        listings.update(actor, STORE, listing(10), new ListingChange(null, null, null, 0, null));
+        capture(snapshots, "MER5-S01", base, listing(10), null, "12.10");
+        verifyCase(cases, "MER5-Q05", "MER5-S01", evaluationOffers(), demand, "30.00", "24.20");
+        listings.update(actor, STORE, L1, new ListingChange(null, "11.20", null, null, null));
+        capture(snapshots, "MER5-S02", base, L1, "11.20", "13.70");
+        verifyCase(cases, "MER5-Q06", "MER5-S02", evaluationOffers(), demand, "30.00", "24.60");
+        jdbc.update("UPDATE listing SET expires_at = ?::timestamptz WHERE id = ?", REFERENCE.toString(), L2);
+        capture(snapshots, "MER5-S03", base, L2, null, "13.70");
+        verifyCase(cases, "MER5-Q07", "MER5-S03", evaluationOffers(), demand, "30.00", "27.40");
+        jdbc.update("UPDATE listing SET active = false WHERE id = ?", L1);
+        capture(snapshots, "MER5-S04", base, L1, null, null);
+        verifyCase(cases, "MER5-Q08", "MER5-S04", evaluationOffers(), demand, "30.00", null);
+        listings.update(actor, STORE, L5, new ListingChange(null, null, null, 4, null));
+        capture(snapshots, "MER5-S05", base, L5, "3.00", null);
+        verifyCase(cases, "MER5-Q09", "MER5-S05", evaluationOffers(), Map.of(CAULIFLOWER, 400), "3.00", "3.00");
+        jdbc.update("UPDATE pickup_slot SET reserved = capacity WHERE id = ?", EVAL_SLOT);
+        capture(snapshots, "MER5-S06", base, L5, null, null);
+        assertThat(evaluationOffers()).allMatch(offer -> offer.storeId().equals(OTHER_STORE));
+        verifyCase(cases, "MER5-Q10", "MER5-S06", evaluationOffers(), Map.of(CAULIFLOWER, 400), "3.00", null);
+
+        var document = new LinkedHashMap<String, Object>();
+        document.put("version", "platera.merchant-evaluation.v1");
+        document.put("scope", "Synthetic development evaluation only; no real product safety evidence");
+        document.put("referenceTime", REFERENCE);
+        document.put("allergenEvidence", "UNKNOWN");
+        document.put("stores", jdbc.queryForList(
+                "SELECT id, name, city FROM store WHERE id IN (?, ?) ORDER BY id", STORE, OTHER_STORE));
+        document.put("baselineStock", baselineStock);
+        document.put("labelDates", storage);
+        var firstMeal = REFERENCE.plusSeconds(6 * 3600);
+        document.put("planMealTimes", new TreeMap<>(Map.of(
+                "MER5-P01", List.of(firstMeal, SECOND_MEAL),
+                "MER5-P02", List.of(firstMeal, SECOND_MEAL),
+                "MER5-P03", List.of(firstMeal, labelDeadline))));
+        document.put("dailyDemandGrams", new TreeMap<>(Map.of(
+                "MER5-P01", List.of(new TreeMap<>(Map.of(CHICKEN, 300, BROCCOLI, 125)),
+                        new TreeMap<>(Map.of(CHICKEN, 300, BROCCOLI, 125))),
+                "MER5-P02", List.of(new TreeMap<>(Map.of(CHICKEN, 200, BROCCOLI, 600)),
+                        new TreeMap<>(Map.of(CHICKEN, 200, BROCCOLI, 600))))));
+        document.put("substitutionCandidates", substitutions);
+        document.put("pickupSlots", pickupSlots);
+        document.put("snapshots", snapshots);
+        document.put("snapshotChanges", new TreeMap<>(Map.of(
+                "MER5-S01", "Recount listing 10 from one package to zero",
+                "MER5-S02", "Raise listing 1 from MYR 9.60 to 11.20",
+                "MER5-S03", "Set listing 2 expiry to the snapshot reference time",
+                "MER5-S04", "Deactivate listing 1",
+                "MER5-S05", "Recount listing 5 from two to four with two reserved",
+                "MER5-S06", "Fill the first store's only pickup place")));
+        document.put("basketCases", cases);
+        return json.valueToTree(document);
+    }
+
+    private List<CognitiveSnapshot.Offer> evaluationOffers() {
+        return assembler.assemblePurchasable(REFERENCE, "Merchant development evaluation").listings().stream()
+                .filter(offer -> offer.storeId().equals(STORE) || offer.storeId().equals(OTHER_STORE))
+                .sorted(Comparator.comparing(CognitiveSnapshot.Offer::id)).toList();
+    }
+
+    private static List<CognitiveSnapshot.Offer> plannedOffers(
+            List<CognitiveSnapshot.Offer> offers, List<LabelDate> storage, Instant lastMeal) {
+        return offers.stream().filter(offer -> storage.stream().anyMatch(label ->
+                label.listingId().equals(offer.id()) && !label.reviewedAt().isAfter(REFERENCE)
+                        && label.validUntil().isAfter(lastMeal))).toList();
+    }
+
+    private Map<String, Object> pickupState(UUID id) {
+        return jdbc.queryForObject("""
+                SELECT store_id, starts_at, ends_at, capacity, reserved FROM pickup_slot WHERE id = ?
+                """, (row, index) ->
+                new TreeMap<>(Map.<String, Object>of("id", id, "storeId", row.getObject("store_id", UUID.class),
+                        "startsAt", row.getTimestamp("starts_at").toInstant(),
+                        "endsAt", row.getTimestamp("ends_at").toInstant(),
+                        "capacity", row.getInt("capacity"), "reserved", row.getInt("reserved"))), id);
+    }
+
+    private void probeCognitive(String version, List<CognitiveSnapshot.Offer> offers, String expectedTotal) {
+        if (!Boolean.getBoolean("platera.probeMerchantEvaluation")) return;
+        var settings = new CognitiveHttpClient.Settings(URI.create(System.getenv("PLATERA_TEST_COGNITIVE_URL")),
+                System.getenv("PLATERA_TEST_COGNITIVE_TOKEN"), Duration.ofSeconds(2));
+        var client = new RecommendationClient(new CognitiveHttpClient(settings, RestClient.builder()));
+        var knowledge = assembler.assemblePurchasable(REFERENCE, "RM30 for two");
+        var recipe = id("60000000-0000-4000-8000-000000000001");
+        var snapshot = new CognitiveSnapshot(knowledge.referenceTime(), knowledge.text(),
+                knowledge.recipes().stream().filter(row -> row.id().equals(recipe)).toList(),
+                offers, knowledge.ingredients(), knowledge.substitutions());
+        var constraints = new RecommendationClient.ConfirmedConstraints(
+                new BigDecimal("30.00"), 2, Set.of(), Set.of(), null);
+        var result = client.recommend(snapshot, UUID.randomUUID(), constraints);
+        if (expectedTotal == null) {
+            assertThat(result.outcome()).isEqualTo(RecommendationClient.Outcome.NO_FEASIBLE_RECIPE);
+            assertThat(result.results()).isEmpty();
+        } else {
+            assertThat(result.outcome()).isEqualTo(RecommendationClient.Outcome.RECOMMENDED);
+            assertThat(result.results().getFirst().basket().total()).isEqualByComparingTo(expectedTotal);
+        }
+        System.out.println("MERCHANT_EVALUATION " + json.writeValueAsString(Map.of(
+                "scenario", version, "outcome", result.outcome(), "totalsMyr", result.results().stream()
+                        .map(item -> item.basket().total().toPlainString()).toList())));
+    }
+
+    private void capture(Map<String, Object> snapshots, String id, List<CognitiveSnapshot.Offer> base,
+                         UUID changed, String expectedPrice, String cognitiveTotal) {
+        var current = evaluationOffers();
+        assertThat(current.stream().filter(offer -> offer.id().equals(changed))
+                .map(CognitiveSnapshot.Offer::discountedPrice).toList())
+                .containsExactlyElementsOf(expectedPrice == null ? List.of() : List.of(expectedPrice));
+        snapshots.put(id, new TreeMap<>(Map.of(
+                "relativeTo", "MER5-S00",
+                "removed", base.stream().map(CognitiveSnapshot.Offer::id)
+                        .filter(previous -> current.stream().noneMatch(offer -> offer.id().equals(previous))).toList(),
+                "upserted", current.stream().filter(offer -> !base.contains(offer)).toList())));
+        probeCognitive(id, current, cognitiveTotal);
+    }
+
+    private static void verifyCase(Map<String, Object> cases, String id, String snapshot,
+                                   List<CognitiveSnapshot.Offer> offers, Map<UUID, Integer> demand,
+                                   String budget, String expected) {
+        BigDecimal limit = new BigDecimal(budget);
+        BigDecimal minimum = null;
+        for (UUID store : List.of(STORE, OTHER_STORE)) {
+            var pool = offers.stream().filter(offer -> offer.storeId().equals(store)
+                    && offer.packageUnit().equals("G") && offer.ingredientId() != null
+                    && demand.containsKey(offer.ingredientId())).toList();
+            var candidate = minimumCost(pool, 0, demand, limit);
+            if (candidate != null && (minimum == null || candidate.compareTo(minimum) < 0)) {
+                minimum = candidate;
+            }
+        }
+        if (expected == null) {
+            assertThat(minimum).as(id).isNull();
+        } else {
+            assertThat(minimum).as(id).isEqualByComparingTo(expected);
+        }
+        var row = new LinkedHashMap<String, Object>();
+        row.put("snapshot", snapshot);
+        row.put("demandGrams", new TreeMap<>(demand));
+        row.put("budgetMyr", budget);
+        row.put("expectedMinimumMyr", expected);
+        if (expected != null) {
+            var packages = switch (id) {
+                case "MER5-Q01" -> Map.of(L1, 1, listing(10), 1, listing(4), 2);
+                case "MER5-Q05", "MER5-Q07" -> Map.of(L1, 2, listing(4), 2);
+                case "MER5-Q06" -> Map.of(L2, 1, listing(4), 2);
+                case "MER5-Q09" -> Map.of(L5, 1);
+                case "MER5-P01" -> Map.of(L1, 1, listing(10), 1, listing(4), 1);
+                default -> throw new IllegalArgumentException("Missing expected basket for " + id);
+            };
+            verifyWitness(offers, demand, expected, packages);
+            row.put("expectedPackages", new TreeMap<>(packages));
+        }
+        cases.put(id, row);
+    }
+
+    private static void verifyWitness(List<CognitiveSnapshot.Offer> offers, Map<UUID, Integer> demand,
+                                      String total, Map<UUID, Integer> packages) {
+        var wanted = offers.stream().filter(offer -> packages.containsKey(offer.id())).toList();
+        assertThat(wanted).hasSize(packages.size());
+        assertThat(wanted.stream().map(CognitiveSnapshot.Offer::storeId).distinct()).hasSize(1);
+        BigDecimal price = BigDecimal.ZERO;
+        var supplied = new HashMap<UUID, Integer>();
+        for (var offer : wanted) {
+            int count = packages.get(offer.id());
+            assertThat(count).isBetween(1, offer.availablePackages());
+            assertThat(Instant.parse(offer.expiresAt())).isAfter(REFERENCE);
+            assertThat(offer.packageUnit()).isEqualTo("G");
+            supplied.merge(offer.ingredientId(),
+                    count * new BigDecimal(offer.packageQuantity()).intValueExact(), Integer::sum);
+            price = price.add(new BigDecimal(offer.discountedPrice()).multiply(BigDecimal.valueOf(count)));
+        }
+        assertThat(price).isEqualByComparingTo(total);
+        demand.forEach((ingredient, grams) -> assertThat(supplied.getOrDefault(ingredient, 0))
+                .isGreaterThanOrEqualTo(grams));
+    }
+
+    // Small independent oracle. Enumerate every in-stock integer count at one store.
+    private static BigDecimal minimumCost(List<CognitiveSnapshot.Offer> pool, int index,
+                                          Map<UUID, Integer> demand, BigDecimal remainingBudget) {
+        if (index == pool.size()) {
+            return demand.values().stream().allMatch(grams -> grams <= 0) ? BigDecimal.ZERO : null;
+        }
+        var offer = pool.get(index);
+        var price = new BigDecimal(offer.discountedPrice());
+        int grams = new BigDecimal(offer.packageQuantity()).intValueExact();
+        var remaining = new HashMap<>(demand);
+        BigDecimal minimum = null;
+        for (int count = 0; count <= offer.availablePackages(); count++) {
+            BigDecimal cost = price.multiply(BigDecimal.valueOf(count));
+            if (cost.compareTo(remainingBudget) > 0) break;
+            remaining.put(offer.ingredientId(), demand.get(offer.ingredientId()) - count * grams);
+            var rest = minimumCost(pool, index + 1, remaining, remainingBudget.subtract(cost));
+            if (rest != null && (minimum == null || cost.add(rest).compareTo(minimum) < 0)) {
+                minimum = cost.add(rest);
+            }
+        }
+        return minimum;
+    }
+
+    private record LabelDate(UUID listingId, Instant validUntil, Instant reviewedAt, String source) {}
 
     @Test
     void purchasableSnapshotsRefreshBatchesPricesStockAndPickupWithoutHoldingInventory() {

@@ -4,17 +4,24 @@ Status: proposed by Omar Elnamla under ADM-003 ([#39](https://github.com/Moayed8
 
 ## 1. Sign-in throttling (implemented)
 
-**Decision.** After 5 wrong passwords for one normalised email within 15 minutes, that email is refused for 15 minutes with `429 TOO_MANY_ATTEMPTS` and a `Retry-After` header (seconds). The check runs before the password is compared. Unknown emails are throttled in the same way, so a lockout does not reveal whether an account exists. A correct password clears the count. A disabled account with the correct password still gets `403 ACCOUNT_DISABLED` and does not count as a failure. Limits are set under `platera.security.login-throttle` (`max-failures`, `window`, `lockout`, `max-tracked-keys`).
+**Decision.** After 5 wrong passwords for one normalised email within 15 minutes, that email is refused for 15 minutes with `429 TOO_MANY_ATTEMPTS` and a `Retry-After` header (seconds). The attempt is counted before the password is compared, in one step, so requests that arrive together cannot pass the limit (changed on 28 December 2026: before, 14 of 64 parallel guesses were compared). An attempt that the database could not answer is taken back. Unknown emails are throttled in the same way, so a lockout does not reveal whether an account exists. A correct password clears the count. A disabled account with the correct password still gets `403 ACCOUNT_DISABLED` and does not count as a failure. Limits are set under `platera.security.login-throttle` (`max-failures`, `window`, `lockout`, `max-tracked-keys`).
 
-**Storage.** In memory, per application instance. Keys are SHA-256 hashes of `sign-in:<email>` or `password-change:<account id>`. Emails are not kept in plain form and are not logged. At most 10 000 keys are tracked. When the table is full, expired entries are removed first. If it is still full, new keys are not tracked (fail open), keys already locked stay locked, and one warning without personal data is logged.
+**Storage.** In memory, per application instance. Keys are SHA-256 hashes of `sign-in:<email>` or `password-change:<account id>`. Emails are not kept in plain form and are not logged. At most 10 000 keys are tracked. When the table is full, expired entries are removed first. If it is still full, the unlocked key with the fewest attempts makes room, so filling the table cannot switch the limit off. Locked keys stay locked. Only when every tracked key is locked are new keys not tracked (fail open), and one warning without personal data is logged.
 
 **Accepted limits.**
 - Restarting the service, or running more than one instance, resets or splits the counts. The MVP runs one backend instance.
 - Anyone can lock out a known email for 15 minutes by sending wrong passwords. The lockout is short, and the alternative (per-IP limits) is unreliable behind mobile carrier NAT and proxies.
-- Concurrent requests that pass the check before the fifth failure is recorded can add a few extra guesses. The bound is the number of parallel requests, not unlimited.
-- There is no per-IP or global limit. A deployment beyond the course demo should add one at the gateway or reverse proxy.
+- There is no per-IP or global limit, and registration has none at all: 60 accounts in under a second were accepted. A deployment beyond the course demo should add one at the gateway or reverse proxy.
 
 **Rejected.** A database-backed counter (needs a migration and adds write load to sign-in); permanent lockout (a denial-of-service on real users); CAPTCHA (an external service, out of MVP scope).
+
+## 1a. Limits on every request (implemented on 28 December 2026)
+
+- **Size.** A body over 64 KiB is refused with `413 REQUEST_TOO_LARGE` before it is parsed, signed in or not. Photo recognition keeps the 5 MiB of its contract. A body sent in chunks is cut off at the same size.
+- **Passwords are hashed without a database connection.** A password change used to hold a row lock and a connection while hashing. One customer sending many changes at once took all ten connections, and 22 of 40 requests of other users failed. The change is now one statement that succeeds only while the account is active and still has the password that was checked.
+- **Outages.** When the database cannot be reached, administration routes and the token check answer `503 SERVICE_UNAVAILABLE`. Other database errors stay `500`, because they are defects.
+
+Measurements: [reliability.json](../evaluation/phase6/reliability.json).
 
 ## 2. Self-service password change (implemented)
 

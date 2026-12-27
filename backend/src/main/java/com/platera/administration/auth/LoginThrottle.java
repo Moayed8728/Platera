@@ -6,9 +6,10 @@ import java.security.NoSuchAlgorithmException;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.Comparator;
+import java.util.HashMap;
 import java.util.HexFormat;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.Map;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,6 +19,10 @@ import org.springframework.stereotype.Component;
  * In-memory throttle for password checks. Keys are hashed before they are stored, so emails are neither kept in
  * plain form nor logged. State is per application instance and is lost on restart; see ADR 0004.
  *
+ * <p>An attempt counts from the moment it begins, so the limit also holds for requests sent at the same time. When the
+ * table is full, the unlocked key with the fewest attempts, and among those the oldest, gives way: filling the table
+ * neither frees a locked key nor switches the limit off for new ones.
+ *
  * <p>Unknown and known emails are throttled alike, so a lockout does not reveal whether an account exists.
  */
 @Component
@@ -26,8 +31,8 @@ public class LoginThrottle {
 
     private final LoginThrottleProperties settings;
     private final Clock clock;
-    private final ConcurrentHashMap<String, Attempts> attempts = new ConcurrentHashMap<>();
-    private final AtomicBoolean capacityWarned = new AtomicBoolean();
+    private final Map<String, Attempts> attempts = new HashMap<>();
+    private boolean capacityWarned;
 
     @Autowired
     public LoginThrottle(LoginThrottleProperties settings) {
@@ -39,51 +44,64 @@ public class LoginThrottle {
         this.clock = clock;
     }
 
-    /** Fails with {@code 429 TOO_MANY_ATTEMPTS} while the key is locked; call before checking the password. */
-    public void check(String key) {
-        var now = clock.instant();
-        var current = attempts.get(hash(key));
-        if (current != null && current.lockedUntil != null && now.isBefore(current.lockedUntil)) {
-            throw new LoginThrottledException(secondsUntil(now, current.lockedUntil));
-        }
-    }
-
-    /** Records a wrong password and starts a lockout once the limit is reached within the window. */
-    public void recordFailure(String key) {
-        var now = clock.instant();
+    /**
+     * Counts one attempt, or fails with {@code 429 TOO_MANY_ATTEMPTS} while the key is locked. Call it before checking
+     * the password; the attempt that reaches the limit is still allowed and locks the key for those after it.
+     */
+    public void begin(String key) {
         var hashed = hash(key);
-        if (!attempts.containsKey(hashed) && !hasRoomForNewKey(now)) {
-            return;
+        var now = clock.instant();
+        synchronized (attempts) {
+            var previous = attempts.get(hashed);
+            if (previous != null && previous.expired(now, settings)) previous = null;
+            if (previous != null && previous.lockedUntil != null) {
+                throw new LoginThrottledException(secondsUntil(now, previous.lockedUntil));
+            }
+            if (previous == null && !attempts.containsKey(hashed) && !makeRoom(now)) return;
+            var count = previous == null ? 1 : previous.count + 1;
+            attempts.put(hashed, new Attempts(count, previous == null ? now : previous.windowStart,
+                    count >= settings.maxFailures() ? now.plus(settings.lockout()) : null));
         }
-        attempts.compute(hashed, (ignored, previous) -> {
-            var fresh = previous == null || previous.expired(now, settings);
-            var failures = fresh ? 1 : previous.failures + 1;
-            var windowStart = fresh ? now : previous.windowStart;
-            var lockedUntil = failures >= settings.maxFailures() ? now.plus(settings.lockout()) : null;
-            return new Attempts(failures, windowStart, lockedUntil);
-        });
     }
 
     /** Clears the key after a correct password. */
     public void recordSuccess(String key) {
-        attempts.remove(hash(key));
+        var hashed = hash(key);
+        synchronized (attempts) {
+            attempts.remove(hashed);
+        }
+    }
+
+    /** Takes back one attempt whose password was never checked, for example because the database was unavailable. */
+    public void release(String key) {
+        var hashed = hash(key);
+        synchronized (attempts) {
+            attempts.computeIfPresent(hashed, (ignored, current) -> current.count <= 1 ? null
+                    : new Attempts(current.count - 1, current.windowStart, null));
+        }
     }
 
     int trackedKeys() {
-        return attempts.size();
+        synchronized (attempts) {
+            return attempts.size();
+        }
     }
 
-    private boolean hasRoomForNewKey(Instant now) {
-        if (attempts.size() < settings.maxTrackedKeys()) {
-            return true;
-        }
+    private boolean makeRoom(Instant now) {
+        if (attempts.size() < settings.maxTrackedKeys()) return true;
         attempts.values().removeIf(entry -> entry.expired(now, settings));
-        if (attempts.size() < settings.maxTrackedKeys()) {
+        if (attempts.size() < settings.maxTrackedKeys()) return true;
+        var weakest = attempts.entrySet().stream().filter(entry -> entry.getValue().lockedUntil == null)
+                .min(Comparator.comparingInt((Map.Entry<String, Attempts> entry) -> entry.getValue().count)
+                        .thenComparing(entry -> entry.getValue().windowStart));
+        if (weakest.isPresent()) {
+            attempts.remove(weakest.get().getKey());
             return true;
         }
-        // Fail open for new keys rather than refuse every sign-in; keys already tracked stay locked.
-        if (capacityWarned.compareAndSet(false, true)) {
-            LOG.warn("Sign-in throttle is full ({} keys); new keys are not tracked until entries expire.",
+        // Every key is locked. Fail open for new keys rather than refuse every sign-in; the locked ones stay locked.
+        if (!capacityWarned) {
+            capacityWarned = true;
+            LOG.warn("Sign-in throttle is full ({} locked keys); new keys are not tracked until entries expire.",
                     settings.maxTrackedKeys());
         }
         return false;
@@ -103,7 +121,7 @@ public class LoginThrottle {
         }
     }
 
-    private record Attempts(int failures, Instant windowStart, Instant lockedUntil) {
+    private record Attempts(int count, Instant windowStart, Instant lockedUntil) {
         boolean expired(Instant now, LoginThrottleProperties settings) {
             if (lockedUntil != null) {
                 return !now.isBefore(lockedUntil);

@@ -272,6 +272,15 @@ class CognitiveAcceptanceIntegrationTest {
             assertThat(send(stranger, post(route), null).getStatus()).isEqualTo(201);
         }
         assertThat(rows("meal_plan_snapshot", owner)).isEqualTo(30);
+        // One recommendation accepts many feedback events, so they need a limit of their own.
+        consent(owner, 0, true);
+        var feedback = feedbackPath(recommendation(owner));
+        MockHttpServletResponse answer = null;
+        for (int index = 0; index < 31; index++) {
+            answer = send(owner, once(post(feedback), UUID.randomUUID()), Map.of("event", "ACCEPT", "recommendationVersion", 0));
+        }
+        expect(answer, 429, "REQUEST_RATE_LIMIT");
+        assertThat(rows("feedback_event", owner)).isEqualTo(30);
         // Leaving out the contract version is no way around the recommendation limit.
         MockHttpServletResponse last = null;
         for (int index = 0; index < 31; index++) {

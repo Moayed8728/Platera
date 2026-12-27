@@ -23,6 +23,7 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.access.AccessDeniedHandler;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+import org.springframework.web.filter.CorsFilter;
 
 /**
  * Stateless bearer-token security. Routes are denied unless listed here; a module opens its routes in this file with
@@ -57,6 +58,7 @@ public class SecurityConfiguration {
                 "Your account cannot perform this action.");
         return http
                 .cors(Customizer.withDefaults())
+                .addFilterAfter(new RequestGuard(), CorsFilter.class)
                 .csrf(AbstractHttpConfigurer::disable)
                 .requestCache(AbstractHttpConfigurer::disable)
                 .httpBasic(AbstractHttpConfigurer::disable)
@@ -137,7 +139,7 @@ public class SecurityConfiguration {
         return source;
     }
 
-    private static void writeProblem(HttpServletResponse response, int status, String title, String code,
+    static void writeProblem(HttpServletResponse response, int status, String title, String code,
             String detail) throws IOException {
         response.setStatus(status);
         response.setContentType(MediaType.APPLICATION_PROBLEM_JSON_VALUE);

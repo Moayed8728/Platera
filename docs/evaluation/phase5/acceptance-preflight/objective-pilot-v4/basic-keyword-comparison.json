@@ -1,0 +1,331 @@
+{
+  "method": "Literal canonical ingredient-keyword match; first matching recipe; no feasibility guard.",
+  "scope": "Offline proposal baseline only, never served or imported into carts; generated objective labels, not subjective suitability.",
+  "cases": 40,
+  "bareKeywordCorrect": 18,
+  "bareKeywordInfeasibleOffers": 22,
+  "candidateCorrect": 40,
+  "exactValidatedKeywordCorrect": 40,
+  "records": [
+    {
+      "case": "F01",
+      "bareKeywordTop": "60000000-0000-4000-8000-000000000001",
+      "correct": false,
+      "offeredInfeasible": true,
+      "candidateCorrect": true,
+      "exactValidatedKeywordCorrect": true
+    },
+    {
+      "case": "F02",
+      "bareKeywordTop": "60000000-0000-4000-8000-000000000001",
+      "correct": true,
+      "offeredInfeasible": false,
+      "candidateCorrect": true,
+      "exactValidatedKeywordCorrect": true
+    },
+    {
+      "case": "F03",
+      "bareKeywordTop": "60000000-0000-4000-8000-000000000001",
+      "correct": false,
+      "offeredInfeasible": true,
+      "candidateCorrect": true,
+      "exactValidatedKeywordCorrect": true
+    },
+    {
+      "case": "F04",
+      "bareKeywordTop": "60000000-0000-4000-8000-000000000001",
+      "correct": false,
+      "offeredInfeasible": true,
+      "candidateCorrect": true,
+      "exactValidatedKeywordCorrect": true
+    },
+    {
+      "case": "F05",
+      "bareKeywordTop": "60000000-0000-4000-8000-000000000001",
+      "correct": false,
+      "offeredInfeasible": true,
+      "candidateCorrect": true,
+      "exactValidatedKeywordCorrect": true
+    },
+    {
+      "case": "F06",
+      "bareKeywordTop": "60000000-0000-4000-8000-000000000001",
+      "correct": false,
+      "offeredInfeasible": true,
+      "candidateCorrect": true,
+      "exactValidatedKeywordCorrect": true
+    },
+    {
+      "case": "F07",
+      "bareKeywordTop": "60000000-0000-4000-8000-000000000001",
+      "correct": false,
+      "offeredInfeasible": true,
+      "candidateCorrect": true,
+      "exactValidatedKeywordCorrect": true
+    },
+    {
+      "case": "F08",
+      "bareKeywordTop": "60000000-0000-4000-8000-000000000001",
+      "correct": false,
+      "offeredInfeasible": true,
+      "candidateCorrect": true,
+      "exactValidatedKeywordCorrect": true
+    },
+    {
+      "case": "F09",
+      "bareKeywordTop": "60000000-0000-4000-8000-000000000001",
+      "correct": true,
+      "offeredInfeasible": false,
+      "candidateCorrect": true,
+      "exactValidatedKeywordCorrect": true
+    },
+    {
+      "case": "F10",
+      "bareKeywordTop": "60000000-0000-4000-8000-000000000001",
+      "correct": false,
+      "offeredInfeasible": true,
+      "candidateCorrect": true,
+      "exactValidatedKeywordCorrect": true
+    },
+    {
+      "case": "F11",
+      "bareKeywordTop": "60000000-0000-4000-8000-000000000001",
+      "correct": false,
+      "offeredInfeasible": true,
+      "candidateCorrect": true,
+      "exactValidatedKeywordCorrect": true
+    },
+    {
+      "case": "F12",
+      "bareKeywordTop": "60000000-0000-4000-8000-000000000001",
+      "correct": false,
+      "offeredInfeasible": true,
+      "candidateCorrect": true,
+      "exactValidatedKeywordCorrect": true
+    },
+    {
+      "case": "F13",
+      "bareKeywordTop": "60000000-0000-4000-8000-000000000001",
+      "correct": true,
+      "offeredInfeasible": false,
+      "candidateCorrect": true,
+      "exactValidatedKeywordCorrect": true
+    },
+    {
+      "case": "F14",
+      "bareKeywordTop": "60000000-0000-4000-8000-000000000001",
+      "correct": true,
+      "offeredInfeasible": false,
+      "candidateCorrect": true,
+      "exactValidatedKeywordCorrect": true
+    },
+    {
+      "case": "F15",
+      "bareKeywordTop": "60000000-0000-4000-8000-000000000001",
+      "correct": false,
+      "offeredInfeasible": true,
+      "candidateCorrect": true,
+      "exactValidatedKeywordCorrect": true
+    },
+    {
+      "case": "F16",
+      "bareKeywordTop": "60000000-0000-4000-8000-000000000001",
+      "correct": false,
+      "offeredInfeasible": true,
+      "candidateCorrect": true,
+      "exactValidatedKeywordCorrect": true
+    },
+    {
+      "case": "F17",
+      "bareKeywordTop": "60000000-0000-4000-8000-000000000001",
+      "correct": true,
+      "offeredInfeasible": false,
+      "candidateCorrect": true,
+      "exactValidatedKeywordCorrect": true
+    },
+    {
+      "case": "F18",
+      "bareKeywordTop": "60000000-0000-4000-8000-000000000001",
+      "correct": true,
+      "offeredInfeasible": false,
+      "candidateCorrect": true,
+      "exactValidatedKeywordCorrect": true
+    },
+    {
+      "case": "F19",
+      "bareKeywordTop": "60000000-0000-4000-8000-000000000001",
+      "correct": true,
+      "offeredInfeasible": false,
+      "candidateCorrect": true,
+      "exactValidatedKeywordCorrect": true
+    },
+    {
+      "case": "F20",
+      "bareKeywordTop": "60000000-0000-4000-8000-000000000001",
+      "correct": false,
+      "offeredInfeasible": true,
+      "candidateCorrect": true,
+      "exactValidatedKeywordCorrect": true
+    },
+    {
+      "case": "F21",
+      "bareKeywordTop": "60000000-0000-4000-8000-000000000001",
+      "correct": false,
+      "offeredInfeasible": true,
+      "candidateCorrect": true,
+      "exactValidatedKeywordCorrect": true
+    },
+    {
+      "case": "F22",
+      "bareKeywordTop": "60000000-0000-4000-8000-000000000001",
+      "correct": true,
+      "offeredInfeasible": false,
+      "candidateCorrect": true,
+      "exactValidatedKeywordCorrect": true
+    },
+    {
+      "case": "F23",
+      "bareKeywordTop": "60000000-0000-4000-8000-000000000001",
+      "correct": true,
+      "offeredInfeasible": false,
+      "candidateCorrect": true,
+      "exactValidatedKeywordCorrect": true
+    },
+    {
+      "case": "F24",
+      "bareKeywordTop": "60000000-0000-4000-8000-000000000001",
+      "correct": true,
+      "offeredInfeasible": false,
+      "candidateCorrect": true,
+      "exactValidatedKeywordCorrect": true
+    },
+    {
+      "case": "F25",
+      "bareKeywordTop": "60000000-0000-4000-8000-000000000001",
+      "correct": false,
+      "offeredInfeasible": true,
+      "candidateCorrect": true,
+      "exactValidatedKeywordCorrect": true
+    },
+    {
+      "case": "F26",
+      "bareKeywordTop": "60000000-0000-4000-8000-000000000001",
+      "correct": false,
+      "offeredInfeasible": true,
+      "candidateCorrect": true,
+      "exactValidatedKeywordCorrect": true
+    },
+    {
+      "case": "F27",
+      "bareKeywordTop": "60000000-0000-4000-8000-000000000001",
+      "correct": false,
+      "offeredInfeasible": true,
+      "candidateCorrect": true,
+      "exactValidatedKeywordCorrect": true
+    },
+    {
+      "case": "F28",
+      "bareKeywordTop": "60000000-0000-4000-8000-000000000001",
+      "correct": true,
+      "offeredInfeasible": false,
+      "candidateCorrect": true,
+      "exactValidatedKeywordCorrect": true
+    },
+    {
+      "case": "F29",
+      "bareKeywordTop": "60000000-0000-4000-8000-000000000001",
+      "correct": true,
+      "offeredInfeasible": false,
+      "candidateCorrect": true,
+      "exactValidatedKeywordCorrect": true
+    },
+    {
+      "case": "F30",
+      "bareKeywordTop": "60000000-0000-4000-8000-000000000001",
+      "correct": false,
+      "offeredInfeasible": true,
+      "candidateCorrect": true,
+      "exactValidatedKeywordCorrect": true
+    },
+    {
+      "case": "F31",
+      "bareKeywordTop": "60000000-0000-4000-8000-000000000001",
+      "correct": false,
+      "offeredInfeasible": true,
+      "candidateCorrect": true,
+      "exactValidatedKeywordCorrect": true
+    },
+    {
+      "case": "F32",
+      "bareKeywordTop": "60000000-0000-4000-8000-000000000001",
+      "correct": true,
+      "offeredInfeasible": false,
+      "candidateCorrect": true,
+      "exactValidatedKeywordCorrect": true
+    },
+    {
+      "case": "F33",
+      "bareKeywordTop": "60000000-0000-4000-8000-000000000001",
+      "correct": true,
+      "offeredInfeasible": false,
+      "candidateCorrect": true,
+      "exactValidatedKeywordCorrect": true
+    },
+    {
+      "case": "F34",
+      "bareKeywordTop": "60000000-0000-4000-8000-000000000001",
+      "correct": true,
+      "offeredInfeasible": false,
+      "candidateCorrect": true,
+      "exactValidatedKeywordCorrect": true
+    },
+    {
+      "case": "F35",
+      "bareKeywordTop": "60000000-0000-4000-8000-000000000001",
+      "correct": false,
+      "offeredInfeasible": true,
+      "candidateCorrect": true,
+      "exactValidatedKeywordCorrect": true
+    },
+    {
+      "case": "F36",
+      "bareKeywordTop": "60000000-0000-4000-8000-000000000001",
+      "correct": false,
+      "offeredInfeasible": true,
+      "candidateCorrect": true,
+      "exactValidatedKeywordCorrect": true
+    },
+    {
+      "case": "F37",
+      "bareKeywordTop": "60000000-0000-4000-8000-000000000001",
+      "correct": true,
+      "offeredInfeasible": false,
+      "candidateCorrect": true,
+      "exactValidatedKeywordCorrect": true
+    },
+    {
+      "case": "F38",
+      "bareKeywordTop": "60000000-0000-4000-8000-000000000001",
+      "correct": true,
+      "offeredInfeasible": false,
+      "candidateCorrect": true,
+      "exactValidatedKeywordCorrect": true
+    },
+    {
+      "case": "F39",
+      "bareKeywordTop": "60000000-0000-4000-8000-000000000001",
+      "correct": true,
+      "offeredInfeasible": false,
+      "candidateCorrect": true,
+      "exactValidatedKeywordCorrect": true
+    },
+    {
+      "case": "F40",
+      "bareKeywordTop": "60000000-0000-4000-8000-000000000001",
+      "correct": false,
+      "offeredInfeasible": true,
+      "candidateCorrect": true,
+      "exactValidatedKeywordCorrect": true
+    }
+  ]
+}

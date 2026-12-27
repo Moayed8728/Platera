@@ -2,6 +2,8 @@
 
 Owner Moayed Mohamed. Refs #42/#24/#25. This packet continues accepted main `6a097ac`, which contains `ec8ee6b`. Completed experiments and their original evidence are unchanged. These are actionable human tasks; no signatures, labels, acceptance or activation is supplied by this packet.
 
+Before starting manual annotation, check the [proposed objective-method amendment](../ACCEPTANCE-AMENDMENT.md). The lead authorized its preparation to reduce workload; it is not active until actually reviewed and accepted. The original procedure below remains available and its gates are unchanged.
+
 ## Exact outstanding counts
 
 | Work | Outstanding now | Basis |

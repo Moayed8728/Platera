@@ -1,0 +1,2348 @@
+[
+  {
+    "family": "nlp",
+    "case": "A01",
+    "method": "rules",
+    "actualFields": {
+      "budget": "10.00",
+      "servings": 1,
+      "preferred_ingredients": [],
+      "required_ingredients": [
+        "broccoli",
+        "chicken breast"
+      ],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "preparation_minutes": null
+    },
+    "providedCorrect": 3,
+    "providedTotal": 3,
+    "allFieldsCorrect": 8,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 8.714399999007583
+  },
+  {
+    "family": "nlp",
+    "case": "A01",
+    "method": "keyword",
+    "actualFields": {
+      "budget": "10.00",
+      "servings": 1,
+      "preparation_minutes": null,
+      "preferred_ingredients": [
+        "broccoli",
+        "chicken breast"
+      ],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "required_ingredients": []
+    },
+    "providedCorrect": 2,
+    "providedTotal": 3,
+    "allFieldsCorrect": 6,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.3801999846473336
+  },
+  {
+    "family": "nlp",
+    "case": "A02",
+    "method": "rules",
+    "actualFields": {
+      "budget": "10.00",
+      "servings": 2,
+      "preferred_ingredients": [],
+      "required_ingredients": [],
+      "excluded_ingredients": [
+        "broccoli"
+      ],
+      "dietary_requirements": [],
+      "allergies": [],
+      "preparation_minutes": null
+    },
+    "providedCorrect": 3,
+    "providedTotal": 3,
+    "allFieldsCorrect": 8,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.5253000417724252
+  },
+  {
+    "family": "nlp",
+    "case": "A02",
+    "method": "keyword",
+    "actualFields": {
+      "budget": "10.00",
+      "servings": 2,
+      "preparation_minutes": null,
+      "preferred_ingredients": [
+        "broccoli"
+      ],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "required_ingredients": []
+    },
+    "providedCorrect": 2,
+    "providedTotal": 3,
+    "allFieldsCorrect": 6,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.04610000178217888
+  },
+  {
+    "family": "nlp",
+    "case": "A03",
+    "method": "rules",
+    "actualFields": {
+      "budget": "10.00",
+      "servings": 3,
+      "preferred_ingredients": [],
+      "required_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [
+        "vegetarian"
+      ],
+      "allergies": [],
+      "preparation_minutes": null
+    },
+    "providedCorrect": 3,
+    "providedTotal": 3,
+    "allFieldsCorrect": 8,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.3856000257655978
+  },
+  {
+    "family": "nlp",
+    "case": "A03",
+    "method": "keyword",
+    "actualFields": {
+      "budget": "10.00",
+      "servings": 3,
+      "preparation_minutes": null,
+      "preferred_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "required_ingredients": []
+    },
+    "providedCorrect": 2,
+    "providedTotal": 3,
+    "allFieldsCorrect": 7,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.040499959141016006
+  },
+  {
+    "family": "nlp",
+    "case": "A04",
+    "method": "rules",
+    "actualFields": {
+      "budget": "10.00",
+      "servings": 1,
+      "preferred_ingredients": [],
+      "required_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [
+        "vegan"
+      ],
+      "allergies": [],
+      "preparation_minutes": null
+    },
+    "providedCorrect": 3,
+    "providedTotal": 3,
+    "allFieldsCorrect": 8,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.4062000662088394
+  },
+  {
+    "family": "nlp",
+    "case": "A04",
+    "method": "keyword",
+    "actualFields": {
+      "budget": "10.00",
+      "servings": 1,
+      "preparation_minutes": null,
+      "preferred_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "required_ingredients": []
+    },
+    "providedCorrect": 2,
+    "providedTotal": 3,
+    "allFieldsCorrect": 7,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.02729997504502535
+  },
+  {
+    "family": "nlp",
+    "case": "A05",
+    "method": "rules",
+    "actualFields": {
+      "budget": "10.00",
+      "servings": 2,
+      "preferred_ingredients": [],
+      "required_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "preparation_minutes": 20
+    },
+    "providedCorrect": 3,
+    "providedTotal": 3,
+    "allFieldsCorrect": 8,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.27249997947365046
+  },
+  {
+    "family": "nlp",
+    "case": "A05",
+    "method": "keyword",
+    "actualFields": {
+      "budget": "10.00",
+      "servings": 2,
+      "preparation_minutes": null,
+      "preferred_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "required_ingredients": []
+    },
+    "providedCorrect": 2,
+    "providedTotal": 3,
+    "allFieldsCorrect": 7,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.0342000275850296
+  },
+  {
+    "family": "nlp",
+    "case": "A06",
+    "method": "rules",
+    "actualFields": {
+      "budget": "10.00",
+      "servings": 3,
+      "preferred_ingredients": [],
+      "required_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [
+        "peanut"
+      ],
+      "preparation_minutes": null
+    },
+    "providedCorrect": 3,
+    "providedTotal": 3,
+    "allFieldsCorrect": 8,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.32410002313554287
+  },
+  {
+    "family": "nlp",
+    "case": "A06",
+    "method": "keyword",
+    "actualFields": {
+      "budget": "10.00",
+      "servings": 3,
+      "preparation_minutes": null,
+      "preferred_ingredients": [
+        "peanut"
+      ],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "required_ingredients": []
+    },
+    "providedCorrect": 2,
+    "providedTotal": 3,
+    "allFieldsCorrect": 6,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.02529995981603861
+  },
+  {
+    "family": "nlp",
+    "case": "A07",
+    "method": "rules",
+    "actualFields": {
+      "budget": null,
+      "servings": 1,
+      "preferred_ingredients": [],
+      "required_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "preparation_minutes": 16
+    },
+    "providedCorrect": 2,
+    "providedTotal": 2,
+    "allFieldsCorrect": 8,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.3504999913275242
+  },
+  {
+    "family": "nlp",
+    "case": "A07",
+    "method": "keyword",
+    "actualFields": {
+      "budget": null,
+      "servings": 1,
+      "preparation_minutes": null,
+      "preferred_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "required_ingredients": []
+    },
+    "providedCorrect": 1,
+    "providedTotal": 2,
+    "allFieldsCorrect": 7,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.03550003748387098
+  },
+  {
+    "family": "nlp",
+    "case": "A08",
+    "method": "rules",
+    "actualFields": {
+      "budget": "10.00",
+      "servings": null,
+      "preferred_ingredients": [],
+      "required_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "preparation_minutes": null
+    },
+    "providedCorrect": 1,
+    "providedTotal": 1,
+    "allFieldsCorrect": 8,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.44730002991855145
+  },
+  {
+    "family": "nlp",
+    "case": "A08",
+    "method": "keyword",
+    "actualFields": {
+      "budget": "10.00",
+      "servings": null,
+      "preparation_minutes": null,
+      "preferred_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "required_ingredients": []
+    },
+    "providedCorrect": 1,
+    "providedTotal": 1,
+    "allFieldsCorrect": 8,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.02429995220154524
+  },
+  {
+    "family": "nlp",
+    "case": "A09",
+    "method": "rules",
+    "actualFields": {
+      "budget": "20.00",
+      "servings": 3,
+      "preferred_ingredients": [],
+      "required_ingredients": [
+        "broccoli",
+        "chicken breast"
+      ],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "preparation_minutes": null
+    },
+    "providedCorrect": 3,
+    "providedTotal": 3,
+    "allFieldsCorrect": 8,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.268499949015677
+  },
+  {
+    "family": "nlp",
+    "case": "A09",
+    "method": "keyword",
+    "actualFields": {
+      "budget": "20.00",
+      "servings": 3,
+      "preparation_minutes": null,
+      "preferred_ingredients": [
+        "broccoli",
+        "chicken breast"
+      ],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "required_ingredients": []
+    },
+    "providedCorrect": 2,
+    "providedTotal": 3,
+    "allFieldsCorrect": 6,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.02380006480962038
+  },
+  {
+    "family": "nlp",
+    "case": "A10",
+    "method": "rules",
+    "actualFields": {
+      "budget": "20.00",
+      "servings": 1,
+      "preferred_ingredients": [],
+      "required_ingredients": [],
+      "excluded_ingredients": [
+        "broccoli"
+      ],
+      "dietary_requirements": [],
+      "allergies": [],
+      "preparation_minutes": null
+    },
+    "providedCorrect": 3,
+    "providedTotal": 3,
+    "allFieldsCorrect": 8,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.2212999388575554
+  },
+  {
+    "family": "nlp",
+    "case": "A10",
+    "method": "keyword",
+    "actualFields": {
+      "budget": "20.00",
+      "servings": 1,
+      "preparation_minutes": null,
+      "preferred_ingredients": [
+        "broccoli"
+      ],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "required_ingredients": []
+    },
+    "providedCorrect": 2,
+    "providedTotal": 3,
+    "allFieldsCorrect": 6,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.02150004729628563
+  },
+  {
+    "family": "nlp",
+    "case": "A11",
+    "method": "rules",
+    "actualFields": {
+      "budget": "20.00",
+      "servings": 2,
+      "preferred_ingredients": [],
+      "required_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [
+        "vegetarian"
+      ],
+      "allergies": [],
+      "preparation_minutes": null
+    },
+    "providedCorrect": 3,
+    "providedTotal": 3,
+    "allFieldsCorrect": 8,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.20929996389895678
+  },
+  {
+    "family": "nlp",
+    "case": "A11",
+    "method": "keyword",
+    "actualFields": {
+      "budget": "20.00",
+      "servings": 2,
+      "preparation_minutes": null,
+      "preferred_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "required_ingredients": []
+    },
+    "providedCorrect": 2,
+    "providedTotal": 3,
+    "allFieldsCorrect": 7,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.02119992859661579
+  },
+  {
+    "family": "nlp",
+    "case": "A12",
+    "method": "rules",
+    "actualFields": {
+      "budget": "20.00",
+      "servings": 3,
+      "preferred_ingredients": [],
+      "required_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [
+        "vegan"
+      ],
+      "allergies": [],
+      "preparation_minutes": null
+    },
+    "providedCorrect": 3,
+    "providedTotal": 3,
+    "allFieldsCorrect": 8,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.2862000837922096
+  },
+  {
+    "family": "nlp",
+    "case": "A12",
+    "method": "keyword",
+    "actualFields": {
+      "budget": "20.00",
+      "servings": 3,
+      "preparation_minutes": null,
+      "preferred_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "required_ingredients": []
+    },
+    "providedCorrect": 2,
+    "providedTotal": 3,
+    "allFieldsCorrect": 7,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.04610000178217888
+  },
+  {
+    "family": "nlp",
+    "case": "A13",
+    "method": "rules",
+    "actualFields": {
+      "budget": "20.00",
+      "servings": 1,
+      "preferred_ingredients": [],
+      "required_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "preparation_minutes": 20
+    },
+    "providedCorrect": 3,
+    "providedTotal": 3,
+    "allFieldsCorrect": 8,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.3037999849766493
+  },
+  {
+    "family": "nlp",
+    "case": "A13",
+    "method": "keyword",
+    "actualFields": {
+      "budget": "20.00",
+      "servings": 1,
+      "preparation_minutes": null,
+      "preferred_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "required_ingredients": []
+    },
+    "providedCorrect": 2,
+    "providedTotal": 3,
+    "allFieldsCorrect": 7,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.029099988751113415
+  },
+  {
+    "family": "nlp",
+    "case": "A14",
+    "method": "rules",
+    "actualFields": {
+      "budget": "20.00",
+      "servings": 2,
+      "preferred_ingredients": [],
+      "required_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [
+        "peanut"
+      ],
+      "preparation_minutes": null
+    },
+    "providedCorrect": 3,
+    "providedTotal": 3,
+    "allFieldsCorrect": 8,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.27489999774843454
+  },
+  {
+    "family": "nlp",
+    "case": "A14",
+    "method": "keyword",
+    "actualFields": {
+      "budget": "20.00",
+      "servings": 2,
+      "preparation_minutes": null,
+      "preferred_ingredients": [
+        "peanut"
+      ],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "required_ingredients": []
+    },
+    "providedCorrect": 2,
+    "providedTotal": 3,
+    "allFieldsCorrect": 6,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.02450007013976574
+  },
+  {
+    "family": "nlp",
+    "case": "A15",
+    "method": "rules",
+    "actualFields": {
+      "budget": null,
+      "servings": 3,
+      "preferred_ingredients": [],
+      "required_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "preparation_minutes": 24
+    },
+    "providedCorrect": 2,
+    "providedTotal": 2,
+    "allFieldsCorrect": 8,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.22299995180219412
+  },
+  {
+    "family": "nlp",
+    "case": "A15",
+    "method": "keyword",
+    "actualFields": {
+      "budget": null,
+      "servings": 3,
+      "preparation_minutes": null,
+      "preferred_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "required_ingredients": []
+    },
+    "providedCorrect": 1,
+    "providedTotal": 2,
+    "allFieldsCorrect": 7,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.019300030544400215
+  },
+  {
+    "family": "nlp",
+    "case": "A16",
+    "method": "rules",
+    "actualFields": {
+      "budget": "20.00",
+      "servings": null,
+      "preferred_ingredients": [],
+      "required_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "preparation_minutes": null
+    },
+    "providedCorrect": 1,
+    "providedTotal": 1,
+    "allFieldsCorrect": 8,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.17450004816055298
+  },
+  {
+    "family": "nlp",
+    "case": "A16",
+    "method": "keyword",
+    "actualFields": {
+      "budget": "20.00",
+      "servings": null,
+      "preparation_minutes": null,
+      "preferred_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "required_ingredients": []
+    },
+    "providedCorrect": 1,
+    "providedTotal": 1,
+    "allFieldsCorrect": 8,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.019600032828748226
+  },
+  {
+    "family": "nlp",
+    "case": "A17",
+    "method": "rules",
+    "actualFields": {
+      "budget": "30.00",
+      "servings": 2,
+      "preferred_ingredients": [],
+      "required_ingredients": [
+        "broccoli",
+        "chicken breast"
+      ],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "preparation_minutes": null
+    },
+    "providedCorrect": 3,
+    "providedTotal": 3,
+    "allFieldsCorrect": 8,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.24119997397065163
+  },
+  {
+    "family": "nlp",
+    "case": "A17",
+    "method": "keyword",
+    "actualFields": {
+      "budget": "30.00",
+      "servings": 2,
+      "preparation_minutes": null,
+      "preferred_ingredients": [
+        "broccoli",
+        "chicken breast"
+      ],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "required_ingredients": []
+    },
+    "providedCorrect": 2,
+    "providedTotal": 3,
+    "allFieldsCorrect": 6,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.022099935449659824
+  },
+  {
+    "family": "nlp",
+    "case": "A18",
+    "method": "rules",
+    "actualFields": {
+      "budget": "30.00",
+      "servings": 3,
+      "preferred_ingredients": [],
+      "required_ingredients": [],
+      "excluded_ingredients": [
+        "broccoli"
+      ],
+      "dietary_requirements": [],
+      "allergies": [],
+      "preparation_minutes": null
+    },
+    "providedCorrect": 3,
+    "providedTotal": 3,
+    "allFieldsCorrect": 8,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.2058000536635518
+  },
+  {
+    "family": "nlp",
+    "case": "A18",
+    "method": "keyword",
+    "actualFields": {
+      "budget": "30.00",
+      "servings": 3,
+      "preparation_minutes": null,
+      "preferred_ingredients": [
+        "broccoli"
+      ],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "required_ingredients": []
+    },
+    "providedCorrect": 2,
+    "providedTotal": 3,
+    "allFieldsCorrect": 6,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.020399922505021095
+  },
+  {
+    "family": "nlp",
+    "case": "A19",
+    "method": "rules",
+    "actualFields": {
+      "budget": "30.00",
+      "servings": 1,
+      "preferred_ingredients": [],
+      "required_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [
+        "vegetarian"
+      ],
+      "allergies": [],
+      "preparation_minutes": null
+    },
+    "providedCorrect": 3,
+    "providedTotal": 3,
+    "allFieldsCorrect": 8,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.2538000699132681
+  },
+  {
+    "family": "nlp",
+    "case": "A19",
+    "method": "keyword",
+    "actualFields": {
+      "budget": "30.00",
+      "servings": 1,
+      "preparation_minutes": null,
+      "preferred_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "required_ingredients": []
+    },
+    "providedCorrect": 2,
+    "providedTotal": 3,
+    "allFieldsCorrect": 7,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.03739993553608656
+  },
+  {
+    "family": "nlp",
+    "case": "A20",
+    "method": "rules",
+    "actualFields": {
+      "budget": "30.00",
+      "servings": 2,
+      "preferred_ingredients": [],
+      "required_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [
+        "vegan"
+      ],
+      "allergies": [],
+      "preparation_minutes": null
+    },
+    "providedCorrect": 3,
+    "providedTotal": 3,
+    "allFieldsCorrect": 8,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.35690004006028175
+  },
+  {
+    "family": "nlp",
+    "case": "A20",
+    "method": "keyword",
+    "actualFields": {
+      "budget": "30.00",
+      "servings": 2,
+      "preparation_minutes": null,
+      "preferred_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "required_ingredients": []
+    },
+    "providedCorrect": 2,
+    "providedTotal": 3,
+    "allFieldsCorrect": 7,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.03729993477463722
+  },
+  {
+    "family": "nlp",
+    "case": "A21",
+    "method": "rules",
+    "actualFields": {
+      "budget": "30.00",
+      "servings": 3,
+      "preferred_ingredients": [],
+      "required_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "preparation_minutes": 20
+    },
+    "providedCorrect": 3,
+    "providedTotal": 3,
+    "allFieldsCorrect": 8,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.404000049456954
+  },
+  {
+    "family": "nlp",
+    "case": "A21",
+    "method": "keyword",
+    "actualFields": {
+      "budget": "30.00",
+      "servings": 3,
+      "preparation_minutes": null,
+      "preferred_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "required_ingredients": []
+    },
+    "providedCorrect": 2,
+    "providedTotal": 3,
+    "allFieldsCorrect": 7,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.039100064896047115
+  },
+  {
+    "family": "nlp",
+    "case": "A22",
+    "method": "rules",
+    "actualFields": {
+      "budget": "30.00",
+      "servings": 1,
+      "preferred_ingredients": [],
+      "required_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [
+        "peanut"
+      ],
+      "preparation_minutes": null
+    },
+    "providedCorrect": 3,
+    "providedTotal": 3,
+    "allFieldsCorrect": 8,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.43000001460313797
+  },
+  {
+    "family": "nlp",
+    "case": "A22",
+    "method": "keyword",
+    "actualFields": {
+      "budget": "30.00",
+      "servings": 1,
+      "preparation_minutes": null,
+      "preferred_ingredients": [
+        "peanut"
+      ],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "required_ingredients": []
+    },
+    "providedCorrect": 2,
+    "providedTotal": 3,
+    "allFieldsCorrect": 6,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.04020007327198982
+  },
+  {
+    "family": "nlp",
+    "case": "A23",
+    "method": "rules",
+    "actualFields": {
+      "budget": null,
+      "servings": 2,
+      "preferred_ingredients": [],
+      "required_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "preparation_minutes": 32
+    },
+    "providedCorrect": 2,
+    "providedTotal": 2,
+    "allFieldsCorrect": 8,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.3871999215334654
+  },
+  {
+    "family": "nlp",
+    "case": "A23",
+    "method": "keyword",
+    "actualFields": {
+      "budget": null,
+      "servings": 2,
+      "preparation_minutes": null,
+      "preferred_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "required_ingredients": []
+    },
+    "providedCorrect": 1,
+    "providedTotal": 2,
+    "allFieldsCorrect": 7,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.06150000263005495
+  },
+  {
+    "family": "nlp",
+    "case": "A24",
+    "method": "rules",
+    "actualFields": {
+      "budget": "30.00",
+      "servings": null,
+      "preferred_ingredients": [],
+      "required_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "preparation_minutes": null
+    },
+    "providedCorrect": 1,
+    "providedTotal": 1,
+    "allFieldsCorrect": 8,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.3342999843880534
+  },
+  {
+    "family": "nlp",
+    "case": "A24",
+    "method": "keyword",
+    "actualFields": {
+      "budget": "30.00",
+      "servings": null,
+      "preparation_minutes": null,
+      "preferred_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "required_ingredients": []
+    },
+    "providedCorrect": 1,
+    "providedTotal": 1,
+    "allFieldsCorrect": 8,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.036800047382712364
+  },
+  {
+    "family": "nlp",
+    "case": "A25",
+    "method": "rules",
+    "actualFields": {
+      "budget": "40.00",
+      "servings": 1,
+      "preferred_ingredients": [],
+      "required_ingredients": [
+        "broccoli",
+        "chicken breast"
+      ],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "preparation_minutes": null
+    },
+    "providedCorrect": 3,
+    "providedTotal": 3,
+    "allFieldsCorrect": 8,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.4531999584287405
+  },
+  {
+    "family": "nlp",
+    "case": "A25",
+    "method": "keyword",
+    "actualFields": {
+      "budget": "40.00",
+      "servings": 1,
+      "preparation_minutes": null,
+      "preferred_ingredients": [
+        "broccoli",
+        "chicken breast"
+      ],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "required_ingredients": []
+    },
+    "providedCorrect": 2,
+    "providedTotal": 3,
+    "allFieldsCorrect": 6,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.04069996066391468
+  },
+  {
+    "family": "nlp",
+    "case": "A26",
+    "method": "rules",
+    "actualFields": {
+      "budget": "40.00",
+      "servings": 2,
+      "preferred_ingredients": [],
+      "required_ingredients": [],
+      "excluded_ingredients": [
+        "broccoli"
+      ],
+      "dietary_requirements": [],
+      "allergies": [],
+      "preparation_minutes": null
+    },
+    "providedCorrect": 3,
+    "providedTotal": 3,
+    "allFieldsCorrect": 8,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.4067999543622136
+  },
+  {
+    "family": "nlp",
+    "case": "A26",
+    "method": "keyword",
+    "actualFields": {
+      "budget": "40.00",
+      "servings": 2,
+      "preparation_minutes": null,
+      "preferred_ingredients": [
+        "broccoli"
+      ],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "required_ingredients": []
+    },
+    "providedCorrect": 2,
+    "providedTotal": 3,
+    "allFieldsCorrect": 6,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.039800070226192474
+  },
+  {
+    "family": "nlp",
+    "case": "A27",
+    "method": "rules",
+    "actualFields": {
+      "budget": "40.00",
+      "servings": 3,
+      "preferred_ingredients": [],
+      "required_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [
+        "vegetarian"
+      ],
+      "allergies": [],
+      "preparation_minutes": null
+    },
+    "providedCorrect": 3,
+    "providedTotal": 3,
+    "allFieldsCorrect": 8,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.3909999504685402
+  },
+  {
+    "family": "nlp",
+    "case": "A27",
+    "method": "keyword",
+    "actualFields": {
+      "budget": "40.00",
+      "servings": 3,
+      "preparation_minutes": null,
+      "preferred_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "required_ingredients": []
+    },
+    "providedCorrect": 2,
+    "providedTotal": 3,
+    "allFieldsCorrect": 7,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.04009995609521866
+  },
+  {
+    "family": "nlp",
+    "case": "A28",
+    "method": "rules",
+    "actualFields": {
+      "budget": "40.00",
+      "servings": 1,
+      "preferred_ingredients": [],
+      "required_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [
+        "vegan"
+      ],
+      "allergies": [],
+      "preparation_minutes": null
+    },
+    "providedCorrect": 3,
+    "providedTotal": 3,
+    "allFieldsCorrect": 8,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.38730003871023655
+  },
+  {
+    "family": "nlp",
+    "case": "A28",
+    "method": "keyword",
+    "actualFields": {
+      "budget": "40.00",
+      "servings": 1,
+      "preparation_minutes": null,
+      "preferred_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "required_ingredients": []
+    },
+    "providedCorrect": 2,
+    "providedTotal": 3,
+    "allFieldsCorrect": 7,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.039199949242174625
+  },
+  {
+    "family": "nlp",
+    "case": "A29",
+    "method": "rules",
+    "actualFields": {
+      "budget": "40.00",
+      "servings": 2,
+      "preferred_ingredients": [],
+      "required_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "preparation_minutes": 20
+    },
+    "providedCorrect": 3,
+    "providedTotal": 3,
+    "allFieldsCorrect": 8,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.4110999871045351
+  },
+  {
+    "family": "nlp",
+    "case": "A29",
+    "method": "keyword",
+    "actualFields": {
+      "budget": "40.00",
+      "servings": 2,
+      "preparation_minutes": null,
+      "preferred_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "required_ingredients": []
+    },
+    "providedCorrect": 2,
+    "providedTotal": 3,
+    "allFieldsCorrect": 7,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.03809994086623192
+  },
+  {
+    "family": "nlp",
+    "case": "A30",
+    "method": "rules",
+    "actualFields": {
+      "budget": "40.00",
+      "servings": 3,
+      "preferred_ingredients": [],
+      "required_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [
+        "peanut"
+      ],
+      "preparation_minutes": null
+    },
+    "providedCorrect": 3,
+    "providedTotal": 3,
+    "allFieldsCorrect": 8,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.4070000723004341
+  },
+  {
+    "family": "nlp",
+    "case": "A30",
+    "method": "keyword",
+    "actualFields": {
+      "budget": "40.00",
+      "servings": 3,
+      "preparation_minutes": null,
+      "preferred_ingredients": [
+        "peanut"
+      ],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "required_ingredients": []
+    },
+    "providedCorrect": 2,
+    "providedTotal": 3,
+    "allFieldsCorrect": 6,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.03890006337314844
+  },
+  {
+    "family": "nlp",
+    "case": "A31",
+    "method": "rules",
+    "actualFields": {
+      "budget": null,
+      "servings": 1,
+      "preferred_ingredients": [],
+      "required_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "preparation_minutes": 40
+    },
+    "providedCorrect": 2,
+    "providedTotal": 2,
+    "allFieldsCorrect": 8,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.39059994742274284
+  },
+  {
+    "family": "nlp",
+    "case": "A31",
+    "method": "keyword",
+    "actualFields": {
+      "budget": null,
+      "servings": 1,
+      "preparation_minutes": null,
+      "preferred_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "required_ingredients": []
+    },
+    "providedCorrect": 1,
+    "providedTotal": 2,
+    "allFieldsCorrect": 7,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.03430002834647894
+  },
+  {
+    "family": "nlp",
+    "case": "A32",
+    "method": "rules",
+    "actualFields": {
+      "budget": "40.00",
+      "servings": null,
+      "preferred_ingredients": [],
+      "required_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "preparation_minutes": null
+    },
+    "providedCorrect": 1,
+    "providedTotal": 1,
+    "allFieldsCorrect": 8,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.32430002465844154
+  },
+  {
+    "family": "nlp",
+    "case": "A32",
+    "method": "keyword",
+    "actualFields": {
+      "budget": "40.00",
+      "servings": null,
+      "preparation_minutes": null,
+      "preferred_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "required_ingredients": []
+    },
+    "providedCorrect": 1,
+    "providedTotal": 1,
+    "allFieldsCorrect": 8,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.03860006108880043
+  },
+  {
+    "family": "nlp",
+    "case": "A33",
+    "method": "rules",
+    "actualFields": {
+      "budget": "50.00",
+      "servings": 3,
+      "preferred_ingredients": [],
+      "required_ingredients": [
+        "broccoli",
+        "chicken breast"
+      ],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "preparation_minutes": null
+    },
+    "providedCorrect": 3,
+    "providedTotal": 3,
+    "allFieldsCorrect": 8,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.5572999361902475
+  },
+  {
+    "family": "nlp",
+    "case": "A33",
+    "method": "keyword",
+    "actualFields": {
+      "budget": "50.00",
+      "servings": 3,
+      "preparation_minutes": null,
+      "preferred_ingredients": [
+        "broccoli",
+        "chicken breast"
+      ],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "required_ingredients": []
+    },
+    "providedCorrect": 2,
+    "providedTotal": 3,
+    "allFieldsCorrect": 6,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.040599959902465343
+  },
+  {
+    "family": "nlp",
+    "case": "A34",
+    "method": "rules",
+    "actualFields": {
+      "budget": "50.00",
+      "servings": 1,
+      "preferred_ingredients": [],
+      "required_ingredients": [],
+      "excluded_ingredients": [
+        "broccoli"
+      ],
+      "dietary_requirements": [],
+      "allergies": [],
+      "preparation_minutes": null
+    },
+    "providedCorrect": 3,
+    "providedTotal": 3,
+    "allFieldsCorrect": 8,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.36559998989105225
+  },
+  {
+    "family": "nlp",
+    "case": "A34",
+    "method": "keyword",
+    "actualFields": {
+      "budget": "50.00",
+      "servings": 1,
+      "preparation_minutes": null,
+      "preferred_ingredients": [
+        "broccoli"
+      ],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "required_ingredients": []
+    },
+    "providedCorrect": 2,
+    "providedTotal": 3,
+    "allFieldsCorrect": 6,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.0342000275850296
+  },
+  {
+    "family": "nlp",
+    "case": "A35",
+    "method": "rules",
+    "actualFields": {
+      "budget": "50.00",
+      "servings": 2,
+      "preferred_ingredients": [],
+      "required_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [
+        "vegetarian"
+      ],
+      "allergies": [],
+      "preparation_minutes": null
+    },
+    "providedCorrect": 3,
+    "providedTotal": 3,
+    "allFieldsCorrect": 8,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.2736999886110425
+  },
+  {
+    "family": "nlp",
+    "case": "A35",
+    "method": "keyword",
+    "actualFields": {
+      "budget": "50.00",
+      "servings": 2,
+      "preparation_minutes": null,
+      "preferred_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "required_ingredients": []
+    },
+    "providedCorrect": 2,
+    "providedTotal": 3,
+    "allFieldsCorrect": 7,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.032400013878941536
+  },
+  {
+    "family": "nlp",
+    "case": "A36",
+    "method": "rules",
+    "actualFields": {
+      "budget": "50.00",
+      "servings": 3,
+      "preferred_ingredients": [],
+      "required_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [
+        "vegan"
+      ],
+      "allergies": [],
+      "preparation_minutes": null
+    },
+    "providedCorrect": 3,
+    "providedTotal": 3,
+    "allFieldsCorrect": 8,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.3483999753370881
+  },
+  {
+    "family": "nlp",
+    "case": "A36",
+    "method": "keyword",
+    "actualFields": {
+      "budget": "50.00",
+      "servings": 3,
+      "preparation_minutes": null,
+      "preferred_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "required_ingredients": []
+    },
+    "providedCorrect": 2,
+    "providedTotal": 3,
+    "allFieldsCorrect": 7,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.037899939343333244
+  },
+  {
+    "family": "nlp",
+    "case": "A37",
+    "method": "rules",
+    "actualFields": {
+      "budget": "50.00",
+      "servings": 1,
+      "preferred_ingredients": [],
+      "required_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "preparation_minutes": 20
+    },
+    "providedCorrect": 3,
+    "providedTotal": 3,
+    "allFieldsCorrect": 8,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.42539997957646847
+  },
+  {
+    "family": "nlp",
+    "case": "A37",
+    "method": "keyword",
+    "actualFields": {
+      "budget": "50.00",
+      "servings": 1,
+      "preparation_minutes": null,
+      "preferred_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "required_ingredients": []
+    },
+    "providedCorrect": 2,
+    "providedTotal": 3,
+    "allFieldsCorrect": 7,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.04100007936358452
+  },
+  {
+    "family": "nlp",
+    "case": "A38",
+    "method": "rules",
+    "actualFields": {
+      "budget": "50.00",
+      "servings": 2,
+      "preferred_ingredients": [],
+      "required_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [
+        "peanut"
+      ],
+      "preparation_minutes": null
+    },
+    "providedCorrect": 3,
+    "providedTotal": 3,
+    "allFieldsCorrect": 8,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.41310000233352184
+  },
+  {
+    "family": "nlp",
+    "case": "A38",
+    "method": "keyword",
+    "actualFields": {
+      "budget": "50.00",
+      "servings": 2,
+      "preparation_minutes": null,
+      "preferred_ingredients": [
+        "peanut"
+      ],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "required_ingredients": []
+    },
+    "providedCorrect": 2,
+    "providedTotal": 3,
+    "allFieldsCorrect": 6,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.03950006794184446
+  },
+  {
+    "family": "nlp",
+    "case": "A39",
+    "method": "rules",
+    "actualFields": {
+      "budget": null,
+      "servings": 3,
+      "preferred_ingredients": [],
+      "required_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "preparation_minutes": 48
+    },
+    "providedCorrect": 2,
+    "providedTotal": 2,
+    "allFieldsCorrect": 8,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.3953000996261835
+  },
+  {
+    "family": "nlp",
+    "case": "A39",
+    "method": "keyword",
+    "actualFields": {
+      "budget": null,
+      "servings": 3,
+      "preparation_minutes": null,
+      "preferred_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "required_ingredients": []
+    },
+    "providedCorrect": 1,
+    "providedTotal": 2,
+    "allFieldsCorrect": 7,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.033100019209086895
+  },
+  {
+    "family": "nlp",
+    "case": "A40",
+    "method": "rules",
+    "actualFields": {
+      "budget": "50.00",
+      "servings": null,
+      "preferred_ingredients": [],
+      "required_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "preparation_minutes": null
+    },
+    "providedCorrect": 1,
+    "providedTotal": 1,
+    "allFieldsCorrect": 8,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.3220000071451068
+  },
+  {
+    "family": "nlp",
+    "case": "A40",
+    "method": "keyword",
+    "actualFields": {
+      "budget": "50.00",
+      "servings": null,
+      "preparation_minutes": null,
+      "preferred_ingredients": [],
+      "excluded_ingredients": [],
+      "dietary_requirements": [],
+      "allergies": [],
+      "required_ingredients": []
+    },
+    "providedCorrect": 1,
+    "providedTotal": 1,
+    "allFieldsCorrect": 8,
+    "allFieldsTotal": 8,
+    "outcomeCorrect": true,
+    "ms": 0.03550003748387098
+  },
+  {
+    "family": "objective-feasibility",
+    "case": "F01",
+    "actualOutcome": "NO_FEASIBLE_RECIPE",
+    "candidateTop": null,
+    "keywordValidatedTop": null,
+    "acceptableRecipeIds": [],
+    "candidateCorrect": true,
+    "baselineCorrect": true,
+    "scope": "Keyword baseline with exact feasibility validation; not subjective suitability.",
+    "candidateMs": 13.556700083427131,
+    "candidateAndBaselineMs": 13.688200036995113
+  },
+  {
+    "family": "objective-feasibility",
+    "case": "F02",
+    "actualOutcome": "RECOMMENDED",
+    "candidateTop": "60000000-0000-4000-8000-000000000001",
+    "keywordValidatedTop": "60000000-0000-4000-8000-000000000001",
+    "acceptableRecipeIds": [
+      "60000000-0000-4000-8000-000000000001"
+    ],
+    "candidateCorrect": true,
+    "baselineCorrect": true,
+    "scope": "Keyword baseline with exact feasibility validation; not subjective suitability.",
+    "candidateMs": 8.54900002013892,
+    "candidateAndBaselineMs": 8.641000022180378
+  },
+  {
+    "family": "objective-feasibility",
+    "case": "F03",
+    "actualOutcome": "NO_FEASIBLE_RECIPE",
+    "candidateTop": null,
+    "keywordValidatedTop": null,
+    "acceptableRecipeIds": [],
+    "candidateCorrect": true,
+    "baselineCorrect": true,
+    "scope": "Keyword baseline with exact feasibility validation; not subjective suitability.",
+    "candidateMs": 4.69820003490895,
+    "candidateAndBaselineMs": 4.857400082983077
+  },
+  {
+    "family": "objective-feasibility",
+    "case": "F04",
+    "actualOutcome": "NO_FEASIBLE_RECIPE",
+    "candidateTop": null,
+    "keywordValidatedTop": null,
+    "acceptableRecipeIds": [],
+    "candidateCorrect": true,
+    "baselineCorrect": true,
+    "scope": "Keyword baseline with exact feasibility validation; not subjective suitability.",
+    "candidateMs": 3.440599888563156,
+    "candidateAndBaselineMs": 4.01359994430095
+  },
+  {
+    "family": "objective-feasibility",
+    "case": "F05",
+    "actualOutcome": "NO_FEASIBLE_RECIPE",
+    "candidateTop": null,
+    "keywordValidatedTop": null,
+    "acceptableRecipeIds": [],
+    "candidateCorrect": true,
+    "baselineCorrect": true,
+    "scope": "Keyword baseline with exact feasibility validation; not subjective suitability.",
+    "candidateMs": 4.099900019355118,
+    "candidateAndBaselineMs": 4.191800020635128
+  },
+  {
+    "family": "objective-feasibility",
+    "case": "F06",
+    "actualOutcome": "NO_FEASIBLE_RECIPE",
+    "candidateTop": null,
+    "keywordValidatedTop": null,
+    "acceptableRecipeIds": [],
+    "candidateCorrect": true,
+    "baselineCorrect": true,
+    "scope": "Keyword baseline with exact feasibility validation; not subjective suitability.",
+    "candidateMs": 4.728600033558905,
+    "candidateAndBaselineMs": 4.807500052265823
+  },
+  {
+    "family": "objective-feasibility",
+    "case": "F07",
+    "actualOutcome": "NO_FEASIBLE_RECIPE",
+    "candidateTop": null,
+    "keywordValidatedTop": null,
+    "acceptableRecipeIds": [],
+    "candidateCorrect": true,
+    "baselineCorrect": true,
+    "scope": "Keyword baseline with exact feasibility validation; not subjective suitability.",
+    "candidateMs": 5.996200023218989,
+    "candidateAndBaselineMs": 6.186199956573546
+  },
+  {
+    "family": "objective-feasibility",
+    "case": "F08",
+    "actualOutcome": "NO_FEASIBLE_RECIPE",
+    "candidateTop": null,
+    "keywordValidatedTop": null,
+    "acceptableRecipeIds": [],
+    "candidateCorrect": true,
+    "baselineCorrect": true,
+    "scope": "Keyword baseline with exact feasibility validation; not subjective suitability.",
+    "candidateMs": 5.538200028240681,
+    "candidateAndBaselineMs": 5.698499968275428
+  },
+  {
+    "family": "objective-feasibility",
+    "case": "F09",
+    "actualOutcome": "RECOMMENDED",
+    "candidateTop": "60000000-0000-4000-8000-000000000099",
+    "keywordValidatedTop": "60000000-0000-4000-8000-000000000001",
+    "acceptableRecipeIds": [
+      "60000000-0000-4000-8000-000000000001",
+      "60000000-0000-4000-8000-000000000099"
+    ],
+    "candidateCorrect": true,
+    "baselineCorrect": true,
+    "scope": "Keyword baseline with exact feasibility validation; not subjective suitability.",
+    "candidateMs": 8.172000059857965,
+    "candidateAndBaselineMs": 8.479000069200993
+  },
+  {
+    "family": "objective-feasibility",
+    "case": "F10",
+    "actualOutcome": "NO_FEASIBLE_RECIPE",
+    "candidateTop": null,
+    "keywordValidatedTop": null,
+    "acceptableRecipeIds": [],
+    "candidateCorrect": true,
+    "baselineCorrect": true,
+    "scope": "Keyword baseline with exact feasibility validation; not subjective suitability.",
+    "candidateMs": 5.957800080068409,
+    "candidateAndBaselineMs": 6.074300035834312
+  },
+  {
+    "family": "objective-feasibility",
+    "case": "F11",
+    "actualOutcome": "NO_FEASIBLE_RECIPE",
+    "candidateTop": null,
+    "keywordValidatedTop": null,
+    "acceptableRecipeIds": [],
+    "candidateCorrect": true,
+    "baselineCorrect": true,
+    "scope": "Keyword baseline with exact feasibility validation; not subjective suitability.",
+    "candidateMs": 5.091700004413724,
+    "candidateAndBaselineMs": 5.202100030146539
+  },
+  {
+    "family": "objective-feasibility",
+    "case": "F12",
+    "actualOutcome": "RECOMMENDED",
+    "candidateTop": "60000000-0000-4000-8000-000000000099",
+    "keywordValidatedTop": "60000000-0000-4000-8000-000000000099",
+    "acceptableRecipeIds": [
+      "60000000-0000-4000-8000-000000000099"
+    ],
+    "candidateCorrect": true,
+    "baselineCorrect": true,
+    "scope": "Keyword baseline with exact feasibility validation; not subjective suitability.",
+    "candidateMs": 6.921200081706047,
+    "candidateAndBaselineMs": 7.16070004273206
+  },
+  {
+    "family": "objective-feasibility",
+    "case": "F13",
+    "actualOutcome": "RECOMMENDED",
+    "candidateTop": "60000000-0000-4000-8000-000000000099",
+    "keywordValidatedTop": "60000000-0000-4000-8000-000000000001",
+    "acceptableRecipeIds": [
+      "60000000-0000-4000-8000-000000000001",
+      "60000000-0000-4000-8000-000000000099"
+    ],
+    "candidateCorrect": true,
+    "baselineCorrect": true,
+    "scope": "Keyword baseline with exact feasibility validation; not subjective suitability.",
+    "candidateMs": 8.779100026004016,
+    "candidateAndBaselineMs": 9.05120000243187
+  },
+  {
+    "family": "objective-feasibility",
+    "case": "F14",
+    "actualOutcome": "RECOMMENDED",
+    "candidateTop": "60000000-0000-4000-8000-000000000001",
+    "keywordValidatedTop": "60000000-0000-4000-8000-000000000001",
+    "acceptableRecipeIds": [
+      "60000000-0000-4000-8000-000000000001"
+    ],
+    "candidateCorrect": true,
+    "baselineCorrect": true,
+    "scope": "Keyword baseline with exact feasibility validation; not subjective suitability.",
+    "candidateMs": 8.02320009097457,
+    "candidateAndBaselineMs": 8.290300029329956
+  },
+  {
+    "family": "objective-feasibility",
+    "case": "F15",
+    "actualOutcome": "NO_FEASIBLE_RECIPE",
+    "candidateTop": null,
+    "keywordValidatedTop": null,
+    "acceptableRecipeIds": [],
+    "candidateCorrect": true,
+    "baselineCorrect": true,
+    "scope": "Keyword baseline with exact feasibility validation; not subjective suitability.",
+    "candidateMs": 6.22129999101162,
+    "candidateAndBaselineMs": 6.321500055491924
+  },
+  {
+    "family": "objective-feasibility",
+    "case": "F16",
+    "actualOutcome": "NO_FEASIBLE_RECIPE",
+    "candidateTop": null,
+    "keywordValidatedTop": null,
+    "acceptableRecipeIds": [],
+    "candidateCorrect": true,
+    "baselineCorrect": true,
+    "scope": "Keyword baseline with exact feasibility validation; not subjective suitability.",
+    "candidateMs": 3.853500005789101,
+    "candidateAndBaselineMs": 3.967400058172643
+  },
+  {
+    "family": "objective-feasibility",
+    "case": "F17",
+    "actualOutcome": "RECOMMENDED",
+    "candidateTop": "60000000-0000-4000-8000-000000000001",
+    "keywordValidatedTop": "60000000-0000-4000-8000-000000000001",
+    "acceptableRecipeIds": [
+      "60000000-0000-4000-8000-000000000001",
+      "60000000-0000-4000-8000-000000000099"
+    ],
+    "candidateCorrect": true,
+    "baselineCorrect": true,
+    "scope": "Keyword baseline with exact feasibility validation; not subjective suitability.",
+    "candidateMs": 8.848999976180494,
+    "candidateAndBaselineMs": 9.084299905225635
+  },
+  {
+    "family": "objective-feasibility",
+    "case": "F18",
+    "actualOutcome": "RECOMMENDED",
+    "candidateTop": "60000000-0000-4000-8000-000000000099",
+    "keywordValidatedTop": "60000000-0000-4000-8000-000000000001",
+    "acceptableRecipeIds": [
+      "60000000-0000-4000-8000-000000000001",
+      "60000000-0000-4000-8000-000000000099"
+    ],
+    "candidateCorrect": true,
+    "baselineCorrect": true,
+    "scope": "Keyword baseline with exact feasibility validation; not subjective suitability.",
+    "candidateMs": 9.471100056543946,
+    "candidateAndBaselineMs": 9.696700028143823
+  },
+  {
+    "family": "objective-feasibility",
+    "case": "F19",
+    "actualOutcome": "RECOMMENDED",
+    "candidateTop": "60000000-0000-4000-8000-000000000099",
+    "keywordValidatedTop": "60000000-0000-4000-8000-000000000001",
+    "acceptableRecipeIds": [
+      "60000000-0000-4000-8000-000000000001",
+      "60000000-0000-4000-8000-000000000099"
+    ],
+    "candidateCorrect": true,
+    "baselineCorrect": true,
+    "scope": "Keyword baseline with exact feasibility validation; not subjective suitability.",
+    "candidateMs": 8.641099906526506,
+    "candidateAndBaselineMs": 8.816799963824451
+  },
+  {
+    "family": "objective-feasibility",
+    "case": "F20",
+    "actualOutcome": "NO_FEASIBLE_RECIPE",
+    "candidateTop": null,
+    "keywordValidatedTop": null,
+    "acceptableRecipeIds": [],
+    "candidateCorrect": true,
+    "baselineCorrect": true,
+    "scope": "Keyword baseline with exact feasibility validation; not subjective suitability.",
+    "candidateMs": 3.473700024187565,
+    "candidateAndBaselineMs": 3.600899945013225
+  },
+  {
+    "family": "objective-feasibility",
+    "case": "F21",
+    "actualOutcome": "NO_FEASIBLE_RECIPE",
+    "candidateTop": null,
+    "keywordValidatedTop": null,
+    "acceptableRecipeIds": [],
+    "candidateCorrect": true,
+    "baselineCorrect": true,
+    "scope": "Keyword baseline with exact feasibility validation; not subjective suitability.",
+    "candidateMs": 4.229800077155232,
+    "candidateAndBaselineMs": 4.353799973614514
+  },
+  {
+    "family": "objective-feasibility",
+    "case": "F22",
+    "actualOutcome": "RECOMMENDED",
+    "candidateTop": "60000000-0000-4000-8000-000000000099",
+    "keywordValidatedTop": "60000000-0000-4000-8000-000000000001",
+    "acceptableRecipeIds": [
+      "60000000-0000-4000-8000-000000000001",
+      "60000000-0000-4000-8000-000000000099"
+    ],
+    "candidateCorrect": true,
+    "baselineCorrect": true,
+    "scope": "Keyword baseline with exact feasibility validation; not subjective suitability.",
+    "candidateMs": 10.032400023192167,
+    "candidateAndBaselineMs": 10.237900074571371
+  },
+  {
+    "family": "objective-feasibility",
+    "case": "F23",
+    "actualOutcome": "RECOMMENDED",
+    "candidateTop": "60000000-0000-4000-8000-000000000001",
+    "keywordValidatedTop": "60000000-0000-4000-8000-000000000001",
+    "acceptableRecipeIds": [
+      "60000000-0000-4000-8000-000000000001",
+      "60000000-0000-4000-8000-000000000099"
+    ],
+    "candidateCorrect": true,
+    "baselineCorrect": true,
+    "scope": "Keyword baseline with exact feasibility validation; not subjective suitability.",
+    "candidateMs": 7.869200082495809,
+    "candidateAndBaselineMs": 7.98740005120635
+  },
+  {
+    "family": "objective-feasibility",
+    "case": "F24",
+    "actualOutcome": "RECOMMENDED",
+    "candidateTop": "60000000-0000-4000-8000-000000000099",
+    "keywordValidatedTop": "60000000-0000-4000-8000-000000000001",
+    "acceptableRecipeIds": [
+      "60000000-0000-4000-8000-000000000001",
+      "60000000-0000-4000-8000-000000000099"
+    ],
+    "candidateCorrect": true,
+    "baselineCorrect": true,
+    "scope": "Keyword baseline with exact feasibility validation; not subjective suitability.",
+    "candidateMs": 5.8633999433368444,
+    "candidateAndBaselineMs": 6.012399913743138
+  },
+  {
+    "family": "objective-feasibility",
+    "case": "F25",
+    "actualOutcome": "NO_FEASIBLE_RECIPE",
+    "candidateTop": null,
+    "keywordValidatedTop": null,
+    "acceptableRecipeIds": [],
+    "candidateCorrect": true,
+    "baselineCorrect": true,
+    "scope": "Keyword baseline with exact feasibility validation; not subjective suitability.",
+    "candidateMs": 3.170300042256713,
+    "candidateAndBaselineMs": 3.2745000207796693
+  },
+  {
+    "family": "objective-feasibility",
+    "case": "F26",
+    "actualOutcome": "NO_FEASIBLE_RECIPE",
+    "candidateTop": null,
+    "keywordValidatedTop": null,
+    "acceptableRecipeIds": [],
+    "candidateCorrect": true,
+    "baselineCorrect": true,
+    "scope": "Keyword baseline with exact feasibility validation; not subjective suitability.",
+    "candidateMs": 3.037799964658916,
+    "candidateAndBaselineMs": 3.1000999733805656
+  },
+  {
+    "family": "objective-feasibility",
+    "case": "F27",
+    "actualOutcome": "RECOMMENDED",
+    "candidateTop": "60000000-0000-4000-8000-000000000099",
+    "keywordValidatedTop": "60000000-0000-4000-8000-000000000099",
+    "acceptableRecipeIds": [
+      "60000000-0000-4000-8000-000000000099"
+    ],
+    "candidateCorrect": true,
+    "baselineCorrect": true,
+    "scope": "Keyword baseline with exact feasibility validation; not subjective suitability.",
+    "candidateMs": 6.227900041267276,
+    "candidateAndBaselineMs": 6.470700027421117
+  },
+  {
+    "family": "objective-feasibility",
+    "case": "F28",
+    "actualOutcome": "RECOMMENDED",
+    "candidateTop": "60000000-0000-4000-8000-000000000099",
+    "keywordValidatedTop": "60000000-0000-4000-8000-000000000001",
+    "acceptableRecipeIds": [
+      "60000000-0000-4000-8000-000000000001",
+      "60000000-0000-4000-8000-000000000099"
+    ],
+    "candidateCorrect": true,
+    "baselineCorrect": true,
+    "scope": "Keyword baseline with exact feasibility validation; not subjective suitability.",
+    "candidateMs": 9.149699937552214,
+    "candidateAndBaselineMs": 9.278599987737834
+  },
+  {
+    "family": "objective-feasibility",
+    "case": "F29",
+    "actualOutcome": "RECOMMENDED",
+    "candidateTop": "60000000-0000-4000-8000-000000000001",
+    "keywordValidatedTop": "60000000-0000-4000-8000-000000000001",
+    "acceptableRecipeIds": [
+      "60000000-0000-4000-8000-000000000001",
+      "60000000-0000-4000-8000-000000000099"
+    ],
+    "candidateCorrect": true,
+    "baselineCorrect": true,
+    "scope": "Keyword baseline with exact feasibility validation; not subjective suitability.",
+    "candidateMs": 7.341699907556176,
+    "candidateAndBaselineMs": 7.510899915359914
+  },
+  {
+    "family": "objective-feasibility",
+    "case": "F30",
+    "actualOutcome": "NO_FEASIBLE_RECIPE",
+    "candidateTop": null,
+    "keywordValidatedTop": null,
+    "acceptableRecipeIds": [],
+    "candidateCorrect": true,
+    "baselineCorrect": true,
+    "scope": "Keyword baseline with exact feasibility validation; not subjective suitability.",
+    "candidateMs": 5.316199967637658,
+    "candidateAndBaselineMs": 5.516099976375699
+  },
+  {
+    "family": "objective-feasibility",
+    "case": "F31",
+    "actualOutcome": "NO_FEASIBLE_RECIPE",
+    "candidateTop": null,
+    "keywordValidatedTop": null,
+    "acceptableRecipeIds": [],
+    "candidateCorrect": true,
+    "baselineCorrect": true,
+    "scope": "Keyword baseline with exact feasibility validation; not subjective suitability.",
+    "candidateMs": 4.954700008966029,
+    "candidateAndBaselineMs": 5.044699995778501
+  },
+  {
+    "family": "objective-feasibility",
+    "case": "F32",
+    "actualOutcome": "RECOMMENDED",
+    "candidateTop": "60000000-0000-4000-8000-000000000001",
+    "keywordValidatedTop": "60000000-0000-4000-8000-000000000001",
+    "acceptableRecipeIds": [
+      "60000000-0000-4000-8000-000000000001",
+      "60000000-0000-4000-8000-000000000099"
+    ],
+    "candidateCorrect": true,
+    "baselineCorrect": true,
+    "scope": "Keyword baseline with exact feasibility validation; not subjective suitability.",
+    "candidateMs": 5.085999961011112,
+    "candidateAndBaselineMs": 5.237999954260886
+  },
+  {
+    "family": "objective-feasibility",
+    "case": "F33",
+    "actualOutcome": "RECOMMENDED",
+    "candidateTop": "60000000-0000-4000-8000-000000000099",
+    "keywordValidatedTop": "60000000-0000-4000-8000-000000000001",
+    "acceptableRecipeIds": [
+      "60000000-0000-4000-8000-000000000001",
+      "60000000-0000-4000-8000-000000000099"
+    ],
+    "candidateCorrect": true,
+    "baselineCorrect": true,
+    "scope": "Keyword baseline with exact feasibility validation; not subjective suitability.",
+    "candidateMs": 5.967900040559471,
+    "candidateAndBaselineMs": 6.086300010792911
+  },
+  {
+    "family": "objective-feasibility",
+    "case": "F34",
+    "actualOutcome": "RECOMMENDED",
+    "candidateTop": "60000000-0000-4000-8000-000000000099",
+    "keywordValidatedTop": "60000000-0000-4000-8000-000000000001",
+    "acceptableRecipeIds": [
+      "60000000-0000-4000-8000-000000000001",
+      "60000000-0000-4000-8000-000000000099"
+    ],
+    "candidateCorrect": true,
+    "baselineCorrect": true,
+    "scope": "Keyword baseline with exact feasibility validation; not subjective suitability.",
+    "candidateMs": 7.225199951790273,
+    "candidateAndBaselineMs": 7.568900007754564
+  },
+  {
+    "family": "objective-feasibility",
+    "case": "F35",
+    "actualOutcome": "NO_FEASIBLE_RECIPE",
+    "candidateTop": null,
+    "keywordValidatedTop": null,
+    "acceptableRecipeIds": [],
+    "candidateCorrect": true,
+    "baselineCorrect": true,
+    "scope": "Keyword baseline with exact feasibility validation; not subjective suitability.",
+    "candidateMs": 5.445999908261001,
+    "candidateAndBaselineMs": 5.633699940517545
+  },
+  {
+    "family": "objective-feasibility",
+    "case": "F36",
+    "actualOutcome": "NO_FEASIBLE_RECIPE",
+    "candidateTop": null,
+    "keywordValidatedTop": null,
+    "acceptableRecipeIds": [],
+    "candidateCorrect": true,
+    "baselineCorrect": true,
+    "scope": "Keyword baseline with exact feasibility validation; not subjective suitability.",
+    "candidateMs": 5.191699950955808,
+    "candidateAndBaselineMs": 5.283699952997267
+  },
+  {
+    "family": "objective-feasibility",
+    "case": "F37",
+    "actualOutcome": "RECOMMENDED",
+    "candidateTop": "60000000-0000-4000-8000-000000000099",
+    "keywordValidatedTop": "60000000-0000-4000-8000-000000000001",
+    "acceptableRecipeIds": [
+      "60000000-0000-4000-8000-000000000001",
+      "60000000-0000-4000-8000-000000000099"
+    ],
+    "candidateCorrect": true,
+    "baselineCorrect": true,
+    "scope": "Keyword baseline with exact feasibility validation; not subjective suitability.",
+    "candidateMs": 8.468499989248812,
+    "candidateAndBaselineMs": 8.620299980975688
+  },
+  {
+    "family": "objective-feasibility",
+    "case": "F38",
+    "actualOutcome": "RECOMMENDED",
+    "candidateTop": "60000000-0000-4000-8000-000000000001",
+    "keywordValidatedTop": "60000000-0000-4000-8000-000000000001",
+    "acceptableRecipeIds": [
+      "60000000-0000-4000-8000-000000000001",
+      "60000000-0000-4000-8000-000000000099"
+    ],
+    "candidateCorrect": true,
+    "baselineCorrect": true,
+    "scope": "Keyword baseline with exact feasibility validation; not subjective suitability.",
+    "candidateMs": 8.078700047917664,
+    "candidateAndBaselineMs": 8.210100000724196
+  },
+  {
+    "family": "objective-feasibility",
+    "case": "F39",
+    "actualOutcome": "RECOMMENDED",
+    "candidateTop": "60000000-0000-4000-8000-000000000099",
+    "keywordValidatedTop": "60000000-0000-4000-8000-000000000001",
+    "acceptableRecipeIds": [
+      "60000000-0000-4000-8000-000000000001",
+      "60000000-0000-4000-8000-000000000099"
+    ],
+    "candidateCorrect": true,
+    "baselineCorrect": true,
+    "scope": "Keyword baseline with exact feasibility validation; not subjective suitability.",
+    "candidateMs": 5.678299930877984,
+    "candidateAndBaselineMs": 5.869499989785254
+  },
+  {
+    "family": "objective-feasibility",
+    "case": "F40",
+    "actualOutcome": "NO_FEASIBLE_RECIPE",
+    "candidateTop": null,
+    "keywordValidatedTop": null,
+    "acceptableRecipeIds": [],
+    "candidateCorrect": true,
+    "baselineCorrect": true,
+    "scope": "Keyword baseline with exact feasibility validation; not subjective suitability.",
+    "candidateMs": 8.585499948821962,
+    "candidateAndBaselineMs": 9.432499995455146
+  }
+]

@@ -1,0 +1,64 @@
+# Proposed Phase 5 acceptance amendment — objective evidence, minimal human review
+
+**Status: PROPOSED FOR MOAYED AND ELNAMLA; NOT ACTIVE.** The lead authorized preparing this amendment and automated evidence for review in the current work session. That authorization is not a personal acceptance of this final document's hash. Refs #42/#24/#25. No existing experiment, protected threshold, signature or model artifact was changed.
+
+## What the sources actually require
+
+| Authority | Requirement evidenced here | Consequence |
+|---|---|---|
+| [Course-brief summary](../../references/README.md) | Baseline/target, annotated data, actual results, failures, responsible AI and disclosed permitted AI use | No fixed two-person-per-case annotation procedure appears in the summary. The original excluded DOCX was not found in this checkout or searched attachment/reference locations. This is not a fresh verification of every original rubric clause. |
+| [Proposal summary](../../references/PROPOSAL_ALIGNMENT.md) | At least 80% extraction on 40 labeled prompts; at least 80% ingredient/product matching; accepted carts obey budget/stock; keyword recipe-search comparison | The summary says labeled, not necessarily manually labeled. Automation with declared mechanical ground truth can supply objective evidence, subject to the actual approved academic wording. Do not claim subjective AI grading has separate lecturer approval. |
+| [Internal evaluation plan](../../EVALUATION_PLAN.md) | Two teammates independently review hard constraints/suitability, resolve disagreements; independent test data; human explanation score; blinded ranking judgment | These are internal methodology commitments, not demonstrated verbatim lecturer instructions. They remain binding until explicitly amended. General AI-use permission does not automatically waive them. |
+| [Model protocol](../FINAL_TEST_PROTOCOL.md), [human protocol](../HUMAN_JUDGMENTS.md) and final-test-protocol.json/human-judgments-protocol.json | Actual named checksum acceptance, independent protected evaluator, frozen data/models/scorers, one-time scoring, original criteria and disclosures | No automation or amendment here signs these records or opens those gates. Elnamla's merged PR #123 supplies the current controls. |
+
+The original course brief/proposal are private and unavailable for a fresh direct read here. Before accepting the amendment, the lead and evaluation owner must confirm it does not contradict their retained approved academic sources or later lecturer direction. Do not obtain another lecturer approval solely because the internal procedure changes; seek clarification only if the actual academic requirement is unclear or conflicts. AI assistance is permitted as previously reported, with disclosure and accountable verification. Whether an AI-generated **subjective** judgment is academically acceptable is not established by that permission alone.
+
+## Proposed substitution, with its limits
+
+1. For **objective extraction**, use an explicitly generated corpus whose field values are fixed by a declarative grammar before inference. Include at least 40 distinct prompts, separate required from preferred ingredients, report missing/ambiguous outcomes, score the candidate and a frozen keyword baseline on identical inputs. Provided-value accuracy has its own denominator; absent-field accuracy is reported separately so empty lists cannot inflate the primary figure.
+2. For **objective recipe feasibility**, use independent exhaustive Decimal/package arithmetic against declared inventory, expiry, store, quantity and budget facts. All feasible recipes form the acceptable set. Call this objective compatibility/feasibility, never human meal preference, satisfaction, explanation quality or generalized suitability. Report both the proposal's bare keyword baseline and a stronger keyword baseline with exact feasibility validation. The bare baseline is evaluated offline only; its infeasible offers never enter the application or carts.
+3. Elnamla independently verifies the generator, oracle, declared inputs and outputs; Moayed verifies the scientific claims and academic scope. Under the proposed procedure those two checks replace the 80 manual NLP annotation records and 76 legacy-case judgment records **for these objective claims only**. Their checks must be real and evidenced, not automatically marked complete. Any disagreement is resolved before adopting an acceptance result.
+4. Keep previous human packets intact. Until the amendment is actually accepted, their original workload remains outstanding. Do not feed generated labels into human_judgments.py as purported human answers or alter its human attestation checks. If the team retains a subjective ranking/explanation claim or the academic brief explicitly requires it, retain the applicable independent human review rather than substituting generated preferences. A broader subjective study has no approved fixed sample count; do not invent one.
+5. Independent protected neural studies and model approval requirements are unchanged. No test-label exposure, threshold changes, training, activation or relaxation of safety/ownership constraints is proposed. Model conclusions may be negative; not meeting a target must be published, not repaired using held-out data.
+
+This changes the **source and interpretation of objective labels**, not the mathematical performance thresholds. It does not make developer-generated examples independent unseen language, guarantee 80% performance on real requests, or prove that fuzzy ranking is more suitable than weighted scoring. Those claims stay unmeasured. If the academic scope requires independently sourced language/subjective judgments beyond generated coverage, the amendment cannot remove them.
+
+## Actual automated evidence prepared for that decision
+
+[Canonical pilot v4](acceptance-preflight/objective-pilot-v4/summary.json), [frozen declarations/labels](acceptance-preflight/objective-pilot-v4/frozen-inputs.json), [all outputs/times](acceptance-preflight/objective-pilot-v4/results.json), [CSV](acceptance-preflight/objective-pilot-v4/summary.csv), [figure](../../evidence/phase5/acceptance-preflight/objective-pilot.png). Candidate and oracle implementations are separate; the exhaustive oracle imports no candidate search or ranking function. Scorer/hypotheses were frozen for each development revision before inference; hashes, exact source bytes and revision history are retained. These pilot inputs/answers are deliberately public generated fixtures, not protected data.
+
+| Measure | Candidate | Baseline | Scope |
+|---|---|---|---|
+| Provided fields on 40 distinct generated prompts | 105/105 | 70/105 | Eight-field extraction, including separate required ingredients; generated development evidence |
+| Clarification/parsed outcome | 40/40 | 40/40 | Includes missing-budget/servings requests; not assurance about arbitrary language |
+| Objective feasible top result or correct empty outcome | 40/40 | Bare keyword 18/40; exact-validated keyword 40/40 | Two synthetic recipe quantity profiles; explicit package/stock/price variation. Bare keyword produced 22 infeasible offers offline. |
+
+The earlier pilot attempts are retained and are not extra independent replications: v1 failed because depleted offers were not removed from the authoritative snapshot; v2 used a seven-field label projection that incorrectly called “using” ingredients preferences (95/100); v3 corrected that schema but had 38 distinct texts across 40 rows; v4 corrects the duplicate texts and separates required ingredients. Models and thresholds were never changed. This is post-debugging developer evidence, not protected or independently labeled scoring. Original ec8ee6b and 2291785 evidence remains immutable. The bare keyword comparison is a separate read-only analysis of the same frozen v4 inputs and saved candidate outputs; it does not replay the candidate. [Basic keyword result](acceptance-preflight/objective-pilot-v4/basic-keyword-comparison.json).
+
+Reproduce only for a required review or failure investigation, using a fresh output path:
+
+```powershell
+py -3.12 scripts/phase5_objective_pilot.py --out <new-directory>
+uv run --no-project --with matplotlib python scripts/phase5_objective_plots.py <recorded-result-directory> <figure-directory-outside-docs/evaluation>
+```
+
+## Work already removed from the human queue
+
+- Located the private reviewed v0.3 release and refit; verified release checksum, model-manifest checksum, report checksum, review-record existence, all three split hashes, and the actual ANN/DNN JSON export and native checkpoint bytes. [Four weight-file hash checks](acceptance-preflight/matching-artifact-integrity.json). [Metadata-only proof](acceptance-preflight/matching-metadata.json). The checker never reads dataset.json, pair labels or review contents.
+- Staged those private artifacts in ignored artifacts/evaluation paths on this machine. No labels were printed or committed. This removes manual artifact rediscovery/copy/hash entry on this machine; Elnamla still verifies custody and actual historical attribution using his private records.
+- Filled the three matching split hashes in the existing unsigned model protocol. Both personal acceptance records are still blank.
+- Ran Elnamla's no-model input verifier on all 5,938 known photos: 3,559 train, 1,190 validation, 1,189 test, all hashes/readability limits passed. [Counts-only result](acceptance-preflight/known-inputs.json). The independent 200-photo set was already checked by Elnamla and is reused. Known-versus-unknown near-duplicate comparison still needs both custody folders together; capture-session provenance cannot be manufactured.
+- Reused Elnamla's merged validation comparisons, three-seed algorithms, original/new-seed/unfamiliar CNN-v3 probes, score/hash replay and human-score release tooling. No completed model/scientific experiment was rerun. [His current evidence](../../handovers/PHASE5-INDEPENDENT-EVALUATION.md).
+- Fixed explicit UTF-8 reads in the private packet tool, so Windows users do not need to manage PYTHONUTF8. Locale-isolation regression covers non-ASCII text without creating human labels.
+
+## Minimal personal decision record
+
+Moayed and Elnamla may each use **one personal dated record** that explicitly names every decision/hash they actually accept. Do not sign for each other. Link that same genuine record in the appropriate fields; multiple copied signatures/messages are not required.
+
+1. **Method amendment:** accept or reject this draft's immutable branch/commit and normalized content hash after checking actual academic scope and objective ground-truth integrity. If accepted, explicitly state the objective-only claims replacing case-by-case human sheets, and which subjective claims remain unmeasured. A generic “everything approved” is not that decision.
+2. **Protected model protocols:** matching study digest `20911054317797490073d047d1a60c829dbab2f35ec675d68f25cb0876f5c093`; image digest `2be93d3c8a7ec074db26bca177f2d90fe5ae7753ccf65bf6fdd369c5528b0fba`. These are from the current finalized metadata, not the obsolete null-template hashes. Moayed records his study acceptances, final candidate choice and run authorizations; Elnamla records his study acceptances and actual two image-custody confirmations. Acceptance applies only while current data/model/scorer hashes match. Records from genuine prior approval may be reused.
+3. **Independent execution and result decision:** Elnamla runs or genuinely witnesses the one-time scorers after gates open and both photo folders are available. Both owners review actual results and decide any activation in writing. Automated gates check record strings, not personal identity. Model activation is not implied by protocol approval. Complete normal independent branch review, lead-owned merging and final Foundation acceptance.
+
+The shortest route avoids new 156 manual labels **only if** this explicit amendment is accepted and the remaining academic/subjective requirements permit it. Otherwise use the existing packet and gate; no alternate label source has been silently substituted. Until real evidence/decisions arrive, Phase 5 remains blocked, all neural models withheld, and no completion tag/Phase 6 work is authorized by this preparation.
+
+Targeted verification: 32 tests passed and 7 optional training-dependency checks skipped, including the locale-independent packet read, metadata-label isolation, independent arithmetic oracle, final/human protocol gates and real LangGraph clarification/recommendation integration. A local CRLF/LF mismatch in unchanged phase5_components.py was corrected to its exact committed bytes; no scoring checksum was changed to make the test pass. Final branch Foundation remains required before handoff.

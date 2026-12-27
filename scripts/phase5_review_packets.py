@@ -33,11 +33,11 @@ def fingerprint(data):
 def prepare(out):
     out = private(out)
     out.mkdir(parents=True, exist_ok=False)
-    source = json.loads((ROOT/'docs/evaluation/scenarios.json').read_text())
+    source = json.loads((ROOT/'docs/evaluation/scenarios.json').read_text(encoding="utf-8"))
     inputs = {'nlp': [{'id': f'N{n:02}', 'text': ''} for n in range(1, 41)],
               'suitability': [{'id': c['id'], 'text': c['text'], 'fixture': c['fixture']} for c in source['cases']],
               'catalog': source['catalog'],
-              'vocabulary': json.loads((ROOT/'docs/evaluation/requests/v0.1/requests.json').read_text())['vocabulary'],
+              'vocabulary': json.loads((ROOT/'docs/evaluation/requests/v0.1/requests.json').read_text(encoding="utf-8"))['vocabulary'],
               'exposure': 'Suitability inputs are the public legacy benchmark, not unseen test cases.'}
     write(out/'inputs-to-author.json', inputs)
     write(out/'custodian.json', {'name': 'Omar Elnamla', 'authoredOn': '', 'record': '',
@@ -46,8 +46,8 @@ def prepare(out):
 
 def distribute(folder):
     folder = private(folder)
-    inputs = json.loads((folder/'inputs-to-author.json').read_text())
-    attestation = json.loads((folder/'custodian.json').read_text())
+    inputs = json.loads((folder/'inputs-to-author.json').read_text(encoding="utf-8"))
+    attestation = json.loads((folder/'custodian.json').read_text(encoding="utf-8"))
     if len(inputs['nlp']) != 40 or any(not r['text'].strip() for r in inputs['nlp']):
         raise ValueError('Elnamla must author all 40 prompts before freezing/distribution')
     if len({r['id'] for r in inputs['nlp']}) != 40 or len({r['text'].strip() for r in inputs['nlp']}) != 40:
@@ -75,8 +75,8 @@ def distribute(folder):
 
 def validate(packet):
     packet = private(packet)
-    inputs = json.loads((packet/'inputs.json').read_text())
-    labels = json.loads((packet/'labels.json').read_text())
+    inputs = json.loads((packet/'inputs.json').read_text(encoding="utf-8"))
+    labels = json.loads((packet/'labels.json').read_text(encoding="utf-8"))
     if labels['reviewer'] not in PEOPLE.values() or labels['inputSha256'] != fingerprint(inputs):
         raise ValueError('Wrong reviewer or changed frozen inputs')
     for family, count in (('nlp', 40), ('suitability', 38)):

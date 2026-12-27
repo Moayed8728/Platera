@@ -1,0 +1,20 @@
+{
+  "format": "phase5-metadata-preflight-v1",
+  "checks": {
+    "releaseRecordedHash": true,
+    "modelRecordedHash": true,
+    "modelReportHash": true,
+    "reviewRecordExists": true,
+    "allThreeSplitsMatch": true,
+    "protectedTestNotScored": true
+  },
+  "passed": true,
+  "splitSha256": {
+    "train": "a411d39296f8814719e2541c0e114e735ff5601e190bb29e7c6b3ca4c9b5a834",
+    "validation": "34460c6a7da9f820c218ab43ce42fcae8d290b2b96d69533f3d61717465f535a",
+    "test": "dcc840587066e1f62c071a5492d129ea437298be63917b3f51f978de27951f8d"
+  },
+  "releaseSplitsSha256": "7c4349e5cd09cb3fa6b6b74f43fd460c7a96c8d1a3623c8ced5e930016879939",
+  "modelManifestSha256": "16032c0a9b12181a912aa9a188ed76d2abb04198ba43a85f4318315d4d56f8bf",
+  "scope": "Metadata and file existence only; no label inspection, model inference or personal acceptance."
+}

@@ -10,9 +10,9 @@ uv run --no-project --python 3.12 python scripts/final_test_gate.py
 
 ## Order
 
-1. Moayed supplies the frozen [dataset v0.3](matching/HUMAN_REVIEW.md) and the ANN and DNN trained on it, and confirms that CNN version 3 is final. **Open.**
-2. The JSON file names every input, its hash and the hash of the scoring code. **Done, except the three v0.3 split hashes, which only Moayed has.** The model paths are proposals until Moayed accepts them.
-3. Moayed checks the photos with `--check-inputs` (below). It loads no model.
+1. The frozen [dataset v0.3](matching/HUMAN_REVIEW.md) and refit artifacts were located and staged privately on the lead's machine. Recorded hashes and all three split hashes match; no labels were displayed or committed. Moayed's final CNN version choice and Elnamla's personal custody confirmations remain open. [Metadata evidence](phase5/acceptance-preflight/matching-metadata.json).
+2. The JSON file names every input, its hash and the hash of the scoring code. **All three verified v0.3 split hashes are now filled.** Final personal acceptance of the exact study checksums is still required; no signature was supplied by an agent.
+3. The no-model `--check-inputs` verification completed on all 5,938 known photos; hashes and readability limits passed. Elnamla's existing 200-unknown-photo check is reused. Known/unknown near-duplicate comparison still needs both private custody folders together. [Known-photo counts](phase5/acceptance-preflight/known-inputs.json).
 4. Omar Elnamla and Moayed each accept the checksum of each study: date, checksum and a link to where they said so. **Any later change to the rules, files or scoring code makes the acceptance invalid.**
 5. Moayed authorises the run and Omar Elnamla runs it once. The result is published whatever it shows. A run that stops halfway leaves its result file behind and counts as used.
 

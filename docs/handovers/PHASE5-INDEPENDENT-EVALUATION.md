@@ -1,32 +1,68 @@
 # Phase 5: independent evaluation
 
-For Moayed Mohamed (lead), for the consolidated Phase 5 report. 27 December 2026. Evaluated on `main` `1bb8c88`. Refs #24, #25, #40, #42.
+For Moayed Mohamed (lead), for the consolidated Phase 5 report. Updated 28 December 2026 on `main` `6a097ac`, which contains your experiments (`ec8ee6b`) and Qaid's and Garrah's results. Refs #24, #25, #40, #42.
 
-**Result: the protected tests have not been run, so there is no final score for the ANN, DNN or CNN.** Nobody has signed the test protocol, and two of the matching inputs are only on your computer. Everything that could be done without them is done and recorded here. All three models stay switched off.
+**Result: the protected tests have not been run, so there is no final score for the ANN, DNN or CNN.** Nobody has signed the test protocol, and the v0.3 matching data and models are only on your computer. No person has judged new requests or meals yet. All three models stay switched off.
 
-Prepared for Omar Elnamla with AI assistance (Claude Code). **This is not a human approval**, and no signature was filled in.
+Prepared for Omar Elnamla with AI assistance (Claude Code). **This is not a human approval**, and no signature or judgment was filled in.
 
-## What is needed to run the tests
+## What each person must do
 
-| # | Who | Action |
+| Who | Action | Unblocks |
 |---|---|---|
-| 1 | Moayed | Put the frozen v0.3 release in `artifacts/evaluation/matching-v0.3` and the refit models in `artifacts/evaluation/matching-v0.3-neural`. Git ignores both folders. Give Omar Elnamla a private copy |
-| 2 | Moayed | Send the three split hashes from the release's `splits.json`. Confirm that **all three** equal `splitSha256` in the refit's `report.json`. Only train and validation were compared so far, and the gate stays closed if the test hash differs |
-| 3 | Moayed | Run the photo check [below](#commands) on the known photos. It loads no model |
-| 4 | Moayed | Confirm that `cog-006-ood-gate-v3` is the final CNN version |
-| 5 | Omar Elnamla | Enter the split hashes, then confirm in person the six-class split and the onion and chilli pool |
-| 6 | Both | Read the [protocol](../evaluation/FINAL_TEST_PROTOCOL.md) and each accept its two checksums, with a date and a link |
-| 7 | Moayed | Authorise the run. Omar Elnamla then runs each test once |
-| 8 | A person other than Omar Elnamla | Review this branch |
+| Moayed | 1. Confirm that `cog-006-ood-gate-v3` is the final CNN version | Image test |
+| Moayed | 2. Run the photo check [below](#commands) on the known photos. It loads no model | Image test |
+| Moayed | 3. Put the v0.3 release in `artifacts/evaluation/matching-v0.3` and the refit models in `artifacts/evaluation/matching-v0.3-neural` (Git ignores both), and give Omar Elnamla a private copy | Matching test |
+| Moayed | 4. Send the three hashes from the release's `splits.json`. Confirm that **all three** equal `splitSha256` in the refit's `report.json`. Only train and validation were compared so far | Matching test |
+| Omar Elnamla | 5. Check the copy against the recorded release hash `7c4349e5…` and models hash `16032c0a…`, then enter the split hashes | Matching test |
+| Omar Elnamla | 6. Confirm in person the six-class split and the onion and chilli pool | Image test |
+| Both | 7. Read the [protocol](../evaluation/FINAL_TEST_PROTOCOL.md), then accept each checksum with a date and a link | Both tests |
+| Moayed | 8. Authorise each run. Omar Elnamla then runs it once | Both tests |
+| Garrah | 9. Write and label 52 requests, and rate 160 meals | Language and meal scores |
+| Omar Qaid | 10. Label Garrah's 52 requests, and rate the same 160 meals | Language and meal scores |
+| Omar Elnamla | 11. Send the two packs, then decide the rows on which they differ | Language and meal scores |
+| A person other than Omar Elnamla | 12. Review this branch | Acceptance |
 
-The image test does not depend on steps 1 and 2, so it can go first. The checksums today are `3e270b5f…` (matching) and `37627aa8…` (image). **The matching checksum will change** when the split hashes are entered, so do not sign it before that.
+**The image test can go first:** it needs only steps 1, 2, 6, 7 and 8.
+
+| Checksum to accept today | Value |
+|---|---|
+| Image | `2be93d3c8a7ec074db26bca177f2d90fe5ae7753ccf65bf6fdd369c5528b0fba` |
+| Matching | `4da47ff3…`, **do not sign yet**: it changes in step 5 |
+| Requests, meals | Do not sign yet: they change when the answers are frozen |
+
+These replace the checksums of 27 December. The existing pass rules are now inside the signed text; no threshold changed.
+
+## Independent judgments for Garrah and Qaid
+
+The exact instructions, columns and rules are in [HUMAN_JUDGMENTS.md](../evaluation/HUMAN_JUDGMENTS.md), with their own [protocol file](../evaluation/human-judgments-protocol.json). The blank packs are ready on Omar Elnamla's computer in `C:/Platera-review/phase5`: `for-Garrah.zip` and `for-Qaid.zip`.
+
+- **Qaid labels but does not write the requests**, because Qaid's journey tests showed which sentences the parser accepts.
+- **You do not write, label, decide or see the answers before the run**, because you built the parser and the ranking. You accept a hash.
+- **Answers go privately to Omar Elnamla.** The repository is public. Nobody should do this work on your computer.
+- The scoring was tested on simulated answers only, and is refused until both of you sign.
+
+**Please object now if you disagree with this rule:** a clear request that the parser questions counts as wrong, because the customer gets no answer. Your runner counts what the parser read anyway. On the development set both give 100%. On new sentences they may differ a lot, so both will be reported and the first is the main figure.
+
+## Check of your experiments
+
+| Check | Result |
+|---|---|
+| Your 19 score records, recalculated from the raw runs | 19 of 19 equal |
+| Your model and record hashes | 21 of 21 equal |
+| Frozen inputs in the archive against the manifest | 7 of 7 equal |
+| Names used by the ANN and DNN, also in the six earlier attempts | All are training names. No protected or validation name was used |
+
+The figures are correctly labelled as development evidence. They do not change a model decision: 89 and 91 of 126 are training names. The recorded times, 11 ms (ANN) and 22 ms (DNN) at the median, are also from training names.
+
+**The app has one recipe.** The meal test therefore uses twelve invented meals. A good result would support the ranking method and not the live app, which has nothing to choose between.
 
 ## Problems found
 
 1. **The matching test is not blind for the ANN and DNN.** You train these models and also decided the 40 disputed labels, and three test labels changed. The v0.2 test labels are public in Git too. No sign of tuning on them was found: the refit used the existing fixed settings. The protocol now discloses this. A fully independent result would need new names, written and labelled by people who do not work on the models.
 2. **Each name is compared with only a few ingredients, not all 48.** The set contains the right answer or its look-alikes, plus two or three others. Accuracy in the app would probably be lower. Every method sees the same pairs, so the comparison is fair.
 3. **The committed ANN and DNN are the older v0.2 versions.** The reviewed refit (manifest `16032c0a…`) is only on your computer, so its reported validation F1 (ANN 0.537, DNN 0.566) was not checked here.
-4. **The label record is inconsistent.** Garrah completed sheet A on Omar Elnamla's laptop, under Omar Elnamla's annotator name. Your handover corrects this, but the frozen release should name Garrah. Please check it.
+4. **The label record needs one look.** Garrah completed sheet A under Omar Elnamla's annotator name. Your [handover](COG-005-ADJUDICATED-PREVIEW.md) says that the comparison uses the corrected name and that the personal declarations are complete. Omar Elnamla should confirm both in the private copy.
 5. **The Phase 4 record is not closed in Git.** [PHASE4-CLOSURE.md](PHASE4-CLOSURE.md) still says "blocked", and there is no `phase-4-complete` tag, although PR #117 is merged.
 
 ### Fixed in the scoring scripts before anyone signed
@@ -39,7 +75,7 @@ The image test does not depend on steps 1 and 2, so it can go first. The checksu
 | The matching result had no interval, although it is the protocol's main result | Added, with false-positive and false-negative rates, uncertain names, and right, wrong and asked for the neural models |
 | The full commands had never been run from start to end | Both were rehearsed on invented data |
 
-## Data checks
+## Data checks, 27 December
 
 | Check | Result |
 |---|---|
@@ -48,7 +84,7 @@ The image test does not depend on steps 1 and 2, so it can go first. The checksu
 | Protected data unscored, models withheld, no photo route | 42 of 42 |
 | 200 unknown photos: hashes, scenes, format and size limits | All 200 correct; the model can read every one |
 | v0.3 labels, agreement figures (202 of 212, kappa 0.949) and split hashes | **Not checked:** not on this computer |
-| 5,938 known photos, and look-alikes between known and unknown photos | **Not checked:** the photos are on your computer. Step 3 does this |
+| 5,938 known photos, and look-alikes between known and unknown photos | **Not checked:** the photos are on your computer. Step 2 does this |
 | Whether photos from one session are in different splits | **Cannot be checked:** the source does not record sessions |
 
 ## ANN and DNN: validation only
@@ -92,12 +128,14 @@ Your validation figures were not recomputed: 497 of 1,190 known photos accepted,
 | Frozen file | Refit, manifest `16032c0a…` | Same manifest | `cnn-ood-gate-v3`, manifest `cec1f10a…` |
 | Data | Matching v0.3 (private) | Same | Six-class split `481b45a`; unknown photos `ood-v3` |
 | Threshold | In the refit export; not seen here | Same | Confidence 0.99940, plus the fixed gate |
-| Existing criterion | 80% of names correct (proposal); 85% (team target) | Same | At most 5% of unknown scenes accepted: 10 of 200 |
+| Existing criterion | 80% of names correct (proposal); 85% is a team target | Same | At most 5% of unknown scenes accepted: 10 of 200 |
 | Protected result | **Not measured** | **Not measured** | **Not measured** |
 | Recommendation | **Keep off** | **Keep off** | **Keep off** |
 | Approval needed | Moayed, after an independent review of the result | Same | Same |
 
-There is no approved rule that a neural model must beat the simple methods, and no minimum share of known photos the CNN must accept. **Moayed should decide both before the tests**, because they cannot fairly be chosen afterwards.
+**None of the models meets its criterion, because none has been measured.** Accuracy, precision, recall, F1, confusion, rejection and time on the protected sets are empty in the [evidence record](../evaluation/phase5/independent-acceptance-2026-12-28.json), not zero.
+
+There is no approved rule that a neural model must beat the simple methods, and no minimum share of known photos the CNN must accept. The signed text now says so. **To add such a rule, do it before signing.** On validation neither neural model beat RapidFuzz on correct names or F1, so passing 80% alone would be a weak reason to switch one on.
 
 ## Algorithms
 
@@ -117,12 +155,11 @@ Checked against separate calculations that share no code with the algorithm. Two
 
 **Still missing for #42:**
 
-- **Request reading:** at least 40 requests written and labelled by someone who has not seen the parser. Until then the 80% extraction target cannot be judged.
-- **Meal suitability:** ratings from people. Until then the 80% suitability target cannot be judged.
-- **The proposal's baseline:** no comparison with a basic keyword recipe search was found in the repository.
+- **Request reading and meal suitability:** the people's work above. Until then neither 80% target can be judged.
+- **The proposal's baseline:** a basic keyword recipe search is now part of the meal test. It has no result yet.
 - **Learning:** a reward and simulated customers fixed in advance, with different tastes.
 
-## Security and responsible AI
+## Security and responsible AI, 27 December
 
 Java suite with PostgreSQL 17.10 and the Python service: **343 of 343 passed.** 22 tests first failed because the test copy lacked the contract example files. They passed once those files were added; no code changed.
 
@@ -148,9 +185,11 @@ Java suite with PostgreSQL 17.10 and the Python service: **343 of 343 passed.** 
 
 | Check | Result |
 |---|---|
-| `ai-service` tests | 318 passed |
-| `scripts/tests` in the training environment, run by file | 86 passed, 1 skipped |
-| `scripts/tests` in the CI environment | 89 passed, 11 skipped (image and scikit-learn tests, which the row above covers) |
+| `ai-service` tests, 28 December | 318 passed |
+| New judgment tool, 28 December | 25 passed, on simulated answers |
+| Protected data, 28 December | 42 of 42; nothing scored |
+| `scripts/tests` for images, models and the protocol in the training environment, 28 December | 35 passed |
+| `scripts/tests` in the CI environment, 28 December | 120 passed, 11 skipped (image and scikit-learn tests, which the row above covers) |
 | Flutter, Docker Compose, GitHub CI | Not run: no app or service code changed, and CI starts with a pull request |
 
 No evaluation dashboard was added, because the requirements do not ask for one. The aggregate record below has the run ID, versions, counts and hashes for your report.
@@ -158,9 +197,10 @@ No evaluation dashboard was added, because the requirements do not ask for one. 
 ## Commands
 
 ```sh
-# What is still open, and the checksums to accept
+# What is still open, and the checksums to accept: models, then people's judgments
 uv run --no-project --python 3.12 python scripts/final_test_gate.py
-# Step 3: photo check on Moayed's computer. Prints counts only
+uv --directory ai-service run --locked python ../scripts/human_judgments.py gate
+# Step 2: photo check on Moayed's computer. Prints counts only
 uv --directory ai-service/training run --locked python ../../scripts/cnn_final_evaluation.py --check-inputs --known-manifest <split folder> --known-images <image folder> --ood <ood-v3 folder>
 # Data and model records
 uv run --no-project --python 3.12 python scripts/protected_data_check.py
@@ -174,4 +214,4 @@ uv --directory ai-service run --locked python ../scripts/responsible_ai_scenario
 
 The other new seed is 512270392. The final commands are in the [protocol](../evaluation/FINAL_TEST_PROTOCOL.md).
 
-Records: [aggregate results and checksums](../evaluation/phase5/development-evidence-2026-12-27.json); version 3 probes [original](../evaluation/images/cnn-mendeley-known-v1/gate-v3-probe-original.json), [new seed](../evaluation/images/cnn-mendeley-known-v1/gate-v3-probe-new-seed.json) and [unfamiliar](../evaluation/images/cnn-mendeley-known-v1/gate-v3-probe-unfamiliar.json); [validation answers per name](../evaluation/matching/v0.2/results/neural-validation-2026-12-25.json).
+Records: [status, checksums and model decisions of 28 December](../evaluation/phase5/independent-acceptance-2026-12-28.json); [aggregate results and checksums](../evaluation/phase5/development-evidence-2026-12-27.json); version 3 probes [original](../evaluation/images/cnn-mendeley-known-v1/gate-v3-probe-original.json), [new seed](../evaluation/images/cnn-mendeley-known-v1/gate-v3-probe-new-seed.json) and [unfamiliar](../evaluation/images/cnn-mendeley-known-v1/gate-v3-probe-unfamiliar.json); [validation answers per name](../evaluation/matching/v0.2/results/neural-validation-2026-12-25.json).

@@ -4,7 +4,7 @@ Omar Elnamla (GitHub `OmarElnamla`) owns Administration, authentication, securit
 
 **Working for Omar Elnamla:** check `git log origin/main` first, continue at "Next", and update this page in the same branch when a step is finished. **Working for someone else:** use it as background only.
 
-Last updated: 27 December 2026.
+Last updated: 28 December 2026.
 
 | Phase | State | Work | Evidence |
 |---|---|---|---|
@@ -13,15 +13,16 @@ Last updated: 27 December 2026.
 | 3 Administration | Merged; human security review not recorded | ADM-003: sign-in limit, accounts, disable and token revocation, password, profile name, order counts (#39; PRs #52–#57, #61, #68–#70, #72, #80) | [ADR 0004](../../docs/decisions/0004-administration-security-and-privacy.md), [handover](../../docs/handovers/ADM-003.md) |
 | 3 Evaluation | Merged; protected tests not run | EVAL-002: matching data and baselines, human labels, image review, 200 unknown photos, final test protocol (#40; PRs #56, #62, #73, #85, #86, #92, #96, #97) | [Handover](../../docs/handovers/EVAL-002.md), [limitations](../../docs/evaluation/LIMITATIONS.md) |
 | 4 Responsible AI | **Merged** (PRs #101, #107, #109, #111); [closure record](../../docs/handovers/PHASE4-CLOSURE.md) still says "blocked" | Security tests, privacy, consent, retention | [Acceptance record](../../docs/handovers/PHASE4-ACCEPTANCE.md), [ADR 0005](../../docs/decisions/0005-phase4-cognitive-access-and-privacy.md) |
-| 5 Evaluation | **Preparation done; protected tests not run**, on `feature/admin-phase5-independent-evaluation` | EVAL-001 (#42): inputs and scoring code frozen, checks on development data, security tests | [Phase 5 report](../../docs/handovers/PHASE5-INDEPENDENT-EVALUATION.md), [protocol](../../docs/evaluation/FINAL_TEST_PROTOCOL.md) |
+| 5 Evaluation | **Preparation done; protected tests not run**, on `feature/admin-phase5-independent-evaluation` | EVAL-001 (#42): inputs, pass rules and scoring code frozen, checks on development data, security tests, Moayed's experiments rechecked, blank judgment packs for Garrah and Qaid | [Phase 5 report](../../docs/handovers/PHASE5-INDEPENDENT-EVALUATION.md), [protocol](../../docs/evaluation/FINAL_TEST_PROTOCOL.md) |
 | 6 Quality, 7 Release | Not started; 13–21 January 2027 | Security and acceptance checks; own part of the report and demo | [Roadmap](../../docs/ROADMAP.md) |
 
 ## Next
 
-1. Moayed: supply the v0.3 dataset and models, its split hashes and the photo check (steps 1–4 of the [Phase 5 report](../../docs/handovers/PHASE5-INDEPENDENT-EVALUATION.md)).
-2. Omar Elnamla: enter the split hashes, confirm the two image items, read the protocol and accept both checksums. Moayed does the same.
-3. After Moayed authorises it: run each protected test **once**, then fill in the model decisions in the report.
-4. Changing a scoring script changes the checksum. Put the new hash in `final-test-protocol.json` and ask both people again.
+1. Omar Elnamla: send `for-Garrah.zip` and `for-Qaid.zip` from `C:/Platera-review/phase5` ([instructions](../../docs/evaluation/HUMAN_JUDGMENTS.md)). Never put a finished sheet in Git or show it to Moayed.
+2. Image test first: Moayed confirms CNN version 3 and checks the photos, Omar Elnamla confirms the two image items, both accept the image checksum.
+3. Moayed: supply the v0.3 dataset and models and the split hashes (steps 3 and 4 of the [Phase 5 report](../../docs/handovers/PHASE5-INDEPENDENT-EVALUATION.md)). Omar Elnamla enters them, then both accept the matching checksum.
+4. After Moayed authorises it: run each protected test **once**, then fill in the model decisions in the report.
+5. Changing a scoring script changes the checksum. Put the new hash in `final-test-protocol.json` or `human-judgments-protocol.json` and ask both people again.
 
 Still open from Phase 4: Omar Elnamla confirms the reviews in the [acceptance record](../../docs/handovers/PHASE4-ACCEPTANCE.md), and a person other than Omar Elnamla reviews this work.
 

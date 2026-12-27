@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<!-- Offline on purpose: the policy blocks every network request, and nothing is kept in the browser. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta name="viewport" content="width=device-width">
+<title>Phase 5 private review form</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:820px;margin:24px auto;padding:0 16px;color:#1c2521;background:#fff}
+h1{font-size:22px}h2{font-size:18px;margin:0 0 8px}
+fieldset{border:1px solid #b9c4be;border-radius:8px;margin:12px 0;padding:10px 14px}legend{font-weight:600}
+label{display:inline-block;margin:3px 14px 3px 0}input[type=text],textarea{font:inherit;width:100%;box-sizing:border-box;padding:6px}
+button{font:inherit;padding:7px 14px;margin:4px 6px 4px 0}
+.text{font-size:20px;border-left:4px solid #28734f;padding:8px 14px;margin:12px 0;white-space:pre-wrap}
+table{border-collapse:collapse;margin:8px 0}td,th{border:1px solid #b9c4be;padding:4px 10px;text-align:left}
+#nav button{padding:3px 7px;margin:2px;font-size:13px}#nav .done{background:#cfe9d9}#nav .now{outline:3px solid #28734f}
+#message{font-weight:600;color:#a02d1c;white-space:pre-line}small{color:#4d5a53}
+</style>
+<h1>Phase 5 private review form</h1>
+<p>Works offline. It sends nothing and remembers nothing: <b>download your file before you close the page</b>, and open it here again to continue. It shows no suggested answers.</p>
+<fieldset id="open"><legend>Open your private folder</legend>
+<label>inputs.json <input type="file" id="inputs" accept=".json"></label>
+<label>labels.json <input type="file" id="labels" accept=".json"></label></fieldset>
+<p id="message" role="alert"></p>
+<div id="work" hidden>
+<p id="progress"></p><div id="nav"></div>
+<form id="case" autocomplete="off"></form>
+<button id="previous" type="button">Previous</button><button id="next" type="button">Next</button>
+<button id="download" type="button">Download labels.json</button></div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const LISTS = {preferred_ingredients: 'Ingredients the customer wants', excluded_ingredients: 'Ingredients the customer does not want',
+  dietary_requirements: 'Diets', allergies: 'Allergies'};
+const OUTCOMES = {nlp: ['PARSED', 'NEEDS_CLARIFICATION', 'INVALID_INPUT'],
+  suitability: ['RECOMMENDED', 'NO_FEASIBLE_RECIPE', 'NEEDS_CLARIFICATION', 'SERVICE_UNAVAILABLE']};
+const DECLARE = 'attestation';
+let inputs, labels, steps, at = 0, unsaved = false;
+
+function el(tag, props = {}, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children);
+  return node;
+}
+function group(title, ...children) { return el('fieldset', {}, el('legend', {textContent: title}), ...children); }
+function choice(type, name, value, text, checked) {
+  return el('label', {}, el('input', {type, name, value, checked}), ' ' + text);
+}
+function line(name, title, value) { return el('label', {style: 'display:block'}, title, el('input', {type: 'text', name, value: value ?? ''})); }
+function row(step) { return labels[step.family].find(item => item.id === step.id); }
+
+function facts(fixture) {
+  const {catalog} = inputs, variant = catalog.variants[fixture];
+  const box = group('Facts for this case (as written in the frozen file)',
+    el('p', {textContent: `Time now: ${catalog.clock}. Recipe: ${catalog.recipe.id}, for ${catalog.recipe.servings} people, needs ` +
+      Object.entries(catalog.recipe.requirementsG).map(([name, grams]) => `${grams} g ${name}`).join(' and ') + '.'}));
+  const table = el('table', {}, el('tr', {}, ...['Product on sale', 'Package', 'Price (RM)', 'Packages in stock'].map(t => el('th', {textContent: t}))));
+  for (const id of variant.listingIds ?? []) {
+    const listing = catalog.listings[id];
+    table.append(el('tr', {}, ...[id, (variant.packageOverridesG?.[id] ?? listing.packageG) + ' g', listing.price,
+      variant.stockOverrides?.[id] ?? listing.stock].map(t => el('td', {textContent: t}))));
+  }
+  if (variant.listingIds) box.append(table);
+  const other = Object.entries(variant).filter(([key]) => !['listingIds', 'packageOverridesG', 'stockOverrides'].includes(key));
+  if (other.length) box.append(el('p', {textContent: 'Also: ' + other.map(([key, value]) => `${key} ${JSON.stringify(value)}`).join('; ')}));
+  return box;
+}
+
+function show() {
+  const step = steps[at], form = $('case');
+  form.replaceChildren();
+  if (step.family === DECLARE) {
+    const a = labels.attestation;
+    const yesNo = (name, title) => group(title, ...[['true', 'Yes'], ['false', 'No']].map(([v, t]) => choice('radio', name, v, t, String(a[name]) === v)));
+    form.append(el('h2', {textContent: 'Your own declaration'}), el('p', {textContent: 'Write what really happened. If an honest answer is refused by the validator, tell Omar Elnamla; do not change the answer.'}),
+      line('completedOn', 'Date you finished (YYYY-MM-DD)', a.completedOn), line('record', 'Link or description of your own record', a.record),
+      yesNo('independentlyCompleted', 'Did you complete every judgment yourself, without anyone else\'s answers?'),
+      yesNo('predictionsConsulted', 'Did you consult model predictions while judging?'),
+      line('priorExposure', 'What you had already seen of these cases, answers or results', a.priorExposure),
+      line('aiUse', 'Any AI use, including this form', a.aiUse));
+  } else {
+    const item = inputs[step.family].find(entry => entry.id === step.id), answer = row(step), nlp = step.family === 'nlp';
+    form.append(el('h2', {textContent: `${item.id} (${nlp ? 'request reading' : 'meal suitability'})`}), el('div', {className: 'text', textContent: item.text}));
+    if (!nlp) form.append(facts(item.fixture));
+    form.append(group('Outcome', ...OUTCOMES[step.family].map(value => choice('radio', 'outcome', value, value, (nlp ? answer.outcome : answer.expectedOutcome) === value))));
+    if (nlp) {
+      const f = answer.fields;
+      form.append(group('What the customer said (leave empty if not stated)', line('budget', 'Budget in RM, like 12.50', f.budget),
+        line('servings', 'Number of people', f.servings), line('preparation_minutes', 'Most preparation minutes', f.preparation_minutes)));
+      for (const [key, title] of Object.entries(LISTS)) {
+        const chosen = f[key] ?? [];
+        if (key.endsWith('ingredients')) form.append(group(title, ...inputs.vocabulary.map(entry => choice('checkbox', key, entry.name,
+          entry.name + (entry.aliases.length ? ` (${entry.aliases.join(', ')})` : ''), chosen.includes(entry.name)))));
+        else form.append(group(title, line(key, 'Separate with commas; use the codes from Omar Elnamla', chosen.join(', '))));
+      }
+    } else {
+      const id = inputs.catalog.recipe.id;
+      form.append(group('Recipes acceptable to this customer', choice('checkbox', 'recipes', id, id, (answer.acceptableRecipeIds ?? []).includes(id)),
+        el('small', {textContent: 'Leave unticked if none is acceptable.'})));
+    }
+    form.append(group('Notes: your reasoning, and anything unclear', el('textarea', {name: 'notes', rows: 3, value: answer.notes})),
+      choice('checkbox', 'reviewed', 'yes', 'I judged this case myself. Empty fields mean "not stated".', answer.reviewed));
+  }
+  $('previous').disabled = at === 0;
+  $('next').disabled = at === steps.length - 1;
+  nav();
+}
+
+function save() {
+  const step = steps[at], data = new FormData($('case')), get = name => (data.get(name) ?? '').trim();
+  if (step.family === DECLARE) {
+    for (const key of ['completedOn', 'record', 'priorExposure', 'aiUse']) labels.attestation[key] = get(key);
+    for (const key of ['independentlyCompleted', 'predictionsConsulted']) labels.attestation[key] = data.has(key) ? get(key) === 'true' : null;
+    return;
+  }
+  const answer = row(step);
+  answer.notes = get('notes');
+  answer.reviewed = data.has('reviewed');
+  if (step.family === 'nlp') {
+    answer.outcome = data.get('outcome');
+    const count = value => value === '' ? null : /^\d+$/.test(value) ? Number(value) : value;
+    answer.fields.budget = get('budget') || null;
+    for (const key of ['servings', 'preparation_minutes']) answer.fields[key] = count(get(key));
+    for (const key of Object.keys(LISTS)) {
+      const values = key.endsWith('ingredients') ? data.getAll(key) : get(key).split(',').map(value => value.trim()).filter(Boolean);
+      answer.fields[key] = values.length || answer.reviewed ? values : null;
+    }
+  } else {
+    answer.expectedOutcome = data.get('outcome');
+    const recipes = data.getAll('recipes');
+    answer.acceptableRecipeIds = recipes.length || answer.reviewed ? recipes : null;
+  }
+}
+
+function problems(step) {
+  if (step.family === DECLARE) return Object.values(labels.attestation).some(value => value === '' || value === null) ? ['declaration is unfinished'] : [];
+  const answer = row(step), found = [];
+  if (!answer.reviewed) return ['not marked as judged'];
+  if (step.family === 'nlp') {
+    if (!answer.outcome) found.push('choose an outcome');
+    if (answer.fields.budget !== null && !/^(0|[1-9][0-9]*)\.[0-9]{2}$/.test(answer.fields.budget)) found.push('write the budget like 12.50');
+    for (const key of ['servings', 'preparation_minutes']) if (answer.fields[key] !== null && !(Number.isInteger(answer.fields[key]) && answer.fields[key] > 0)) found.push(`${key} must be a whole number above 0`);
+  } else if (!answer.expectedOutcome) found.push('choose an outcome');
+  else if ((answer.expectedOutcome === 'RECOMMENDED') !== (answer.acceptableRecipeIds.length > 0)) found.push('RECOMMENDED needs an acceptable recipe; the other outcomes need none');
+  return found;
+}
+
+function nav() {
+  $('nav').replaceChildren(...steps.map((step, index) => el('button', {type: 'button', textContent: step.id,
+    className: (problems(step).length ? '' : 'done') + (index === at ? ' now' : ''), onclick: () => go(index)})));
+  const done = family => steps.filter(step => step.family === family && !problems(step).length).length;
+  $('progress').textContent = `Finished: ${done('nlp')} of ${inputs.nlp.length} requests, ${done('suitability')} of ${inputs.suitability.length} suitability cases, ${done(DECLARE)} of 1 declaration.`;
+}
+function warn() {
+  const step = steps[at], found = problems(step);
+  $('message').textContent = found.length && (step.family === DECLARE || row(step).reviewed) ? `${step.id}: ${found.join('; ')}` : '';
+}
+function go(index) { save(); warn(); at = index; show(); scrollTo(0, 0); }
+
+async function open() {
+  const [first, second] = [$('inputs').files[0], $('labels').files[0]];
+  if (!first || !second) return;
+  try {
+    const a = JSON.parse(await first.text()), b = JSON.parse(await second.text());
+    for (const family of ['nlp', 'suitability']) {
+      if (a[family].some(item => Object.keys(item).some(key => !['id', 'text', 'fixture'].includes(key)))) throw Error('inputs.json contains more than input facts. Stop and tell Omar Elnamla.');
+      if (a[family].map(item => item.id).join() !== b[family].map(item => item.id).join()) throw Error('The two files do not belong together.');
+    }
+    if (b.reviewer !== 'Omar Qaid') throw Error(`This labels.json belongs to ${b.reviewer}. Close it.`);
+    inputs = a; labels = b; at = 0;
+    steps = [...['nlp', 'suitability'].flatMap(family => a[family].map(item => ({family, id: item.id}))), {family: DECLARE, id: 'Declaration'}];
+    $('open').hidden = true; $('work').hidden = false; $('message').textContent = '';
+    show();
+  } catch (error) { $('message').textContent = 'Not opened: ' + error.message; }
+}
+$('inputs').onchange = $('labels').onchange = open;
+$('case').oninput = () => { unsaved = true; save(); nav(); };
+$('case').onsubmit = event => event.preventDefault();
+$('previous').onclick = () => go(at - 1);
+$('next').onclick = () => go(at + 1);
+$('download').onclick = () => {
+  save(); warn(); nav();
+  const link = el('a', {download: 'labels.json', href: URL.createObjectURL(new Blob([JSON.stringify(labels, null, 2) + '\n'], {type: 'application/json'}))});
+  link.click();
+  unsaved = false;
+};
+addEventListener('beforeunload', event => { if (unsaved) event.preventDefault(); });
+</script>
+</html>

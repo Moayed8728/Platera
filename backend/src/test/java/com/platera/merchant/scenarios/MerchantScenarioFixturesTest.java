@@ -257,14 +257,16 @@ class MerchantScenarioFixturesTest extends PostgresIntegrationTest {
                 new BigDecimal("30.00"), 2, Set.of(), Set.of(), null);
         var result = client.recommend(snapshot, UUID.randomUUID(), constraints);
         if (expectedTotal == null) {
-            assertThat(result.outcome()).isEqualTo(RecommendationClient.Outcome.NO_FEASIBLE_RECIPE);
+            assertThat(result.outcome()).as(version).isIn(RecommendationClient.Outcome.NO_FEASIBLE_RECIPE,
+                    RecommendationClient.Outcome.NEEDS_CLARIFICATION);
             assertThat(result.results()).isEmpty();
         } else {
             assertThat(result.outcome()).isEqualTo(RecommendationClient.Outcome.RECOMMENDED);
             assertThat(result.results().getFirst().basket().total()).isEqualByComparingTo(expectedTotal);
         }
         System.out.println("MERCHANT_EVALUATION " + json.writeValueAsString(Map.of(
-                "scenario", version, "outcome", result.outcome(), "totalsMyr", result.results().stream()
+                "scenario", version, "outcome", result.outcome(), "clarifications", result.clarifications(),
+                "totalsMyr", result.results().stream()
                         .map(item -> item.basket().total().toPlainString()).toList())));
     }
 

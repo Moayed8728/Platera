@@ -1,0 +1,61 @@
+{
+  "record": "PHASE5-INPUT-VERIFICATION",
+  "date": "2026-12-28",
+  "commit": "b7dccee0fdca3da0d9fd9deeaae3fd9d642fc428",
+  "protectedTestScored": false,
+  "approvalsRecorded": false,
+  "transfer": {
+    "sha256": "af24615a88c375b30f91c8b09c711d324229c33e712a21e58e754d7cdcc740fe",
+    "filesVerified": 5962,
+    "custody": "Private, outside Git"
+  },
+  "matching": {
+    "releaseSplitsSha256": "7c4349e5cd09cb3fa6b6b74f43fd460c7a96c8d1a3623c8ced5e930016879939",
+    "neuralManifestSha256": "16032c0a9b12181a912aa9a188ed76d2abb04198ba43a85f4318315d4d56f8bf",
+    "splitHashesRecalculatedEqualFrozen": {
+      "train": true,
+      "validation": true,
+      "test": true
+    },
+    "pairFilesRebuiltIdentically": true,
+    "auditErrors": 0,
+    "auditWarnings": 1,
+    "validationOnly": {
+      "ann": {
+        "f1": 0.5366,
+        "pairAccuracy": 0.9091,
+        "namesCorrect": "24 of 43"
+      },
+      "dnn": {
+        "f1": 0.566,
+        "pairAccuracy": 0.89,
+        "namesCorrect": "24 of 43"
+      }
+    }
+  },
+  "image": {
+    "known": {
+      "train": 3559,
+      "validation": 1190,
+      "test": 1189
+    },
+    "unknown": 200,
+    "hashesMatch": true,
+    "unreadable": 0,
+    "lookAlikeLimitBits": 6,
+    "unknownPhotosSimilarToKnown": {
+      "train": 2,
+      "validation": 0,
+      "test": 0
+    },
+    "lookAlikeDistancesBits": [
+      5,
+      6
+    ],
+    "humanJudgment": "Omar Elnamla viewed both pairs on 28 December 2026: different photos"
+  },
+  "studyDigests": {
+    "matching": "20911054317797490073d047d1a60c829dbab2f35ec675d68f25cb0876f5c093",
+    "image": "2be93d3c8a7ec074db26bca177f2d90fe5ae7753ccf65bf6fdd369c5528b0fba"
+  }
+}

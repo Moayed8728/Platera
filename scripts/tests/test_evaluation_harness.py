@@ -53,7 +53,7 @@ def test_failures_are_told_apart_and_keep_no_private_text():
 def test_held_out_runs_and_protected_examples_are_refused():
     case = [{"id": "a", "input": "x", "expected": "y"}]
     never = lambda value: pytest.fail("a refused run must not call the model")  # noqa: E731
-    with pytest.raises(harness.Refused, match="authorised"):
+    with pytest.raises(harness.Refused, match="closed"):
         run("matching-ann", case, never, evidence="PROTECTED_HELD_OUT", study="matching")
     with pytest.raises(harness.Refused, match="closed"):
         run("image-classification", case, never, evidence="PROTECTED_HELD_OUT", study="image")

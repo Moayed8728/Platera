@@ -60,10 +60,12 @@
   },
   "signatures": {
     "matching": {
-      "evaluationOwner": {"name": "Omar Elnamla", "acceptedOn": "", "acceptedSha256": "", "record": ""},
-      "projectLead": {"name": "Moayed Mohamed", "acceptedOn": "", "acceptedSha256": "", "record": ""},
-      "runAuthorizedOn": "",
-      "runAuthorizationRecord": ""
+      "evaluationOwner": {"name": "Omar Elnamla", "acceptedOn": "2026-12-28", "acceptedSha256": "20911054317797490073d047d1a60c829dbab2f35ec675d68f25cb0876f5c093",
+        "record": "Omar Elnamla was shown this matching checksum and its rules in the Claude Code session on 2026-12-28 and told it to run the test, before the run. Recorded there on their instruction. No separate comment on #42 accepts this checksum in detail."},
+      "projectLead": {"name": "Moayed Mohamed", "acceptedOn": "2026-12-28", "acceptedSha256": "20911054317797490073d047d1a60c829dbab2f35ec675d68f25cb0876f5c093",
+        "record": "https://github.com/Moayed8728/Platera/issues/42#issuecomment-8129733168"},
+      "runAuthorizedOn": "2026-12-28",
+      "runAuthorizationRecord": "https://github.com/Moayed8728/Platera/issues/42#issuecomment-8129733168 authorises one run after the label declarations are reconciled. That was not done: no written statement from the two annotators was received. Omar Elnamla reports that Moayed Mohamed approved running without them on 2026-12-28; no written record of that approval was seen."
     },
     "image": {
       "evaluationOwner": {"name": "Omar Elnamla", "acceptedOn": "2026-12-28", "acceptedSha256": "2be93d3c8a7ec074db26bca177f2d90fe5ae7753ccf65bf6fdd369c5528b0fba",

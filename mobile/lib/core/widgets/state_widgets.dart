@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../theme/app_theme.dart';
 
@@ -15,6 +16,50 @@ class LoadingState extends StatelessWidget {
       child: LinearProgressIndicator(semanticsLabel: label),
     );
   }
+}
+
+/// Keeps the last results on screen, dimmed and untouchable, while the next
+/// page or search loads, so the page doesn't jump.
+class RefreshingResults<T> extends StatefulWidget {
+  const RefreshingResults({
+    required this.value,
+    required this.builder,
+    required this.error,
+    super.key,
+  });
+
+  final AsyncValue<T> value;
+  final Widget Function(T data) builder;
+  final Widget Function() error;
+
+  @override
+  State<RefreshingResults<T>> createState() => _RefreshingResultsState<T>();
+}
+
+class _RefreshingResultsState<T> extends State<RefreshingResults<T>> {
+  T? _last;
+
+  @override
+  Widget build(BuildContext context) => widget.value.when(
+    data: (data) => widget.builder(_last = data),
+    error: (_, _) {
+      _last = null;
+      return widget.error();
+    },
+    loading: () => switch (_last) {
+      final last? => Stack(
+        children: [
+          ExcludeSemantics(
+            child: IgnorePointer(
+              child: Opacity(opacity: .45, child: widget.builder(last)),
+            ),
+          ),
+          const Positioned(top: 0, left: 0, right: 0, child: LoadingState()),
+        ],
+      ),
+      null => const Center(child: LoadingState()),
+    },
+  );
 }
 
 class EmptyState extends StatelessWidget {

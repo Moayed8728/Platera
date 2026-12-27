@@ -183,10 +183,13 @@ class StoreCard extends StatelessWidget {
               if (image != null) ...[
                 SizedBox.square(
                   dimension: 54,
-                  child: AppImage(
-                    image: image,
-                    semanticLabel: imageSemanticLabel ?? '$name image',
-                    aspectRatio: 1,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(AppRadius.small),
+                    child: AppImage(
+                      image: image,
+                      semanticLabel: imageSemanticLabel ?? '$name image',
+                      aspectRatio: 1,
+                    ),
                   ),
                 ),
                 const SizedBox(width: AppSpacing.medium),
@@ -214,6 +217,22 @@ class StoreCard extends StatelessWidget {
     );
   }
 }
+
+/// Room for an [OfferCard]'s photo and text at the reader's text size. The
+/// name may take two lines.
+double offerCardExtent(
+  BuildContext context,
+  double width, {
+  required bool showsPackage,
+}) {
+  final scale = MediaQuery.textScalerOf(context).scale;
+  final price = scale(40) > 48 ? scale(40) : 48.0;
+  return width / 1.85 + 44 + price + scale(showsPackage ? 76 : 56);
+}
+
+/// False when the name already ends with the package size.
+bool packageAddsToName(String name, String packageLabel) =>
+    !name.toLowerCase().endsWith(' · ${packageLabel.toLowerCase()}');
 
 class OfferCard extends StatelessWidget {
   const OfferCard({
@@ -277,10 +296,7 @@ class OfferCard extends StatelessWidget {
                     style: Theme.of(context).textTheme.titleSmall,
                   ),
                   const SizedBox(height: AppSpacing.extraSmall),
-                  if (!name.toLowerCase().endsWith(
-                    ' · ${packageLabel.toLowerCase()}',
-                  ))
-                    Text(packageLabel),
+                  if (packageAddsToName(name, packageLabel)) Text(packageLabel),
                   const SizedBox(height: AppSpacing.small),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.center,

@@ -36,6 +36,9 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
   PlanResult? _proposal;
   bool _isRepair = false;
 
+  /// The day a what-if was meant for, to point out changes to other days.
+  int? _askedDay;
+
   /// A retry after a lost answer confirms the same draft only once.
   final _keys = <String, String>{};
   final _scroll = ScrollController();
@@ -94,6 +97,7 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
   void _repair(PlanResult result) {
     _proposal = result;
     _isRepair = true;
+    _askedDay = null;
   }
 
   /// Java prices a plan for the cart only when the customer confirms it, so
@@ -137,6 +141,7 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
       setState(() {
         _proposal = result;
         _isRepair = false;
+        _askedDay = change.day;
       });
     });
   }
@@ -414,6 +419,11 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
       ];
     }
     final changes = PlanChanges(before, after);
+    final otherDays = [
+      if (_askedDay case final asked?)
+        for (final (day, _, _) in changes.meals)
+          if (day != asked) 'day $day',
+    ];
     String recipes(List<String> ids) => ids.isEmpty
         ? 'No meal'
         : ids
@@ -428,6 +438,13 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
             ? 'Compare it with your saved plan below.'
             : reasons,
       ),
+      if (otherDays.isNotEmpty)
+        NoticeCard(
+          title: 'Other days change too',
+          message:
+              'You asked about day $_askedDay, but this also changes '
+              '${otherDays.join(' and ')}.',
+        ),
       const SizedBox(height: AppSpacing.small),
       Row(
         children: [
@@ -518,6 +535,12 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
           ),
         ),
       ),
+      if (_isRepair)
+        const Text(
+          'This keeps as much of your plan as it can. It may not be the '
+          'cheapest option.',
+          textAlign: TextAlign.center,
+        ),
       const Text(
         'Your cart and orders stay as they are whichever you choose.',
         textAlign: TextAlign.center,

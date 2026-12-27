@@ -218,7 +218,7 @@ void main() {
     expect(tokens.token, isNull);
   });
 
-  testWidgets('an offline restore keeps the token but shows sign-in', (
+  testWidgets('an offline restore keeps the token and offers a retry', (
     tester,
   ) async {
     final tokens = MemoryTokenStore('kept-token');
@@ -229,7 +229,7 @@ void main() {
           throw DioException(requestOptions: RequestOptions()),
     );
 
-    expect(find.text('Welcome back'), findsOneWidget);
+    expect(find.text('Can\'t reach PLATERA'), findsOneWidget);
     expect(tokens.token, 'kept-token');
   });
 

@@ -203,8 +203,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
             ),
             child: Text(
               '${line.item.packages} × '
-              '${line.listing?.name ?? 'Unavailable item'}'
-              '${line.listing == null ? '' : ' (${line.listing!.packageLabel})'}',
+              '${line.listing?.nameWithPackage ?? 'Unavailable item'}',
             ),
           ),
         const SizedBox(height: AppSpacing.small),

@@ -80,7 +80,19 @@ class MarketplaceListing {
   final String? category;
   final String? description;
 
-  String get packageLabel => '$packageQuantity $packageUnit';
+  /// The name with its package size, unless the name already ends with it.
+  String get nameWithPackage =>
+      name.toLowerCase().endsWith(' · ${packageLabel.toLowerCase()}')
+      ? name
+      : '$name ($packageLabel)';
+
+  /// The unit in the way people write it: `500 g`, `250 ml`, `6 pcs`.
+  String get packageLabel => switch (packageUnit) {
+    'G' => '$packageQuantity g',
+    'ML' => '$packageQuantity ml',
+    'EACH' => '$packageQuantity pcs',
+    _ => '$packageQuantity $packageUnit',
+  };
   String get availabilityLabel => availablePackages == 1
       ? '1 package available'
       : '$availablePackages packages available';

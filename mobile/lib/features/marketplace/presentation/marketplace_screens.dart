@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -37,6 +39,7 @@ class MarketplaceListingsScreen extends ConsumerStatefulWidget {
 class _MarketplaceListingsScreenState
     extends ConsumerState<MarketplaceListingsScreen> {
   final _searchController = TextEditingController();
+  Timer? _debounce;
   String _query = '';
   String _maxPrice = '';
   ListingSort? _sort;
@@ -44,8 +47,18 @@ class _MarketplaceListingsScreenState
 
   @override
   void dispose() {
+    _debounce?.cancel();
     _searchController.dispose();
     super.dispose();
+  }
+
+  void _search(String value) {
+    _debounce?.cancel();
+    if (!mounted || value.trim() == _query) return;
+    setState(() {
+      _query = value.trim();
+      _page = 0;
+    });
   }
 
   int get _activeFilters =>
@@ -131,14 +144,14 @@ class _MarketplaceListingsScreenState
               hintText: 'Search this store',
               filterCount: _activeFilters,
               onFilterPressed: _showFilters,
-              onChanged: (value) => setState(() {
-                _query = value.trim();
-                _page = 0;
-              }),
-              onSubmitted: (value) => setState(() {
-                _query = value.trim();
-                _page = 0;
-              }),
+              onChanged: (value) {
+                _debounce?.cancel();
+                _debounce = Timer(
+                  const Duration(milliseconds: 250),
+                  () => _search(value),
+                );
+              },
+              onSubmitted: _search,
             ),
           ),
           if (_activeFilters > 0)
@@ -179,13 +192,13 @@ class _MarketplaceListingsScreenState
               ),
             ),
           Expanded(
-            child: listings.when(
-              loading: () => const Center(child: LoadingState()),
-              error: (_, _) => ErrorState(
+            child: RefreshingResults(
+              value: listings,
+              error: () => ErrorState(
                 message: 'Products could not be loaded.',
                 retry: () => ref.invalidate(listingsProvider(query)),
               ),
-              data: (page) => page.items.isEmpty
+              builder: (page) => page.items.isEmpty
                   ? const EmptyState(
                       message: 'No matching products are available.',
                     )
@@ -236,18 +249,25 @@ class _MarketplaceListingsScreenState
                                       crossAxisCount: columns,
                                       crossAxisSpacing: AppSpacing.medium,
                                       mainAxisSpacing: AppSpacing.medium,
-                                      mainAxisExtent: _offerCardHeight(
+                                      mainAxisExtent: offerCardExtent(
                                         context,
-                                        constraints.maxWidth,
-                                        columns,
+                                        (constraints.maxWidth -
+                                                AppSpacing.medium *
+                                                    (columns + 1)) /
+                                            columns,
+                                        showsPackage: page.items.any(
+                                          (item) => packageAddsToName(
+                                            item.name,
+                                            item.packageLabel,
+                                          ),
+                                        ),
                                       ),
                                     ),
                                 itemBuilder: (context, index) {
                                   final item = page.items[index];
                                   return OfferCard(
                                     name: item.name,
-                                    packageLabel:
-                                        'Package · ${item.packageLabel}',
+                                    packageLabel: item.packageLabel,
                                     currentPrice: item.discountedPrice,
                                     originalPrice: item.originalPrice,
                                     availabilityLabel: item.availabilityLabel,
@@ -263,23 +283,25 @@ class _MarketplaceListingsScreenState
                             },
                           ),
                         ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: AppSpacing.medium,
-                            vertical: AppSpacing.small,
+                        if (page.page > 0 || page.total > page.size)
+                          Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: AppSpacing.medium,
+                              vertical: AppSpacing.small,
+                            ),
+                            child: PageControls(
+                              label:
+                                  'Page ${page.page + 1} of '
+                                  '${(page.total + page.size - 1) ~/ page.size}',
+                              canGoBack: page.page > 0,
+                              canGoForward:
+                                  (page.page + 1) * page.size < page.total,
+                              onBack: () =>
+                                  setState(() => _page = page.page - 1),
+                              onForward: () =>
+                                  setState(() => _page = page.page + 1),
+                            ),
                           ),
-                          child: PageControls(
-                            label:
-                                'Page ${page.page + 1} of '
-                                '${(page.total + page.size - 1) ~/ page.size}',
-                            canGoBack: page.page > 0,
-                            canGoForward:
-                                (page.page + 1) * page.size < page.total,
-                            onBack: () => setState(() => _page = page.page - 1),
-                            onForward: () =>
-                                setState(() => _page = page.page + 1),
-                          ),
-                        ),
                       ],
                     ),
             ),
@@ -288,12 +310,6 @@ class _MarketplaceListingsScreenState
       ),
     );
   }
-}
-
-/// 4:3 image plus the card's text, which grows with the reader's text size.
-double _offerCardHeight(BuildContext context, double width, int columns) {
-  final cell = (width - AppSpacing.medium * (columns + 1)) / columns;
-  return cell / 1.85 + 75 + MediaQuery.textScalerOf(context).scale(125);
 }
 
 class _OfferListTile extends StatelessWidget {
@@ -317,10 +333,13 @@ class _OfferListTile extends StatelessWidget {
           children: [
             SizedBox.square(
               dimension: 88,
-              child: AppImage(
-                image: marketplacePhoto(item.category),
-                semanticLabel: 'Category illustration',
-                aspectRatio: 1,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(AppRadius.small),
+                child: AppImage(
+                  image: marketplacePhoto(item.category),
+                  semanticLabel: 'Category illustration',
+                  aspectRatio: 1,
+                ),
               ),
             ),
             const SizedBox(width: AppSpacing.medium),
@@ -333,7 +352,8 @@ class _OfferListTile extends StatelessWidget {
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                   const SizedBox(height: AppSpacing.extraSmall),
-                  Text('Package · ${item.packageLabel}'),
+                  if (packageAddsToName(item.name, item.packageLabel))
+                    Text('Package · ${item.packageLabel}'),
                   const SizedBox(height: AppSpacing.small),
                   Wrap(
                     spacing: AppSpacing.small,

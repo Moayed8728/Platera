@@ -108,7 +108,7 @@ void main() {
       find.textContaining('Tue 1 Jan 2030, 17:00 – 18:00'),
       findsOneWidget,
     );
-    expect(find.text('2 × Chicken breast (500 G)'), findsOneWidget);
+    expect(find.text('2 × Chicken breast (500 g)'), findsOneWidget);
     expect(server.placed.single.total, '24.00');
 
     await tapOn(tester, find.text('Cancel order'));

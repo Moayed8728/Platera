@@ -390,7 +390,12 @@ String clarificationMessage(String code) => switch (code) {
   'CONFIRM_PANTRY_QUANTITIES' =>
     'Set a budget and people, then turn on "Use my pantry" under "Budget and '
         'needs". Only items with a date and storage you confirmed count.',
-  'PANTRY_SAFETY_EVIDENCE_REQUIRED' || 'AUTHORITATIVE_EVIDENCE_REQUIRED' =>
+  // About the stores' records, not about how the request was worded.
+  'AUTHORITATIVE_EVIDENCE_REQUIRED' =>
+    'Today\'s food doesn\'t have enough checked information, such as '
+        'allergens, so PLATERA can\'t recommend a meal safely. You can still '
+        'browse the offers.',
+  'PANTRY_SAFETY_EVIDENCE_REQUIRED' =>
     'There isn\'t enough checked allergy or diet information to recommend '
         'something safely.',
   'COMPUTATION_LIMIT' || 'OBSERVATION_LIMIT' =>

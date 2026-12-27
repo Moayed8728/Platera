@@ -1,5 +1,15 @@
 import 'package:flutter/foundation.dart';
 
+/// Whether this build was given a usable server address.
+bool get apiConfigured {
+  try {
+    apiBaseUrl();
+    return true;
+  } on StateError {
+    return false;
+  }
+}
+
 Uri apiBaseUrl() {
   const configured = String.fromEnvironment('PLATERA_API_BASE_URL');
   final fallback = !kIsWeb && defaultTargetPlatform == TargetPlatform.android

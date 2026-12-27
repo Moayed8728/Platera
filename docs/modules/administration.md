@@ -62,7 +62,7 @@ Screens live in `mobile/lib/features/administration/`: **Sign in** (first screen
 
 Shared session changes in `mobile/lib/core/`:
 
-- `session.dart`: `SessionState` is `restoring`, `signedOut` or `signedIn(profile)`. On start the app reads the stored token and asks `GET /users/me`; a `401`/`403` deletes the token, a network failure keeps it. A timer signs the user out when the token's `exp` passes. Only the token is stored, in `flutter_secure_storage`.
+- `session.dart`: `SessionState` is `restoring`, `signedOut` or `signedIn(profile)`. On start the app reads the stored token and asks `GET /users/me`; a `401`/`403` deletes the token, a network failure keeps it. Since Phase 6, a network failure or server error is `unreachable`: the app offers "Try again" and "Use another account" instead of the sign-in form, and unreadable secure storage opens sign-in. A timer signs the user out when the token's `exp` passes. Only the token is stored, in `flutter_secure_storage`.
 - `api_client.dart`: an interceptor attaches `Authorization: Bearer` to every request except those marked `skipAuthExtra`, and signs the user out when Java answers `401`.
 - `app_router.dart`: signed-out users can open only `/sign-in`, `/create-account` and `/connection`; signed-in users are kept inside their role's home. Role homes show the account and a Sign out button.
 

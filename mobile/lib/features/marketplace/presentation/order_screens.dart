@@ -69,7 +69,7 @@ class _OrdersScreenState extends ConsumerState<OrdersScreen> {
                     subtitle: Text(
                       '${stores[order.storeId] ?? 'Store'} · '
                       '${_reference(order)}\n'
-                      '${klDateTime(order.createdAt)}',
+                      '${klDayTime(order.createdAt)}',
                     ),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () => context.push('/customer/orders/${order.id}'),
@@ -210,7 +210,7 @@ class _OrderDetailScreenState extends ConsumerState<OrderDetailScreen> {
                 ),
                 const SizedBox(height: AppSpacing.small),
                 Text(_reference(order)),
-                Text('Placed ${klDateTime(order.createdAt)}'),
+                Text('Placed ${klDayTime(order.createdAt)}'),
               ],
             ),
           ),
@@ -255,7 +255,7 @@ class _OrderItemRow extends ConsumerWidget {
     final listing = ref.watch(orderedListingProvider(item.listingId)).value;
     final name = listing == null
         ? 'Item ${item.listingId.substring(0, 8)} (no longer listed)'
-        : '${listing.name} (${listing.packageLabel})';
+        : listing.nameWithPackage;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.extraSmall),
       child: Text('${item.packages} × $name'),

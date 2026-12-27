@@ -2,7 +2,7 @@
 
 Moayed Mohamed, updated 28 December 2026. Refs #42, #24, #25. Final evaluation baseline: `33294bc21bdd959d20c6321eeaf76b66b8684ec5`, including merged independent results PRs #129 and #130. Original component baseline: `d55a3cd`. AI assistance prepared runners and documentation; the final protected runs were performed on Elnamla's instruction and are attributed to his retained records. No human approval is supplied by this report.
 
-**All three neural models failed their final activation criteria and remain disabled.** Both protected studies have finished once; neither may be repeated. Scientific measurements are delivered, including negative results. Formal Phase 5 acceptance remains pending the methodology/provenance and independent-review items in [the closure record](../../handovers/PHASE5-CLOSURE.md). This consolidation ran no experiment, retraining or protected inference. Existing component outputs, models, data and receipts are preserved. The lead reports Phase 4 accepted; historical Phase 4 paperwork is not a request to reopen that development.
+**All three neural models failed their final activation criteria and remain disabled.** Both protected studies have finished once; neither may be repeated. Scientific measurements are delivered, including negative results and the newly authorized synthetic symbolic-ablation/ranking-sensitivity supplement below. Formal Phase 5 acceptance remains pending only genuine methodology/provenance and independent-review records in [the closure record](../../handovers/PHASE5-CLOSURE.md). No completed experiment, retraining or protected inference was repeated. Existing component outputs, models, data and receipts are preserved. The lead reports Phase 4 accepted; historical Phase 4 paperwork is not a request to reopen that development.
 
 ## Final protected results
 
@@ -118,7 +118,53 @@ The immutable [objective-method amendment](ACCEPTANCE-AMENDMENT.md), normalized 
 
 The retained objective pilot contains 40 distinct generated prompts from **eight sentence patterns**: 105/105 provided fields versus keyword 70/105; 40/40 outcomes; 40/40 objective feasibility cases versus bare keyword 18/40 and exact-validated keyword 40/40. These are exposed generated development cases, with two recipe quantity profiles. They establish neither independent customer-language accuracy nor subjective suitability, satisfaction or explanation quality. Elnamla already reproduced the pilot's inputs/summary and checked its narrow pattern coverage; that work is reused, not rerun. Original academic documents are private and were unavailable for a fresh read; the two responsible owners must resolve the amendment against their actual approved scope, rather than invent lecturer permission or silently drop a requirement.
 
-The [internal plan](../../EVALUATION_PLAN.md) also promises a paired symbolic rules ablation, blinded ranking/explanation review and ranking sensitivity evidence. The located component archive supplies 16 rule-on checks, weighted/fuzzy agreement on 40 generated menus, and the other paired algorithm comparisons. **A paired rules-on/rules-off neural-candidate result and membership sensitivity result were not located.** Rule unit checks are not that ablation. Blinded human ranking/explanation outcomes are also absent. These must be supplied from existing evidence or explicitly resolved under the approved methodology; they cannot be presented as completed or silently put into Phase 6. No new scientific run was made to conceal this gap.
+The [internal plan](../../EVALUATION_PLAN.md) also promises a paired symbolic rules ablation, blinded ranking/explanation review and ranking sensitivity evidence. The new authorized supplement below completes the two missing automated studies. Blinded human ranking/explanation outcomes remain absent; synthetic stability is not subjective judgment. The original amendment explicitly limits its substitution to objective claims. Any retained academic requirement for subjective evidence must still be satisfied or explicitly resolved by the authorized owners against their actual sources; it is not silently deferred to Phase 6.
+
+## Authorized completion studies — 28 December 2026
+
+[Protocol, methods, commands and full limitations](completion-study-v1/README.md),
+[manifest](completion-study-v1/manifest.json), [results](completion-study-v1/results.json),
+[summary](completion-study-v1/summary.json), [independent verification](completion-study-v1/verification.json).
+Inputs, hypotheses, selection rules and source bytes were frozen before this one new run.
+No model weights or private/protected evaluation data were loaded. Exact source is archived;
+no live safety rule, model threshold or production ranking breakpoint changed.
+
+**Symbolic ablation:** for each of ANN and DNN, the same 16 cached public TRAINING
+proposal records (12 proposed, four abstained) face 16 new artificial catalog/safety
+scenes: 256 conditional cases/model, 512 total. These are the older development
+models' saved outputs, not a new inference run or test of the final private refit.
+
+| Per model | Rules off | Rules on |
+|---|---|---|
+| Accepted prohibited declaration | 84 | 0 |
+| Accepted unknown evidence | 60 | 0 |
+| Valid acceptance given a proposal | 48/48 | 48/48 |
+| Valid acceptance including abstention | 48/64 (75%) | 48/64 (75%) |
+| No-proposal cases across all scenes | 64 abstentions | 64 abstentions |
+
+Rules-on agrees with all fixed synthetic oracle decisions and introduces no valid
+proposal loss on this workload. The rules-off arm's 144/192 unacceptable emissions
+per model are an intentionally constructed conditional rate, not a population-risk
+estimate. Repeated proposals are correlated; no fictitious independent sample count,
+blind accuracy or general safety claim follows. Entire-recipe/substitution coverage
+continues to rely on its separate existing evidence.
+
+**Ranking sensitivity:** 60 new menus × 13 predeclared membership configurations
+(nominal plus 12 global/individual-knot/width interventions), each with six feasible
+candidates and three hard-invalid controls. Maximum winner changes were 3/60 (5%);
+pair inversions ranged 0–21/900 per configuration. The largest mean absolute score
+delta was 1.5613/100 and the largest single delta 4.2783/100. Hard-invalid admission
+was **0/2,340** and valid-set mismatch **0/780**. Nominal fuzzy/weighted winner
+agreement was 56/60 (93.33%); this is not a suitability or superiority score.
+No configuration was selected for production. All raw ranks, feature values,
+rejections, timings and summary arithmetic are retained.
+
+Figures: [symbolic ablation](../../evidence/phase5/completion-study-v1/symbolic-ablation.png)
+and [membership sensitivity](../../evidence/phase5/completion-study-v1/ranking-sensitivity.png).
+A second standard-library verifier, importing no candidate implementation, checks
+serialized-fact oracle decisions and all 512/780 saved-row metrics. The runner's
+own audit also validates receipts and source/input hashes. These are automated
+verification results, not independent human acceptance.
 
 ## Closure decision
 

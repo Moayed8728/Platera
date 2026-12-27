@@ -238,9 +238,9 @@
   },
   "humanDeclarationsCreated": false,
   "missingEvidence": [
-    "Explicit disposition of full objective amendment, subjective claims, symbolic paired ablation and membership sensitivity commitments",
-    "Personal matching declaration sources and protocol-deviation disposition",
-    "Independent final review and lead acceptance"
+    "Specific evaluation-owner decision resolving full objective-method amendment and retained subjective academic scope",
+    "Genuine personal matching declaration/adjudication sources and non-retroactive protocol-deviation disposition",
+    "Eligible independent review and lead final acceptance; no automatic approval by this evidence"
   ],
   "closureLocalChecks": [
     {
@@ -276,5 +276,58 @@
       "passed": true,
       "filesInventoried": 52
     }
-  ]
+  ],
+  "completionSupplement": {
+    "baseCommit": "45c6244fb4a0901c0679cf135ba9cf8f26319d88",
+    "authorizedScope": "New symbolic-candidate ablation and membership sensitivity; no completed or protected evaluation repeated",
+    "ablationCases": 512,
+    "rankingMenuConfigurations": 780,
+    "sourceAndOracleDisclosure": "Cached public training proposals; new artificial catalog/safety conditions; not final-model or human generalization",
+    "studySha256": {
+      "docs/evaluation/phase5/completion-study-v1/completion-receipt.json": "14f4de24c3249710078847e8ea6a2bd84ea5a3e28db19e92d8b2665bb89c73d5",
+      "docs/evaluation/phase5/completion-study-v1/environment.json": "8c6cc3e339589e3a13634caf129c7d679045253fa2adee9b3db43fb3ed96482d",
+      "docs/evaluation/phase5/completion-study-v1/frozen-inputs.json": "f6ffe57a132cac8cacd96ab0fd9e292f1b2cd09eb78c31c117b7afe3a52ac884",
+      "docs/evaluation/phase5/completion-study-v1/frozen-source.zip": "f273dc02fca685a4a55f8d5bedf41a08982bf766100d2a949c3cefff843381b1",
+      "docs/evaluation/phase5/completion-study-v1/manifest.json": "49e4a8d5b61d3b0805734492b171c0caa9c856074ace315bc545f481277826a5",
+      "docs/evaluation/phase5/completion-study-v1/protocol.json": "b371eb3c7ad9b61b9cadf0b527cdcc307e04c52a5c9697f5f666781602793bca",
+      "docs/evaluation/phase5/completion-study-v1/README.md": "01271343952e7579cb311328fdc75b57d2fccf7bd21ce2b7a9f4f9a840be238e",
+      "docs/evaluation/phase5/completion-study-v1/results.json": "2045540fda7e899eb72033fdec55dc35f2eeff674efa66993e7fee37db55e5a0",
+      "docs/evaluation/phase5/completion-study-v1/run-receipt.json": "4b4ba0a77695c865607e6844f872281d966381c26a418d1af8beb0626d44c630",
+      "docs/evaluation/phase5/completion-study-v1/sensitivity.csv": "c478e3d45e3af2f4684641a4ccd9fbdb724d2936bb5e8708a49e72d7f2eb435e",
+      "docs/evaluation/phase5/completion-study-v1/summary.json": "759d6e2f7c19393d8bf46e89727b443774bf59bfb975a93666a969ba7203a222",
+      "docs/evaluation/phase5/completion-study-v1/verification.json": "5273cf8cac9615c009bc717e66014ad03d2b942186ea416c9313d698609bd62e"
+    },
+    "figuresSha256": {
+      "docs/evidence/phase5/completion-study-v1/plot-environment.json": "a063e0a8c8bce66e1e0f07ac8dd14a17f5c8772156f54f8411d349016700db7a",
+      "docs/evidence/phase5/completion-study-v1/ranking-sensitivity.png": "0faf2ec63340d4ff89822d9eb15bf50b477d3f2621b9d4e05213177133c4f007",
+      "docs/evidence/phase5/completion-study-v1/symbolic-ablation.png": "3b626dcf6c1284c8249534fa2fe58acb0e86f4591224348c7ed669c7630ff20c"
+    },
+    "newVerifierSha256": "45cda322fb59aa5229d7cde9f3ff89097bee126431be4128423cc893f4b78246",
+    "acceptanceSearch": "docs/evaluation/phase5/acceptance-reconciliation-20261228.json"
+  },
+  "completionLocalChecks": {
+    "scriptsTests": {
+      "passed": 162,
+      "skipped": 11,
+      "subtestsPassed": 9
+    },
+    "aiServiceTests": {
+      "passed": 318
+    },
+    "protectedIntegrity": {
+      "passed": 42,
+      "total": 42
+    },
+    "historicalModelEvidence": {
+      "passed": 24,
+      "total": 24
+    },
+    "newStudyUnitAndSavedFixtureChecks": 29,
+    "independentSavedResultVerification": {
+      "ablationRows": 512,
+      "rankingRows": 780,
+      "passed": true
+    },
+    "frozenStudyGates": "Both CLOSED: already scored once"
+  }
 }

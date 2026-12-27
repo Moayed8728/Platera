@@ -5,8 +5,9 @@ Branch: `docs/phase5-final-closure`. AI assistance: OpenAI Codex inspected recor
 evidence, consolidated the scientific report and drafted this handoff. No human
 signature, declaration or review is supplied by this document.
 
-**Decision: PHASE 5 BLOCKED on the acceptance items below.** Both final model
-studies and the component comparisons are delivered, including negative results.
+**Decision: PHASE 5 BLOCKED only on genuine human acceptance records below.** Both final model
+studies, component comparisons and the new symbolic-ablation/ranking-sensitivity
+supplement are delivered, including negative results.
 A failed activation gate does not require a rerun, retraining or deployment.
 All three neural models remain disabled by their frozen rules and the lead's
 latest instruction. No Phase 6 work or completion tag is authorized here.
@@ -15,7 +16,9 @@ latest instruction. No Phase 6 work or completion tag is authorized here.
 
 Inspected main: `33294bc21bdd959d20c6321eeaf76b66b8684ec5` (merge #130).
 This is the **evaluation baseline**, not a claim of final accepted phase commit.
-The closure branch starts at that main and changes documentation only.
+The branch continues from `45c6244` and adds isolated offline study scripts,
+synthetic tests, frozen evidence, plots and documentation. Runtime applications,
+contracts, original experiments, neural artifacts and protected receipts are unchanged.
 
 | Member | Delivered evidence reused |
 |---|---|
@@ -48,6 +51,30 @@ thresholds, datasets and scorer bytes frozen. Do not rerun, tune on those cases,
 replace results or invent new acceptance thresholds. Runtime deterministic and
 manual-camera behavior remains unchanged.
 
+## Completed automated supplement
+
+The lead explicitly authorized the missing studies after `45c6244`.
+[Frozen procedure, results, charts and commands](../evaluation/phase5/completion-study-v1/README.md)
+record the one new synthetic run. A rule-off/rule-on paired analysis uses identical
+**saved public TRAINING** ANN/DNN proposals, never inference on old or protected
+inputs. Across 256 conditional cases per model (512 total), the rule-off arm
+accepted 84 prohibited and 60 unknown-evidence cases; the rule-on arm accepted
+zero of either. Both retained 48/48 valid proposals and 48/64 valid cases including
+abstention. Each arm abstained on 64 no-proposal scenes per model.
+
+Ranking sensitivity uses 60 new synthetic menus and 13 preregistered global/knot/
+width configurations, giving 780 paired trials. At most 3/60 winners changed,
+with 0–21/900 pair inversions per configuration. All configurations excluded all
+three invalid controls (0/2,340 admitted) and retained the six valid candidates
+(0/780 valid-set mismatches). Nominal fuzzy/weighted winner agreement was 56/60;
+it is not human preference accuracy. No breakpoint was selected or deployed.
+
+The pre-run source/input/protocol hashes and start/completion receipts are
+retained. A second verifier imports no candidate code and verifies all 512/780
+saved-row arithmetic and declared-fact decisions. These are correlated exposed
+synthetic development studies, not independent blind generalization or human
+judgments. They complete the two automated gaps without changing activation gates.
+
 ## Methodology and academic acceptance
 
 | Requirement | Evidence and present disposition |
@@ -56,7 +83,7 @@ manual-camera behavior remains unchanged.
 | At least 80% extraction on 40 labeled prompts (proposal target) | Generated pilot has 40 distinct texts but only eight patterns, 105/105 provided fields; objective-method substitution remains subject to the amendment decision below. No independent real-language success claim |
 | At least 80% ingredient matching (proposal target) | Actual ANN/DNN and baseline values are below target. Publish failure; neither activation nor a changed target follows |
 | Budget/stock compliance and basic keyword recipe comparison | Reused scripted customer/merchant/oracle evidence; objective pilot candidate 40/40 feasible outcomes, bare keyword 18/40, validated keyword 40/40. Limited synthetic recipe diversity disclosed |
-| Nine comparison families and ablations (EVAL-001/internal plan) | Matching, CNN, search, ranking agreement, multi-day, adaptation, repair and what-if results retained. Symbolic rules have 16 rule-on checks, but no located paired neural-candidate rules-on/off result. Membership sensitivity and blinded ranking/explanation results also not located; do not mark completed |
+| Nine comparison families and ablations (EVAL-001/internal plan) | Matching, CNN, search, multi-day, adaptation, repair, what-if and ranking comparisons retained. The new supplement supplies the paired symbolic-candidate ablation and membership sensitivity. Blinded ranking/explanation judgments remain unmeasured and require the methodology disposition below; automated stability does not replace them |
 | Human annotations versus objective ground truth | The course/proposal summaries require labeled evidence, not a verified fixed two-human procedure. The internal plan does require independent human review until explicitly amended. Do not infer a waiver from general AI-use permission |
 | Academic sources, attribution and disclosure | Available summaries checked; original private approved documents not freshly available. Responsible owners must ensure any final amendment matches their retained sources. Assessed AI-use disclosure and individual contributions remain required; final report PDF/demo/release belong to #44, not newly started here |
 
@@ -66,8 +93,11 @@ Moayed's explicit acceptance is in
 [his #42 comment](https://github.com/Moayed8728/Platera/issues/42#issuecomment-8129733168).
 Elnamla's [general approval](https://github.com/Moayed8728/Platera/issues/42#issuecomment-8129803767)
 is retained, but his merged handover still leaves the full amendment and 38 meal
-judgments open. No other explicit resolving record was found in the inspected
-#42 comments or #123/#125/#126/#128/#129/#130 reviews/comments.
+judgments open. A renewed targeted search of the user-specified sources still
+found no explicit resolving personal record; see
+[acceptance reconciliation](../evaluation/phase5/acceptance-reconciliation-20261228.json).
+The lead reports team approval communications, but explicitly directs that general
+approvals and unsigned drafts must not be treated as specific declarations.
 Do not ask Moayed to repeat his accepted amendment. Resolve only the outstanding
 scope conflict; do not silently reclassify preference/explanation as arithmetic.
 
@@ -116,6 +146,15 @@ Qaid's [review preparation](MKT-PHASE5-INDEPENDENT-REVIEW.md) explicitly says it
 AI-assisted findings await his confirmation. Reuse actual human review records
 if supplied; do not invent reviewer acceptance or reopen completed technical work.
 
+The searches include issue #24/#25/#40/#42 comments, relevant Phase 5 PR
+comments/reviews and #126 inline discussions, source handovers, commit `27a7370`,
+the private A/B import/attestation metadata and named adjudication/date fields.
+The private reconciliation remains an unsigned template. An additional Merchant
+review-preparation branch likewise says its personal response is still to be
+completed; it is not a signature. Ready-to-send, member-specific requests for
+**only** the unlocated records are in
+[MISSING-CONFIRMATIONS.md](../evaluation/phase5/MISSING-CONFIRMATIONS.md).
+
 Baseline Foundation:
 [main run 52172369348](https://github.com/Moayed8728/Platera/actions/runs/52172369348)
 completed **SUCCESS, all four jobs**, on the inspected `33294bc` baseline.
@@ -126,12 +165,14 @@ It is not an independent human acceptance.
 
 | Local command/check | Actual result |
 |---|---|
-| `uv run --project ai-service --locked python -m pytest scripts/tests -q` | 133 passed, 11 skipped, 9 subtests passed; optional training/image dependencies account for skips |
+| `uv run --project ai-service --locked python -m pytest scripts/tests -q` | 162 passed, 11 skipped, 9 subtests passed; includes 29 new study/fixture/source-preservation checks. Optional training/image dependencies account for skips |
+| `uv run --project ai-service --locked python -m pytest ai-service/tests -q` | 318 passed |
 | `uv run --project ai-service --locked python scripts/protected_data_check.py` | 42/42 passed; runtime recognition still disabled |
 | `uv run --project ai-service --locked python scripts/verify_model_evidence.py` | 24/24 historical model-evidence checks passed |
 | `uv run --project ai-service --locked python scripts/final_test_gate.py` | Both CLOSED because already scored once |
 | Read-only final-summary consolidation | Exactly equals the committed aggregate; no inference or scientific rerun |
 | Committed-byte inventory, amendment hash and relative links | 52 frozen paths unchanged; exact accepted study digests reproduced; all edited-document links resolve |
+| New study audits and separate standard-library verifier | 512 symbolic rows and 780 ranking rows verified; no inference or original experiment rerun |
 
 Historical model check messages such as "test not scored" refer to old artifact
 records at their creation time; they are not a fresh claim that the separately
@@ -144,7 +185,7 @@ Read-only GitHub status at inspection; no issue was changed by this branch.
 
 | Issue | Actual state | Coverage / correct next disposition |
 |---|---|---|
-| #42 EVAL-001 | OPEN | Partial: consolidated final measurements complete; methodology scope, missing ablation/review evidence, declaration/deviation disposition and final independent acceptance remain. Not ready to close |
+| #42 EVAL-001 | OPEN | Automated measurements, symbolic ablation and sensitivity are complete. Full issue remains partial only on methodology/subjective scope, declaration/deviation records and final independent human acceptance. Do not close before those are resolved |
 | #24 ANN/DNN | OPEN | Final evaluation complete with negative activation decision. Full acceptance remains partial on independent-label provenance and review; not a reason to rerun or enable |
 | #25 CNN | OPEN | Final negative study complete. Full issue still promises verified source/session grouping and bounded upload/inference, while source sessions are unverified and runtime upload remains deliberately unimplemented/disabled. Do not claim the entire issue satisfied or implement an unsafe runtime to close it |
 | #40 EVAL-002 | CLOSED | Historical tracker state retained; source/session and declaration qualifications are carried explicitly into #42. Its closed state does not certify those missing records |
@@ -152,7 +193,7 @@ Read-only GitHub status at inspection; no issue was changed by this branch.
 | #33/#41 | OPEN | Phase 4 integration dependencies remain open in the tracker. Lead reports Phase 4 accepted; reuse its evidence and reconcile tracker state separately, without repeating implementation or unwitnessed acceptance |
 | #43/#44 | OPEN | Future QA/release responsibilities, not started by this assignment |
 
-All final model scoring is completed. No new protected evaluation, training or
+All final model scoring and the two newly authorized automated studies are completed. No new protected evaluation, training or
 gate change is a prerequisite invented by this closure. Genuine outstanding
 actions are exactly the methodology/evidence disposition, personal
 declaration/deviation reconciliation, and independent final review/lead

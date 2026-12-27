@@ -4,6 +4,9 @@
 instructions. Both protected studies ran once and failed their gates. **Do not run
 either again.** All three neural models remain disabled. No labels need collecting
 again: both 212-label matching sheets exist and have reached Elnamla.
+The newly authorized symbolic ablation and ranking-sensitivity studies are now
+[complete](completion-study-v1/README.md); no further automated experiment is
+identified as outstanding. Only the specific human records below remain.
 
 1. **Elnamla and Moayed: resolve the remaining methodology scope in one dated
    decision each, reusing existing personal records.** Moayed's full amendment
@@ -12,9 +15,8 @@ again: both 212-label matching sheets exist and have reached Elnamla.
    amendment/38 meal cases unresolved. Link his explicit decision for amendment
    `55c5df5d740e79191da0607c5d5096efdbb636964949dd0871943250d361bfe8`,
    objective-only NLP/feasibility claims, and any retained blinded
-   ranking/explanation requirements. Locate the missing paired symbolic ablation
-   and membership-sensitivity evidence, or explicitly resolve these internal-plan
-   commitments against the approved academic scope. The generated pilot has eight
+   ranking/explanation requirements. The paired symbolic ablation and membership
+   sensitivity are delivered, with no subjective judgments invented. The generated pilot has eight
    language patterns, not evidence of general customer-language understanding.
    No new blanket lecturer approval or 156-label exercise is assumed necessary.
 
@@ -43,3 +45,7 @@ Do not repeat the completed protocol acceptances, custody/input checks or
 experiments. Do not alter the frozen amendment, review metadata, datasets,
 checkpoints, scorers, thresholds or receipts to make a gate look satisfied.
 Phase 6 work is only [prioritized](PHASE6-PRIORITIES.md), not started.
+The renewed source search and reused approvals are in
+[acceptance reconciliation](acceptance-reconciliation-20261228.json).
+[Ready-to-send messages](MISSING-CONFIRMATIONS.md) request only personal facts
+that could not be located; no message was sent on anyone's behalf.

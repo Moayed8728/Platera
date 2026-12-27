@@ -11,6 +11,11 @@ The [scientific report](evaluation/phase5/REPORT.md) and
 [closure record](handovers/PHASE5-CLOSURE.md) distinguish completed negative
 measurements from unresolved methodology, declaration and human-review evidence.
 Phase 5 is not formally signed off by this entry; Phase 6 has not started.
+The completion supplement now delivers 512 conditional symbolic-ablation cases
+and 780 ranking-sensitivity trials, with frozen inputs/source, real metrics,
+charts and independent automated saved-row verification. No neural/protected
+evaluation was repeated. Only genuine methodology/declaration and final human
+acceptance records remain unresolved; see the closure action card.
 Older status snapshots below retain their historical dates and are superseded here
 for Phase 5 model results.
 

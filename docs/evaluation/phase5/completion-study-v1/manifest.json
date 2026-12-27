@@ -1,0 +1,23 @@
+{
+  "study": "phase5-completion-synthetic-v1",
+  "preparedAtUTC": "2026-12-27T21:41:10.491759+00:00",
+  "sourceCommit": "45c6244fb4a0901c0679cf135ba9cf8f26319d88",
+  "sourceWorkingTreeDirty": true,
+  "sha256": {
+    "frozen-inputs.json": "f6ffe57a132cac8cacd96ab0fd9e292f1b2cd09eb78c31c117b7afe3a52ac884",
+    "protocol.json": "b371eb3c7ad9b61b9cadf0b527cdcc307e04c52a5c9697f5f666781602793bca",
+    "frozen-source.zip": "f273dc02fca685a4a55f8d5bedf41a08982bf766100d2a949c3cefff843381b1"
+  },
+  "sourceSha256": {
+    "scripts/phase5_completion_studies.py": "3bcc0dd05c4cbca7d8f190bb35d21f9fafb2e68dbb5c1b306d35f90926225777",
+    "ai-service/app/knowledge.py": "281ad06ebeb88571b6fd8f1fee42139a3ace1c575b030f7fff23b5172e8313df",
+    "ai-service/app/ranking.py": "54f4ac3bd5ea68d14ef0a0ce946045ade7f993d27a5d56e7dc95028c192a221d",
+    "ai-service/app/search.py": "74298f9b620e3f6d0b3a07e60d791dda2e71da05f0b76ec74c5ccec154c6a3fa",
+    "ai-service/app/snapshot.py": "65173b2819e2ff780c72c05adc4f95c313495383de21b08d0b81ec6c89eea7f4",
+    "ai-service/app/adaptation.py": "20dee1c816160f7c34d95a5d36acfb9793564157025ce45c4a60a6ba6c44fda8",
+    "ai-service/uv.lock": "53f2b82e9fa0459413bb48af6d5fc4557d6207216f02c0a2d7898af10aedf244",
+    "docs/evaluation/phase5/components-v7/runs.json": "04f1dffea17de3b286fb5a19abf9e855bb815412fd8ea446630c1c010d9731f1"
+  },
+  "protectedDataOrWeightsAccessed": false,
+  "completedExperimentsRepeated": false
+}

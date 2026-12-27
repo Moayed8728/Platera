@@ -2,3 +2,6 @@
 *.cmd text eol=crlf
 *.bat text eol=crlf
 *.docx binary
+# Preserve the original Windows receipt/CSV bytes bound by the new study hashes.
+docs/evaluation/phase5/completion-study-v1/run-receipt.json -text whitespace=cr-at-eol
+docs/evaluation/phase5/completion-study-v1/sensitivity.csv -text whitespace=cr-at-eol

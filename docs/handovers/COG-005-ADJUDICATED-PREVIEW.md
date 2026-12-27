@@ -31,3 +31,7 @@ On main `de24d7a`, the runtime and scripts suites passed 310 tests with seven op
 The team completed the personal declarations. Qaid's role acceptance date was transcribed as 25 December 2026 from the existing [review record](../evaluation/matching/HUMAN_REVIEW.md). The submitted attestation and annotations were preserved.
 
 The standard release command froze v0.3.0 privately with 126 train, 43 validation and 43 held-out items. Manifest SHA-256 is `7c4349e5cd09cb3fa6b6b74f43fd460c7a96c8d1a3623c8ced5e930016879939`. The audit passed with the expected shared lexical tokens warning. Train and validation pair files and split hashes matched the saved ANN/DNN run, so no additional refit was needed. The authoritative dataset, review, datasheet and splits remain in private custody. No held-out scorer ran and the final protocol still requires authorization.
+
+## Metadata reconciliation — 28 December 2026
+
+The freeze paragraph above reports completed personal declarations. A focused inspection found complete machine fields but retained pending comments, owner-verification requirements in the imported sheets, and personalAttestationPending=true in the A-attribution provenance. This handover alone does not resolve those conflicting records. See [the evidence and append-only reconciliation procedure](../evaluation/phase5/REVIEW-METADATA-RECONCILIATION.md). Preserve the frozen release unchanged; link existing personal confirmations first and obtain only genuinely missing ones. No experiment or annotation was repeated.

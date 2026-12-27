@@ -1,0 +1,35 @@
+{
+  "flyway": {
+    "query": "SELECT version,description,success FROM flyway_schema_history WHERE version IS NOT NULL ORDER BY installed_rank;",
+    "actual": "1|identity catalog and recipe knowledge|t\n2|merchant catalog and pickup foundation|t\n3|curated ingredient knowledge|t\n4|administration credentials|t\n5|merchant approval|t\n6|administration moderation and audit|t\n7|administration account controls and token version|t\n8|administration profile display name|t\n9|merchant owned products|t\n10|marketplace cart checkout and orders|t\n11|merchant order reservations and pickup bookings|t\n12|cognitive pantry|t\n13|cognitive meal plans|t\n14|cognitive preferences|t\n15|cognitive substitution consent|t"
+  },
+  "persistentSubstitution": {
+    "query": "SELECT m.id,m.version,c.recipe_id,c.ingredient_id,c.replacement_id,c.unit,c.ratio,c.condition FROM meal_plan m JOIN meal_plan_draft d ON d.id=m.selected_draft_id JOIN meal_plan_substitution_consent c ON c.draft_id=d.id WHERE m.id='b9eae43b-23b6-4457-b2c3-44a9b09775ed';",
+    "actual": "b9eae43b-23b6-4457-b2c3-44a9b09775ed|2|60000000-0000-4000-8000-000000000001|30000000-0000-4000-8000-000000000002|30000000-0000-4000-8000-000000000003|G|1.0000|Use only for the synthetic chicken and broccoli skillet with user approval."
+  },
+  "legacySavedPlanSurvived": {
+    "query": "SELECT id,version FROM meal_plan WHERE id='7b1be5e4-f9b0-4865-91a6-ca33368b4c54';",
+    "actual": "7b1be5e4-f9b0-4865-91a6-ca33368b4c54|1"
+  },
+  "withdrawal": {
+    "query": "SELECT c.enabled,c.version,(SELECT count(*) FROM adaptive_preference_state s WHERE s.owner_id=c.owner_id),(SELECT count(*) FROM feedback_event f WHERE f.owner_id=c.owner_id) FROM adaptation_consent c JOIN app_user u ON u.id=c.owner_id WHERE u.email='phase4-android-20261227@example.invalid';",
+    "actual": "f|3|0|0"
+  },
+  "listingStorageEvidence": {
+    "query": "SELECT listing_id,source,valid_until FROM cognitive_listing_storage_evidence WHERE listing_id='50000000-0000-4000-8000-000000000002';",
+    "actual": "50000000-0000-4000-8000-000000000002|MERCHANT_LABEL_CHECK:10000000-0000-4000-8000-000000000001|2027-01-01 12:20:00+00"
+  },
+  "environment": {
+    "main": "8541e4969910aa7ac3569a267802e9cd20f157b6",
+    "date": "2026-12-27",
+    "composeProject": "platera-phase4-closure",
+    "api": "http://127.0.0.1:18483",
+    "androidApi": "http://10.0.2.2:18483",
+    "device": "PLATERA_Pixel_7 / emulator-5554 / Android 17",
+    "apkSha256": "56abb42282e5e02f5685c2b4c029e2619c16ad09a350fe6a4ca12b6920643484",
+    "demoSeedPasses": 2,
+    "identicalDemoSummary": "40|40|280|560|8|3",
+    "galleryDiscardCacheOutput": "cache:\n",
+    "jointHumanAttendance": "not witnessed by agent; lead reports team acceptance; personal records absent"
+  }
+}

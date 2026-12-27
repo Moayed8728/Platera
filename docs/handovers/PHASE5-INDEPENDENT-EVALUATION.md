@@ -2,7 +2,7 @@
 
 For Moayed Mohamed (lead), for the consolidated Phase 5 report. Updated 28 December 2026 on `main` `b7dccee`, which contains your experiments (`ec8ee6b`), Qaid's and Garrah's results, and your acceptance preparation (PR #125). Refs #24, #25, #40, #42.
 
-**Result: the CNN failed its one protected test on 28 December and stays off.** It accepted 19 of 200 unknown scenes; the limit is 10 ([result](#cnn-final-test)). The ANN and DNN are not tested yet, because the label declarations are missing ([problem 4](#problems-found)). All three models stay switched off.
+**Result: all three neural models failed their protected tests on 28 December and stay off.** The ANN named 26 of 43 correctly and the DNN 25 of 43, against a minimum of 80% ([result](#ann-and-dnn-final-test)). The CNN accepted 19 of 200 unknown scenes against a limit of 10 ([result](#cnn-final-test)). **The matching result rests on labels whose authors have not confirmed in writing how they were made.**
 
 Prepared for Omar Elnamla with AI assistance (Claude Code). **This is not a human approval of the results.** The approvals of the image test are in the [protocol file](../evaluation/final-test-protocol.json), with where each was given.
 
@@ -16,14 +16,14 @@ Prepared for Omar Elnamla with AI assistance (Claude Code). **This is not a huma
 | Moayed | 4. **Done in PR #125:** all three split hashes match the refit's report and are in the protocol ([record](../evaluation/phase5/acceptance-preflight/matching-metadata.json)) | Matching test |
 | Omar Elnamla | 5. **Done:** the release hash `7c4349e5…`, the models hash `16032c0a…` and the three split hashes, recalculated from the data, all match | Matching test |
 | Omar Elnamla | 6. **Done** on 28 December: confirm in person the six-class split and the onion and chilli pool | Image test |
-| Both | 7. **Image: done by both. Matching: done by Moayed, still open for Omar Elnamla.** Read the [protocol](../evaluation/FINAL_TEST_PROTOCOL.md), then accept each checksum with a date and a link | Both tests |
-| Moayed | 8. **Image: authorised and run once. Matching: authorised on condition that the declarations are settled.** Authorise each run. Omar Elnamla then runs it once | Both tests |
+| Both | 7. **Done; the [protocol file](../evaluation/final-test-protocol.json) says how each was given.** Read the [protocol](../evaluation/FINAL_TEST_PROTOCOL.md), then accept each checksum with a date and a link | Both tests |
+| Moayed | 8. **Both run once. Matching ran without the declarations your comment asked for; Omar Elnamla reports that you approved this. Please confirm it on #42.** Authorise each run. Omar Elnamla then runs it once | Both tests |
 | Moayed | 9. Answer the three questions in [HUMAN_JUDGMENTS.md](../evaluation/HUMAN_JUDGMENTS.md) | Language and suitability scores |
 | Omar Elnamla | 10. **Skipped, agreed with you on 28 December:** the 40 new requests | Language and suitability scores |
 | Qaid, Garrah | 11. Judge the 38 cases alone, unless these are skipped too. The 40 requests are skipped. A third person, not you, then decides the differences | Language and suitability scores |
 | A person other than Omar Elnamla | 12. Review this branch | Acceptance |
 
-**The image test is finished and must not be repeated.** The matching test needs Omar Elnamla's acceptance in step 7 and the label declarations ([problem 4](#problems-found)).
+**Both tests are finished and must not be repeated.** The label declarations are still needed as evidence ([problem 4](#problems-found)).
 
 | Checksum to accept today | Value |
 |---|---|
@@ -74,7 +74,7 @@ The figures are correctly labelled as development evidence. They do not change a
 1. **The matching test is not blind for the ANN and DNN.** You train these models and also decided the 40 disputed labels, and three test labels changed. The v0.2 test labels are public in Git too. No sign of tuning on them was found: the refit used the existing fixed settings. The protocol now discloses this. A fully independent result would need new names, written and labelled by people who do not work on the models.
 2. **Each name is compared with only a few ingredients, not all 48.** The set contains the right answer or its look-alikes, plus two or three others. Accuracy in the app would probably be lower. Every method sees the same pairs, so the comparison is fair.
 3. **The committed ANN and DNN are the older v0.2 versions.** The reviewed refit (manifest `16032c0a…`) was checked from your private copy. Its validation F1 is as you reported: ANN 0.537, DNN 0.566. **Each answers 24 of 43 validation names correctly (56%), well below the 80% minimum**, so a pass on the protected test would be a surprise.
-4. **The label declarations are not confirmed yet, so the matching test must wait.** The private `review.json` still says "declarations pending confirmation" and "final approval pending". An earlier version of this page called those comments out of date. That was an assumption, and your check in PR #126 found that the retained records still ask for confirmation. Omar Elnamla's computer has no complete sheet A or B and no signed declaration, only a partial export with 11 of 212 names. Still needed: Garrah's own statement about sheet A, Qaid's about sheet B, and yours about the 40 adjudicated names. **The image test does not depend on this.**
+4. **The label declarations are not confirmed yet.** The matching test was run without them. The private `review.json` still says "declarations pending confirmation" and "final approval pending". An earlier version of this page called those comments out of date. That was an assumption, and your check in PR #126 found that the retained records still ask for confirmation. Both complete sheets arrived on 28 December (SHA-256 A `b26fa1b1…`, B `82a33831…`), without statements. Still needed: Garrah's own statement about sheet A, Qaid's about sheet B, and yours about the 40 adjudicated names.
 5. **The Phase 4 record is not closed in Git.** [PHASE4-CLOSURE.md](PHASE4-CLOSURE.md) still says "blocked", and there is no `phase-4-complete` tag, although PR #117 is merged.
 
 ### Fixed in the scoring scripts before anyone signed
@@ -100,6 +100,31 @@ The figures are correctly labelled as development evidence. They do not change a
 | 5,938 known photos (3,559 train, 1,190 validation, 1,189 test) | All match the frozen split and can be read |
 | Look-alikes between known and unknown photos | 2 unknown photos within the limit of 6 of 64 bits of a training photo (5 and 6 bits); 0 for validation and test. Omar Elnamla judged both pairs to be different photos |
 | Whether photos from one session are in different splits | **Cannot be checked:** the source does not record sessions |
+
+## ANN and DNN final test
+
+Run once on 28 December 2026 on Omar Elnamla's computer, by Claude Code on their instruction, after the approvals were pushed in `a36f294`. 43 names, 225 pairs, frozen data, models and thresholds. [Summary](../evaluation/phase5/final-results.json), [record without names](../evaluation/matching/final-result.json).
+
+| Method | Names correct (95% interval) | Accuracy | Precision | Recall | F1 | TP / FP / FN / TN | Median time per pair |
+|---|---|---|---|---|---|---|---|
+| Exact | 22 of 43 (37–65%) | 0.907 | 1.000 | 0.323 | 0.488 | 10 / 0 / 21 / 194 | 0.002 ms |
+| Keyword | 23 of 43 (39–67%) | 0.907 | 0.917 | 0.355 | 0.512 | 11 / 1 / 20 / 193 | 0.003 ms |
+| RapidFuzz | **28 of 43 (50–78%)** | 0.929 | 0.941 | 0.516 | 0.667 | 16 / 1 / 15 / 193 | 0.003 ms |
+| Logistic regression | **28 of 43 (50–78%)** | 0.920 | 0.783 | 0.581 | 0.667 | 18 / 5 / 13 / 189 | 0.147 ms |
+| ANN | 26 of 43 (46–74%): **failed** | 0.924 | 1.000 | 0.452 | 0.622 | 14 / 0 / 17 / 194 | 0.800 ms |
+| DNN | 25 of 43 (43–72%): **failed** | 0.867 | 0.515 | 0.548 | 0.531 | 17 / 16 / 14 / 178 | 1.697 ms |
+
+- **Decision:** the minimum is 80%, or 35 of 43 names. Both upper limits are below it. No method reached it.
+- **No clear difference** between a neural model and any simple method on names correct: all intervals overlap.
+- **Rejection:** with its margin rule the ANN proposed 14 right and 0 wrong matches and asked for the other 29 names. The DNN proposed 17 right and 5 wrong, and asked for 21.
+- **Where they fail:** local names (0 of 8 for all six methods) and aliases (ANN 0 of 6, DNN 2 of 6). All 10 plain names were correct.
+
+**Label provenance, to disclose with every use of these figures:**
+
+- Garrah's sheet A and Qaid's sheet B are complete and agree on 202 of 212. Neither has a written statement of how it was made. Your authorisation asked for this first; Omar Elnamla reports that you approved running without it.
+- An AI-made label file for the same names, dated 25 December, was on the computer that Garrah reportedly used. Sheet A equals it on 207 of 212 names and sheet B on 197. Sheet A equals the public AI-assisted v0.2 labels on 209, sheet B on 199. On all 10 names where the sheets differ, sheet A has the AI answer.
+- **This does not show copying:** most names have one obvious answer, sheet A is not identical to either set, and none of its notes match those of the AI file. It does mean that "independent human labels" cannot be claimed until both people confirm.
+- The failure does not depend on a few labels: the ANN is 9 names short of the minimum and the DNN 10.
 
 ## ANN and DNN: validation only
 
@@ -171,11 +196,11 @@ Your validation figures were not recomputed: 497 of 1,190 known photos accepted,
 | Data | Matching v0.3 (private) | Same | Six-class split `481b45a`; unknown photos `ood-v3` |
 | Threshold | In the refit export; not seen here | Same | Confidence 0.99940, plus the fixed gate |
 | Existing criterion | 80% of names correct (proposal); 85% is a team target | Same | At most 5% of unknown scenes accepted: 10 of 200 |
-| Protected result | **Not measured** | **Not measured** | **19 of 200 accepted: failed** |
+| Protected result | **26 of 43 names: failed** | **25 of 43 names: failed** | **19 of 200 accepted: failed** |
 | Recommendation | **Keep off** | **Keep off** | **Keep off** |
 | Approval needed | Moayed, after an independent review of the result | Same | Same |
 
-**No model meets its criterion:** the CNN failed its test, and the ANN and DNN are not measured. Their fields are empty in the results [summary](../evaluation/phase5/final-results.json), not zero. The [earlier record](../evaluation/phase5/independent-acceptance-2026-12-28.json) shows the state before the CNN run.
+**No model meets its criterion.** The figures are in the results [summary](../evaluation/phase5/final-results.json). The [earlier record](../evaluation/phase5/independent-acceptance-2026-12-28.json) shows the state before the runs.
 
 There is no approved rule that a neural model must beat the simple methods, and no minimum share of known photos the CNN must accept. The signed text now says so. **To add such a rule, do it before signing.** On validation neither neural model beat RapidFuzz on correct names or F1, so passing 80% alone would be a weak reason to switch one on.
 
@@ -237,7 +262,7 @@ Java suite with PostgreSQL 17.10 and the Python service: **343 of 343 passed.** 
 | The same image, model and protocol tests in the training environment, 28 December | 37 passed; 2 could not run there because a package of the AI service is missing. Both passed in the row above |
 | `scripts/tests` with the new results summary, 28 December | 132 passed, 11 skipped |
 | Practice run of both final tests on Omar Elnamla's computer, in a throwaway copy with stand-in data and simulated approvals | Both finished: 11 s (ANN and DNN), 28 s (CNN, with 300 validation photos and 200 generated images). A second run was refused. No protected name or photo was used, and the practice scores mean nothing |
-| `protected_data_check.py` and `scripts/tests` after the CNN run, 28 December | 42 of 42; 134 passed, 11 skipped |
+| `protected_data_check.py` and `scripts/tests` after both runs, 28 December | 42 of 42; 133 passed, 11 skipped |
 | Flutter, Docker Compose, GitHub CI | Not run: no app or service code changed, and CI starts with a pull request |
 
 No evaluation dashboard was added, because the requirements do not ask for one. The aggregate record below has the run ID, versions, counts and hashes for your report.

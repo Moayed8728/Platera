@@ -13,16 +13,16 @@ Last updated: 28 December 2026.
 | 3 Administration | Merged; human security review not recorded | ADM-003: sign-in limit, accounts, disable and token revocation, password, profile name, order counts (#39; PRs #52–#57, #61, #68–#70, #72, #80) | [ADR 0004](../../docs/decisions/0004-administration-security-and-privacy.md), [handover](../../docs/handovers/ADM-003.md) |
 | 3 Evaluation | Merged; protected tests not run | EVAL-002: matching data and baselines, human labels, image review, 200 unknown photos, final test protocol (#40; PRs #56, #62, #73, #85, #86, #92, #96, #97) | [Handover](../../docs/handovers/EVAL-002.md), [limitations](../../docs/evaluation/LIMITATIONS.md) |
 | 4 Responsible AI | **Merged** (PRs #101, #107, #109, #111); [closure record](../../docs/handovers/PHASE4-CLOSURE.md) still says "blocked" | Security tests, privacy, consent, retention | [Acceptance record](../../docs/handovers/PHASE4-ACCEPTANCE.md), [ADR 0005](../../docs/decisions/0005-phase4-cognitive-access-and-privacy.md) |
-| 5 Evaluation | **CNN test run once and failed (19 of 200 unknown photos accepted, limit 10): stays off. ANN and DNN not tested**, on `docs/phase5-skip-human-requests`; earlier work merged (PRs #123, #128) | EVAL-001 (#42): inputs, pass rules and scoring code frozen, checks on development data, security tests, Moayed's experiments rechecked, decisions, freezing and scoring added to Moayed's judgment packet | [Phase 5 report](../../docs/handovers/PHASE5-INDEPENDENT-EVALUATION.md), [protocol](../../docs/evaluation/FINAL_TEST_PROTOCOL.md) |
+| 5 Evaluation | **Both final tests run once; ANN, DNN and CNN failed and stay off**, on `docs/phase5-matching-final-test`; earlier work merged (PRs #123, #128, #129) | EVAL-001 (#42): ANN 26 of 43 names, DNN 25 of 43 (minimum 80%); CNN accepted 19 of 200 unknown photos (limit 10) | [Phase 5 report](../../docs/handovers/PHASE5-INDEPENDENT-EVALUATION.md), [results](../../docs/evaluation/phase5/final-results.json) |
 | 6 Quality, 7 Release | Not started; 13–21 January 2027 | Security and acceptance checks; own part of the report and demo | [Roadmap](../../docs/ROADMAP.md) |
 
 ## Next
 
-1. The image test is finished. **Never run it again**; a changed CNN needs new unknown photos and new approvals.
-2. The matching test waits for the label declarations of Garrah, Qaid and Moayed ([reconciliation](../../docs/evaluation/phase5/REVIEW-METADATA-RECONCILIATION.md)) and for Omar Elnamla's acceptance of the matching checksum on #42. Moayed has accepted it and authorised one run on those conditions.
-3. Moayed's private files are in `C:/Platera-review/phase5-transfer-20261228`, checked. After the approvals, install them with its `INSTALL_PRIVATE.py`. Never put them in Git.
+1. Both final tests are finished. **Never run them again**; a changed model needs new test data and new approvals.
+2. Still missing for the report: written statements from Garrah (sheet A) and Qaid (sheet B), and Moayed's confirmation on #42 that the matching test could run without them.
+3. The complete matching result lists test names. It is in `C:/Platera-review/matching-final-result-RAW-PRIVATE.json`; the copy in Git has the names removed. Never put the private files in Git.
 4. The 40 requests in `C:/Platera-review/phase5-acceptance-ec8ee6b` ([steps](../../docs/evaluation/HUMAN_JUDGMENTS.md)) are **skipped**: Moayed agreed on WhatsApp on 28 December. Still open: Omar Elnamla's acceptance of the [amendment](../../docs/evaluation/phase5/ACCEPTANCE-AMENDMENT.md), which also replaces the 38 meal cases. Moayed accepted it on #42.
-5. When its gate opens: run the matching test **once**, then publish the summary from `scripts/phase5_results.py` and fill in the model decisions in the report. Keep the raw matching result out of Git: it lists the test names.
+5. Moayed decides on the models in writing. The recommendation for all three is to keep them off.
 6. Changing a scoring script changes the checksum. Put the new hash in `final-test-protocol.json` or `human-judgments-protocol.json` and ask both people again.
 
 Still open from Phase 4: Omar Elnamla confirms the reviews in the [acceptance record](../../docs/handovers/PHASE4-ACCEPTANCE.md), and a person other than Omar Elnamla reviews this work.

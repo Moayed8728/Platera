@@ -44,6 +44,12 @@ def people_conditions(protocol, study):
     return problems
 
 
+def scorer_conditions(study):
+    """The scoring code is part of what was accepted. It is read next to this file, wherever the data is."""
+    return [f"{name} differs from the scoring code in the protocol" for name, value in study["scorerSha256"].items()
+            if not (ROOT / name).is_file() or sha(ROOT / name) != value]
+
+
 def unset(values, names):
     return [f"{name} is not frozen yet" for name in names if not values[name]]
 
@@ -54,7 +60,7 @@ def matching_conditions(protocol, root=ROOT):
     if study["datasetDirectory"]:
         folder = root / study["datasetDirectory"]
         if not (folder / "review.json").is_file() or not load(folder / "dataset.json")["status"].startswith("HUMAN_REVIEWED"):
-            problems.append("the dataset is not a human-reviewed release")
+            problems.append("the dataset is missing here or is not a human-reviewed release")
         elif study["splitSha256"]:
             splits = {name: entry["sha256"] for name, entry in load(folder / "splits.json")["splits"].items()}
             if splits != study["splitSha256"]:
@@ -62,7 +68,7 @@ def matching_conditions(protocol, root=ROOT):
     if study["neuralDirectory"] and study["neuralManifestSha256"]:
         folder = root / study["neuralDirectory"]
         if not (folder / "manifest.json").is_file() or sha(folder / "manifest.json") != study["neuralManifestSha256"]:
-            problems.append("the neural models differ from the frozen hash")
+            problems.append("the neural models are missing here or differ from the frozen hash")
         else:
             report = load(folder / "report.json")
             if (sha(folder / "report.json") != load(folder / "manifest.json")["reportSha256"]
@@ -70,7 +76,7 @@ def matching_conditions(protocol, root=ROOT):
                 problems.append("the neural models were not trained on the frozen splits with the test closed")
     if study["resultFile"] and (root / study["resultFile"]).exists():
         problems.append("the test was already scored once")
-    return problems + people_conditions(protocol, "matching")
+    return problems + scorer_conditions(study) + people_conditions(protocol, "matching")
 
 
 def image_conditions(protocol, root=ROOT):
@@ -85,7 +91,7 @@ def image_conditions(protocol, root=ROOT):
                  for text, record in protocol["signatures"]["image"]["personalConfirmations"].items() if not record]
     if study["resultFile"] and (root / study["resultFile"]).exists():
         problems.append("the test was already scored once")
-    return problems + people_conditions(protocol, "image")
+    return problems + scorer_conditions(study) + people_conditions(protocol, "image")
 
 
 def main():

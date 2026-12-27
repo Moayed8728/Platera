@@ -36,6 +36,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import evaluation_data as ed  # noqa: E402
 import final_test_gate as gate  # noqa: E402
+from verify_model_evidence import wilson  # noqa: E402
 
 PROTOCOL = "eval-002-matching-baselines-v1"
 NEURAL_PROTOCOL = "eval-002-neural-validation-check-v1"
@@ -250,7 +251,21 @@ def proposals(model, pairs, kinds):
     return {"byKind": counts, "wrong": wrong}
 
 
-def evaluate(method, pairs, kinds):
+def share(count, total):
+    return {"count": count, "of": total, "rate": count / total if total else None,
+            "wilson95": wilson(count, total) if total else None}
+
+
+def mention_slices(rows, kinds, uncertain):
+    """Names answered correctly by kind of name, and for the names a reviewer marked uncertain."""
+    groups = {}
+    for row in rows:
+        for key in [kinds[row["mentionId"]]] + ["marked uncertain"] * (row["mentionId"] in uncertain):
+            groups.setdefault(key, []).append(row["correct"])
+    return {key: share(sum(found), len(found)) for key, found in sorted(groups.items())}
+
+
+def evaluate(method, pairs, kinds, uncertain=frozenset()):
     scores = [method["score"](pair) for pair in pairs]
     predictions = [s >= method["threshold"] for s in scores]
     summary, rows = mention_level(pairs, scores, method["threshold"])
@@ -258,8 +273,12 @@ def evaluate(method, pairs, kinds):
                         "score": round(s, 4)} for p, s, y in zip(pairs, scores, predictions) if y and not p["label"]]
     false_negatives = [{"mention": p["mention"], "candidate": p["candidate"], "score": round(s, 4)}
                        for p, s, y in zip(pairs, scores, predictions) if not y and p["label"]]
-    return {"pair": binary_metrics([p["label"] for p in pairs], predictions),
-            "mention": summary, "breakdown": breakdown(pairs, predictions, kinds),
+    pair = binary_metrics([p["label"] for p in pairs], predictions)
+    counts = pair["confusion"]
+    return {"pair": pair, "errorRates": {"falsePositive": share(counts["fp"], counts["fp"] + counts["tn"]),
+                                         "falseNegative": share(counts["fn"], counts["fn"] + counts["tp"])},
+            "mention": {**summary, "wilson95": wilson(summary["correct"], summary["mentions"])},
+            "mentionSlices": mention_slices(rows, kinds, uncertain), "breakdown": breakdown(pairs, predictions, kinds),
             "latencyPerPair": latency(method["score"], pairs),
             "failures": {"falsePositives": false_positives, "falseNegatives": false_negatives,
                          "wrongMentions": [row for row in rows if not row["correct"]]}}
@@ -303,12 +322,17 @@ def main(argv=None):
     if errors:
         parser.error("Dataset audit failed; run evaluation_data.py check")
     kinds = {row["id"]: row["kind"] for row in ed.items(dataset)}
+    uncertain = {row["id"] for row in ed.items(dataset) if row.get("uncertain")}
     train, validation = pairs["train"], pairs["validation"]
     methods = [string_method("exact", exact_score, train, validation),
                string_method("keyword", keyword_score, train, validation),
                fuzzy_method(train, validation), logistic_method(train, validation)]
     if args.neural:
         methods += neural_methods(args.neural, gate.ROOT / declared["neuralDirectory"] if declared else None)
+    if declared:
+        # The held-out names are opened from here on. An unfinished run leaves this file, so it cannot be repeated unnoticed.
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.open("x", encoding="utf-8").close()
     report = {"protocol": gate.load(gate.PROTOCOL)["protocol"] if declared else NEURAL_PROTOCOL if args.neural else PROTOCOL, "dataset": dataset["dataset"], "datasetVersion": dataset["version"],
               "splitSha256": {s: manifest["splits"][s]["sha256"] for s in ed.SPLITS},
               "selection": "Thresholds (max validation F1, ties to higher threshold) and hyperparameters chosen on validation only; "
@@ -316,11 +340,13 @@ def main(argv=None):
               "environment": environment(), "testScored": args.final, "methods": {}}
     for method in methods:
         entry = {"threshold": method["threshold"], "config": method["config"],
-                 "validation": evaluate(method, validation, kinds)}
+                 "validation": evaluate(method, validation, kinds, uncertain)}
         if "model" in method:
             entry["proposals"] = proposals(method["model"], validation, kinds)
         if args.final:
-            entry["test"] = evaluate(method, pairs["test"], kinds)
+            entry["test"] = evaluate(method, pairs["test"], kinds, uncertain)
+            if "model" in method:
+                entry["testProposals"] = proposals(method["model"], pairs["test"], kinds)
         report["methods"][method["name"]] = entry
         split = "test" if args.final else "validation"
         r = entry[split]

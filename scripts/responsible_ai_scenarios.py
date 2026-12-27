@@ -226,8 +226,8 @@ def cheapest(offers, needs):
     return best
 
 
-def search_benchmark():
-    rng = random.Random(SEED)
+def search_benchmark(seed=SEED):
+    rng = random.Random(seed)
     rows = {name: {"agree": 0, "worse": 0, "noResult": 0, "incomplete": 0, "maxGapCents": 0, "ms": []}
             for name in ("branch_and_bound", "astar", "exhaustive", "greedy")}
     solvable = 0
@@ -257,13 +257,14 @@ def search_benchmark():
     for row in rows.values():
         times = sorted(row.pop("ms"))
         row["p50_ms"], row["p95_ms"] = round(statistics.median(times), 3), round(times[int(0.95 * (len(times) - 1))], 3)
-    return {"seed": SEED, "instances": SEARCH_INSTANCES, "solvableWithinBudget": solvable, "methods": rows}
+    return {"seed": seed, "instances": SEARCH_INSTANCES, "solvableWithinBudget": solvable, "methods": rows}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--out", type=Path)
     parser.add_argument("--requests", type=Path, help="run only this request set")
+    parser.add_argument("--seed", type=int, default=SEED, help="search benchmark only: a new seed gives new shops")
     args = parser.parse_args()
     git = lambda *command: subprocess.run(["git", *command], capture_output=True, text=True, check=True).stdout.strip()  # noqa: E731
     report = {"evaluatedCommit": git("rev-parse", "HEAD"), "evaluatedTreeDirty": bool(git("status", "--porcelain")),
@@ -275,7 +276,7 @@ def main():
                             for s, c, e, a in engine_scenarios()]
         report["requests"] = list(request_scenarios())
         report["benchmark"] = list(benchmark_cases())
-        report["search"] = search_benchmark()
+        report["search"] = search_benchmark(args.seed)
     for part in (name for name in ("engine", "requests", "benchmark") if name in report):
         rows = report[part]
         print(f"{part}: {sum(row['pass'] for row in rows)}/{len(rows)} as expected")

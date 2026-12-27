@@ -10,10 +10,13 @@ uv run --no-project --python 3.12 python scripts/final_test_gate.py
 
 ## Order
 
-1. The inputs are finished: the human-reviewed [dataset v0.3](matching/HUMAN_REVIEW.md) with ANN and DNN retrained on it, a CNN version that Moayed declares final, and the [unknown photos](images/OOD_COLLECTION.md).
-2. Omar Elnamla fills the empty paths and hashes in the JSON file. The gate then prints a checksum for each study.
-3. Omar Elnamla and Moayed each accept that checksum: date, checksum and a link to where they said so. **Any later change to the rules or files makes the acceptance invalid.**
-4. In Phase 5, Moayed authorises the run and Omar Elnamla runs it once. The result is published whatever it shows.
+1. Moayed supplies the frozen [dataset v0.3](matching/HUMAN_REVIEW.md) and the ANN and DNN trained on it, and confirms that CNN version 3 is final. **Open.**
+2. The JSON file names every input, its hash and the hash of the scoring code. **Done, except the three v0.3 split hashes, which only Moayed has.** The model paths are proposals until Moayed accepts them.
+3. Moayed checks the photos with `--check-inputs` (below). It loads no model.
+4. Omar Elnamla and Moayed each accept the checksum of each study: date, checksum and a link to where they said so. **Any later change to the rules, files or scoring code makes the acceptance invalid.**
+5. Moayed authorises the run and Omar Elnamla runs it once. The result is published whatever it shows. A run that stops halfway leaves its result file behind and counts as used.
+
+The private folders have the same place on every computer, and Git ignores them: `artifacts/evaluation/matching-v0.3` and `artifacts/evaluation/matching-v0.3-neural`.
 
 The scripts cannot check who edited the file, so a reviewer compares each entry with its linked record.
 
@@ -23,7 +26,15 @@ The scripts cannot check who edited the file, so a reviewer compares each entry 
 - **Choosing settings:** on validation only.
 - **Main result:** the share of names answered correctly, including "no match", with a 95% interval.
 - **Claiming a winner:** only if the two intervals do not overlap. With about 43 test names, "no clear difference" is a likely result.
+- **Targets:** 80% of names correct (proposal minimum) and 85% (team target).
+- **Also to disclose:** Moayed trains the ANN and DNN and also decided the disputed labels, including three changed test labels. Each name is compared with a few ingredients and not with all 48.
 - **To disclose:** the v0.2 test was already scored once for the four conventional methods, and its labels are public in Git. v0.3 keeps the same ingredient families in the test, so it is not a fully unseen test for those methods.
+
+Run it on an idle computer, because it also measures time:
+
+```sh
+uv run --locked --script scripts/matching_baselines.py --dir artifacts/evaluation/matching-v0.3 --neural ai-service --final --out docs/evaluation/matching/final-result.json
+```
 
 ## Image test
 
@@ -40,7 +51,11 @@ Moayed holds the known photos, so the scorer runs on Moayed's computer with Omar
 uv --directory ai-service/training run --locked python ../../scripts/cnn_final_evaluation.py --known-manifest <split folder> --known-images <image folder> --ood <ood-v3 folder>
 ```
 
+Add `--check-inputs` to check the photos first. It compares hashes, finds photos the model cannot read and counts unknown photos that look like a known one. It prints counts only.
+
 ## Reviewing a revised CNN rejection
+
+**Version 3 was reviewed on 27 December 2026** with generated images: 6 of the original 600 accepted, 3 of 600 new ones and 5 of 500 unfamiliar ones ([report](../handovers/PHASE5-INDEPENDENT-EVALUATION.md)). It is the version named in the JSON file.
 
 **The first candidate should not go to the final test.** It accepted [275 of 600 generated images](images/cnn-mendeley-known-v1/REVIEW.md) that contain no vegetable. That finding stays in the record even if a later version does better. Revision 2 was pushed on 25 December and accepts 6 of the 600. [Its review](images/cnn-mendeley-known-v1/OOD-GATE-V2-REVIEW.md) asks for one more check, on the onion and chilli photos, before it is declared final.
 
@@ -53,7 +68,7 @@ For each revised version, Omar Elnamla will:
    uv run --no-project --python 3.12 --with torch==2.11.0 --with numpy==2.5.5 --with pillow==12.3.0 --index https://download.pytorch.org/whl/cpu python scripts/cnn_rejection_probe.py --model <new model folder> --seed <new number> --out <new file>.json
    ```
 
-   For revision 2, use `--review-gate` instead of `--model`;
+   For revision 2, use `--review-gate` instead of `--model`, and for version 3 `--photo-gate`;
 
 3. report both results by image type next to the 275 of 600, together with the share of known photos accepted.
 
@@ -67,3 +82,4 @@ Moayed should say whether generated images were used in training. If they were, 
 | Include a baseline that looks names up in the alias table? | No. The table holds few of the 48 ingredients. It could be reported separately |
 | A limit for the generated-image probe | None. The numbers are reported without pass or fail |
 | A minimum share of known photos accepted | None. The share is reported |
+| Must a neural model beat the best simple method to be switched on? | No rule exists. Decide before the test |

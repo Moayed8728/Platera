@@ -7,7 +7,7 @@ CPU only. From the repository root:
     uv run --no-project --python 3.12 --with torch==2.11.0 --with numpy==2.5.5 --with pillow==12.3.0 \
         --index https://download.pytorch.org/whl/cpu python scripts/cnn_rejection_probe.py --out <new file>.json
 
-Add --review-gate to probe the COG-006 revision-2 gate instead, and --unfamiliar for kinds of image that gate was not
+Add --review-gate to probe the COG-006 revision-2 gate instead, --photo-gate for revision 3, and --unfamiliar for kinds of image that gate was not
 fitted on.
 """
 import argparse
@@ -149,12 +149,18 @@ def main():
     parser.add_argument("--model", type=Path, default=MODEL, help="folder of a revised candidate")
     parser.add_argument("--seed", type=int, default=SEED, help="a new seed gives images the developer has not seen")
     parser.add_argument("--review-gate", action="store_true", help="probe the COG-006 revision-2 candidate")
+    parser.add_argument("--photo-gate", action="store_true", help="probe the COG-006 revision-3 candidate")
     parser.add_argument("--unfamiliar", action="store_true", help="use kinds of image the revision-2 gate was not fitted on")
     args = parser.parse_args()
     if args.out.exists():
         parser.error("Refusing to overwrite evidence")
     torch.set_num_threads(2)
-    if args.review_gate:
+    if args.photo_gate:
+        from ood_gate_v3_review import load_photo_calibrated_gate
+        model = load_photo_calibrated_gate(ROOT / "ai-service" / "models" / "cnn-ood-gate-v3")
+        rule = {"modelVersion": model.parameters["version"], "gateThreshold": model.parameters["threshold"],
+                "confidenceFloor": model.parameters["confidenceFloor"]}
+    elif args.review_gate:
         from ood_gate_review import load_review_gate
         model = load_review_gate(ROOT / "docs" / "evaluation" / "images" / "cnn-mendeley-known-v1", args.model)
         rule = {"modelVersion": model.parameters["version"], "gateThreshold": model.parameters["threshold"],

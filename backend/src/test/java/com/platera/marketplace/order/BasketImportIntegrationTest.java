@@ -182,6 +182,22 @@ class BasketImportIntegrationTest extends PostgresIntegrationTest {
         cart().andExpect(jsonPath("$.items.length()").value(0));
     }
 
+    /** The contract gives every refusal a problem code, also when Spring refuses it before our code runs. */
+    @Test
+    void invalidRequestsHaveTheContractsProblemCode() throws Exception {
+        rejected("{\"items\":[{\"listingId\":\"" + CHICKEN + "\",\"packages\":0}]}", 400, "VALIDATION_FAILED");
+        rejected("{}", 400, "VALIDATION_FAILED");
+        rejected("{\"items\":", 400, "MALFORMED_REQUEST");
+        rejected("{\"items\":[{\"listingId\":\"not-an-id\",\"packages\":1}]}", 400, "MALFORMED_REQUEST");
+
+        var body = "{\"intentId\":\"%s\",\"pickupSlotId\":\"%s\",\"expectedTotal\":\"13.50\"}".formatted(UUID.randomUUID(), slot);
+        var checkout = post("/api/v1/checkout").header("Authorization", bearer(token)).contentType(MediaType.APPLICATION_JSON);
+        mvc.perform(checkout.content(body)).andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("VALIDATION_FAILED"));
+        mvc.perform(checkout.header("Idempotency-Key", "not-an-id")).andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("VALIDATION_FAILED"));
+    }
+
     private void rejected(String body, int status, String code) throws Exception {
         var before = cart().andReturn().getResponse().getContentAsString();
         change(body).andExpect(status().is(status)).andExpect(jsonPath("$.code").value(code));

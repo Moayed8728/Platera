@@ -4,6 +4,13 @@ Report text for EVAL-002 ([#40](https://github.com/Moayed8728/Platera/issues/40)
 
 Evidence: [matching results](matching/v0.2/results/RESULTS.md), [dataset v0.2](matching/v0.2/DATASHEET.md), [image model review](images/cnn-mendeley-known-v1/REVIEW.md), [second rejection version](images/cnn-mendeley-known-v1/OOD-GATE-V2-REVIEW.md).
 
+**Update, 27 December 2026.** Two statements below have changed since they were written:
+
+- **People have now checked the labels.** Garrah Thabit and Omar Qaid each labelled all 212 names and agreed on 202 (95.3%, kappa 0.949), as recorded by Moayed. The text of 33 names appears in the guidelines they read first; without those, agreement was 171 of 179. Moayed decided the 40 open items and also trains the ANN and DNN, so the test labels were not hidden from the developer.
+- **The CNN has a third version.** It accepts 497 of 1,190 validation photos (41.8%), all named correctly, but only 11 of 198 for ginger. It accepts 66 of 1,333 onion and chilli groups, the photos on which its threshold was chosen.
+
+The protected tests have still not been scored. See the [Phase 5 report](../handovers/PHASE5-INDEPENDENT-EVALUATION.md).
+
 ## Limitations of the ingredient-matching evaluation
 
 **The labels have not been independently checked.** The matching dataset (version 0.2) contains 212 ingredient and product names, each labelled with one of 48 ingredients or "no match". The names and labels were drafted with an AI assistant. No team member has completed a full review of them, and no second person has labelled them independently. We therefore report no inter-annotator agreement and treat every result based on these labels as preliminary.

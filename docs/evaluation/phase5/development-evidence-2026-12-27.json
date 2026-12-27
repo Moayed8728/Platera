@@ -1,0 +1,2955 @@
+{
+ "record": "phase5-independent-development-evidence",
+ "runId": "P5-IND-2026-12-27",
+ "date": "2026-12-27",
+ "evaluatedMain": "1bb8c88b6c3de5e8da8256e7c21acfcf23a0a148",
+ "testScored": false,
+ "oodScored": false,
+ "note": "Development and validation evidence. No protected test was scored. Per-case matching output is unchanged from docs/evaluation/matching/v0.2/results/neural-validation-2026-12-25.json.",
+ "environment": {
+  "python": "3.12.15",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+  "numpy": "2.5.5",
+  "scikit-learn": "1.10.0",
+  "rapidfuzz": "3.14.5",
+  "commit": "1bb8c88b6c3de5e8da8256e7c21acfcf23a0a148",
+  "workingTreeDirty": true
+ },
+ "protocol": {
+  "id": "EVAL-1-final-v1",
+  "matchingSha256": "3e270b5fa1a6f2cb2c69a87e9fd84a50dbbbb70e1e08a0bd106cfd5bd6666be1",
+  "imageSha256": "37627aa8bf497c153777b9b4fb1a703a3bcd992e7bc75bcd314aae7926787c8b",
+  "open": {
+   "matching": [
+    "splitSha256 is not frozen yet",
+    "the dataset is missing here or is not a human-reviewed release",
+    "the neural models are missing here or differ from the frozen hash",
+    "Omar Elnamla has not accepted the protocol",
+    "Moayed Mohamed has not accepted the protocol",
+    "the project lead has not authorised the Phase 5 run"
+   ],
+   "image": [
+    "Omar Elnamla has not personally confirmed: the six-class split at revision 481b45a",
+    "Omar Elnamla has not personally confirmed: the onion and chilli pool used for calibration",
+    "Omar Elnamla has not accepted the protocol",
+    "Moayed Mohamed has not accepted the protocol",
+    "the project lead has not authorised the Phase 5 run"
+   ]
+  }
+ },
+ "artifactSha256": {
+  "ai-service/models/cnn-mendeley-known-v1/cnn.pt": "c2d015984337da42145242ddb37272932061d943c4cf43cdeed17765d1c3d219",
+  "ai-service/models/cnn-mendeley-known-v1/inference.json": "e2fac25ed3ee83eb8851e08e8c8f152497395ac244938ba31d384efa3e13a8dd",
+  "ai-service/models/cnn-mendeley-known-v1/known-baselines.json": "3de59f6c3f65832d0e76b73bcdc64c4eacebcf4297257e94d994e8cb13384c45",
+  "ai-service/models/cnn-mendeley-known-v1/manifest.json": "9f0fc2dce4770fd06fe2ab9634f152f9351c233a2e706712f952667707b18656",
+  "ai-service/models/cnn-mendeley-known-v1/rejection-approval.json": "1d06c0a35c95f66a67b96c87a27153b93576ede376029283ca706bc020ddec21",
+  "ai-service/models/cnn-mendeley-known-v1/rejection-cpu-replay.json": "5b5a4ab66f083b4912b7bf7fb1a0e981b9d7407e2319ac512f61fbcb0520382a",
+  "ai-service/models/cnn-mendeley-known-v1/rejection-validation.json": "a9ee3cf78746b89d09358213286e57f191d536104a87448dffd6c382c8730ab2",
+  "ai-service/models/cnn-mendeley-known-v1/report.json": "378e048c2465f5f347e7de65668406f020a9c97c74d5d5c410fe3bf008829cf8",
+  "ai-service/models/cnn-mendeley-known-v1/validation-manifest.json": "0bfdb54c961f967a98a92af6e529d86749f5f8d715dc55b0953fc84f52da862a",
+  "ai-service/models/cnn-ood-gate-v3/README.md": "b77eed024a5a3361fb0c7ce99f7f2b0837fb76709edbb869fff92526cf6360ce",
+  "ai-service/models/cnn-ood-gate-v3/gate.json": "3052c2fee9ccd9a9889f03a2993d1f8330c404af5776c7455a5ac0b672ba57fc",
+  "ai-service/models/cnn-ood-gate-v3/ood-gate-v3-review-manifest.json": "cec1f10afe36f1efdea2ecf4b6913d2697401bf66d2fa0ba785350dd8e394d19",
+  "ai-service/models/cnn-ood-gate-v3/report.json": "fc9464aabf347e312b6efa70ba45c88a3faa49783c07962636f94dcd90d0bcf5",
+  "ai-service/models/matching-v0.1/experiment/ann.json": "319b47ecca80935520ff8fdca5f9bcbf4d39f35645ffbdec510bdf1c62f18f4c",
+  "ai-service/models/matching-v0.1/experiment/ann.pt": "864c1b77c8fbd361aca335fdc3fc8d627b51535df3e3de809d450c3dad04cbb2",
+  "ai-service/models/matching-v0.1/experiment/dnn.json": "2407428f4f0d3ef0e38e1a69bdc50dc7f83483e55f4422d26ee725e7366c4f04",
+  "ai-service/models/matching-v0.1/experiment/dnn.pt": "8cc333c5db00078a7d2e01c0941b952bbe4c8a7f227877e402771667275697f9",
+  "ai-service/models/matching-v0.1/experiment/manifest.json": "7192ea99fb284678187d8a2843fc25df93b033288e617c7d96dc9355e21b3b8e",
+  "ai-service/models/matching-v0.1/experiment/report.json": "569a7b2e9b56af67a53a1e0747d03662211e6dd1029d6bfa006fa8249b5a112b",
+  "docs/evaluation/images/ood-v3.json": "7e65f411915013c7c293a53c27b36272a3a5e271237c63c47c94f97496cb49b8",
+  "docs/evaluation/matching/v0.2/dataset.json": "39265b8085934f02d55f6b4700e14d7331013818efc5908c72d13d7e8572ffe7",
+  "docs/evaluation/matching/v0.2/splits.json": "6ccd72b9c81729e4da97c11e7914c85439862ce017ee8c03cb0bf032df5e1fd1"
+ },
+ "matchingValidationV02": {
+  "datasetVersion": "0.2.0",
+  "splitSha256": {
+   "train": "25ccb2109ddefe90802250ce890c7b8ad34f861ee93e3a79bc45d5913c60427f",
+   "validation": "9ea1978b7358ab8b1b82c6719208e0ee9e402e9f703117fb4eb0e23bbb4f6152",
+   "test": "54e7652ca273565118640b270b46a3560de8c7869eeb1118eb3a0137ff30c87b"
+  },
+  "methods": {
+   "exact": {
+    "threshold": 1.0,
+    "accuracy": 0.8851674641148325,
+    "precision": 1.0,
+    "recall": 0.25,
+    "f1": 0.4,
+    "confusion": {
+     "tp": 8,
+     "fp": 0,
+     "fn": 24,
+     "tn": 177
+    },
+    "errorRates": {
+     "falsePositive": {
+      "count": 0,
+      "of": 177,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.021242135767677948
+      ]
+     },
+     "falseNegative": {
+      "count": 24,
+      "of": 32,
+      "rate": 0.75,
+      "wilson95": [
+       0.5789344100575552,
+       0.8674759908149096
+      ]
+     }
+    },
+    "mention": {
+     "mentions": 43,
+     "correct": 19,
+     "accuracy": 0.4418604651162791,
+     "wilson95": [
+      0.30433309839170514,
+      0.5889238554717591
+     ]
+    },
+    "mentionSlices": {
+     "alias": {
+      "count": 0,
+      "of": 4,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.4898908364545973
+      ]
+     },
+     "canonical": {
+      "count": 8,
+      "of": 8,
+      "rate": 1.0,
+      "wilson95": [
+       0.6755924351161198,
+       1.0
+      ]
+     },
+     "category-difference": {
+      "count": 2,
+      "of": 2,
+      "rate": 1.0,
+      "wilson95": [
+       0.34238022750665303,
+       1.0
+      ]
+     },
+     "descriptive": {
+      "count": 0,
+      "of": 4,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.4898908364545973
+      ]
+     },
+     "flavoured": {
+      "count": 2,
+      "of": 2,
+      "rate": 1.0,
+      "wilson95": [
+       0.34238022750665303,
+       1.0
+      ]
+     },
+     "local": {
+      "count": 0,
+      "of": 8,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.32440756488388023
+      ]
+     },
+     "marked uncertain": {
+      "count": 0,
+      "of": 1,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.7934506856227626
+      ]
+     },
+     "misleading-name": {
+      "count": 2,
+      "of": 2,
+      "rate": 1.0,
+      "wilson95": [
+       0.34238022750665303,
+       1.0
+      ]
+     },
+     "misspelling": {
+      "count": 0,
+      "of": 4,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.4898908364545973
+      ]
+     },
+     "out-of-scope": {
+      "count": 3,
+      "of": 3,
+      "rate": 1.0,
+      "wilson95": [
+       0.4385029682449546,
+       1.0
+      ]
+     },
+     "package": {
+      "count": 0,
+      "of": 3,
+      "rate": 0.0,
+      "wilson95": [
+       5.551115123125783e-17,
+       0.5614970317550454
+      ]
+     },
+     "plural": {
+      "count": 0,
+      "of": 1,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.7934506856227626
+      ]
+     },
+     "unsupported-claim": {
+      "count": 2,
+      "of": 2,
+      "rate": 1.0,
+      "wilson95": [
+       0.34238022750665303,
+       1.0
+      ]
+     }
+    },
+    "latencyPerPair": {
+     "p50_us": 4.9,
+     "p95_us": 12.9,
+     "samples": 1045
+    }
+   },
+   "keyword": {
+    "threshold": 0.66,
+    "accuracy": 0.8851674641148325,
+    "precision": 0.75,
+    "recall": 0.375,
+    "f1": 0.5,
+    "confusion": {
+     "tp": 12,
+     "fp": 4,
+     "fn": 20,
+     "tn": 173
+    },
+    "errorRates": {
+     "falsePositive": {
+      "count": 4,
+      "of": 177,
+      "rate": 0.022598870056497175,
+      "wilson95": [
+       0.008822532035141908,
+       0.05665724731365793
+      ]
+     },
+     "falseNegative": {
+      "count": 20,
+      "of": 32,
+      "rate": 0.625,
+      "wilson95": [
+       0.4525440735307745,
+       0.7706611269054578
+      ]
+     }
+    },
+    "mention": {
+     "mentions": 43,
+     "correct": 21,
+     "accuracy": 0.4883720930232558,
+     "wilson95": [
+      0.3461744754671859,
+      0.632476915305507
+     ]
+    },
+    "mentionSlices": {
+     "alias": {
+      "count": 1,
+      "of": 4,
+      "rate": 0.25,
+      "wilson95": [
+       0.04558726080970055,
+       0.6993581574175981
+      ]
+     },
+     "canonical": {
+      "count": 8,
+      "of": 8,
+      "rate": 1.0,
+      "wilson95": [
+       0.6755924351161198,
+       1.0
+      ]
+     },
+     "category-difference": {
+      "count": 2,
+      "of": 2,
+      "rate": 1.0,
+      "wilson95": [
+       0.34238022750665303,
+       1.0
+      ]
+     },
+     "descriptive": {
+      "count": 3,
+      "of": 4,
+      "rate": 0.75,
+      "wilson95": [
+       0.30064184258240184,
+       0.9544127391902995
+      ]
+     },
+     "flavoured": {
+      "count": 1,
+      "of": 2,
+      "rate": 0.5,
+      "wilson95": [
+       0.09453120573423074,
+       0.9054687942657693
+      ]
+     },
+     "local": {
+      "count": 0,
+      "of": 8,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.32440756488388023
+      ]
+     },
+     "marked uncertain": {
+      "count": 0,
+      "of": 1,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.7934506856227626
+      ]
+     },
+     "misleading-name": {
+      "count": 1,
+      "of": 2,
+      "rate": 0.5,
+      "wilson95": [
+       0.09453120573423074,
+       0.9054687942657693
+      ]
+     },
+     "misspelling": {
+      "count": 0,
+      "of": 4,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.4898908364545973
+      ]
+     },
+     "out-of-scope": {
+      "count": 3,
+      "of": 3,
+      "rate": 1.0,
+      "wilson95": [
+       0.4385029682449546,
+       1.0
+      ]
+     },
+     "package": {
+      "count": 0,
+      "of": 3,
+      "rate": 0.0,
+      "wilson95": [
+       5.551115123125783e-17,
+       0.5614970317550454
+      ]
+     },
+     "plural": {
+      "count": 0,
+      "of": 1,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.7934506856227626
+      ]
+     },
+     "unsupported-claim": {
+      "count": 2,
+      "of": 2,
+      "rate": 1.0,
+      "wilson95": [
+       0.34238022750665303,
+       1.0
+      ]
+     }
+    },
+    "latencyPerPair": {
+     "p50_us": 7.1,
+     "p95_us": 47.6,
+     "samples": 1045
+    }
+   },
+   "rapidfuzz": {
+    "threshold": 0.63,
+    "accuracy": 0.9043062200956937,
+    "precision": 0.7727272727272727,
+    "recall": 0.53125,
+    "f1": 0.6296296296296297,
+    "confusion": {
+     "tp": 17,
+     "fp": 5,
+     "fn": 15,
+     "tn": 172
+    },
+    "errorRates": {
+     "falsePositive": {
+      "count": 5,
+      "of": 177,
+      "rate": 0.02824858757062147,
+      "wilson95": [
+       0.012125187155558284,
+       0.06441400308852203
+      ]
+     },
+     "falseNegative": {
+      "count": 15,
+      "of": 32,
+      "rate": 0.46875,
+      "wilson95": [
+       0.30869387108068835,
+       0.6355048288102536
+      ]
+     }
+    },
+    "mention": {
+     "mentions": 43,
+     "correct": 27,
+     "accuracy": 0.627906976744186,
+     "wilson95": [
+      0.47859809159688477,
+      0.7562366099034943
+     ]
+    },
+    "mentionSlices": {
+     "alias": {
+      "count": 2,
+      "of": 4,
+      "rate": 0.5,
+      "wilson95": [
+       0.15003898915214947,
+       0.8499610108478506
+      ]
+     },
+     "canonical": {
+      "count": 8,
+      "of": 8,
+      "rate": 1.0,
+      "wilson95": [
+       0.6755924351161198,
+       1.0
+      ]
+     },
+     "category-difference": {
+      "count": 2,
+      "of": 2,
+      "rate": 1.0,
+      "wilson95": [
+       0.34238022750665303,
+       1.0
+      ]
+     },
+     "descriptive": {
+      "count": 2,
+      "of": 4,
+      "rate": 0.5,
+      "wilson95": [
+       0.15003898915214947,
+       0.8499610108478506
+      ]
+     },
+     "flavoured": {
+      "count": 2,
+      "of": 2,
+      "rate": 1.0,
+      "wilson95": [
+       0.34238022750665303,
+       1.0
+      ]
+     },
+     "local": {
+      "count": 0,
+      "of": 8,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.32440756488388023
+      ]
+     },
+     "marked uncertain": {
+      "count": 1,
+      "of": 1,
+      "rate": 1.0,
+      "wilson95": [
+       0.20654931437723745,
+       1.0
+      ]
+     },
+     "misleading-name": {
+      "count": 1,
+      "of": 2,
+      "rate": 0.5,
+      "wilson95": [
+       0.09453120573423074,
+       0.9054687942657693
+      ]
+     },
+     "misspelling": {
+      "count": 3,
+      "of": 4,
+      "rate": 0.75,
+      "wilson95": [
+       0.30064184258240184,
+       0.9544127391902995
+      ]
+     },
+     "out-of-scope": {
+      "count": 3,
+      "of": 3,
+      "rate": 1.0,
+      "wilson95": [
+       0.4385029682449546,
+       1.0
+      ]
+     },
+     "package": {
+      "count": 1,
+      "of": 3,
+      "rate": 0.3333333333333333,
+      "wilson95": [
+       0.06149194472039621,
+       0.7923403991979522
+      ]
+     },
+     "plural": {
+      "count": 1,
+      "of": 1,
+      "rate": 1.0,
+      "wilson95": [
+       0.20654931437723745,
+       1.0
+      ]
+     },
+     "unsupported-claim": {
+      "count": 2,
+      "of": 2,
+      "rate": 1.0,
+      "wilson95": [
+       0.34238022750665303,
+       1.0
+      ]
+     }
+    },
+    "latencyPerPair": {
+     "p50_us": 8.1,
+     "p95_us": 138.5,
+     "samples": 1045
+    }
+   },
+   "logistic_regression": {
+    "threshold": 0.59,
+    "accuracy": 0.8995215311004785,
+    "precision": 0.72,
+    "recall": 0.5625,
+    "f1": 0.631578947368421,
+    "confusion": {
+     "tp": 18,
+     "fp": 7,
+     "fn": 14,
+     "tn": 170
+    },
+    "errorRates": {
+     "falsePositive": {
+      "count": 7,
+      "of": 177,
+      "rate": 0.03954802259887006,
+      "wilson95": [
+       0.019286895196037476,
+       0.0793711168386038
+      ]
+     },
+     "falseNegative": {
+      "count": 14,
+      "of": 32,
+      "rate": 0.4375,
+      "wilson95": [
+       0.2816533111504036,
+       0.6067440886314801
+      ]
+     }
+    },
+    "mention": {
+     "mentions": 43,
+     "correct": 27,
+     "accuracy": 0.627906976744186,
+     "wilson95": [
+      0.47859809159688477,
+      0.7562366099034943
+     ]
+    },
+    "mentionSlices": {
+     "alias": {
+      "count": 2,
+      "of": 4,
+      "rate": 0.5,
+      "wilson95": [
+       0.15003898915214947,
+       0.8499610108478506
+      ]
+     },
+     "canonical": {
+      "count": 8,
+      "of": 8,
+      "rate": 1.0,
+      "wilson95": [
+       0.6755924351161198,
+       1.0
+      ]
+     },
+     "category-difference": {
+      "count": 2,
+      "of": 2,
+      "rate": 1.0,
+      "wilson95": [
+       0.34238022750665303,
+       1.0
+      ]
+     },
+     "descriptive": {
+      "count": 3,
+      "of": 4,
+      "rate": 0.75,
+      "wilson95": [
+       0.30064184258240184,
+       0.9544127391902995
+      ]
+     },
+     "flavoured": {
+      "count": 1,
+      "of": 2,
+      "rate": 0.5,
+      "wilson95": [
+       0.09453120573423074,
+       0.9054687942657693
+      ]
+     },
+     "local": {
+      "count": 0,
+      "of": 8,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.32440756488388023
+      ]
+     },
+     "marked uncertain": {
+      "count": 1,
+      "of": 1,
+      "rate": 1.0,
+      "wilson95": [
+       0.20654931437723745,
+       1.0
+      ]
+     },
+     "misleading-name": {
+      "count": 1,
+      "of": 2,
+      "rate": 0.5,
+      "wilson95": [
+       0.09453120573423074,
+       0.9054687942657693
+      ]
+     },
+     "misspelling": {
+      "count": 3,
+      "of": 4,
+      "rate": 0.75,
+      "wilson95": [
+       0.30064184258240184,
+       0.9544127391902995
+      ]
+     },
+     "out-of-scope": {
+      "count": 3,
+      "of": 3,
+      "rate": 1.0,
+      "wilson95": [
+       0.4385029682449546,
+       1.0
+      ]
+     },
+     "package": {
+      "count": 1,
+      "of": 3,
+      "rate": 0.3333333333333333,
+      "wilson95": [
+       0.06149194472039621,
+       0.7923403991979522
+      ]
+     },
+     "plural": {
+      "count": 1,
+      "of": 1,
+      "rate": 1.0,
+      "wilson95": [
+       0.20654931437723745,
+       1.0
+      ]
+     },
+     "unsupported-claim": {
+      "count": 2,
+      "of": 2,
+      "rate": 1.0,
+      "wilson95": [
+       0.34238022750665303,
+       1.0
+      ]
+     }
+    },
+    "latencyPerPair": {
+     "p50_us": 901.6,
+     "p95_us": 2258.6,
+     "samples": 1045
+    }
+   },
+   "ann": {
+    "threshold": 0.81,
+    "accuracy": 0.9090909090909091,
+    "precision": 0.8823529411764706,
+    "recall": 0.46875,
+    "f1": 0.6122448979591837,
+    "confusion": {
+     "tp": 15,
+     "fp": 2,
+     "fn": 17,
+     "tn": 175
+    },
+    "errorRates": {
+     "falsePositive": {
+      "count": 2,
+      "of": 177,
+      "rate": 0.011299435028248588,
+      "wilson95": [
+       0.0031042018316274587,
+       0.04025675572661144
+      ]
+     },
+     "falseNegative": {
+      "count": 17,
+      "of": 32,
+      "rate": 0.53125,
+      "wilson95": [
+       0.3644951711897464,
+       0.6913061289193116
+      ]
+     }
+    },
+    "mention": {
+     "mentions": 43,
+     "correct": 25,
+     "accuracy": 0.5813953488372093,
+     "wilson95": [
+      0.4332857738696422,
+      0.7161544907215082
+     ]
+    },
+    "mentionSlices": {
+     "alias": {
+      "count": 1,
+      "of": 4,
+      "rate": 0.25,
+      "wilson95": [
+       0.04558726080970055,
+       0.6993581574175981
+      ]
+     },
+     "canonical": {
+      "count": 8,
+      "of": 8,
+      "rate": 1.0,
+      "wilson95": [
+       0.6755924351161198,
+       1.0
+      ]
+     },
+     "category-difference": {
+      "count": 2,
+      "of": 2,
+      "rate": 1.0,
+      "wilson95": [
+       0.34238022750665303,
+       1.0
+      ]
+     },
+     "descriptive": {
+      "count": 1,
+      "of": 4,
+      "rate": 0.25,
+      "wilson95": [
+       0.04558726080970055,
+       0.6993581574175981
+      ]
+     },
+     "flavoured": {
+      "count": 2,
+      "of": 2,
+      "rate": 1.0,
+      "wilson95": [
+       0.34238022750665303,
+       1.0
+      ]
+     },
+     "local": {
+      "count": 0,
+      "of": 8,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.32440756488388023
+      ]
+     },
+     "marked uncertain": {
+      "count": 1,
+      "of": 1,
+      "rate": 1.0,
+      "wilson95": [
+       0.20654931437723745,
+       1.0
+      ]
+     },
+     "misleading-name": {
+      "count": 1,
+      "of": 2,
+      "rate": 0.5,
+      "wilson95": [
+       0.09453120573423074,
+       0.9054687942657693
+      ]
+     },
+     "misspelling": {
+      "count": 3,
+      "of": 4,
+      "rate": 0.75,
+      "wilson95": [
+       0.30064184258240184,
+       0.9544127391902995
+      ]
+     },
+     "out-of-scope": {
+      "count": 3,
+      "of": 3,
+      "rate": 1.0,
+      "wilson95": [
+       0.4385029682449546,
+       1.0
+      ]
+     },
+     "package": {
+      "count": 1,
+      "of": 3,
+      "rate": 0.3333333333333333,
+      "wilson95": [
+       0.06149194472039621,
+       0.7923403991979522
+      ]
+     },
+     "plural": {
+      "count": 1,
+      "of": 1,
+      "rate": 1.0,
+      "wilson95": [
+       0.20654931437723745,
+       1.0
+      ]
+     },
+     "unsupported-claim": {
+      "count": 2,
+      "of": 2,
+      "rate": 1.0,
+      "wilson95": [
+       0.34238022750665303,
+       1.0
+      ]
+     }
+    },
+    "latencyPerPair": {
+     "p50_us": 2456.6,
+     "p95_us": 6434.8,
+     "samples": 1045
+    },
+    "proposalsByKind": {
+     "alias": {
+      "right": 1,
+      "wrong": 0,
+      "asked": 3,
+      "hasMatch": 4
+     },
+     "local": {
+      "right": 0,
+      "wrong": 0,
+      "asked": 8,
+      "hasMatch": 8
+     },
+     "package": {
+      "right": 1,
+      "wrong": 0,
+      "asked": 2,
+      "hasMatch": 3
+     },
+     "descriptive": {
+      "right": 1,
+      "wrong": 0,
+      "asked": 3,
+      "hasMatch": 4
+     },
+     "misspelling": {
+      "right": 3,
+      "wrong": 0,
+      "asked": 1,
+      "hasMatch": 4
+     },
+     "canonical": {
+      "right": 8,
+      "wrong": 0,
+      "asked": 0,
+      "hasMatch": 8
+     },
+     "misleading-name": {
+      "right": 0,
+      "wrong": 1,
+      "asked": 1,
+      "hasMatch": 0
+     },
+     "unsupported-claim": {
+      "right": 0,
+      "wrong": 0,
+      "asked": 2,
+      "hasMatch": 0
+     },
+     "flavoured": {
+      "right": 0,
+      "wrong": 0,
+      "asked": 2,
+      "hasMatch": 0
+     },
+     "plural": {
+      "right": 1,
+      "wrong": 0,
+      "asked": 0,
+      "hasMatch": 1
+     },
+     "category-difference": {
+      "right": 0,
+      "wrong": 0,
+      "asked": 2,
+      "hasMatch": 0
+     },
+     "out-of-scope": {
+      "right": 0,
+      "wrong": 0,
+      "asked": 3,
+      "hasMatch": 0
+     }
+    }
+   },
+   "dnn": {
+    "threshold": 0.66,
+    "accuracy": 0.8899521531100478,
+    "precision": 0.6956521739130435,
+    "recall": 0.5,
+    "f1": 0.5818181818181818,
+    "confusion": {
+     "tp": 16,
+     "fp": 7,
+     "fn": 16,
+     "tn": 170
+    },
+    "errorRates": {
+     "falsePositive": {
+      "count": 7,
+      "of": 177,
+      "rate": 0.03954802259887006,
+      "wilson95": [
+       0.019286895196037476,
+       0.0793711168386038
+      ]
+     },
+     "falseNegative": {
+      "count": 16,
+      "of": 32,
+      "rate": 0.5,
+      "wilson95": [
+       0.33630882869327483,
+       0.6636911713067252
+      ]
+     }
+    },
+    "mention": {
+     "mentions": 43,
+     "correct": 25,
+     "accuracy": 0.5813953488372093,
+     "wilson95": [
+      0.4332857738696422,
+      0.7161544907215082
+     ]
+    },
+    "mentionSlices": {
+     "alias": {
+      "count": 2,
+      "of": 4,
+      "rate": 0.5,
+      "wilson95": [
+       0.15003898915214947,
+       0.8499610108478506
+      ]
+     },
+     "canonical": {
+      "count": 8,
+      "of": 8,
+      "rate": 1.0,
+      "wilson95": [
+       0.6755924351161198,
+       1.0
+      ]
+     },
+     "category-difference": {
+      "count": 2,
+      "of": 2,
+      "rate": 1.0,
+      "wilson95": [
+       0.34238022750665303,
+       1.0
+      ]
+     },
+     "descriptive": {
+      "count": 1,
+      "of": 4,
+      "rate": 0.25,
+      "wilson95": [
+       0.04558726080970055,
+       0.6993581574175981
+      ]
+     },
+     "flavoured": {
+      "count": 2,
+      "of": 2,
+      "rate": 1.0,
+      "wilson95": [
+       0.34238022750665303,
+       1.0
+      ]
+     },
+     "local": {
+      "count": 0,
+      "of": 8,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.32440756488388023
+      ]
+     },
+     "marked uncertain": {
+      "count": 0,
+      "of": 1,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.7934506856227626
+      ]
+     },
+     "misleading-name": {
+      "count": 1,
+      "of": 2,
+      "rate": 0.5,
+      "wilson95": [
+       0.09453120573423074,
+       0.9054687942657693
+      ]
+     },
+     "misspelling": {
+      "count": 3,
+      "of": 4,
+      "rate": 0.75,
+      "wilson95": [
+       0.30064184258240184,
+       0.9544127391902995
+      ]
+     },
+     "out-of-scope": {
+      "count": 3,
+      "of": 3,
+      "rate": 1.0,
+      "wilson95": [
+       0.4385029682449546,
+       1.0
+      ]
+     },
+     "package": {
+      "count": 0,
+      "of": 3,
+      "rate": 0.0,
+      "wilson95": [
+       5.551115123125783e-17,
+       0.5614970317550454
+      ]
+     },
+     "plural": {
+      "count": 1,
+      "of": 1,
+      "rate": 1.0,
+      "wilson95": [
+       0.20654931437723745,
+       1.0
+      ]
+     },
+     "unsupported-claim": {
+      "count": 2,
+      "of": 2,
+      "rate": 1.0,
+      "wilson95": [
+       0.34238022750665303,
+       1.0
+      ]
+     }
+    },
+    "latencyPerPair": {
+     "p50_us": 4889.2,
+     "p95_us": 9209.6,
+     "samples": 1045
+    },
+    "proposalsByKind": {
+     "alias": {
+      "right": 2,
+      "wrong": 0,
+      "asked": 2,
+      "hasMatch": 4
+     },
+     "local": {
+      "right": 0,
+      "wrong": 0,
+      "asked": 8,
+      "hasMatch": 8
+     },
+     "package": {
+      "right": 0,
+      "wrong": 0,
+      "asked": 3,
+      "hasMatch": 3
+     },
+     "descriptive": {
+      "right": 1,
+      "wrong": 1,
+      "asked": 2,
+      "hasMatch": 4
+     },
+     "misspelling": {
+      "right": 3,
+      "wrong": 0,
+      "asked": 1,
+      "hasMatch": 4
+     },
+     "canonical": {
+      "right": 8,
+      "wrong": 0,
+      "asked": 0,
+      "hasMatch": 8
+     },
+     "misleading-name": {
+      "right": 0,
+      "wrong": 1,
+      "asked": 1,
+      "hasMatch": 0
+     },
+     "unsupported-claim": {
+      "right": 0,
+      "wrong": 0,
+      "asked": 2,
+      "hasMatch": 0
+     },
+     "flavoured": {
+      "right": 0,
+      "wrong": 0,
+      "asked": 2,
+      "hasMatch": 0
+     },
+     "plural": {
+      "right": 1,
+      "wrong": 0,
+      "asked": 0,
+      "hasMatch": 1
+     },
+     "category-difference": {
+      "right": 0,
+      "wrong": 0,
+      "asked": 2,
+      "hasMatch": 0
+     },
+     "out-of-scope": {
+      "right": 0,
+      "wrong": 0,
+      "asked": 3,
+      "hasMatch": 0
+     }
+    }
+   }
+  }
+ },
+ "cnnGeneratedProbe": {
+  "original": {
+   "seed": 20261225,
+   "accepted": 6,
+   "images": 600,
+   "byKind": {
+    "flat colour": 0,
+    "flat grey": 0,
+    "two-colour gradient": 2,
+    "pixel noise": 0,
+    "blurred noise": 0,
+    "random rectangles": 4
+   },
+   "sha256": "62366dc2d1e2aa77837369c15cbf4cf213208b16a68d655e4ed5ef4f31845a9a"
+  },
+  "new-seed": {
+   "seed": 512270391,
+   "accepted": 3,
+   "images": 600,
+   "byKind": {
+    "flat colour": 0,
+    "flat grey": 0,
+    "two-colour gradient": 2,
+    "pixel noise": 0,
+    "blurred noise": 0,
+    "random rectangles": 1
+   },
+   "sha256": "64aea38386d19202c0b5c9b9d12db007b598e67ced3ea87bf0b62e5f781c03eb"
+  },
+  "unfamiliar": {
+   "seed": 512270391,
+   "accepted": 5,
+   "images": 500,
+   "byKind": {
+    "stripes": 0,
+    "checkerboard": 1,
+    "page of text": 0,
+    "cloud texture": 0,
+    "shaded ball": 4
+   },
+   "sha256": "df2fe2ead4ce868066a2d2486e01cbe12c9b07c1960d790b0996e313cfcbd033"
+  }
+ },
+ "writtenScenarios": {
+  "rules": {
+   "asExpected": 27,
+   "of": 27
+  },
+  "requests": {
+   "asExpected": 38,
+   "of": 38
+  },
+  "rephrasedRequests": {
+   "asExpected": 28,
+   "of": 28
+  },
+  "benchmark": {
+   "asExpected": 37,
+   "of": 37
+  }
+ },
+ "searchBenchmark": {
+  "20261225": {
+   "seed": 20261225,
+   "instances": 150,
+   "solvableWithinBudget": 53,
+   "methods": {
+    "branch_and_bound": {
+     "agree": 150,
+     "worse": 0,
+     "noResult": 0,
+     "incomplete": 0,
+     "maxGapCents": 0,
+     "p50_ms": 3.74,
+     "p95_ms": 19.391
+    },
+    "astar": {
+     "agree": 150,
+     "worse": 0,
+     "noResult": 0,
+     "incomplete": 0,
+     "maxGapCents": 0,
+     "p50_ms": 2.96,
+     "p95_ms": 16.757
+    },
+    "exhaustive": {
+     "agree": 150,
+     "worse": 0,
+     "noResult": 0,
+     "incomplete": 0,
+     "maxGapCents": 0,
+     "p50_ms": 3.339,
+     "p95_ms": 17.885
+    },
+    "greedy": {
+     "agree": 135,
+     "worse": 14,
+     "noResult": 1,
+     "incomplete": 0,
+     "maxGapCents": 590,
+     "p50_ms": 0.853,
+     "p95_ms": 2.346
+    }
+   }
+  },
+  "512270391": {
+   "seed": 512270391,
+   "instances": 150,
+   "solvableWithinBudget": 60,
+   "methods": {
+    "branch_and_bound": {
+     "agree": 150,
+     "worse": 0,
+     "noResult": 0,
+     "incomplete": 0,
+     "maxGapCents": 0,
+     "p50_ms": 2.927,
+     "p95_ms": 16.46
+    },
+    "astar": {
+     "agree": 150,
+     "worse": 0,
+     "noResult": 0,
+     "incomplete": 0,
+     "maxGapCents": 0,
+     "p50_ms": 3.077,
+     "p95_ms": 15.057
+    },
+    "exhaustive": {
+     "agree": 150,
+     "worse": 0,
+     "noResult": 0,
+     "incomplete": 0,
+     "maxGapCents": 0,
+     "p50_ms": 2.913,
+     "p95_ms": 13.732
+    },
+    "greedy": {
+     "agree": 134,
+     "worse": 16,
+     "noResult": 0,
+     "incomplete": 0,
+     "maxGapCents": 760,
+     "p50_ms": 0.842,
+     "p95_ms": 2.729
+    }
+   }
+  },
+  "512270392": {
+   "seed": 512270392,
+   "instances": 150,
+   "solvableWithinBudget": 49,
+   "methods": {
+    "branch_and_bound": {
+     "agree": 150,
+     "worse": 0,
+     "noResult": 0,
+     "incomplete": 0,
+     "maxGapCents": 0,
+     "p50_ms": 3.445,
+     "p95_ms": 18.348
+    },
+    "astar": {
+     "agree": 150,
+     "worse": 0,
+     "noResult": 0,
+     "incomplete": 0,
+     "maxGapCents": 0,
+     "p50_ms": 3.217,
+     "p95_ms": 16.905
+    },
+    "exhaustive": {
+     "agree": 150,
+     "worse": 0,
+     "noResult": 0,
+     "incomplete": 0,
+     "maxGapCents": 0,
+     "p50_ms": 3.234,
+     "p95_ms": 18.933
+    },
+    "greedy": {
+     "agree": 134,
+     "worse": 14,
+     "noResult": 2,
+     "incomplete": 0,
+     "maxGapCents": 610,
+     "p50_ms": 0.838,
+     "p95_ms": 2.471
+    }
+   }
+  }
+ },
+ "algorithmsAgainstOracles": {
+  "20261225": [
+   {
+    "component": "nlp-extraction",
+    "candidate": "rules",
+    "cases": {
+     "count": 9,
+     "total": 9,
+     "rate": 1.0,
+     "wilson95": [
+      0.7008549515804559,
+      1.0
+     ]
+    },
+    "metrics": {
+     "fields": {
+      "count": 27,
+      "total": 27,
+      "rate": 1.0,
+      "wilson95": [
+       0.8754449702581328,
+       0.9999999999999998
+      ]
+     },
+     "fieldsNotInAnnotation": 0
+    }
+   },
+   {
+    "component": "symbolic-reasoning",
+    "candidate": "knowledge-rules",
+    "cases": {
+     "count": 16,
+     "total": 16,
+     "rate": 1.0,
+     "wilson95": [
+      0.8063923194655637,
+      1.0000000000000002
+     ]
+    },
+    "metrics": {
+     "feasibleCorrect": {
+      "count": 2,
+      "total": 2,
+      "rate": 1.0,
+      "wilson95": [
+       0.34238022750665303,
+       1.0
+      ]
+     },
+     "infeasibleRecognised": {
+      "count": 14,
+      "total": 14,
+      "rate": 1.0,
+      "wilson95": [
+       0.7846891972623643,
+       1.0
+      ]
+     },
+     "casesWithHardViolation": {
+      "count": 0,
+      "total": 16,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.1936076805344365
+      ]
+     },
+     "casesNotChecked": 0
+    }
+   },
+   {
+    "component": "search",
+    "candidate": "greedy",
+    "cases": {
+     "count": 30,
+     "total": 30,
+     "rate": 1.0,
+     "wilson95": [
+      0.8864866068260312,
+      0.9999999999999999
+     ]
+    },
+    "metrics": {
+     "feasibleCorrect": {
+      "count": 14,
+      "total": 14,
+      "rate": 1.0,
+      "wilson95": [
+       0.7846891972623643,
+       1.0
+      ]
+     },
+     "infeasibleRecognised": {
+      "count": 16,
+      "total": 16,
+      "rate": 1.0,
+      "wilson95": [
+       0.8063923194655637,
+       1.0000000000000002
+      ]
+     },
+     "casesWithHardViolation": {
+      "count": 0,
+      "total": 30,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.11351339317396876
+      ]
+     },
+     "casesNotChecked": 0,
+     "costCentsVersusOracle": {
+      "compared": 14,
+      "feasibleCases": 14,
+      "equal": 14,
+      "betterThanOracle": 0,
+      "meanGap": 0.0,
+      "largestGap": 0.0
+     },
+     "statesExplored": {
+      "cases": 30,
+      "median": 9.5,
+      "largest": 15
+     }
+    }
+   },
+   {
+    "component": "search",
+    "candidate": "branch_and_bound",
+    "cases": {
+     "count": 30,
+     "total": 30,
+     "rate": 1.0,
+     "wilson95": [
+      0.8864866068260312,
+      0.9999999999999999
+     ]
+    },
+    "metrics": {
+     "feasibleCorrect": {
+      "count": 14,
+      "total": 14,
+      "rate": 1.0,
+      "wilson95": [
+       0.7846891972623643,
+       1.0
+      ]
+     },
+     "infeasibleRecognised": {
+      "count": 16,
+      "total": 16,
+      "rate": 1.0,
+      "wilson95": [
+       0.8063923194655637,
+       1.0000000000000002
+      ]
+     },
+     "casesWithHardViolation": {
+      "count": 0,
+      "total": 30,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.11351339317396876
+      ]
+     },
+     "casesNotChecked": 0,
+     "costCentsVersusOracle": {
+      "compared": 14,
+      "feasibleCases": 14,
+      "equal": 14,
+      "betterThanOracle": 0,
+      "meanGap": 0.0,
+      "largestGap": 0.0
+     },
+     "statesExplored": {
+      "cases": 30,
+      "median": 61.5,
+      "largest": 131
+     }
+    }
+   },
+   {
+    "component": "fuzzy-ranking",
+    "candidate": "mamdani",
+    "cases": {
+     "count": 2,
+     "total": 2,
+     "rate": 1.0,
+     "wilson95": [
+      0.34238022750665303,
+      1.0
+     ]
+    },
+    "metrics": {
+     "feasibleCorrect": {
+      "count": 1,
+      "total": 1,
+      "rate": 1.0,
+      "wilson95": [
+       0.20654931437723745,
+       1.0
+      ]
+     },
+     "infeasibleRecognised": {
+      "count": 1,
+      "total": 1,
+      "rate": 1.0,
+      "wilson95": [
+       0.20654931437723745,
+       1.0
+      ]
+     },
+     "casesWithHardViolation": {
+      "count": 0,
+      "total": 2,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.6576197724933469
+      ]
+     },
+     "casesNotChecked": 0
+    }
+   },
+   {
+    "component": "pantry-balance",
+    "candidate": "search-balances",
+    "cases": {
+     "count": 5,
+     "total": 5,
+     "rate": 1.0,
+     "wilson95": [
+      0.5655175352168251,
+      1.0
+     ]
+    },
+    "metrics": {
+     "feasibleCorrect": {
+      "count": 5,
+      "total": 5,
+      "rate": 1.0,
+      "wilson95": [
+       0.5655175352168251,
+       1.0
+      ]
+     },
+     "infeasibleRecognised": {
+      "count": 0,
+      "total": 0,
+      "rate": null,
+      "wilson95": null
+     },
+     "balancesConserved": {
+      "count": 10,
+      "total": 10,
+      "rate": 1.0,
+      "wilson95": [
+       0.7224672001371107,
+       0.9999999999999999
+      ]
+     }
+    }
+   },
+   {
+    "component": "multi-day-planning",
+    "candidate": "planner",
+    "cases": {
+     "count": 24,
+     "total": 24,
+     "rate": 1.0,
+     "wilson95": [
+      0.8620237953250198,
+      1.0
+     ]
+    },
+    "metrics": {
+     "feasibleCorrect": {
+      "count": 19,
+      "total": 19,
+      "rate": 1.0,
+      "wilson95": [
+       0.8318207759473837,
+       1.0
+      ]
+     },
+     "infeasibleRecognised": {
+      "count": 5,
+      "total": 5,
+      "rate": 1.0,
+      "wilson95": [
+       0.5655175352168251,
+       1.0
+      ]
+     },
+     "casesWithHardViolation": {
+      "count": 0,
+      "total": 24,
+      "rate": 0.0,
+      "wilson95": [
+       1.3877787807814457e-17,
+       0.13797620467498017
+      ]
+     },
+     "casesNotChecked": 0,
+     "balancesConserved": {
+      "count": 57,
+      "total": 57,
+      "rate": 1.0,
+      "wilson95": [
+       0.9368611651470209,
+       0.9999999999999998
+      ]
+     },
+     "costCentsVersusOracle": {
+      "compared": 19,
+      "feasibleCases": 19,
+      "equal": 19,
+      "betterThanOracle": 0,
+      "meanGap": 0.0,
+      "largestGap": 0.0
+     }
+    }
+   },
+   {
+    "component": "plan-repair",
+    "candidate": "repair",
+    "cases": {
+     "count": 24,
+     "total": 24,
+     "rate": 1.0,
+     "wilson95": [
+      0.8620237953250198,
+      1.0
+     ]
+    },
+    "metrics": {
+     "feasibleCorrect": {
+      "count": 16,
+      "total": 16,
+      "rate": 1.0,
+      "wilson95": [
+       0.8063923194655637,
+       1.0000000000000002
+      ]
+     },
+     "infeasibleRecognised": {
+      "count": 8,
+      "total": 8,
+      "rate": 1.0,
+      "wilson95": [
+       0.6755924351161198,
+       1.0
+      ]
+     },
+     "casesWithHardViolation": {
+      "count": 0,
+      "total": 24,
+      "rate": 0.0,
+      "wilson95": [
+       1.3877787807814457e-17,
+       0.13797620467498017
+      ]
+     },
+     "casesNotChecked": 0,
+     "changedEntriesVersusOracle": {
+      "compared": 16,
+      "feasibleCases": 16,
+      "equal": 16,
+      "betterThanOracle": 0,
+      "meanGap": 0.0,
+      "largestGap": 0.0
+     }
+    }
+   },
+   {
+    "component": "what-if",
+    "candidate": "what-if",
+    "cases": {
+     "count": 26,
+     "total": 26,
+     "rate": 1.0,
+     "wilson95": [
+      0.8712710781407846,
+      1.0
+     ]
+    },
+    "metrics": {
+     "feasibleCorrect": {
+      "count": 19,
+      "total": 19,
+      "rate": 1.0,
+      "wilson95": [
+       0.8318207759473837,
+       1.0
+      ]
+     },
+     "infeasibleRecognised": {
+      "count": 7,
+      "total": 7,
+      "rate": 1.0,
+      "wilson95": [
+       0.6456695649333126,
+       1.0
+      ]
+     },
+     "casesWithHardViolation": {
+      "count": 0,
+      "total": 26,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.1287289218592153
+      ]
+     },
+     "casesNotChecked": 0,
+     "deltaCentsVersusOracle": {
+      "compared": 19,
+      "feasibleCases": 19,
+      "equal": 19,
+      "betterThanOracle": 0,
+      "meanGap": 0.0,
+      "largestGap": 0.0
+     }
+    }
+   },
+   {
+    "component": "adaptive-learning",
+    "candidate": "increments",
+    "cases": {
+     "count": 40,
+     "total": 40,
+     "rate": 1.0,
+     "wilson95": [
+      0.9123783988027135,
+      1.0000000000000002
+     ]
+    },
+    "metrics": {
+     "feasibleCorrect": {
+      "count": 40,
+      "total": 40,
+      "rate": 1.0,
+      "wilson95": [
+       0.9123783988027135,
+       1.0000000000000002
+      ]
+     },
+     "infeasibleRecognised": {
+      "count": 0,
+      "total": 0,
+      "rate": null,
+      "wilson95": null
+     },
+     "casesWithHardViolation": {
+      "count": 0,
+      "total": 40,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.08762160119728664
+      ]
+     },
+     "casesNotChecked": 0,
+     "episodes": 40,
+     "meanReward": 0.95,
+     "meanStaticReward": 0.375,
+     "meanBestReward": 1,
+     "cumulativeRegret": 2
+    }
+   },
+   {
+    "component": "adaptive-learning",
+    "candidate": "increments",
+    "cases": {
+     "count": 5,
+     "total": 5,
+     "rate": 1.0,
+     "wilson95": [
+      0.5655175352168251,
+      1.0
+     ]
+    },
+    "metrics": {
+     "feasibleCorrect": {
+      "count": 2,
+      "total": 2,
+      "rate": 1.0,
+      "wilson95": [
+       0.34238022750665303,
+       1.0
+      ]
+     },
+     "infeasibleRecognised": {
+      "count": 3,
+      "total": 3,
+      "rate": 1.0,
+      "wilson95": [
+       0.4385029682449546,
+       1.0
+      ]
+     },
+     "casesWithHardViolation": {
+      "count": 0,
+      "total": 5,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.43448246478317476
+      ]
+     },
+     "casesNotChecked": 0,
+     "episodes": 0
+    }
+   }
+  ],
+  "512270391": [
+   {
+    "component": "nlp-extraction",
+    "candidate": "rules",
+    "cases": {
+     "count": 9,
+     "total": 9,
+     "rate": 1.0,
+     "wilson95": [
+      0.7008549515804559,
+      1.0
+     ]
+    },
+    "metrics": {
+     "fields": {
+      "count": 27,
+      "total": 27,
+      "rate": 1.0,
+      "wilson95": [
+       0.8754449702581328,
+       0.9999999999999998
+      ]
+     },
+     "fieldsNotInAnnotation": 0
+    }
+   },
+   {
+    "component": "symbolic-reasoning",
+    "candidate": "knowledge-rules",
+    "cases": {
+     "count": 16,
+     "total": 16,
+     "rate": 1.0,
+     "wilson95": [
+      0.8063923194655637,
+      1.0000000000000002
+     ]
+    },
+    "metrics": {
+     "feasibleCorrect": {
+      "count": 2,
+      "total": 2,
+      "rate": 1.0,
+      "wilson95": [
+       0.34238022750665303,
+       1.0
+      ]
+     },
+     "infeasibleRecognised": {
+      "count": 14,
+      "total": 14,
+      "rate": 1.0,
+      "wilson95": [
+       0.7846891972623643,
+       1.0
+      ]
+     },
+     "casesWithHardViolation": {
+      "count": 0,
+      "total": 16,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.1936076805344365
+      ]
+     },
+     "casesNotChecked": 0
+    }
+   },
+   {
+    "component": "search",
+    "candidate": "greedy",
+    "cases": {
+     "count": 30,
+     "total": 30,
+     "rate": 1.0,
+     "wilson95": [
+      0.8864866068260312,
+      0.9999999999999999
+     ]
+    },
+    "metrics": {
+     "feasibleCorrect": {
+      "count": 17,
+      "total": 17,
+      "rate": 1.0,
+      "wilson95": [
+       0.8156818649911483,
+       1.0
+      ]
+     },
+     "infeasibleRecognised": {
+      "count": 13,
+      "total": 13,
+      "rate": 1.0,
+      "wilson95": [
+       0.7719046276458016,
+       0.9999999999999999
+      ]
+     },
+     "casesWithHardViolation": {
+      "count": 0,
+      "total": 30,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.11351339317396876
+      ]
+     },
+     "casesNotChecked": 0,
+     "costCentsVersusOracle": {
+      "compared": 17,
+      "feasibleCases": 17,
+      "equal": 16,
+      "betterThanOracle": 0,
+      "meanGap": 2.9411764705882355,
+      "largestGap": 50.0
+     },
+     "statesExplored": {
+      "cases": 30,
+      "median": 11.0,
+      "largest": 16
+     }
+    }
+   },
+   {
+    "component": "search",
+    "candidate": "branch_and_bound",
+    "cases": {
+     "count": 30,
+     "total": 30,
+     "rate": 1.0,
+     "wilson95": [
+      0.8864866068260312,
+      0.9999999999999999
+     ]
+    },
+    "metrics": {
+     "feasibleCorrect": {
+      "count": 17,
+      "total": 17,
+      "rate": 1.0,
+      "wilson95": [
+       0.8156818649911483,
+       1.0
+      ]
+     },
+     "infeasibleRecognised": {
+      "count": 13,
+      "total": 13,
+      "rate": 1.0,
+      "wilson95": [
+       0.7719046276458016,
+       0.9999999999999999
+      ]
+     },
+     "casesWithHardViolation": {
+      "count": 0,
+      "total": 30,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.11351339317396876
+      ]
+     },
+     "casesNotChecked": 0,
+     "costCentsVersusOracle": {
+      "compared": 17,
+      "feasibleCases": 17,
+      "equal": 17,
+      "betterThanOracle": 0,
+      "meanGap": 0.0,
+      "largestGap": 0.0
+     },
+     "statesExplored": {
+      "cases": 30,
+      "median": 50.5,
+      "largest": 211
+     }
+    }
+   },
+   {
+    "component": "fuzzy-ranking",
+    "candidate": "mamdani",
+    "cases": {
+     "count": 2,
+     "total": 2,
+     "rate": 1.0,
+     "wilson95": [
+      0.34238022750665303,
+      1.0
+     ]
+    },
+    "metrics": {
+     "feasibleCorrect": {
+      "count": 1,
+      "total": 1,
+      "rate": 1.0,
+      "wilson95": [
+       0.20654931437723745,
+       1.0
+      ]
+     },
+     "infeasibleRecognised": {
+      "count": 1,
+      "total": 1,
+      "rate": 1.0,
+      "wilson95": [
+       0.20654931437723745,
+       1.0
+      ]
+     },
+     "casesWithHardViolation": {
+      "count": 0,
+      "total": 2,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.6576197724933469
+      ]
+     },
+     "casesNotChecked": 0
+    }
+   },
+   {
+    "component": "pantry-balance",
+    "candidate": "search-balances",
+    "cases": {
+     "count": 5,
+     "total": 5,
+     "rate": 1.0,
+     "wilson95": [
+      0.5655175352168251,
+      1.0
+     ]
+    },
+    "metrics": {
+     "feasibleCorrect": {
+      "count": 5,
+      "total": 5,
+      "rate": 1.0,
+      "wilson95": [
+       0.5655175352168251,
+       1.0
+      ]
+     },
+     "infeasibleRecognised": {
+      "count": 0,
+      "total": 0,
+      "rate": null,
+      "wilson95": null
+     },
+     "balancesConserved": {
+      "count": 10,
+      "total": 10,
+      "rate": 1.0,
+      "wilson95": [
+       0.7224672001371107,
+       0.9999999999999999
+      ]
+     }
+    }
+   },
+   {
+    "component": "multi-day-planning",
+    "candidate": "planner",
+    "cases": {
+     "count": 24,
+     "total": 24,
+     "rate": 1.0,
+     "wilson95": [
+      0.8620237953250198,
+      1.0
+     ]
+    },
+    "metrics": {
+     "feasibleCorrect": {
+      "count": 21,
+      "total": 21,
+      "rate": 1.0,
+      "wilson95": [
+       0.8453609810751531,
+       1.0
+      ]
+     },
+     "infeasibleRecognised": {
+      "count": 3,
+      "total": 3,
+      "rate": 1.0,
+      "wilson95": [
+       0.4385029682449546,
+       1.0
+      ]
+     },
+     "casesWithHardViolation": {
+      "count": 0,
+      "total": 24,
+      "rate": 0.0,
+      "wilson95": [
+       1.3877787807814457e-17,
+       0.13797620467498017
+      ]
+     },
+     "casesNotChecked": 0,
+     "balancesConserved": {
+      "count": 63,
+      "total": 63,
+      "rate": 1.0,
+      "wilson95": [
+       0.9425288004111484,
+       1.0
+      ]
+     },
+     "costCentsVersusOracle": {
+      "compared": 21,
+      "feasibleCases": 21,
+      "equal": 21,
+      "betterThanOracle": 0,
+      "meanGap": 0.0,
+      "largestGap": 0.0
+     }
+    }
+   },
+   {
+    "component": "plan-repair",
+    "candidate": "repair",
+    "cases": {
+     "count": 24,
+     "total": 24,
+     "rate": 1.0,
+     "wilson95": [
+      0.8620237953250198,
+      1.0
+     ]
+    },
+    "metrics": {
+     "feasibleCorrect": {
+      "count": 24,
+      "total": 24,
+      "rate": 1.0,
+      "wilson95": [
+       0.8620237953250198,
+       1.0
+      ]
+     },
+     "infeasibleRecognised": {
+      "count": 0,
+      "total": 0,
+      "rate": null,
+      "wilson95": null
+     },
+     "casesWithHardViolation": {
+      "count": 0,
+      "total": 24,
+      "rate": 0.0,
+      "wilson95": [
+       1.3877787807814457e-17,
+       0.13797620467498017
+      ]
+     },
+     "casesNotChecked": 0,
+     "changedEntriesVersusOracle": {
+      "compared": 24,
+      "feasibleCases": 24,
+      "equal": 24,
+      "betterThanOracle": 0,
+      "meanGap": 0.0,
+      "largestGap": 0.0
+     }
+    }
+   },
+   {
+    "component": "what-if",
+    "candidate": "what-if",
+    "cases": {
+     "count": 26,
+     "total": 26,
+     "rate": 1.0,
+     "wilson95": [
+      0.8712710781407846,
+      1.0
+     ]
+    },
+    "metrics": {
+     "feasibleCorrect": {
+      "count": 20,
+      "total": 20,
+      "rate": 1.0,
+      "wilson95": [
+       0.8388748419471806,
+       1.0
+      ]
+     },
+     "infeasibleRecognised": {
+      "count": 6,
+      "total": 6,
+      "rate": 1.0,
+      "wilson95": [
+       0.6096657120978346,
+       1.0
+      ]
+     },
+     "casesWithHardViolation": {
+      "count": 0,
+      "total": 26,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.1287289218592153
+      ]
+     },
+     "casesNotChecked": 0,
+     "deltaCentsVersusOracle": {
+      "compared": 20,
+      "feasibleCases": 20,
+      "equal": 20,
+      "betterThanOracle": 0,
+      "meanGap": 0.0,
+      "largestGap": 0.0
+     }
+    }
+   },
+   {
+    "component": "adaptive-learning",
+    "candidate": "increments",
+    "cases": {
+     "count": 40,
+     "total": 40,
+     "rate": 1.0,
+     "wilson95": [
+      0.9123783988027135,
+      1.0000000000000002
+     ]
+    },
+    "metrics": {
+     "feasibleCorrect": {
+      "count": 40,
+      "total": 40,
+      "rate": 1.0,
+      "wilson95": [
+       0.9123783988027135,
+       1.0000000000000002
+      ]
+     },
+     "infeasibleRecognised": {
+      "count": 0,
+      "total": 0,
+      "rate": null,
+      "wilson95": null
+     },
+     "casesWithHardViolation": {
+      "count": 0,
+      "total": 40,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.08762160119728664
+      ]
+     },
+     "casesNotChecked": 0,
+     "episodes": 40,
+     "meanReward": 0.975,
+     "meanStaticReward": 0.325,
+     "meanBestReward": 1,
+     "cumulativeRegret": 1
+    }
+   },
+   {
+    "component": "adaptive-learning",
+    "candidate": "increments",
+    "cases": {
+     "count": 5,
+     "total": 5,
+     "rate": 1.0,
+     "wilson95": [
+      0.5655175352168251,
+      1.0
+     ]
+    },
+    "metrics": {
+     "feasibleCorrect": {
+      "count": 2,
+      "total": 2,
+      "rate": 1.0,
+      "wilson95": [
+       0.34238022750665303,
+       1.0
+      ]
+     },
+     "infeasibleRecognised": {
+      "count": 3,
+      "total": 3,
+      "rate": 1.0,
+      "wilson95": [
+       0.4385029682449546,
+       1.0
+      ]
+     },
+     "casesWithHardViolation": {
+      "count": 0,
+      "total": 5,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.43448246478317476
+      ]
+     },
+     "casesNotChecked": 0,
+     "episodes": 0
+    }
+   }
+  ],
+  "512270392": [
+   {
+    "component": "nlp-extraction",
+    "candidate": "rules",
+    "cases": {
+     "count": 9,
+     "total": 9,
+     "rate": 1.0,
+     "wilson95": [
+      0.7008549515804559,
+      1.0
+     ]
+    },
+    "metrics": {
+     "fields": {
+      "count": 27,
+      "total": 27,
+      "rate": 1.0,
+      "wilson95": [
+       0.8754449702581328,
+       0.9999999999999998
+      ]
+     },
+     "fieldsNotInAnnotation": 0
+    }
+   },
+   {
+    "component": "symbolic-reasoning",
+    "candidate": "knowledge-rules",
+    "cases": {
+     "count": 16,
+     "total": 16,
+     "rate": 1.0,
+     "wilson95": [
+      0.8063923194655637,
+      1.0000000000000002
+     ]
+    },
+    "metrics": {
+     "feasibleCorrect": {
+      "count": 2,
+      "total": 2,
+      "rate": 1.0,
+      "wilson95": [
+       0.34238022750665303,
+       1.0
+      ]
+     },
+     "infeasibleRecognised": {
+      "count": 14,
+      "total": 14,
+      "rate": 1.0,
+      "wilson95": [
+       0.7846891972623643,
+       1.0
+      ]
+     },
+     "casesWithHardViolation": {
+      "count": 0,
+      "total": 16,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.1936076805344365
+      ]
+     },
+     "casesNotChecked": 0
+    }
+   },
+   {
+    "component": "search",
+    "candidate": "greedy",
+    "cases": {
+     "count": 30,
+     "total": 30,
+     "rate": 1.0,
+     "wilson95": [
+      0.8864866068260312,
+      0.9999999999999999
+     ]
+    },
+    "metrics": {
+     "feasibleCorrect": {
+      "count": 17,
+      "total": 17,
+      "rate": 1.0,
+      "wilson95": [
+       0.8156818649911483,
+       1.0
+      ]
+     },
+     "infeasibleRecognised": {
+      "count": 13,
+      "total": 13,
+      "rate": 1.0,
+      "wilson95": [
+       0.7719046276458016,
+       0.9999999999999999
+      ]
+     },
+     "casesWithHardViolation": {
+      "count": 0,
+      "total": 30,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.11351339317396876
+      ]
+     },
+     "casesNotChecked": 0,
+     "costCentsVersusOracle": {
+      "compared": 17,
+      "feasibleCases": 17,
+      "equal": 13,
+      "betterThanOracle": 0,
+      "meanGap": 58.8235294117647,
+      "largestGap": 460.0
+     },
+     "statesExplored": {
+      "cases": 30,
+      "median": 11.0,
+      "largest": 16
+     }
+    }
+   },
+   {
+    "component": "search",
+    "candidate": "branch_and_bound",
+    "cases": {
+     "count": 30,
+     "total": 30,
+     "rate": 1.0,
+     "wilson95": [
+      0.8864866068260312,
+      0.9999999999999999
+     ]
+    },
+    "metrics": {
+     "feasibleCorrect": {
+      "count": 17,
+      "total": 17,
+      "rate": 1.0,
+      "wilson95": [
+       0.8156818649911483,
+       1.0
+      ]
+     },
+     "infeasibleRecognised": {
+      "count": 13,
+      "total": 13,
+      "rate": 1.0,
+      "wilson95": [
+       0.7719046276458016,
+       0.9999999999999999
+      ]
+     },
+     "casesWithHardViolation": {
+      "count": 0,
+      "total": 30,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.11351339317396876
+      ]
+     },
+     "casesNotChecked": 0,
+     "costCentsVersusOracle": {
+      "compared": 17,
+      "feasibleCases": 17,
+      "equal": 17,
+      "betterThanOracle": 0,
+      "meanGap": 0.0,
+      "largestGap": 0.0
+     },
+     "statesExplored": {
+      "cases": 30,
+      "median": 61.0,
+      "largest": 199
+     }
+    }
+   },
+   {
+    "component": "fuzzy-ranking",
+    "candidate": "mamdani",
+    "cases": {
+     "count": 2,
+     "total": 2,
+     "rate": 1.0,
+     "wilson95": [
+      0.34238022750665303,
+      1.0
+     ]
+    },
+    "metrics": {
+     "feasibleCorrect": {
+      "count": 1,
+      "total": 1,
+      "rate": 1.0,
+      "wilson95": [
+       0.20654931437723745,
+       1.0
+      ]
+     },
+     "infeasibleRecognised": {
+      "count": 1,
+      "total": 1,
+      "rate": 1.0,
+      "wilson95": [
+       0.20654931437723745,
+       1.0
+      ]
+     },
+     "casesWithHardViolation": {
+      "count": 0,
+      "total": 2,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.6576197724933469
+      ]
+     },
+     "casesNotChecked": 0
+    }
+   },
+   {
+    "component": "pantry-balance",
+    "candidate": "search-balances",
+    "cases": {
+     "count": 5,
+     "total": 5,
+     "rate": 1.0,
+     "wilson95": [
+      0.5655175352168251,
+      1.0
+     ]
+    },
+    "metrics": {
+     "feasibleCorrect": {
+      "count": 5,
+      "total": 5,
+      "rate": 1.0,
+      "wilson95": [
+       0.5655175352168251,
+       1.0
+      ]
+     },
+     "infeasibleRecognised": {
+      "count": 0,
+      "total": 0,
+      "rate": null,
+      "wilson95": null
+     },
+     "balancesConserved": {
+      "count": 10,
+      "total": 10,
+      "rate": 1.0,
+      "wilson95": [
+       0.7224672001371107,
+       0.9999999999999999
+      ]
+     }
+    }
+   },
+   {
+    "component": "multi-day-planning",
+    "candidate": "planner",
+    "cases": {
+     "count": 24,
+     "total": 24,
+     "rate": 1.0,
+     "wilson95": [
+      0.8620237953250198,
+      1.0
+     ]
+    },
+    "metrics": {
+     "feasibleCorrect": {
+      "count": 21,
+      "total": 21,
+      "rate": 1.0,
+      "wilson95": [
+       0.8453609810751531,
+       1.0
+      ]
+     },
+     "infeasibleRecognised": {
+      "count": 3,
+      "total": 3,
+      "rate": 1.0,
+      "wilson95": [
+       0.4385029682449546,
+       1.0
+      ]
+     },
+     "casesWithHardViolation": {
+      "count": 0,
+      "total": 24,
+      "rate": 0.0,
+      "wilson95": [
+       1.3877787807814457e-17,
+       0.13797620467498017
+      ]
+     },
+     "casesNotChecked": 0,
+     "balancesConserved": {
+      "count": 63,
+      "total": 63,
+      "rate": 1.0,
+      "wilson95": [
+       0.9425288004111484,
+       1.0
+      ]
+     },
+     "costCentsVersusOracle": {
+      "compared": 21,
+      "feasibleCases": 21,
+      "equal": 21,
+      "betterThanOracle": 0,
+      "meanGap": 0.0,
+      "largestGap": 0.0
+     }
+    }
+   },
+   {
+    "component": "plan-repair",
+    "candidate": "repair",
+    "cases": {
+     "count": 24,
+     "total": 24,
+     "rate": 1.0,
+     "wilson95": [
+      0.8620237953250198,
+      1.0
+     ]
+    },
+    "metrics": {
+     "feasibleCorrect": {
+      "count": 17,
+      "total": 17,
+      "rate": 1.0,
+      "wilson95": [
+       0.8156818649911483,
+       1.0
+      ]
+     },
+     "infeasibleRecognised": {
+      "count": 7,
+      "total": 7,
+      "rate": 1.0,
+      "wilson95": [
+       0.6456695649333126,
+       1.0
+      ]
+     },
+     "casesWithHardViolation": {
+      "count": 0,
+      "total": 24,
+      "rate": 0.0,
+      "wilson95": [
+       1.3877787807814457e-17,
+       0.13797620467498017
+      ]
+     },
+     "casesNotChecked": 0,
+     "changedEntriesVersusOracle": {
+      "compared": 17,
+      "feasibleCases": 17,
+      "equal": 17,
+      "betterThanOracle": 0,
+      "meanGap": 0.0,
+      "largestGap": 0.0
+     }
+    }
+   },
+   {
+    "component": "what-if",
+    "candidate": "what-if",
+    "cases": {
+     "count": 26,
+     "total": 26,
+     "rate": 1.0,
+     "wilson95": [
+      0.8712710781407846,
+      1.0
+     ]
+    },
+    "metrics": {
+     "feasibleCorrect": {
+      "count": 23,
+      "total": 23,
+      "rate": 1.0,
+      "wilson95": [
+       0.8568833815495731,
+       1.0
+      ]
+     },
+     "infeasibleRecognised": {
+      "count": 3,
+      "total": 3,
+      "rate": 1.0,
+      "wilson95": [
+       0.4385029682449546,
+       1.0
+      ]
+     },
+     "casesWithHardViolation": {
+      "count": 0,
+      "total": 26,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.1287289218592153
+      ]
+     },
+     "casesNotChecked": 0,
+     "deltaCentsVersusOracle": {
+      "compared": 23,
+      "feasibleCases": 23,
+      "equal": 23,
+      "betterThanOracle": 0,
+      "meanGap": 0.0,
+      "largestGap": 0.0
+     }
+    }
+   },
+   {
+    "component": "adaptive-learning",
+    "candidate": "increments",
+    "cases": {
+     "count": 40,
+     "total": 40,
+     "rate": 1.0,
+     "wilson95": [
+      0.9123783988027135,
+      1.0000000000000002
+     ]
+    },
+    "metrics": {
+     "feasibleCorrect": {
+      "count": 40,
+      "total": 40,
+      "rate": 1.0,
+      "wilson95": [
+       0.9123783988027135,
+       1.0000000000000002
+      ]
+     },
+     "infeasibleRecognised": {
+      "count": 0,
+      "total": 0,
+      "rate": null,
+      "wilson95": null
+     },
+     "casesWithHardViolation": {
+      "count": 0,
+      "total": 40,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.08762160119728664
+      ]
+     },
+     "casesNotChecked": 0,
+     "episodes": 40,
+     "meanReward": 0.95,
+     "meanStaticReward": 0.3,
+     "meanBestReward": 1,
+     "cumulativeRegret": 2
+    }
+   },
+   {
+    "component": "adaptive-learning",
+    "candidate": "increments",
+    "cases": {
+     "count": 5,
+     "total": 5,
+     "rate": 1.0,
+     "wilson95": [
+      0.5655175352168251,
+      1.0
+     ]
+    },
+    "metrics": {
+     "feasibleCorrect": {
+      "count": 2,
+      "total": 2,
+      "rate": 1.0,
+      "wilson95": [
+       0.34238022750665303,
+       1.0
+      ]
+     },
+     "infeasibleRecognised": {
+      "count": 3,
+      "total": 3,
+      "rate": 1.0,
+      "wilson95": [
+       0.4385029682449546,
+       1.0
+      ]
+     },
+     "casesWithHardViolation": {
+      "count": 0,
+      "total": 5,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.43448246478317476
+      ]
+     },
+     "casesNotChecked": 0,
+     "episodes": 0
+    }
+   }
+  ]
+ }
+}

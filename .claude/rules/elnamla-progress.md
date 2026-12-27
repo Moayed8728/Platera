@@ -21,7 +21,7 @@ Last updated: 28 December 2026.
 1. Both tests wait only for people: Moayed and Omar Elnamla each accept both checksums on #42, Moayed confirms CNN version 3 and authorises both runs, Omar Elnamla confirms the two image items. Then enter the dates and links in `final-test-protocol.json`.
 2. Moayed's private files are in `C:/Platera-review/phase5-transfer-20261228`, checked. After the approvals, install them with its `INSTALL_PRIVATE.py`. Never put them in Git.
 3. The 40 requests in `C:/Platera-review/phase5-acceptance-ec8ee6b` ([steps](../../docs/evaluation/HUMAN_JUDGMENTS.md)) wait for a decision on Moayed's [amendment](../../docs/evaluation/phase5/ACCEPTANCE-AMENDMENT.md). If they stay, Omar Elnamla writes them without AI. Never put a finished sheet in Git or show it to Moayed.
-4. After Moayed authorises it: run each protected test **once**, then fill in the model decisions in the report.
+4. After Moayed authorises it: run each protected test **once**, then publish the summary from `scripts/phase5_results.py` and fill in the model decisions in the report. Keep the raw matching result out of Git: it lists the test names.
 5. Changing a scoring script changes the checksum. Put the new hash in `final-test-protocol.json` or `human-judgments-protocol.json` and ask both people again.
 
 Still open from Phase 4: Omar Elnamla confirms the reviews in the [acceptance record](../../docs/handovers/PHASE4-ACCEPTANCE.md), and a person other than Omar Elnamla reviews this work.

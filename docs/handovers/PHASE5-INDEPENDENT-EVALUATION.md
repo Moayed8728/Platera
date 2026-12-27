@@ -207,6 +207,8 @@ Java suite with PostgreSQL 17.10 and the Python service: **343 of 343 passed.** 
 | `scripts/tests` in the CI environment, 28 December | 112 passed, 11 skipped (image and scikit-learn tests, which the row above covers) |
 | `scripts/tests` after PR #125, 28 December, with the `ai-service` environment | 121 passed, 11 skipped |
 | The same image, model and protocol tests in the training environment, 28 December | 37 passed; 2 could not run there because a package of the AI service is missing. Both passed in the row above |
+| `scripts/tests` with the new results summary, 28 December | 132 passed, 11 skipped |
+| Practice run of both final tests on Omar Elnamla's computer, in a throwaway copy with stand-in data and simulated approvals | Both finished: 11 s (ANN and DNN), 28 s (CNN, with 300 validation photos and 200 generated images). A second run was refused. No protected name or photo was used, and the practice scores mean nothing |
 | Flutter, Docker Compose, GitHub CI | Not run: no app or service code changed, and CI starts with a pull request |
 
 No evaluation dashboard was added, because the requirements do not ask for one. The aggregate record below has the run ID, versions, counts and hashes for your report.
@@ -227,6 +229,12 @@ uv run --locked --script scripts/matching_baselines.py --neural ai-service --out
 uv --directory ai-service/training run --locked python ../../scripts/cnn_rejection_probe.py --photo-gate --seed 512270391 --out <new file>.json
 uv --directory ai-service run --locked python ../scripts/evaluation_smoke.py --seed 512270391
 uv --directory ai-service run --locked python ../scripts/responsible_ai_scenarios.py --seed 512270391
+```
+
+After the final runs, publish the summary and not the raw matching result, which lists the test names with their answers. The summary has the metrics and applies the signed pass rules:
+
+```sh
+uv run --no-project --python 3.12 python scripts/phase5_results.py --out docs/evaluation/phase5/final-results.json
 ```
 
 The other new seed is 512270392. The final commands are in the [protocol](../evaluation/FINAL_TEST_PROTOCOL.md).

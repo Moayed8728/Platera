@@ -1,0 +1,4356 @@
+{
+  "config": {
+    "seeds": [
+      701,
+      702,
+      703,
+      704,
+      705,
+      706,
+      707,
+      708,
+      709,
+      710,
+      711,
+      712
+    ],
+    "preferred": [
+      1,
+      2
+    ],
+    "trainingEpisodes": 20,
+    "evaluationEpisodes": 20,
+    "evidence": "SIMULATED_PREFERENCE",
+    "sourceSha256": "bad5aa3de9def8cd853f34c1585df8a8716a2db1c5bd81fd95b0c78d1f6e212e"
+  },
+  "records": [
+    {
+      "seed": 701,
+      "preferredIngredient": 1,
+      "episode": 0,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 701,
+      "preferredIngredient": 1,
+      "episode": 1,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 701,
+      "preferredIngredient": 1,
+      "episode": 2,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 701,
+      "preferredIngredient": 1,
+      "episode": 3,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 701,
+      "preferredIngredient": 1,
+      "episode": 4,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 701,
+      "preferredIngredient": 1,
+      "episode": 5,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 701,
+      "preferredIngredient": 1,
+      "episode": 6,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 701,
+      "preferredIngredient": 1,
+      "episode": 7,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 701,
+      "preferredIngredient": 1,
+      "episode": 8,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 701,
+      "preferredIngredient": 1,
+      "episode": 9,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 701,
+      "preferredIngredient": 1,
+      "episode": 10,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 701,
+      "preferredIngredient": 1,
+      "episode": 11,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 701,
+      "preferredIngredient": 1,
+      "episode": 12,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 701,
+      "preferredIngredient": 1,
+      "episode": 13,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 701,
+      "preferredIngredient": 1,
+      "episode": 14,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 701,
+      "preferredIngredient": 1,
+      "episode": 15,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 701,
+      "preferredIngredient": 1,
+      "episode": 16,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 701,
+      "preferredIngredient": 1,
+      "episode": 17,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 701,
+      "preferredIngredient": 1,
+      "episode": 18,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 701,
+      "preferredIngredient": 1,
+      "episode": 19,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 701,
+      "preferredIngredient": 2,
+      "episode": 0,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 701,
+      "preferredIngredient": 2,
+      "episode": 1,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 701,
+      "preferredIngredient": 2,
+      "episode": 2,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 701,
+      "preferredIngredient": 2,
+      "episode": 3,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 701,
+      "preferredIngredient": 2,
+      "episode": 4,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 701,
+      "preferredIngredient": 2,
+      "episode": 5,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 701,
+      "preferredIngredient": 2,
+      "episode": 6,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 701,
+      "preferredIngredient": 2,
+      "episode": 7,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 701,
+      "preferredIngredient": 2,
+      "episode": 8,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 701,
+      "preferredIngredient": 2,
+      "episode": 9,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 701,
+      "preferredIngredient": 2,
+      "episode": 10,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 701,
+      "preferredIngredient": 2,
+      "episode": 11,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 701,
+      "preferredIngredient": 2,
+      "episode": 12,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 701,
+      "preferredIngredient": 2,
+      "episode": 13,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 701,
+      "preferredIngredient": 2,
+      "episode": 14,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 701,
+      "preferredIngredient": 2,
+      "episode": 15,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 701,
+      "preferredIngredient": 2,
+      "episode": 16,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 701,
+      "preferredIngredient": 2,
+      "episode": 17,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 701,
+      "preferredIngredient": 2,
+      "episode": 18,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 701,
+      "preferredIngredient": 2,
+      "episode": 19,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 702,
+      "preferredIngredient": 1,
+      "episode": 0,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 702,
+      "preferredIngredient": 1,
+      "episode": 1,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 702,
+      "preferredIngredient": 1,
+      "episode": 2,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 702,
+      "preferredIngredient": 1,
+      "episode": 3,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 702,
+      "preferredIngredient": 1,
+      "episode": 4,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 702,
+      "preferredIngredient": 1,
+      "episode": 5,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 702,
+      "preferredIngredient": 1,
+      "episode": 6,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 702,
+      "preferredIngredient": 1,
+      "episode": 7,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 702,
+      "preferredIngredient": 1,
+      "episode": 8,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 702,
+      "preferredIngredient": 1,
+      "episode": 9,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 702,
+      "preferredIngredient": 1,
+      "episode": 10,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 702,
+      "preferredIngredient": 1,
+      "episode": 11,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 702,
+      "preferredIngredient": 1,
+      "episode": 12,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 702,
+      "preferredIngredient": 1,
+      "episode": 13,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 702,
+      "preferredIngredient": 1,
+      "episode": 14,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 702,
+      "preferredIngredient": 1,
+      "episode": 15,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 702,
+      "preferredIngredient": 1,
+      "episode": 16,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 702,
+      "preferredIngredient": 1,
+      "episode": 17,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 702,
+      "preferredIngredient": 1,
+      "episode": 18,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 702,
+      "preferredIngredient": 1,
+      "episode": 19,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 702,
+      "preferredIngredient": 2,
+      "episode": 0,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 702,
+      "preferredIngredient": 2,
+      "episode": 1,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 702,
+      "preferredIngredient": 2,
+      "episode": 2,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 702,
+      "preferredIngredient": 2,
+      "episode": 3,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 702,
+      "preferredIngredient": 2,
+      "episode": 4,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 702,
+      "preferredIngredient": 2,
+      "episode": 5,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 702,
+      "preferredIngredient": 2,
+      "episode": 6,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 702,
+      "preferredIngredient": 2,
+      "episode": 7,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 702,
+      "preferredIngredient": 2,
+      "episode": 8,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 702,
+      "preferredIngredient": 2,
+      "episode": 9,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 702,
+      "preferredIngredient": 2,
+      "episode": 10,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 702,
+      "preferredIngredient": 2,
+      "episode": 11,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 702,
+      "preferredIngredient": 2,
+      "episode": 12,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 702,
+      "preferredIngredient": 2,
+      "episode": 13,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 702,
+      "preferredIngredient": 2,
+      "episode": 14,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 702,
+      "preferredIngredient": 2,
+      "episode": 15,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 702,
+      "preferredIngredient": 2,
+      "episode": 16,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 702,
+      "preferredIngredient": 2,
+      "episode": 17,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 702,
+      "preferredIngredient": 2,
+      "episode": 18,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 702,
+      "preferredIngredient": 2,
+      "episode": 19,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 703,
+      "preferredIngredient": 1,
+      "episode": 0,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 703,
+      "preferredIngredient": 1,
+      "episode": 1,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 703,
+      "preferredIngredient": 1,
+      "episode": 2,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 703,
+      "preferredIngredient": 1,
+      "episode": 3,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 703,
+      "preferredIngredient": 1,
+      "episode": 4,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 703,
+      "preferredIngredient": 1,
+      "episode": 5,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 703,
+      "preferredIngredient": 1,
+      "episode": 6,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 703,
+      "preferredIngredient": 1,
+      "episode": 7,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 703,
+      "preferredIngredient": 1,
+      "episode": 8,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 703,
+      "preferredIngredient": 1,
+      "episode": 9,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 703,
+      "preferredIngredient": 1,
+      "episode": 10,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 703,
+      "preferredIngredient": 1,
+      "episode": 11,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 703,
+      "preferredIngredient": 1,
+      "episode": 12,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 703,
+      "preferredIngredient": 1,
+      "episode": 13,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 703,
+      "preferredIngredient": 1,
+      "episode": 14,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 703,
+      "preferredIngredient": 1,
+      "episode": 15,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 703,
+      "preferredIngredient": 1,
+      "episode": 16,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 703,
+      "preferredIngredient": 1,
+      "episode": 17,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 703,
+      "preferredIngredient": 1,
+      "episode": 18,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 703,
+      "preferredIngredient": 1,
+      "episode": 19,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 703,
+      "preferredIngredient": 2,
+      "episode": 0,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 703,
+      "preferredIngredient": 2,
+      "episode": 1,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 703,
+      "preferredIngredient": 2,
+      "episode": 2,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 703,
+      "preferredIngredient": 2,
+      "episode": 3,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 703,
+      "preferredIngredient": 2,
+      "episode": 4,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 703,
+      "preferredIngredient": 2,
+      "episode": 5,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 703,
+      "preferredIngredient": 2,
+      "episode": 6,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 703,
+      "preferredIngredient": 2,
+      "episode": 7,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 703,
+      "preferredIngredient": 2,
+      "episode": 8,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 703,
+      "preferredIngredient": 2,
+      "episode": 9,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 703,
+      "preferredIngredient": 2,
+      "episode": 10,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 703,
+      "preferredIngredient": 2,
+      "episode": 11,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 703,
+      "preferredIngredient": 2,
+      "episode": 12,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 703,
+      "preferredIngredient": 2,
+      "episode": 13,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 703,
+      "preferredIngredient": 2,
+      "episode": 14,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 703,
+      "preferredIngredient": 2,
+      "episode": 15,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 703,
+      "preferredIngredient": 2,
+      "episode": 16,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 703,
+      "preferredIngredient": 2,
+      "episode": 17,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 703,
+      "preferredIngredient": 2,
+      "episode": 18,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 703,
+      "preferredIngredient": 2,
+      "episode": 19,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 704,
+      "preferredIngredient": 1,
+      "episode": 0,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 704,
+      "preferredIngredient": 1,
+      "episode": 1,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 704,
+      "preferredIngredient": 1,
+      "episode": 2,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 704,
+      "preferredIngredient": 1,
+      "episode": 3,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 704,
+      "preferredIngredient": 1,
+      "episode": 4,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 704,
+      "preferredIngredient": 1,
+      "episode": 5,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 704,
+      "preferredIngredient": 1,
+      "episode": 6,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 704,
+      "preferredIngredient": 1,
+      "episode": 7,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 704,
+      "preferredIngredient": 1,
+      "episode": 8,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 704,
+      "preferredIngredient": 1,
+      "episode": 9,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 704,
+      "preferredIngredient": 1,
+      "episode": 10,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 704,
+      "preferredIngredient": 1,
+      "episode": 11,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 704,
+      "preferredIngredient": 1,
+      "episode": 12,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 704,
+      "preferredIngredient": 1,
+      "episode": 13,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 704,
+      "preferredIngredient": 1,
+      "episode": 14,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 704,
+      "preferredIngredient": 1,
+      "episode": 15,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 704,
+      "preferredIngredient": 1,
+      "episode": 16,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 704,
+      "preferredIngredient": 1,
+      "episode": 17,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 704,
+      "preferredIngredient": 1,
+      "episode": 18,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 704,
+      "preferredIngredient": 1,
+      "episode": 19,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 704,
+      "preferredIngredient": 2,
+      "episode": 0,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 704,
+      "preferredIngredient": 2,
+      "episode": 1,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 704,
+      "preferredIngredient": 2,
+      "episode": 2,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 704,
+      "preferredIngredient": 2,
+      "episode": 3,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 704,
+      "preferredIngredient": 2,
+      "episode": 4,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 704,
+      "preferredIngredient": 2,
+      "episode": 5,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 704,
+      "preferredIngredient": 2,
+      "episode": 6,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 704,
+      "preferredIngredient": 2,
+      "episode": 7,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 704,
+      "preferredIngredient": 2,
+      "episode": 8,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 704,
+      "preferredIngredient": 2,
+      "episode": 9,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 704,
+      "preferredIngredient": 2,
+      "episode": 10,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 704,
+      "preferredIngredient": 2,
+      "episode": 11,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 704,
+      "preferredIngredient": 2,
+      "episode": 12,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 704,
+      "preferredIngredient": 2,
+      "episode": 13,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 704,
+      "preferredIngredient": 2,
+      "episode": 14,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 704,
+      "preferredIngredient": 2,
+      "episode": 15,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 704,
+      "preferredIngredient": 2,
+      "episode": 16,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 704,
+      "preferredIngredient": 2,
+      "episode": 17,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 704,
+      "preferredIngredient": 2,
+      "episode": 18,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 704,
+      "preferredIngredient": 2,
+      "episode": 19,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 705,
+      "preferredIngredient": 1,
+      "episode": 0,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 705,
+      "preferredIngredient": 1,
+      "episode": 1,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 705,
+      "preferredIngredient": 1,
+      "episode": 2,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 705,
+      "preferredIngredient": 1,
+      "episode": 3,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 705,
+      "preferredIngredient": 1,
+      "episode": 4,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 705,
+      "preferredIngredient": 1,
+      "episode": 5,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 705,
+      "preferredIngredient": 1,
+      "episode": 6,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 705,
+      "preferredIngredient": 1,
+      "episode": 7,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 705,
+      "preferredIngredient": 1,
+      "episode": 8,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 705,
+      "preferredIngredient": 1,
+      "episode": 9,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 705,
+      "preferredIngredient": 1,
+      "episode": 10,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 705,
+      "preferredIngredient": 1,
+      "episode": 11,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 705,
+      "preferredIngredient": 1,
+      "episode": 12,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 705,
+      "preferredIngredient": 1,
+      "episode": 13,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 705,
+      "preferredIngredient": 1,
+      "episode": 14,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 705,
+      "preferredIngredient": 1,
+      "episode": 15,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 705,
+      "preferredIngredient": 1,
+      "episode": 16,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 705,
+      "preferredIngredient": 1,
+      "episode": 17,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 705,
+      "preferredIngredient": 1,
+      "episode": 18,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 705,
+      "preferredIngredient": 1,
+      "episode": 19,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 705,
+      "preferredIngredient": 2,
+      "episode": 0,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 705,
+      "preferredIngredient": 2,
+      "episode": 1,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 705,
+      "preferredIngredient": 2,
+      "episode": 2,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 705,
+      "preferredIngredient": 2,
+      "episode": 3,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 705,
+      "preferredIngredient": 2,
+      "episode": 4,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 705,
+      "preferredIngredient": 2,
+      "episode": 5,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 705,
+      "preferredIngredient": 2,
+      "episode": 6,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 705,
+      "preferredIngredient": 2,
+      "episode": 7,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 705,
+      "preferredIngredient": 2,
+      "episode": 8,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 705,
+      "preferredIngredient": 2,
+      "episode": 9,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 705,
+      "preferredIngredient": 2,
+      "episode": 10,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 705,
+      "preferredIngredient": 2,
+      "episode": 11,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 705,
+      "preferredIngredient": 2,
+      "episode": 12,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 705,
+      "preferredIngredient": 2,
+      "episode": 13,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 705,
+      "preferredIngredient": 2,
+      "episode": 14,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 705,
+      "preferredIngredient": 2,
+      "episode": 15,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 705,
+      "preferredIngredient": 2,
+      "episode": 16,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 705,
+      "preferredIngredient": 2,
+      "episode": 17,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 705,
+      "preferredIngredient": 2,
+      "episode": 18,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 705,
+      "preferredIngredient": 2,
+      "episode": 19,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 706,
+      "preferredIngredient": 1,
+      "episode": 0,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 706,
+      "preferredIngredient": 1,
+      "episode": 1,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 706,
+      "preferredIngredient": 1,
+      "episode": 2,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 706,
+      "preferredIngredient": 1,
+      "episode": 3,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 706,
+      "preferredIngredient": 1,
+      "episode": 4,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 706,
+      "preferredIngredient": 1,
+      "episode": 5,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 706,
+      "preferredIngredient": 1,
+      "episode": 6,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 706,
+      "preferredIngredient": 1,
+      "episode": 7,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 706,
+      "preferredIngredient": 1,
+      "episode": 8,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 706,
+      "preferredIngredient": 1,
+      "episode": 9,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 706,
+      "preferredIngredient": 1,
+      "episode": 10,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 706,
+      "preferredIngredient": 1,
+      "episode": 11,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 706,
+      "preferredIngredient": 1,
+      "episode": 12,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 706,
+      "preferredIngredient": 1,
+      "episode": 13,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 706,
+      "preferredIngredient": 1,
+      "episode": 14,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 706,
+      "preferredIngredient": 1,
+      "episode": 15,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 706,
+      "preferredIngredient": 1,
+      "episode": 16,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 706,
+      "preferredIngredient": 1,
+      "episode": 17,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 706,
+      "preferredIngredient": 1,
+      "episode": 18,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 706,
+      "preferredIngredient": 1,
+      "episode": 19,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 706,
+      "preferredIngredient": 2,
+      "episode": 0,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 706,
+      "preferredIngredient": 2,
+      "episode": 1,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 706,
+      "preferredIngredient": 2,
+      "episode": 2,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 706,
+      "preferredIngredient": 2,
+      "episode": 3,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 706,
+      "preferredIngredient": 2,
+      "episode": 4,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 706,
+      "preferredIngredient": 2,
+      "episode": 5,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 706,
+      "preferredIngredient": 2,
+      "episode": 6,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 706,
+      "preferredIngredient": 2,
+      "episode": 7,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 706,
+      "preferredIngredient": 2,
+      "episode": 8,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 706,
+      "preferredIngredient": 2,
+      "episode": 9,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 706,
+      "preferredIngredient": 2,
+      "episode": 10,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 706,
+      "preferredIngredient": 2,
+      "episode": 11,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 706,
+      "preferredIngredient": 2,
+      "episode": 12,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 706,
+      "preferredIngredient": 2,
+      "episode": 13,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 706,
+      "preferredIngredient": 2,
+      "episode": 14,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 706,
+      "preferredIngredient": 2,
+      "episode": 15,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 706,
+      "preferredIngredient": 2,
+      "episode": 16,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 706,
+      "preferredIngredient": 2,
+      "episode": 17,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 706,
+      "preferredIngredient": 2,
+      "episode": 18,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 706,
+      "preferredIngredient": 2,
+      "episode": 19,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 707,
+      "preferredIngredient": 1,
+      "episode": 0,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 707,
+      "preferredIngredient": 1,
+      "episode": 1,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 707,
+      "preferredIngredient": 1,
+      "episode": 2,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 707,
+      "preferredIngredient": 1,
+      "episode": 3,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 707,
+      "preferredIngredient": 1,
+      "episode": 4,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 707,
+      "preferredIngredient": 1,
+      "episode": 5,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 707,
+      "preferredIngredient": 1,
+      "episode": 6,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 707,
+      "preferredIngredient": 1,
+      "episode": 7,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 707,
+      "preferredIngredient": 1,
+      "episode": 8,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 707,
+      "preferredIngredient": 1,
+      "episode": 9,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 707,
+      "preferredIngredient": 1,
+      "episode": 10,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 707,
+      "preferredIngredient": 1,
+      "episode": 11,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 707,
+      "preferredIngredient": 1,
+      "episode": 12,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 707,
+      "preferredIngredient": 1,
+      "episode": 13,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 707,
+      "preferredIngredient": 1,
+      "episode": 14,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 707,
+      "preferredIngredient": 1,
+      "episode": 15,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 707,
+      "preferredIngredient": 1,
+      "episode": 16,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 707,
+      "preferredIngredient": 1,
+      "episode": 17,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 707,
+      "preferredIngredient": 1,
+      "episode": 18,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 707,
+      "preferredIngredient": 1,
+      "episode": 19,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 707,
+      "preferredIngredient": 2,
+      "episode": 0,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 707,
+      "preferredIngredient": 2,
+      "episode": 1,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 707,
+      "preferredIngredient": 2,
+      "episode": 2,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 707,
+      "preferredIngredient": 2,
+      "episode": 3,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 707,
+      "preferredIngredient": 2,
+      "episode": 4,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 707,
+      "preferredIngredient": 2,
+      "episode": 5,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 707,
+      "preferredIngredient": 2,
+      "episode": 6,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 707,
+      "preferredIngredient": 2,
+      "episode": 7,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 707,
+      "preferredIngredient": 2,
+      "episode": 8,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 707,
+      "preferredIngredient": 2,
+      "episode": 9,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 707,
+      "preferredIngredient": 2,
+      "episode": 10,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 707,
+      "preferredIngredient": 2,
+      "episode": 11,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 707,
+      "preferredIngredient": 2,
+      "episode": 12,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 707,
+      "preferredIngredient": 2,
+      "episode": 13,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 707,
+      "preferredIngredient": 2,
+      "episode": 14,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 707,
+      "preferredIngredient": 2,
+      "episode": 15,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 707,
+      "preferredIngredient": 2,
+      "episode": 16,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 707,
+      "preferredIngredient": 2,
+      "episode": 17,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 707,
+      "preferredIngredient": 2,
+      "episode": 18,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 707,
+      "preferredIngredient": 2,
+      "episode": 19,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 708,
+      "preferredIngredient": 1,
+      "episode": 0,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 708,
+      "preferredIngredient": 1,
+      "episode": 1,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 708,
+      "preferredIngredient": 1,
+      "episode": 2,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 708,
+      "preferredIngredient": 1,
+      "episode": 3,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 708,
+      "preferredIngredient": 1,
+      "episode": 4,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 708,
+      "preferredIngredient": 1,
+      "episode": 5,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 708,
+      "preferredIngredient": 1,
+      "episode": 6,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 708,
+      "preferredIngredient": 1,
+      "episode": 7,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 708,
+      "preferredIngredient": 1,
+      "episode": 8,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 708,
+      "preferredIngredient": 1,
+      "episode": 9,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 708,
+      "preferredIngredient": 1,
+      "episode": 10,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 708,
+      "preferredIngredient": 1,
+      "episode": 11,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 708,
+      "preferredIngredient": 1,
+      "episode": 12,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 708,
+      "preferredIngredient": 1,
+      "episode": 13,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 708,
+      "preferredIngredient": 1,
+      "episode": 14,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 708,
+      "preferredIngredient": 1,
+      "episode": 15,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 708,
+      "preferredIngredient": 1,
+      "episode": 16,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 708,
+      "preferredIngredient": 1,
+      "episode": 17,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 708,
+      "preferredIngredient": 1,
+      "episode": 18,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 708,
+      "preferredIngredient": 1,
+      "episode": 19,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 708,
+      "preferredIngredient": 2,
+      "episode": 0,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 708,
+      "preferredIngredient": 2,
+      "episode": 1,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 708,
+      "preferredIngredient": 2,
+      "episode": 2,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 708,
+      "preferredIngredient": 2,
+      "episode": 3,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 708,
+      "preferredIngredient": 2,
+      "episode": 4,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 708,
+      "preferredIngredient": 2,
+      "episode": 5,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 708,
+      "preferredIngredient": 2,
+      "episode": 6,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 708,
+      "preferredIngredient": 2,
+      "episode": 7,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 708,
+      "preferredIngredient": 2,
+      "episode": 8,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 708,
+      "preferredIngredient": 2,
+      "episode": 9,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 708,
+      "preferredIngredient": 2,
+      "episode": 10,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 708,
+      "preferredIngredient": 2,
+      "episode": 11,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 708,
+      "preferredIngredient": 2,
+      "episode": 12,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 708,
+      "preferredIngredient": 2,
+      "episode": 13,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 708,
+      "preferredIngredient": 2,
+      "episode": 14,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 708,
+      "preferredIngredient": 2,
+      "episode": 15,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 708,
+      "preferredIngredient": 2,
+      "episode": 16,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 708,
+      "preferredIngredient": 2,
+      "episode": 17,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 708,
+      "preferredIngredient": 2,
+      "episode": 18,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 708,
+      "preferredIngredient": 2,
+      "episode": 19,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 709,
+      "preferredIngredient": 1,
+      "episode": 0,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 709,
+      "preferredIngredient": 1,
+      "episode": 1,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 709,
+      "preferredIngredient": 1,
+      "episode": 2,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 709,
+      "preferredIngredient": 1,
+      "episode": 3,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 709,
+      "preferredIngredient": 1,
+      "episode": 4,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 709,
+      "preferredIngredient": 1,
+      "episode": 5,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 709,
+      "preferredIngredient": 1,
+      "episode": 6,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 709,
+      "preferredIngredient": 1,
+      "episode": 7,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 709,
+      "preferredIngredient": 1,
+      "episode": 8,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 709,
+      "preferredIngredient": 1,
+      "episode": 9,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 709,
+      "preferredIngredient": 1,
+      "episode": 10,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 709,
+      "preferredIngredient": 1,
+      "episode": 11,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 709,
+      "preferredIngredient": 1,
+      "episode": 12,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 709,
+      "preferredIngredient": 1,
+      "episode": 13,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 709,
+      "preferredIngredient": 1,
+      "episode": 14,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 709,
+      "preferredIngredient": 1,
+      "episode": 15,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 709,
+      "preferredIngredient": 1,
+      "episode": 16,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 709,
+      "preferredIngredient": 1,
+      "episode": 17,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 709,
+      "preferredIngredient": 1,
+      "episode": 18,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 709,
+      "preferredIngredient": 1,
+      "episode": 19,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 709,
+      "preferredIngredient": 2,
+      "episode": 0,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 709,
+      "preferredIngredient": 2,
+      "episode": 1,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 709,
+      "preferredIngredient": 2,
+      "episode": 2,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 709,
+      "preferredIngredient": 2,
+      "episode": 3,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 709,
+      "preferredIngredient": 2,
+      "episode": 4,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 709,
+      "preferredIngredient": 2,
+      "episode": 5,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 709,
+      "preferredIngredient": 2,
+      "episode": 6,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 709,
+      "preferredIngredient": 2,
+      "episode": 7,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 709,
+      "preferredIngredient": 2,
+      "episode": 8,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 709,
+      "preferredIngredient": 2,
+      "episode": 9,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 709,
+      "preferredIngredient": 2,
+      "episode": 10,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 709,
+      "preferredIngredient": 2,
+      "episode": 11,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 709,
+      "preferredIngredient": 2,
+      "episode": 12,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 709,
+      "preferredIngredient": 2,
+      "episode": 13,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 709,
+      "preferredIngredient": 2,
+      "episode": 14,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 709,
+      "preferredIngredient": 2,
+      "episode": 15,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 709,
+      "preferredIngredient": 2,
+      "episode": 16,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 709,
+      "preferredIngredient": 2,
+      "episode": 17,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 709,
+      "preferredIngredient": 2,
+      "episode": 18,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 709,
+      "preferredIngredient": 2,
+      "episode": 19,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 710,
+      "preferredIngredient": 1,
+      "episode": 0,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 710,
+      "preferredIngredient": 1,
+      "episode": 1,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 710,
+      "preferredIngredient": 1,
+      "episode": 2,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 710,
+      "preferredIngredient": 1,
+      "episode": 3,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 710,
+      "preferredIngredient": 1,
+      "episode": 4,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 710,
+      "preferredIngredient": 1,
+      "episode": 5,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 710,
+      "preferredIngredient": 1,
+      "episode": 6,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 710,
+      "preferredIngredient": 1,
+      "episode": 7,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 710,
+      "preferredIngredient": 1,
+      "episode": 8,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 710,
+      "preferredIngredient": 1,
+      "episode": 9,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 710,
+      "preferredIngredient": 1,
+      "episode": 10,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 710,
+      "preferredIngredient": 1,
+      "episode": 11,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 710,
+      "preferredIngredient": 1,
+      "episode": 12,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 710,
+      "preferredIngredient": 1,
+      "episode": 13,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 710,
+      "preferredIngredient": 1,
+      "episode": 14,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 710,
+      "preferredIngredient": 1,
+      "episode": 15,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 710,
+      "preferredIngredient": 1,
+      "episode": 16,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 710,
+      "preferredIngredient": 1,
+      "episode": 17,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 710,
+      "preferredIngredient": 1,
+      "episode": 18,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 710,
+      "preferredIngredient": 1,
+      "episode": 19,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 710,
+      "preferredIngredient": 2,
+      "episode": 0,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 710,
+      "preferredIngredient": 2,
+      "episode": 1,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 710,
+      "preferredIngredient": 2,
+      "episode": 2,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 710,
+      "preferredIngredient": 2,
+      "episode": 3,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 710,
+      "preferredIngredient": 2,
+      "episode": 4,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 710,
+      "preferredIngredient": 2,
+      "episode": 5,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 710,
+      "preferredIngredient": 2,
+      "episode": 6,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 710,
+      "preferredIngredient": 2,
+      "episode": 7,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 710,
+      "preferredIngredient": 2,
+      "episode": 8,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 710,
+      "preferredIngredient": 2,
+      "episode": 9,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 710,
+      "preferredIngredient": 2,
+      "episode": 10,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 710,
+      "preferredIngredient": 2,
+      "episode": 11,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 710,
+      "preferredIngredient": 2,
+      "episode": 12,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 710,
+      "preferredIngredient": 2,
+      "episode": 13,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 710,
+      "preferredIngredient": 2,
+      "episode": 14,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 710,
+      "preferredIngredient": 2,
+      "episode": 15,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 710,
+      "preferredIngredient": 2,
+      "episode": 16,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 710,
+      "preferredIngredient": 2,
+      "episode": 17,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 710,
+      "preferredIngredient": 2,
+      "episode": 18,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 710,
+      "preferredIngredient": 2,
+      "episode": 19,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 711,
+      "preferredIngredient": 1,
+      "episode": 0,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 711,
+      "preferredIngredient": 1,
+      "episode": 1,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 711,
+      "preferredIngredient": 1,
+      "episode": 2,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 711,
+      "preferredIngredient": 1,
+      "episode": 3,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 711,
+      "preferredIngredient": 1,
+      "episode": 4,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 711,
+      "preferredIngredient": 1,
+      "episode": 5,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 711,
+      "preferredIngredient": 1,
+      "episode": 6,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 711,
+      "preferredIngredient": 1,
+      "episode": 7,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 711,
+      "preferredIngredient": 1,
+      "episode": 8,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 711,
+      "preferredIngredient": 1,
+      "episode": 9,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 711,
+      "preferredIngredient": 1,
+      "episode": 10,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 711,
+      "preferredIngredient": 1,
+      "episode": 11,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 711,
+      "preferredIngredient": 1,
+      "episode": 12,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 711,
+      "preferredIngredient": 1,
+      "episode": 13,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 711,
+      "preferredIngredient": 1,
+      "episode": 14,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 711,
+      "preferredIngredient": 1,
+      "episode": 15,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 711,
+      "preferredIngredient": 1,
+      "episode": 16,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 711,
+      "preferredIngredient": 1,
+      "episode": 17,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 711,
+      "preferredIngredient": 1,
+      "episode": 18,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 711,
+      "preferredIngredient": 1,
+      "episode": 19,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 711,
+      "preferredIngredient": 2,
+      "episode": 0,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 711,
+      "preferredIngredient": 2,
+      "episode": 1,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 711,
+      "preferredIngredient": 2,
+      "episode": 2,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 711,
+      "preferredIngredient": 2,
+      "episode": 3,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 711,
+      "preferredIngredient": 2,
+      "episode": 4,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 711,
+      "preferredIngredient": 2,
+      "episode": 5,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 711,
+      "preferredIngredient": 2,
+      "episode": 6,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 711,
+      "preferredIngredient": 2,
+      "episode": 7,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 711,
+      "preferredIngredient": 2,
+      "episode": 8,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 711,
+      "preferredIngredient": 2,
+      "episode": 9,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 711,
+      "preferredIngredient": 2,
+      "episode": 10,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 711,
+      "preferredIngredient": 2,
+      "episode": 11,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 711,
+      "preferredIngredient": 2,
+      "episode": 12,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 711,
+      "preferredIngredient": 2,
+      "episode": 13,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 711,
+      "preferredIngredient": 2,
+      "episode": 14,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 711,
+      "preferredIngredient": 2,
+      "episode": 15,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 711,
+      "preferredIngredient": 2,
+      "episode": 16,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 711,
+      "preferredIngredient": 2,
+      "episode": 17,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 711,
+      "preferredIngredient": 2,
+      "episode": 18,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 711,
+      "preferredIngredient": 2,
+      "episode": 19,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 712,
+      "preferredIngredient": 1,
+      "episode": 0,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 712,
+      "preferredIngredient": 1,
+      "episode": 1,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 712,
+      "preferredIngredient": 1,
+      "episode": 2,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 712,
+      "preferredIngredient": 1,
+      "episode": 3,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 712,
+      "preferredIngredient": 1,
+      "episode": 4,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 712,
+      "preferredIngredient": 1,
+      "episode": 5,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 712,
+      "preferredIngredient": 1,
+      "episode": 6,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 712,
+      "preferredIngredient": 1,
+      "episode": 7,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 712,
+      "preferredIngredient": 1,
+      "episode": 8,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 712,
+      "preferredIngredient": 1,
+      "episode": 9,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 712,
+      "preferredIngredient": 1,
+      "episode": 10,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 712,
+      "preferredIngredient": 1,
+      "episode": 11,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 712,
+      "preferredIngredient": 1,
+      "episode": 12,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 712,
+      "preferredIngredient": 1,
+      "episode": 13,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 712,
+      "preferredIngredient": 1,
+      "episode": 14,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 712,
+      "preferredIngredient": 1,
+      "episode": 15,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 712,
+      "preferredIngredient": 1,
+      "episode": 16,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 712,
+      "preferredIngredient": 1,
+      "episode": 17,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 712,
+      "preferredIngredient": 1,
+      "episode": 18,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 712,
+      "preferredIngredient": 1,
+      "episode": 19,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 712,
+      "preferredIngredient": 2,
+      "episode": 0,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 712,
+      "preferredIngredient": 2,
+      "episode": 1,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 712,
+      "preferredIngredient": 2,
+      "episode": 2,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 712,
+      "preferredIngredient": 2,
+      "episode": 3,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 712,
+      "preferredIngredient": 2,
+      "episode": 4,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 712,
+      "preferredIngredient": 2,
+      "episode": 5,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 712,
+      "preferredIngredient": 2,
+      "episode": 6,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 712,
+      "preferredIngredient": 2,
+      "episode": 7,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 712,
+      "preferredIngredient": 2,
+      "episode": 8,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 712,
+      "preferredIngredient": 2,
+      "episode": 9,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 712,
+      "preferredIngredient": 2,
+      "episode": 10,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 712,
+      "preferredIngredient": 2,
+      "episode": 11,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 712,
+      "preferredIngredient": 2,
+      "episode": 12,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 712,
+      "preferredIngredient": 2,
+      "episode": 13,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 712,
+      "preferredIngredient": 2,
+      "episode": 14,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 712,
+      "preferredIngredient": 2,
+      "episode": 15,
+      "staticCorrect": true,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 712,
+      "preferredIngredient": 2,
+      "episode": 16,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 712,
+      "preferredIngredient": 2,
+      "episode": 17,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 712,
+      "preferredIngredient": 2,
+      "episode": 18,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    },
+    {
+      "seed": 712,
+      "preferredIngredient": 2,
+      "episode": 19,
+      "staticCorrect": false,
+      "adaptiveCorrect": true,
+      "resetNeutral": true,
+      "otherUserUnchanged": true
+    }
+  ],
+  "summary": {
+    "profiles": 24,
+    "episodes": 480,
+    "adaptiveCorrect": 480,
+    "staticCorrect": 165,
+    "resetNeutral": true,
+    "functionalIsolation": true
+  }
+}

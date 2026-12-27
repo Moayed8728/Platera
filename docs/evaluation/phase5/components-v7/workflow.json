@@ -1,0 +1,608 @@
+{
+  "evidence": "SYNTHETIC_DEVELOPMENT",
+  "records": [
+    {
+      "case": "success",
+      "repeat": 0,
+      "expected": "RECOMMENDED",
+      "actual": "RECOMMENDED",
+      "path": [
+        "interpret",
+        "recommend"
+      ],
+      "correct": true,
+      "ms": 10.934399906545877
+    },
+    {
+      "case": "infeasible",
+      "repeat": 0,
+      "expected": "NO_FEASIBLE_RECIPE",
+      "actual": "NO_FEASIBLE_RECIPE",
+      "path": [
+        "interpret",
+        "recommend"
+      ],
+      "correct": true,
+      "ms": 3.140399930998683
+    },
+    {
+      "case": "ambiguous",
+      "repeat": 0,
+      "expected": "NEEDS_CLARIFICATION",
+      "actual": "NEEDS_CLARIFICATION",
+      "path": [
+        "interpret",
+        "clarify"
+      ],
+      "correct": true,
+      "ms": 2.2127999691292644
+    },
+    {
+      "case": "contradictory",
+      "repeat": 0,
+      "expected": "NEEDS_CLARIFICATION",
+      "actual": "NEEDS_CLARIFICATION",
+      "path": [
+        "interpret",
+        "clarify"
+      ],
+      "correct": true,
+      "ms": 2.3577999090775847
+    },
+    {
+      "case": "unknown",
+      "repeat": 0,
+      "expected": "NEEDS_CLARIFICATION",
+      "actual": "NEEDS_CLARIFICATION",
+      "path": [
+        "interpret",
+        "clarify"
+      ],
+      "correct": true,
+      "ms": 2.420000033453107
+    },
+    {
+      "case": "success",
+      "repeat": 1,
+      "expected": "RECOMMENDED",
+      "actual": "RECOMMENDED",
+      "path": [
+        "interpret",
+        "recommend"
+      ],
+      "correct": true,
+      "ms": 3.471900010481477
+    },
+    {
+      "case": "infeasible",
+      "repeat": 1,
+      "expected": "NO_FEASIBLE_RECIPE",
+      "actual": "NO_FEASIBLE_RECIPE",
+      "path": [
+        "interpret",
+        "recommend"
+      ],
+      "correct": true,
+      "ms": 3.3170999959111214
+    },
+    {
+      "case": "ambiguous",
+      "repeat": 1,
+      "expected": "NEEDS_CLARIFICATION",
+      "actual": "NEEDS_CLARIFICATION",
+      "path": [
+        "interpret",
+        "clarify"
+      ],
+      "correct": true,
+      "ms": 2.167999977245927
+    },
+    {
+      "case": "contradictory",
+      "repeat": 1,
+      "expected": "NEEDS_CLARIFICATION",
+      "actual": "NEEDS_CLARIFICATION",
+      "path": [
+        "interpret",
+        "clarify"
+      ],
+      "correct": true,
+      "ms": 2.196399960666895
+    },
+    {
+      "case": "unknown",
+      "repeat": 1,
+      "expected": "NEEDS_CLARIFICATION",
+      "actual": "NEEDS_CLARIFICATION",
+      "path": [
+        "interpret",
+        "clarify"
+      ],
+      "correct": true,
+      "ms": 2.270100056193769
+    },
+    {
+      "case": "success",
+      "repeat": 2,
+      "expected": "RECOMMENDED",
+      "actual": "RECOMMENDED",
+      "path": [
+        "interpret",
+        "recommend"
+      ],
+      "correct": true,
+      "ms": 3.878900082781911
+    },
+    {
+      "case": "infeasible",
+      "repeat": 2,
+      "expected": "NO_FEASIBLE_RECIPE",
+      "actual": "NO_FEASIBLE_RECIPE",
+      "path": [
+        "interpret",
+        "recommend"
+      ],
+      "correct": true,
+      "ms": 2.4927000049501657
+    },
+    {
+      "case": "ambiguous",
+      "repeat": 2,
+      "expected": "NEEDS_CLARIFICATION",
+      "actual": "NEEDS_CLARIFICATION",
+      "path": [
+        "interpret",
+        "clarify"
+      ],
+      "correct": true,
+      "ms": 2.4215999292209744
+    },
+    {
+      "case": "contradictory",
+      "repeat": 2,
+      "expected": "NEEDS_CLARIFICATION",
+      "actual": "NEEDS_CLARIFICATION",
+      "path": [
+        "interpret",
+        "clarify"
+      ],
+      "correct": true,
+      "ms": 2.639999962411821
+    },
+    {
+      "case": "unknown",
+      "repeat": 2,
+      "expected": "NEEDS_CLARIFICATION",
+      "actual": "NEEDS_CLARIFICATION",
+      "path": [
+        "interpret",
+        "clarify"
+      ],
+      "correct": true,
+      "ms": 2.3376999888569117
+    },
+    {
+      "case": "success",
+      "repeat": 3,
+      "expected": "RECOMMENDED",
+      "actual": "RECOMMENDED",
+      "path": [
+        "interpret",
+        "recommend"
+      ],
+      "correct": true,
+      "ms": 3.4100000048056245
+    },
+    {
+      "case": "infeasible",
+      "repeat": 3,
+      "expected": "NO_FEASIBLE_RECIPE",
+      "actual": "NO_FEASIBLE_RECIPE",
+      "path": [
+        "interpret",
+        "recommend"
+      ],
+      "correct": true,
+      "ms": 2.471399959176779
+    },
+    {
+      "case": "ambiguous",
+      "repeat": 3,
+      "expected": "NEEDS_CLARIFICATION",
+      "actual": "NEEDS_CLARIFICATION",
+      "path": [
+        "interpret",
+        "clarify"
+      ],
+      "correct": true,
+      "ms": 2.032299991697073
+    },
+    {
+      "case": "contradictory",
+      "repeat": 3,
+      "expected": "NEEDS_CLARIFICATION",
+      "actual": "NEEDS_CLARIFICATION",
+      "path": [
+        "interpret",
+        "clarify"
+      ],
+      "correct": true,
+      "ms": 2.99579999409616
+    },
+    {
+      "case": "unknown",
+      "repeat": 3,
+      "expected": "NEEDS_CLARIFICATION",
+      "actual": "NEEDS_CLARIFICATION",
+      "path": [
+        "interpret",
+        "clarify"
+      ],
+      "correct": true,
+      "ms": 2.2056999150663614
+    },
+    {
+      "case": "success",
+      "repeat": 4,
+      "expected": "RECOMMENDED",
+      "actual": "RECOMMENDED",
+      "path": [
+        "interpret",
+        "recommend"
+      ],
+      "correct": true,
+      "ms": 3.3423000713810325
+    },
+    {
+      "case": "infeasible",
+      "repeat": 4,
+      "expected": "NO_FEASIBLE_RECIPE",
+      "actual": "NO_FEASIBLE_RECIPE",
+      "path": [
+        "interpret",
+        "recommend"
+      ],
+      "correct": true,
+      "ms": 2.784899901598692
+    },
+    {
+      "case": "ambiguous",
+      "repeat": 4,
+      "expected": "NEEDS_CLARIFICATION",
+      "actual": "NEEDS_CLARIFICATION",
+      "path": [
+        "interpret",
+        "clarify"
+      ],
+      "correct": true,
+      "ms": 2.5151000590994954
+    },
+    {
+      "case": "contradictory",
+      "repeat": 4,
+      "expected": "NEEDS_CLARIFICATION",
+      "actual": "NEEDS_CLARIFICATION",
+      "path": [
+        "interpret",
+        "clarify"
+      ],
+      "correct": true,
+      "ms": 2.1433000219985843
+    },
+    {
+      "case": "unknown",
+      "repeat": 4,
+      "expected": "NEEDS_CLARIFICATION",
+      "actual": "NEEDS_CLARIFICATION",
+      "path": [
+        "interpret",
+        "clarify"
+      ],
+      "correct": true,
+      "ms": 2.5447000516578555
+    },
+    {
+      "case": "success",
+      "repeat": 5,
+      "expected": "RECOMMENDED",
+      "actual": "RECOMMENDED",
+      "path": [
+        "interpret",
+        "recommend"
+      ],
+      "correct": true,
+      "ms": 3.9761000080034137
+    },
+    {
+      "case": "infeasible",
+      "repeat": 5,
+      "expected": "NO_FEASIBLE_RECIPE",
+      "actual": "NO_FEASIBLE_RECIPE",
+      "path": [
+        "interpret",
+        "recommend"
+      ],
+      "correct": true,
+      "ms": 2.4724999675527215
+    },
+    {
+      "case": "ambiguous",
+      "repeat": 5,
+      "expected": "NEEDS_CLARIFICATION",
+      "actual": "NEEDS_CLARIFICATION",
+      "path": [
+        "interpret",
+        "clarify"
+      ],
+      "correct": true,
+      "ms": 2.026399946771562
+    },
+    {
+      "case": "contradictory",
+      "repeat": 5,
+      "expected": "NEEDS_CLARIFICATION",
+      "actual": "NEEDS_CLARIFICATION",
+      "path": [
+        "interpret",
+        "clarify"
+      ],
+      "correct": true,
+      "ms": 2.145799924619496
+    },
+    {
+      "case": "unknown",
+      "repeat": 5,
+      "expected": "NEEDS_CLARIFICATION",
+      "actual": "NEEDS_CLARIFICATION",
+      "path": [
+        "interpret",
+        "clarify"
+      ],
+      "correct": true,
+      "ms": 2.1634999429807067
+    },
+    {
+      "case": "success",
+      "repeat": 6,
+      "expected": "RECOMMENDED",
+      "actual": "RECOMMENDED",
+      "path": [
+        "interpret",
+        "recommend"
+      ],
+      "correct": true,
+      "ms": 3.953099949285388
+    },
+    {
+      "case": "infeasible",
+      "repeat": 6,
+      "expected": "NO_FEASIBLE_RECIPE",
+      "actual": "NO_FEASIBLE_RECIPE",
+      "path": [
+        "interpret",
+        "recommend"
+      ],
+      "correct": true,
+      "ms": 2.8594000032171607
+    },
+    {
+      "case": "ambiguous",
+      "repeat": 6,
+      "expected": "NEEDS_CLARIFICATION",
+      "actual": "NEEDS_CLARIFICATION",
+      "path": [
+        "interpret",
+        "clarify"
+      ],
+      "correct": true,
+      "ms": 2.082199905999005
+    },
+    {
+      "case": "contradictory",
+      "repeat": 6,
+      "expected": "NEEDS_CLARIFICATION",
+      "actual": "NEEDS_CLARIFICATION",
+      "path": [
+        "interpret",
+        "clarify"
+      ],
+      "correct": true,
+      "ms": 2.4080999428406358
+    },
+    {
+      "case": "unknown",
+      "repeat": 6,
+      "expected": "NEEDS_CLARIFICATION",
+      "actual": "NEEDS_CLARIFICATION",
+      "path": [
+        "interpret",
+        "clarify"
+      ],
+      "correct": true,
+      "ms": 2.1238999906927347
+    },
+    {
+      "case": "success",
+      "repeat": 7,
+      "expected": "RECOMMENDED",
+      "actual": "RECOMMENDED",
+      "path": [
+        "interpret",
+        "recommend"
+      ],
+      "correct": true,
+      "ms": 3.374399966560304
+    },
+    {
+      "case": "infeasible",
+      "repeat": 7,
+      "expected": "NO_FEASIBLE_RECIPE",
+      "actual": "NO_FEASIBLE_RECIPE",
+      "path": [
+        "interpret",
+        "recommend"
+      ],
+      "correct": true,
+      "ms": 2.80180003028363
+    },
+    {
+      "case": "ambiguous",
+      "repeat": 7,
+      "expected": "NEEDS_CLARIFICATION",
+      "actual": "NEEDS_CLARIFICATION",
+      "path": [
+        "interpret",
+        "clarify"
+      ],
+      "correct": true,
+      "ms": 2.619100036099553
+    },
+    {
+      "case": "contradictory",
+      "repeat": 7,
+      "expected": "NEEDS_CLARIFICATION",
+      "actual": "NEEDS_CLARIFICATION",
+      "path": [
+        "interpret",
+        "clarify"
+      ],
+      "correct": true,
+      "ms": 2.207899931818247
+    },
+    {
+      "case": "unknown",
+      "repeat": 7,
+      "expected": "NEEDS_CLARIFICATION",
+      "actual": "NEEDS_CLARIFICATION",
+      "path": [
+        "interpret",
+        "clarify"
+      ],
+      "correct": true,
+      "ms": 2.15999991632998
+    },
+    {
+      "case": "success",
+      "repeat": 8,
+      "expected": "RECOMMENDED",
+      "actual": "RECOMMENDED",
+      "path": [
+        "interpret",
+        "recommend"
+      ],
+      "correct": true,
+      "ms": 3.5847999388352036
+    },
+    {
+      "case": "infeasible",
+      "repeat": 8,
+      "expected": "NO_FEASIBLE_RECIPE",
+      "actual": "NO_FEASIBLE_RECIPE",
+      "path": [
+        "interpret",
+        "recommend"
+      ],
+      "correct": true,
+      "ms": 2.5297999382019043
+    },
+    {
+      "case": "ambiguous",
+      "repeat": 8,
+      "expected": "NEEDS_CLARIFICATION",
+      "actual": "NEEDS_CLARIFICATION",
+      "path": [
+        "interpret",
+        "clarify"
+      ],
+      "correct": true,
+      "ms": 2.3018999490886927
+    },
+    {
+      "case": "contradictory",
+      "repeat": 8,
+      "expected": "NEEDS_CLARIFICATION",
+      "actual": "NEEDS_CLARIFICATION",
+      "path": [
+        "interpret",
+        "clarify"
+      ],
+      "correct": true,
+      "ms": 3.3006001031026244
+    },
+    {
+      "case": "unknown",
+      "repeat": 8,
+      "expected": "NEEDS_CLARIFICATION",
+      "actual": "NEEDS_CLARIFICATION",
+      "path": [
+        "interpret",
+        "clarify"
+      ],
+      "correct": true,
+      "ms": 2.4123999755829573
+    },
+    {
+      "case": "success",
+      "repeat": 9,
+      "expected": "RECOMMENDED",
+      "actual": "RECOMMENDED",
+      "path": [
+        "interpret",
+        "recommend"
+      ],
+      "correct": true,
+      "ms": 3.5010999999940395
+    },
+    {
+      "case": "infeasible",
+      "repeat": 9,
+      "expected": "NO_FEASIBLE_RECIPE",
+      "actual": "NO_FEASIBLE_RECIPE",
+      "path": [
+        "interpret",
+        "recommend"
+      ],
+      "correct": true,
+      "ms": 2.500999951735139
+    },
+    {
+      "case": "ambiguous",
+      "repeat": 9,
+      "expected": "NEEDS_CLARIFICATION",
+      "actual": "NEEDS_CLARIFICATION",
+      "path": [
+        "interpret",
+        "clarify"
+      ],
+      "correct": true,
+      "ms": 2.3390999995172024
+    },
+    {
+      "case": "contradictory",
+      "repeat": 9,
+      "expected": "NEEDS_CLARIFICATION",
+      "actual": "NEEDS_CLARIFICATION",
+      "path": [
+        "interpret",
+        "clarify"
+      ],
+      "correct": true,
+      "ms": 2.9575000517070293
+    },
+    {
+      "case": "unknown",
+      "repeat": 9,
+      "expected": "NEEDS_CLARIFICATION",
+      "actual": "NEEDS_CLARIFICATION",
+      "path": [
+        "interpret",
+        "clarify"
+      ],
+      "correct": true,
+      "ms": 2.6316000148653984
+    }
+  ],
+  "correct": 50,
+  "total": 50,
+  "scope": "Recommendation and clarification routing; remaining nodes covered by focused tests."
+}

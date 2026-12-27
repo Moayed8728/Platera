@@ -23,7 +23,7 @@ Prepared for Omar Elnamla with AI assistance (Claude Code). **This is not a huma
 | Qaid, Garrah | 11. Judge the 40 requests and 38 cases alone. A third person, not you, then decides the differences | Language and suitability scores |
 | A person other than Omar Elnamla | 12. Review this branch | Acceptance |
 
-**The image test can go first:** it needs only steps 1, 6, 7 and 8. The matching test needs only steps 7 and 8.
+**The image test can go first:** it needs only steps 1, 6, 7 and 8. The matching test needs steps 7 and 8 and the label declarations ([problem 4](#problems-found)).
 
 | Checksum to accept today | Value |
 |---|---|
@@ -74,7 +74,7 @@ The figures are correctly labelled as development evidence. They do not change a
 1. **The matching test is not blind for the ANN and DNN.** You train these models and also decided the 40 disputed labels, and three test labels changed. The v0.2 test labels are public in Git too. No sign of tuning on them was found: the refit used the existing fixed settings. The protocol now discloses this. A fully independent result would need new names, written and labelled by people who do not work on the models.
 2. **Each name is compared with only a few ingredients, not all 48.** The set contains the right answer or its look-alikes, plus two or three others. Accuracy in the app would probably be lower. Every method sees the same pairs, so the comparison is fair.
 3. **The committed ANN and DNN are the older v0.2 versions.** The reviewed refit (manifest `16032c0a…`) was checked from your private copy. Its validation F1 is as you reported: ANN 0.537, DNN 0.566. **Each answers 24 of 43 validation names correctly (56%), well below the 80% minimum**, so a pass on the protected test would be a surprise.
-4. **The label record needs one look.** Garrah completed sheet A under Omar Elnamla's annotator name. Your [handover](COG-005-ADJUDICATED-PREVIEW.md) says that the comparison uses the corrected name and that the personal declarations are complete. The private `review.json` names Garrah for sheet A, but its comments still say "declarations pending confirmation" and "final approval pending". Your handover and the datasheet say that both were completed later, so the comments look out of date. Please confirm this in one line with your approval on #42.
+4. **The label declarations are not confirmed yet, so the matching test must wait.** The private `review.json` still says "declarations pending confirmation" and "final approval pending". An earlier version of this page called those comments out of date. That was an assumption, and your check in PR #126 found that the retained records still ask for confirmation. Omar Elnamla's computer has no complete sheet A or B and no signed declaration, only a partial export with 11 of 212 names. Still needed: Garrah's own statement about sheet A, Qaid's about sheet B, and yours about the 40 adjudicated names. **The image test does not depend on this.**
 5. **The Phase 4 record is not closed in Git.** [PHASE4-CLOSURE.md](PHASE4-CLOSURE.md) still says "blocked", and there is no `phase-4-complete` tag, although PR #117 is merged.
 
 ### Fixed in the scoring scripts before anyone signed

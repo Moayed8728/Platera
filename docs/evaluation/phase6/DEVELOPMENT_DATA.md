@@ -10,7 +10,7 @@ This says what helps the models and what I need from you before a test. It descr
 |---|---|---|
 | ANN and DNN | 0 of 8 Malay names and 0 of 4 other names for the same food on **validation** data | Meaning, not spelling: an alias table with Malay names, or a multilingual embedding |
 | CNN | Named 19 of 200 unknown photos as a vegetable; answered on only 45% of known photos | Training photos of other foods, packets, kitchen objects and empty surfaces; vegetables from more than one source |
-| Request parser | 28 of 96 development requests fully right, 2 of 22 in Malay. It never misread an allergy, diet or exclusion; it asks back | More sentence forms and Malay words. Keep asking back when unsure |
+| Request parser | 54 of 187 development requests fully right, 3 of 42 in Malay ([record](requests-development.json)). It never misread an allergy, diet or exclusion; it asks back | More sentence forms and Malay words. Keep asking back when unsure |
 
 ## Free to use
 

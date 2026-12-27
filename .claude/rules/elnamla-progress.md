@@ -13,17 +13,18 @@ Last updated: 28 December 2026.
 | 3 Administration | Merged; human security review not recorded | ADM-003: sign-in limit, accounts, disable and token revocation, password, profile name, order counts (#39; PRs #52–#57, #61, #68–#70, #72, #80) | [ADR 0004](../../docs/decisions/0004-administration-security-and-privacy.md), [handover](../../docs/handovers/ADM-003.md) |
 | 3 Evaluation | Merged; protected tests not run | EVAL-002: matching data and baselines, human labels, image review, 200 unknown photos, final test protocol (#40; PRs #56, #62, #73, #85, #86, #92, #96, #97) | [Handover](../../docs/handovers/EVAL-002.md), [limitations](../../docs/evaluation/LIMITATIONS.md) |
 | 4 Responsible AI | **Merged** (PRs #101, #107, #109, #111); [closure record](../../docs/handovers/PHASE4-CLOSURE.md) still says "blocked" | Security tests, privacy, consent, retention | [Acceptance record](../../docs/handovers/PHASE4-ACCEPTANCE.md), [ADR 0005](../../docs/decisions/0005-phase4-cognitive-access-and-privacy.md) |
-| 5 Evaluation | **Both final tests run once; ANN, DNN and CNN failed and stay off**, on `docs/phase5-matching-final-test`; earlier work merged (PRs #123, #128, #129) | EVAL-001 (#42): ANN 26 of 43 names, DNN 25 of 43 (minimum 80%); CNN accepted 19 of 200 unknown photos (limit 10) | [Phase 5 report](../../docs/handovers/PHASE5-INDEPENDENT-EVALUATION.md), [results](../../docs/evaluation/phase5/final-results.json) |
-| 6 Quality, 7 Release | Not started; 13–21 January 2027 | Security and acceptance checks; own part of the report and demo | [Roadmap](../../docs/ROADMAP.md) |
+| 5 Evaluation | Merged (PRs #123, #128–#131). **Both final tests run once; ANN, DNN and CNN failed and stay off.** Personal records still missing | EVAL-001 (#42): ANN 26 of 43 names, DNN 25 of 43 (minimum 80%); CNN accepted 19 of 200 unknown photos (limit 10) | [Phase 5 report](../../docs/handovers/PHASE5-INDEPENDENT-EVALUATION.md), [closure](../../docs/handovers/PHASE5-CLOSURE.md) |
+| 6 Quality | **In progress** on `feature/admin-phase6-independent-evaluation`: security, reliability and admin work done; model tests prepared but closed | QA-001 (#43) | [Phase 6 report](../../docs/handovers/PHASE6-INDEPENDENT-EVALUATION.md), [draft protocol](../../docs/evaluation/phase6/PROTOCOL.md) |
+| 7 Release | Not started; until 21 January 2027 | Own part of the report and demo | [Roadmap](../../docs/ROADMAP.md) |
 
 ## Next
 
-1. Both final tests are finished. **Never run them again**; a changed model needs new test data and new approvals.
-2. Still missing for the report: written statements from Garrah (sheet A) and Qaid (sheet B), and Moayed's confirmation on #42 that the matching test could run without them.
-3. The complete matching result lists test names. It is in `C:/Platera-review/matching-final-result-RAW-PRIVATE.json`; the copy in Git has the names removed. Never put the private files in Git.
-4. The 40 requests in `C:/Platera-review/phase5-acceptance-ec8ee6b` ([steps](../../docs/evaluation/HUMAN_JUDGMENTS.md)) are **skipped**: Moayed agreed on WhatsApp on 28 December. Still open: Omar Elnamla's acceptance of the [amendment](../../docs/evaluation/phase5/ACCEPTANCE-AMENDMENT.md), which also replaces the 38 meal cases. Moayed accepted it on #42.
-5. Moayed decides on the models in writing. The recommendation for all three is to keep them off.
-6. Changing a scoring script changes the checksum. Put the new hash in `final-test-protocol.json` or `human-judgments-protocol.json` and ask both people again.
+1. Omar Elnamla and Moayed decide the seven proposed rules in the [draft protocol](../../docs/evaluation/phase6/PROTOCOL.md) before a test opens.
+2. Private Phase 6 material is in `C:/Platera-review/phase6`. **Never** put it in Git, show it to Moayed, or say where it was collected. Finish the photos: run `tools/photos.py` again (it continues), then `tools/photos_finish.py <new folder>`.
+3. Omar Elnamla and one person who develops no model label the names and photos alone, on the blind pages, without AI. A third person settles the differences ([tool](../../scripts/phase6_labels.py)).
+4. When Moayed submits a frozen candidate: `freeze`, `leaks`, both accept, `open` once, `score`. Each test runs once.
+5. Run `scripts/phase6_invariants.py` again on Moayed's improved search, planning and repair code, and review Moayed's and Qaid's Phase 6 branches.
+6. Phase 5 records still missing: statements from Garrah (sheet A) and Qaid (sheet B), Moayed's confirmations on #42, and Omar Elnamla's acceptance of the [amendment](../../docs/evaluation/phase5/ACCEPTANCE-AMENDMENT.md). **Never run the Phase 5 tests again.** The raw matching result is private: `C:/Platera-review/matching-final-result-RAW-PRIVATE.json`.
 
 Still open from Phase 4: Omar Elnamla confirms the reviews in the [acceptance record](../../docs/handovers/PHASE4-ACCEPTANCE.md), and a person other than Omar Elnamla reviews this work.
 

@@ -37,9 +37,9 @@ The public language fixtures have draft AI-assisted labels and were already expo
 
 ## Figures and historical model evidence
 
-- [Training-name comparison](components-v7/training-name-comparison.png): explicitly training data, not held-out accuracy.
-- [Component latency](components-v7/latency.png): single-machine p95, failures/timeouts stay in JSON denominators.
-- [Actual recorded loss curves](components-v7/historical-loss-curves.png): ANN/DNN weighted training loss and validation loss, plus custom CNN train/validation loss. Curves come from the original saved reports; no new training occurred.
+- [Training-name comparison](../../evidence/phase5/training-name-comparison.png): explicitly training data, not held-out accuracy.
+- [Component latency](../../evidence/phase5/latency.png): single-machine p95, failures/timeouts stay in JSON denominators.
+- [Actual recorded loss curves](../../evidence/phase5/historical-loss-curves.png): ANN/DNN weighted training loss and validation loss, plus custom CNN train/validation loss. Curves come from the original saved reports; no new training occurred.
 - [Plot environment](components-v7/plot-environment.json). Plot dependencies run in an isolated uv environment; no runtime dependency changed.
 
 The saved matching release and CNN manifests/checksums from Phase 3 remain authoritative. `scripts/verify_model_evidence.py` verifies committed original evidence without scoring; `scripts/final_test_gate.py` still reports matching and image CLOSED. The latter requires finalized artifact/data paths and hashes, Elnamla's and Moayed's actual checksum acceptances, image personal confirmations and a recorded run authorization. The supplied start instruction authorizes Phase 5 work, but cannot substitute for Elnamla's personal evidence or an unspecified protocol checksum.
@@ -63,3 +63,5 @@ Keep his observed failures: narrow public language admission, a day-2 recipe alt
 Genuine external dependencies: Elnamla/Moayed must finalize and personally accept the exact protected protocol and artifact/dataset custody paths, Elnamla must run/provide independent final results, and independent reviewers must supply sufficiently annotated NLP cases and suitability judgments for the requested scientific claims. Protocol review cannot be fabricated, and exposed developer fixtures cannot be relabeled independent. Once these records arrive, reuse the existing protected scorers exactly once under their gate, retain failed results and apply the existing activation criteria. No default model activation is recommended.
 
 Recommended Phase 6 work, not started: broaden public request admission without weakening unknown-allergen refusal; restrict recipe alternatives to the requested day; distinguish genuine price, stock and expiry causes; validate findings on more recipes and independently labeled language varieties. The 40/40 fuzzy/weighted agreement and equal search costs provide no evidence to prefer complexity on these fixtures.
+
+CI correction: the protected-data check correctly rejects every tracked image under docs/evaluation. The three generated charts were moved to docs/evidence/phase5, and the plotter uses that directory. The check and all model/data gates remain unchanged. Initial Foundation run 52131106288 exposed this artifact-location defect; it was not a protected-data leak.

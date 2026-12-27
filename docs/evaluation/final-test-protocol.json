@@ -66,14 +66,16 @@
       "runAuthorizationRecord": ""
     },
     "image": {
-      "evaluationOwner": {"name": "Omar Elnamla", "acceptedOn": "", "acceptedSha256": "", "record": ""},
-      "projectLead": {"name": "Moayed Mohamed", "acceptedOn": "", "acceptedSha256": "", "record": ""},
+      "evaluationOwner": {"name": "Omar Elnamla", "acceptedOn": "2026-12-28", "acceptedSha256": "2be93d3c8a7ec074db26bca177f2d90fe5ae7753ccf65bf6fdd369c5528b0fba",
+        "record": "https://github.com/Moayed8728/Platera/issues/42#issuecomment-8129803767 (general approval, posted under the lead's comment that lists both checksums). Omar Elnamla then confirmed this image checksum and both image items in the Claude Code session on 2026-12-28, before the run; recorded there on their instruction."},
+      "projectLead": {"name": "Moayed Mohamed", "acceptedOn": "2026-12-28", "acceptedSha256": "2be93d3c8a7ec074db26bca177f2d90fe5ae7753ccf65bf6fdd369c5528b0fba",
+        "record": "https://github.com/Moayed8728/Platera/issues/42#issuecomment-8129733168"},
       "personalConfirmations": {
-        "the six-class split at revision 481b45a": "",
-        "the onion and chilli pool used for calibration": ""
+        "the six-class split at revision 481b45a": "Confirmed by Omar Elnamla on 2026-12-28; see evaluationOwner.record",
+        "the onion and chilli pool used for calibration": "Confirmed by Omar Elnamla on 2026-12-28; see evaluationOwner.record"
       },
-      "runAuthorizedOn": "",
-      "runAuthorizationRecord": ""
+      "runAuthorizedOn": "2026-12-28",
+      "runAuthorizationRecord": "https://github.com/Moayed8728/Platera/issues/42#issuecomment-8129733168"
     }
   }
 }

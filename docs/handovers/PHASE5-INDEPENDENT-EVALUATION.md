@@ -1,6 +1,6 @@
 # Phase 5: independent evaluation
 
-For Moayed Mohamed (lead), for the consolidated Phase 5 report. Updated 28 December 2026 on `main` `6a097ac`, which contains your experiments (`ec8ee6b`) and Qaid's and Garrah's results. Refs #24, #25, #40, #42.
+For Moayed Mohamed (lead), for the consolidated Phase 5 report. Updated 28 December 2026 on `main` `d6021bd`, which contains your experiments (`ec8ee6b`) and Qaid's and Garrah's results. Refs #24, #25, #40, #42.
 
 **Result: the protected tests have not been run, so there is no final score for the ANN, DNN or CNN.** Nobody has signed the test protocol, and the v0.3 matching data and models are only on your computer. No person has judged new requests or meals yet. All three models stay switched off.
 
@@ -18,9 +18,9 @@ Prepared for Omar Elnamla with AI assistance (Claude Code). **This is not a huma
 | Omar Elnamla | 6. Confirm in person the six-class split and the onion and chilli pool | Image test |
 | Both | 7. Read the [protocol](../evaluation/FINAL_TEST_PROTOCOL.md), then accept each checksum with a date and a link | Both tests |
 | Moayed | 8. Authorise each run. Omar Elnamla then runs it once | Both tests |
-| Garrah | 9. Write and label 52 requests, and rate 160 meals | Language and meal scores |
-| Omar Qaid | 10. Label Garrah's 52 requests, and rate the same 160 meals | Language and meal scores |
-| Omar Elnamla | 11. Send the two packs, then decide the rows on which they differ | Language and meal scores |
+| Moayed | 9. Merge the packet branch `feature/phase5-independent-acceptance` and answer the three questions in [HUMAN_JUDGMENTS.md](../evaluation/HUMAN_JUDGMENTS.md) | Language and suitability scores |
+| Omar Elnamla | 10. Write the 40 new requests, freeze them and send the two private folders | Language and suitability scores |
+| Qaid, Garrah | 11. Judge the 40 requests and 38 cases alone. A third person, not you, then decides the differences | Language and suitability scores |
 | A person other than Omar Elnamla | 12. Review this branch | Acceptance |
 
 **The image test can go first:** it needs only steps 1, 2, 6, 7 and 8.
@@ -29,20 +29,19 @@ Prepared for Omar Elnamla with AI assistance (Claude Code). **This is not a huma
 |---|---|
 | Image | `2be93d3c8a7ec074db26bca177f2d90fe5ae7753ccf65bf6fdd369c5528b0fba` |
 | Matching | `4da47ff3…`, **do not sign yet**: it changes in step 5 |
-| Requests, meals | Do not sign yet: they change when the answers are frozen |
+| Requests and 38 cases | Do not sign yet: it changes when the answers are frozen |
 
 These replace the checksums of 27 December. The existing pass rules are now inside the signed text; no threshold changed.
 
-## Independent judgments for Garrah and Qaid
+## Independent judgments
 
-The exact instructions, columns and rules are in [HUMAN_JUDGMENTS.md](../evaluation/HUMAN_JUDGMENTS.md), with their own [protocol file](../evaluation/human-judgments-protocol.json). The blank packs are ready on Omar Elnamla's computer in `C:/Platera-review/phase5`: `for-Garrah.zip` and `for-Qaid.zip`.
+**Your packet is the one in use:** 40 requests and 38 cases, judged by Qaid and Garrah. An earlier version of this page (`2c1d96c`) assigned different work. Please ignore it.
 
-- **Qaid labels but does not write the requests**, because Qaid's journey tests showed which sentences the parser accepts.
-- **You do not write, label, decide or see the answers before the run**, because you built the parser and the ranking. You accept a hash.
-- **Answers go privately to Omar Elnamla.** The repository is public. Nobody should do this work on your computer.
-- The scoring was tested on simulated answers only, and is refused until both of you sign.
-
-**Please object now if you disagree with this rule:** a clear request that the parser questions counts as wrong, because the customer gets no answer. Your runner counts what the parser read anyway. On the development set both give 100%. On new sentences they may differ a lot, so both will be reported and the first is the main figure.
+- **What was missing is added.** Your tool ends after comparing the sheets. `scripts/human_judgments.py` collects the third person's decisions, freezes the answers and scores them once, after both of you accept the checksum.
+- **The two tools were run together** on simulated answers, and both gave the same single disagreement. No real answer exists.
+- **Your packet tool needs a fix on Windows.** Qaid's report is right: a correct packet was rejected here when a sentence contained `é` or a dash. `PYTHONUTF8=1` avoids it. Adding `encoding='utf-8'` to every `read_text()` would fix it.
+- **Qaid's five questions** have proposed answers in [HUMAN_JUDGMENTS.md](../evaluation/HUMAN_JUDGMENTS.md).
+- **Your packet pages describe the older protocol file.** On this branch the model paths and hashes are already filled in. Only the three split hashes are missing.
 
 ## Check of your experiments
 
@@ -55,7 +54,7 @@ The exact instructions, columns and rules are in [HUMAN_JUDGMENTS.md](../evaluat
 
 The figures are correctly labelled as development evidence. They do not change a model decision: 89 and 91 of 126 are training names. The recorded times, 11 ms (ANN) and 22 ms (DNN) at the median, are also from training names.
 
-**The app has one recipe.** The meal test therefore uses twelve invented meals. A good result would support the ranking method and not the live app, which has nothing to choose between.
+**The app has one recipe.** The 38 cases have the same single recipe, so they test whether a basket is possible and not which meal is better. A set of 40 invented customers with four meals each is ready as a **proposal** for you to approve or drop.
 
 ## Problems found
 
@@ -156,7 +155,7 @@ Checked against separate calculations that share no code with the algorithm. Two
 **Still missing for #42:**
 
 - **Request reading and meal suitability:** the people's work above. Until then neither 80% target can be judged.
-- **The proposal's baseline:** a basic keyword recipe search is now part of the meal test. It has no result yet.
+- **The proposal's baseline:** a basic keyword recipe search is built into both sets. It has no result yet, and with one recipe it says little.
 - **Learning:** a reward and simulated customers fixed in advance, with different tastes.
 
 ## Security and responsible AI, 27 December
@@ -186,10 +185,11 @@ Java suite with PostgreSQL 17.10 and the Python service: **343 of 343 passed.** 
 | Check | Result |
 |---|---|
 | `ai-service` tests, 28 December | 318 passed |
-| New judgment tool, 28 December | 25 passed, on simulated answers |
+| New judgment tool, 28 December | 17 passed, on simulated answers |
+| 200 unknown photos, 28 December | All 200 equal their frozen hashes |
 | Protected data, 28 December | 42 of 42; nothing scored |
 | `scripts/tests` for images, models and the protocol in the training environment, 28 December | 35 passed |
-| `scripts/tests` in the CI environment, 28 December | 120 passed, 11 skipped (image and scikit-learn tests, which the row above covers) |
+| `scripts/tests` in the CI environment, 28 December | 112 passed, 11 skipped (image and scikit-learn tests, which the row above covers) |
 | Flutter, Docker Compose, GitHub CI | Not run: no app or service code changed, and CI starts with a pull request |
 
 No evaluation dashboard was added, because the requirements do not ask for one. The aggregate record below has the run ID, versions, counts and hashes for your report.

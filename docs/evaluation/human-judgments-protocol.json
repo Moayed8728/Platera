@@ -1,53 +1,61 @@
 {
   "protocol": "EVAL-1-human-v1",
-  "requests": {
+  "packet": {
     "frozenSha256": null,
-    "resultFile": "docs/evaluation/requests/human-result.json",
+    "resultFile": "docs/evaluation/phase5/human-result.json",
     "scorerSha256": {
-      "scripts/human_judgments.py": "f0225edddf20175e6194356a8744cdbe9334f734764b2f32fdf1784395144fee",
+      "scripts/human_judgments.py": "3471a2cb5beeb2e5c1ff947e494125af7ca14d4c0a654b55c8e57e4ecaada21e",
       "scripts/evaluation_harness.py": "7ac190e87925d9406cfc2dfcc6b1d85c972c69c9c91429b7d922d5f808d15fe8",
       "scripts/evaluation_data.py": "1be3166b86e7c86a52422dab9b023163691690c4259a942475bb2b4d658f5d17",
       "scripts/responsible_ai_scenarios.py": "44e6ec12eba653c684afc4ec54b265ff77c43fbb58af6592f1b4904d5d049d34",
       "scripts/final_test_gate.py": "2e379665d48cf265dd0d57e7409983d6705aeb7673a262514759655f82ac4d69",
       "scripts/verify_model_evidence.py": "6c80d431df8456e87d90f3f9e2748ea11a3bd14e09de25defd90635dc8ad7dfe",
-      "ai-service/app/snapshot.py": "65173b2819e2ff780c72c05adc4f95c313495383de21b08d0b81ec6c89eea7f4",
-      "scripts/phase5_components.py": "cce7e0d73b3da215279cabd981db1dd4880f2b6af5cd2d45996b89bfcd1c4b9d",
       "docs/evaluation/requests/v0.1/requests.json": "8e5ecd9730ae27db101762ae3bcc0459597c78f9f5ea732c6153639e663aed36",
-      "ai-service/app/understanding.py": "5c64ce91ac650a6f165d80a3c0c7c04d76c22a90c048303c2c698f87b933e306"
-    },
-    "requests": "52 new sentences: 44 meant to be complete and 8 not. At least 40 must be clear after the decisions.",
-    "primaryMetric": "Correct fields out of all labelled fields in the clear requests, with a 95% Wilson interval. A request that the parser questions or refuses counts all its fields as wrong, because the customer gets no answer.",
-    "secondaryMetrics": "Whole requests correct; fields read even when it asked; clear requests answered; unclear requests questioned; answers that ignore a restriction, where the target is none; the same figures for the keyword baseline",
-    "targets": "Proposal minimum: 80%. Team target: 85%.",
-    "disclosure": "The sentences use a list of nine ingredients. 'Wants' does not separate a wish from a must. The parser code is frozen by its hash; a later parser needs new sentences."
-  },
-  "suitability": {
-    "givenSha256": "ed54f2439252c98dc60c2359a14dd7de470c5fdc55c40be0c40eac3cb56c9fa3",
-    "frozenSha256": null,
-    "resultFile": "docs/evaluation/suitability/human-result.json",
-    "scorerSha256": {
-      "scripts/human_judgments.py": "f0225edddf20175e6194356a8744cdbe9334f734764b2f32fdf1784395144fee",
-      "scripts/evaluation_harness.py": "7ac190e87925d9406cfc2dfcc6b1d85c972c69c9c91429b7d922d5f808d15fe8",
-      "scripts/evaluation_data.py": "1be3166b86e7c86a52422dab9b023163691690c4259a942475bb2b4d658f5d17",
-      "scripts/responsible_ai_scenarios.py": "44e6ec12eba653c684afc4ec54b265ff77c43fbb58af6592f1b4904d5d049d34",
-      "scripts/final_test_gate.py": "2e379665d48cf265dd0d57e7409983d6705aeb7673a262514759655f82ac4d69",
-      "scripts/verify_model_evidence.py": "6c80d431df8456e87d90f3f9e2748ea11a3bd14e09de25defd90635dc8ad7dfe",
-      "ai-service/app/snapshot.py": "65173b2819e2ff780c72c05adc4f95c313495383de21b08d0b81ec6c89eea7f4",
       "ai-service/app/recommendation.py": "08bc7a37ff85b9e5247d3d4fa8f2366ba044f0c3b65ee37169fff8c2ae3e0261",
       "ai-service/app/ranking.py": "54f4ac3bd5ea68d14ef0a0ce946045ade7f993d27a5d56e7dc95028c192a221d",
       "ai-service/app/search.py": "74298f9b620e3f6d0b3a07e60d791dda2e71da05f0b76ec74c5ccec154c6a3fa",
       "ai-service/app/knowledge.py": "281ad06ebeb88571b6fd8f1fee42139a3ace1c575b030f7fff23b5172e8313df",
       "ai-service/app/adaptation.py": "20dee1c816160f7c34d95a5d36acfb9793564157025ce45c4a60a6ba6c44fda8",
-      "ai-service/app/understanding.py": "5c64ce91ac650a6f165d80a3c0c7c04d76c22a90c048303c2c698f87b933e306"
+      "ai-service/app/understanding.py": "5c64ce91ac650a6f165d80a3c0c7c04d76c22a90c048303c2c698f87b933e306",
+      "ai-service/app/snapshot.py": "65173b2819e2ff780c72c05adc4f95c313495383de21b08d0b81ec6c89eea7f4",
+      "scripts/phase5_components.py": "cce7e0d73b3da215279cabd981db1dd4880f2b6af5cd2d45996b89bfcd1c4b9d",
+      "docs/evaluation/scenarios.json": "332255feaf1b70290efd9a4faf45889665ba9c4c34abed2570c38448c8b2dcf8"
+    },
+    "cases": "40 new requests and the 38 public legacy cases of scripts/phase5_review_packets.py, each judged by two people",
+    "primaryMetric": "Requests: details read correctly out of all details that the people labelled in the 40 requests, whether the parser answered or asked. Legacy cases: the recipe is recommended when people accept it and nothing is recommended when they accept none. Both with a 95% Wilson interval.",
+    "secondaryMetrics": "Correct outcome; clear requests answered; details the customer gets when a questioned request counts as empty; unclear requests not answered; answers that ignore a restriction, where the target is none; the legacy cases with the public request details instead of the sentence; the same figures for a keyword baseline",
+    "targets": "Details: 80% proposal minimum, 85% team target. Suitability: 80% team target.",
+    "disclosure": "E07 is a service outage whose answer is given, so 37 legacy cases are scored and E07 is reported apart. They have one recipe, public answers and reviewers who may have seen them, so they show no general suitability. The sheet has one column for wanted and required ingredients."
+  },
+  "meals": {
+    "status": "PROPOSED. Not part of the agreed work. Moayed approves or drops it.",
+    "givenSha256": "ed54f2439252c98dc60c2359a14dd7de470c5fdc55c40be0c40eac3cb56c9fa3",
+    "frozenSha256": null,
+    "resultFile": "docs/evaluation/phase5/meal-result.json",
+    "scorerSha256": {
+      "scripts/human_judgments.py": "3471a2cb5beeb2e5c1ff947e494125af7ca14d4c0a654b55c8e57e4ecaada21e",
+      "scripts/evaluation_harness.py": "7ac190e87925d9406cfc2dfcc6b1d85c972c69c9c91429b7d922d5f808d15fe8",
+      "scripts/evaluation_data.py": "1be3166b86e7c86a52422dab9b023163691690c4259a942475bb2b4d658f5d17",
+      "scripts/responsible_ai_scenarios.py": "44e6ec12eba653c684afc4ec54b265ff77c43fbb58af6592f1b4904d5d049d34",
+      "scripts/final_test_gate.py": "2e379665d48cf265dd0d57e7409983d6705aeb7673a262514759655f82ac4d69",
+      "scripts/verify_model_evidence.py": "6c80d431df8456e87d90f3f9e2748ea11a3bd14e09de25defd90635dc8ad7dfe",
+      "docs/evaluation/requests/v0.1/requests.json": "8e5ecd9730ae27db101762ae3bcc0459597c78f9f5ea732c6153639e663aed36",
+      "ai-service/app/recommendation.py": "08bc7a37ff85b9e5247d3d4fa8f2366ba044f0c3b65ee37169fff8c2ae3e0261",
+      "ai-service/app/ranking.py": "54f4ac3bd5ea68d14ef0a0ce946045ade7f993d27a5d56e7dc95028c192a221d",
+      "ai-service/app/search.py": "74298f9b620e3f6d0b3a07e60d791dda2e71da05f0b76ec74c5ccec154c6a3fa",
+      "ai-service/app/knowledge.py": "281ad06ebeb88571b6fd8f1fee42139a3ace1c575b030f7fff23b5172e8313df",
+      "ai-service/app/adaptation.py": "20dee1c816160f7c34d95a5d36acfb9793564157025ce45c4a60a6ba6c44fda8",
+      "ai-service/app/understanding.py": "5c64ce91ac650a6f165d80a3c0c7c04d76c22a90c048303c2c698f87b933e306",
+      "ai-service/app/snapshot.py": "65173b2819e2ff780c72c05adc4f95c313495383de21b08d0b81ec6c89eea7f4"
     },
     "cases": "40 invented customers with four meals each, 160 ratings per person. In every fifth case the budget is below the cheapest meal.",
-    "primaryMetric": "Cases in which the first recommended meal is one that people accepted, or nothing is recommended when people accepted no meal, with a 95% Wilson interval",
-    "secondaryMetrics": "The same for cases with and without a suitable meal; first meals that break a stated limit, where the target is none; the same figures for a keyword recipe search",
+    "primaryMetric": "Cases in which the first recommended meal is one that people accepted, or nothing is recommended when they accepted none, with a 95% Wilson interval",
+    "secondaryMetrics": "Cases with and without a suitable meal; first meals that break a stated limit, where the target is none; the same figures for a keyword recipe search",
     "targets": "Team target: 80%.",
-    "disclosure": "Twelve invented meals and prices. The app's own catalog has one recipe, so this does not measure the live app. No allergy or diet cases. The sentence parser is not part of this test."
+    "disclosure": "Twelve invented meals and prices. The app's own catalog has one recipe. No allergy or diet cases. The sentence parser is not part of this test."
   },
   "signatures": {
-    "requests": {
+    "packet": {
       "evaluationOwner": {
         "name": "Omar Elnamla",
         "acceptedOn": "",
@@ -63,7 +71,7 @@
       "runAuthorizedOn": "",
       "runAuthorizationRecord": ""
     },
-    "suitability": {
+    "meals": {
       "evaluationOwner": {
         "name": "Omar Elnamla",
         "acceptedOn": "",

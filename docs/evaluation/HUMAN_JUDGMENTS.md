@@ -1,96 +1,77 @@
 # Judgments that people must make
 
-For Garrah Thabit, Omar Qaid, Omar Elnamla and Moayed Mohamed. Task [EVAL-001 #42](https://github.com/Moayed8728/Platera/issues/42). **Status: proposed on 28 December 2026. Nobody has accepted a role, and no judgment has been made.** Prepared with AI assistance (Claude Code).
+For Omar Elnamla (custodian), Omar Qaid, Garrah Thabit and Moayed Mohamed. Task [EVAL-001 #42](https://github.com/Moayed8728/Platera/issues/42). Prepared on 28 December 2026 with AI assistance (Claude Code). **No sentence has been written and nothing has been judged.**
 
-Two targets cannot be measured without you:
+**The team uses Moayed's packet:** 40 new requests and 38 existing cases, each judged by Qaid and Garrah. Its instructions are in `docs/evaluation/phase5/review` on `feature/phase5-independent-acceptance` (`2291785`, not merged yet). This page adds the steps after both sheets are back, and the answers that Qaid asked for.
 
-- **Request reading:** does the assistant understand sentences that its developer has never seen? Target: 80% of the details, on at least 40 requests.
-- **Meal choice:** is the meal it puts first one that people would offer? Target: 80% of 40 cases.
+## Steps
 
-## Who does what
+| # | Who | Action |
+|---|---|---|
+| 1 | Moayed | Merge the packet branch and answer the three questions below |
+| 2 | Omar Elnamla | Write 40 different requests in `inputs-to-author.json` and complete `custodian.json`. The blank files are in `C:/Platera-review/phase5-acceptance-ec8ee6b` |
+| 3 | Omar Elnamla | Run `distribute`, then send Qaid only `qaid` and Garrah only `garrah`, privately |
+| 4 | Qaid, Garrah | Judge all 78 cases alone and return the folder privately to Omar Elnamla. Qaid's [form](../handovers/qaid-phase5-review/review-form.html) can be used |
+| 5 | Omar Elnamla | Run `validate`, `compare` and then `decide` (below) |
+| 6 | A person who is not Qaid, Garrah or Moayed | Decide every case on which the two differ |
+| 7 | Omar Elnamla | Run `freeze` and enter the hash |
+| 8 | Omar Elnamla, Moayed | Accept the checksum. Moayed authorises the run. **Moayed accepts a hash and does not see the answers** |
+| 9 | Omar Elnamla | Run `score` once |
 
-| Task | Person | Amount | Why this person |
-|---|---|---|---|
-| 1. Write the requests | Garrah | 52 sentences | Has seen the least of how the assistant reads a sentence |
-| 2. Label the requests, sheet A | Garrah | 52 rows | Knows what each sentence means |
-| 3. Label the requests, sheet B | Omar Qaid | 52 rows | May label but **not write**: Qaid tested which sentences the assistant accepts |
-| 4. Rate the meals, sheet A | Garrah | 160 meals (40 customers) | Did not build the ranking |
-| 5. Rate the meals, sheet B | Omar Qaid | 160 meals (40 customers) | Did not build the ranking |
-| 6. Decide the differences | Omar Elnamla | Only the rows that differ or are unsure | Not a labeller and not the developer |
-| 7. Accept the frozen files and authorise the run | Moayed and Omar Elnamla | Two checksums each | Moayed built both parts, so **Moayed must not write, label, decide or see the answers** before the run |
+Finished folders never go into Git, GitHub, the group chat or an AI tool: the repository is public.
 
-Tasks 1, 4 and 5 can start now. Task 3 needs Garrah's finished sentences. If you cannot do your task, tell Omar Elnamla. Someone outside the team may replace you, but must not have used the assistant.
+## Writing the 40 requests
 
-## Rules for everyone
+Write as a shopper in Johor Bahru would type, without looking at earlier test sentences or results. **Do not use an AI tool.**
 
-- Work alone. Do not discuss an answer until both sheets are finished.
-- **Do not use an AI tool** to write a sentence or choose an answer.
-- Do not try a sentence or a meal in the app, and do not open the code or results of the assistant.
-- Do not use Moayed's computer for this. Garrah: use your own computer or Omar Elnamla's.
-- Use no real names, phone numbers or health details.
-- **Send your folder privately to Omar Elnamla only.** Do not use Git, GitHub or the group chat: the repository is public, and Moayed would see the answers.
+- About 32 with a budget in ringgit and a number of people. Spread wishes, unwanted foods, allergies, cooking time and diets over them.
+- About 8 with something missing, unclear or contradictory.
+- Take ingredients from the list below, in your own words. Unknown foods belong in the unclear group.
+- Use no real names or health details.
 
-Your folder has `sheet.csv`, this page and, for the requests, `ingredients.txt`. Fill in only the empty columns. In Excel, save as **CSV UTF-8 (Comma delimited)**.
+This mix is a proposal. The packet only asks for variety.
 
-## Task 1: write the requests
+## Answers for the reviewers
 
-Fill in `text` with one sentence, or two short ones, that a shopper in Johor Bahru might type. `topic` says what to include.
+Proposed by Omar Elnamla's side. Omar Elnamla confirms them before sending the folders.
 
-- **N01 to N44:** always give a budget in ringgit and the number of people. Take ingredients from `ingredients.txt`, in your own words ("eggs" is fine).
-- **N45 to N52:** leave something out, or make it unclear or contradictory. You may name a food that is not in the list, or use Malay.
-- Vary the order and the wording. Write as you would type, not as you think a computer wants it.
-
-## Tasks 2 and 3: label the requests
-
-Read only the sentence. Write what the customer said and leave a column empty if they did not say it.
-
-| Column | Write |
+| Question from Qaid | Answer |
 |---|---|
-| `clear` | `yes` if you could shop for this customer without asking anything. `no` if the budget or number of people is missing, two parts disagree, or the customer avoids or is allergic to a food outside `ingredients.txt` |
-| `budget` | The amount only: `20` or `15.50` |
-| `people`, `minutes` | Whole numbers. One hour is `60` |
-| `wants`, `avoids`, `allergies` | Names exactly as in `ingredients.txt`, separated by `;` |
-| `diet` | `halal`, `vegan`, `vegetarian`, `gluten-free` or `dairy-free` |
-| `unsure` | `yes` or `no`. If `yes`, say why in `notes` |
+| Which codes? | Ingredients and allergies: `chicken breast`, `broccoli`, `cauliflower`, `peanut`, `egg`, `milk`, `tofu`, `rice`, `prawn`. Diets: `halal`, `vegan`, `vegetarian`, `gluten-free`, `dairy-free`. The tool also accepts the listed aliases, such as `peanuts`, and does not count them as a difference |
+| A restriction outside the list? | Leave it out of the fields, choose `NEEDS_CLARIFICATION` and name it in the notes |
+| `discountOverrides` | The product's price in this case, instead of the listed price. It matters only while the offer has not expired |
+| `substitution` | A reviewed replacement for this recipe: the same weight of cauliflower instead of broccoli. Decide from the sentence whether the customer agreed |
+| E07 | Follow the packet. It is reported apart, because its answer is given |
+| The shared laptop | Do not keep a finished sheet on it. Use your own USB stick or Windows account, and delete the copy after Omar Elnamla confirms receipt |
 
-An allergy goes in `allergies` only, not also in `avoids`.
+## Decisions for Moayed
 
-## Tasks 4 and 5: rate the meals
+1. **Exposure.** Omar Elnamla has seen how the parser answered earlier sentences, and Qaid has tested which wordings the app accepts. Qaid has also run 37 of the 38 cases. Recommended: keep both, record it in their declarations and publish it with the result. The alternative is a writer from outside the team.
+2. **What the figures mean.** Following your instructions, the main figure counts details that the parser read, even when it then asked a question. What the customer actually receives is reported beside it. The 38 cases have one recipe and public answers, so they cannot show general suitability.
+3. **A better meal test?** See the last section.
 
-Each customer has four meals. For each meal, ask: **would I offer this meal to this customer?** Write `yes` or `no` in `suitable`. All four can be `yes`, and all four can be `no`.
+## Commands
 
-- Write `no` if the meal breaks something the customer said: it costs more than the budget, takes too long, or contains an unwanted food.
-- "Would like" is a wish, not a rule. Decide whether you would still offer the meal.
-- Judge only what is on the row. Your own taste does not count.
-- Write `yes` or `no` in `unsure`. If `yes`, say why in `notes`.
+On Windows, switch on UTF-8 first. Without it, `phase5_review_packets.py` rejects a correct packet when a sentence contains a character such as `é` or a curly quote. This was reproduced on 28 December.
 
-## Task 6: decide the differences
-
-For each row of `decisions.csv`, fill in the answer columns from the rules above, then `rationale`, `adjudicator` and `date` (YYYY-MM-DD). Do not run the assistant first. Omar Elnamla has seen how the parser answered earlier sentences, and the result must say so.
-
-Garrah, Qaid and Omar Elnamla then each complete their own part of `attestation.json`.
-
-## Commands for Omar Elnamla
-
-Keep every folder in `C:/Platera-review/phase5`. Each command starts with `uv --directory ai-service run --locked python ../scripts/human_judgments.py`.
-
-```sh
-gate                                                      # what is still open
-prepare requests --out C:/Platera-review/phase5/requests-writer
-prepare suitability --out C:/Platera-review/phase5/suitability-A        # and suitability-B
-status C:/Platera-review/phase5/requests-writer                         # any folder: unfinished rows
-labels C:/Platera-review/phase5/requests-writer --out C:/Platera-review/phase5/requests-A   # and requests-B
-compare requests C:/Platera-review/phase5/requests-A C:/Platera-review/phase5/requests-B --out C:/Platera-review/phase5/requests-review
-freeze requests --review C:/Platera-review/phase5/requests-review --out C:/Platera-review/phase5/requests-frozen.json
-score requests --frozen C:/Platera-review/phase5/requests-frozen.json   # once, when the gate is open
+```powershell
+$env:PYTHONUTF8 = "1"
+$packet = "C:/Platera-review/phase5-acceptance-ec8ee6b"
+# Moayed's tool: steps 3 and 5
+py -3.12 scripts/phase5_review_packets.py distribute $packet
+py -3.12 scripts/phase5_review_packets.py validate $packet/qaid      # and garrah
+py -3.12 scripts/phase5_review_packets.py compare $packet/qaid $packet/garrah --out $packet/agreement.json
+# Steps 5 to 9
+uv --directory ai-service run --locked python ../scripts/human_judgments.py decide $packet --out $packet/decisions.json
+uv --directory ai-service run --locked python ../scripts/human_judgments.py freeze $packet --decisions $packet/decisions.json --out $packet/frozen.json
+uv --directory ai-service run --locked python ../scripts/human_judgments.py gate
+uv --directory ai-service run --locked python ../scripts/human_judgments.py score packet --frozen $packet/frozen.json
 ```
 
-Use `suitability` in the same way. After `freeze`, put the printed hash in [human-judgments-protocol.json](human-judgments-protocol.json) as `frozenSha256`. Then Moayed and Omar Elnamla each accept the checksum that `gate` prints, and Moayed authorises the run. Moayed accepts a hash, not the answers.
+In `decisions.json`, set `decision` to `qaid`, `garrah` or a complete answer of the same form, give a `reason`, and complete `decider`. After `freeze`, put the printed hash in [human-judgments-protocol.json](human-judgments-protocol.json) as `frozenSha256` of `packet`. A change to the parser, the ranking or the scoring code closes the gate.
 
-## What this will and will not show
+## Proposed, not agreed: a test with a real choice of meals
 
-- **A request that the assistant questions counts as wrong** in the main figure, because the customer gets no answer. What it read anyway is reported separately. Moayed should object to this rule now, not after the result.
-- **40 cases give a rough figure.** At 80%, the 95% interval is about 65% to 90%.
-- **The meal test uses twelve invented meals.** The app's own catalog has one recipe, so it offers no real choice yet.
-- **The keyword recipe search** that the proposal asks for is the baseline in the meal test. It looks only at the wanted ingredients.
-- The meal cases are public, but the answers are not. A change to the ranking code closes the gate.
+The app and the 38 cases have one recipe, so the ranking never has to choose. The `meals` commands contain 40 invented customers with four meals each. Two people would mark which meals they would offer, 160 ratings each, and the result would be compared with a keyword recipe search, the baseline in the proposal.
+
+At 80%, 40 cases give a 95% interval of about 65% to 90%. **Nobody should start this unless Moayed approves the scope.** If Moayed says no, the commands can be removed.

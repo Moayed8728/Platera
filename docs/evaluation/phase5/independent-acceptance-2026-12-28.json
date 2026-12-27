@@ -1,21 +1,21 @@
 {
  "record": "phase5-independent-acceptance-status",
  "date": "2026-12-28",
- "evaluatedMain": "6a097ac831df40d1bdcfd0a0f0917289316e4939",
+ "evaluatedMain": "d6021bd66dc9f2f9c262a1211d5248769a4a065c",
  "testScored": false,
  "oodScored": false,
  "note": "No protected test was scored and no human judgment exists. A null result means not measured.",
  "protocols": {
   "docs/evaluation/final-test-protocol.json": "8cbf29fa750fb88050f7356ef30a2c3369ce30d6611590a4e37d749e091453a1",
-  "docs/evaluation/human-judgments-protocol.json": "da4b0f7aaa8b7384a92665af3766600247ebeeb7007ea80af9685b695de016fd"
+  "docs/evaluation/human-judgments-protocol.json": "c0cbfc7bb6d595377c0356ef82fadd8d8ba6a7bf5d55420fe38b82f5eb5b08b4"
  },
  "checksumsToAccept": {
   "matching": "4da47ff3fa8e61bad28ece5bd3b60cdde5cead84fb1e15718a6dd64dcce329b8",
   "image": "2be93d3c8a7ec074db26bca177f2d90fe5ae7753ccf65bf6fdd369c5528b0fba",
-  "requests": "e68a9bd7a6d2f15e13f4e2cf1580f78b1e6a1f056efa82074080e09a3226bed6",
-  "suitability": "5dd2895ee740b8e74e935cc0fb32ed4325630a74e7588ac4eab1224889bfbd2b"
+  "packet": "aceda4ea27bc23ea31da3df516289a9d193483551d3ddaf7b4309bb7fa010fca",
+  "meals": "96dfdcf490448b958f1c2fd5a32fbd6a5b3140be84f378f55c0dca09918c5838"
  },
- "matchingChecksumWillChange": "Yes: the three split hashes are still missing. The two human sets change when their answers are frozen.",
+ "matchingChecksumWillChange": "Yes: the three split hashes are still missing. The checksums of the human sets change when the answers are frozen.",
  "openConditions": {
   "matching": [
    "splitSha256 is not frozen yet",
@@ -32,13 +32,13 @@
    "Moayed Mohamed has not accepted the protocol",
    "the project lead has not authorised the Phase 5 run"
   ],
-  "requests": [
+  "packet": [
    "the people's answers are not frozen yet",
    "Omar Elnamla has not accepted the protocol",
    "Moayed Mohamed has not accepted the protocol",
    "the project lead has not authorised the Phase 5 run"
   ],
-  "suitability": [
+  "meals": [
    "the people's answers are not frozen yet",
    "Omar Elnamla has not accepted the protocol",
    "Moayed Mohamed has not accepted the protocol",

@@ -1,5 +1,6 @@
-"""The people's judgments: blank packs, checks, decisions, the gate and scoring. Every answer here is simulated."""
+"""People's judgments: decisions, freezing, the gate and scoring. Every sentence, answer and declaration is simulated."""
 import copy
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -10,6 +11,134 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import human_judgments as people  # noqa: E402
 
 COMMITTED = people.gate.load(people.PROTOCOL)
+SCENARIOS = people.gate.load(people.SCENARIOS)
+GOLD = {case["id"]: case for case in SCENARIOS["cases"]}
+DECIDER = dict.fromkeys(("name", "record", "priorExposure", "aiUse"), "SIMULATED") | {"completedOn": "2027-01-06"}
+
+
+def request(number):
+    """35 requests in a form the parser knows, then five that it cannot answer."""
+    if number > 35:
+        return f"Something nice, number {number}", "NEEDS_CLARIFICATION", {}
+    return f"RM{number + 10} for 2 people with broccoli", "PARSED", {
+        "budget": f"{number + 10}.00", "servings": 2, "preferred_ingredients": ["broccoli"]}
+
+
+def packet(tmp_path, change=lambda name, labels: None):
+    """The two finished folders in the format of Moayed's phase5_review_packets.py."""
+    inputs = {"nlp": [{"id": f"N{n:02}", "text": request(n)[0]} for n in range(1, 41)], "exposure": "SIMULATED",
+              "suitability": [{key: case[key] for key in ("id", "text", "fixture")} for case in SCENARIOS["cases"]],
+              "catalog": SCENARIOS["catalog"], "vocabulary": []}
+    sha = hashlib.sha256(json.dumps(inputs, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+    empty = {key: [] if key in people.LISTS else None for key in people.FIELDS}
+    for name in people.REVIEWERS:
+        labels = {"reviewer": f"Simulated {name}", "inputSha256": sha, "attestation": {
+            "completedOn": "2027-01-05", "record": "SIMULATED", "independentlyCompleted": True,
+            "predictionsConsulted": False, "priorExposure": "SIMULATED", "aiUse": "SIMULATED"},
+            "nlp": [{"id": f"N{n:02}", "reviewed": True, "outcome": request(n)[1], "notes": "",
+                     "fields": {**empty, **request(n)[2]}} for n in range(1, 41)],
+            "suitability": [{"id": key, "reviewed": True, "notes": "", "expectedOutcome": case["expectedOutcome"],
+                             "acceptableRecipeIds": case["suitableRecipeIds"]} for key, case in GOLD.items()]}
+        change(name, labels)
+        (tmp_path / name).mkdir(parents=True)
+        (tmp_path / name / "inputs.json").write_text(json.dumps(inputs), encoding="utf-8")
+        (tmp_path / name / "labels.json").write_text(json.dumps(labels), encoding="utf-8")
+    return tmp_path
+
+
+def frozen(folder):
+    sheet = people.decision_sheet(folder)
+    sheet["decider"] = DECIDER
+    for case in sheet["cases"]:
+        case.update(decision="garrah", reason="SIMULATED")
+    path = folder / "frozen.json"
+    people.write_new(path, people.ed.render(people.freeze_packet(folder, sheet)))
+    return path
+
+
+def test_spelling_is_not_a_disagreement_but_a_different_answer_is(tmp_path):
+    def change(name, labels):
+        if name == "garrah":
+            labels["nlp"][0]["fields"]["preferred_ingredients"] = ["Broccoli florets"]
+            labels["nlp"][1]["fields"]["servings"] = 3
+    sheet = people.decision_sheet(packet(tmp_path, change))
+    assert [(case["family"], case["id"], case["decision"]) for case in sheet["cases"]] == [("nlp", "N02", None)]
+
+
+def test_a_third_person_decides_every_difference(tmp_path):
+    def change(name, labels):
+        labels["nlp"][1]["fields"]["servings"] = 3 if name == "garrah" else 2
+    folder = packet(tmp_path, change)
+    sheet = people.decision_sheet(folder)
+    sheet["decider"] = DECIDER
+    with pytest.raises(ValueError, match="decision and a reason"):
+        people.freeze_packet(folder, sheet)
+    for wrong in ("moayed", "Garrah"):
+        sheet["cases"][0].update(decision=wrong, reason="SIMULATED")
+        with pytest.raises(ValueError, match="qaid, garrah"):
+            people.freeze_packet(folder, sheet)
+    sheet["cases"][0]["decision"] = "garrah"
+    result = people.freeze_packet(folder, sheet)
+    assert result["nlp"][1]["answer"]["fields"]["servings"] == 3
+    assert (result["agreement"]["nlp"]["count"], result["agreement"]["suitability"]["count"]) == (39, 38)
+    own = {"outcome": "NEEDS_CLARIFICATION", "fields": {key: [] if key in people.LISTS else None for key in people.FIELDS}}
+    sheet["cases"][0]["decision"] = own
+    assert people.freeze_packet(folder, sheet)["nlp"][1]["answer"] == {"outcome": "NEEDS_CLARIFICATION", "fields": {}}
+    for name in ("Moayed Mohamed", "Simulated qaid", " "):
+        with pytest.raises(ValueError, match="decider"):
+            people.freeze_packet(folder, {**sheet, "decider": {**DECIDER, "name": name}})
+    with pytest.raises(ValueError, match="run decide again"):
+        people.freeze_packet(folder, {**sheet, "cases": []})
+
+
+@pytest.mark.parametrize("edit, message", [
+    (lambda labels: labels["nlp"][0].update(reviewed=False), "not reviewed"),
+    (lambda labels: labels["nlp"][0]["fields"].update(allergies=["sesame"]), "not in the list"),
+    (lambda labels: labels["nlp"].pop(), "40 given cases"),
+    (lambda labels: labels["suitability"][0].update(expectedOutcome="RECOMMENDED", acceptableRecipeIds=[]), "acceptable recipe"),
+    (lambda labels: labels["attestation"].update(predictionsConsulted=True), "declaration"),
+    (lambda labels: labels.update(inputSha256="0"), "same frozen inputs"),
+    (lambda labels: labels.update(reviewer="Simulated qaid"), "two people")])
+def test_an_unusable_sheet_is_refused(tmp_path, edit, message):
+    folder = packet(tmp_path, lambda name, labels: edit(labels) if name == "garrah" else None)
+    with pytest.raises(ValueError, match=message):
+        people.decision_sheet(folder)
+
+
+def test_request_scores_worked_out_by_hand(tmp_path):
+    """The people call broccoli an allergy in N01, but the parser reads it as wanted: one wrong field and one ignored limit."""
+    def change(name, labels):
+        labels["nlp"][0]["fields"].update(preferred_ingredients=[], allergies=["broccoli"])
+    result = people.score("packet", frozen(packet(tmp_path, change)), evidence="SYNTHETIC_DEVELOPMENT")["requests"]
+    fields = result["comparison"]["candidate"]["metrics"]["fields"]
+    assert (fields["count"], fields["total"]) == (104, 105)
+    assert result["answeredWhileIgnoringARestriction"] == ["N01"]
+    assert (result["clearRequestsAnswered"]["count"], result["clearRequestsAnswered"]["total"]) == (35, 35)
+    assert (result["unclearRequestsNotAnswered"]["count"], result["outcomeCorrect"]["count"]) == (5, 40)
+    assert "with broccoli" not in json.dumps(result)
+
+
+def test_details_read_and_details_received_are_reported_apart(tmp_path):
+    """A clear request that the parser questions: the details were read, but the customer gets no answer."""
+    folder = packet(tmp_path)
+    data = people.gate.load(frozen(folder))
+    data["nlp"][0]["text"] = "RM11 for 2 people with broccoli, thanks"
+    path = folder / "edited.json"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    result = people.score("packet", path, evidence="SYNTHETIC_DEVELOPMENT")["requests"]
+    assert result["comparison"]["candidate"]["metrics"]["fields"]["count"] == 105
+    assert result["fieldsTheCustomerGetsInClearRequests"]["count"] == 102
+
+
+def test_legacy_cases_are_counted_without_the_service_outage(tmp_path):
+    result = people.score("packet", frozen(packet(tmp_path)), evidence="SYNTHETIC_DEVELOPMENT")["suitability"]
+    assert result["comparison"]["cases"] == 37 and list(result["notScoredHere"]) == ["E07"]
+    suitable = sum(bool(case["suitableRecipeIds"]) for key, case in GOLD.items() if key != "E07")
+    assert result["comparison"]["baseline"]["cases"]["count"] == suitable  # it recommends the only recipe every time
+
+
+# ---------------------------------------------------------------- the proposed meal set
+
 PERSON = {"completedOn": "2027-01-05", "sawDatasetLabelsBefore": False, "sawModelOutputsBefore": False,
           "usedAiToChooseLabels": False, "comments": ""}
 DECLARED = {"annotatorA": {**PERSON, "name": "Simulated A"},
@@ -17,160 +146,68 @@ DECLARED = {"annotatorA": {**PERSON, "name": "Simulated A"},
             "adjudicator": {"name": "Simulated C", "completedOn": "2027-01-06", "comments": ""}}
 
 
-def fill(folder, answer):
-    """Complete a sheet with `answer(row) -> columns`."""
-    package = people.gate.load(folder / "package.json")
-    rows = [{**row, **answer(row)} for row in package["given"]]
-    given, columns = people.STUDIES[package["study"]]
-    people.write_sheet(folder / people.SHEET, (*given, *columns), rows)
-    return folder
-
-
-def sentence(row):
-    number = int(row["id"][1:])
-    return {"text": f"RM{number + 10} for 2 people with broccoli" if number <= 44 else f"Something nice, number {number}"}
-
-
-def label(row):
-    number = int(row["id"][1:])
-    clear = {"clear": "yes", "budget": str(number + 10), "people": "2", "wants": "broccoli"}
-    return {**(clear if number <= 44 else {"clear": "no"}), "unsure": "no"}
-
-
 def rate(row):
     """A simulated rater who accepts exactly the meals that break no stated limit."""
     case, letter = row["id"].split("-")
-    case = next(item for item in people.suitability_cases() if item["id"] == case)
+    case = next(item for item in people.meal_cases() if item["id"] == case)
     option = next(item for item in case["options"] if item["option"] == letter)
     return {"suitable": "no" if people.breaks_limit(case, option) else "yes", "unsure": "no"}
 
 
-def folders(study, tmp_path, answer):
-    rows = people.suitability_rows() if study == "suitability" else [
-        {"id": row["id"], **sentence(row)} for row in people.writer_rows()]
+def rated(tmp_path, change=None):
+    """Two finished folders, the declaration and an empty decision sheet. `change` edits one row of the second sheet."""
     for name in "AB":
-        people.pack(tmp_path / name, study, rows)
-        fill(tmp_path / name, answer)
-    return tmp_path / "A", tmp_path / "B"
-
-
-def frozen(study, tmp_path, answer):
-    first, second = folders(study, tmp_path, answer)
-    _, decide = people.compare(study, first, second)
-    people.write_sheet(tmp_path / "decisions.csv", people.decision_columns(study), decide)
+        people.prepare(tmp_path / name)
+        rows = [{**row, **rate(row), **(change or {} if name == "B" and row["id"] == "C01-A" else {})} for row in people.meal_rows()]
+        people.write_sheet(tmp_path / name / people.SHEET, (*people.GIVEN, *people.ANSWERS), rows)
     (tmp_path / "attestation.json").write_text(json.dumps(DECLARED), encoding="utf-8")
-    path = tmp_path / "frozen.json"
-    people.write_new(path, people.ed.render(people.freeze(study, tmp_path)))
-    return path
+    decide(tmp_path, [])
+    return tmp_path
 
 
-def test_blank_packs_hold_no_answer(tmp_path):
-    people.pack(tmp_path / "w", "requests-writer", people.writer_rows())
-    people.pack(tmp_path / "s", "suitability", people.suitability_rows())
-    for name, total in (("w", 52), ("s", 160)):
-        _, rows, found, problems = people.read(tmp_path / name)
-        assert len(rows) == len(problems) == total and not found
-    with pytest.raises(ValueError, match="already exists"):
-        people.pack(tmp_path / "s", "suitability", people.suitability_rows())
+def decide(folder, rows):
+    people.write_sheet(folder / "decisions.csv", (*people.GIVEN, *people.DECISION, *people.DECIDED), rows)
 
 
-def test_cases_are_repeatable_and_equal_the_protocol():
-    assert people.ed.digest(people.suitability_rows()) == COMMITTED["suitability"]["givenSha256"]
-    cases = people.suitability_cases()
-    assert len(cases) == 40 and all(len(case["options"]) == 4 for case in cases)
-    assert sum(all(people.breaks_limit(case, option) for option in case["options"]) for case in cases) >= 8
-
-
-def test_writer_may_not_copy_a_public_sentence_or_repeat_one(tmp_path):
-    people.pack(tmp_path / "w", "requests-writer", people.writer_rows())
-    public = people.gate.load(people.EXPOSED[0])["cases"][0]["text"]
-    fill(tmp_path / "w", lambda row: {"text": public.upper() if row["id"] == "N01" else "same"
-                                      if row["id"] in ("N02", "N03") else sentence(row)["text"]})
-    assert [problem[:3] for problem in people.read(tmp_path / "w")[3]] == ["N01", "N03"]
-
-
-@pytest.mark.parametrize("change", [
-    {"clear": "maybe"}, {"budget": "RM20"}, {"budget": "NaN"}, {"budget": "0"}, {"budget": "1.005"}, {"people": "2.5"},
-    {"people": ""}, {"wants": "sesame"}, {"wants": "egg; egg"}, {"diet": "keto"}, {"unsure": ""}, {"unsure": "yes"}])
-def test_an_invalid_label_is_reported(tmp_path, change):
-    first, _ = folders("requests", tmp_path, lambda row: {**label(row), **(change if row["id"] == "N01" else {})})
-    problems = people.read(first)[3]
-    assert len(problems) == 1 and problems[0].startswith("N01")
-    with pytest.raises(ValueError, match="unfinished"):
-        people.finished(first, "requests")
-
-
-def test_changed_questions_are_refused(tmp_path):
-    first, _ = folders("suitability", tmp_path, rate)
-    sheet = first / people.SHEET
+def test_blank_folder_holds_no_answer_and_cases_equal_the_protocol(tmp_path):
+    people.prepare(tmp_path / "blank")
+    rows, found, problems = people.read(tmp_path / "blank")
+    assert len(rows) == len(problems) == 160 and not found
+    assert people.ed.digest(people.meal_rows()) == COMMITTED["meals"]["givenSha256"]
+    sheet = tmp_path / "blank" / people.SHEET
     sheet.write_text(sheet.read_text(encoding="utf-8-sig").replace("2 people", "9 people", 1), encoding="utf-8")
     with pytest.raises(ValueError, match="was changed"):
-        people.read(first)
+        people.read(tmp_path / "blank")
 
 
-def test_differences_need_a_third_person(tmp_path):
-    first, second = folders("suitability", tmp_path, rate)
-    fill(second, lambda row: {**rate(row), **({"suitable": "yes" if rate(row)["suitable"] == "no" else "no"}
-                                             if row["id"] == "C01-A" else {})})
-    report, decide = people.compare("suitability", first, second)
-    assert report["agreementBeforeDecisions"]["agreed"] == 159 and [row["id"] for row in decide] == ["C01-A"]
-    assert report["agreementBeforeDecisions"]["casesWithTheSameSuitableMeals"] == 39
-    columns = people.decision_columns("suitability")
-    (tmp_path / "attestation.json").write_text(json.dumps(DECLARED), encoding="utf-8")
-    people.write_sheet(tmp_path / "decisions.csv", columns, decide)
-    with pytest.raises(ValueError, match="rationale"):
-        people.freeze("suitability", tmp_path)
-    done = {**decide[0], "suitable": "no", "rationale": "Simulated", "adjudicator": "Simulated C", "date": "2027-01-06"}
-    people.write_sheet(tmp_path / "decisions.csv", columns, [done])
-    result = people.freeze("suitability", tmp_path)
-    assert result["items"][0]["answer"] == "no" and result["decided"] == 1
-    people.write_sheet(tmp_path / "decisions.csv", columns, [])
+def test_meal_differences_need_a_third_person(tmp_path):
+    folder = rated(tmp_path, {"suitable": "no", "unsure": "yes", "notes": "SIMULATED"})
+    report, rows = people.compare(folder / "A", folder / "B")
+    assert report["agreed"] == 159 and [row["id"] for row in rows] == ["C01-A"]
     with pytest.raises(ValueError, match="does not match"):
-        people.freeze("suitability", tmp_path)
-
-
-@pytest.mark.parametrize("role, change", [("annotatorA", {"name": ""}), ("annotatorB", {"usedAiToChooseLabels": True}),
-                                          ("adjudicator", {"name": "Simulated A"})])
-def test_a_missing_or_dishonest_declaration_stops_the_freeze(tmp_path, role, change):
-    path = frozen("suitability", tmp_path, rate)
-    assert people.gate.load(path)["attestation"]["annotatorA"]["name"] == "Simulated A"
-    declared = copy.deepcopy(DECLARED)
-    declared[role].update(change)
-    (tmp_path / "attestation.json").write_text(json.dumps(declared), encoding="utf-8")
-    with pytest.raises(ValueError, match="Attestation"):
-        people.freeze("suitability", tmp_path)
-
-
-def test_too_few_clear_requests_are_refused(tmp_path):
-    with pytest.raises(ValueError, match="Fewer than 40"):
-        frozen("requests", tmp_path, lambda row: {**label(row), **({"clear": "no"} if row["id"] < "N06" else {})})
-
-
-def test_request_scores_worked_out_by_hand(tmp_path):
-    """44 clear sentences in a form the parser knows. One label is made different on purpose."""
-    def answer(row):
-        return {**label(row), **({"allergies": "broccoli", "wants": ""} if row["id"] == "N01" else {})}
-    result = people.score("requests", frozen("requests", tmp_path, answer), evidence="SYNTHETIC_DEVELOPMENT")
-    parser = result["comparison"]["candidate"]
-    assert (parser["metrics"]["fields"]["count"], parser["metrics"]["fields"]["total"]) == (131, 132)
-    assert (parser["cases"]["count"], parser["cases"]["total"]) == (43, 44)
-    assert result["more"]["answeredWhileIgnoringARestriction"] == ["N01"]
-    assert result["more"]["unclearRequestsQuestioned"]["count"] == 8
-    assert "with broccoli" not in json.dumps(result)
+        people.freeze_meals(folder)
+    decide(folder, rows)
+    with pytest.raises(ValueError, match="rationale"):
+        people.freeze_meals(folder)
+    decide(folder, [{**rows[0], "suitable": "no", "rationale": "SIMULATED", "adjudicator": "Simulated C", "date": "2027-01-06"}])
+    assert people.freeze_meals(folder)["answers"]["C01-A"] == "no"
 
 
 def test_the_first_meal_never_breaks_a_stated_limit(tmp_path):
     """Checked with prices from separate code. The simulated rater accepts exactly the meals within the limits."""
-    result = people.score("suitability", frozen("suitability", tmp_path, rate), evidence="SYNTHETIC_DEVELOPMENT")
+    path = rated(tmp_path) / "frozen.json"
+    people.write_new(path, people.ed.render(people.freeze_meals(tmp_path)))
+    result = people.score("meals", path, evidence="SYNTHETIC_DEVELOPMENT")["meals"]
     service = result["comparison"]["candidate"]
     assert service["cases"]["count"] == service["cases"]["total"] == 40
     assert service["metrics"]["casesWithHardViolation"]["count"] == 0
     assert result["comparison"]["baseline"]["metrics"]["casesWithHardViolation"]["count"] > 0
-    assert result["more"]["mealsPeopleAcceptedAgainstAStatedLimit"] == 0
 
+
+# ---------------------------------------------------------------- the gate
 
 def test_committed_protocol_is_closed_unsigned_and_names_the_current_code():
-    for study in people.SCORERS:
+    for study in people.SCORED:
         problems = people.conditions(study, COMMITTED)
         assert "the people's answers are not frozen yet" in problems
         assert any("authorised" in problem for problem in problems)
@@ -178,25 +215,23 @@ def test_committed_protocol_is_closed_unsigned_and_names_the_current_code():
 
 
 def test_the_gate_opens_once_and_a_protected_score_needs_it(tmp_path, monkeypatch):
-    path = frozen("suitability", tmp_path, rate)
+    path = frozen(packet(tmp_path))
     protocol = copy.deepcopy(COMMITTED)
-    protocol["suitability"].update(frozenSha256=people.gate.sha(path), resultFile="result.json")
+    protocol["packet"].update(frozenSha256=people.gate.sha(path), resultFile="result.json")
     monkeypatch.setattr(people, "PROTOCOL", tmp_path / "protocol.json")
     monkeypatch.setattr(people, "ROOT", tmp_path)
     people.PROTOCOL.write_text(json.dumps(protocol), encoding="utf-8")
     with pytest.raises(people.harness.Refused, match="has not accepted"):
-        people.score("suitability", path)
-    signed = protocol["signatures"]["suitability"]
+        people.score("packet", path)
+    signed = protocol["signatures"]["packet"]
     for role in ("evaluationOwner", "projectLead"):
-        signed[role].update(acceptedOn="2027-01-08", record="SIMULATED",
-                            acceptedSha256=people.gate.digest(protocol, "suitability"))
+        signed[role].update(acceptedOn="2027-01-08", record="SIMULATED", acceptedSha256=people.gate.digest(protocol, "packet"))
     signed.update(runAuthorizedOn="2027-01-08", runAuthorizationRecord="SIMULATED")
     people.PROTOCOL.write_text(json.dumps(protocol), encoding="utf-8")
-    assert people.conditions("suitability", protocol, path, tmp_path) == []
-    assert people.main(["score", "suitability", "--frozen", str(path)]) == 0
+    assert people.main(["score", "packet", "--frozen", str(path)]) == 0
     result = json.loads((tmp_path / "result.json").read_text(encoding="utf-8"))
     assert result["evidence"] == "PROTECTED_HELD_OUT" and result["frozenSha256"] == people.gate.sha(path)
-    assert people.main(["score", "suitability", "--frozen", str(path)]) == 1
+    assert people.main(["score", "packet", "--frozen", str(path)]) == 1
     other = tmp_path / "other.json"
     other.write_text("{}", encoding="utf-8")
-    assert any("differs" in problem for problem in people.conditions("suitability", protocol, other, tmp_path))
+    assert any("differs" in problem for problem in people.conditions("packet", protocol, other, tmp_path))

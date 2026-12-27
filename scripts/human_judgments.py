@@ -1,25 +1,26 @@
-"""Collect, freeze and score the two judgment sets that only people can make (EVAL-001, protocol EVAL-1-human).
+"""Finish and score the judgments that only people can make (EVAL-001, protocol EVAL-1-human).
 
     uv --directory ai-service run --locked python ../scripts/human_judgments.py gate
-    ... prepare requests    --out C:/Platera-review/phase5/requests-writer
-    ... labels              C:/Platera-review/phase5/requests-writer --out C:/Platera-review/phase5/requests-A
-    ... prepare suitability --out C:/Platera-review/phase5/suitability-A
-    ... status  <folder>
-    ... compare requests|suitability <folder A> <folder B> --out <review folder>
-    ... freeze  requests|suitability --review <review folder> --out <frozen file>.json
-    ... score   requests|suitability --frozen <frozen file>.json
+    ... decide <packet folder> --out <decisions file>.json
+    ... freeze <packet folder> --decisions <decisions file>.json --out <frozen file>.json
+    ... score packet --frozen <frozen file>.json
 
-`requests`: customer sentences written and labelled by people who did not write the parser. `suitability`: which meals
-people would offer an invented customer. Who does what is in docs/evaluation/HUMAN_JUDGMENTS.md. No command fills in a
-judgment, and none can prove that a person made it. Finished folders stay outside Git until the set has been scored.
+The packet folder is the one that Moayed's scripts/phase5_review_packets.py fills: qaid/ and garrah/, each with
+inputs.json and labels.json. That tool checks and compares the two sheets. This one collects a third person's decision
+where they differ, freezes the answers and scores them once.
+
+The `meals` commands (prepare, status, compare, freeze-meals, score meals) belong to a second set with a real choice of
+meals. It is only a proposal: nobody starts it before Moayed approves it. See docs/evaluation/HUMAN_JUDGMENTS.md.
+
+No command fills in a judgment, and none can prove that a person made it. Finished files stay outside Git.
 """
 import argparse
 import csv
 import functools
+import hashlib
 import json
 import random
 import sys
-from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -37,23 +38,121 @@ gate = harness.gate
 EVALUATION = ROOT / "docs" / "evaluation"
 PROTOCOL = EVALUATION / "human-judgments-protocol.json"
 GUIDE = EVALUATION / "HUMAN_JUDGMENTS.md"
-EXPOSED = [EVALUATION / "requests" / name / "requests.json" for name in ("v0.1", "rephrased-v0.1")]
+EXPOSED = EVALUATION / "requests" / "v0.1" / "requests.json"
+SCENARIOS = EVALUATION / "scenarios.json"
 SHEET = "sheet.csv"
 YES_NO = ("yes", "no")
 
-# ---------------------------------------------------------------- the two kinds of sheet
+# ---------------------------------------------------------------- Moayed's packet: 40 requests and 38 legacy cases
 
-VOCABULARY = [Ingredient(id=rai.uid(3, n), **item) for n, item in enumerate(gate.load(EXPOSED[0])["vocabulary"], 1)]
-NAMES = [item.name for item in VOCABULARY]
+REVIEWERS = ("qaid", "garrah")
+LEAD = "Moayed Mohamed"  # built the parser and the ranking, so may not decide a label
+VOCABULARY = [Ingredient(id=rai.uid(3, n), **item) for n, item in enumerate(gate.load(EXPOSED)["vocabulary"], 1)]
+CODES = {name.lower(): item.name for item in VOCABULARY for name in (item.name, *item.aliases)}
 DIETS = ("halal", "vegan", "vegetarian", "gluten-free", "dairy-free")
-# Column in the sheet -> field of the parser. The first 44 requests must be complete, the last 8 must not.
-FIELDS = {"budget": "budget", "people": "servings", "minutes": "preparation_minutes", "wants": "preferred_ingredients",
-          "avoids": "excluded_ingredients", "allergies": "allergies", "diet": "dietary_requirements"}
-TOPICS = [("budget and number of people only", 9), ("also names ingredients the customer wants", 8),
-          ("also names an ingredient the customer does not want", 7), ("also names an allergy", 7),
-          ("also limits the cooking time", 7), ("also names a diet", 6),
-          ("something is missing, unclear or contradictory", 8)]
-MINIMUM_CLEAR = 40
+LISTS = ("preferred_ingredients", "excluded_ingredients", "allergies", "dietary_requirements")
+FIELDS = ("budget", "servings", "preparation_minutes", *LISTS)
+FAMILIES = {"nlp": 40, "suitability": 38}
+OUTAGE = "E07"  # the packet gives the answer, and the case tests a stopped service, not a choice
+
+
+def request_answer(row):
+    """Outcome and fields in one spelling, so "Peanuts" and "peanut" are not counted as a disagreement."""
+    if row["outcome"] not in ("PARSED", "NEEDS_CLARIFICATION", "INVALID_INPUT") or set(row["fields"]) != set(FIELDS):
+        raise ValueError("the outcome or the list of fields is not valid")
+    fields = {key: value for key, value in row["fields"].items() if value not in (None, [])}
+    for key in LISTS:
+        names = [str(name).strip().lower() for name in fields.get(key, ())]
+        known = {name: name for name in DIETS} if key == "dietary_requirements" else CODES
+        if unknown := [name for name in names if name not in known]:
+            raise ValueError(f"{key}: '{unknown[0]}' is not in the list")
+        if names:
+            fields[key] = sorted({known[name] for name in names})
+    return {"outcome": row["outcome"], "fields": fields}
+
+
+def case_answer(row):
+    recipes = sorted(set(row["acceptableRecipeIds"]))
+    if (row["expectedOutcome"] == "RECOMMENDED") != bool(recipes):
+        raise ValueError("a recommendation needs an acceptable recipe, and any other outcome none")
+    return {"expectedOutcome": row["expectedOutcome"], "acceptableRecipeIds": recipes}
+
+
+PACKET_ANSWERS = {"nlp": request_answer, "suitability": case_answer}
+
+
+def packet(folder):
+    """(inputs, input hash, {reviewer: labels}, {(family, id): {reviewer: answer}}) of two finished sheets."""
+    sheets, inputs = {}, {}
+    for name in REVIEWERS:
+        inputs[name], sheets[name] = (gate.load(folder / name / file) for file in ("inputs.json", "labels.json"))
+    data = inputs["qaid"]
+    # The same fingerprint as phase5_review_packets.py
+    found = hashlib.sha256(json.dumps(data, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+    if data != inputs["garrah"] or any(sheet["inputSha256"] != found for sheet in sheets.values()):
+        raise ValueError("The two reviewers did not work on the same frozen inputs")
+    if data["catalog"] != gate.load(SCENARIOS)["catalog"]:
+        raise ValueError("The catalog in the packet differs from scenarios.json")
+    if len({sheet["reviewer"] for sheet in sheets.values()}) != 2:
+        raise ValueError("The two sheets must come from two people")
+    answers = {}
+    for name, sheet in sheets.items():
+        declared = sheet["attestation"]
+        if declared["independentlyCompleted"] is not True or declared["predictionsConsulted"] is not False or not all(
+                declared[key] for key in ("completedOn", "record", "priorExposure", "aiUse")):
+            raise ValueError(f"{name}: the personal declaration is incomplete")
+        for family, total in FAMILIES.items():
+            rows = {row["id"]: row for row in sheet[family]}
+            if len(sheet[family]) != total or rows.keys() != {row["id"] for row in data[family]}:
+                raise ValueError(f"{name}: {family} must have the {total} given cases")
+            for key, row in rows.items():
+                try:
+                    if row["reviewed"] is not True:
+                        raise ValueError("not reviewed yet")
+                    answers.setdefault((family, key), {})[name] = PACKET_ANSWERS[family](row)
+                except ValueError as problem:
+                    raise ValueError(f"{name}, {key}: {problem}") from None
+    return data, found, sheets, answers
+
+
+def differences(answers):
+    return {key: pair for key, pair in answers.items() if pair["qaid"] != pair["garrah"]}
+
+
+def decision_sheet(folder):
+    """Only the cases on which the two people differ. `decision` is qaid, garrah or a complete answer of the same form."""
+    data, found, _, answers = packet(folder)
+    texts = {(family, row["id"]): row["text"] for family in FAMILIES for row in data[family]}
+    return {"inputSha256": found, "decider": {"name": "", "completedOn": "", "record": "", "priorExposure": "", "aiUse": ""},
+            "cases": [{"family": family, "id": key, "text": texts[family, key], **pair, "decision": None, "reason": ""}
+                      for (family, key), pair in differences(answers).items()]}
+
+
+def freeze_packet(folder, decisions):
+    data, found, sheets, answers = packet(folder)
+    decider, open_cases = decisions["decider"], differences(answers)
+    if decisions["inputSha256"] != found or [(row["family"], row["id"]) for row in decisions["cases"]] != [*open_cases]:
+        raise ValueError("The decisions belong to other sheets; run decide again")
+    if not all(value.strip() for value in decider.values()) or not review.is_date(decider["completedOn"]):
+        raise ValueError("The decider's declaration is incomplete. The date is YYYY-MM-DD")
+    if decider["name"].strip().casefold() in {name.casefold() for name in (LEAD, *(s["reviewer"] for s in sheets.values()))}:
+        raise ValueError("The decider may not be one of the two reviewers or the developer of the parser and ranking")
+    final = {key: pair["qaid"] for key, pair in answers.items()}
+    for row in decisions["cases"]:
+        key, choice = (row["family"], row["id"]), row["decision"]
+        if not choice or not row["reason"].strip():
+            raise ValueError(f"{row['id']}: a decision and a reason are needed")
+        if isinstance(choice, str) and choice not in REVIEWERS:
+            raise ValueError(f"{row['id']}: the decision is qaid, garrah or a complete answer")
+        final[key] = open_cases[key][choice] if isinstance(choice, str) else PACKET_ANSWERS[row["family"]](choice)
+    return {"study": "packet", "inputSha256": found, "decider": decider,
+            "agreement": {family: harness.share(sum(key[0] == family and key not in open_cases for key in answers), total) for family, total in FAMILIES.items()},
+            "declarations": {name: sheet["attestation"] for name, sheet in sheets.items()},
+            "note": "People's own statements. The tool cannot verify them.",
+            **{family: [{**row, "answer": final[family, row["id"]]} for row in data[family]] for family in FAMILIES}}
+
+
+# ---------------------------------------------------------------- the proposed set with a choice of meals
 
 MEALS = [  # name, minutes, grams for two people
     ("Chicken and broccoli stir-fry", 25, {"chicken breast": 300, "broccoli": 200}),
@@ -76,7 +175,7 @@ CASES, OPTIONS, CASE_SEED = 40, 4, 20261227
 
 
 @functools.cache
-def suitability_cases():
+def meal_cases():
     """Forty invented customers with four meals each. In every fifth one the budget is below the cheapest meal."""
     rng, cases = random.Random(CASE_SEED), []
     for number in range(CASES):
@@ -120,25 +219,16 @@ def customer(case):
     return "; ".join(parts)
 
 
-def suitability_rows():
+def meal_rows():
     return [{"id": f"{case['id']}-{option['option']}", "customer": customer(case), "meal": option["name"],
              "ingredients": ", ".join(option["foods"]), "minutes": str(option["minutes"]),
-             "price": ringgit(option["sen"])} for case in suitability_cases() for option in case["options"]]
+             "price": ringgit(option["sen"])} for case in meal_cases() for option in case["options"]]
 
 
-def writer_rows():
-    topics = [topic for topic, count in TOPICS for _ in range(count)]
-    return [{"id": f"N{number:02d}", "topic": topic} for number, topic in enumerate(topics, 1)]
-
-
-# study -> (columns given to the person, columns they fill in)
-STUDIES = {
-    "requests-writer": (("id", "topic"), ("text",)),
-    "requests": (("id", "text"), ("clear", *FIELDS, "unsure", "notes")),
-    "suitability": (("id", "customer", "meal", "ingredients", "minutes", "price"), ("suitable", "unsure", "notes")),
-}
+GIVEN = ("id", "customer", "meal", "ingredients", "minutes", "price")
+ANSWERS = ("suitable", "unsure", "notes")
 DECISION = ("reason", "answerA", "answerB")
-DECIDED = ("rationale", "adjudicator", "date")
+DECIDED = ("suitable", "rationale", "adjudicator", "date")
 
 
 def write_sheet(path, columns, rows):
@@ -154,173 +244,64 @@ def new_folder(path):
     path.mkdir(parents=True)
 
 
-def pack(out, study, rows):
+def prepare(out):
     """A blank folder for one person. Contains no answer, no system output and nobody else's work."""
     new_folder(out)
-    given, answers = STUDIES[study]
-    write_sheet(out / SHEET, (*given, *answers), rows)
-    (out / "package.json").write_text(ed.render({"study": study, "given": rows, "givenSha256": ed.digest(rows)}),
-                                      encoding="utf-8", newline="\n")
+    write_sheet(out / SHEET, (*GIVEN, *ANSWERS), meal_rows())
     (out / GUIDE.name).write_text(GUIDE.read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
-    if study.startswith("requests"):
-        (out / "ingredients.txt").write_text("\n".join(NAMES) + "\n", encoding="utf-8", newline="\n")
-
-
-# ---------------------------------------------------------------- checking answers
-
-def whole(value, limit, column):
-    if not value.isascii() or not value.isdigit() or not 1 <= int(value) <= limit:
-        raise ValueError(f"{column} must be a whole number up to {limit}")
-    return int(value)
-
-
-def listed(value, allowed, column):
-    names = [name.strip().lower() for name in value.split(";") if name.strip()]
-    wrong = [name for name in names if name not in allowed]
-    if wrong or len(set(names)) != len(names):
-        raise ValueError(f"{column}: use names from the list, once each, separated by ;")
-    return sorted(names)
-
-
-def request_answer(row):
-    """One label as the parser would have to return it. Raises ValueError with a message for the annotator."""
-    if row["clear"].lower() not in YES_NO:
-        raise ValueError("clear must be yes or no")
-    fields = {}
-    if row["budget"]:
-        try:
-            money = Decimal(row["budget"])
-        except InvalidOperation:
-            money = Decimal("NaN")
-        if not money.is_finite() or money <= 0 or money != round(money, 2):
-            raise ValueError("budget must be an amount such as 20 or 15.50, without RM")
-        fields["budget"] = f"{money:.2f}"
-    for column, limit in (("people", 100), ("minutes", 1440)):
-        if row[column]:
-            fields[FIELDS[column]] = whole(row[column], limit, column)
-    for column, allowed in (("wants", NAMES), ("avoids", NAMES), ("allergies", NAMES), ("diet", DIETS)):
-        if row[column]:
-            fields[FIELDS[column]] = listed(row[column], allowed, column)
-    clear = row["clear"].lower() == "yes"
-    if clear and not {"budget", "servings"} <= fields.keys():
-        raise ValueError("a clear request needs a budget and a number of people")
-    return {"clear": clear, "fields": fields}
-
-
-def suitability_answer(row):
-    if row["suitable"].lower() not in YES_NO:
-        raise ValueError("suitable must be yes or no")
-    return row["suitable"].lower()
-
-
-ANSWERS = {"requests": request_answer, "suitability": suitability_answer}
-
-
-def text_problems(rows):
-    """The sentences must be new: not in the public development sets and not repeated."""
-    known = {ed.normalise(case["text"]) for path in EXPOSED for case in gate.load(path)["cases"]}
-    seen = set()
-    for row in rows:
-        key = ed.normalise(row["text"])
-        if not row["text"]:
-            yield f"{row['id']}: no sentence yet"
-        elif len(row["text"]) > 500:
-            yield f"{row['id']}: longer than 500 characters"
-        elif key in known or key in seen:
-            yield f"{row['id']}: the same sentence already exists"
-        seen.add(key)
 
 
 def read(folder):
-    """(package, rows, answers, problems) of one person's folder. Answers are not repeated in the messages."""
-    package = gate.load(folder / "package.json")
-    given, answers = STUDIES[package["study"]]
-    rows = review.read_csv(folder / SHEET, [*given, *answers])
-    if ed.digest(package["given"]) != package["givenSha256"] or [
-            {key: row[key] for key in given} for row in rows] != package["given"]:
-        raise ValueError(f"{folder.name}: a given column or row was changed; restore it from package.json")
+    """(rows, answers, problems) of one person's folder. Answers are not repeated in the messages."""
+    rows = review.read_csv(folder / SHEET, [*GIVEN, *ANSWERS])
+    if [{key: row[key] for key in GIVEN} for row in rows] != meal_rows():
+        raise ValueError(f"{folder.name}: a given column or row was changed")
     found, problems = {}, []
-    if package["study"] == "requests-writer":
-        problems = list(text_problems(rows))
-        found = {row["id"]: row["text"] for row in rows if row["text"]}
-    else:
-        for row in rows:
-            try:
-                if row["unsure"].lower() not in YES_NO:
-                    raise ValueError("unsure must be yes or no")
-                if row["unsure"].lower() == "yes" and not row["notes"]:
-                    raise ValueError("say in notes why you are unsure")
-                found[row["id"]] = ANSWERS[package["study"]](row)
-            except ValueError as problem:
-                problems.append(f"{row['id']}: {problem}")
-    return package, rows, found, problems
+    for row in rows:
+        if row["suitable"].lower() not in YES_NO or row["unsure"].lower() not in YES_NO:
+            problems.append(f"{row['id']}: suitable and unsure must be yes or no")
+        elif row["unsure"].lower() == "yes" and not row["notes"]:
+            problems.append(f"{row['id']}: say in notes why you are unsure")
+        else:
+            found[row["id"]] = row["suitable"].lower()
+    return rows, found, problems
 
 
-def finished(folder, study):
-    package, rows, answers, problems = read(folder)
-    if package["study"] != study:
-        raise ValueError(f"{folder.name} is a {package['study']} folder, not {study}")
+def finished(folder):
+    rows, answers, problems = read(folder)
     if problems:
         raise ValueError(f"{folder.name}: {len(problems)} rows are unfinished; run status")
-    return package, rows, answers
+    return rows, answers
 
 
-# ---------------------------------------------------------------- two people, then a third
-
-def compare(study, first, second):
+def compare(first, second):
     """Agreement before any discussion, and the rows a third person decides."""
-    (one, rows, a), (two, others, b) = (finished(folder, study) for folder in (first, second))
-    if one["given"] != two["given"]:
-        raise ValueError("The two folders contain different items")
+    (rows, a), (others, b) = finished(first), finished(second)
     unsure = {row["id"] for sheet in (rows, others) for row in sheet if row["unsure"].lower() == "yes"}
-    if study == "suitability":
-        report = ed.agreement(a, b)
-        report["casesWithTheSameSuitableMeals"] = sum(
-            all(a[key] == b[key] for key in a if key.startswith(case)) for case in {key[:3] for key in a})
-    else:
-        report = ed.agreement({key: value["clear"] for key, value in a.items()},
-                              {key: value["clear"] for key, value in b.items()})
-        both = [key for key in a if a[key]["clear"] and b[key]["clear"]]
-        names = [(key, name) for key in both for name in a[key]["fields"].keys() | b[key]["fields"].keys()]
-        report["fields"] = {"bothSayClear": len(both), "labelledByEither": len(names), "equal": sum(
-            a[key]["fields"].get(name) == b[key]["fields"].get(name) for key, name in names)}
+    report = ed.agreement(a, b)
     del report["disagreements"]
-    given, answers = STUDIES[study]
-    decide = [{**{key: row[key] for key in given}, "reason": "DISAGREE" if a[row["id"]] != b[row["id"]] else "UNSURE",
-               "answerA": json.dumps(a[row["id"]]), "answerB": json.dumps(b[row["id"]])}
+    decide = [{**{key: row[key] for key in GIVEN}, "reason": "DISAGREE" if a[row["id"]] != b[row["id"]] else "UNSURE",
+               "answerA": a[row["id"]], "answerB": b[row["id"]]}
               for row in rows if a[row["id"]] != b[row["id"]] or row["id"] in unsure]
-    return {"study": study, "givenSha256": one["givenSha256"], "agreementBeforeDecisions": report,
-            "decisions": len(decide)}, decide
+    return report, decide
 
 
-def decision_columns(study):
-    given, answers = STUDIES[study]
-    return [*given, *DECISION, *[name for name in answers if name not in ("unsure", "notes")], *DECIDED]
-
-
-def freeze(study, folder):
-    """The final answers of one study. The hash of the file is what both owners accept."""
-    report, expected = compare(study, folder / "A", folder / "B")
+def freeze_meals(folder):
+    report, expected = compare(folder / "A", folder / "B")
     attestation = gate.load(folder / "attestation.json")
     review.check_attestation(attestation)
-    rows = review.read_csv(folder / "decisions.csv", decision_columns(study))
-    fixed = [*STUDIES[study][0], *DECISION]
-    if [[row[key] for key in fixed] for row in rows] != [[row[key].strip() for key in fixed] for row in expected]:
+    rows = review.read_csv(folder / "decisions.csv", [*GIVEN, *DECISION, *DECIDED])
+    if [[row[key] for key in (*GIVEN, *DECISION)] for row in rows] != [
+            [row[key] for key in (*GIVEN, *DECISION)] for row in expected]:
         raise ValueError("decisions.csv does not match the two sheets; run compare again in a new folder")
-    package, _, answers = finished(folder / "A", study)
+    answers = finished(folder / "A")[1]
     for row in rows:
-        if not all(row[key] for key in DECIDED) or not review.is_date(row["date"]):
-            raise ValueError(f"decisions.csv, {row['id']}: rationale, adjudicator and date (YYYY-MM-DD) are needed")
-        try:
-            answers[row["id"]] = ANSWERS[study](row)
-        except ValueError as problem:
-            raise ValueError(f"decisions.csv, {row['id']}: {problem}") from None
-    if study == "requests" and sum(answer["clear"] for answer in answers.values()) < MINIMUM_CLEAR:
-        raise ValueError(f"Fewer than {MINIMUM_CLEAR} clear requests. Ask the writer for more; do not relabel")
-    return {"study": study, "givenSha256": package["givenSha256"], "agreement": report["agreementBeforeDecisions"],
-            "decided": len(rows), "attestation": {key: attestation[key] for key in attestation if key != "instructions"},
-            "attestationNote": "People's own statements. The tool cannot verify them.",
-            "items": [{**row, "answer": answers[row["id"]]} for row in package["given"]]}
+        if row["suitable"].lower() not in YES_NO or not all(row[key] for key in DECIDED) or not review.is_date(row["date"]):
+            raise ValueError(f"decisions.csv, {row['id']}: suitable, rationale, adjudicator and date are needed")
+        answers[row["id"]] = row["suitable"].lower()
+    return {"study": "meals", "agreement": report, "decided": len(rows),
+            "attestation": {key: attestation[key] for key in attestation if key != "instructions"},
+            "answers": answers}
 
 
 # ---------------------------------------------------------------- gate and score
@@ -331,41 +312,81 @@ def conditions(study, protocol, frozen=None, root=ROOT, started=False):
     problems = [] if rules["frozenSha256"] else ["the people's answers are not frozen yet"]
     if frozen and rules["frozenSha256"] and gate.sha(frozen) != rules["frozenSha256"]:
         problems.append("the frozen file differs from the accepted one")
-    if study == "suitability" and ed.digest(suitability_rows()) != rules["givenSha256"]:
+    if study == "meals" and ed.digest(meal_rows()) != rules["givenSha256"]:
         problems.append("the cases differ from the protocol")
     if not started and (root / rules["resultFile"]).exists():
         problems.append("the set was already scored once")
     return problems + gate.scorer_conditions(rules) + gate.people_conditions(protocol, study)
 
 
+def parser_fields(result):
+    values = {key: value for key, value in result.model_dump(include=set(FIELDS)).items() if value not in (None, [])}
+    wanted = {*result.preferred_ingredients, *result.required_ingredients}  # the sheet has one column for both
+    return {**{key: sorted(value) if isinstance(value, list) else value for key, value in values.items()},
+            **({"preferred_ingredients": sorted(wanted)} if wanted else {})}
+
+
 def score_requests(items, record):
-    """`record(role, name, version, cases, function)` stores one harness run."""
-    clear = [item for item in items if item["answer"]["clear"]]
+    """Details read in all requests, apart from the question whether the parser answered or asked."""
     texts = {item["id"]: item["text"] for item in items}
     found = {key: understand_request(text, VOCABULARY) for key, text in texts.items()}
-
-    def fields(result):
-        values = {key: value for key, value in result.model_dump(include=set(FIELDS.values())).items()
-                  if value not in (None, [])}
-        wanted = sorted({*result.preferred_ingredients, *result.required_ingredients})
-        values = {**values, **({"preferred_ingredients": wanted} if wanted else {})}
-        return {key: sorted(value) if isinstance(value, list) else value for key, value in values.items()}
-
-    cases = [{"id": item["id"], "input": item["id"], "expected": item["answer"]["fields"]} for item in clear]
-    runs = [record("BASELINE", "keyword", "phase5-frozen-v1", cases, lambda key: phase5.keyword(texts[key], VOCABULARY)),
-            record("CANDIDATE", "parser", found[items[0]["id"]].parser_version, cases, lambda key: fields(
-                understand_request(texts[key], VOCABULARY)) if found[key].outcome == "PARSED" else {})]
-    read_anyway = harness.fields([{"expected": case["expected"], "actual": fields(found[case["id"]])} for case in cases])
+    cases = [{"id": item["id"], "input": item["id"], "expected": item["answer"]["fields"]} for item in items]
+    runs = [record("nlp-extraction", "BASELINE", "keyword", "phase5-frozen-v1", cases,
+                   lambda key: phase5.keyword(texts[key], VOCABULARY)),
+            record("nlp-extraction", "CANDIDATE", "parser", found[items[0]["id"]].parser_version, cases,
+                   lambda key: parser_fields(understand_request(texts[key], VOCABULARY)))]
+    answered = {key: result.outcome == "PARSED" for key, result in found.items()}
+    clear = [item for item in items if item["answer"]["outcome"] == "PARSED"]
+    others = [item["id"] for item in items if item["answer"]["outcome"] != "PARSED"]
     limits = {item["id"]: {name for field in ("excluded_ingredients", "allergies")
                            for name in item["answer"]["fields"].get(field, ())} for item in items}
-    ignored = sorted(key for key, names in limits.items() if found[key].outcome == "PARSED" and not names <= {
-        *found[key].excluded_ingredients, *found[key].allergies})
-    unclear = [item["id"] for item in items if not item["answer"]["clear"]]
-    return runs, {
-        "clearRequestsAnswered": harness.share(sum(found[item["id"]].outcome == "PARSED" for item in clear), len(clear)),
-        "fieldsReadEvenWhenItAsked": read_anyway["fields"],
-        "unclearRequestsQuestioned": harness.share(sum(found[key].outcome != "PARSED" for key in unclear), len(unclear)),
-        "answeredWhileIgnoringARestriction": ignored}
+    usable = harness.fields([{"expected": item["answer"]["fields"], "actual": parser_fields(found[item["id"]])
+                              if answered[item["id"]] else {}} for item in clear])
+    return {"comparison": harness.compare(*runs),
+            "outcomeCorrect": harness.share(sum(found[item["id"]].outcome == item["answer"]["outcome"] for item in items), len(items)),
+            "clearRequestsAnswered": harness.share(sum(answered[item["id"]] for item in clear), len(clear)),
+            "fieldsTheCustomerGetsInClearRequests": usable["fields"],
+            "unclearRequestsNotAnswered": harness.share(sum(not answered[key] for key in others), len(others)),
+            "answeredWhileIgnoringARestriction": sorted(key for key, names in limits.items() if answered[key] and not names <= {
+                *found[key].excluded_ingredients, *found[key].allergies})}
+
+
+def ask_service(text, variant, catalog):
+    """The service's outcome for one legacy sentence and shop. Java removes sold-out and expired offers first."""
+    number, offers = {"chicken": 1, "broccoli": 2, "cauliflower": 3}, []
+    for key in variant["listingIds"]:
+        item = catalog["listings"][key]
+        stock = variant.get("stockOverrides", {}).get(key, item["stock"])
+        if stock and variant.get("expiresOverrides", {}).get(key, "9999") > catalog["clock"]:
+            offers.append(rai.offer(number[key], rai.uid(3, number[key]), variant.get("packageOverridesG", {}).get(key, item["packageG"]),
+                                    variant.get("discountOverrides", {}).get(key, item["price"]), stock))
+    raw = {**rai.snapshot(offers=offers), "text": text, "contractVersion": 2, "snapshotId": rai.uid(9, 1), "safetyFacts": [],
+           "ingredients": [item.model_dump(mode="json") for item in VOCABULARY]}
+    return compute_recommendations(RecommendationSnapshot.model_validate(raw)).outcome
+
+
+def score_legacy(items, record):
+    """The 37 public cases that test a choice. There is one recipe, so a recommendation can only be that recipe."""
+    items = [item for item in items if item["id"] != OUTAGE]
+    catalog = gate.load(SCENARIOS)["catalog"]
+    by_id = {item["id"]: item for item in items}
+    engine = {row["id"]: row["actual"] for row in rai.benchmark_cases()}
+    service = {key: ask_service(item["text"], catalog["variants"][item["fixture"]], catalog) for key, item in by_id.items()}
+    suitable = {key: bool(item["answer"]["acceptableRecipeIds"]) for key, item in by_id.items()}
+    scenarios = [{"id": key, "input": key, "expected": "SUITABLE", "feasible": suitable[key]} for key in by_id]
+
+    def judged(outcomes):
+        return lambda key: "SUITABLE" if (outcomes[key] == "RECOMMENDED") == suitable[key] else "NOT_SUITABLE"
+
+    runs = [record("fuzzy-ranking", "BASELINE", "keyword-recipe-search", "1", scenarios, judged(dict.fromkeys(by_id, "RECOMMENDED"))),
+            record("fuzzy-ranking", "CANDIDATE", "sentence-to-recommendation", "english-rules-v2+symbolic-search-mamdani-v2",
+                   scenarios, judged(service))]
+    exact = lambda outcomes: harness.share(sum(outcomes[key] == by_id[key]["answer"]["expectedOutcome"] for key in by_id), len(by_id))  # noqa: E731
+    return {"comparison": harness.compare(*runs), "sameOutcomeAsThePeople": exact(service),
+            "withThePublicRequestDetailsInsteadOfTheSentence": {
+                "suitable": harness.share(sum(judged(engine)(key) == "SUITABLE" for key in by_id), len(by_id)),
+                "sameOutcomeAsThePeople": exact(engine)},
+            "notScoredHere": {OUTAGE: "A stopped service, not a choice. See docs/evaluation/customer-journeys/REPORT.md"}}
 
 
 def recommend(case):
@@ -398,10 +419,9 @@ def breaks_limit(case, option):
                 or (case["minutes"] and option["minutes"] > case["minutes"]))
 
 
-def score_suitability(items, record):
-    answers = {item["id"]: item["answer"] == "yes" for item in items}
-    cases = {case["id"]: case for case in suitability_cases()}
-    good = {key: {option["meal"] for option in case["options"] if answers[f"{key}-{option['option']}"]}
+def score_meals(answers, record):
+    cases = {case["id"]: case for case in meal_cases()}
+    good = {key: {option["meal"] for option in case["options"] if answers[f"{key}-{option['option']}"] == "yes"}
             for key, case in cases.items()}
     scenarios = [{"id": key, "input": key, "expected": "SUITABLE", "feasible": bool(good[key])} for key in cases]
 
@@ -414,31 +434,31 @@ def score_suitability(items, record):
                 breaks_limit(cases[key], option) for option in chosen)}
         return answer
 
-    runs = [record("BASELINE", "keyword-recipe-search", "1", scenarios, judged(keyword_recipe)),
-            record("CANDIDATE", "recommendation", "symbolic-search-mamdani-v2", scenarios, judged(recommend))]
-    options = [(case, option) for case in cases.values() for option in case["options"]]
-    return runs, {"casesWithNoSuitableMeal": sum(not meals for meals in good.values()),
-                  "mealsPeopleAcceptedAgainstAStatedLimit": sum(
-                      breaks_limit(case, option) and option["meal"] in good[case["id"]] for case, option in options)}
+    runs = [record("fuzzy-ranking", "BASELINE", "keyword-recipe-search", "1", scenarios, judged(keyword_recipe)),
+            record("fuzzy-ranking", "CANDIDATE", "recommendation", "symbolic-search-mamdani-v2", scenarios, judged(recommend))]
+    return {"comparison": harness.compare(*runs), "casesWithNoSuitableMeal": sum(not meals for meals in good.values()),
+            "mealsPeopleAcceptedAgainstAStatedLimit": sum(breaks_limit(case, option) and option["meal"] in good[key]
+                                                          for key, case in cases.items() for option in case["options"])}
 
 
-SCORERS = {"requests": ("nlp-extraction", score_requests), "suitability": ("fuzzy-ranking", score_suitability)}
+SCORED = ("packet", "meals")
 
 
 def score(study, frozen, evidence="PROTECTED_HELD_OUT"):
     """Score a frozen file. The harness refuses a protected run while the gate is closed."""
-    component, function = SCORERS[study]
-    data = gate.load(frozen)
-    dataset = {"id": f"platera-human-{study}", "version": "1", "sha256": gate.sha(frozen)}
+    data, sha = gate.load(frozen), gate.sha(frozen)
+    if data["study"] != study:
+        raise ValueError(f"This file belongs to {data['study']}")
     harness.STUDIES[f"human-{study}"] = lambda _: conditions(study, gate.load(PROTOCOL), frozen, started=True)
 
-    def record(role, name, version, cases, answer):
-        return harness.run(component, cases, answer, evidence=evidence, study=f"human-{study}", dataset=dataset,
+    def record(component, role, name, version, cases, answer):
+        return harness.run(component, cases, answer, evidence=evidence, study=f"human-{study}",
+                           dataset={"id": f"platera-human-{study}", "version": "1", "sha256": sha},
                            candidate={"id": name, "role": role, "modelVersion": version})
 
-    runs, extra = function(data["items"], record)
-    return {"study": study, "evidence": evidence, "frozenSha256": dataset["sha256"], "agreement": data["agreement"],
-            "decided": data["decided"], "comparison": harness.compare(*runs), "more": extra}
+    results = {"meals": score_meals(data["answers"], record)} if study == "meals" else {
+        "requests": score_requests(data["nlp"], record), "suitability": score_legacy(data["suitability"], record)}
+    return {"study": study, "evidence": evidence, "frozenSha256": sha, "agreement": data["agreement"], **results}
 
 
 # ---------------------------------------------------------------- command line
@@ -452,35 +472,34 @@ def write_new(path, value):
 def run(args):
     if args.command == "gate":
         protocol = gate.load(PROTOCOL)
-        for study in SCORERS:
+        for study in SCORED:
             problems = conditions(study, protocol)
             print(f"{study}: {'CLOSED' if problems else 'OPEN, may be scored once'}  "
                   f"(sha256 to accept: {gate.digest(protocol, study)})")
             print("".join(f"  - {problem}\n" for problem in problems), end="")
+    elif args.command == "decide":
+        sheet = decision_sheet(args.folder)
+        write_new(args.out, ed.render(sheet))
+        print(f"{len(sheet['cases'])} cases need a decision in {args.out}")
+    elif args.command in ("freeze", "freeze-meals"):
+        write_new(args.out, ed.render(freeze_packet(args.folder, gate.load(args.decisions)) if args.command == "freeze"
+                                      else freeze_meals(args.folder)))
+        print(f"frozenSha256 for the protocol: {gate.sha(args.out)}")
     elif args.command == "prepare":
-        writer = args.study == "requests"
-        pack(args.out, "requests-writer" if writer else args.study, writer_rows() if writer else suitability_rows())
-    elif args.command == "labels":
-        _, _, texts = finished(args.folder, "requests-writer")
-        pack(args.out, "requests", [{"id": key, "text": text} for key, text in texts.items()])
+        prepare(args.out)
     elif args.command == "status":
-        package, rows, _, problems = read(args.folder)
-        print("\n".join([f"{package['study']}: {len(rows) - len(problems)} of {len(rows)} rows finished", *problems[:20]]))
+        rows, _, problems = read(args.folder)
+        print("\n".join([f"{len(rows) - len(problems)} of {len(rows)} rows finished", *problems[:20]]))
         return bool(problems)
     elif args.command == "compare":
-        report, decide = compare(args.study, args.first, args.second)
+        report, decide = compare(args.first, args.second)
         new_folder(args.out)
         for name, folder in (("A", args.first), ("B", args.second)):
             (args.out / name).mkdir()
-            for file in (SHEET, "package.json"):
-                (args.out / name / file).write_bytes((folder / file).read_bytes())
-        write_new(args.out / "agreement.json", ed.render(report))
+            (args.out / name / SHEET).write_bytes((folder / SHEET).read_bytes())
         write_new(args.out / "attestation.json", ed.render(review.blank_attestation()))
-        write_sheet(args.out / "decisions.csv", decision_columns(args.study), decide)
+        write_sheet(args.out / "decisions.csv", (*GIVEN, *DECISION, *DECIDED), decide)
         print(ed.render(report), end="")
-    elif args.command == "freeze":
-        write_new(args.out, ed.render(freeze(args.study, args.review)))
-        print(f"frozenSha256 for the protocol: {gate.sha(args.out)}")
     else:
         protocol = gate.load(PROTOCOL)
         problems = conditions(args.study, protocol, args.frozen)
@@ -488,36 +507,32 @@ def run(args):
             raise ValueError("The set may not be scored: " + "; ".join(problems))
         out = ROOT / protocol[args.study]["resultFile"]
         write_new(out, "")  # an interrupted run stays visible and cannot be repeated unnoticed
-        result = score(args.study, args.frozen)
-        out.write_text(ed.render(result), encoding="utf-8", newline="\n")
-        print(ed.render(result["comparison"]["candidate"]["cases"]), end="")
+        out.write_text(ed.render(score(args.study, args.frozen)), encoding="utf-8", newline="\n")
+        print(f"Wrote {out}")
     return 0
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("gate", help="what is still open, and the checksums to accept")
-    blank = commands.add_parser("prepare", help="a blank folder for the writer or for a meal rater")
-    blank.add_argument("study", choices=SCORERS)
-    sheet = commands.add_parser("labels", help="a blank label folder from the writer's finished sentences")
-    sheet.add_argument("folder", type=Path)
-    commands.add_parser("status", help="unfinished rows of one folder").add_argument("folder", type=Path)
-    both = commands.add_parser("compare", help="agreement figures and the rows a third person decides")
-    both.add_argument("study", choices=SCORERS)
-    both.add_argument("first", type=Path)
-    both.add_argument("second", type=Path)
-    final = commands.add_parser("freeze", help="the final answers, after the decisions and declarations")
-    final.add_argument("study", choices=SCORERS)
-    final.add_argument("--review", type=Path, required=True)
-    for command in (blank, sheet, both, final):
+    add = lambda name, text, *paths: (command := commands.add_parser(name, help=text),  # noqa: E731
+                                      [command.add_argument(path, type=Path) for path in paths])[0]
+    add("gate", "what is still open, and the checksums to accept")
+    decide = add("decide", "the cases on which the two reviewers differ", "folder")
+    final = add("freeze", "the final answers, after the decisions", "folder")
+    final.add_argument("--decisions", type=Path, required=True)
+    blank = add("prepare", "proposed meal set: a blank folder for one person")
+    add("status", "proposed meal set: unfinished rows", "folder")
+    both = add("compare", "proposed meal set: agreement and the rows a third person decides", "first", "second")
+    meals = add("freeze-meals", "proposed meal set: the final answers", "folder")
+    for command in (decide, final, blank, both, meals):
         command.add_argument("--out", type=Path, required=True)
-    once = commands.add_parser("score", help="score a frozen set once, when its gate is open")
-    once.add_argument("study", choices=SCORERS)
+    once = commands.add_parser("score", help="score a frozen file once, when its gate is open")
+    once.add_argument("study", choices=SCORED)
     once.add_argument("--frozen", type=Path, required=True)
     try:
         return int(run(parser.parse_args(argv)) or 0)
-    except (KeyError, OSError, ValueError) as problem:
+    except (KeyError, OSError, TypeError, ValueError) as problem:
         print(f"ERROR {problem}", file=sys.stderr)
         return 1
 

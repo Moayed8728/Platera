@@ -35,7 +35,9 @@ When the assistant understood the request, every basket it offered was correct a
 
 ## Findings for Phase 6
 
-Nothing was changed in the application. None of these stopped the evaluation.
+Nothing was changed in the application during this evaluation. None of these stopped it.
+
+**Later:** finding 5 is fixed on `fix/marketplace-invalid-request-codes`, with Moayed's approval reported by Omar Qaid. The script now expects the code in J09 and J12 too. The results here are the original ones.
 
 | # | Case | Finding | Type | Owner |
 |---|---|---|---|---|

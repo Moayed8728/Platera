@@ -594,9 +594,9 @@ def j08(c):
 def j09(c):
     _, customer, match = quoted(c)
     quote = match["cartQuote"]["id"]
-    c.refused("confirmed false", customer.take_quote(quote, confirmed=False), 400, None)
-    c.refused("confirmation missing", customer.take_quote(quote, confirmed=None), 400, None)
-    c.refused("client price added", customer.take_quote(quote, total="0.01"), 400, None)
+    c.refused("confirmed false", customer.take_quote(quote, confirmed=False), 400, "VALIDATION_FAILED")
+    c.refused("confirmation missing", customer.take_quote(quote, confirmed=None), 400, "VALIDATION_FAILED")
+    c.refused("client price added", customer.take_quote(quote, total="0.01"), 400, "VALIDATION_FAILED")
     c.check("MARKETPLACE", "cart stays empty", [], customer.cart()["items"])
 
 
@@ -623,7 +623,7 @@ def j12(c):
     chicken = world["chicken"]["id"]
     c.refused("two stores", customer.put_items((chicken, 1), (world["elsewhere"]["id"], 1)), 409, "STORE_MISMATCH")
     c.refused("duplicate line", customer.put_items((chicken, 1), (chicken, 1)), 400, "DUPLICATE_LISTING")
-    c.refused("zero packages", customer.put_items((chicken, 0)), 400, None)
+    c.refused("zero packages", customer.put_items((chicken, 0)), 400, "VALIDATION_FAILED")
     c.refused("more than the stock", customer.put_items((chicken, 7)), 409, "LISTING_UNAVAILABLE")
     c.refused("unknown listing", customer.put_items((str(uuid4()), 1)), 409, "LISTING_UNAVAILABLE")
     c.check("MARKETPLACE", "cart stays empty", [], customer.cart()["items"])

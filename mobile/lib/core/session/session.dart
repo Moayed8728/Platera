@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
@@ -83,13 +84,21 @@ class AccountProfile {
       merchantApproval == MerchantApproval.approved;
 }
 
-enum SessionStatus { restoring, signedOut, signedIn }
+enum SessionStatus {
+  restoring,
+  signedOut,
+  signedIn,
+
+  /// A saved sign-in exists, but Java could not be asked about it.
+  unreachable,
+}
 
 class SessionState {
   const SessionState._(this.status, this.profile);
 
   const SessionState.restoring() : this._(SessionStatus.restoring, null);
   const SessionState.signedOut() : this._(SessionStatus.signedOut, null);
+  const SessionState.unreachable() : this._(SessionStatus.unreachable, null);
   const SessionState.signedIn(AccountProfile profile)
     : this._(SessionStatus.signedIn, profile);
 
@@ -117,10 +126,18 @@ class SessionController extends Notifier<SessionState> {
 
   Future<void> _restore() async {
     final store = ref.read(tokenStoreProvider);
-    final token = await store.read();
+    final String? token;
+    try {
+      token = await store.read();
+    } on PlatformException {
+      // The device's Keystore can lose its key. Ask for a new sign-in.
+      await _forget(store);
+      if (ref.mounted) state = const SessionState.signedOut();
+      return;
+    }
     if (!ref.mounted) return;
     if (token == null || _isExpired(token)) {
-      if (token != null) await store.clear();
+      if (token != null) await _forget(store);
       if (ref.mounted) state = const SessionState.signedOut();
       return;
     }
@@ -131,17 +148,43 @@ class SessionController extends Notifier<SessionState> {
       state = SessionState.signedIn(profile);
     } on DioException catch (failure) {
       final status = failure.response?.statusCode;
-      if (status == 401 || status == 403) await store.clear();
-      if (ref.mounted) state = const SessionState.signedOut();
+      final rejected = status == 401 || status == 403;
+      if (rejected) await _forget(store);
+      if (ref.mounted) {
+        state = rejected
+            ? const SessionState.signedOut()
+            : const SessionState.unreachable();
+      }
     } on FormatException {
-      await store.clear();
+      await _forget(store);
       if (ref.mounted) state = const SessionState.signedOut();
     }
   }
 
+  /// Asks Java again after [SessionStatus.unreachable].
+  Future<void> retry() async {
+    if (state.status != SessionStatus.unreachable) return;
+    state = const SessionState.restoring();
+    await _restore();
+  }
+
+  /// A storage error must not stop the customer from reaching sign-in.
+  static Future<void> _forget(TokenStore store) async {
+    try {
+      await store.clear();
+    } on PlatformException {
+      // Nothing readable is left to remove.
+    }
+  }
+
   /// Called after a successful login with the token and profile from Java.
+  /// Throws [FormatException] when this device can't keep the token.
   Future<void> signIn(String token, AccountProfile profile) async {
-    await ref.read(tokenStoreProvider).write(token);
+    try {
+      await ref.read(tokenStoreProvider).write(token);
+    } on PlatformException {
+      throw const FormatException('Secure storage is unavailable');
+    }
     _scheduleExpiry(token);
     state = SessionState.signedIn(profile);
   }
@@ -154,7 +197,7 @@ class SessionController extends Notifier<SessionState> {
   Future<void> signOut() async {
     _expiry?.cancel();
     state = const SessionState.signedOut();
-    await ref.read(tokenStoreProvider).clear();
+    await _forget(ref.read(tokenStoreProvider));
   }
 
   /// The token expired or Java rejected it.

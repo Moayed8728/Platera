@@ -59,7 +59,7 @@ final routerProvider = Provider<GoRouter>((ref) {
 /// Signed-out users see public screens only; signed-in users stay inside their role's area.
 String? redirectFor(SessionState session, String path) {
   switch (session.status) {
-    case SessionStatus.restoring:
+    case SessionStatus.restoring || SessionStatus.unreachable:
       return path == _loadingPath ? null : _loadingPath;
     case SessionStatus.signedOut:
       return AdministrationPaths.public.contains(path)
@@ -72,11 +72,36 @@ String? redirectFor(SessionState session, String path) {
   }
 }
 
-class LoadingScreen extends StatelessWidget {
+class LoadingScreen extends ConsumerWidget {
   const LoadingScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final session = ref.read(sessionProvider.notifier);
+    if (ref.watch(sessionProvider).status == SessionStatus.unreachable) {
+      return Scaffold(
+        body: SafeArea(
+          child: Column(
+            children: [
+              Expanded(
+                child: ErrorState(
+                  title: 'Can\'t reach PLATERA',
+                  message:
+                      'You\'re still signed in. Check your connection, then '
+                      'try again.',
+                  retry: session.retry,
+                ),
+              ),
+              TextButton(
+                onPressed: session.signOut,
+                child: const Text('Use another account'),
+              ),
+              const SizedBox(height: AppSpacing.medium),
+            ],
+          ),
+        ),
+      );
+    }
     return const Scaffold(
       body: Center(
         child: CircularProgressIndicator(semanticsLabel: 'Loading PLATERA'),

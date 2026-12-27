@@ -1,0 +1,1780 @@
+{
+ "P01": {
+  "saved": {
+   "snapshotId": "dc3e94df-6bfd-4b64-8f46-c3161d532b4e",
+   "outcome": "CURRENT",
+   "plan": {
+    "planId": "1b5d35f0-d4ce-45e4-a4b8-b61a806b737c",
+    "version": 1
+   },
+   "drafts": [
+    {
+     "draftId": "ef11738f-1090-44d3-b380-49be11658d20",
+     "budget": "30.00",
+     "servings": 2,
+     "basket": {
+      "storeId": "3838c824-fe83-4f52-909e-474fb8b04a41",
+      "total": "24.20",
+      "items": [
+       {
+        "listingId": "b0829100-e58c-4173-a7bd-d60fb957b173",
+        "packages": 2
+       },
+       {
+        "listingId": "e7af2a29-09b0-49cb-9ea4-b7da4034c7ae",
+        "packages": 2
+       }
+      ]
+     },
+     "entries": [
+      {
+       "day": 1,
+       "recipeId": "60000000-0000-4000-8000-000000000001",
+       "allocations": [
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "b0829100-e58c-4173-a7bd-d60fb957b173",
+         "ingredientId": "30000000-0000-4000-8000-000000000002",
+         "quantity": "200",
+         "unit": "G"
+        },
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "e7af2a29-09b0-49cb-9ea4-b7da4034c7ae",
+         "ingredientId": "30000000-0000-4000-8000-000000000001",
+         "quantity": "300",
+         "unit": "G"
+        }
+       ]
+      },
+      {
+       "day": 2,
+       "recipeId": "60000000-0000-4000-8000-000000000001",
+       "allocations": [
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "b0829100-e58c-4173-a7bd-d60fb957b173",
+         "ingredientId": "30000000-0000-4000-8000-000000000002",
+         "quantity": "200",
+         "unit": "G"
+        },
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "e7af2a29-09b0-49cb-9ea4-b7da4034c7ae",
+         "ingredientId": "30000000-0000-4000-8000-000000000001",
+         "quantity": "300",
+         "unit": "G"
+        }
+       ]
+      }
+     ],
+     "leftovers": [
+      {
+       "sourceKind": "LISTING",
+       "sourceId": "b0829100-e58c-4173-a7bd-d60fb957b173",
+       "ingredientId": "30000000-0000-4000-8000-000000000002",
+       "quantity": "100",
+       "unit": "G"
+      },
+      {
+       "sourceKind": "LISTING",
+       "sourceId": "e7af2a29-09b0-49cb-9ea4-b7da4034c7ae",
+       "ingredientId": "30000000-0000-4000-8000-000000000001",
+       "quantity": "400",
+       "unit": "G"
+      }
+     ],
+     "substitutions": []
+    }
+   ],
+   "reasons": []
+  }
+ },
+ "P02": {
+  "saved": {
+   "snapshotId": "de851f10-4616-4ac4-bfba-656a121cef22",
+   "outcome": "CURRENT",
+   "plan": {
+    "planId": "65bf1060-f04c-4ecf-af1a-557d19891194",
+    "version": 1
+   },
+   "drafts": [
+    {
+     "draftId": "48b19315-9b30-4f43-a5b4-28d997f65f1f",
+     "budget": "30.00",
+     "servings": 2,
+     "basket": {
+      "storeId": "a8bab5cf-8dc0-4001-81ac-2a6a3e07e3f2",
+      "total": "26.70",
+      "items": [
+       {
+        "listingId": "8c82cbf0-9bc4-4bd4-a0dc-ee819dc6c1be",
+        "packages": 2
+       },
+       {
+        "listingId": "aa83ea71-7f07-480e-a1e5-af6cb44dc9ea",
+        "packages": 3
+       }
+      ]
+     },
+     "entries": [
+      {
+       "day": 1,
+       "recipeId": "60000000-0000-4000-8000-000000000001",
+       "allocations": [
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "8c82cbf0-9bc4-4bd4-a0dc-ee819dc6c1be",
+         "ingredientId": "30000000-0000-4000-8000-000000000001",
+         "quantity": "300",
+         "unit": "G"
+        },
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "aa83ea71-7f07-480e-a1e5-af6cb44dc9ea",
+         "ingredientId": "30000000-0000-4000-8000-000000000002",
+         "quantity": "200",
+         "unit": "G"
+        }
+       ]
+      },
+      {
+       "day": 2,
+       "recipeId": "60000000-0000-4000-8000-000000000001",
+       "allocations": [
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "8c82cbf0-9bc4-4bd4-a0dc-ee819dc6c1be",
+         "ingredientId": "30000000-0000-4000-8000-000000000001",
+         "quantity": "300",
+         "unit": "G"
+        },
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "aa83ea71-7f07-480e-a1e5-af6cb44dc9ea",
+         "ingredientId": "30000000-0000-4000-8000-000000000002",
+         "quantity": "200",
+         "unit": "G"
+        }
+       ]
+      },
+      {
+       "day": 3,
+       "recipeId": "60000000-0000-4000-8000-000000000001",
+       "allocations": [
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "8c82cbf0-9bc4-4bd4-a0dc-ee819dc6c1be",
+         "ingredientId": "30000000-0000-4000-8000-000000000001",
+         "quantity": "300",
+         "unit": "G"
+        },
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "aa83ea71-7f07-480e-a1e5-af6cb44dc9ea",
+         "ingredientId": "30000000-0000-4000-8000-000000000002",
+         "quantity": "200",
+         "unit": "G"
+        }
+       ]
+      }
+     ],
+     "leftovers": [
+      {
+       "sourceKind": "LISTING",
+       "sourceId": "8c82cbf0-9bc4-4bd4-a0dc-ee819dc6c1be",
+       "ingredientId": "30000000-0000-4000-8000-000000000001",
+       "quantity": "100",
+       "unit": "G"
+      },
+      {
+       "sourceKind": "LISTING",
+       "sourceId": "aa83ea71-7f07-480e-a1e5-af6cb44dc9ea",
+       "ingredientId": "30000000-0000-4000-8000-000000000002",
+       "quantity": "150",
+       "unit": "G"
+      }
+     ],
+     "substitutions": []
+    }
+   ],
+   "reasons": []
+  }
+ },
+ "P03": {
+  "saved": {
+   "snapshotId": "0db46edb-f7ff-40ed-9770-547a7ec3e80f",
+   "outcome": "CURRENT",
+   "plan": {
+    "planId": "10725933-8758-4f09-8177-d3c167cf85d3",
+    "version": 1
+   },
+   "drafts": [
+    {
+     "draftId": "f6edd1fe-06ba-4c73-a291-0036c0771f4f",
+     "budget": "30.00",
+     "servings": 2,
+     "basket": {
+      "storeId": "45546352-0498-4de5-96c7-c529ce761024",
+      "total": "5.00",
+      "items": [
+       {
+        "listingId": "4d4689b5-1ad1-4d33-8489-3a60ce907aa4",
+        "packages": 2
+       }
+      ]
+     },
+     "entries": [
+      {
+       "day": 1,
+       "recipeId": "60000000-0000-4000-8000-000000000001",
+       "allocations": [
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "4d4689b5-1ad1-4d33-8489-3a60ce907aa4",
+         "ingredientId": "30000000-0000-4000-8000-000000000002",
+         "quantity": "200",
+         "unit": "G"
+        },
+        {
+         "sourceKind": "PANTRY",
+         "sourceId": "a8b8a4ba-45ee-4473-a161-85477baa85be",
+         "ingredientId": "30000000-0000-4000-8000-000000000001",
+         "quantity": "300",
+         "unit": "G"
+        }
+       ]
+      },
+      {
+       "day": 2,
+       "recipeId": "60000000-0000-4000-8000-000000000001",
+       "allocations": [
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "4d4689b5-1ad1-4d33-8489-3a60ce907aa4",
+         "ingredientId": "30000000-0000-4000-8000-000000000002",
+         "quantity": "200",
+         "unit": "G"
+        },
+        {
+         "sourceKind": "PANTRY",
+         "sourceId": "a8b8a4ba-45ee-4473-a161-85477baa85be",
+         "ingredientId": "30000000-0000-4000-8000-000000000001",
+         "quantity": "300",
+         "unit": "G"
+        }
+       ]
+      }
+     ],
+     "leftovers": [
+      {
+       "sourceKind": "LISTING",
+       "sourceId": "4d4689b5-1ad1-4d33-8489-3a60ce907aa4",
+       "ingredientId": "30000000-0000-4000-8000-000000000002",
+       "quantity": "100",
+       "unit": "G"
+      }
+     ],
+     "substitutions": []
+    }
+   ],
+   "reasons": []
+  }
+ },
+ "X01": {
+  "saved": {
+   "snapshotId": "7b47e575-bdb3-410d-b18a-c2ac93839caf",
+   "outcome": "CURRENT",
+   "plan": {
+    "planId": "0ea59dba-3c46-45fa-9e8a-6c40dbca2ff5",
+    "version": 1
+   },
+   "drafts": [
+    {
+     "draftId": "61e74850-88c3-40cb-ac17-095c4ebf506f",
+     "budget": "26.00",
+     "servings": 2,
+     "basket": {
+      "storeId": "4ca8bd22-84bb-4056-9e82-bc48e893c606",
+      "total": "24.20",
+      "items": [
+       {
+        "listingId": "55214c27-5aef-444a-8c25-31853bbd4c35",
+        "packages": 2
+       },
+       {
+        "listingId": "85dfd131-71a8-4eb5-b0c1-73bf170e49e9",
+        "packages": 2
+       }
+      ]
+     },
+     "entries": [
+      {
+       "day": 1,
+       "recipeId": "60000000-0000-4000-8000-000000000001",
+       "allocations": [
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "55214c27-5aef-444a-8c25-31853bbd4c35",
+         "ingredientId": "30000000-0000-4000-8000-000000000002",
+         "quantity": "200",
+         "unit": "G"
+        },
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "85dfd131-71a8-4eb5-b0c1-73bf170e49e9",
+         "ingredientId": "30000000-0000-4000-8000-000000000001",
+         "quantity": "300",
+         "unit": "G"
+        }
+       ]
+      },
+      {
+       "day": 2,
+       "recipeId": "60000000-0000-4000-8000-000000000001",
+       "allocations": [
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "55214c27-5aef-444a-8c25-31853bbd4c35",
+         "ingredientId": "30000000-0000-4000-8000-000000000002",
+         "quantity": "200",
+         "unit": "G"
+        },
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "85dfd131-71a8-4eb5-b0c1-73bf170e49e9",
+         "ingredientId": "30000000-0000-4000-8000-000000000001",
+         "quantity": "300",
+         "unit": "G"
+        }
+       ]
+      }
+     ],
+     "leftovers": [
+      {
+       "sourceKind": "LISTING",
+       "sourceId": "55214c27-5aef-444a-8c25-31853bbd4c35",
+       "ingredientId": "30000000-0000-4000-8000-000000000002",
+       "quantity": "100",
+       "unit": "G"
+      },
+      {
+       "sourceKind": "LISTING",
+       "sourceId": "85dfd131-71a8-4eb5-b0c1-73bf170e49e9",
+       "ingredientId": "30000000-0000-4000-8000-000000000001",
+       "quantity": "400",
+       "unit": "G"
+      }
+     ],
+     "substitutions": []
+    }
+   ],
+   "reasons": []
+  },
+  "checked": {
+   "snapshotId": "4ba43c6b-67df-487e-bb37-23aadbf24c63",
+   "outcome": "CHANGED",
+   "plan": {
+    "planId": "0ea59dba-3c46-45fa-9e8a-6c40dbca2ff5",
+    "version": 1
+   },
+   "drafts": [
+    {
+     "draftId": "aee8154a-633a-49c7-bc1e-c5e5c5a591f5",
+     "budget": "26.00",
+     "servings": 2,
+     "basket": {
+      "storeId": "4ca8bd22-84bb-4056-9e82-bc48e893c606",
+      "total": "24.60",
+      "items": [
+       {
+        "listingId": "55214c27-5aef-444a-8c25-31853bbd4c35",
+        "packages": 2
+       },
+       {
+        "listingId": "ff92716a-2693-4e61-b47a-554f71f0d050",
+        "packages": 1
+       }
+      ]
+     },
+     "entries": [
+      {
+       "day": 1,
+       "recipeId": "60000000-0000-4000-8000-000000000001",
+       "allocations": [
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "ff92716a-2693-4e61-b47a-554f71f0d050",
+         "ingredientId": "30000000-0000-4000-8000-000000000001",
+         "quantity": "300",
+         "unit": "G"
+        },
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "55214c27-5aef-444a-8c25-31853bbd4c35",
+         "ingredientId": "30000000-0000-4000-8000-000000000002",
+         "quantity": "200",
+         "unit": "G"
+        }
+       ]
+      },
+      {
+       "day": 2,
+       "recipeId": "60000000-0000-4000-8000-000000000001",
+       "allocations": [
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "ff92716a-2693-4e61-b47a-554f71f0d050",
+         "ingredientId": "30000000-0000-4000-8000-000000000001",
+         "quantity": "300",
+         "unit": "G"
+        },
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "55214c27-5aef-444a-8c25-31853bbd4c35",
+         "ingredientId": "30000000-0000-4000-8000-000000000002",
+         "quantity": "200",
+         "unit": "G"
+        }
+       ]
+      }
+     ],
+     "leftovers": [
+      {
+       "sourceKind": "LISTING",
+       "sourceId": "55214c27-5aef-444a-8c25-31853bbd4c35",
+       "ingredientId": "30000000-0000-4000-8000-000000000002",
+       "quantity": "100",
+       "unit": "G"
+      },
+      {
+       "sourceKind": "LISTING",
+       "sourceId": "ff92716a-2693-4e61-b47a-554f71f0d050",
+       "ingredientId": "30000000-0000-4000-8000-000000000001",
+       "quantity": "400",
+       "unit": "G"
+      }
+     ],
+     "substitutions": []
+    }
+   ],
+   "reasons": [
+    "BUDGET"
+   ],
+   "previousDraftId": "61e74850-88c3-40cb-ac17-095c4ebf506f",
+   "evidence": [
+    {
+     "ruleVersion": "planning-java-v1",
+     "reason": "BUDGET",
+     "subjectId": "61e74850-88c3-40cb-ac17-095c4ebf506f"
+    }
+   ],
+   "explanation": {
+    "before": {
+     "draftId": "61e74850-88c3-40cb-ac17-095c4ebf506f",
+     "budget": "26.00",
+     "servings": 2,
+     "basket": {
+      "storeId": "4ca8bd22-84bb-4056-9e82-bc48e893c606",
+      "total": "24.20",
+      "items": [
+       {
+        "listingId": "55214c27-5aef-444a-8c25-31853bbd4c35",
+        "packages": 2
+       },
+       {
+        "listingId": "85dfd131-71a8-4eb5-b0c1-73bf170e49e9",
+        "packages": 2
+       }
+      ]
+     },
+     "entries": [
+      {
+       "day": 1,
+       "recipeId": "60000000-0000-4000-8000-000000000001",
+       "allocations": [
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "55214c27-5aef-444a-8c25-31853bbd4c35",
+         "ingredientId": "30000000-0000-4000-8000-000000000002",
+         "quantity": "200",
+         "unit": "G"
+        },
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "85dfd131-71a8-4eb5-b0c1-73bf170e49e9",
+         "ingredientId": "30000000-0000-4000-8000-000000000001",
+         "quantity": "300",
+         "unit": "G"
+        }
+       ]
+      },
+      {
+       "day": 2,
+       "recipeId": "60000000-0000-4000-8000-000000000001",
+       "allocations": [
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "55214c27-5aef-444a-8c25-31853bbd4c35",
+         "ingredientId": "30000000-0000-4000-8000-000000000002",
+         "quantity": "200",
+         "unit": "G"
+        },
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "85dfd131-71a8-4eb5-b0c1-73bf170e49e9",
+         "ingredientId": "30000000-0000-4000-8000-000000000001",
+         "quantity": "300",
+         "unit": "G"
+        }
+       ]
+      }
+     ],
+     "leftovers": [
+      {
+       "sourceKind": "LISTING",
+       "sourceId": "55214c27-5aef-444a-8c25-31853bbd4c35",
+       "ingredientId": "30000000-0000-4000-8000-000000000002",
+       "quantity": "100",
+       "unit": "G"
+      },
+      {
+       "sourceKind": "LISTING",
+       "sourceId": "85dfd131-71a8-4eb5-b0c1-73bf170e49e9",
+       "ingredientId": "30000000-0000-4000-8000-000000000001",
+       "quantity": "400",
+       "unit": "G"
+      }
+     ],
+     "substitutions": []
+    },
+    "after": {
+     "draftId": "aee8154a-633a-49c7-bc1e-c5e5c5a591f5",
+     "budget": "26.00",
+     "servings": 2,
+     "basket": {
+      "storeId": "4ca8bd22-84bb-4056-9e82-bc48e893c606",
+      "total": "24.60",
+      "items": [
+       {
+        "listingId": "55214c27-5aef-444a-8c25-31853bbd4c35",
+        "packages": 2
+       },
+       {
+        "listingId": "ff92716a-2693-4e61-b47a-554f71f0d050",
+        "packages": 1
+       }
+      ]
+     },
+     "entries": [
+      {
+       "day": 1,
+       "recipeId": "60000000-0000-4000-8000-000000000001",
+       "allocations": [
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "ff92716a-2693-4e61-b47a-554f71f0d050",
+         "ingredientId": "30000000-0000-4000-8000-000000000001",
+         "quantity": "300",
+         "unit": "G"
+        },
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "55214c27-5aef-444a-8c25-31853bbd4c35",
+         "ingredientId": "30000000-0000-4000-8000-000000000002",
+         "quantity": "200",
+         "unit": "G"
+        }
+       ]
+      },
+      {
+       "day": 2,
+       "recipeId": "60000000-0000-4000-8000-000000000001",
+       "allocations": [
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "ff92716a-2693-4e61-b47a-554f71f0d050",
+         "ingredientId": "30000000-0000-4000-8000-000000000001",
+         "quantity": "300",
+         "unit": "G"
+        },
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "55214c27-5aef-444a-8c25-31853bbd4c35",
+         "ingredientId": "30000000-0000-4000-8000-000000000002",
+         "quantity": "200",
+         "unit": "G"
+        }
+       ]
+      }
+     ],
+     "leftovers": [
+      {
+       "sourceKind": "LISTING",
+       "sourceId": "55214c27-5aef-444a-8c25-31853bbd4c35",
+       "ingredientId": "30000000-0000-4000-8000-000000000002",
+       "quantity": "100",
+       "unit": "G"
+      },
+      {
+       "sourceKind": "LISTING",
+       "sourceId": "ff92716a-2693-4e61-b47a-554f71f0d050",
+       "ingredientId": "30000000-0000-4000-8000-000000000001",
+       "quantity": "400",
+       "unit": "G"
+      }
+     ],
+     "substitutions": []
+    }
+   }
+  }
+ },
+ "X02": {
+  "saved": {
+   "snapshotId": "0b4a7f9e-3d6d-4a9d-9e95-aad248abf8fe",
+   "outcome": "CURRENT",
+   "plan": {
+    "planId": "baeee5e2-3de0-43d9-905a-2091c6c68af4",
+    "version": 1
+   },
+   "drafts": [
+    {
+     "draftId": "0a966c3f-f4a6-4ccf-bf64-892eddf478a9",
+     "budget": "40.00",
+     "servings": 2,
+     "basket": {
+      "storeId": "0f53d247-1a64-4a9d-857e-69f10357215a",
+      "total": "24.20",
+      "items": [
+       {
+        "listingId": "28c5f078-abf8-47f6-92ca-249286325ba8",
+        "packages": 2
+       },
+       {
+        "listingId": "30b0d5a4-3387-4fda-a778-ccfcc29ae8e0",
+        "packages": 2
+       }
+      ]
+     },
+     "entries": [
+      {
+       "day": 1,
+       "recipeId": "60000000-0000-4000-8000-000000000001",
+       "allocations": [
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "28c5f078-abf8-47f6-92ca-249286325ba8",
+         "ingredientId": "30000000-0000-4000-8000-000000000002",
+         "quantity": "200",
+         "unit": "G"
+        },
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "30b0d5a4-3387-4fda-a778-ccfcc29ae8e0",
+         "ingredientId": "30000000-0000-4000-8000-000000000001",
+         "quantity": "300",
+         "unit": "G"
+        }
+       ]
+      },
+      {
+       "day": 2,
+       "recipeId": "60000000-0000-4000-8000-000000000001",
+       "allocations": [
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "28c5f078-abf8-47f6-92ca-249286325ba8",
+         "ingredientId": "30000000-0000-4000-8000-000000000002",
+         "quantity": "200",
+         "unit": "G"
+        },
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "30b0d5a4-3387-4fda-a778-ccfcc29ae8e0",
+         "ingredientId": "30000000-0000-4000-8000-000000000001",
+         "quantity": "300",
+         "unit": "G"
+        }
+       ]
+      }
+     ],
+     "leftovers": [
+      {
+       "sourceKind": "LISTING",
+       "sourceId": "28c5f078-abf8-47f6-92ca-249286325ba8",
+       "ingredientId": "30000000-0000-4000-8000-000000000002",
+       "quantity": "100",
+       "unit": "G"
+      },
+      {
+       "sourceKind": "LISTING",
+       "sourceId": "30b0d5a4-3387-4fda-a778-ccfcc29ae8e0",
+       "ingredientId": "30000000-0000-4000-8000-000000000001",
+       "quantity": "400",
+       "unit": "G"
+      }
+     ],
+     "substitutions": []
+    }
+   ],
+   "reasons": []
+  },
+  "checked": {
+   "snapshotId": "0e734d64-841c-46dc-b678-37dda980cb6f",
+   "outcome": "CHANGED",
+   "plan": {
+    "planId": "baeee5e2-3de0-43d9-905a-2091c6c68af4",
+    "version": 1
+   },
+   "drafts": [
+    {
+     "draftId": "d9afd37c-1bd4-4f7a-94b7-39c051ea5209",
+     "budget": "40.00",
+     "servings": 2,
+     "basket": {
+      "storeId": "0f53d247-1a64-4a9d-857e-69f10357215a",
+      "total": "27.40",
+      "items": [
+       {
+        "listingId": "28c5f078-abf8-47f6-92ca-249286325ba8",
+        "packages": 2
+       },
+       {
+        "listingId": "30b0d5a4-3387-4fda-a778-ccfcc29ae8e0",
+        "packages": 2
+       }
+      ]
+     },
+     "entries": [
+      {
+       "day": 1,
+       "recipeId": "60000000-0000-4000-8000-000000000001",
+       "allocations": [
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "30b0d5a4-3387-4fda-a778-ccfcc29ae8e0",
+         "ingredientId": "30000000-0000-4000-8000-000000000001",
+         "quantity": "300",
+         "unit": "G"
+        },
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "28c5f078-abf8-47f6-92ca-249286325ba8",
+         "ingredientId": "30000000-0000-4000-8000-000000000002",
+         "quantity": "200",
+         "unit": "G"
+        }
+       ]
+      },
+      {
+       "day": 2,
+       "recipeId": "60000000-0000-4000-8000-000000000001",
+       "allocations": [
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "30b0d5a4-3387-4fda-a778-ccfcc29ae8e0",
+         "ingredientId": "30000000-0000-4000-8000-000000000001",
+         "quantity": "300",
+         "unit": "G"
+        },
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "28c5f078-abf8-47f6-92ca-249286325ba8",
+         "ingredientId": "30000000-0000-4000-8000-000000000002",
+         "quantity": "200",
+         "unit": "G"
+        }
+       ]
+      }
+     ],
+     "leftovers": [
+      {
+       "sourceKind": "LISTING",
+       "sourceId": "28c5f078-abf8-47f6-92ca-249286325ba8",
+       "ingredientId": "30000000-0000-4000-8000-000000000002",
+       "quantity": "100",
+       "unit": "G"
+      },
+      {
+       "sourceKind": "LISTING",
+       "sourceId": "30b0d5a4-3387-4fda-a778-ccfcc29ae8e0",
+       "ingredientId": "30000000-0000-4000-8000-000000000001",
+       "quantity": "400",
+       "unit": "G"
+      }
+     ],
+     "substitutions": []
+    }
+   ],
+   "reasons": [
+    "BUDGET"
+   ],
+   "previousDraftId": "0a966c3f-f4a6-4ccf-bf64-892eddf478a9",
+   "evidence": [
+    {
+     "ruleVersion": "planning-java-v1",
+     "reason": "BUDGET",
+     "subjectId": "0a966c3f-f4a6-4ccf-bf64-892eddf478a9"
+    }
+   ],
+   "explanation": {
+    "before": {
+     "draftId": "0a966c3f-f4a6-4ccf-bf64-892eddf478a9",
+     "budget": "40.00",
+     "servings": 2,
+     "basket": {
+      "storeId": "0f53d247-1a64-4a9d-857e-69f10357215a",
+      "total": "24.20",
+      "items": [
+       {
+        "listingId": "28c5f078-abf8-47f6-92ca-249286325ba8",
+        "packages": 2
+       },
+       {
+        "listingId": "30b0d5a4-3387-4fda-a778-ccfcc29ae8e0",
+        "packages": 2
+       }
+      ]
+     },
+     "entries": [
+      {
+       "day": 1,
+       "recipeId": "60000000-0000-4000-8000-000000000001",
+       "allocations": [
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "28c5f078-abf8-47f6-92ca-249286325ba8",
+         "ingredientId": "30000000-0000-4000-8000-000000000002",
+         "quantity": "200",
+         "unit": "G"
+        },
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "30b0d5a4-3387-4fda-a778-ccfcc29ae8e0",
+         "ingredientId": "30000000-0000-4000-8000-000000000001",
+         "quantity": "300",
+         "unit": "G"
+        }
+       ]
+      },
+      {
+       "day": 2,
+       "recipeId": "60000000-0000-4000-8000-000000000001",
+       "allocations": [
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "28c5f078-abf8-47f6-92ca-249286325ba8",
+         "ingredientId": "30000000-0000-4000-8000-000000000002",
+         "quantity": "200",
+         "unit": "G"
+        },
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "30b0d5a4-3387-4fda-a778-ccfcc29ae8e0",
+         "ingredientId": "30000000-0000-4000-8000-000000000001",
+         "quantity": "300",
+         "unit": "G"
+        }
+       ]
+      }
+     ],
+     "leftovers": [
+      {
+       "sourceKind": "LISTING",
+       "sourceId": "28c5f078-abf8-47f6-92ca-249286325ba8",
+       "ingredientId": "30000000-0000-4000-8000-000000000002",
+       "quantity": "100",
+       "unit": "G"
+      },
+      {
+       "sourceKind": "LISTING",
+       "sourceId": "30b0d5a4-3387-4fda-a778-ccfcc29ae8e0",
+       "ingredientId": "30000000-0000-4000-8000-000000000001",
+       "quantity": "400",
+       "unit": "G"
+      }
+     ],
+     "substitutions": []
+    },
+    "after": {
+     "draftId": "d9afd37c-1bd4-4f7a-94b7-39c051ea5209",
+     "budget": "40.00",
+     "servings": 2,
+     "basket": {
+      "storeId": "0f53d247-1a64-4a9d-857e-69f10357215a",
+      "total": "27.40",
+      "items": [
+       {
+        "listingId": "28c5f078-abf8-47f6-92ca-249286325ba8",
+        "packages": 2
+       },
+       {
+        "listingId": "30b0d5a4-3387-4fda-a778-ccfcc29ae8e0",
+        "packages": 2
+       }
+      ]
+     },
+     "entries": [
+      {
+       "day": 1,
+       "recipeId": "60000000-0000-4000-8000-000000000001",
+       "allocations": [
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "30b0d5a4-3387-4fda-a778-ccfcc29ae8e0",
+         "ingredientId": "30000000-0000-4000-8000-000000000001",
+         "quantity": "300",
+         "unit": "G"
+        },
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "28c5f078-abf8-47f6-92ca-249286325ba8",
+         "ingredientId": "30000000-0000-4000-8000-000000000002",
+         "quantity": "200",
+         "unit": "G"
+        }
+       ]
+      },
+      {
+       "day": 2,
+       "recipeId": "60000000-0000-4000-8000-000000000001",
+       "allocations": [
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "30b0d5a4-3387-4fda-a778-ccfcc29ae8e0",
+         "ingredientId": "30000000-0000-4000-8000-000000000001",
+         "quantity": "300",
+         "unit": "G"
+        },
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "28c5f078-abf8-47f6-92ca-249286325ba8",
+         "ingredientId": "30000000-0000-4000-8000-000000000002",
+         "quantity": "200",
+         "unit": "G"
+        }
+       ]
+      }
+     ],
+     "leftovers": [
+      {
+       "sourceKind": "LISTING",
+       "sourceId": "28c5f078-abf8-47f6-92ca-249286325ba8",
+       "ingredientId": "30000000-0000-4000-8000-000000000002",
+       "quantity": "100",
+       "unit": "G"
+      },
+      {
+       "sourceKind": "LISTING",
+       "sourceId": "30b0d5a4-3387-4fda-a778-ccfcc29ae8e0",
+       "ingredientId": "30000000-0000-4000-8000-000000000001",
+       "quantity": "400",
+       "unit": "G"
+      }
+     ],
+     "substitutions": []
+    }
+   }
+  }
+ },
+ "X03": {
+  "saved": {
+   "snapshotId": "2aeac726-ca27-4cf1-8971-5c6f7e48b716",
+   "outcome": "CURRENT",
+   "plan": {
+    "planId": "ad4ee2db-fa4e-4fd7-ac4d-602caf63638b",
+    "version": 1
+   },
+   "drafts": [
+    {
+     "draftId": "ef23301a-dac0-4bb7-974d-4708815192c0",
+     "budget": "26.00",
+     "servings": 2,
+     "basket": {
+      "storeId": "77ae26af-7728-4d89-8c2b-543665e900d0",
+      "total": "24.20",
+      "items": [
+       {
+        "listingId": "65677c09-3e87-4215-b1af-8a264df200e7",
+        "packages": 2
+       },
+       {
+        "listingId": "defbaae2-96ee-4e9f-bca1-52bdc0974213",
+        "packages": 2
+       }
+      ]
+     },
+     "entries": [
+      {
+       "day": 1,
+       "recipeId": "60000000-0000-4000-8000-000000000001",
+       "allocations": [
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "65677c09-3e87-4215-b1af-8a264df200e7",
+         "ingredientId": "30000000-0000-4000-8000-000000000002",
+         "quantity": "200",
+         "unit": "G"
+        },
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "defbaae2-96ee-4e9f-bca1-52bdc0974213",
+         "ingredientId": "30000000-0000-4000-8000-000000000001",
+         "quantity": "300",
+         "unit": "G"
+        }
+       ]
+      },
+      {
+       "day": 2,
+       "recipeId": "60000000-0000-4000-8000-000000000001",
+       "allocations": [
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "65677c09-3e87-4215-b1af-8a264df200e7",
+         "ingredientId": "30000000-0000-4000-8000-000000000002",
+         "quantity": "200",
+         "unit": "G"
+        },
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "defbaae2-96ee-4e9f-bca1-52bdc0974213",
+         "ingredientId": "30000000-0000-4000-8000-000000000001",
+         "quantity": "300",
+         "unit": "G"
+        }
+       ]
+      }
+     ],
+     "leftovers": [
+      {
+       "sourceKind": "LISTING",
+       "sourceId": "65677c09-3e87-4215-b1af-8a264df200e7",
+       "ingredientId": "30000000-0000-4000-8000-000000000002",
+       "quantity": "100",
+       "unit": "G"
+      },
+      {
+       "sourceKind": "LISTING",
+       "sourceId": "defbaae2-96ee-4e9f-bca1-52bdc0974213",
+       "ingredientId": "30000000-0000-4000-8000-000000000001",
+       "quantity": "400",
+       "unit": "G"
+      }
+     ],
+     "substitutions": []
+    }
+   ],
+   "reasons": []
+  },
+  "checked": {
+   "snapshotId": "1d68a04e-41c3-4879-b546-954a50e75b62",
+   "outcome": "CHANGED",
+   "plan": {
+    "planId": "ad4ee2db-fa4e-4fd7-ac4d-602caf63638b",
+    "version": 1
+   },
+   "drafts": [
+    {
+     "draftId": "8d3c9e6b-32bc-4f83-9929-f029caa497db",
+     "budget": "26.00",
+     "servings": 2,
+     "basket": {
+      "storeId": "77ae26af-7728-4d89-8c2b-543665e900d0",
+      "total": "24.60",
+      "items": [
+       {
+        "listingId": "65677c09-3e87-4215-b1af-8a264df200e7",
+        "packages": 2
+       },
+       {
+        "listingId": "f342540f-a399-4499-bd1b-b900c6aa4562",
+        "packages": 1
+       }
+      ]
+     },
+     "entries": [
+      {
+       "day": 1,
+       "recipeId": "60000000-0000-4000-8000-000000000001",
+       "allocations": [
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "f342540f-a399-4499-bd1b-b900c6aa4562",
+         "ingredientId": "30000000-0000-4000-8000-000000000001",
+         "quantity": "300",
+         "unit": "G"
+        },
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "65677c09-3e87-4215-b1af-8a264df200e7",
+         "ingredientId": "30000000-0000-4000-8000-000000000002",
+         "quantity": "200",
+         "unit": "G"
+        }
+       ]
+      },
+      {
+       "day": 2,
+       "recipeId": "60000000-0000-4000-8000-000000000001",
+       "allocations": [
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "f342540f-a399-4499-bd1b-b900c6aa4562",
+         "ingredientId": "30000000-0000-4000-8000-000000000001",
+         "quantity": "300",
+         "unit": "G"
+        },
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "65677c09-3e87-4215-b1af-8a264df200e7",
+         "ingredientId": "30000000-0000-4000-8000-000000000002",
+         "quantity": "200",
+         "unit": "G"
+        }
+       ]
+      }
+     ],
+     "leftovers": [
+      {
+       "sourceKind": "LISTING",
+       "sourceId": "65677c09-3e87-4215-b1af-8a264df200e7",
+       "ingredientId": "30000000-0000-4000-8000-000000000002",
+       "quantity": "100",
+       "unit": "G"
+      },
+      {
+       "sourceKind": "LISTING",
+       "sourceId": "f342540f-a399-4499-bd1b-b900c6aa4562",
+       "ingredientId": "30000000-0000-4000-8000-000000000001",
+       "quantity": "400",
+       "unit": "G"
+      }
+     ],
+     "substitutions": []
+    }
+   ],
+   "reasons": [
+    "STOCK"
+   ],
+   "previousDraftId": "ef23301a-dac0-4bb7-974d-4708815192c0",
+   "evidence": [
+    {
+     "ruleVersion": "planning-java-v1",
+     "reason": "STOCK",
+     "subjectId": "ef23301a-dac0-4bb7-974d-4708815192c0"
+    }
+   ],
+   "explanation": {
+    "before": {
+     "draftId": "ef23301a-dac0-4bb7-974d-4708815192c0",
+     "budget": "26.00",
+     "servings": 2,
+     "basket": {
+      "storeId": "77ae26af-7728-4d89-8c2b-543665e900d0",
+      "total": "24.20",
+      "items": [
+       {
+        "listingId": "65677c09-3e87-4215-b1af-8a264df200e7",
+        "packages": 2
+       },
+       {
+        "listingId": "defbaae2-96ee-4e9f-bca1-52bdc0974213",
+        "packages": 2
+       }
+      ]
+     },
+     "entries": [
+      {
+       "day": 1,
+       "recipeId": "60000000-0000-4000-8000-000000000001",
+       "allocations": [
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "65677c09-3e87-4215-b1af-8a264df200e7",
+         "ingredientId": "30000000-0000-4000-8000-000000000002",
+         "quantity": "200",
+         "unit": "G"
+        },
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "defbaae2-96ee-4e9f-bca1-52bdc0974213",
+         "ingredientId": "30000000-0000-4000-8000-000000000001",
+         "quantity": "300",
+         "unit": "G"
+        }
+       ]
+      },
+      {
+       "day": 2,
+       "recipeId": "60000000-0000-4000-8000-000000000001",
+       "allocations": [
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "65677c09-3e87-4215-b1af-8a264df200e7",
+         "ingredientId": "30000000-0000-4000-8000-000000000002",
+         "quantity": "200",
+         "unit": "G"
+        },
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "defbaae2-96ee-4e9f-bca1-52bdc0974213",
+         "ingredientId": "30000000-0000-4000-8000-000000000001",
+         "quantity": "300",
+         "unit": "G"
+        }
+       ]
+      }
+     ],
+     "leftovers": [
+      {
+       "sourceKind": "LISTING",
+       "sourceId": "65677c09-3e87-4215-b1af-8a264df200e7",
+       "ingredientId": "30000000-0000-4000-8000-000000000002",
+       "quantity": "100",
+       "unit": "G"
+      },
+      {
+       "sourceKind": "LISTING",
+       "sourceId": "defbaae2-96ee-4e9f-bca1-52bdc0974213",
+       "ingredientId": "30000000-0000-4000-8000-000000000001",
+       "quantity": "400",
+       "unit": "G"
+      }
+     ],
+     "substitutions": []
+    },
+    "after": {
+     "draftId": "8d3c9e6b-32bc-4f83-9929-f029caa497db",
+     "budget": "26.00",
+     "servings": 2,
+     "basket": {
+      "storeId": "77ae26af-7728-4d89-8c2b-543665e900d0",
+      "total": "24.60",
+      "items": [
+       {
+        "listingId": "65677c09-3e87-4215-b1af-8a264df200e7",
+        "packages": 2
+       },
+       {
+        "listingId": "f342540f-a399-4499-bd1b-b900c6aa4562",
+        "packages": 1
+       }
+      ]
+     },
+     "entries": [
+      {
+       "day": 1,
+       "recipeId": "60000000-0000-4000-8000-000000000001",
+       "allocations": [
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "f342540f-a399-4499-bd1b-b900c6aa4562",
+         "ingredientId": "30000000-0000-4000-8000-000000000001",
+         "quantity": "300",
+         "unit": "G"
+        },
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "65677c09-3e87-4215-b1af-8a264df200e7",
+         "ingredientId": "30000000-0000-4000-8000-000000000002",
+         "quantity": "200",
+         "unit": "G"
+        }
+       ]
+      },
+      {
+       "day": 2,
+       "recipeId": "60000000-0000-4000-8000-000000000001",
+       "allocations": [
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "f342540f-a399-4499-bd1b-b900c6aa4562",
+         "ingredientId": "30000000-0000-4000-8000-000000000001",
+         "quantity": "300",
+         "unit": "G"
+        },
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "65677c09-3e87-4215-b1af-8a264df200e7",
+         "ingredientId": "30000000-0000-4000-8000-000000000002",
+         "quantity": "200",
+         "unit": "G"
+        }
+       ]
+      }
+     ],
+     "leftovers": [
+      {
+       "sourceKind": "LISTING",
+       "sourceId": "65677c09-3e87-4215-b1af-8a264df200e7",
+       "ingredientId": "30000000-0000-4000-8000-000000000002",
+       "quantity": "100",
+       "unit": "G"
+      },
+      {
+       "sourceKind": "LISTING",
+       "sourceId": "f342540f-a399-4499-bd1b-b900c6aa4562",
+       "ingredientId": "30000000-0000-4000-8000-000000000001",
+       "quantity": "400",
+       "unit": "G"
+      }
+     ],
+     "substitutions": []
+    }
+   }
+  }
+ },
+ "X04": {
+  "saved": {
+   "snapshotId": "dbd88d9a-d240-482b-b58a-10f23b8a30ea",
+   "outcome": "CURRENT",
+   "plan": {
+    "planId": "1239cf6b-2508-4c5a-9a3c-4ecf812b8787",
+    "version": 1
+   },
+   "drafts": [
+    {
+     "draftId": "a274740c-5f92-4dd9-92bb-7cbc1b5fdab1",
+     "budget": "26.00",
+     "servings": 2,
+     "basket": {
+      "storeId": "500168ac-5a30-4925-9df9-db0832338d2b",
+      "total": "24.20",
+      "items": [
+       {
+        "listingId": "8f743949-fbaa-4494-94d2-46f49a913e76",
+        "packages": 2
+       },
+       {
+        "listingId": "a9cbce8a-d69a-42f2-840c-3b03ecffb942",
+        "packages": 2
+       }
+      ]
+     },
+     "entries": [
+      {
+       "day": 1,
+       "recipeId": "60000000-0000-4000-8000-000000000001",
+       "allocations": [
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "8f743949-fbaa-4494-94d2-46f49a913e76",
+         "ingredientId": "30000000-0000-4000-8000-000000000002",
+         "quantity": "200",
+         "unit": "G"
+        },
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "a9cbce8a-d69a-42f2-840c-3b03ecffb942",
+         "ingredientId": "30000000-0000-4000-8000-000000000001",
+         "quantity": "300",
+         "unit": "G"
+        }
+       ]
+      },
+      {
+       "day": 2,
+       "recipeId": "60000000-0000-4000-8000-000000000001",
+       "allocations": [
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "8f743949-fbaa-4494-94d2-46f49a913e76",
+         "ingredientId": "30000000-0000-4000-8000-000000000002",
+         "quantity": "200",
+         "unit": "G"
+        },
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "a9cbce8a-d69a-42f2-840c-3b03ecffb942",
+         "ingredientId": "30000000-0000-4000-8000-000000000001",
+         "quantity": "300",
+         "unit": "G"
+        }
+       ]
+      }
+     ],
+     "leftovers": [
+      {
+       "sourceKind": "LISTING",
+       "sourceId": "8f743949-fbaa-4494-94d2-46f49a913e76",
+       "ingredientId": "30000000-0000-4000-8000-000000000002",
+       "quantity": "100",
+       "unit": "G"
+      },
+      {
+       "sourceKind": "LISTING",
+       "sourceId": "a9cbce8a-d69a-42f2-840c-3b03ecffb942",
+       "ingredientId": "30000000-0000-4000-8000-000000000001",
+       "quantity": "400",
+       "unit": "G"
+      }
+     ],
+     "substitutions": []
+    }
+   ],
+   "reasons": []
+  },
+  "checked": {
+   "snapshotId": "e8257f3a-8945-46e9-9e37-9b60109f2d02",
+   "outcome": "CHANGED",
+   "plan": {
+    "planId": "1239cf6b-2508-4c5a-9a3c-4ecf812b8787",
+    "version": 1
+   },
+   "drafts": [
+    {
+     "draftId": "d4608d39-b8c5-4c48-9e95-f373d5c0c8bd",
+     "budget": "26.00",
+     "servings": 2,
+     "basket": {
+      "storeId": "500168ac-5a30-4925-9df9-db0832338d2b",
+      "total": "24.60",
+      "items": [
+       {
+        "listingId": "8a5a061f-f0fb-4b5d-8fb3-28ec4fbb8dd2",
+        "packages": 1
+       },
+       {
+        "listingId": "8f743949-fbaa-4494-94d2-46f49a913e76",
+        "packages": 2
+       }
+      ]
+     },
+     "entries": [
+      {
+       "day": 1,
+       "recipeId": "60000000-0000-4000-8000-000000000001",
+       "allocations": [
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "8a5a061f-f0fb-4b5d-8fb3-28ec4fbb8dd2",
+         "ingredientId": "30000000-0000-4000-8000-000000000001",
+         "quantity": "300",
+         "unit": "G"
+        },
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "8f743949-fbaa-4494-94d2-46f49a913e76",
+         "ingredientId": "30000000-0000-4000-8000-000000000002",
+         "quantity": "200",
+         "unit": "G"
+        }
+       ]
+      },
+      {
+       "day": 2,
+       "recipeId": "60000000-0000-4000-8000-000000000001",
+       "allocations": [
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "8a5a061f-f0fb-4b5d-8fb3-28ec4fbb8dd2",
+         "ingredientId": "30000000-0000-4000-8000-000000000001",
+         "quantity": "300",
+         "unit": "G"
+        },
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "8f743949-fbaa-4494-94d2-46f49a913e76",
+         "ingredientId": "30000000-0000-4000-8000-000000000002",
+         "quantity": "200",
+         "unit": "G"
+        }
+       ]
+      }
+     ],
+     "leftovers": [
+      {
+       "sourceKind": "LISTING",
+       "sourceId": "8a5a061f-f0fb-4b5d-8fb3-28ec4fbb8dd2",
+       "ingredientId": "30000000-0000-4000-8000-000000000001",
+       "quantity": "400",
+       "unit": "G"
+      },
+      {
+       "sourceKind": "LISTING",
+       "sourceId": "8f743949-fbaa-4494-94d2-46f49a913e76",
+       "ingredientId": "30000000-0000-4000-8000-000000000002",
+       "quantity": "100",
+       "unit": "G"
+      }
+     ],
+     "substitutions": []
+    }
+   ],
+   "reasons": [
+    "STOCK"
+   ],
+   "previousDraftId": "a274740c-5f92-4dd9-92bb-7cbc1b5fdab1",
+   "evidence": [
+    {
+     "ruleVersion": "planning-java-v1",
+     "reason": "STOCK",
+     "subjectId": "a274740c-5f92-4dd9-92bb-7cbc1b5fdab1"
+    }
+   ],
+   "explanation": {
+    "before": {
+     "draftId": "a274740c-5f92-4dd9-92bb-7cbc1b5fdab1",
+     "budget": "26.00",
+     "servings": 2,
+     "basket": {
+      "storeId": "500168ac-5a30-4925-9df9-db0832338d2b",
+      "total": "24.20",
+      "items": [
+       {
+        "listingId": "8f743949-fbaa-4494-94d2-46f49a913e76",
+        "packages": 2
+       },
+       {
+        "listingId": "a9cbce8a-d69a-42f2-840c-3b03ecffb942",
+        "packages": 2
+       }
+      ]
+     },
+     "entries": [
+      {
+       "day": 1,
+       "recipeId": "60000000-0000-4000-8000-000000000001",
+       "allocations": [
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "8f743949-fbaa-4494-94d2-46f49a913e76",
+         "ingredientId": "30000000-0000-4000-8000-000000000002",
+         "quantity": "200",
+         "unit": "G"
+        },
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "a9cbce8a-d69a-42f2-840c-3b03ecffb942",
+         "ingredientId": "30000000-0000-4000-8000-000000000001",
+         "quantity": "300",
+         "unit": "G"
+        }
+       ]
+      },
+      {
+       "day": 2,
+       "recipeId": "60000000-0000-4000-8000-000000000001",
+       "allocations": [
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "8f743949-fbaa-4494-94d2-46f49a913e76",
+         "ingredientId": "30000000-0000-4000-8000-000000000002",
+         "quantity": "200",
+         "unit": "G"
+        },
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "a9cbce8a-d69a-42f2-840c-3b03ecffb942",
+         "ingredientId": "30000000-0000-4000-8000-000000000001",
+         "quantity": "300",
+         "unit": "G"
+        }
+       ]
+      }
+     ],
+     "leftovers": [
+      {
+       "sourceKind": "LISTING",
+       "sourceId": "8f743949-fbaa-4494-94d2-46f49a913e76",
+       "ingredientId": "30000000-0000-4000-8000-000000000002",
+       "quantity": "100",
+       "unit": "G"
+      },
+      {
+       "sourceKind": "LISTING",
+       "sourceId": "a9cbce8a-d69a-42f2-840c-3b03ecffb942",
+       "ingredientId": "30000000-0000-4000-8000-000000000001",
+       "quantity": "400",
+       "unit": "G"
+      }
+     ],
+     "substitutions": []
+    },
+    "after": {
+     "draftId": "d4608d39-b8c5-4c48-9e95-f373d5c0c8bd",
+     "budget": "26.00",
+     "servings": 2,
+     "basket": {
+      "storeId": "500168ac-5a30-4925-9df9-db0832338d2b",
+      "total": "24.60",
+      "items": [
+       {
+        "listingId": "8a5a061f-f0fb-4b5d-8fb3-28ec4fbb8dd2",
+        "packages": 1
+       },
+       {
+        "listingId": "8f743949-fbaa-4494-94d2-46f49a913e76",
+        "packages": 2
+       }
+      ]
+     },
+     "entries": [
+      {
+       "day": 1,
+       "recipeId": "60000000-0000-4000-8000-000000000001",
+       "allocations": [
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "8a5a061f-f0fb-4b5d-8fb3-28ec4fbb8dd2",
+         "ingredientId": "30000000-0000-4000-8000-000000000001",
+         "quantity": "300",
+         "unit": "G"
+        },
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "8f743949-fbaa-4494-94d2-46f49a913e76",
+         "ingredientId": "30000000-0000-4000-8000-000000000002",
+         "quantity": "200",
+         "unit": "G"
+        }
+       ]
+      },
+      {
+       "day": 2,
+       "recipeId": "60000000-0000-4000-8000-000000000001",
+       "allocations": [
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "8a5a061f-f0fb-4b5d-8fb3-28ec4fbb8dd2",
+         "ingredientId": "30000000-0000-4000-8000-000000000001",
+         "quantity": "300",
+         "unit": "G"
+        },
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "8f743949-fbaa-4494-94d2-46f49a913e76",
+         "ingredientId": "30000000-0000-4000-8000-000000000002",
+         "quantity": "200",
+         "unit": "G"
+        }
+       ]
+      }
+     ],
+     "leftovers": [
+      {
+       "sourceKind": "LISTING",
+       "sourceId": "8a5a061f-f0fb-4b5d-8fb3-28ec4fbb8dd2",
+       "ingredientId": "30000000-0000-4000-8000-000000000001",
+       "quantity": "400",
+       "unit": "G"
+      },
+      {
+       "sourceKind": "LISTING",
+       "sourceId": "8f743949-fbaa-4494-94d2-46f49a913e76",
+       "ingredientId": "30000000-0000-4000-8000-000000000002",
+       "quantity": "100",
+       "unit": "G"
+      }
+     ],
+     "substitutions": []
+    }
+   }
+  }
+ },
+ "X06": {
+  "saved": {
+   "snapshotId": "d29a92ea-097f-426b-9490-bdfa621b106c",
+   "outcome": "CURRENT",
+   "plan": {
+    "planId": "2d3b5790-2c1b-47c4-9e53-30b9390e3340",
+    "version": 0
+   },
+   "drafts": [
+    {
+     "draftId": "48f1c137-b22c-4d56-ad81-0200349354e3",
+     "budget": "60.00",
+     "servings": 2,
+     "basket": {
+      "storeId": "f80c2a73-ac0a-452d-b5e6-ba54ba9e9ebf",
+      "total": "24.20",
+      "items": [
+       {
+        "listingId": "8e38b853-e94e-4258-9c47-271bb1c2b5b8",
+        "packages": 2
+       },
+       {
+        "listingId": "d9cc170b-b9c9-4a3c-a6ac-815dba8fd789",
+        "packages": 2
+       }
+      ]
+     },
+     "entries": [
+      {
+       "day": 1,
+       "recipeId": "60000000-0000-4000-8000-000000000001",
+       "allocations": [
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "8e38b853-e94e-4258-9c47-271bb1c2b5b8",
+         "ingredientId": "30000000-0000-4000-8000-000000000001",
+         "quantity": "300",
+         "unit": "G"
+        },
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "d9cc170b-b9c9-4a3c-a6ac-815dba8fd789",
+         "ingredientId": "30000000-0000-4000-8000-000000000002",
+         "quantity": "200",
+         "unit": "G"
+        }
+       ]
+      },
+      {
+       "day": 2,
+       "recipeId": "60000000-0000-4000-8000-000000000001",
+       "allocations": [
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "8e38b853-e94e-4258-9c47-271bb1c2b5b8",
+         "ingredientId": "30000000-0000-4000-8000-000000000001",
+         "quantity": "300",
+         "unit": "G"
+        },
+        {
+         "sourceKind": "LISTING",
+         "sourceId": "d9cc170b-b9c9-4a3c-a6ac-815dba8fd789",
+         "ingredientId": "30000000-0000-4000-8000-000000000002",
+         "quantity": "200",
+         "unit": "G"
+        }
+       ]
+      }
+     ],
+     "leftovers": [
+      {
+       "sourceKind": "LISTING",
+       "sourceId": "8e38b853-e94e-4258-9c47-271bb1c2b5b8",
+       "ingredientId": "30000000-0000-4000-8000-000000000001",
+       "quantity": "400",
+       "unit": "G"
+      },
+      {
+       "sourceKind": "LISTING",
+       "sourceId": "d9cc170b-b9c9-4a3c-a6ac-815dba8fd789",
+       "ingredientId": "30000000-0000-4000-8000-000000000002",
+       "quantity": "100",
+       "unit": "G"
+      }
+     ],
+     "substitutions": []
+    }
+   ],
+   "reasons": []
+  },
+  "checked": {
+   "snapshotId": "3b6add64-1b67-4f31-ace4-3e0ab8502d0e",
+   "outcome": "INFEASIBLE",
+   "plan": {
+    "planId": "2d3b5790-2c1b-47c4-9e53-30b9390e3340",
+    "version": 0
+   },
+   "drafts": [],
+   "reasons": [
+    "BUDGET",
+    "STOCK"
+   ]
+  }
+ }
+}

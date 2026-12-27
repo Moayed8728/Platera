@@ -1,0 +1,310 @@
+{
+ "format": "platera-customer-journeys-v1",
+ "evidence": "SYNTHETIC_DEVELOPMENT",
+ "meaning": "Scripted by a developer with synthetic data. Not a user study and not a protected test.",
+ "environment": {
+  "commit": "29b4ec6e8a009d6d86fd3bf83f449ac89e06ab46",
+  "uncommittedChanges": true,
+  "started": "2026-12-27T14:00:53Z",
+  "seconds": 602.5,
+  "platform": "Linux-7.3.6-17-omarchy-x86_64-with-glibc2.44",
+  "cpu": "Intel(R) Core(TM) i7-6600U CPU @ 2.60GHz",
+  "python": "3.12.16",
+  "clients": 1
+ },
+ "summary": {
+  "cases": 1,
+  "infrastructureFailures": 0,
+  "sharedSentencesUnderstood": {
+   "passed": 0,
+   "total": 0,
+   "rate": null,
+   "interval": null
+  },
+  "completedFeasibleJourneys": {
+   "passed": 0,
+   "total": 0,
+   "rate": null,
+   "interval": null
+  },
+  "correctRejections": {
+   "passed": 1,
+   "total": 1,
+   "rate": 1.0,
+   "interval": [
+    0.2065,
+    1
+   ]
+  },
+  "groups": {
+   "journey": {
+    "feasible": {
+     "passed": 0,
+     "total": 0,
+     "rate": null,
+     "interval": null
+    },
+    "invalid": {
+     "passed": 1,
+     "total": 1,
+     "rate": 1.0,
+     "interval": [
+      0.2065,
+      1
+     ]
+    }
+   }
+  },
+  "validBaskets": {
+   "passed": 0,
+   "total": 0,
+   "rate": null,
+   "interval": null
+  },
+  "quoteImports": {
+   "passed": 1,
+   "total": 1,
+   "rate": 1.0,
+   "interval": [
+    0.2065,
+    1
+   ]
+  },
+  "checkouts": {
+   "passed": 1,
+   "total": 1,
+   "rate": 1.0,
+   "interval": [
+    0.2065,
+    1
+   ]
+  },
+  "planBasketsBought": {
+   "plan": {
+    "passed": 0,
+    "total": 0,
+    "rate": null,
+    "interval": null
+   },
+   "repair": {
+    "passed": 0,
+    "total": 0,
+    "rate": null,
+    "interval": null
+   },
+   "what-if": {
+    "passed": 0,
+    "total": 0,
+    "rate": null,
+    "interval": null
+   }
+  },
+  "failureCategories": {
+   "AI_MODEL": 0,
+   "MARKETPLACE": 0,
+   "MERCHANT_METADATA": 0,
+   "INFRASTRUCTURE": 0
+  },
+  "metadataLimitedRejections": [],
+  "failed": [],
+  "searchComparison": null,
+  "feasibleJourneyMs": {
+   "calls": 0,
+   "p50": null,
+   "p95": null,
+   "max": null
+  },
+  "callMs": {
+   "cart-read": {
+    "calls": 2,
+    "p50": 5.3,
+    "p95": 11.7,
+    "max": 11.7
+   },
+   "checkout": {
+    "calls": 1,
+    "p50": 19.1,
+    "p95": 19.1,
+    "max": 19.1
+   },
+   "checkout-intent": {
+    "calls": 1,
+    "p50": 9.1,
+    "p95": 9.1,
+    "max": 9.1
+   },
+   "quote-import": {
+    "calls": 2,
+    "p50": 5.5,
+    "p95": 17.8,
+    "max": 17.8
+   },
+   "recommend": {
+    "calls": 2,
+    "p50": 24.8,
+    "p95": 41.8,
+    "max": 41.8
+   }
+  }
+ },
+ "records": [
+  {
+   "scenario": "J21",
+   "group": "journey",
+   "feasible": false,
+   "input": "Quote used after its ten minutes (real wait)",
+   "expected": "Not found; a fresh quote works",
+   "outcome": "CORRECT_REJECTION",
+   "failureCategory": null,
+   "limitation": null,
+   "basketValidity": "NO_BASKET",
+   "customerMs": 135.1,
+   "checks": [
+    {
+     "owner": "AI_MODEL",
+     "check": "a match is offered first",
+     "expected": [
+      200,
+      "RECOMMENDED"
+     ],
+     "actual": [
+      200,
+      "RECOMMENDED"
+     ],
+     "pass": true
+    },
+    {
+     "owner": "AI_MODEL",
+     "check": "lives ten minutes at most",
+     "expected": true,
+     "actual": true,
+     "pass": true
+    },
+    {
+     "owner": "MARKETPLACE",
+     "check": "expired quote",
+     "expected": [
+      404,
+      "CART_QUOTE_NOT_FOUND"
+     ],
+     "actual": [
+      404,
+      "CART_QUOTE_NOT_FOUND"
+     ],
+     "pass": true
+    },
+    {
+     "owner": "MARKETPLACE",
+     "check": "quote imported",
+     "expected": [
+      200,
+      "13.50",
+      [
+       [
+        "de7abb44-2859-4b5c-887c-ab11f04a2ef1",
+        1
+       ],
+       [
+        "e41c6632-640f-410f-8af4-449d77e1a756",
+        1
+       ]
+      ]
+     ],
+     "actual": [
+      200,
+      "13.50",
+      [
+       [
+        "de7abb44-2859-4b5c-887c-ab11f04a2ef1",
+        1
+       ],
+       [
+        "e41c6632-640f-410f-8af4-449d77e1a756",
+        1
+       ]
+      ]
+     ],
+     "pass": true
+    },
+    {
+     "owner": "MARKETPLACE",
+     "check": "order placed",
+     "expected": [
+      201,
+      "PLACED",
+      "13.50",
+      [
+       [
+        "de7abb44-2859-4b5c-887c-ab11f04a2ef1",
+        1
+       ],
+       [
+        "e41c6632-640f-410f-8af4-449d77e1a756",
+        1
+       ]
+      ]
+     ],
+     "actual": [
+      201,
+      "PLACED",
+      "13.50",
+      [
+       [
+        "de7abb44-2859-4b5c-887c-ab11f04a2ef1",
+        1
+       ],
+       [
+        "e41c6632-640f-410f-8af4-449d77e1a756",
+        1
+       ]
+      ]
+     ],
+     "pass": true
+    }
+   ],
+   "calls": [
+    {
+     "kind": "recommend",
+     "status": 200,
+     "ms": 24.8
+    },
+    {
+     "kind": "cart-read",
+     "status": 200,
+     "ms": 11.7
+    },
+    {
+     "kind": "quote-import",
+     "status": 404,
+     "ms": 5.5
+    },
+    {
+     "kind": "recommend",
+     "status": 200,
+     "ms": 41.8
+    },
+    {
+     "kind": "cart-read",
+     "status": 200,
+     "ms": 5.3
+    },
+    {
+     "kind": "quote-import",
+     "status": 200,
+     "ms": 17.8
+    },
+    {
+     "kind": "checkout-intent",
+     "status": 201,
+     "ms": 9.1
+    },
+    {
+     "kind": "checkout",
+     "status": 201,
+     "ms": 19.1
+    }
+   ],
+   "record": {}
+  }
+ ]
+}

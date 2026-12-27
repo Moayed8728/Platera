@@ -1,5 +1,19 @@
 # Project status
 
+## Phase 5 final scientific results — 28 December 2026
+
+Main `33294bc21bdd959d20c6321eeaf76b66b8684ec5` includes both final evaluations
+(PRs #129/#130). ANN 26/43 and DNN 25/43 fail the 80% matching minimum; best
+baselines score 28/43. CNN known accuracy is 98.15%, but 19/200 unknown scenes
+are accepted against a maximum of 10/200. **All neural models remain disabled.**
+Both studies have used their one run; do not repeat or tune on those sets.
+The [scientific report](evaluation/phase5/REPORT.md) and
+[closure record](handovers/PHASE5-CLOSURE.md) distinguish completed negative
+measurements from unresolved methodology, declaration and human-review evidence.
+Phase 5 is not formally signed off by this entry; Phase 6 has not started.
+Older status snapshots below retain their historical dates and are superseded here
+for Phase 5 model results.
+
 ## Standalone Cognitive delivery — 25 December 2026
 
 Main inspected through `d6a89d6` (PR #62). PR #60 merged the initial Cognitive parser;

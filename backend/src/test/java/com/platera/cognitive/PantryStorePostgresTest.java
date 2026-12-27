@@ -20,6 +20,19 @@ class PantryStorePostgresTest extends PostgresIntegrationTest {
     @Autowired CognitiveRetention retention;
 
     @Test
+    void inactivePantryRemovalHonorsTheNinetyDayNoticeAndDeletesPrivateCopies() {
+        var expired = pantry.create(CUSTOMER, pantry.issueCreateCapability(CUSTOMER), UUID.randomUUID(), INPUT);
+        var current = pantry.create(CUSTOMER, pantry.issueCreateCapability(CUSTOMER), UUID.randomUUID(), INPUT);
+        pantry.consume(CUSTOMER, expired, UUID.randomUUID(), 1, "10", true);
+        jdbc.update("UPDATE pantry_entry SET last_confirmed_at = now() - interval '91 days' WHERE id = ?", expired);
+        retention.expireRecords();
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM pantry_entry WHERE id = ?", Integer.class, expired)).isZero();
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM pantry_create_capability WHERE id = ?", Integer.class, expired)).isZero();
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM pantry_consumption_receipt WHERE entry_id = ?", Integer.class, expired)).isZero();
+        assertThat(pantry.get(CUSTOMER, current).quantity()).isEqualByComparingTo("300");
+    }
+
+    @Test
     void retentionRemovesExpiredReplayRecordsAndPreservesTheOwnedLot() {
         var id = pantry.create(CUSTOMER, pantry.issueCreateCapability(CUSTOMER), UUID.randomUUID(), INPUT);
         pantry.consume(CUSTOMER, id, UUID.randomUUID(), 1, "10", true);

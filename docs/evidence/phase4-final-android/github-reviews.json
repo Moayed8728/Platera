@@ -1,0 +1,370 @@
+[
+  {
+    "author": {
+      "id": "U_kgDOCIFMzg",
+      "is_bot": false,
+      "login": "Moayed8728",
+      "name": "Moayed"
+    },
+    "mergeCommit": {
+      "oid": "e32371f555639207c358fd10c8bd9c0a4b593302"
+    },
+    "mergedAt": "2026-12-26T08:51:30Z",
+    "number": 100,
+    "reviews": [],
+    "state": "MERGED",
+    "title": "Feature/cognitive phase4 integration",
+    "url": "https://github.com/Moayed8728/Platera/pull/100"
+  },
+  {
+    "author": {
+      "id": "U_kgDOColbEw",
+      "is_bot": false,
+      "login": "OmarElnamla",
+      "name": "Omar Elnamla"
+    },
+    "mergeCommit": {
+      "oid": "ec4d9a70a094b86742afd562fb067bba90b8acde"
+    },
+    "mergedAt": "2026-12-26T09:10:47Z",
+    "number": 101,
+    "reviews": [],
+    "state": "MERGED",
+    "title": "Feature/admin phase4 responsible ai",
+    "url": "https://github.com/Moayed8728/Platera/pull/101"
+  },
+  {
+    "author": {
+      "id": "U_kgDOCIFMzg",
+      "is_bot": false,
+      "login": "Moayed8728",
+      "name": "Moayed"
+    },
+    "mergeCommit": {
+      "oid": "9167f142e0ea4f81ac008d7ce6522ecc54f8cd0b"
+    },
+    "mergedAt": "2026-12-26T15:10:01Z",
+    "number": 102,
+    "reviews": [],
+    "state": "MERGED",
+    "title": "test(integration): verify cognitive baskets through checkout",
+    "url": "https://github.com/Moayed8728/Platera/pull/102"
+  },
+  {
+    "author": {
+      "id": "U_kgDOCIFMzg",
+      "is_bot": false,
+      "login": "Moayed8728",
+      "name": "Moayed"
+    },
+    "mergeCommit": {
+      "oid": "58177a1c9d1f98acf4d556e27698a5e3bfe30104"
+    },
+    "mergedAt": "2026-12-26T15:10:20Z",
+    "number": 103,
+    "reviews": [],
+    "state": "MERGED",
+    "title": "feat(cognitive): expose verified public meal recommendations",
+    "url": "https://github.com/Moayed8728/Platera/pull/103"
+  },
+  {
+    "author": {
+      "id": "U_kgDOCIFMzg",
+      "is_bot": false,
+      "login": "Moayed8728",
+      "name": "Moayed"
+    },
+    "mergeCommit": {
+      "oid": "b7275e214d1f06111c0cb7aea06f9cfefcb80ee7"
+    },
+    "mergedAt": "2026-12-26T17:01:18Z",
+    "number": 104,
+    "reviews": [],
+    "state": "MERGED",
+    "title": "Feature/cognitive phase4 persistence prep",
+    "url": "https://github.com/Moayed8728/Platera/pull/104"
+  },
+  {
+    "author": {
+      "id": "MDQ6VXNlcjc0MTg2MjA3",
+      "is_bot": false,
+      "login": "Oshrjabi",
+      "name": "Omar Qaid"
+    },
+    "mergeCommit": {
+      "oid": "898d123ab81b7b814e1a6fda21bf7c21de68fa08"
+    },
+    "mergedAt": "2026-12-26T17:35:54Z",
+    "number": 105,
+    "reviews": [],
+    "state": "MERGED",
+    "title": "feat(marketplace): customer cognitive screens and confirmed cart quotes",
+    "url": "https://github.com/Moayed8728/Platera/pull/105"
+  },
+  {
+    "author": {
+      "id": "U_kgDOCvz65A",
+      "is_bot": false,
+      "login": "GARRAH-10",
+      "name": "Garrah Algalal"
+    },
+    "mergeCommit": {
+      "oid": "48a64577ab787434d895a03c94739381f8741586"
+    },
+    "mergedAt": "2026-12-26T18:19:53Z",
+    "number": 106,
+    "reviews": [],
+    "state": "MERGED",
+    "title": "fix(merchant): revalidate Phase 4 catalog ownership and pickup",
+    "url": "https://github.com/Moayed8728/Platera/pull/106"
+  },
+  {
+    "author": {
+      "id": "U_kgDOColbEw",
+      "is_bot": false,
+      "login": "OmarElnamla",
+      "name": "Omar Elnamla"
+    },
+    "mergeCommit": {
+      "oid": "bdcd6e642e7f2ccdfb0756655ce6f132e65ddae3"
+    },
+    "mergedAt": "2026-12-26T18:40:56Z",
+    "number": 107,
+    "reviews": [],
+    "state": "MERGED",
+    "title": "Feature/admin phase4 responsible ai",
+    "url": "https://github.com/Moayed8728/Platera/pull/107"
+  },
+  {
+    "author": {
+      "id": "MDQ6VXNlcjc0MTg2MjA3",
+      "is_bot": false,
+      "login": "Oshrjabi",
+      "name": "Omar Qaid"
+    },
+    "mergeCommit": {
+      "oid": "943edcce4d67bb00edf29c47ab3b5be011f3d3c7"
+    },
+    "mergedAt": "2026-12-26T18:50:31Z",
+    "number": 108,
+    "reviews": [],
+    "state": "MERGED",
+    "title": "test(marketplace): verify customer AI journeys in Chrome",
+    "url": "https://github.com/Moayed8728/Platera/pull/108"
+  },
+  {
+    "author": {
+      "id": "U_kgDOColbEw",
+      "is_bot": false,
+      "login": "OmarElnamla",
+      "name": "Omar Elnamla"
+    },
+    "mergeCommit": {
+      "oid": "1e7b40f7142315eb8c80e16d706260960895fb02"
+    },
+    "mergedAt": "2026-12-26T19:07:49Z",
+    "number": 109,
+    "reviews": [],
+    "state": "MERGED",
+    "title": "Feature/admin phase4 public routes",
+    "url": "https://github.com/Moayed8728/Platera/pull/109"
+  },
+  {
+    "author": {
+      "id": "U_kgDOCIFMzg",
+      "is_bot": false,
+      "login": "Moayed8728",
+      "name": "Moayed"
+    },
+    "mergeCommit": {
+      "oid": "62a5af3215af15a5fd9f71130130243f60586cc8"
+    },
+    "mergedAt": "2026-12-26T19:59:02Z",
+    "number": 110,
+    "reviews": [
+      {
+        "id": "PRR_kwDOWUlMLM8AAAABhG6h9Q",
+        "author": {
+          "login": "OmarElnamla"
+        },
+        "authorAssociation": "COLLABORATOR",
+        "body": "",
+        "submittedAt": "2026-12-26T20:08:25Z",
+        "includesCreatedEdit": false,
+        "reactionGroups": [],
+        "state": "APPROVED",
+        "commit": {
+          "oid": "e343b004af9fb2188e464f3146583ed073b2b705"
+        }
+      },
+      {
+        "id": "PRR_kwDOWUlMLM8AAAABhG6xfw",
+        "author": {
+          "login": "Oshrjabi"
+        },
+        "authorAssociation": "COLLABORATOR",
+        "body": "",
+        "submittedAt": "2026-12-26T20:09:18Z",
+        "includesCreatedEdit": false,
+        "reactionGroups": [],
+        "state": "APPROVED",
+        "commit": {
+          "oid": "e343b004af9fb2188e464f3146583ed073b2b705"
+        }
+      }
+    ],
+    "state": "MERGED",
+    "title": "Cognitive Phase 4 — Live Persistence and Adaptive Intelligence Integration",
+    "url": "https://github.com/Moayed8728/Platera/pull/110"
+  },
+  {
+    "author": {
+      "id": "U_kgDOColbEw",
+      "is_bot": false,
+      "login": "OmarElnamla",
+      "name": "Omar Elnamla"
+    },
+    "mergeCommit": {
+      "oid": "a47771e157f05a5beafe960b68fb4ecb96c2f656"
+    },
+    "mergedAt": "2026-12-26T20:23:49Z",
+    "number": 111,
+    "reviews": [],
+    "state": "MERGED",
+    "title": "Feature/admin phase4 acceptance",
+    "url": "https://github.com/Moayed8728/Platera/pull/111"
+  },
+  {
+    "author": {
+      "id": "U_kgDOCIFMzg",
+      "is_bot": false,
+      "login": "Moayed8728",
+      "name": "Moayed"
+    },
+    "mergeCommit": {
+      "oid": "8ec204049541eb8325fc73613e48d44f95bb7d1f"
+    },
+    "mergedAt": "2026-12-26T20:24:25Z",
+    "number": 112,
+    "reviews": [
+      {
+        "id": "PRR_kwDOWUlMLM8AAAABhG_g9w",
+        "author": {
+          "login": "OmarElnamla"
+        },
+        "authorAssociation": "COLLABORATOR",
+        "body": "",
+        "submittedAt": "2026-12-26T20:26:51Z",
+        "includesCreatedEdit": false,
+        "reactionGroups": [],
+        "state": "APPROVED",
+        "commit": {
+          "oid": "486854997cee3a931db61bae2b27a7691ee58755"
+        }
+      }
+    ],
+    "state": "MERGED",
+    "title": "Fix/cognitive phase4 final",
+    "url": "https://github.com/Moayed8728/Platera/pull/112"
+  },
+  {
+    "author": {
+      "id": "U_kgDOCvz65A",
+      "is_bot": false,
+      "login": "GARRAH-10",
+      "name": "Garrah Algalal"
+    },
+    "mergeCommit": {
+      "oid": "a89a8e459d86b1502e417dc2e3ac343b3f1c3774"
+    },
+    "mergedAt": "2026-12-26T20:43:31Z",
+    "number": 113,
+    "reviews": [
+      {
+        "id": "PRR_kwDOWUlMLM8AAAABhKDTpg",
+        "author": {
+          "login": "OmarElnamla"
+        },
+        "authorAssociation": "COLLABORATOR",
+        "body": "",
+        "submittedAt": "2026-12-27T08:16:13Z",
+        "includesCreatedEdit": false,
+        "reactionGroups": [],
+        "state": "APPROVED",
+        "commit": {
+          "oid": "7e0f3e88f95611c5d292767541619b44704d92a8"
+        }
+      }
+    ],
+    "state": "MERGED",
+    "title": "Feature/merchant phase4 acceptance",
+    "url": "https://github.com/Moayed8728/Platera/pull/113"
+  },
+  {
+    "author": {
+      "id": "MDQ6VXNlcjc0MTg2MjA3",
+      "is_bot": false,
+      "login": "Oshrjabi",
+      "name": "Omar Qaid"
+    },
+    "mergeCommit": {
+      "oid": "ff49d66aab2f5cd2a822de6bdd021fd81e122d2d"
+    },
+    "mergedAt": "2026-12-26T21:15:56Z",
+    "number": 114,
+    "reviews": [],
+    "state": "MERGED",
+    "title": "Feature/marketplace mkt 004 verification",
+    "url": "https://github.com/Moayed8728/Platera/pull/114"
+  },
+  {
+    "author": {
+      "id": "MDQ6VXNlcjc0MTg2MjA3",
+      "is_bot": false,
+      "login": "Oshrjabi",
+      "name": "Omar Qaid"
+    },
+    "mergeCommit": {
+      "oid": "f9c94dc433780dff991a603c8197a9f473b272ee"
+    },
+    "mergedAt": "2026-12-26T22:30:32Z",
+    "number": 115,
+    "reviews": [],
+    "state": "MERGED",
+    "title": "Fix/phase4 closure",
+    "url": "https://github.com/Moayed8728/Platera/pull/115"
+  },
+  {
+    "author": {
+      "id": "MDQ6VXNlcjc0MTg2MjA3",
+      "is_bot": false,
+      "login": "Oshrjabi",
+      "name": "Omar Qaid"
+    },
+    "mergeCommit": {
+      "oid": "8541e4969910aa7ac3569a267802e9cd20f157b6"
+    },
+    "mergedAt": "2026-12-26T23:03:29Z",
+    "number": 116,
+    "reviews": [
+      {
+        "id": "PRR_kwDOWUlMLM8AAAABhKDP2Q",
+        "author": {
+          "login": "OmarElnamla"
+        },
+        "authorAssociation": "COLLABORATOR",
+        "body": "",
+        "submittedAt": "2026-12-27T08:15:59Z",
+        "includesCreatedEdit": false,
+        "reactionGroups": [],
+        "state": "APPROVED",
+        "commit": {
+          "oid": "6b399b9058b53c3a69cde4b665706efb9efc4755"
+        }
+      }
+    ],
+    "state": "MERGED",
+    "title": "Fix/phase4 limits and substitutions",
+    "url": "https://github.com/Moayed8728/Platera/pull/116"
+  }
+]

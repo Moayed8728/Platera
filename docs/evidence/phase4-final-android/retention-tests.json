@@ -1,0 +1,37 @@
+{
+  "command": "backend/mvnw.cmd -B -ntp -Dtest=PantryStorePostgresTest,MealPlanStorePostgresTest,PreferenceStorePostgresTest,CognitiveStorageIsolationIntegrationTest test",
+  "reports": [
+    {
+      "name": "com.platera.cognitive.PantryStorePostgresTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.188"
+    },
+    {
+      "name": "com.platera.cognitive.MealPlanStorePostgresTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.287"
+    },
+    {
+      "name": "com.platera.cognitive.PreferenceStorePostgresTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.103"
+    },
+    {
+      "name": "com.platera.administration.access.CognitiveStorageIsolationIntegrationTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "44.764"
+    }
+  ]
+}

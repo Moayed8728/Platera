@@ -19,6 +19,7 @@
     "primaryMetric": "Share of names answered correctly, including no match, with a 95% Wilson interval",
     "secondaryMetrics": "Pair accuracy, precision, recall, F1, confusion, false-positive and false-negative rates; results by kind of name and pair and for names marked uncertain, with counts; right, wrong and asked for the neural models with their margin rule; latency",
     "targets": "Proposal minimum: 80% of names answered correctly. Team target: 85%. The measured share is compared with both, and its interval is reported.",
+    "activationRule": "Each neural model is judged alone against the proposal minimum of 80% of names. Below it, the model stays off. At or above it, the model may be considered, and only a separate written decision by the project lead switches it on. No rule that it must beat the simple methods was agreed before the test, so that comparison is reported and does not decide by itself.",
     "conclusionRule": "Call one method better only if its interval does not overlap the other's. Otherwise report no clear difference.",
     "disclosure": "The v0.2 test was scored once for the four conventional methods on 24 December 2026, and its labels are public in Git. v0.3 keeps the same 43 test names. Moayed Mohamed, who trains the neural models, also decided the disputed v0.3 labels, and three test labels changed. Each name is scored against its own answer and a few other names, not against all 48 ingredients."
   },
@@ -50,6 +51,7 @@
     "primaryMetrics": "Macro F1 on the known test without rejection; share of unknown scenes accepted, with a 95% Wilson interval",
     "secondaryMetrics": "Known photos accepted, overall and per class; accuracy when accepted; unknown scenes accepted per category; confusion; latency",
     "rejectionCriterion": "The approved cap: at most 5% of unknown scenes accepted. Report the interval with it.",
+    "activationRule": "More than 10 of the 200 unknown scenes accepted: the model stays off. At most 10: it may be considered, and only a separate written decision by the project lead switches it on. No minimum share of known photos was agreed before the test, so that share is reported and does not decide by itself.",
     "disclosure": "Capture sessions are unverified, and the known photos come from one source. The confidence floor was chosen on the onion and chilli pool, so its 4.95% there is not a test result."
   },
   "signatures": {

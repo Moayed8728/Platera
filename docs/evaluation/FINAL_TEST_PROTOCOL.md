@@ -1,6 +1,6 @@
 # Final test protocol
 
-Task [EVAL-002 #40](https://github.com/Moayed8728/Platera/issues/40). **Status: proposed. Nobody has accepted it, and neither final test may run yet.** Prepared by Omar Elnamla with AI assistance (Claude Code). It turns the recommended [EVAL-1 plan](../handovers/PHASE3-INDEPENDENT-EVALUATION.md) into fixed rules that the scoring scripts enforce. The tests themselves belong to Phase 5 (8–12 January 2027).
+Task [EVAL-002 #40](https://github.com/Moayed8728/Platera/issues/40). **Status: proposed. Nobody has accepted it, and neither final test may run yet.** Prepared by Omar Elnamla with AI assistance (Claude Code). **Changed on 28 December 2026:** the existing pass rules are now part of what is signed (`activationRule`). No threshold changed. Both checksums changed; nobody had signed the earlier ones. The language and meal judgments have [their own protocol](HUMAN_JUDGMENTS.md). This page turns the recommended [EVAL-1 plan](../handovers/PHASE3-INDEPENDENT-EVALUATION.md) into fixed rules that the scoring scripts enforce. The tests themselves belong to Phase 5 (8–12 January 2027).
 
 The exact values are in [final-test-protocol.json](final-test-protocol.json). To see what is still open:
 
@@ -81,5 +81,7 @@ Moayed should say whether generated images were used in training. If they were, 
 | Accept these rules? | — |
 | Include a baseline that looks names up in the alias table? | No. The table holds few of the 48 ingredients. It could be reported separately |
 | A limit for the generated-image probe | None. The numbers are reported without pass or fail |
-| A minimum share of known photos accepted | None. The share is reported |
-| Must a neural model beat the best simple method to be switched on? | No rule exists. Decide before the test |
+| A minimum share of known photos accepted | None. The share is reported and does not decide by itself |
+| Must a neural model beat the best simple method to be switched on? | No. The comparison is reported and does not decide by itself |
+
+The last two are written in the `activationRule` of each study. **Signing accepts them. To change one, do it before signing**, because a rule chosen after the result would not be fair.

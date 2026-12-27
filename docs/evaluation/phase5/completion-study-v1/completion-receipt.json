@@ -1,0 +1,11 @@
+{
+  "completedAtUTC": "2026-12-27T21:41:16.079857+00:00",
+  "sha256": {
+    "results.json": "2045540fda7e899eb72033fdec55dc35f2eeff674efa66993e7fee37db55e5a0",
+    "summary.json": "759d6e2f7c19393d8bf46e89727b443774bf59bfb975a93666a969ba7203a222",
+    "sensitivity.csv": "c478e3d45e3af2f4684641a4ccd9fbdb724d2936bb5e8708a49e72d7f2eb435e",
+    "run-receipt.json": "4b4ba0a77695c865607e6844f872281d966381c26a418d1af8beb0626d44c630"
+  },
+  "modelInferenceExecuted": false,
+  "protectedEvaluationRepeated": false
+}

@@ -1,0 +1,286 @@
+{
+  "evidence": "EXPOSED_SYNTHETIC_DEVELOPMENT_NOT_PROTECTED_OR_HUMAN",
+  "symbolicAblation": {
+    "ann": {
+      "cases": 256,
+      "distinctCachedProposals": 16,
+      "noProposalCases": 64,
+      "rulesOnOracleDecisionErrors": 0,
+      "rulesOff": {
+        "accepted": 192,
+        "acceptedBlocked": 84,
+        "acceptedUnknown": 60,
+        "validAccepted": 48,
+        "validTotal": 64,
+        "validWithProposal": 48
+      },
+      "rulesOn": {
+        "accepted": 48,
+        "acceptedBlocked": 0,
+        "acceptedUnknown": 0,
+        "validAccepted": 48,
+        "validTotal": 64,
+        "validWithProposal": 48
+      }
+    },
+    "dnn": {
+      "cases": 256,
+      "distinctCachedProposals": 16,
+      "noProposalCases": 64,
+      "rulesOnOracleDecisionErrors": 0,
+      "rulesOff": {
+        "accepted": 192,
+        "acceptedBlocked": 84,
+        "acceptedUnknown": 60,
+        "validAccepted": 48,
+        "validTotal": 64,
+        "validWithProposal": 48
+      },
+      "rulesOn": {
+        "accepted": 48,
+        "acceptedBlocked": 0,
+        "acceptedUnknown": 0,
+        "validAccepted": 48,
+        "validTotal": 64,
+        "validWithProposal": 48
+      }
+    }
+  },
+  "rankingSensitivity": [
+    {
+      "config": "nominal",
+      "knots": [
+        0.2,
+        0.5,
+        0.8
+      ],
+      "menus": 60,
+      "topChoiceChanges": 0,
+      "pairInversions": 0,
+      "pairedComparisons": 900,
+      "hardInvalidAccepted": 0,
+      "validSetMismatches": 0,
+      "weightedWinnerAgreement": 56,
+      "meanAbsoluteScoreDelta": 0.0,
+      "maxAbsoluteScoreDelta": 0.0,
+      "medianRankingUs": 3329.3500000000004
+    },
+    {
+      "config": "shift--0.04",
+      "knots": [
+        0.16,
+        0.46,
+        0.76
+      ],
+      "menus": 60,
+      "topChoiceChanges": 3,
+      "pairInversions": 21,
+      "pairedComparisons": 900,
+      "hardInvalidAccepted": 0,
+      "validSetMismatches": 0,
+      "weightedWinnerAgreement": 59,
+      "meanAbsoluteScoreDelta": 1.5612509130160261,
+      "maxAbsoluteScoreDelta": 4.278329784362661,
+      "medianRankingUs": 3786.15
+    },
+    {
+      "config": "shift--0.02",
+      "knots": [
+        0.18000000000000002,
+        0.48,
+        0.78
+      ],
+      "menus": 60,
+      "topChoiceChanges": 3,
+      "pairInversions": 21,
+      "pairedComparisons": 900,
+      "hardInvalidAccepted": 0,
+      "validSetMismatches": 0,
+      "weightedWinnerAgreement": 59,
+      "meanAbsoluteScoreDelta": 0.7091212807409375,
+      "maxAbsoluteScoreDelta": 1.9639423373248874,
+      "medianRankingUs": 3862.7
+    },
+    {
+      "config": "shift-+0.02",
+      "knots": [
+        0.22,
+        0.52,
+        0.8200000000000001
+      ],
+      "menus": 60,
+      "topChoiceChanges": 0,
+      "pairInversions": 9,
+      "pairedComparisons": 900,
+      "hardInvalidAccepted": 0,
+      "validSetMismatches": 0,
+      "weightedWinnerAgreement": 56,
+      "meanAbsoluteScoreDelta": 0.677324875934819,
+      "maxAbsoluteScoreDelta": 1.3487327978976182,
+      "medianRankingUs": 4074.35
+    },
+    {
+      "config": "shift-+0.04",
+      "knots": [
+        0.24000000000000002,
+        0.54,
+        0.8400000000000001
+      ],
+      "menus": 60,
+      "topChoiceChanges": 0,
+      "pairInversions": 15,
+      "pairedComparisons": 900,
+      "hardInvalidAccepted": 0,
+      "validSetMismatches": 0,
+      "weightedWinnerAgreement": 56,
+      "meanAbsoluteScoreDelta": 1.3972596978754819,
+      "maxAbsoluteScoreDelta": 2.7372814982173708,
+      "medianRankingUs": 3981.3
+    },
+    {
+      "config": "low-knot--0.02",
+      "knots": [
+        0.18000000000000002,
+        0.5,
+        0.8
+      ],
+      "menus": 60,
+      "topChoiceChanges": 3,
+      "pairInversions": 6,
+      "pairedComparisons": 900,
+      "hardInvalidAccepted": 0,
+      "validSetMismatches": 0,
+      "weightedWinnerAgreement": 59,
+      "meanAbsoluteScoreDelta": 0.21977393649830185,
+      "maxAbsoluteScoreDelta": 0.7430237578496204,
+      "medianRankingUs": 4089.65
+    },
+    {
+      "config": "low-knot-+0.02",
+      "knots": [
+        0.22,
+        0.5,
+        0.8
+      ],
+      "menus": 60,
+      "topChoiceChanges": 0,
+      "pairInversions": 0,
+      "pairedComparisons": 900,
+      "hardInvalidAccepted": 0,
+      "validSetMismatches": 0,
+      "weightedWinnerAgreement": 56,
+      "meanAbsoluteScoreDelta": 0.21075300953136267,
+      "maxAbsoluteScoreDelta": 0.8286394543518014,
+      "medianRankingUs": 3972.45
+    },
+    {
+      "config": "middle-knot--0.02",
+      "knots": [
+        0.2,
+        0.48,
+        0.8
+      ],
+      "menus": 60,
+      "topChoiceChanges": 0,
+      "pairInversions": 15,
+      "pairedComparisons": 900,
+      "hardInvalidAccepted": 0,
+      "validSetMismatches": 0,
+      "weightedWinnerAgreement": 56,
+      "meanAbsoluteScoreDelta": 0.5782727061487376,
+      "maxAbsoluteScoreDelta": 2.849498793834904,
+      "medianRankingUs": 3911.95
+    },
+    {
+      "config": "middle-knot-+0.02",
+      "knots": [
+        0.2,
+        0.52,
+        0.8
+      ],
+      "menus": 60,
+      "topChoiceChanges": 3,
+      "pairInversions": 6,
+      "pairedComparisons": 900,
+      "hardInvalidAccepted": 0,
+      "validSetMismatches": 0,
+      "weightedWinnerAgreement": 59,
+      "meanAbsoluteScoreDelta": 0.3046952830604745,
+      "maxAbsoluteScoreDelta": 1.0658025922232923,
+      "medianRankingUs": 4190.85
+    },
+    {
+      "config": "high-knot--0.02",
+      "knots": [
+        0.2,
+        0.5,
+        0.78
+      ],
+      "menus": 60,
+      "topChoiceChanges": 3,
+      "pairInversions": 6,
+      "pairedComparisons": 900,
+      "hardInvalidAccepted": 0,
+      "validSetMismatches": 0,
+      "weightedWinnerAgreement": 59,
+      "meanAbsoluteScoreDelta": 0.464457497045614,
+      "maxAbsoluteScoreDelta": 0.7266727373853286,
+      "medianRankingUs": 3920.6
+    },
+    {
+      "config": "high-knot-+0.02",
+      "knots": [
+        0.2,
+        0.5,
+        0.8200000000000001
+      ],
+      "menus": 60,
+      "topChoiceChanges": 0,
+      "pairInversions": 2,
+      "pairedComparisons": 900,
+      "hardInvalidAccepted": 0,
+      "validSetMismatches": 0,
+      "weightedWinnerAgreement": 56,
+      "meanAbsoluteScoreDelta": 0.4700833401424258,
+      "maxAbsoluteScoreDelta": 0.7238867965214411,
+      "medianRankingUs": 3759.15
+    },
+    {
+      "config": "narrow",
+      "knots": [
+        0.24,
+        0.5,
+        0.76
+      ],
+      "menus": 60,
+      "topChoiceChanges": 3,
+      "pairInversions": 6,
+      "pairedComparisons": 900,
+      "hardInvalidAccepted": 0,
+      "validSetMismatches": 0,
+      "weightedWinnerAgreement": 59,
+      "meanAbsoluteScoreDelta": 1.0921785478874038,
+      "maxAbsoluteScoreDelta": 2.700757575757571,
+      "medianRankingUs": 3875.3999999999996
+    },
+    {
+      "config": "wide",
+      "knots": [
+        0.16,
+        0.5,
+        0.84
+      ],
+      "menus": 60,
+      "topChoiceChanges": 3,
+      "pairInversions": 9,
+      "pairedComparisons": 900,
+      "hardInvalidAccepted": 0,
+      "validSetMismatches": 0,
+      "weightedWinnerAgreement": 59,
+      "meanAbsoluteScoreDelta": 1.1493061140798133,
+      "maxAbsoluteScoreDelta": 2.5314866650771535,
+      "medianRankingUs": 3975.45
+    }
+  ],
+  "limitations": "Not independent matching accuracy, human suitability or a new activation gate. Repeated proposals/scenes/configurations are not independent statistical samples."
+}

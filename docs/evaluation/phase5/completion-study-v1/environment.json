@@ -1,0 +1,11 @@
+{
+  "recordTiming": "Post-run environment supplement; does not rewrite the frozen start/completion receipts",
+  "python": "3.12.7",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+  "machine": "AMD64",
+  "logicalCPUs": 16,
+  "pydantic": "2.13.4",
+  "execution": "Sequential offline single-process evaluation; CPU affinity and competing machine activity not controlled; timings illustrative, not deployment claims",
+  "runtimeLockSha256": "53f2b82e9fa0459413bb48af6d5fc4557d6207216f02c0a2d7898af10aedf244"
+}

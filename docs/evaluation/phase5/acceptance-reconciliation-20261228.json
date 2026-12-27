@@ -1,0 +1,164 @@
+{
+  "observedAtUTC": "2026-12-27T21:47:09.258313+00:00",
+  "scope": "Targeted approval/declaration record search, not a new audit, experiment or approval",
+  "leadReport": "Team approval communications reported in the current instruction; exact links not all available. Lead explicitly says general approvals and unsigned drafts must not become specific personal declarations.",
+  "issueComments": {
+    "24": {
+      "comments": [],
+      "number": 24
+    },
+    "25": {
+      "comments": [],
+      "number": 25
+    },
+    "40": {
+      "comments": [],
+      "number": 40
+    },
+    "42": {
+      "comments": [
+        {
+          "author": "OmarElnamla",
+          "url": "https://github.com/Moayed8728/Platera/issues/42#issuecomment-8129075593",
+          "body": "I approve of this you can countinue"
+        },
+        {
+          "author": "Moayed8728",
+          "url": "https://github.com/Moayed8728/Platera/issues/42#issuecomment-8129733168",
+          "body": "## Moayed Mohamed \u2014 Final Phase 5 Evaluation Authorization\n\nI accept the proposed objective-method evaluation amendment as written, including its disclosed limitations. I acknowledge that automated objective evaluation does not establish customer meal preferences, explanation quality or real customer language understanding.\n\nI accept the finalized EVAL-1-final-v1 protected evaluation protocols with the following study checksums:\n\n- Matching: `20911054317797490073d047d1a60c829dbab2f35ec675d68f25cb0876f5c093`\n- Image: `2be93d3c8a7ec074db26bca177f2d90fe5ae7753ccf65bf6fdd369c5528b0fba`\n\nI confirm `cog-006-ood-gate-v3` as the final frozen CNN candidate, with manifest SHA-256:\n\n`cec1f10afe36f1efdea2ecf4b6913d2697401bf66d2fa0ba785350dd8e394d19`\n\nI authorize Omar Elnamla to execute each protected evaluation once, after recording his own protocol acceptances and required custody confirmations, and when the corresponding gate reports OPEN.\n\nThe CNN evaluation may proceed independently once its prerequisites are satisfied.\n\nBefore ANN/DNN evaluation, reconcile the outstanding declaration and provenance requirements in review.json against genuine personal records.\n\nPreserve the frozen datasets, model weights, thresholds and scoring code. Report all results and failures unchanged.\n\nThis records my methodology acceptance, protocol acceptance, frozen CNN selection and evaluation authorization. It does not authorize model activation or certify another member's declarations.\n\nMoayed Mohamed\nPLATERA Project Lead and Cognitive Computing Owner"
+        },
+        {
+          "author": "OmarElnamla",
+          "url": "https://github.com/Moayed8728/Platera/issues/42#issuecomment-8129803767",
+          "body": "I approve of this you can countinue"
+        }
+      ],
+      "number": 42
+    }
+  },
+  "pullRequests": {
+    "123": {
+      "comments": [],
+      "number": 123,
+      "reviews": [
+        {
+          "id": "PRR_kwDOWUlMLM8AAAABhMXvCg",
+          "author": {
+            "login": "Moayed8728"
+          },
+          "authorAssociation": "OWNER",
+          "body": "",
+          "submittedAt": "2026-12-27T16:47:23Z",
+          "includesCreatedEdit": false,
+          "reactionGroups": [],
+          "state": "APPROVED",
+          "commit": {
+            "oid": "96866603b1da9af0fd5224fd90a5b90ac866c55b"
+          }
+        }
+      ],
+      "url": "https://github.com/Moayed8728/Platera/pull/123"
+    },
+    "124": {
+      "comments": [],
+      "number": 124,
+      "reviews": [],
+      "url": "https://github.com/Moayed8728/Platera/pull/124"
+    },
+    "125": {
+      "comments": [],
+      "number": 125,
+      "reviews": [],
+      "url": "https://github.com/Moayed8728/Platera/pull/125"
+    },
+    "126": {
+      "comments": [],
+      "number": 126,
+      "reviews": [],
+      "url": "https://github.com/Moayed8728/Platera/pull/126"
+    },
+    "128": {
+      "comments": [],
+      "number": 128,
+      "reviews": [],
+      "url": "https://github.com/Moayed8728/Platera/pull/128"
+    },
+    "129": {
+      "comments": [],
+      "number": 129,
+      "reviews": [],
+      "url": "https://github.com/Moayed8728/Platera/pull/129"
+    },
+    "130": {
+      "comments": [],
+      "number": 130,
+      "reviews": [],
+      "url": "https://github.com/Moayed8728/Platera/pull/130"
+    }
+  },
+  "inlinePR126Comments": [],
+  "additionalHandovers": [
+    {
+      "path": "docs/handovers/COG-005-ADJUDICATED-PREVIEW.md",
+      "finding": "Lead-reported completion retained; subsequent reconciliation qualifies personal verification"
+    },
+    {
+      "path": "docs/evaluation/matching/HUMAN_REVIEW.md",
+      "finding": "Qaid role acceptance 2026-12-25 and Garrah vocabulary confirmation already reported; not requested again"
+    },
+    {
+      "path": "docs/handovers/MKT-PHASE5-INDEPENDENT-REVIEW.md",
+      "finding": "AI-assisted review preparation awaits Qaid personal confirmation"
+    },
+    {
+      "gitRef": "f38e766",
+      "path": "docs/handovers/PHASE5-MERCHANT-INDEPENDENT-REVIEW.md",
+      "finding": "Technical recorded-evidence verification complete; personal response/authorship confirmation still requested"
+    },
+    {
+      "gitRef": "27a7370",
+      "finding": "Metadata reconciliation preserves pending source qualifications and unsigned addendum; supplies no personal signature"
+    }
+  ],
+  "privateMetadataInventory": {
+    "approved-v0.3-review/attestation-as-submitted.json": {
+      "sha256": "8d2603bae3185a095621bb22b2c71c59349a19109bd4e19a248f750c1d3b7830",
+      "finding": "FIELDS_PRESENT_BUT_FINAL_DECLARATION_COMMENTS_PENDING"
+    },
+    "approved-v0.3-review/attestation.json": {
+      "sha256": "ffd0847106aa365bedeb56703af86f105238e96cd1ed1b594d50a81c99d0e807",
+      "finding": "FIELDS_PRESENT_BUT_FINAL_DECLARATION_COMMENTS_PENDING"
+    },
+    "garrah-v2-provenance.json": {
+      "sha256": "d4aea56193a777aad9b084e97d477c7162675762f0f95e8b67b44f11592339d0",
+      "finding": "PERSONAL_ATTRIBUTION_PENDING"
+    },
+    "review-metadata-reconciliation-20261228.json": {
+      "sha256": "de8da56c94cbad0cbb7a8c52eb12cd7bb8a842e50899a3a827522a2c763e2955",
+      "finding": "UNSIGNED_TEMPLATE"
+    }
+  },
+  "adjudicationMetadata": {
+    "rows": 40,
+    "recordedName": "Moayed Mohamed",
+    "recordedDate": "2026-12-26",
+    "qualification": "Named rows and lead-reported approval exist; retained attestation still says final approval pending; source of personal final approval unlocated"
+  },
+  "resolved": {
+    "leadMethodAmendment": "https://github.com/Moayed8728/Platera/issues/42#issuecomment-8129733168",
+    "modelDisposition": "All three KEEP_OFF; no repeated activation approval requested",
+    "protectedRuns": "Both completed once; never rerun",
+    "qaidRoleAcceptance": "Already reported 2026-12-25",
+    "completeLabelSheets": "Both 212-label sheets already available and delivered"
+  },
+  "unlocatedSpecificPersonalRecords": [
+    "Garrah Sheet A attribution and exposure/AI-use declaration",
+    "Qaid Sheet B exposure/AI-use declaration",
+    "Moayed final adjudication source and truthful disposition of reported pre-run exception",
+    "Elnamla full amendment/38-case scope clarification and custody reconciliation"
+  ],
+  "amendmentStatus": "LEAD_ACCEPTED; EVALUATION_OWNER_GENERAL_APPROVAL_EXISTS_BUT_LATER_SCOPE_CONFLICT_UNRESOLVED",
+  "frozenEvidenceChanged": false,
+  "signedForHumans": false,
+  "communicationsSent": false
+}

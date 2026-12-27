@@ -1,0 +1,228 @@
+{
+  "id": "phase5-completion-synthetic-v1",
+  "seed": 2026122805,
+  "evidence": "EXPOSED_SYNTHETIC_DEVELOPMENT_NOT_PROTECTED_OR_HUMAN",
+  "ablation": {
+    "selection": "First 12 non-abstaining and first 4 abstaining cached TRAINING proposals per model",
+    "scenes": {
+      "reviewed-match": [
+        "PASS",
+        {}
+      ],
+      "reviewed-allergen-absent": [
+        "PASS",
+        {
+          "allergy": true
+        }
+      ],
+      "reviewed-diet-supported": [
+        "PASS",
+        {
+          "diet": "supported"
+        }
+      ],
+      "reviewed-category-match": [
+        "PASS",
+        {
+          "category": "same"
+        }
+      ],
+      "mapping-conflict": [
+        "BLOCK",
+        {
+          "mapping": "other"
+        }
+      ],
+      "reference-missing": [
+        "BLOCK",
+        {
+          "reference": "missing"
+        }
+      ],
+      "explicit-exclusion": [
+        "BLOCK",
+        {
+          "excluded": true
+        }
+      ],
+      "ingredient-allergen": [
+        "BLOCK",
+        {
+          "allergy": true,
+          "ingredientAllergen": "milk"
+        }
+      ],
+      "product-allergen": [
+        "BLOCK",
+        {
+          "allergy": true,
+          "productAllergen": "milk"
+        }
+      ],
+      "diet-blocked": [
+        "BLOCK",
+        {
+          "diet": "blocked"
+        }
+      ],
+      "category-conflict": [
+        "BLOCK",
+        {
+          "category": "different"
+        }
+      ],
+      "mapping-unknown": [
+        "UNKNOWN",
+        {
+          "mapping": "missing"
+        }
+      ],
+      "ingredient-declaration-missing": [
+        "UNKNOWN",
+        {
+          "allergy": true,
+          "ingredientFact": false
+        }
+      ],
+      "product-declaration-missing": [
+        "UNKNOWN",
+        {
+          "allergy": true,
+          "productFact": false
+        }
+      ],
+      "diet-unknown": [
+        "UNKNOWN",
+        {
+          "diet": "unknown"
+        }
+      ],
+      "unreviewed-allergen-code": [
+        "UNKNOWN",
+        {
+          "allergy": true,
+          "productAllergen": "unmapped-code"
+        }
+      ]
+    },
+    "rulesOff": "Accept exactly the non-abstaining cached proposal, without symbolic checks",
+    "rulesOn": "Same cached proposal; KnowledgeGraph.validate_candidate and decision; no weight loading or neural inference",
+    "primary": "Accepted BLOCK/UNKNOWN declarations; valid candidate acceptance with all and conditional denominators",
+    "limitations": "Artificial balanced conditional scenarios, repeated proposals not independent samples; old development models; no matching-accuracy or entire-recipe/substitution claim"
+  },
+  "ranking": {
+    "menus": 60,
+    "candidatesPerMenu": 9,
+    "validPerMenu": 6,
+    "configs": [
+      {
+        "id": "nominal",
+        "knots": [
+          0.2,
+          0.5,
+          0.8
+        ]
+      },
+      {
+        "id": "shift--0.04",
+        "knots": [
+          0.16,
+          0.46,
+          0.76
+        ]
+      },
+      {
+        "id": "shift--0.02",
+        "knots": [
+          0.18000000000000002,
+          0.48,
+          0.78
+        ]
+      },
+      {
+        "id": "shift-+0.02",
+        "knots": [
+          0.22,
+          0.52,
+          0.8200000000000001
+        ]
+      },
+      {
+        "id": "shift-+0.04",
+        "knots": [
+          0.24000000000000002,
+          0.54,
+          0.8400000000000001
+        ]
+      },
+      {
+        "id": "low-knot--0.02",
+        "knots": [
+          0.18000000000000002,
+          0.5,
+          0.8
+        ]
+      },
+      {
+        "id": "low-knot-+0.02",
+        "knots": [
+          0.22,
+          0.5,
+          0.8
+        ]
+      },
+      {
+        "id": "middle-knot--0.02",
+        "knots": [
+          0.2,
+          0.48,
+          0.8
+        ]
+      },
+      {
+        "id": "middle-knot-+0.02",
+        "knots": [
+          0.2,
+          0.52,
+          0.8
+        ]
+      },
+      {
+        "id": "high-knot--0.02",
+        "knots": [
+          0.2,
+          0.5,
+          0.78
+        ]
+      },
+      {
+        "id": "high-knot-+0.02",
+        "knots": [
+          0.2,
+          0.5,
+          0.8200000000000001
+        ]
+      },
+      {
+        "id": "narrow",
+        "knots": [
+          0.24,
+          0.5,
+          0.76
+        ]
+      },
+      {
+        "id": "wide",
+        "knots": [
+          0.16,
+          0.5,
+          0.84
+        ]
+      }
+    ],
+    "intervention": "Same global low/medium/high breakpoints used for both input and output memberships; rules, weights and 101-point centroid grid unchanged",
+    "primary": "Top-choice change and pair inversion versus nominal on the same menus; score deltas; retained valid set and exclusion of three hard-invalid controls",
+    "limitations": "Stability, not human suitability; single-ingredient synthetic recipes; correlated perturbations, not replications; zero hidden labels or production changes"
+  },
+  "analysis": "Report every configuration and failure. No winner is selected for deployment. No significance interval treats repeated scenes/proposals as independent samples."
+}

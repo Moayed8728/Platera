@@ -205,7 +205,7 @@ class MealPlanController {
         var catalog = captured.catalog();
         var withdrawn = old.consents().stream().anyMatch(consent -> !MealPlanWorkflow.current(consent, catalog));
         var reasons = change != null ? List.of("PREFERENCE_CHANGED")
-                : withdrawn ? List.of("UNVERIFIED_FACT") : reasons(proposed.problems(), "STOCK");
+                : withdrawn ? List.of("UNVERIFIED_FACT") : reasons(proposed.problems(), "UNVERIFIED_FACT");
         var evidence = reasons.stream().map(reason -> new Evidence(RULE, reason, old.id())).toList();
         return new Result(snapshot.id(), "CHANGED", identity(saved), List.of(draft(stored)), reasons, old.id(), evidence,
                 new BeforeAfter(draft(old), draft(stored)), null);
@@ -228,15 +228,18 @@ class MealPlanController {
     private static Result failed(UUID snapshot, MealPlanStore.SavedPlan plan, MealPlanWorkflow.Proposal proposal) {
         boolean impossible = proposal.outcome() == MealPlanWorkflow.Outcome.INFEASIBLE;
         return new Result(snapshot, impossible ? "INFEASIBLE" : "NEEDS_CLARIFICATION", plan == null ? null : identity(plan),
-                List.of(), reasons(proposal.problems(), impossible ? "BUDGET" : "UNVERIFIED_FACT"), null, null, null, null);
+                List.of(), reasons(proposal.problems(), "UNVERIFIED_FACT"), null, null, null, null);
     }
 
-    private static List<String> reasons(List<String> problems, String defaultReason) {
-        var reasons = problems.stream().map(problem -> switch (problem) {
+    static List<String> reasons(List<String> problems, String defaultReason) {
+        var reasons = problems.stream()
+                .filter(problem -> !problem.equals("NO_SCHEDULE_WITHIN_VALIDATED_STOCK_AND_BUDGET"))
+                .map(problem -> switch (problem) {
             case "OFFER_OR_STOCK_CHANGED", "PANTRY_ALLOCATION_CHANGED" -> "STOCK";
             case "PRICE_CHANGED", "BUDGET_EXCEEDED" -> "BUDGET";
             case "EXPIRY_OR_STORAGE_CHANGED" -> "EXPIRY";
-            case "AUTHORITATIVE_EVIDENCE_REQUIRED", "HORIZON_SOURCE_EVIDENCE_REQUIRED" -> "UNVERIFIED_FACT";
+            case "AUTHORITATIVE_EVIDENCE_REQUIRED", "HORIZON_SOURCE_EVIDENCE_REQUIRED",
+                    "OFFER_UNAVAILABLE", "SOURCE_OR_CONSTRAINT_CHANGED" -> "UNVERIFIED_FACT";
             default -> defaultReason;
         }).distinct().toList();
         return reasons.isEmpty() ? List.of(defaultReason) : reasons;

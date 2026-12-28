@@ -1,0 +1,29 @@
+[project]
+name = "platera-phase6-development"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch==2.11.0",
+    "numpy==2.5.5",
+    "scikit-learn==1.10.0",
+    "rapidfuzz==3.14.5",
+    "pillow==12.3.0",
+    "transformers==4.57.3",
+    "matplotlib==3.11.2",
+    "pydantic==2.13.4",
+]
+
+[project.optional-dependencies]
+vision = ["torchvision==0.26.0", "timm==1.0.32"]
+
+[tool.uv]
+environments = ["sys_platform == 'win32' or sys_platform == 'linux'"]
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+torchvision = { index = "pytorch-cu128" }

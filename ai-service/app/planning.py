@@ -166,7 +166,7 @@ def _assemble(graph, request, schedule, basket, lots):
 
 
 def plan_meals(graph, request, lots, offer_storage, consents=(), *, original=None, recipe_choice=None,
-               required_recipe=None, limits=Limits()):
+               required_recipe=None, fixed_recipes=None, limits=Limits()):
     """Read-only planner. Provider must establish storage and pickup evidence before calling."""
     deadline = monotonic() + limits.maximum_seconds
     eligible, usable_lots, pantry = _plan_sources(graph, request, lots, offer_storage)
@@ -181,17 +181,28 @@ def plan_meals(graph, request, lots, offer_storage, consents=(), *, original=Non
         raise ValueError("Repair must preserve the planning horizon")
     schedules = (product(ready, repeat=horizon) if original else combinations_with_replacement(ready, horizon))
     by_recipe = {day.recipe: day for day in ready}
+    if recipe_choice is not None or fixed_recipes:
+        choices = [ready] * horizon
+        for fixed_day, fixed_recipe in (fixed_recipes or {}).items():
+            if type(fixed_day) is not int or not 1 <= fixed_day <= horizon:
+                raise ValueError("Invalid fixed recipe day")
+            selected = by_recipe.get(fixed_recipe)
+            choices[fixed_day - 1] = [selected] if selected is not None else []
+        schedules = product(*choices)
     if recipe_choice is not None:
         day, recipe = recipe_choice
         if not 1 <= day <= horizon or recipe not in graph.recipes:
             raise ValueError("Invalid meal recipe choice")
         selected = by_recipe.get(recipe)
-        choices = [ready] * horizon
+        if fixed_recipes and day in fixed_recipes and fixed_recipes[day] != recipe:
+            raise ValueError("Recipe choice conflicts with a preserved day")
         choices[day - 1] = [selected] if selected is not None else []
         schedules = product(*choices)
     if required_recipe is not None:
         schedules = (days for days in schedules if any(day.recipe == required_recipe for day in days))
-    if original and all(recipe in by_recipe for recipe in original_ids):
+    original_respects_fixed = all(original_ids[day - 1] == recipe for day, recipe in (fixed_recipes or {}).items()) if original else True
+    original_respects_choice = recipe_choice is None or (bool(original_ids) and original_ids[recipe_choice[0] - 1] == recipe_choice[1])
+    if original and original_respects_fixed and original_respects_choice and all(recipe in by_recipe for recipe in original_ids):
         first = tuple(by_recipe[recipe] for recipe in original_ids)
         schedules = _original_first(first, schedules)
 
@@ -250,7 +261,9 @@ def repair_plan(graph, original, lots, offer_storage, *, budget_cents=None, cons
     problems = set()
     for key, count in before.items():
         offer = graph.offers.get(key)
-        if offer is None or offer.availablePackages < count:
+        if offer is None:
+            problems.add("OFFER_UNAVAILABLE")
+        elif offer.availablePackages < count:
             problems.add("OFFER_OR_STOCK_CHANGED")
         elif offer.expiresAt <= request.times[-1] or offer_storage.get(key) is None or offer_storage[key] <= request.times[-1]:
             problems.add("EXPIRY_OR_STORAGE_CHANGED")
@@ -279,14 +292,17 @@ def repair_plan(graph, original, lots, offer_storage, *, budget_cents=None, cons
 
 def what_if(graph, request, lots, offer_storage, *, budget_cents=None, servings=None,
             include_pantry=None, consents=(), requested_substitution=None, minimum_budget=False,
-            recipe_choice=None, limits=Limits()):
+            recipe_choice=None, original_schedule=None, limits=Limits()):
     """Try exactly one explicit change with the original hard restrictions intact."""
     changes = (budget_cents is not None, servings is not None, include_pantry is not None,
                requested_substitution is not None, minimum_budget, recipe_choice is not None)
     if sum(changes) != 1:
         raise ValueError("Supply exactly one proposed change")
+    if original_schedule is not None and len(original_schedule) != len(request.times):
+        raise ValueError("Original schedule must preserve the horizon")
+    preserved = dict(enumerate(original_schedule, 1)) if original_schedule is not None else None
     baseline = plan_meals(graph, request, () if include_pantry is True else lots,
-                          offer_storage, consents, limits=limits)
+                          offer_storage, consents, fixed_recipes=preserved, limits=limits)
     revised = request
     if minimum_budget:
         change = "MINIMUM_BUDGET"
@@ -306,11 +322,16 @@ def what_if(graph, request, lots, offer_storage, *, budget_cents=None, servings=
                       != (requested_substitution.recipe, requested_substitution.ingredient)), requested_substitution)
     elif recipe_choice is not None:
         change = "RECIPE"
+        # A day-specific choice does not grant permission to replace other days.
+        if preserved is None and baseline.plan is not None:
+            preserved = {day: meal.recipe for day, meal in enumerate(baseline.plan.meals, 1)}
+        preserved = {day: recipe for day, recipe in (preserved or {}).items() if day != recipe_choice[0]}
     else:
         change = "USE_PANTRY" if include_pantry else "WITHOUT_PANTRY"
         if not include_pantry:
             lots = ()
     result = plan_meals(graph, revised, lots, offer_storage, consents, recipe_choice=recipe_choice,
+                        fixed_recipes=preserved if recipe_choice is not None else None,
                         required_recipe=requested_substitution.recipe if requested_substitution else None, limits=limits)
     if requested_substitution is not None and result.plan and not any(
         meal.recipe == requested_substitution.recipe

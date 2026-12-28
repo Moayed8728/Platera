@@ -1,0 +1,381 @@
+{
+  "status": "FROZEN DEVELOPMENT SUBMISSION, NOT APPROVAL; do not copy to accepted protocol until human review",
+  "productionActivation": "WITHHELD",
+  "academicApproval": "UNCONFIRMED",
+  "sourceCommit": "bc5ea981ef82f1ad5199c34573d5541425bfbc1c",
+  "bundleDirectory": "artifacts/phase6/candidate-bundle-v4",
+  "bundleManifestSha256": "83a6bc03ebcf292383ec69d010c58bba3c10835cac5cc167ab97f9f57c02ac71",
+  "primaryDevelopmentCandidates": [
+    "dnn-20261228-risk2-v1",
+    "efficientnet-b0"
+  ],
+  "selection": "Frozen before fresh independent scoring. Do not select or retune using protected outcomes.",
+  "candidates": [
+    {
+      "name": "exact",
+      "study": "matching",
+      "role": "BASELINE",
+      "commit": "bc5ea981ef82f1ad5199c34573d5541425bfbc1c",
+      "artifactSha256": {
+        "catalog.json": "82f5930a96f30a2ac9253f65cd3707ed848e63126dc35b589246ff698483230e",
+        "matching/report.json": "fe8d826a922e54278006c9e5a663434419ac0f518c20bdee4c27672e1789cb5c"
+      },
+      "settings": {
+        "threshold": 0.999,
+        "minimumMargin": 0.1,
+        "vocabulary": "48 canonical ids in catalog.json",
+        "rejectedAnswer": null
+      },
+      "trainingData": "matching-development-v1; all 1535 mentions disclosed; conservative calibration changes no weights",
+      "pretrained": "NONE",
+      "device": "cpu"
+    },
+    {
+      "name": "alias",
+      "study": "matching",
+      "role": "BASELINE",
+      "commit": "bc5ea981ef82f1ad5199c34573d5541425bfbc1c",
+      "artifactSha256": {
+        "catalog.json": "82f5930a96f30a2ac9253f65cd3707ed848e63126dc35b589246ff698483230e",
+        "matching/report.json": "fe8d826a922e54278006c9e5a663434419ac0f518c20bdee4c27672e1789cb5c"
+      },
+      "settings": {
+        "threshold": 0.1,
+        "minimumMargin": 0,
+        "vocabulary": "48 canonical ids in catalog.json",
+        "rejectedAnswer": null
+      },
+      "trainingData": "matching-development-v1; all 1535 mentions disclosed; conservative calibration changes no weights",
+      "pretrained": "NONE",
+      "device": "cpu"
+    },
+    {
+      "name": "rapidfuzz",
+      "study": "matching",
+      "role": "BASELINE",
+      "commit": "bc5ea981ef82f1ad5199c34573d5541425bfbc1c",
+      "artifactSha256": {
+        "catalog.json": "82f5930a96f30a2ac9253f65cd3707ed848e63126dc35b589246ff698483230e",
+        "matching/report.json": "fe8d826a922e54278006c9e5a663434419ac0f518c20bdee4c27672e1789cb5c"
+      },
+      "settings": {
+        "threshold": 0.75,
+        "minimumMargin": 0.025,
+        "vocabulary": "48 canonical ids in catalog.json",
+        "rejectedAnswer": null
+      },
+      "trainingData": "matching-development-v1; all 1535 mentions disclosed; conservative calibration changes no weights",
+      "pretrained": "NONE",
+      "device": "cpu"
+    },
+    {
+      "name": "logistic",
+      "study": "matching",
+      "role": "BASELINE",
+      "commit": "bc5ea981ef82f1ad5199c34573d5541425bfbc1c",
+      "artifactSha256": {
+        "catalog.json": "82f5930a96f30a2ac9253f65cd3707ed848e63126dc35b589246ff698483230e",
+        "matching/report.json": "fe8d826a922e54278006c9e5a663434419ac0f518c20bdee4c27672e1789cb5c",
+        "matching/logistic.json": "5cb390385e5c05410d12f8eb91bb84646396028882a40b852f8b54b03f0ef7ba",
+        "pretrained/e5/model.safetensors": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477"
+      },
+      "settings": {
+        "threshold": 0.975,
+        "minimumMargin": 0,
+        "vocabulary": "48 canonical ids in catalog.json",
+        "rejectedAnswer": null
+      },
+      "trainingData": "matching-development-v1; all 1535 mentions disclosed; conservative calibration changes no weights",
+      "pretrained": {
+        "source": {
+          "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+          "license": "MIT (publisher card)",
+          "weightsSha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477"
+        }
+      },
+      "device": "cpu"
+    },
+    {
+      "name": "embedding",
+      "study": "matching",
+      "role": "CANDIDATE",
+      "commit": "bc5ea981ef82f1ad5199c34573d5541425bfbc1c",
+      "artifactSha256": {
+        "catalog.json": "82f5930a96f30a2ac9253f65cd3707ed848e63126dc35b589246ff698483230e",
+        "matching/report.json": "fe8d826a922e54278006c9e5a663434419ac0f518c20bdee4c27672e1789cb5c",
+        "pretrained/e5/model.safetensors": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477"
+      },
+      "settings": {
+        "threshold": 0.9,
+        "minimumMargin": 0,
+        "vocabulary": "48 canonical ids in catalog.json",
+        "rejectedAnswer": null
+      },
+      "trainingData": "matching-development-v1; all 1535 mentions disclosed; conservative calibration changes no weights",
+      "pretrained": {
+        "source": {
+          "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+          "license": "MIT (publisher card)",
+          "weightsSha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477"
+        }
+      },
+      "device": "cpu"
+    },
+    {
+      "name": "ann-20261229-risk2-v1",
+      "study": "matching",
+      "role": "CANDIDATE",
+      "commit": "bc5ea981ef82f1ad5199c34573d5541425bfbc1c",
+      "artifactSha256": {
+        "catalog.json": "82f5930a96f30a2ac9253f65cd3707ed848e63126dc35b589246ff698483230e",
+        "matching/report.json": "fe8d826a922e54278006c9e5a663434419ac0f518c20bdee4c27672e1789cb5c",
+        "calibration/ann-20261229-risk2-v1.json": "9be87eee2ab4d788ba1eb0e20aac5d1763867d3edd3a0a26d38205758ac0156a",
+        "calibration/report.json": "db1f4c8412fb875fff35e1b7409824902305ec6b5fd9c22fb3049197fcd23ed6",
+        "pretrained/e5/model.safetensors": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477"
+      },
+      "settings": {
+        "threshold": 0.9999656656944622,
+        "minimumMargin": 0,
+        "vocabulary": "48 canonical ids in catalog.json",
+        "rejectedAnswer": null
+      },
+      "trainingData": "matching-development-v1; all 1535 mentions disclosed; conservative calibration changes no weights",
+      "pretrained": {
+        "source": {
+          "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+          "license": "MIT (publisher card)",
+          "weightsSha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477"
+        }
+      },
+      "device": "cpu"
+    },
+    {
+      "name": "dnn-20261228-risk2-v1",
+      "study": "matching",
+      "role": "CANDIDATE",
+      "commit": "bc5ea981ef82f1ad5199c34573d5541425bfbc1c",
+      "artifactSha256": {
+        "catalog.json": "82f5930a96f30a2ac9253f65cd3707ed848e63126dc35b589246ff698483230e",
+        "matching/report.json": "fe8d826a922e54278006c9e5a663434419ac0f518c20bdee4c27672e1789cb5c",
+        "calibration/dnn-20261228-risk2-v1.json": "3d42a2159dfeca52bfdad1480b083b15e018bb9b1ca2f4fa7c7320b4672f1c3c",
+        "calibration/report.json": "db1f4c8412fb875fff35e1b7409824902305ec6b5fd9c22fb3049197fcd23ed6",
+        "pretrained/e5/model.safetensors": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477"
+      },
+      "settings": {
+        "threshold": 0.9979144595176457,
+        "minimumMargin": 0,
+        "vocabulary": "48 canonical ids in catalog.json",
+        "rejectedAnswer": null
+      },
+      "trainingData": "matching-development-v1; all 1535 mentions disclosed; conservative calibration changes no weights",
+      "pretrained": {
+        "source": {
+          "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+          "license": "MIT (publisher card)",
+          "weightsSha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477"
+        }
+      },
+      "device": "cpu"
+    },
+    {
+      "name": "colour-texture",
+      "study": "vision",
+      "role": "BASELINE",
+      "commit": "bc5ea981ef82f1ad5199c34573d5541425bfbc1c",
+      "artifactSha256": {
+        "classical/head.json": "1cd5f1d4ef2a828536d1be4aa9f5566b359f63bea90caf4802fb3bec9eb01541"
+      },
+      "settings": {
+        "cap": 0.02,
+        "threshold": 0.9993603753017681,
+        "unknownAccepted": 12,
+        "unknownTotal": 619,
+        "knownAccepted": 234,
+        "knownTotal": 1190,
+        "correctWhenAccepted": 233
+      },
+      "trainingData": "Original known TRAIN/VALIDATION + declared development unknown pool; hashes in vision-development-hashes.json. Original phase5 gate unchanged.",
+      "pretrained": "NONE",
+      "device": "cpu"
+    },
+    {
+      "name": "phase5-cnn-gate-v3",
+      "study": "vision",
+      "role": "BASELINE",
+      "commit": "bc5ea981ef82f1ad5199c34573d5541425bfbc1c",
+      "artifactSha256": {
+        "ai-service/models/cnn-mendeley-known-v1/cnn.pt": "c2d015984337da42145242ddb37272932061d943c4cf43cdeed17765d1c3d219",
+        "ai-service/models/cnn-ood-gate-v3/gate.json": "3052c2fee9ccd9a9889f03a2993d1f8330c404af5776c7455a5ac0b672ba57fc"
+      },
+      "settings": {
+        "gate": "cog-006-ood-gate-v3",
+        "unchanged": true
+      },
+      "trainingData": "Original known TRAIN/VALIDATION + declared development unknown pool; hashes in vision-development-hashes.json. Original phase5 gate unchanged.",
+      "pretrained": "NONE",
+      "device": "cpu"
+    },
+    {
+      "name": "custom-improved",
+      "study": "vision",
+      "role": "CANDIDATE",
+      "commit": "bc5ea981ef82f1ad5199c34573d5541425bfbc1c",
+      "artifactSha256": {
+        "vision/custom-improved-head.json": "0edae96ce3b36794ac46b3b24241e1eee6de501a702d440f80875cd0fbdf1b1f",
+        "vision/custom-improved.pt": "a99eb2bc7ea0192ec6d29140ce424ca7f0b338755b417d6aa4da61668cbfe7da"
+      },
+      "settings": {
+        "method": "max-softmax",
+        "cap": 0.02,
+        "threshold": 0.9899643659591675,
+        "unknownAccepted": 12,
+        "unknownTotal": 619,
+        "knownAccepted": 796,
+        "knownTotal": 1190,
+        "knownCoverage": 0.66890756302521,
+        "correctWhenAccepted": 792,
+        "temperature": 0.75
+      },
+      "trainingData": "Original known TRAIN/VALIDATION + declared development unknown pool; hashes in vision-development-hashes.json. Original phase5 gate unchanged.",
+      "pretrained": "NONE",
+      "device": "cpu"
+    },
+    {
+      "name": "mobilenetv3",
+      "study": "vision",
+      "role": "CANDIDATE",
+      "commit": "bc5ea981ef82f1ad5199c34573d5541425bfbc1c",
+      "artifactSha256": {
+        "vision/mobilenetv3-head.json": "15aca285670c3544b605c7ef397a84de5b3b24808b6783f3938b4227ffb715ed",
+        "pretrained/mobilenetv3/model.safetensors": "46d2c063b18125884c48937afa4c49e18128869e52e8db96df48bf0a4d7ff697"
+      },
+      "settings": {
+        "method": "max-softmax",
+        "cap": 0.02,
+        "threshold": 0.6737838387489319,
+        "unknownAccepted": 12,
+        "unknownTotal": 619,
+        "knownAccepted": 1189,
+        "knownTotal": 1190,
+        "knownCoverage": 0.9991596638655462,
+        "correctWhenAccepted": 1184,
+        "temperature": 0.75
+      },
+      "trainingData": "Original known TRAIN/VALIDATION + declared development unknown pool; hashes in vision-development-hashes.json. Original phase5 gate unchanged.",
+      "pretrained": {
+        "timm/mobilenetv3_small_100.lamb_in1k": {
+          "revision": "76b303ec28c466e9df37f4745dfb7aef20ab87ae",
+          "license": "Apache-2.0 (publisher card)",
+          "weightsSha256": "46d2c063b18125884c48937afa4c49e18128869e52e8db96df48bf0a4d7ff697"
+        }
+      },
+      "device": "cpu"
+    },
+    {
+      "name": "efficientnet-b0",
+      "study": "vision",
+      "role": "CANDIDATE",
+      "commit": "bc5ea981ef82f1ad5199c34573d5541425bfbc1c",
+      "artifactSha256": {
+        "vision/efficientnet-b0-head.json": "cea68622a50e9c23ac87ab78399cddfc27c9abe183afdb551be41a71a16b0d56",
+        "pretrained/efficientnet-b0/model.safetensors": "d569899762ea9b1384ee07f4af64805cf8caa1c55f9253ebb1080dc40e87a2cd"
+      },
+      "settings": {
+        "method": "max-softmax",
+        "cap": 0.02,
+        "threshold": 0.9890578985214233,
+        "unknownAccepted": 12,
+        "unknownTotal": 619,
+        "knownAccepted": 1174,
+        "knownTotal": 1190,
+        "knownCoverage": 0.9865546218487395,
+        "correctWhenAccepted": 1174,
+        "temperature": 0.5
+      },
+      "trainingData": "Original known TRAIN/VALIDATION + declared development unknown pool; hashes in vision-development-hashes.json. Original phase5 gate unchanged.",
+      "pretrained": {
+        "timm/efficientnet_b0.ra_in1k": {
+          "revision": "1b5383e5f79cc0f7fc067e372f8f26a5fa73f26a",
+          "license": "Apache-2.0 (publisher card)",
+          "weightsSha256": "d569899762ea9b1384ee07f4af64805cf8caa1c55f9253ebb1080dc40e87a2cd"
+        }
+      },
+      "device": "cpu"
+    },
+    {
+      "name": "phase5-english-parser",
+      "study": "nlp",
+      "role": "BASELINE",
+      "commit": "bc5ea981ef82f1ad5199c34573d5541425bfbc1c",
+      "artifactSha256": {
+        "nlp-knowledge.json": "3fe31b98ba7be86aa6f278dd2c38318e615d91f4a31a6ee288fd0c87509f98de",
+        "ai-service/app/understanding.py": "e7832e7f52145a253b772dc65573ab60a0d2c9285ba5986894ac1a5c34a4e267",
+        "ai-service/app/request_language.py": "6d496381966f83832be97bc98602da6c1285307322e9835f699b83dd19c659a8",
+        "ai-service/app/snapshot.py": "65173b2819e2ff780c72c05adc4f95c313495383de21b08d0b81ec6c89eea7f4"
+      },
+      "settings": {
+        "callable": "_understand_english",
+        "source": "ai-service/app/understanding.py",
+        "maxCharacters": 500
+      },
+      "trainingData": "Public developer-authored lexical rules and public synthetic patterns; no protected NLP patterns",
+      "pretrained": "NONE",
+      "device": "cpu"
+    },
+    {
+      "name": "english-malay-parser",
+      "study": "nlp",
+      "role": "CANDIDATE",
+      "commit": "bc5ea981ef82f1ad5199c34573d5541425bfbc1c",
+      "artifactSha256": {
+        "nlp-knowledge.json": "3fe31b98ba7be86aa6f278dd2c38318e615d91f4a31a6ee288fd0c87509f98de",
+        "ai-service/app/understanding.py": "e7832e7f52145a253b772dc65573ab60a0d2c9285ba5986894ac1a5c34a4e267",
+        "ai-service/app/request_language.py": "6d496381966f83832be97bc98602da6c1285307322e9835f699b83dd19c659a8",
+        "ai-service/app/snapshot.py": "65173b2819e2ff780c72c05adc4f95c313495383de21b08d0b81ec6c89eea7f4"
+      },
+      "settings": {
+        "callable": "understand_request",
+        "source": "ai-service/app/understanding.py",
+        "maxCharacters": 500
+      },
+      "trainingData": "Public developer-authored lexical rules and public synthetic patterns; no protected NLP patterns",
+      "pretrained": "NONE",
+      "device": "cpu"
+    }
+  ],
+  "sourceSha256": {
+    "ai-service/app/matching.py": "7d2aa1e667bbaee5de2de8415c316cc1377cad0f9767afb05ee45a466ade3d7b",
+    "ai-service/app/request_language.py": "6d496381966f83832be97bc98602da6c1285307322e9835f699b83dd19c659a8",
+    "ai-service/app/snapshot.py": "65173b2819e2ff780c72c05adc4f95c313495383de21b08d0b81ec6c89eea7f4",
+    "ai-service/app/understanding.py": "e7832e7f52145a253b772dc65573ab60a0d2c9285ba5986894ac1a5c34a4e267",
+    "ai-service/experiments/phase6/README.md": "94fae61b052fd44b183d9bc433bbe64dab73b146fa8633826919468b95964699",
+    "ai-service/experiments/phase6/__init__.py": "1d2aa821a2446b119f067d7cb0b89c141c84d6ef85ec1f2c95f99e59a1f74567",
+    "ai-service/experiments/phase6/benchmark_candidates.py": "7c1f3b46b32df4c12ab866528f584f2b728f5d4433f79490b58813e97c0d0dca",
+    "ai-service/experiments/phase6/cache_embeddings.py": "c59f671ed942356f0c61b6cd3e9e0762aaa0f059142e9005cc2452b287e9666b",
+    "ai-service/experiments/phase6/calibrate_matching.py": "97034415e135aaf0a6ceb6919dceba2436354ed09af33af923b5ffbacbd67135",
+    "ai-service/experiments/phase6/candidates.py": "3d9c005550fb69d69d849801a563e7dbd4a020eafe5d91a3a5b800203856202d",
+    "ai-service/experiments/phase6/classical_vision.py": "e21dd9fcbb1124ebece4e6b8f33534c3a8e353de65662671f0a82c4d6c08b6a8",
+    "ai-service/experiments/phase6/data.py": "5431de37991c65aa629b51b3449be77bd9b58ab283cf59d3e0365d48d023ef41",
+    "ai-service/experiments/phase6/encoder.py": "820eb435b92c569b5ec516547e8d7c5ae53d0327f6c05de6d9c0b9bb7a2dbf0b",
+    "ai-service/experiments/phase6/export_candidates.py": "17544e0b6f935737f68f6fab8353c4a54ad1e82110f17628e9fd41a7489bfaa6",
+    "ai-service/experiments/phase6/head.py": "2d22d34f6647cf7d2b748656f86e0838d93c79e5b70b7a2e0e6bb575b326fda4",
+    "ai-service/experiments/phase6/predict.py": "b38d391924b508bcc557b950799cd8c400d2af8ee3b21018e669bba66e76903a",
+    "ai-service/experiments/phase6/publish_results.py": "1d6ed662b50f7d24bb2c056ec1139e7bd279a69c8c45c1fa9d664fab55651e80",
+    "ai-service/experiments/phase6/pyproject.toml": "337e38e18d66fe70921ac176da8a0b6617e9dd1f0d4a628a2402c27205709914",
+    "ai-service/experiments/phase6/smoke_adapters.py": "b2c9b774dea1bfc16334ab06f48d8cbff04c1da3a6f73e644a8fc831cb216ce7",
+    "ai-service/experiments/phase6/train_matching.py": "28d0700ed3a8d347f0eaa02d65e2d395f8721e9b7a7f457ec04c573a2517ae19",
+    "ai-service/experiments/phase6/train_vision.py": "6ab26df1a5b0aabe62f2d0c58a0d8a6952278014272e1dd5f266db34842e1671",
+    "ai-service/experiments/phase6/uv.lock": "cd2171727b78fc37036fb929f3b231299f2140a4fecc767543338cbcd6ec1a3e",
+    "ai-service/experiments/phase6/vision_data.py": "db2daaf68777b03976a21ecc12b4c66a241e12d7817b79394cca34312a5172d5",
+    "ai-service/training/cnn.py": "514b4510094d633e461ec3caab4a2258e5afc96fe34affaefb6b285ff83d4ef6",
+    "ai-service/training/ood_gate.py": "2acf5bd8c15b6be60c7fc552e45ca7aaa0c0484b91beac36b2b5abbf5dd4b4d3",
+    "ai-service/training/ood_gate_review.py": "2ecd25065a94623d2788eefe825d949a8b3bc40614fba21e0e13f2531e303b8a",
+    "ai-service/training/ood_gate_v3_review.py": "2b0e589b336713d2444af977a07433d0c9f6db65e03968e9c00cc10dbdb61c06",
+    "scripts/image_baselines.py": "8a025108669c0f6cb86fe2a0210c94d164dc0f44a82ce67eb6cee292a8e2acc4"
+  },
+  "evaluationScorerSha256": {
+    "scripts/phase6_evaluation.py": "5af0d2ec332fe8e849eab5f7f2ead2525071707591f710cfbd145db1edd67d04"
+  },
+  "protocolModified": false,
+  "signaturesAdded": false
+}

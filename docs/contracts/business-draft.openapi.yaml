@@ -15,6 +15,7 @@ paths:
           application/json:
             schema: {$ref: '#/components/schemas/Registration'}
       responses:
+        '413': {$ref: '#/components/responses/Problem'}
         '201':
           description: Successful registerCustomer operation.
           content:
@@ -34,6 +35,7 @@ paths:
           application/json:
             schema: {$ref: '#/components/schemas/Registration'}
       responses:
+        '413': {$ref: '#/components/responses/Problem'}
         '201':
           description: Successful registerMerchant operation.
           content:
@@ -52,6 +54,7 @@ paths:
           application/json:
             schema: {$ref: '#/components/schemas/Credentials'}
       responses:
+        '413': {$ref: '#/components/responses/Problem'}
         '200':
           description: Successful login operation.
           content:
@@ -67,6 +70,7 @@ paths:
       x-required-role: signed
       security: [{Bearer: []}]
       responses:
+        '503': {$ref: '#/components/responses/Problem'}
         '200':
           description: Successful getProfile operation.
           content:
@@ -85,6 +89,8 @@ paths:
           application/json:
             schema: {$ref: '#/components/schemas/ProfileChange'}
       responses:
+        '413': {$ref: '#/components/responses/Problem'}
+        '503': {$ref: '#/components/responses/Problem'}
         '200':
           description: Current profile after applying the update.
           content:
@@ -105,6 +111,8 @@ paths:
           application/json:
             schema: {$ref: '#/components/schemas/PasswordChange'}
       responses:
+        '413': {$ref: '#/components/responses/Problem'}
+        '503': {$ref: '#/components/responses/Problem'}
         '204': {description: Password updated; no response body.}
         '400': {$ref: '#/components/responses/Problem'}
         '401': {$ref: '#/components/responses/Problem'}
@@ -240,6 +248,7 @@ paths:
         - $ref: '#/components/parameters/Page'
         - $ref: '#/components/parameters/PageSize'
       responses:
+        '503': {$ref: '#/components/responses/Problem'}
         '200':
           description: Successful operation.
           content:
@@ -259,6 +268,8 @@ paths:
           application/json:
             schema: {$ref: '#/components/schemas/ListingInput'}
       responses:
+        '413': {$ref: '#/components/responses/Problem'}
+        '503': {$ref: '#/components/responses/Problem'}
         '201':
           description: Successful createListing operation.
           content:
@@ -289,6 +300,8 @@ paths:
           application/json:
             schema: {$ref: '#/components/schemas/ListingChange'}
       responses:
+        '413': {$ref: '#/components/responses/Problem'}
+        '503': {$ref: '#/components/responses/Problem'}
         '200':
           description: Successful updateListing operation.
           content:
@@ -323,6 +336,8 @@ paths:
           application/json:
             schema: {$ref: '#/components/schemas/StorageEvidenceInput'}
       responses:
+        '413': {$ref: '#/components/responses/Problem'}
+        '503': {$ref: '#/components/responses/Problem'}
         '200':
           description: The recorded storage date.
           content:
@@ -339,6 +354,7 @@ paths:
       description: Makes the storage date unknown again. Repeating it succeeds.
       security: [{Bearer: []}]
       responses:
+        '503': {$ref: '#/components/responses/Problem'}
         '204': {description: The storage date is unknown.}
         '401': {$ref: '#/components/responses/Problem'}
         '403': {$ref: '#/components/responses/Problem'}
@@ -381,6 +397,7 @@ paths:
         - $ref: '#/components/parameters/Page'
         - $ref: '#/components/parameters/PageSize'
       responses:
+        '503': {$ref: '#/components/responses/Problem'}
         '200':
           description: Successful operation.
           content:
@@ -400,6 +417,8 @@ paths:
           application/json:
             schema: {$ref: '#/components/schemas/PickupInput'}
       responses:
+        '413': {$ref: '#/components/responses/Problem'}
+        '503': {$ref: '#/components/responses/Problem'}
         '201':
           description: Successful createPickupSlot operation.
           content:
@@ -419,6 +438,7 @@ paths:
         - $ref: '#/components/parameters/Page'
         - $ref: '#/components/parameters/PageSize'
       responses:
+        '503': {$ref: '#/components/responses/Problem'}
         '200':
           description: Successful operation.
           content:
@@ -438,6 +458,8 @@ paths:
           application/json:
             schema: {$ref: '#/components/schemas/StoreInput'}
       responses:
+        '413': {$ref: '#/components/responses/Problem'}
+        '503': {$ref: '#/components/responses/Problem'}
         '201':
           description: Successful operation.
           content:
@@ -458,6 +480,7 @@ paths:
       x-implementation-status: implemented-mer-002
       security: [{Bearer: []}]
       responses:
+        '503': {$ref: '#/components/responses/Problem'}
         '200':
           description: Successful operation.
           content:
@@ -477,6 +500,8 @@ paths:
           application/json:
             schema: {$ref: '#/components/schemas/StoreChange'}
       responses:
+        '413': {$ref: '#/components/responses/Problem'}
+        '503': {$ref: '#/components/responses/Problem'}
         '200':
           description: Successful operation.
           content:
@@ -498,6 +523,7 @@ paths:
       x-implementation-status: implemented-mer-002
       security: [{Bearer: []}]
       responses:
+        '503': {$ref: '#/components/responses/Problem'}
         '200':
           description: Successful operation.
           content:
@@ -527,6 +553,8 @@ paths:
           application/json:
             schema: {$ref: '#/components/schemas/PickupChange'}
       responses:
+        '413': {$ref: '#/components/responses/Problem'}
+        '503': {$ref: '#/components/responses/Problem'}
         '200':
           description: Successful operation.
           content:
@@ -548,6 +576,7 @@ paths:
         - $ref: '#/components/parameters/Page'
         - $ref: '#/components/parameters/PageSize'
       responses:
+        '503': {$ref: '#/components/responses/Problem'}
         '200':
           description: An empty items list is valid, including for a page beyond the last page.
           content:
@@ -566,6 +595,7 @@ paths:
         - $ref: '#/components/parameters/Page'
         - $ref: '#/components/parameters/PageSize'
       responses:
+        '503': {$ref: '#/components/responses/Problem'}
         '200':
           description: Successful operation.
           content:
@@ -585,6 +615,8 @@ paths:
           application/json:
             schema: {$ref: '#/components/schemas/ProductInput'}
       responses:
+        '413': {$ref: '#/components/responses/Problem'}
+        '503': {$ref: '#/components/responses/Problem'}
         '201':
           description: Successful operation.
           content:
@@ -605,6 +637,7 @@ paths:
       x-implementation-status: implemented-mer-002
       security: [{Bearer: []}]
       responses:
+        '503': {$ref: '#/components/responses/Problem'}
         '200':
           description: Successful operation.
           content:
@@ -624,6 +657,8 @@ paths:
           application/json:
             schema: {$ref: '#/components/schemas/ProductChange'}
       responses:
+        '413': {$ref: '#/components/responses/Problem'}
+        '503': {$ref: '#/components/responses/Problem'}
         '200':
           description: Successful operation.
           content:
@@ -653,6 +688,7 @@ paths:
         - $ref: '#/components/parameters/Page'
         - $ref: '#/components/parameters/PageSize'
       responses:
+        '503': {$ref: '#/components/responses/Problem'}
         '200':
           description: Stock counts for one owned listing, newest first. Order movements are reflected in reserved.
           content:
@@ -668,6 +704,7 @@ paths:
       x-required-role: customer
       security: [{Bearer: []}]
       responses:
+        '503': {$ref: '#/components/responses/Problem'}
         '200':
           description: Successful getCart operation.
           content:
@@ -685,6 +722,8 @@ paths:
           application/json:
             schema: {$ref: '#/components/schemas/CartChange'}
       responses:
+        '413': {$ref: '#/components/responses/Problem'}
+        '503': {$ref: '#/components/responses/Problem'}
         '200':
           description: Successful replaceCart operation.
           content:
@@ -702,6 +741,7 @@ paths:
       security: [{Bearer: []}]
       description: Creates an intent bound to the authenticated customer and current nonempty cart revision. The intent expires after 24 hours and reserves no stock or pickup capacity.
       responses:
+        '503': {$ref: '#/components/responses/Problem'}
         '201':
           description: Checkout intent created.
           content:
@@ -725,6 +765,7 @@ paths:
           application/json:
             schema: {$ref: '#/components/schemas/Checkout'}
       responses:
+        '413': {$ref: '#/components/responses/Problem'}
         '201':
           description: First successful commit.
           content:
@@ -751,6 +792,7 @@ paths:
         - $ref: '#/components/parameters/Page'
         - $ref: '#/components/parameters/PageSize'
       responses:
+        '503': {$ref: '#/components/responses/Problem'}
         '200':
           description: Successful listOrders operation.
           content:
@@ -770,6 +812,7 @@ paths:
       x-required-role: customer
       security: [{Bearer: []}]
       responses:
+        '503': {$ref: '#/components/responses/Problem'}
         '200':
           description: Successful getOrder operation.
           content:
@@ -789,6 +832,7 @@ paths:
       x-required-role: customer
       security: [{Bearer: []}]
       responses:
+        '503': {$ref: '#/components/responses/Problem'}
         '200':
           description: Successful cancelOrder operation.
           content:
@@ -813,6 +857,7 @@ paths:
         - $ref: '#/components/parameters/Page'
         - $ref: '#/components/parameters/PageSize'
       responses:
+        '503': {$ref: '#/components/responses/Problem'}
         '200':
           description: Successful listMerchantOrders operation.
           content:
@@ -843,6 +888,8 @@ paths:
           application/json:
             schema: {$ref: '#/components/schemas/Fulfillment'}
       responses:
+        '413': {$ref: '#/components/responses/Problem'}
+        '503': {$ref: '#/components/responses/Problem'}
         '200':
           description: Successful fulfillOrder operation.
           content:
@@ -885,6 +932,7 @@ paths:
             schema:
               oneOf: [{$ref: '#/components/schemas/MealRequest'}, {$ref: '#/components/schemas/MealRequestV2'}]
       responses:
+        '413': {$ref: '#/components/responses/Problem'}
         '200':
           description: Successful recommend operation.
           content:
@@ -915,6 +963,7 @@ paths:
       x-required-role: customer
       security: [{Bearer: []}]
       responses:
+        '503': {$ref: '#/components/responses/Problem'}
         '200':
           description: Successful listSubstitutions operation.
           content:
@@ -935,6 +984,7 @@ paths:
       x-implementation-status: implemented-mer-002
       security: [{Bearer: []}]
       responses:
+        '503': {$ref: '#/components/responses/Problem'}
         '200':
           description: Successful getMerchantStatistics operation.
           content:
@@ -955,6 +1005,7 @@ paths:
         - {name: status, in: query, schema: {$ref: '#/components/schemas/AccountStatus'}}
         - {name: q, in: query, description: Case-insensitive literal email substring; percent and underscore are not wildcards., schema: {type: string, maxLength: 254}}
       responses:
+        '503': {$ref: '#/components/responses/Problem'}
         '200':
           description: Successful listUsers operation.
           content:
@@ -971,6 +1022,7 @@ paths:
       parameters:
         - {name: userId, in: path, required: true, schema: {$ref: '#/components/schemas/Id'}}
       responses:
+        '503': {$ref: '#/components/responses/Problem'}
         '200':
           description: Read-only directory detail; never contains password hashes or tokens.
           content:
@@ -994,6 +1046,8 @@ paths:
           application/json:
             schema: {$ref: '#/components/schemas/AccountStatusChange'}
       responses:
+        '413': {$ref: '#/components/responses/Problem'}
+        '503': {$ref: '#/components/responses/Problem'}
         '200':
           description: Current account directory detail after the change.
           content:
@@ -1014,6 +1068,7 @@ paths:
         - $ref: '#/components/parameters/Page'
         - $ref: '#/components/parameters/PageSize'
       responses:
+        '503': {$ref: '#/components/responses/Problem'}
         '200':
           description: Successful listMerchants operation, oldest registration first.
           content:
@@ -1038,6 +1093,8 @@ paths:
           application/json:
             schema: {$ref: '#/components/schemas/ApprovalChange'}
       responses:
+        '413': {$ref: '#/components/responses/Problem'}
+        '503': {$ref: '#/components/responses/Problem'}
         '200':
           description: Successful decideMerchantApproval operation.
           content:
@@ -1058,6 +1115,7 @@ paths:
         - $ref: '#/components/parameters/Page'
         - $ref: '#/components/parameters/PageSize'
       responses:
+        '503': {$ref: '#/components/responses/Problem'}
         '200':
           description: Successful listModeratedListings operation, soonest expiry first.
           content:
@@ -1075,6 +1133,7 @@ paths:
         - $ref: '#/components/parameters/Page'
         - $ref: '#/components/parameters/PageSize'
       responses:
+        '503': {$ref: '#/components/responses/Problem'}
         '200':
           description: Successful listAuditEvents operation, newest first. Rows are append-only.
           content:
@@ -1089,6 +1148,7 @@ paths:
       x-required-role: admin
       security: [{Bearer: []}]
       responses:
+        '503': {$ref: '#/components/responses/Problem'}
         '200':
           description: Successful getAdminOverview operation. Counts only, no personal data.
           content:
@@ -1113,6 +1173,8 @@ paths:
           application/json:
             schema: {$ref: '#/components/schemas/ModerationChange'}
       responses:
+        '413': {$ref: '#/components/responses/Problem'}
+        '503': {$ref: '#/components/responses/Problem'}
         '200':
           description: Successful moderateListing operation.
           content:
@@ -1129,6 +1191,7 @@ paths:
       x-implementation-status: implemented-adm-003
       security: [{Bearer: []}]
       responses:
+        '503': {$ref: '#/components/responses/Problem'}
         '200':
           description: Successful getPlatformStatistics operation.
           content:

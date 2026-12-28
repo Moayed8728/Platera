@@ -1,0 +1,1055 @@
+{
+  "methods": {
+    "custom-original": {
+      "knownAccuracy": 0.9823529411764705,
+      "knownMacroF1": 0.9824821900707273,
+      "knownConfusion": [
+        [
+          203,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          192,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          207,
+          1,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          192,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          0,
+          187,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          0,
+          188
+        ]
+      ],
+      "temperature": 1,
+      "rejectionComparisons": [
+        {
+          "method": "max-softmax",
+          "cap": 0.05,
+          "threshold": 1.0000001192092896,
+          "unknownAccepted": 0,
+          "unknownTotal": 619,
+          "knownAccepted": 0,
+          "knownTotal": 1190,
+          "knownCoverage": 0.0,
+          "correctWhenAccepted": 0
+        },
+        {
+          "method": "max-softmax",
+          "cap": 0.02,
+          "threshold": 1.0000001192092896,
+          "unknownAccepted": 0,
+          "unknownTotal": 619,
+          "knownAccepted": 0,
+          "knownTotal": 1190,
+          "knownCoverage": 0.0,
+          "correctWhenAccepted": 0
+        },
+        {
+          "method": "energy",
+          "cap": 0.05,
+          "threshold": 23.186025619506836,
+          "unknownAccepted": 30,
+          "unknownTotal": 619,
+          "knownAccepted": 84,
+          "knownTotal": 1190,
+          "knownCoverage": 0.07058823529411765,
+          "correctWhenAccepted": 84
+        },
+        {
+          "method": "energy",
+          "cap": 0.02,
+          "threshold": 65.87297058105469,
+          "unknownAccepted": 12,
+          "unknownTotal": 619,
+          "knownAccepted": 0,
+          "knownTotal": 1190,
+          "knownCoverage": 0.0,
+          "correctWhenAccepted": 0
+        },
+        {
+          "method": "feature-distance",
+          "cap": 0.05,
+          "threshold": -0.18477952480316162,
+          "unknownAccepted": 30,
+          "unknownTotal": 619,
+          "knownAccepted": 108,
+          "knownTotal": 1190,
+          "knownCoverage": 0.0907563025210084,
+          "correctWhenAccepted": 106
+        },
+        {
+          "method": "feature-distance",
+          "cap": 0.02,
+          "threshold": -0.16027967631816864,
+          "unknownAccepted": 12,
+          "unknownTotal": 619,
+          "knownAccepted": 56,
+          "knownTotal": 1190,
+          "knownCoverage": 0.047058823529411764,
+          "correctWhenAccepted": 55
+        }
+      ],
+      "customTrainingCurve": [],
+      "headTrainingCurve": []
+    },
+    "custom-improved": {
+      "knownAccuracy": 0.980672268907563,
+      "knownMacroF1": 0.9809888163430908,
+      "knownConfusion": [
+        [
+          203,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          189,
+          6,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          207,
+          2,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          192,
+          3,
+          1
+        ],
+        [
+          0,
+          0,
+          5,
+          1,
+          186,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          190
+        ]
+      ],
+      "temperature": 0.75,
+      "rejectionComparisons": [
+        {
+          "method": "max-softmax",
+          "cap": 0.05,
+          "threshold": 0.9348812699317932,
+          "unknownAccepted": 30,
+          "unknownTotal": 619,
+          "knownAccepted": 1051,
+          "knownTotal": 1190,
+          "knownCoverage": 0.8831932773109243,
+          "correctWhenAccepted": 1045
+        },
+        {
+          "method": "max-softmax",
+          "cap": 0.02,
+          "threshold": 0.9899643659591675,
+          "unknownAccepted": 12,
+          "unknownTotal": 619,
+          "knownAccepted": 796,
+          "knownTotal": 1190,
+          "knownCoverage": 0.66890756302521,
+          "correctWhenAccepted": 792
+        },
+        {
+          "method": "energy",
+          "cap": 0.05,
+          "threshold": 6.76059627532959,
+          "unknownAccepted": 30,
+          "unknownTotal": 619,
+          "knownAccepted": 711,
+          "knownTotal": 1190,
+          "knownCoverage": 0.5974789915966386,
+          "correctWhenAccepted": 707
+        },
+        {
+          "method": "energy",
+          "cap": 0.02,
+          "threshold": 8.173455238342285,
+          "unknownAccepted": 12,
+          "unknownTotal": 619,
+          "knownAccepted": 455,
+          "knownTotal": 1190,
+          "knownCoverage": 0.38235294117647056,
+          "correctWhenAccepted": 451
+        },
+        {
+          "method": "feature-distance",
+          "cap": 0.05,
+          "threshold": -0.25903230905532837,
+          "unknownAccepted": 30,
+          "unknownTotal": 619,
+          "knownAccepted": 380,
+          "knownTotal": 1190,
+          "knownCoverage": 0.31932773109243695,
+          "correctWhenAccepted": 380
+        },
+        {
+          "method": "feature-distance",
+          "cap": 0.02,
+          "threshold": -0.19578464329242706,
+          "unknownAccepted": 12,
+          "unknownTotal": 619,
+          "knownAccepted": 231,
+          "knownTotal": 1190,
+          "knownCoverage": 0.19411764705882353,
+          "correctWhenAccepted": 231
+        }
+      ],
+      "customTrainingCurve": [
+        {
+          "epoch": 1,
+          "trainLossIncludingOutlierExposure": 1.083518221090938,
+          "knownValidationLoss": 0.583230981806747
+        },
+        {
+          "epoch": 2,
+          "trainLossIncludingOutlierExposure": 0.7564522908724705,
+          "knownValidationLoss": 0.37877653196078387
+        },
+        {
+          "epoch": 3,
+          "trainLossIncludingOutlierExposure": 0.655204674908873,
+          "knownValidationLoss": 0.3866270647830322
+        },
+        {
+          "epoch": 4,
+          "trainLossIncludingOutlierExposure": 0.5919941621203206,
+          "knownValidationLoss": 0.42442373347883466
+        },
+        {
+          "epoch": 5,
+          "trainLossIncludingOutlierExposure": 0.5513275295169409,
+          "knownValidationLoss": 0.37631944993964767
+        },
+        {
+          "epoch": 6,
+          "trainLossIncludingOutlierExposure": 0.527047277786451,
+          "knownValidationLoss": 0.3895690232765775
+        },
+        {
+          "epoch": 7,
+          "trainLossIncludingOutlierExposure": 0.516071241871297,
+          "knownValidationLoss": 0.3081919954103582
+        },
+        {
+          "epoch": 8,
+          "trainLossIncludingOutlierExposure": 0.4934669169323871,
+          "knownValidationLoss": 0.3043408506557721
+        },
+        {
+          "epoch": 9,
+          "trainLossIncludingOutlierExposure": 0.49664851900029966,
+          "knownValidationLoss": 0.42794437037796534
+        },
+        {
+          "epoch": 10,
+          "trainLossIncludingOutlierExposure": 0.48621269406546164,
+          "knownValidationLoss": 0.3269502904735693
+        },
+        {
+          "epoch": 11,
+          "trainLossIncludingOutlierExposure": 0.46891406747054837,
+          "knownValidationLoss": 0.2963241087789295
+        },
+        {
+          "epoch": 12,
+          "trainLossIncludingOutlierExposure": 0.4582528792997866,
+          "knownValidationLoss": 0.3083480798396744
+        },
+        {
+          "epoch": 13,
+          "trainLossIncludingOutlierExposure": 0.4414587361603582,
+          "knownValidationLoss": 0.3112187528810581
+        },
+        {
+          "epoch": 14,
+          "trainLossIncludingOutlierExposure": 0.4443619661399507,
+          "knownValidationLoss": 0.3137322430851079
+        },
+        {
+          "epoch": 15,
+          "trainLossIncludingOutlierExposure": 0.444981120533071,
+          "knownValidationLoss": 0.36617001515476644
+        },
+        {
+          "epoch": 16,
+          "trainLossIncludingOutlierExposure": 0.4385172514039233,
+          "knownValidationLoss": 0.3689350865969137
+        },
+        {
+          "epoch": 17,
+          "trainLossIncludingOutlierExposure": 0.4222932779226252,
+          "knownValidationLoss": 0.34028654569337347
+        },
+        {
+          "epoch": 18,
+          "trainLossIncludingOutlierExposure": 0.4206677392715482,
+          "knownValidationLoss": 0.305635326900402
+        },
+        {
+          "epoch": 19,
+          "trainLossIncludingOutlierExposure": 0.42452697442066273,
+          "knownValidationLoss": 0.3239970083998031
+        }
+      ],
+      "headTrainingCurve": [
+        {
+          "epoch": 1,
+          "trainLossIncludingOutlierExposure": 0.8765798784199977,
+          "knownValidationLoss": 0.16800279915332794
+        },
+        {
+          "epoch": 2,
+          "trainLossIncludingOutlierExposure": 0.5333823645824997,
+          "knownValidationLoss": 0.15850871801376343
+        },
+        {
+          "epoch": 3,
+          "trainLossIncludingOutlierExposure": 0.5013507964337063,
+          "knownValidationLoss": 0.15496017038822174
+        },
+        {
+          "epoch": 4,
+          "trainLossIncludingOutlierExposure": 0.4859727057438615,
+          "knownValidationLoss": 0.15713642537593842
+        },
+        {
+          "epoch": 5,
+          "trainLossIncludingOutlierExposure": 0.47172641115230135,
+          "knownValidationLoss": 0.14704713225364685
+        },
+        {
+          "epoch": 6,
+          "trainLossIncludingOutlierExposure": 0.4648258085832331,
+          "knownValidationLoss": 0.1447698324918747
+        },
+        {
+          "epoch": 7,
+          "trainLossIncludingOutlierExposure": 0.4597454717250378,
+          "knownValidationLoss": 0.13743871450424194
+        },
+        {
+          "epoch": 8,
+          "trainLossIncludingOutlierExposure": 0.4519784470460629,
+          "knownValidationLoss": 0.1368902325630188
+        },
+        {
+          "epoch": 9,
+          "trainLossIncludingOutlierExposure": 0.4483488376772313,
+          "knownValidationLoss": 0.13899528980255127
+        },
+        {
+          "epoch": 10,
+          "trainLossIncludingOutlierExposure": 0.447872229852044,
+          "knownValidationLoss": 0.13624750077724457
+        },
+        {
+          "epoch": 11,
+          "trainLossIncludingOutlierExposure": 0.4460530141894487,
+          "knownValidationLoss": 0.1314380019903183
+        },
+        {
+          "epoch": 12,
+          "trainLossIncludingOutlierExposure": 0.439682575240501,
+          "knownValidationLoss": 0.13071437180042267
+        },
+        {
+          "epoch": 13,
+          "trainLossIncludingOutlierExposure": 0.44008314872464627,
+          "knownValidationLoss": 0.1300286054611206
+        },
+        {
+          "epoch": 14,
+          "trainLossIncludingOutlierExposure": 0.4431456547082894,
+          "knownValidationLoss": 0.12930883467197418
+        },
+        {
+          "epoch": 15,
+          "trainLossIncludingOutlierExposure": 0.4390467000027726,
+          "knownValidationLoss": 0.1289491057395935
+        },
+        {
+          "epoch": 16,
+          "trainLossIncludingOutlierExposure": 0.4351672761123413,
+          "knownValidationLoss": 0.12896728515625
+        },
+        {
+          "epoch": 17,
+          "trainLossIncludingOutlierExposure": 0.43134375066863045,
+          "knownValidationLoss": 0.12755346298217773
+        },
+        {
+          "epoch": 18,
+          "trainLossIncludingOutlierExposure": 0.4281135460957948,
+          "knownValidationLoss": 0.12834800779819489
+        },
+        {
+          "epoch": 19,
+          "trainLossIncludingOutlierExposure": 0.43265460337370626,
+          "knownValidationLoss": 0.12511767446994781
+        },
+        {
+          "epoch": 20,
+          "trainLossIncludingOutlierExposure": 0.4244439391716038,
+          "knownValidationLoss": 0.12610504031181335
+        },
+        {
+          "epoch": 21,
+          "trainLossIncludingOutlierExposure": 0.4273460558221795,
+          "knownValidationLoss": 0.12673936784267426
+        },
+        {
+          "epoch": 22,
+          "trainLossIncludingOutlierExposure": 0.4223742037885944,
+          "knownValidationLoss": 0.12175305932760239
+        },
+        {
+          "epoch": 23,
+          "trainLossIncludingOutlierExposure": 0.42211027983937177,
+          "knownValidationLoss": 0.12262247502803802
+        },
+        {
+          "epoch": 24,
+          "trainLossIncludingOutlierExposure": 0.4258514821830845,
+          "knownValidationLoss": 0.12468787282705307
+        },
+        {
+          "epoch": 25,
+          "trainLossIncludingOutlierExposure": 0.4255132734289863,
+          "knownValidationLoss": 0.12484066933393478
+        },
+        {
+          "epoch": 26,
+          "trainLossIncludingOutlierExposure": 0.42584255576368196,
+          "knownValidationLoss": 0.11750300973653793
+        },
+        {
+          "epoch": 27,
+          "trainLossIncludingOutlierExposure": 0.42368068050956353,
+          "knownValidationLoss": 0.12099058926105499
+        },
+        {
+          "epoch": 28,
+          "trainLossIncludingOutlierExposure": 0.4205228944496681,
+          "knownValidationLoss": 0.12242089211940765
+        },
+        {
+          "epoch": 29,
+          "trainLossIncludingOutlierExposure": 0.4193052335480821,
+          "knownValidationLoss": 0.11927872151136398
+        },
+        {
+          "epoch": 30,
+          "trainLossIncludingOutlierExposure": 0.4233663363817134,
+          "knownValidationLoss": 0.12090271711349487
+        },
+        {
+          "epoch": 31,
+          "trainLossIncludingOutlierExposure": 0.41842225645324693,
+          "knownValidationLoss": 0.11841423064470291
+        },
+        {
+          "epoch": 32,
+          "trainLossIncludingOutlierExposure": 0.41746669281698,
+          "knownValidationLoss": 0.11782808601856232
+        },
+        {
+          "epoch": 33,
+          "trainLossIncludingOutlierExposure": 0.4149328786340715,
+          "knownValidationLoss": 0.11887916177511215
+        },
+        {
+          "epoch": 34,
+          "trainLossIncludingOutlierExposure": 0.4167142850138827,
+          "knownValidationLoss": 0.1219717487692833
+        }
+      ]
+    },
+    "mobilenetv3": {
+      "knownAccuracy": 0.9957983193277311,
+      "knownMacroF1": 0.9958746630780185,
+      "knownConfusion": [
+        [
+          203,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          194,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          212,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          198,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          0,
+          188,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          190
+        ]
+      ],
+      "temperature": 0.75,
+      "rejectionComparisons": [
+        {
+          "method": "max-softmax",
+          "cap": 0.05,
+          "threshold": 0.583566427230835,
+          "unknownAccepted": 30,
+          "unknownTotal": 619,
+          "knownAccepted": 1190,
+          "knownTotal": 1190,
+          "knownCoverage": 1.0,
+          "correctWhenAccepted": 1185
+        },
+        {
+          "method": "max-softmax",
+          "cap": 0.02,
+          "threshold": 0.6737838387489319,
+          "unknownAccepted": 12,
+          "unknownTotal": 619,
+          "knownAccepted": 1189,
+          "knownTotal": 1190,
+          "knownCoverage": 0.9991596638655462,
+          "correctWhenAccepted": 1184
+        },
+        {
+          "method": "energy",
+          "cap": 0.05,
+          "threshold": 7.110998630523682,
+          "unknownAccepted": 30,
+          "unknownTotal": 619,
+          "knownAccepted": 1089,
+          "knownTotal": 1190,
+          "knownCoverage": 0.915126050420168,
+          "correctWhenAccepted": 1088
+        },
+        {
+          "method": "energy",
+          "cap": 0.02,
+          "threshold": 7.462184429168701,
+          "unknownAccepted": 12,
+          "unknownTotal": 619,
+          "knownAccepted": 1043,
+          "knownTotal": 1190,
+          "knownCoverage": 0.8764705882352941,
+          "correctWhenAccepted": 1042
+        },
+        {
+          "method": "feature-distance",
+          "cap": 0.05,
+          "threshold": -0.7837983965873718,
+          "unknownAccepted": 30,
+          "unknownTotal": 619,
+          "knownAccepted": 722,
+          "knownTotal": 1190,
+          "knownCoverage": 0.6067226890756302,
+          "correctWhenAccepted": 719
+        },
+        {
+          "method": "feature-distance",
+          "cap": 0.02,
+          "threshold": -0.7380207180976868,
+          "unknownAccepted": 12,
+          "unknownTotal": 619,
+          "knownAccepted": 656,
+          "knownTotal": 1190,
+          "knownCoverage": 0.5512605042016807,
+          "correctWhenAccepted": 654
+        }
+      ],
+      "headTrainingCurve": [
+        {
+          "epoch": 1,
+          "trainLossIncludingOutlierExposure": 0.5576779670546517,
+          "knownValidationLoss": 0.029245438054203987
+        },
+        {
+          "epoch": 2,
+          "trainLossIncludingOutlierExposure": 0.35448902409108174,
+          "knownValidationLoss": 0.0249443631619215
+        },
+        {
+          "epoch": 3,
+          "trainLossIncludingOutlierExposure": 0.3199598683537845,
+          "knownValidationLoss": 0.025036631152033806
+        },
+        {
+          "epoch": 4,
+          "trainLossIncludingOutlierExposure": 0.30870907705766026,
+          "knownValidationLoss": 0.022885728627443314
+        },
+        {
+          "epoch": 5,
+          "trainLossIncludingOutlierExposure": 0.3046911261446123,
+          "knownValidationLoss": 0.021896598860621452
+        },
+        {
+          "epoch": 6,
+          "trainLossIncludingOutlierExposure": 0.3009981685188521,
+          "knownValidationLoss": 0.0210502240806818
+        },
+        {
+          "epoch": 7,
+          "trainLossIncludingOutlierExposure": 0.29917221613297407,
+          "knownValidationLoss": 0.020218154415488243
+        },
+        {
+          "epoch": 8,
+          "trainLossIncludingOutlierExposure": 0.29751656484356015,
+          "knownValidationLoss": 0.02037854492664337
+        },
+        {
+          "epoch": 9,
+          "trainLossIncludingOutlierExposure": 0.2955803183750277,
+          "knownValidationLoss": 0.019063713029026985
+        },
+        {
+          "epoch": 10,
+          "trainLossIncludingOutlierExposure": 0.29461320944969893,
+          "knownValidationLoss": 0.018647199496626854
+        },
+        {
+          "epoch": 11,
+          "trainLossIncludingOutlierExposure": 0.29320222489382985,
+          "knownValidationLoss": 0.018637124449014664
+        },
+        {
+          "epoch": 12,
+          "trainLossIncludingOutlierExposure": 0.29256769632918006,
+          "knownValidationLoss": 0.019055185839533806
+        },
+        {
+          "epoch": 13,
+          "trainLossIncludingOutlierExposure": 0.29168702737773927,
+          "knownValidationLoss": 0.017710335552692413
+        },
+        {
+          "epoch": 14,
+          "trainLossIncludingOutlierExposure": 0.2912491322417847,
+          "knownValidationLoss": 0.01820276491343975
+        },
+        {
+          "epoch": 15,
+          "trainLossIncludingOutlierExposure": 0.2902152608220716,
+          "knownValidationLoss": 0.017544958740472794
+        },
+        {
+          "epoch": 16,
+          "trainLossIncludingOutlierExposure": 0.28998402199841644,
+          "knownValidationLoss": 0.018264969810843468
+        },
+        {
+          "epoch": 17,
+          "trainLossIncludingOutlierExposure": 0.28957123080978703,
+          "knownValidationLoss": 0.01747758314013481
+        },
+        {
+          "epoch": 18,
+          "trainLossIncludingOutlierExposure": 0.28906225063687596,
+          "knownValidationLoss": 0.017899347469210625
+        },
+        {
+          "epoch": 19,
+          "trainLossIncludingOutlierExposure": 0.2883499015345604,
+          "knownValidationLoss": 0.016954941675066948
+        },
+        {
+          "epoch": 20,
+          "trainLossIncludingOutlierExposure": 0.28845708926730895,
+          "knownValidationLoss": 0.017740903422236443
+        },
+        {
+          "epoch": 21,
+          "trainLossIncludingOutlierExposure": 0.2879422405071559,
+          "knownValidationLoss": 0.017002813518047333
+        },
+        {
+          "epoch": 22,
+          "trainLossIncludingOutlierExposure": 0.28753726858039624,
+          "knownValidationLoss": 0.017971104010939598
+        },
+        {
+          "epoch": 23,
+          "trainLossIncludingOutlierExposure": 0.2876363580616782,
+          "knownValidationLoss": 0.017790423706173897
+        },
+        {
+          "epoch": 24,
+          "trainLossIncludingOutlierExposure": 0.28747709007134564,
+          "knownValidationLoss": 0.01691713184118271
+        },
+        {
+          "epoch": 25,
+          "trainLossIncludingOutlierExposure": 0.28671053503295885,
+          "knownValidationLoss": 0.018110614269971848
+        },
+        {
+          "epoch": 26,
+          "trainLossIncludingOutlierExposure": 0.28657305985898507,
+          "knownValidationLoss": 0.017106929793953896
+        },
+        {
+          "epoch": 27,
+          "trainLossIncludingOutlierExposure": 0.2866374363672134,
+          "knownValidationLoss": 0.01723277010023594
+        },
+        {
+          "epoch": 28,
+          "trainLossIncludingOutlierExposure": 0.28647700510657415,
+          "knownValidationLoss": 0.017999498173594475
+        },
+        {
+          "epoch": 29,
+          "trainLossIncludingOutlierExposure": 0.28659779728547546,
+          "knownValidationLoss": 0.017578432336449623
+        },
+        {
+          "epoch": 30,
+          "trainLossIncludingOutlierExposure": 0.2862954385145289,
+          "knownValidationLoss": 0.01706269569694996
+        },
+        {
+          "epoch": 31,
+          "trainLossIncludingOutlierExposure": 0.28581298635259844,
+          "knownValidationLoss": 0.016642272472381592
+        },
+        {
+          "epoch": 32,
+          "trainLossIncludingOutlierExposure": 0.2861172043814958,
+          "knownValidationLoss": 0.01790476404130459
+        },
+        {
+          "epoch": 33,
+          "trainLossIncludingOutlierExposure": 0.2856372411363612,
+          "knownValidationLoss": 0.0172057393938303
+        },
+        {
+          "epoch": 34,
+          "trainLossIncludingOutlierExposure": 0.2854966377233916,
+          "knownValidationLoss": 0.016466371715068817
+        },
+        {
+          "epoch": 35,
+          "trainLossIncludingOutlierExposure": 0.28535303500268727,
+          "knownValidationLoss": 0.017298545688390732
+        },
+        {
+          "epoch": 36,
+          "trainLossIncludingOutlierExposure": 0.285395553998647,
+          "knownValidationLoss": 0.016856467351317406
+        },
+        {
+          "epoch": 37,
+          "trainLossIncludingOutlierExposure": 0.2853865942013133,
+          "knownValidationLoss": 0.01719757169485092
+        },
+        {
+          "epoch": 38,
+          "trainLossIncludingOutlierExposure": 0.28522492543670963,
+          "knownValidationLoss": 0.01825573667883873
+        },
+        {
+          "epoch": 39,
+          "trainLossIncludingOutlierExposure": 0.28509973613825296,
+          "knownValidationLoss": 0.017485007643699646
+        },
+        {
+          "epoch": 40,
+          "trainLossIncludingOutlierExposure": 0.285094465590421,
+          "knownValidationLoss": 0.016787931323051453
+        },
+        {
+          "epoch": 41,
+          "trainLossIncludingOutlierExposure": 0.284997977519444,
+          "knownValidationLoss": 0.017372731119394302
+        },
+        {
+          "epoch": 42,
+          "trainLossIncludingOutlierExposure": 0.285345847066047,
+          "knownValidationLoss": 0.017071258276700974
+        }
+      ],
+      "backboneFrozen": true,
+      "pretrainedLicense": "Apache-2.0 (publisher card)",
+      "pretrainedSource": "https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k",
+      "pretrainedRevision": "76b303ec28c466e9df37f4745dfb7aef20ab87ae",
+      "pretrainedWeightsSha256": "46d2c063b18125884c48937afa4c49e18128869e52e8db96df48bf0a4d7ff697",
+      "developmentSeconds": 12.97684100002516
+    },
+    "efficientnet-b0": {
+      "knownAccuracy": 0.9966386554621849,
+      "knownMacroF1": 0.9966988871613296,
+      "knownConfusion": [
+        [
+          202,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          195,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          212,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          196,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          191,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          190
+        ]
+      ],
+      "temperature": 0.5,
+      "rejectionComparisons": [
+        {
+          "method": "max-softmax",
+          "cap": 0.05,
+          "threshold": 0.9671809077262878,
+          "unknownAccepted": 30,
+          "unknownTotal": 619,
+          "knownAccepted": 1178,
+          "knownTotal": 1190,
+          "knownCoverage": 0.9899159663865547,
+          "correctWhenAccepted": 1178
+        },
+        {
+          "method": "max-softmax",
+          "cap": 0.02,
+          "threshold": 0.9890578985214233,
+          "unknownAccepted": 12,
+          "unknownTotal": 619,
+          "knownAccepted": 1174,
+          "knownTotal": 1190,
+          "knownCoverage": 0.9865546218487395,
+          "correctWhenAccepted": 1174
+        },
+        {
+          "method": "energy",
+          "cap": 0.05,
+          "threshold": 7.669295310974121,
+          "unknownAccepted": 30,
+          "unknownTotal": 619,
+          "knownAccepted": 1181,
+          "knownTotal": 1190,
+          "knownCoverage": 0.992436974789916,
+          "correctWhenAccepted": 1179
+        },
+        {
+          "method": "energy",
+          "cap": 0.02,
+          "threshold": 8.403940200805664,
+          "unknownAccepted": 12,
+          "unknownTotal": 619,
+          "knownAccepted": 1177,
+          "knownTotal": 1190,
+          "knownCoverage": 0.9890756302521009,
+          "correctWhenAccepted": 1175
+        },
+        {
+          "method": "feature-distance",
+          "cap": 0.05,
+          "threshold": -0.656389057636261,
+          "unknownAccepted": 30,
+          "unknownTotal": 619,
+          "knownAccepted": 618,
+          "knownTotal": 1190,
+          "knownCoverage": 0.519327731092437,
+          "correctWhenAccepted": 618
+        },
+        {
+          "method": "feature-distance",
+          "cap": 0.02,
+          "threshold": -0.584252655506134,
+          "unknownAccepted": 12,
+          "unknownTotal": 619,
+          "knownAccepted": 524,
+          "knownTotal": 1190,
+          "knownCoverage": 0.4403361344537815,
+          "correctWhenAccepted": 524
+        }
+      ],
+      "headTrainingCurve": [
+        {
+          "epoch": 1,
+          "trainLossIncludingOutlierExposure": 0.49780924099487817,
+          "knownValidationLoss": 0.008985904045403004
+        },
+        {
+          "epoch": 2,
+          "trainLossIncludingOutlierExposure": 0.32409305615551054,
+          "knownValidationLoss": 0.009611552581191063
+        },
+        {
+          "epoch": 3,
+          "trainLossIncludingOutlierExposure": 0.2974592222947021,
+          "knownValidationLoss": 0.010632520541548729
+        },
+        {
+          "epoch": 4,
+          "trainLossIncludingOutlierExposure": 0.2876480218901263,
+          "knownValidationLoss": 0.010365230962634087
+        },
+        {
+          "epoch": 5,
+          "trainLossIncludingOutlierExposure": 0.2835731512879213,
+          "knownValidationLoss": 0.010631345212459564
+        },
+        {
+          "epoch": 6,
+          "trainLossIncludingOutlierExposure": 0.28141641498750836,
+          "knownValidationLoss": 0.010939531028270721
+        },
+        {
+          "epoch": 7,
+          "trainLossIncludingOutlierExposure": 0.28016213804324314,
+          "knownValidationLoss": 0.010225771926343441
+        },
+        {
+          "epoch": 8,
+          "trainLossIncludingOutlierExposure": 0.27890613683491283,
+          "knownValidationLoss": 0.01001050602644682
+        },
+        {
+          "epoch": 9,
+          "trainLossIncludingOutlierExposure": 0.2783019344737671,
+          "knownValidationLoss": 0.009835063479840755
+        }
+      ],
+      "backboneFrozen": true,
+      "pretrainedLicense": "Apache-2.0 (publisher card)",
+      "pretrainedSource": "https://huggingface.co/timm/efficientnet_b0.ra_in1k",
+      "pretrainedRevision": "1b5383e5f79cc0f7fc067e372f8f26a5fa73f26a",
+      "pretrainedWeightsSha256": "d569899762ea9b1384ee07f4af64805cf8caa1c55f9253ebb1080dc40e87a2cd",
+      "developmentSeconds": 13.413717100047506
+    }
+  },
+  "productionActivation": "WITHHELD",
+  "classes": [
+    "brinjal",
+    "carrot",
+    "garlic",
+    "ginger",
+    "potato",
+    "tomato"
+  ],
+  "scope": "Development comparison/calibration only; same development validation selects temperature/thresholds, no independent gate or lecturer acceptance",
+  "environment": {
+    "python": "3.12.7",
+    "torch": "2.11.0+cu128",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+    "peakCudaBytes": 379003392
+  }
+}

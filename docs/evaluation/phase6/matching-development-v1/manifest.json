@@ -1,0 +1,15 @@
+{
+  "datasetSha256": "716a9461ac9a551137cabd466f4242dd3e354442b1f72289539becefb3efe519",
+  "generatorSha256": "5431de37991c65aa629b51b3449be77bd9b58ab283cf59d3e0365d48d023ef41",
+  "validation": {
+    "rows": 1535,
+    "trainTargets": 37,
+    "validationTargets": 11,
+    "targetFamiliesDisjoint": true,
+    "normalizedMentionsUnique": true
+  },
+  "productionActivation": "WITHHELD",
+  "protectedOverlapCustodianCheck": "PENDING: share only generated mention hashes with Elnamla; no protected strings or labels requested",
+  "activationReason": "Fresh independent acceptance and academic permission pending",
+  "metadataCorrection": "Pre-publication: standardized WITHHELD gate spelling; generator changed metadata only; dataset unchanged."
+}

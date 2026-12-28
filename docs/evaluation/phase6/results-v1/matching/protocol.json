@@ -1,0 +1,27 @@
+{
+  "seeds": [
+    20261228,
+    20261229
+  ],
+  "epochs": 80,
+  "patience": 10,
+  "batchSize": 256,
+  "learningRate": 0.002,
+  "weightDecay": 0.002,
+  "dropout": 0.2,
+  "architectures": {
+    "ann": [
+      64
+    ],
+    "dnn": [
+      128,
+      64
+    ]
+  },
+  "selection": "Validation name accuracy, then false matches, then fewer parameters; development only",
+  "datasetSha256": "716a9461ac9a551137cabd466f4242dd3e354442b1f72289539becefb3efe519",
+  "encoder": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "heldOutTestAccess": false,
+  "academicApproval": "UNCONFIRMED; isolated experiments authorized",
+  "productionActivation": "WITHHELD"
+}

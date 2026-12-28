@@ -47,7 +47,13 @@ def test_v2_contract_and_deterministic_fixture(client, case):
     validate("business-draft.openapi.yaml", "RecommendationsV2", result)
     assert result["outcome"] == FIXTURE[case]["outcome"]
     if case == "success":
-        assert result == FIXTURE[case]["response"]
+        # Preserve the original shared fixture; Phase 6 adds factual explanations.
+        expected = json.loads(json.dumps(FIXTURE[case]["response"]))
+        for actual_row, expected_row in zip(result["results"], expected["results"], strict=True):
+            assert 1 <= len(actual_row["explanation"]) <= 500
+            assert "minutes of preparation" in actual_row["explanation"]
+            expected_row["explanation"] = actual_row["explanation"]
+        assert result == expected
     else:
         assert result["results"] == []
 

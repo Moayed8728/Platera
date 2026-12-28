@@ -1,5 +1,18 @@
 # Project status
 
+## Phase 6 Cognitive development — 28 December 2026
+
+Branch `feature/cognitive-phase6-development` preserves the completed development
+runs and adds multilingual E5/custom ANN-DNN heads, custom/transfer vision and
+conservative rejection calibration, bounded Malay understanding, scoped saved-day
+what-if and more accurate explanations. See the [measured report](evaluation/phase6/COGNITIVE-REPORT.md),
+[technical study notes](development-history/phase-6-cognitive-engineering.md) and
+[handover](handovers/PHASE6-COGNITIVE-DEVELOPMENT.md).
+This delivery is synchronized with Elnamla's PR #132 and Qaid's PRs #133/#134;
+their changes remain intact. All neural models are off. Pretrained academic
+acceptance is unconfirmed and fresh independent Phase 6 tests remain closed.
+Development metrics do not resolve historical Phase 5 declaration limitations.
+
 ## Phase 5 final scientific results — 28 December 2026
 
 Main `33294bc21bdd959d20c6321eeaf76b66b8684ec5` includes both final evaluations

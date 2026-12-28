@@ -3,6 +3,7 @@ import copy
 import hashlib
 import json
 import sys
+import zipfile
 from pathlib import Path
 
 import pytest
@@ -206,17 +207,31 @@ def test_the_first_meal_never_breaks_a_stated_limit(tmp_path):
 
 # ---------------------------------------------------------------- the gate
 
-def test_committed_protocol_is_closed_unsigned_and_names_the_current_code():
+def test_committed_phase5_protocol_stays_closed_and_original_code_is_preserved():
+    archive = Path(__file__).resolve().parents[2] / "docs/evaluation/phase6/phase5-source-preservation.zip"
     for study in people.SCORED:
         problems = people.conditions(study, COMMITTED)
         assert "the people's answers are not frozen yet" in problems
         assert any("authorised" in problem for problem in problems)
-        assert people.gate.scorer_conditions(COMMITTED[study]) == []
+        # Phase 6 evolves runtime code, never the frozen Phase 5 protocol.
+        # Validate its original bytes and ensure it refuses the changed runtime.
+        with zipfile.ZipFile(archive) as frozen_source:
+            for name, digest in COMMITTED[study]["scorerSha256"].items():
+                assert hashlib.sha256(frozen_source.read(name)).hexdigest() == digest
+        drift = people.gate.scorer_conditions(COMMITTED[study])
+        assert set(drift) == {
+            f"{name} differs from the scoring code in the protocol"
+            for name in ("ai-service/app/recommendation.py", "ai-service/app/understanding.py")
+            if name in COMMITTED[study]["scorerSha256"]}
 
 
 def test_the_gate_opens_once_and_a_protected_score_needs_it(tmp_path, monkeypatch):
     path = frozen(packet(tmp_path))
     protocol = copy.deepcopy(COMMITTED)
+    # This TEMPORARY, SIMULATED protocol tests signing/replay mechanics against
+    # current code. It changes neither committed rules nor real approvals.
+    protocol["packet"]["scorerSha256"] = {name: people.gate.sha(people.gate.ROOT / name)
+                                           for name in protocol["packet"]["scorerSha256"]}
     protocol["packet"].update(frozenSha256=people.gate.sha(path), resultFile="result.json")
     monkeypatch.setattr(people, "PROTOCOL", tmp_path / "protocol.json")
     monkeypatch.setattr(people, "ROOT", tmp_path)

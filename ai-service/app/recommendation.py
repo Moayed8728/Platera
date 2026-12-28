@@ -251,9 +251,13 @@ def compute_recommendations(snapshot: RecommendationSnapshot | Snapshot,
             continue
         cost = Decimal(basket.cost_cents) / 100
         used_pantry = sum(balance.pantry > 0 and balance.consumed > 0 for balance in basket.balances)
-        explanation = (f"This basket costs RM{cost:.2f} within your RM{request.budget} budget. "
-                       f"It uses {used_pantry} confirmed pantry ingredient and unit combinations. "
-                       "Package quantities cover the remaining ingredients. Feasible baskets are ranked for suitability.")
+        remaining = Decimal(request.budget) - cost
+        recipe = graph.recipes[candidate.derivation.recipe]
+        explanation = (f"This basket costs RM{cost:.2f}, leaving RM{remaining:.2f} of your budget. "
+                       f"The recipe estimates {recipe.preparationMinutes} minutes of preparation. "
+                       f"It uses {used_pantry} confirmed pantry ingredient/unit combinations; whole packages cover the rest. "
+                       f"Its computed ranking score is {ranked.evaluation.score:.1f}/100 among validated feasible baskets. "
+                       "Checkout rechecks current prices and stock.")
         if not basket.complete:
             explanation += " Search was bounded and this basket is a feasible option found within the limit."
         results.append(RecommendationV2(recipeId=candidate.derivation.recipe, storeId=basket.store,

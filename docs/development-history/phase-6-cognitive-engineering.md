@@ -1,0 +1,181 @@
+# Phase 6 Cognitive engineering study guide
+
+28 December 2026. This explains Moayed's Phase 6 development delivery and its
+limitations. Read alongside the [measured report](../evaluation/phase6/COGNITIVE-REPORT.md),
+[phase history](phase-6-quality-and-refinement.md) and
+[handover](../handovers/PHASE6-COGNITIVE-DEVELOPMENT.md). AI assistance: Codex helped
+implement, test and document the work; no AI-generated judgment is a human review.
+
+## Frozen representations and custom heads
+
+A pretrained encoder turns text into a numeric vector. E5-small uses masked mean
+pooling, normalizes its 384 coordinates to length one and uses the documented
+`query:` prefix on both sides of this symmetric matching task. Cosine similarity
+then becomes a dot product. Sharing meanings across languages helps where spelling
+similarity fails, but similarity is not ingredient identity or safety evidence.
+
+`ai-service/experiments/phase6/encoder.py` pins the exact source revision and weight
+hash, disables remote model code and performs local inference. Public catalog
+descriptions may be cached; customer-derived embeddings use `encode_transient`
+and never enter the disk cache. The optional local-directory path is for a verified
+handoff bundle, not an arbitrary user upload.
+
+`train_matching.py` combines lexical evidence with cosine, embedding difference
+and product features. An ANN learns one hidden transformation; a DNN learns two.
+Neither sees ingredient IDs, split IDs, language tags or labels as input features.
+`StandardScaler` learns numeric scales from training pairs. Applying a scaler fitted
+on validation/test data would leak information into the model.
+
+Heads train from scratch over **frozen pretrained representations**, a form of
+transfer learning. They do not fine-tune E5's weights. This is much cheaper than
+backpropagating through a multilingual transformer on a 4 GB GPU. Seeds, learning
+curves, dropout, weight decay, early stopping and checkpoints are recorded. Different
+seeds did produce different outcomes; all are reported rather than hiding poor runs.
+
+`head.py` reads a bounded numeric JSON artifact, validates its checksum, dimensions,
+finite values and normalization, and replays the head without unsafe object
+deserialization. `candidates.py` adds isolated verified adapters. Its default
+constructors refuse loading; no live FastAPI route imports them.
+
+## Accuracy, rejection and calibration
+
+Name accuracy asks whether the final ingredient or unmatched answer is correct.
+Pair F1 measures a different task: correct positive name/ingredient pairs among
+all 48 candidates. They must not be reported interchangeably. An exact matcher
+can get unmatched cases right while recognizing none of the actual products.
+`original_matching_comparison.py` also benchmarks the unchanged old ANN/DNN on
+the new public corpus, using their original thresholds and validating numeric
+replay. It never reads their old protected names or labels. That comparison changes
+both training data and representation, so it cannot isolate a pretrained-only effect.
+
+Sigmoid/softmax scores are not automatically calibrated real-world probabilities.
+A model can be confidently wrong. The first DNN settings maximized development
+accuracy but accepted 9/111 negatives. `calibrate_matching.py` retained the weights
+and exported a new, conservatively named candidate: 292/308 correct with 2/111
+negatives accepted. This uses the same development validation and is optimistic;
+it is not independent acceptance or proof of a general false-acceptance rate.
+
+Thresholds and the gap between the top two scores determine whether the system
+proposes an identity. Rejecting a proposal must leave the customer able to clarify
+manually. Symbolic constraints still run afterwards. A neural score never overrides
+an allergy, excluded ingredient, unit, expiry, budget or authoritative identifier.
+
+## Vision transfer and outlier exposure
+
+`train_vision.py` retains the original custom CNN and trains a separate improved
+CNN. Frozen MobileNetV3-small and EfficientNet-B0 feature extractors supply stronger
+representations to small learned heads. These networks were selected for small
+weights, suitable publisher-card licenses and measured laptop performance. ResNet,
+large ViTs and local conversational LLMs were not downloaded without an identified
+gap that justified their resource cost.
+
+Outlier exposure adds a training penalty that encourages a uniform distribution
+over known vegetables on development unknown images. The aim is to make an unknown
+less likely to look confidently like one known class. It cannot cover every possible
+unknown. In this delivery those images are mostly Onion/Chilli plus disclosed
+procedural objects, so broad real-photo rejection remains unproven.
+
+Temperature rescales logits; a threshold decides whether to answer. Energy and
+distance to train-fitted feature centroids were compared as alternative rejection
+scores. A known-image classifier with excellent accuracy can still reject almost
+every known input when constrained to reject unknowns. **Known accuracy, accepted
+precision, known coverage and unknown false acceptance all matter.** See the
+report's retained poor original-CNN and feature-distance results.
+
+`classical_vision.py` combines a 64-bin color histogram with a 144-value gradient
+histogram, then fits logistic regression. It receives the same development outliers
+as uniform soft-label exposure. Two L-BFGS attempts did not converge; Newton-Cholesky
+converged on the same regularized objective. Sources and unsuccessful receipts
+remain available. We changed the optimizer, not a protected score or acceptance rule.
+
+## Deterministic language understanding and context
+
+`app/request_language.py` translates a closed set of English/Malay phrases and
+maps every normalized character back to its source span. `app/understanding.py`
+reuses the existing conservative parser and preserves evidence provenance. This
+is a bounded grammar, not a trained multilingual NLU transformer or unrestricted
+translation. Native-speaker review is still required.
+
+Malay negations such as `jangan guna` remain exclusions. The English word `use`
+now expresses a hard ingredient requirement. Generic milk/egg/rice terms are not
+silently specialized to one of the 48 matching-catalog subclasses. Unknown words,
+contradictory budgets and unsupported dietary facts require clarification.
+
+`RequestLanguage.java` and `RecommendationIntent.java` independently admit bounded
+budget/servings, one ingredient clause and an optional time limit in the live
+purchase path. Python's broader offline field extraction is **not** a promise that
+Java admits every natural sentence. Time constraints are rechecked against
+authoritative recipe preparation times. Both implementations need to agree before
+returning a purchasable recommendation.
+
+Context currently means explicit clause scope, source evidence and a saved plan's
+selected days. This delivery does not add conversational memory, resolve pronouns
+across arbitrary chats or let an LLM invent missing constraints. Those would need
+a reviewed context/confirmation contract and suitable consent/privacy controls.
+
+```mermaid
+flowchart LR
+    UI[Flutter request] --> Java[Java identity and authoritative snapshot]
+    Java --> Grammar[Bounded language understanding]
+    Grammar --> Rules[Symbolic hard constraints]
+    Rules --> Search[Constrained search and planning]
+    Search --> Rank[Fuzzy and consented preference ranking]
+    Rank --> Draft[Explained draft or clarification]
+    Draft --> Confirm[Explicit customer confirmation]
+    Confirm --> Check[Java revalidation and Marketplace transaction]
+    Candidate[Isolated E5 and vision candidates] -. independent acceptance pending .-> Rules
+```
+
+## Search, fuzzy reasoning, repair and learning
+
+`app/planning.py`, `plan_api.py` and `workflow.py` now carry the existing schedule
+into a day-specific what-if. Fixing day two should not cause the price optimizer
+to replace days one and three. Preserved-day constraints are part of search,
+including when considering the original schedule first.
+
+Repair operates on a fresh snapshot and produces a proposed before/after draft.
+A removed listing proves unavailability, not necessarily stock exhaustion.
+`MealPlanController.java` no longer turns an inconclusive no-schedule result into
+a false budget explanation. Changes still require explicit confirmation; cart and
+order mutation stay with their original Java owners.
+
+`app/recommendation.py` describes computed cost, budget remainder, preparation,
+pantry allocation and fuzzy ranking score. Fuzzy preferences rank only feasible
+baskets; they do not soften hard constraints. Existing search algorithms and
+membership functions were retained instead of retuning them without evidence.
+Elnamla's independent arithmetic checker verified 1,500 generated kitchens on the
+new code with no broken hard rules.
+
+The existing bounded `app/adaptation.py` policy and Java persistence, idempotency,
+consent generation, withdrawal and reset are retained. Semantic propagation of
+likes and a learned ranker were **not** trained on invented user satisfaction.
+Real consented feedback and independent validation are needed before such a
+personalization model can be claimed or activated.
+
+## Reproducibility and honest failure records
+
+The optional `experiments/phase6/pyproject.toml` and `uv.lock` isolate heavy ML
+dependencies from the service image and original training environment. Exact
+training-time sources/lock are preserved in `development-training-source-v1.zip`.
+Later changes add serving guards, transient encoding, portable adapters and metadata;
+they do not modify the original trained checkpoints.
+
+The local candidate bundle contains original and calibrated heads, pretrained
+weights, source cards and a checksum for every included file. Large weights and
+private data remain outside Git. Git contains public development data, receipts,
+code, graphs and hashes. `publish_results.py` charts saved outputs;
+`verify_phase6_evidence.py` checks their arithmetic and hashes without training.
+
+Failed attempts are evidence too: an expired ambient Hugging Face token initially
+blocked public downloads; implicit authentication was disabled. A module-name
+collision initially broke the new adapter; import ordering was fixed. A live seed
+without a pickup slot correctly produced no feasible basket. Baseline optimizer
+nonconvergence and the first language benchmark's failures are retained. These
+fixes do not justify changing frozen scientific data or signatures.
+
+The final independent process belongs to Elnamla: fresh data, overlap checks,
+blind labels and declarations, protocol decisions, frozen candidate/source hashes,
+one-time opening, then aggregate-only results. Academic pretrained approval is
+currently **unconfirmed**. Neither automated tests nor an AI-generated report
+substitutes for those decisions. Phase 5's failed models and unresolved provenance
+limitations remain part of the historical record.

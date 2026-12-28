@@ -76,6 +76,16 @@ class RecommendationClientTest {
                 send(fixture, 200, "{}", Duration.ofMillis(900), Duration.ofMillis(200))).getMessage());
     }
 
+    @Test
+    void newlyAdmittedTimeLimitIsStillRecheckedAgainstAuthoritativeRecipe() throws Exception {
+        var fixture = fixture();
+        var response = JSON.treeToValue(fixture.response(), RecommendationClient.Result.class);
+        var limited = new RecommendationClient.ConfirmedConstraints(CONFIRMED.budget(), CONFIRMED.servings(),
+                CONFIRMED.required(), CONFIRMED.excluded(), 1);
+        assertEquals("INVALID_RESPONSE", assertThrows(RecommendationClient.Failure.class,
+                () -> RecommendationClient.verify(fixture.snapshot(), fixture.id(), limited, response)).getMessage());
+    }
+
     private static Fixture fixture() throws IOException {
         var root = JSON.readTree(Files.readAllBytes(Path.of("../docs/contracts/fixtures/phase4-recommendations.json")));
         var snapshot = (ObjectNode) root.path("snapshot");

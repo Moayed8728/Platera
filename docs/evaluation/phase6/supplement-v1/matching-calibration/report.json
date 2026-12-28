@@ -1,0 +1,85 @@
+{
+  "scope": "Same synthetic DEVELOPMENT validation selects conservative settings; not fresh independent evidence",
+  "productionActivation": "WITHHELD",
+  "unsupportedCalibrationCap": 0.02,
+  "methods": {
+    "ann-20261229-risk2-v1": {
+      "namesCorrect": 283,
+      "names": 308,
+      "nameAccuracy": 0.9188311688311688,
+      "pairPrecision": 0.9297297297297298,
+      "pairRecall": 0.8730964467005076,
+      "pairF1": 0.900523560209424,
+      "pairConfusionTN_FP_FN_TP": [
+        14574,
+        13,
+        25,
+        172
+      ],
+      "pairCount": 14784,
+      "coverage": 0.5584415584415584,
+      "unknownAccepted": 0,
+      "unknownTotal": 111,
+      "knownWrongMatch": 0,
+      "knownCorrect": 172,
+      "knownTotal": 197,
+      "threshold": 0.9999656656944622,
+      "margin": 0,
+      "slices": {
+        "en": {
+          "correct": 83,
+          "total": 99
+        },
+        "ms": {
+          "correct": 93,
+          "total": 99
+        },
+        "mixed": {
+          "correct": 107,
+          "total": 110
+        }
+      },
+      "sourceHeadSha256": "9e0bbd4a0c542ba711439c3015f428c74b1dfc5a34947dfed7ae807c48f8dc3f",
+      "weightsChanged": false
+    },
+    "dnn-20261228-risk2-v1": {
+      "namesCorrect": 292,
+      "names": 308,
+      "nameAccuracy": 0.948051948051948,
+      "pairPrecision": 0.8932038834951457,
+      "pairRecall": 0.934010152284264,
+      "pairF1": 0.913151364764268,
+      "pairConfusionTN_FP_FN_TP": [
+        14565,
+        22,
+        13,
+        184
+      ],
+      "pairCount": 14784,
+      "coverage": 0.6038961038961039,
+      "unknownAccepted": 2,
+      "unknownTotal": 111,
+      "knownWrongMatch": 1,
+      "knownCorrect": 183,
+      "knownTotal": 197,
+      "threshold": 0.9979144595176457,
+      "margin": 0,
+      "slices": {
+        "en": {
+          "correct": 88,
+          "total": 99
+        },
+        "ms": {
+          "correct": 94,
+          "total": 99
+        },
+        "mixed": {
+          "correct": 110,
+          "total": 110
+        }
+      },
+      "sourceHeadSha256": "24ac277d9fa646ec06ed521e514e925524582e6a9b7ffe85606e75298e81b173",
+      "weightsChanged": false
+    }
+  }
+}

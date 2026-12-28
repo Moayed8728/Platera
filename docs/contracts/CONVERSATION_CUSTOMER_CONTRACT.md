@@ -1,0 +1,87 @@
+# Conversation memory: customer contract, draft for review
+
+Omar Qaid's part of [ADR 0006](../decisions/0006-conversational-context-proposal.md) and the [context proposal](COGNITIVE_CONTEXT_PROPOSAL.md). 29 December 2026, Refs #43. Prepared with AI assistance (Claude Code).
+
+**Status: draft. Nobody has approved it, and nothing here is built.** Flutter and Java work starts after the [approvals](#approvals). Example data: [conversation-context.json](fixtures/conversation-context.json).
+
+## What the current proposal is missing
+
+| # | Gap or conflict | Proposed answer |
+|---|---|---|
+| 1 | A revision takes a typed field, but customers type "make it RM30". Flutter must not interpret language | An operation that takes the sentence. Java and Python return the proposed change |
+| 2 | Nothing says how confirmed facts become a meal match | `POST /recommendations` accepts a conversation and its revision instead of text |
+| 3 | After a restart the app has no conversation ID, and it must not keep one on the phone | A list of the customer's own active conversations. The customer picks one; the app never picks |
+| 4 | Expired is `410`, but [ADR 0005](../decisions/0005-phase4-cognitive-access-and-privacy.md) says never to tell expired from missing or foreign | `404` for all three |
+| 5 | Three active conversations | One. Starting over deletes the old one. This is simpler to see, and less is stored |
+| 6 | "Retained preferences" could mean this conversation or for good | This conversation only. Lasting preferences stay in Personalization, with its own consent |
+
+## Operations
+
+All are under `/api/v1`, for signed-in customers. Java takes the customer from the session, never from the body.
+
+| Operation | Request | Answer |
+|---|---|---|
+| `GET /conversation-memory` | – | `enabled`, `version` |
+| `PATCH /conversation-memory` | `enabled`, `expectedVersion`, like `/cognitive-preferences` | The new setting. Turning it off deletes every conversation in the same transaction |
+| `POST /conversations` | `text`, `consentVersion` | `201`, a [turn](#a-turn) |
+| `GET /conversations` | – | Own active conversations: none or one |
+| `GET /conversations/{id}` | – | The conversation |
+| `POST /conversations/{id}/turns` | `text`, `expectedRevision` | A turn. Nothing has changed yet |
+| `POST /conversations/{id}/confirmations` | `proposalId`, `expectedRevision`, `acceptSafetyChange` | The conversation with its next revision |
+| `DELETE /conversations/{id}` | – | `204`. Orders, plans, the cart and Personalization stay |
+| `POST /recommendations`, version 3 | `conversationId`, `expectedRevision`, optional pantry as in version 2 | The version 2 answer. Quote, cart and checkout checks do not change |
+
+Creating and confirming need an `Idempotency-Key`. The same key and body give the first answer again.
+
+### A turn
+
+- `outcome`: `PROPOSED`, `UNCHANGED` or `NEEDS_CLARIFICATION`.
+- `conversation`: `id`, `revision`, `expiresAt` and the confirmed `facts`.
+- `proposal`, only when proposed: `id`, `expiresAt` and `changes`. Each change has `field`, `before`, `after` and `relaxesRestriction`.
+- `clarifications`: codes, as in recommendations. The text itself is never stored or sent back.
+
+**Facts:** budget, people, days, minutes, ingredients to use, leave out and prefer, diets, and the allergy state. A field that was not mentioned does not change. Removing something that was left out, a diet or an allergy sets `relaxesRestriction`, and Java refuses to confirm it without `acceptSafetyChange: true`.
+
+### Errors
+
+| Answer | What the app does |
+|---|---|
+| `404 CONVERSATION_NOT_FOUND` | "This conversation has ended." Offers a new one and fills nothing in |
+| `409 CONVERSATION_CHANGED` | Loads it again and shows the current facts |
+| `409 PROPOSAL_EXPIRED` | Asks the customer to send the change again |
+| `409 CONSENT_REQUIRED` | Offers the setting; never turns it on |
+| `409 IDEMPOTENCY_CONFLICT` | Loads again |
+| `429`, `503` | Keeps the typed text and offers to try again. The normal assistant still works |
+
+## What the customer sees
+
+1. **Off by default.** The assistant works as today, one message at a time. A switch says: "Remember this conversation. PLATERA keeps your budget, people and food choices for up to 2 hours, not your messages. Turning it off deletes them."
+2. **Always visible:** what is remembered, as chips, with one **Start over** button.
+3. **Before and after:** each change is shown before it counts. One button, "Use this and find meals", confirms and then searches.
+4. **Safety:** removing a restriction has its own question, naming it. It is never part of the normal button.
+5. **Follow-ups:** "make it RM30", "for three people", "without broccoli". If a message is unclear, the facts stay and the app asks.
+6. **More than one day:** opens the planner with the facts filled in. The customer answers the allergy question again there.
+7. **Ending:** expiry, sign-out and another account clear the screen. Nothing is kept on the phone.
+
+## Questions to decide
+
+| # | Question | Who | Suggestion |
+|---|---|---|---|
+| 1 | May allergy and diet codes be stored? | Omar Elnamla | Diets yes. For allergies, store only that one was mentioned, not which. One-meal matching refuses them today anyway, and the planner asks again |
+| 2 | How long? | Omar Elnamla | As proposed: 30 minutes idle, 2 hours at most |
+| 3 | Disabled accounts, rate limits and backups | Omar Elnamla | Delete when the account is disabled; share the recommendation limit; state the backup period in the notice |
+| 4 | Are gaps 1 to 6 answered correctly? | All three | – |
+| 5 | Who writes the Java controller and the store? | Moayed decides | Omar Elnamla the store, consent and deletion, as Moayed asked; the controller is not assigned yet |
+| 6 | Migration number | Moayed | Reserve one in [DATABASE.md](../DATABASE.md) after the decisions |
+
+## Customer tests to write
+
+Consent off and on; first message, follow-up and correction; unclear message changes nothing; a safety change needs its own yes; start over; expired; changed on another phone; turned off during a request; lost answer retried once; account switch; no memory service; preview without a server; 320-wide screens with large text. Then a live run from two messages to a cart.
+
+## Approvals
+
+| Owner | Part | Approved |
+|---|---|---|
+| Omar Qaid | Customer flow and app contract | **Pending** |
+| Omar Elnamla | Consent, storage, retention, ownership, deletion | **Pending** |
+| Moayed Mohamed | Final contract, Python input and output, migration | **Pending** |

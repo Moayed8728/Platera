@@ -120,12 +120,9 @@ These are the "no plan fits" texts that Moayed and Omar Elnamla asked Omar Qaid 
 
 **Still true:** the 37 shared sentences are not understood as written, for example "I have RM15 for chicken and broccoli for 2."
 
-### ADR 0006: prepared for Omar Qaid, not decided
+### Conversation memory
 
-[ADR 0006](../decisions/0006-conversational-context-proposal.md) proposes remembering a request between messages, and asks Omar Qaid about the customer side. Suggested answer, for Omar Qaid to accept or change:
-
-- **Not in Phase 6 or 7.** It needs new storage, consent and screens, can store allergy codes, and the brief rules out new features. Corrections inside one message already work.
-- If it is built later: a separate choice that is off by default; what is remembered always visible with one "Forget this" button; nothing applied until the customer confirms the before and after; an expired conversation says so and starts empty; an allergy is removed only by its own confirmation.
+Moayed asked for this in Phase 6, after approval of a shared contract. This replaces the earlier suggestion here to leave it out. The [customer contract](../contracts/CONVERSATION_CUSTOMER_CONTRACT.md) is a draft. Omar Qaid, Omar Elnamla and Moayed still have to approve it, and nothing is built.
 
 ## Performance
 
@@ -139,6 +136,6 @@ These are the "no plan fits" texts that Moayed and Omar Elnamla asked Omar Qaid 
 
 1. Build and install the debug and signed release APKs, then test on a phone and a tablet.
 2. Capture the tablet crash log if it still happens.
-3. Omar Qaid's decision on [ADR 0006](#adr-0006-prepared-for-omar-qaid-not-decided).
+3. Approval of the [conversation memory contract](#conversation-memory), then the build. Moayed arranges the APKs and device tests in points 1 and 2.
 4. Findings 5 to 7 of [Elnamla's review](PHASE6-FIX-REVIEW.md) (plans that the planner misses, `RM30.0`, a missing hint) are Moayed's.
 5. Accepted Phase 6 models: none released, so nothing to connect.

@@ -1,0 +1,240 @@
+{
+  "scope": "Deployment adapter/latency only; public synthetic text and one approved TRAIN image, no protected scoring",
+  "productionActivation": "WITHHELD",
+  "academicApproval": "UNCONFIRMED",
+  "environment": {
+    "python": "3.12.7",
+    "torch": "2.11.0+cu128",
+    "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+    "cpuThreads": 4
+  },
+  "defaultLoadingRefusals": 2,
+  "devices": {
+    "cuda": {
+      "e5-dnn-full-48-catalog": {
+        "warmup": 3,
+        "samples": 20,
+        "medianMs": 125.80300000263378,
+        "p95Ms": 249.30959998164326,
+        "result": {
+          "outcome": "CANDIDATE_REQUIRES_VALIDATION",
+          "candidateId": "broccoli",
+          "score": 0.9999997741566247,
+          "modelVersion": "dnn-20261228",
+          "requiresSymbolicValidation": true,
+          "productionActivation": "WITHHELD"
+        },
+        "rawMilliseconds": [
+          66.68169994372874,
+          67.3782000085339,
+          73.750099982135,
+          81.43630006816238,
+          87.66810002271086,
+          88.35289999842644,
+          111.37409997172654,
+          120.41660002432764,
+          123.90640005469322,
+          124.15310007054359,
+          127.45289993472397,
+          132.33079994097352,
+          136.87879999633878,
+          139.3402999965474,
+          144.83670005574822,
+          159.94329995010048,
+          160.45389999635518,
+          175.39260000921786,
+          186.70229997951537,
+          249.30959998164326
+        ],
+        "requestCacheWrites": 0
+      },
+      "mobilenetv3": {
+        "warmup": 3,
+        "samples": 20,
+        "medianMs": 20.100299967452884,
+        "p95Ms": 23.171399952843785,
+        "result": {
+          "outcome": "PREDICTED_REQUIRES_CONFIRMATION",
+          "label": "brinjal",
+          "confidence": 0.9992415904998779,
+          "modelVersion": "mobilenetv3_small_100",
+          "requiresConfirmation": true,
+          "productionActivation": "WITHHELD"
+        },
+        "rawMilliseconds": [
+          14.683399931527674,
+          15.195099986158311,
+          16.158699989318848,
+          16.3450000109151,
+          16.781199956312776,
+          17.561300075612962,
+          19.730100058950484,
+          19.744800054468215,
+          19.751100102439523,
+          20.070699974894524,
+          20.129899960011244,
+          20.486599998548627,
+          20.64000000245869,
+          20.740099949762225,
+          20.961100002750754,
+          21.094699972309172,
+          21.498599904589355,
+          21.942200022749603,
+          22.755000041797757,
+          23.171399952843785
+        ],
+        "invalidImageRefusals": 2
+      },
+      "efficientnet-b0": {
+        "warmup": 3,
+        "samples": 20,
+        "medianMs": 27.85880002193153,
+        "p95Ms": 55.50659995060414,
+        "result": {
+          "outcome": "PREDICTED_REQUIRES_CONFIRMATION",
+          "label": "brinjal",
+          "confidence": 1.0,
+          "modelVersion": "efficientnet_b0",
+          "requiresConfirmation": true,
+          "productionActivation": "WITHHELD"
+        },
+        "rawMilliseconds": [
+          22.52210001461208,
+          24.20510002411902,
+          24.77090002503246,
+          25.093500036746264,
+          25.758399977348745,
+          25.76079999562353,
+          25.924599962309003,
+          27.280500042252243,
+          27.56069996394217,
+          27.69290003925562,
+          28.02470000460744,
+          28.89109996613115,
+          29.414799995720387,
+          32.950400025583804,
+          32.99500001594424,
+          34.07010005321354,
+          34.085099934600294,
+          35.68040009122342,
+          39.42579997237772,
+          55.50659995060414
+        ],
+        "invalidImageRefusals": 2
+      }
+    },
+    "cpu": {
+      "e5-dnn-full-48-catalog": {
+        "warmup": 3,
+        "samples": 20,
+        "medianMs": 114.40979992039502,
+        "p95Ms": 220.6302999984473,
+        "result": {
+          "outcome": "CANDIDATE_REQUIRES_VALIDATION",
+          "candidateId": "broccoli",
+          "score": 0.9999997741570554,
+          "modelVersion": "dnn-20261228",
+          "requiresSymbolicValidation": true,
+          "productionActivation": "WITHHELD"
+        },
+        "rawMilliseconds": [
+          50.60760001651943,
+          56.80510005913675,
+          78.46909994259477,
+          82.08830002695322,
+          90.07839998230338,
+          95.99760000128299,
+          105.26769992429763,
+          108.93200000282377,
+          110.89220002759248,
+          113.78149990923703,
+          115.038099931553,
+          117.60580004192889,
+          119.32170006912202,
+          120.48800010234118,
+          158.25049998238683,
+          158.67859998252243,
+          161.20049997698516,
+          169.76199997588992,
+          207.33269990887493,
+          220.6302999984473
+        ],
+        "requestCacheWrites": 0
+      },
+      "mobilenetv3": {
+        "warmup": 3,
+        "samples": 20,
+        "medianMs": 15.219399996567518,
+        "p95Ms": 22.027799976058304,
+        "result": {
+          "outcome": "PREDICTED_REQUIRES_CONFIRMATION",
+          "label": "brinjal",
+          "confidence": 0.9992415904998779,
+          "modelVersion": "mobilenetv3_small_100",
+          "requiresConfirmation": true,
+          "productionActivation": "WITHHELD"
+        },
+        "rawMilliseconds": [
+          12.121099978685379,
+          12.919300002977252,
+          12.92270002886653,
+          12.954900041222572,
+          12.984299915842712,
+          13.0871000001207,
+          14.653700054623187,
+          14.879500027745962,
+          14.963400084525347,
+          15.077400021255016,
+          15.361399971880019,
+          16.072900034487247,
+          16.412599943578243,
+          16.94210001733154,
+          17.237299936823547,
+          18.028500024229288,
+          19.087799941189587,
+          20.399100030772388,
+          21.76639996469021,
+          22.027799976058304
+        ],
+        "invalidImageRefusals": 2
+      },
+      "efficientnet-b0": {
+        "warmup": 3,
+        "samples": 20,
+        "medianMs": 33.91080000437796,
+        "p95Ms": 40.01029999926686,
+        "result": {
+          "outcome": "PREDICTED_REQUIRES_CONFIRMATION",
+          "label": "brinjal",
+          "confidence": 1.0,
+          "modelVersion": "efficientnet_b0",
+          "requiresConfirmation": true,
+          "productionActivation": "WITHHELD"
+        },
+        "rawMilliseconds": [
+          29.699599952436984,
+          29.905700008384883,
+          30.96280002500862,
+          31.0554999159649,
+          31.25280002132058,
+          31.518600066192448,
+          31.696500023826957,
+          32.0517000509426,
+          32.22639998421073,
+          33.57919992413372,
+          34.242400084622204,
+          35.17950000241399,
+          35.323699936270714,
+          35.46219994314015,
+          36.06690000742674,
+          36.572299897670746,
+          36.93479998037219,
+          37.922700052149594,
+          38.337300065904856,
+          40.01029999926686
+        ],
+        "invalidImageRefusals": 2
+      }
+    }
+  }
+}

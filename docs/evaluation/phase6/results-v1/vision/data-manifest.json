@@ -1,0 +1,19 @@
+{
+  "splitCounts": {
+    "train": 3559,
+    "validation": 1190,
+    "unknown-train": 1248,
+    "unknown-validation": 523
+  },
+  "splitHashes": {
+    "train": "07f8e6f0592d5d06679b6eed3300f4227bd39627ab694aec4f40eda5e4522533",
+    "validation": "c06c1e411f8b8d6dedfcbbb663089082580e0804f9a18f72add395532096ddfe",
+    "unknown-train": "16718480d5fdd57bdc1c1ef67ad20dbf41f7f82738b86f8e7160db6a59552e75",
+    "unknown-validation": "2de1f7616eb4987bba67846bdd2aa02df7c635f6202122d02bd69ac8e68d887f"
+  },
+  "proceduralUnknownsPerSplit": 96,
+  "source": "https://data.mendeley.com/datasets/chv7dmvtfm/1",
+  "license": "CC BY 4.0",
+  "captureSessionsVerified": false,
+  "unknownScope": "Onion/Chilli plus disclosed procedural objects/backgrounds, not representative real OOD"
+}

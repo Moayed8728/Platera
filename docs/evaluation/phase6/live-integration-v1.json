@@ -1,0 +1,175 @@
+{
+  "scope": "New synthetic customer, live Java/PostgreSQL/FastAPI; no cart/order mutation or model activation",
+  "checks": 9,
+  "passed": 9,
+  "bilingualPairs": 4,
+  "recognitionStatus": 503,
+  "requests": [
+    {
+      "case": "budget",
+      "language": "en",
+      "status": 200,
+      "milliseconds": 59.64599992148578,
+      "result": {
+        "outcome": "RECOMMENDED",
+        "clarifications": [],
+        "baskets": [
+          {
+            "recipeId": "60000000-0000-4000-8000-000000000001",
+            "storeId": "20000000-0000-4000-8000-000000000001",
+            "total": "13.50",
+            "items": [
+              {
+                "listingId": "50000000-0000-4000-8000-000000000001",
+                "packages": 1
+              },
+              {
+                "listingId": "50000000-0000-4000-8000-000000000002",
+                "packages": 1
+              }
+            ]
+          }
+        ]
+      },
+      "explanationsBounded": true
+    },
+    {
+      "case": "budget",
+      "language": "ms",
+      "status": 200,
+      "milliseconds": 52.25480010267347,
+      "result": {
+        "outcome": "RECOMMENDED",
+        "clarifications": [],
+        "baskets": [
+          {
+            "recipeId": "60000000-0000-4000-8000-000000000001",
+            "storeId": "20000000-0000-4000-8000-000000000001",
+            "total": "13.50",
+            "items": [
+              {
+                "listingId": "50000000-0000-4000-8000-000000000001",
+                "packages": 1
+              },
+              {
+                "listingId": "50000000-0000-4000-8000-000000000002",
+                "packages": 1
+              }
+            ]
+          }
+        ]
+      },
+      "explanationsBounded": true
+    },
+    {
+      "case": "time",
+      "language": "en",
+      "status": 200,
+      "milliseconds": 45.32859998289496,
+      "result": {
+        "outcome": "RECOMMENDED",
+        "clarifications": [],
+        "baskets": [
+          {
+            "recipeId": "60000000-0000-4000-8000-000000000001",
+            "storeId": "20000000-0000-4000-8000-000000000001",
+            "total": "13.50",
+            "items": [
+              {
+                "listingId": "50000000-0000-4000-8000-000000000001",
+                "packages": 1
+              },
+              {
+                "listingId": "50000000-0000-4000-8000-000000000002",
+                "packages": 1
+              }
+            ]
+          }
+        ]
+      },
+      "explanationsBounded": true
+    },
+    {
+      "case": "time",
+      "language": "ms",
+      "status": 200,
+      "milliseconds": 44.15610001888126,
+      "result": {
+        "outcome": "RECOMMENDED",
+        "clarifications": [],
+        "baskets": [
+          {
+            "recipeId": "60000000-0000-4000-8000-000000000001",
+            "storeId": "20000000-0000-4000-8000-000000000001",
+            "total": "13.50",
+            "items": [
+              {
+                "listingId": "50000000-0000-4000-8000-000000000001",
+                "packages": 1
+              },
+              {
+                "listingId": "50000000-0000-4000-8000-000000000002",
+                "packages": 1
+              }
+            ]
+          }
+        ]
+      },
+      "explanationsBounded": true
+    },
+    {
+      "case": "exclusion",
+      "language": "en",
+      "status": 200,
+      "milliseconds": 34.17649993207306,
+      "result": {
+        "outcome": "NO_FEASIBLE_RECIPE",
+        "clarifications": [],
+        "baskets": []
+      },
+      "explanationsBounded": true
+    },
+    {
+      "case": "exclusion",
+      "language": "ms",
+      "status": 200,
+      "milliseconds": 31.130499904975295,
+      "result": {
+        "outcome": "NO_FEASIBLE_RECIPE",
+        "clarifications": [],
+        "baskets": []
+      },
+      "explanationsBounded": true
+    },
+    {
+      "case": "allergy-refusal",
+      "language": "en",
+      "status": 200,
+      "milliseconds": 36.368200089782476,
+      "result": {
+        "outcome": "NEEDS_CLARIFICATION",
+        "clarifications": [
+          "AUTHORITATIVE_EVIDENCE_REQUIRED"
+        ],
+        "baskets": []
+      },
+      "explanationsBounded": true
+    },
+    {
+      "case": "allergy-refusal",
+      "language": "ms",
+      "status": 200,
+      "milliseconds": 13.407399994321167,
+      "result": {
+        "outcome": "NEEDS_CLARIFICATION",
+        "clarifications": [
+          "AUTHORITATIVE_EVIDENCE_REQUIRED"
+        ],
+        "baskets": []
+      },
+      "explanationsBounded": true
+    }
+  ],
+  "humanAcceptance": false,
+  "credentialsRecorded": false
+}

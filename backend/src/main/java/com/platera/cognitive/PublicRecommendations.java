@@ -79,7 +79,7 @@ public class PublicRecommendations {
     private static String clarification(String text, boolean unverifiedInputs, boolean extended) {
         if (unverifiedInputs) return "CONFIRMED_INPUTS_NOT_SUPPORTED";
         if (!extended) return "REQUEST_REQUIRES_CLARIFICATION";
-        var normalized = text.toLowerCase(java.util.Locale.ROOT);
+        var normalized = RequestLanguage.normalize(text).toLowerCase(java.util.Locale.ROOT);
         if (normalized.matches("(?s).*\\b(?:two|three|2|3)[ -]+days\\b.*")) return "USE_MEAL_PLAN_WORKFLOW";
         if (normalized.matches("(?s).*\\b(?:allerg(?:y|ies|ic)|seafood)\\b.*")) return "AUTHORITATIVE_EVIDENCE_REQUIRED";
         if (normalized.matches("(?s).*\\bpantry\\b.*")) return "CONFIRM_PANTRY_QUANTITIES";

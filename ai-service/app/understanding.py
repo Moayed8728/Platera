@@ -71,7 +71,7 @@ _UNIT = r"(?:kilograms?|kg|grams?|g|millilit(?:re|er)s?|ml|lit(?:re|er)s?|l|each
 _NO_ALLERGIES = r"\bno (?:known )?allergies\b(?=\s*(?:$|[;,.!?\n]))"
 
 
-def understand_request(text: object, ingredients: list[Ingredient]) -> UnderstoodRequest:
+def _understand_english(text: object, ingredients: list[Ingredient]) -> UnderstoodRequest:
     """Extract bounded facts from text using supplied Java knowledge, with no I/O.
 
     Lists express positive observations only. PARSED is not recipe feasibility or
@@ -290,4 +290,26 @@ def understand_request(text: object, ingredients: list[Ingredient]) -> Understoo
     if not result.evidence:
         clarify("text", "UNKNOWN")
     result.outcome = "NEEDS_CLARIFICATION" if result.clarifications else "PARSED"
+    return result
+
+
+def understand_request(text: object, ingredients: list[Ingredient]) -> UnderstoodRequest:
+    """Reuse the conservative parser; map all translated evidence to the original text."""
+    if not isinstance(text, str) or not text.strip() or len(text) > 500:
+        return _understand_english(text, ingredients)
+    from app.request_language import normalize_request
+    normalized = normalize_request(text, ingredients)
+    if not normalized.changed:
+        return _understand_english(text, ingredients)
+    result = _understand_english(normalized.text, ingredients)
+    result.parser_version = "english-malay-rules-v1"
+    for name in ("evidence", "unresolved_mentions"):
+        converted = []
+        for item in getattr(result, name):
+            start, end = normalized.original_span(item.start, item.end)
+            update = {"start": start, "end": end}
+            if name == "unresolved_mentions":
+                update["value"] = text[start:end]
+            converted.append(item.model_copy(update=update))
+        setattr(result, name, converted)
     return result

@@ -4,6 +4,11 @@
 
 This record covers `main` up to [`fe03ecd`](https://github.com/Moayed8728/Platera/commit/fe03ecd) (PR [#134](https://github.com/Moayed8728/Platera/pull/134)). Update it as the phase continues.
 
+Moayed's subsequent Cognitive feature-branch delivery is covered separately in
+the [Cognitive engineering study guide](phase-6-cognitive-engineering.md), including
+concepts, source files, actual training outcomes, failed approaches and limits.
+It has not yet received independent model acceptance or academic pretrained approval.
+
 ## 1. Objectives
 
 Make the app reliable, secure and pleasant to use, fix what Phase 5 found, and prepare fair tests for improved AI models. Issue [#43](https://github.com/Moayed8728/Platera/issues/43).

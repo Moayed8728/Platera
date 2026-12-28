@@ -54,6 +54,7 @@ class WhatIfCommand:
     substitution: SubstitutionConsent | None = None
     minimum_budget: bool = False
     recipe_choice: tuple[int, UUID] | None = None
+    original_schedule: tuple[UUID, ...] | None = None
 
 
 @dataclass(frozen=True)
@@ -135,7 +136,7 @@ def _what_if(state: WorkflowState) -> dict:
                               budget_cents=command.budget_cents, servings=command.servings,
                               include_pantry=command.include_pantry, consents=facts.consents,
                               requested_substitution=command.substitution, minimum_budget=command.minimum_budget,
-                              recipe_choice=command.recipe_choice),
+                              recipe_choice=command.recipe_choice, original_schedule=command.original_schedule),
             "path": ("what_if",)}
 
 

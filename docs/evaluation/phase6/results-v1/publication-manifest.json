@@ -1,0 +1,21 @@
+{
+  "productionActivation": "WITHHELD",
+  "academicApproval": "UNCONFIRMED",
+  "files": {
+    "matching/manifest.json": "32a5268ef4af6224bc14c7d59edef6127093533e8e8f9dbd84abb5118671ad2b",
+    "matching/predictions.json": "2b1273db772dd635c9f3f23e547e44ee6f4c8654dae3d7aa4e2f74a15d4c0fcb",
+    "matching/protocol.json": "5589c5bd05606f70b849b23896e9990746e1279dc3f64343cc0c0169405af35a",
+    "matching/report.json": "fe8d826a922e54278006c9e5a663434419ac0f518c20bdee4c27672e1789cb5c",
+    "vision/data-manifest.json": "f95964d00c8bc7c554684fdb59fda11b9b38afd1796a48d4ded9ce457cc7472a",
+    "vision/manifest.json": "b1b775ec18781cbaa16a029861b92c9e97c633e58eef1cb1a69e2f1e083a393c",
+    "vision/protocol.json": "f8d21bd413ac20478db3c4f4e82bb47550dcc462c249cc1a73b99bb784c32c9e",
+    "vision/report.json": "31ea9e192b9b0248d6512d5264e77790ad7dea9ccb081b38c76ce3990d6850f9"
+  },
+  "figures": {
+    "matching-comparison.png": "00b1c326a8837956260b87bf494b9ef380ed8e2ddf688621e57c2a82227e73be",
+    "matching-curves.png": "ab0a2fd8ee85145caa400013f9c8e997099b5a4a7e9926df8a67eef56c9eb462",
+    "vision-accuracy-coverage.png": "d522641e340a5e39c634b81743d78d43cd07785005a680739f9c9e76a16ce841",
+    "vision-confusion.png": "79306670412eb2d0156159cb4313b9b8e343c4ca48272d0e1f97f92baee881da",
+    "vision-curves.png": "81e32665d1de427d5ea7060daf9737d9718baff2270e6da745fce10212790bb7"
+  }
+}

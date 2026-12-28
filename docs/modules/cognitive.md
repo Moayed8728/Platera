@@ -1,5 +1,10 @@
 # Cognitive AI and recommendation
 
+Phase 6 development is documented in the [measured report](../evaluation/phase6/COGNITIVE-REPORT.md),
+[engineering study guide](../development-history/phase-6-cognitive-engineering.md) and
+[branch handover](../handovers/PHASE6-COGNITIVE-DEVELOPMENT.md). New pretrained candidates
+are isolated from the live service; academic and fresh independent acceptance remain pending.
+
 Moayed Mohamed owns recipe and ingredient knowledge, Java recommendation APIs and validation, Python reasoning, and AI contracts/evaluation. Omar Qaid owns the Flutter assistant and all customer cognitive screens, including existing `mobile/lib/features/cognitive/` DTOs/views; Moayed reviews semantics. [COG-004](https://github.com/Moayed8728/Platera/issues/4) establishes the Phase 2 boundary. COG-001 and COG-002 cover extraction and reasoning in Phase 3.
 
 Java loads recipe ingredients, serving counts and preparation times from PostgreSQL. Flyway migration V3 adds canonical aliases and curated, directed substitution knowledge (distinct from the PLATERA V3 planning label). Apply it after Merchant migration V2. The one synthetic substitution has a recipe-specific condition and quantity ratio. It conveys no verified dietary or allergy compatibility. Those remain unknown unless supported by source data, and hard constraints must be checked before suggesting a substitute.

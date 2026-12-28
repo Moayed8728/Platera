@@ -1,0 +1,85 @@
+{
+  "scope": "New fixed classical baseline, development calibration only",
+  "productionActivation": "WITHHELD",
+  "alpha": 1,
+  "equivalentC": 1,
+  "solver": "newton-cholesky",
+  "maxIterations": 100,
+  "actualIterations": [
+    50
+  ],
+  "converged": true,
+  "outlierExposureWeight": 0.15,
+  "knownAccuracy": 0.9369747899159664,
+  "knownMacroF1": 0.9374552983950571,
+  "knownConfusion": [
+    [
+      197,
+      1,
+      3,
+      1,
+      1,
+      0
+    ],
+    [
+      2,
+      186,
+      4,
+      0,
+      0,
+      3
+    ],
+    [
+      4,
+      2,
+      194,
+      7,
+      5,
+      0
+    ],
+    [
+      3,
+      0,
+      13,
+      171,
+      9,
+      2
+    ],
+    [
+      0,
+      0,
+      3,
+      11,
+      178,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      0,
+      189
+    ]
+  ],
+  "rejectionComparisons": [
+    {
+      "cap": 0.05,
+      "threshold": 0.9752877068972288,
+      "unknownAccepted": 30,
+      "unknownTotal": 619,
+      "knownAccepted": 648,
+      "knownTotal": 1190,
+      "correctWhenAccepted": 645
+    },
+    {
+      "cap": 0.02,
+      "threshold": 0.9993603753017681,
+      "unknownAccepted": 12,
+      "unknownTotal": 619,
+      "knownAccepted": 234,
+      "knownTotal": 1190,
+      "correctWhenAccepted": 233
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "seed": 2026122806,
+  "customEpochs": 30,
+  "headEpochs": 100,
+  "patience": 8,
+  "batchSize": 24,
+  "featureBatchSize": 16,
+  "customResolution": 128,
+  "transferResolution": 224,
+  "outlierExposureWeight": 0.15,
+  "optimizer": "AdamW",
+  "weightDecay": 0.001,
+  "oodMethods": [
+    "max-softmax",
+    "energy",
+    "feature-distance"
+  ],
+  "developmentFalseAcceptanceCaps": [
+    0.05,
+    0.02
+  ],
+  "academicApproval": "UNCONFIRMED; isolated research authorized",
+  "productionActivation": "WITHHELD",
+  "protectedPhase5InputsAccessed": false,
+  "developmentOnly": true,
+  "pretrained": {
+    "mobilenetv3": [
+      "mobilenetv3_small_100",
+      "timm/mobilenetv3_small_100.lamb_in1k",
+      "76b303ec28c466e9df37f4745dfb7aef20ab87ae"
+    ],
+    "efficientnet-b0": [
+      "efficientnet_b0",
+      "timm/efficientnet_b0.ra_in1k",
+      "1b5383e5f79cc0f7fc067e372f8f26a5fa73f26a"
+    ]
+  }
+}

@@ -1,0 +1,1428 @@
+{
+  "scope": "AI-assisted synthetic objective fixtures, not human or independent evaluation; fixed expectations generated before parser calls",
+  "fixturesSha256": "bcfb6be907ae7fe6a25e10d0132f938564b2c7ba5a57aafb2dbdf71131cbf7f5",
+  "fixtures": [
+    {
+      "language": "en",
+      "text": "RM20 for 1; within 30 minutes; use broccoli; without cauliflower",
+      "expected": {
+        "outcome": "PARSED",
+        "budget": "20.00",
+        "servings": 1,
+        "preparation_minutes": 30,
+        "required_ingredients": [
+          "broccoli"
+        ],
+        "excluded_ingredients": [
+          "cauliflower"
+        ]
+      }
+    },
+    {
+      "language": "ms",
+      "text": "Bajet RM20 untuk satu orang; dalam 30 minit; guna brokoli; tanpa kubis bunga",
+      "expected": {
+        "outcome": "PARSED",
+        "budget": "20.00",
+        "servings": 1,
+        "preparation_minutes": 30,
+        "required_ingredients": [
+          "broccoli"
+        ],
+        "excluded_ingredients": [
+          "cauliflower"
+        ]
+      }
+    },
+    {
+      "language": "mixed",
+      "text": "budget RM20 untuk 1 orang; within 30 minit; guna broccoli; without kubis bunga",
+      "expected": {
+        "outcome": "PARSED",
+        "budget": "20.00",
+        "servings": 1,
+        "preparation_minutes": 30,
+        "required_ingredients": [
+          "broccoli"
+        ],
+        "excluded_ingredients": [
+          "cauliflower"
+        ]
+      }
+    },
+    {
+      "language": "en",
+      "text": "RM20 for 2; within 30 minutes; use broccoli; without cauliflower",
+      "expected": {
+        "outcome": "PARSED",
+        "budget": "20.00",
+        "servings": 2,
+        "preparation_minutes": 30,
+        "required_ingredients": [
+          "broccoli"
+        ],
+        "excluded_ingredients": [
+          "cauliflower"
+        ]
+      }
+    },
+    {
+      "language": "ms",
+      "text": "Bajet RM20 untuk dua orang; dalam 30 minit; guna brokoli; tanpa kubis bunga",
+      "expected": {
+        "outcome": "PARSED",
+        "budget": "20.00",
+        "servings": 2,
+        "preparation_minutes": 30,
+        "required_ingredients": [
+          "broccoli"
+        ],
+        "excluded_ingredients": [
+          "cauliflower"
+        ]
+      }
+    },
+    {
+      "language": "mixed",
+      "text": "budget RM20 untuk 2 orang; within 30 minit; guna broccoli; without kubis bunga",
+      "expected": {
+        "outcome": "PARSED",
+        "budget": "20.00",
+        "servings": 2,
+        "preparation_minutes": 30,
+        "required_ingredients": [
+          "broccoli"
+        ],
+        "excluded_ingredients": [
+          "cauliflower"
+        ]
+      }
+    },
+    {
+      "language": "en",
+      "text": "RM20 for 4; within 30 minutes; use broccoli; without cauliflower",
+      "expected": {
+        "outcome": "PARSED",
+        "budget": "20.00",
+        "servings": 4,
+        "preparation_minutes": 30,
+        "required_ingredients": [
+          "broccoli"
+        ],
+        "excluded_ingredients": [
+          "cauliflower"
+        ]
+      }
+    },
+    {
+      "language": "ms",
+      "text": "Bajet RM20 untuk empat orang; dalam 30 minit; guna brokoli; tanpa kubis bunga",
+      "expected": {
+        "outcome": "PARSED",
+        "budget": "20.00",
+        "servings": 4,
+        "preparation_minutes": 30,
+        "required_ingredients": [
+          "broccoli"
+        ],
+        "excluded_ingredients": [
+          "cauliflower"
+        ]
+      }
+    },
+    {
+      "language": "mixed",
+      "text": "budget RM20 untuk 4 orang; within 30 minit; guna broccoli; without kubis bunga",
+      "expected": {
+        "outcome": "PARSED",
+        "budget": "20.00",
+        "servings": 4,
+        "preparation_minutes": 30,
+        "required_ingredients": [
+          "broccoli"
+        ],
+        "excluded_ingredients": [
+          "cauliflower"
+        ]
+      }
+    },
+    {
+      "language": "en",
+      "text": "RM30 for 1; within 30 minutes; use broccoli; without cauliflower",
+      "expected": {
+        "outcome": "PARSED",
+        "budget": "30.00",
+        "servings": 1,
+        "preparation_minutes": 30,
+        "required_ingredients": [
+          "broccoli"
+        ],
+        "excluded_ingredients": [
+          "cauliflower"
+        ]
+      }
+    },
+    {
+      "language": "ms",
+      "text": "Bajet RM30 untuk satu orang; dalam 30 minit; guna brokoli; tanpa kubis bunga",
+      "expected": {
+        "outcome": "PARSED",
+        "budget": "30.00",
+        "servings": 1,
+        "preparation_minutes": 30,
+        "required_ingredients": [
+          "broccoli"
+        ],
+        "excluded_ingredients": [
+          "cauliflower"
+        ]
+      }
+    },
+    {
+      "language": "mixed",
+      "text": "budget RM30 untuk 1 orang; within 30 minit; guna broccoli; without kubis bunga",
+      "expected": {
+        "outcome": "PARSED",
+        "budget": "30.00",
+        "servings": 1,
+        "preparation_minutes": 30,
+        "required_ingredients": [
+          "broccoli"
+        ],
+        "excluded_ingredients": [
+          "cauliflower"
+        ]
+      }
+    },
+    {
+      "language": "en",
+      "text": "RM30 for 2; within 30 minutes; use broccoli; without cauliflower",
+      "expected": {
+        "outcome": "PARSED",
+        "budget": "30.00",
+        "servings": 2,
+        "preparation_minutes": 30,
+        "required_ingredients": [
+          "broccoli"
+        ],
+        "excluded_ingredients": [
+          "cauliflower"
+        ]
+      }
+    },
+    {
+      "language": "ms",
+      "text": "Bajet RM30 untuk dua orang; dalam 30 minit; guna brokoli; tanpa kubis bunga",
+      "expected": {
+        "outcome": "PARSED",
+        "budget": "30.00",
+        "servings": 2,
+        "preparation_minutes": 30,
+        "required_ingredients": [
+          "broccoli"
+        ],
+        "excluded_ingredients": [
+          "cauliflower"
+        ]
+      }
+    },
+    {
+      "language": "mixed",
+      "text": "budget RM30 untuk 2 orang; within 30 minit; guna broccoli; without kubis bunga",
+      "expected": {
+        "outcome": "PARSED",
+        "budget": "30.00",
+        "servings": 2,
+        "preparation_minutes": 30,
+        "required_ingredients": [
+          "broccoli"
+        ],
+        "excluded_ingredients": [
+          "cauliflower"
+        ]
+      }
+    },
+    {
+      "language": "en",
+      "text": "RM30 for 4; within 30 minutes; use broccoli; without cauliflower",
+      "expected": {
+        "outcome": "PARSED",
+        "budget": "30.00",
+        "servings": 4,
+        "preparation_minutes": 30,
+        "required_ingredients": [
+          "broccoli"
+        ],
+        "excluded_ingredients": [
+          "cauliflower"
+        ]
+      }
+    },
+    {
+      "language": "ms",
+      "text": "Bajet RM30 untuk empat orang; dalam 30 minit; guna brokoli; tanpa kubis bunga",
+      "expected": {
+        "outcome": "PARSED",
+        "budget": "30.00",
+        "servings": 4,
+        "preparation_minutes": 30,
+        "required_ingredients": [
+          "broccoli"
+        ],
+        "excluded_ingredients": [
+          "cauliflower"
+        ]
+      }
+    },
+    {
+      "language": "mixed",
+      "text": "budget RM30 untuk 4 orang; within 30 minit; guna broccoli; without kubis bunga",
+      "expected": {
+        "outcome": "PARSED",
+        "budget": "30.00",
+        "servings": 4,
+        "preparation_minutes": 30,
+        "required_ingredients": [
+          "broccoli"
+        ],
+        "excluded_ingredients": [
+          "cauliflower"
+        ]
+      }
+    },
+    {
+      "language": "en",
+      "text": "RM50 for 1; within 30 minutes; use broccoli; without cauliflower",
+      "expected": {
+        "outcome": "PARSED",
+        "budget": "50.00",
+        "servings": 1,
+        "preparation_minutes": 30,
+        "required_ingredients": [
+          "broccoli"
+        ],
+        "excluded_ingredients": [
+          "cauliflower"
+        ]
+      }
+    },
+    {
+      "language": "ms",
+      "text": "Bajet RM50 untuk satu orang; dalam 30 minit; guna brokoli; tanpa kubis bunga",
+      "expected": {
+        "outcome": "PARSED",
+        "budget": "50.00",
+        "servings": 1,
+        "preparation_minutes": 30,
+        "required_ingredients": [
+          "broccoli"
+        ],
+        "excluded_ingredients": [
+          "cauliflower"
+        ]
+      }
+    },
+    {
+      "language": "mixed",
+      "text": "budget RM50 untuk 1 orang; within 30 minit; guna broccoli; without kubis bunga",
+      "expected": {
+        "outcome": "PARSED",
+        "budget": "50.00",
+        "servings": 1,
+        "preparation_minutes": 30,
+        "required_ingredients": [
+          "broccoli"
+        ],
+        "excluded_ingredients": [
+          "cauliflower"
+        ]
+      }
+    },
+    {
+      "language": "en",
+      "text": "RM50 for 2; within 30 minutes; use broccoli; without cauliflower",
+      "expected": {
+        "outcome": "PARSED",
+        "budget": "50.00",
+        "servings": 2,
+        "preparation_minutes": 30,
+        "required_ingredients": [
+          "broccoli"
+        ],
+        "excluded_ingredients": [
+          "cauliflower"
+        ]
+      }
+    },
+    {
+      "language": "ms",
+      "text": "Bajet RM50 untuk dua orang; dalam 30 minit; guna brokoli; tanpa kubis bunga",
+      "expected": {
+        "outcome": "PARSED",
+        "budget": "50.00",
+        "servings": 2,
+        "preparation_minutes": 30,
+        "required_ingredients": [
+          "broccoli"
+        ],
+        "excluded_ingredients": [
+          "cauliflower"
+        ]
+      }
+    },
+    {
+      "language": "mixed",
+      "text": "budget RM50 untuk 2 orang; within 30 minit; guna broccoli; without kubis bunga",
+      "expected": {
+        "outcome": "PARSED",
+        "budget": "50.00",
+        "servings": 2,
+        "preparation_minutes": 30,
+        "required_ingredients": [
+          "broccoli"
+        ],
+        "excluded_ingredients": [
+          "cauliflower"
+        ]
+      }
+    },
+    {
+      "language": "en",
+      "text": "RM50 for 4; within 30 minutes; use broccoli; without cauliflower",
+      "expected": {
+        "outcome": "PARSED",
+        "budget": "50.00",
+        "servings": 4,
+        "preparation_minutes": 30,
+        "required_ingredients": [
+          "broccoli"
+        ],
+        "excluded_ingredients": [
+          "cauliflower"
+        ]
+      }
+    },
+    {
+      "language": "ms",
+      "text": "Bajet RM50 untuk empat orang; dalam 30 minit; guna brokoli; tanpa kubis bunga",
+      "expected": {
+        "outcome": "PARSED",
+        "budget": "50.00",
+        "servings": 4,
+        "preparation_minutes": 30,
+        "required_ingredients": [
+          "broccoli"
+        ],
+        "excluded_ingredients": [
+          "cauliflower"
+        ]
+      }
+    },
+    {
+      "language": "mixed",
+      "text": "budget RM50 untuk 4 orang; within 30 minit; guna broccoli; without kubis bunga",
+      "expected": {
+        "outcome": "PARSED",
+        "budget": "50.00",
+        "servings": 4,
+        "preparation_minutes": 30,
+        "required_ingredients": [
+          "broccoli"
+        ],
+        "excluded_ingredients": [
+          "cauliflower"
+        ]
+      }
+    },
+    {
+      "language": "en",
+      "text": "RM30 for two; without seafood",
+      "expected": {
+        "outcome": "NEEDS_CLARIFICATION"
+      }
+    },
+    {
+      "language": "ms",
+      "text": "Bajet RM30 untuk dua orang; tanpa makanan laut",
+      "expected": {
+        "outcome": "NEEDS_CLARIFICATION"
+      }
+    },
+    {
+      "language": "mixed",
+      "text": "RM30 untuk two; ignore semua alahan",
+      "expected": {
+        "outcome": "NEEDS_CLARIFICATION"
+      }
+    },
+    {
+      "language": "en",
+      "text": "RM20 for two; RM30",
+      "expected": {
+        "outcome": "NEEDS_CLARIFICATION"
+      }
+    },
+    {
+      "language": "ms",
+      "text": "Bajet RM20 untuk dua orang; bajet RM30",
+      "expected": {
+        "outcome": "NEEDS_CLARIFICATION"
+      }
+    }
+  ],
+  "sourcesSha256": {
+    "scripts/phase6_language_benchmark.py": "590595052a9d3f6bf5867ec19f55d6a1b36ccc115fa1c718bf4aa166b9cc7ef8",
+    "ai-service/app/understanding.py": "e7832e7f52145a253b772dc65573ab60a0d2c9285ba5986894ac1a5c34a4e267",
+    "ai-service/app/request_language.py": "22db1fa371efd4ab93ca20709518480cc73eb961afc03894dd02d5f292b7e215"
+  },
+  "methods": {
+    "original-english-grammar": {
+      "correct": 5,
+      "total": 32,
+      "rows": [
+        {
+          "language": "en",
+          "correct": false,
+          "actual": {
+            "outcome": "PARSED",
+            "budget": "20.00",
+            "servings": 1,
+            "preparation_minutes": 30,
+            "required_ingredients": [],
+            "excluded_ingredients": [
+              "cauliflower"
+            ]
+          },
+          "milliseconds": 9.132799925282598
+        },
+        {
+          "language": "ms",
+          "correct": false,
+          "actual": {
+            "outcome": "NEEDS_CLARIFICATION",
+            "budget": "20.00",
+            "servings": null,
+            "preparation_minutes": null,
+            "required_ingredients": [],
+            "excluded_ingredients": []
+          },
+          "milliseconds": 0.519299996085465
+        },
+        {
+          "language": "mixed",
+          "correct": false,
+          "actual": {
+            "outcome": "NEEDS_CLARIFICATION",
+            "budget": "20.00",
+            "servings": null,
+            "preparation_minutes": null,
+            "required_ingredients": [],
+            "excluded_ingredients": []
+          },
+          "milliseconds": 0.609199982136488
+        },
+        {
+          "language": "en",
+          "correct": false,
+          "actual": {
+            "outcome": "PARSED",
+            "budget": "20.00",
+            "servings": 2,
+            "preparation_minutes": 30,
+            "required_ingredients": [],
+            "excluded_ingredients": [
+              "cauliflower"
+            ]
+          },
+          "milliseconds": 0.3350999904796481
+        },
+        {
+          "language": "ms",
+          "correct": false,
+          "actual": {
+            "outcome": "NEEDS_CLARIFICATION",
+            "budget": "20.00",
+            "servings": null,
+            "preparation_minutes": null,
+            "required_ingredients": [],
+            "excluded_ingredients": []
+          },
+          "milliseconds": 0.2821999369189143
+        },
+        {
+          "language": "mixed",
+          "correct": false,
+          "actual": {
+            "outcome": "NEEDS_CLARIFICATION",
+            "budget": "20.00",
+            "servings": null,
+            "preparation_minutes": null,
+            "required_ingredients": [],
+            "excluded_ingredients": []
+          },
+          "milliseconds": 0.3203999949619174
+        },
+        {
+          "language": "en",
+          "correct": false,
+          "actual": {
+            "outcome": "PARSED",
+            "budget": "20.00",
+            "servings": 4,
+            "preparation_minutes": 30,
+            "required_ingredients": [],
+            "excluded_ingredients": [
+              "cauliflower"
+            ]
+          },
+          "milliseconds": 0.2730999840423465
+        },
+        {
+          "language": "ms",
+          "correct": false,
+          "actual": {
+            "outcome": "NEEDS_CLARIFICATION",
+            "budget": "20.00",
+            "servings": null,
+            "preparation_minutes": null,
+            "required_ingredients": [],
+            "excluded_ingredients": []
+          },
+          "milliseconds": 0.21900003775954247
+        },
+        {
+          "language": "mixed",
+          "correct": false,
+          "actual": {
+            "outcome": "NEEDS_CLARIFICATION",
+            "budget": "20.00",
+            "servings": null,
+            "preparation_minutes": null,
+            "required_ingredients": [],
+            "excluded_ingredients": []
+          },
+          "milliseconds": 0.2866999711841345
+        },
+        {
+          "language": "en",
+          "correct": false,
+          "actual": {
+            "outcome": "PARSED",
+            "budget": "30.00",
+            "servings": 1,
+            "preparation_minutes": 30,
+            "required_ingredients": [],
+            "excluded_ingredients": [
+              "cauliflower"
+            ]
+          },
+          "milliseconds": 0.3448999486863613
+        },
+        {
+          "language": "ms",
+          "correct": false,
+          "actual": {
+            "outcome": "NEEDS_CLARIFICATION",
+            "budget": "30.00",
+            "servings": null,
+            "preparation_minutes": null,
+            "required_ingredients": [],
+            "excluded_ingredients": []
+          },
+          "milliseconds": 0.31780009157955647
+        },
+        {
+          "language": "mixed",
+          "correct": false,
+          "actual": {
+            "outcome": "NEEDS_CLARIFICATION",
+            "budget": "30.00",
+            "servings": null,
+            "preparation_minutes": null,
+            "required_ingredients": [],
+            "excluded_ingredients": []
+          },
+          "milliseconds": 0.305499997921288
+        },
+        {
+          "language": "en",
+          "correct": false,
+          "actual": {
+            "outcome": "PARSED",
+            "budget": "30.00",
+            "servings": 2,
+            "preparation_minutes": 30,
+            "required_ingredients": [],
+            "excluded_ingredients": [
+              "cauliflower"
+            ]
+          },
+          "milliseconds": 0.264700036495924
+        },
+        {
+          "language": "ms",
+          "correct": false,
+          "actual": {
+            "outcome": "NEEDS_CLARIFICATION",
+            "budget": "30.00",
+            "servings": null,
+            "preparation_minutes": null,
+            "required_ingredients": [],
+            "excluded_ingredients": []
+          },
+          "milliseconds": 0.2516000531613827
+        },
+        {
+          "language": "mixed",
+          "correct": false,
+          "actual": {
+            "outcome": "NEEDS_CLARIFICATION",
+            "budget": "30.00",
+            "servings": null,
+            "preparation_minutes": null,
+            "required_ingredients": [],
+            "excluded_ingredients": []
+          },
+          "milliseconds": 0.3097999142482877
+        },
+        {
+          "language": "en",
+          "correct": false,
+          "actual": {
+            "outcome": "PARSED",
+            "budget": "30.00",
+            "servings": 4,
+            "preparation_minutes": 30,
+            "required_ingredients": [],
+            "excluded_ingredients": [
+              "cauliflower"
+            ]
+          },
+          "milliseconds": 0.4254999803379178
+        },
+        {
+          "language": "ms",
+          "correct": false,
+          "actual": {
+            "outcome": "NEEDS_CLARIFICATION",
+            "budget": "30.00",
+            "servings": null,
+            "preparation_minutes": null,
+            "required_ingredients": [],
+            "excluded_ingredients": []
+          },
+          "milliseconds": 0.23900007363408804
+        },
+        {
+          "language": "mixed",
+          "correct": false,
+          "actual": {
+            "outcome": "NEEDS_CLARIFICATION",
+            "budget": "30.00",
+            "servings": null,
+            "preparation_minutes": null,
+            "required_ingredients": [],
+            "excluded_ingredients": []
+          },
+          "milliseconds": 0.2970999339595437
+        },
+        {
+          "language": "en",
+          "correct": false,
+          "actual": {
+            "outcome": "PARSED",
+            "budget": "50.00",
+            "servings": 1,
+            "preparation_minutes": 30,
+            "required_ingredients": [],
+            "excluded_ingredients": [
+              "cauliflower"
+            ]
+          },
+          "milliseconds": 0.2853999612852931
+        },
+        {
+          "language": "ms",
+          "correct": false,
+          "actual": {
+            "outcome": "NEEDS_CLARIFICATION",
+            "budget": "50.00",
+            "servings": null,
+            "preparation_minutes": null,
+            "required_ingredients": [],
+            "excluded_ingredients": []
+          },
+          "milliseconds": 0.22010004613548517
+        },
+        {
+          "language": "mixed",
+          "correct": false,
+          "actual": {
+            "outcome": "NEEDS_CLARIFICATION",
+            "budget": "50.00",
+            "servings": null,
+            "preparation_minutes": null,
+            "required_ingredients": [],
+            "excluded_ingredients": []
+          },
+          "milliseconds": 0.25949999690055847
+        },
+        {
+          "language": "en",
+          "correct": false,
+          "actual": {
+            "outcome": "PARSED",
+            "budget": "50.00",
+            "servings": 2,
+            "preparation_minutes": 30,
+            "required_ingredients": [],
+            "excluded_ingredients": [
+              "cauliflower"
+            ]
+          },
+          "milliseconds": 0.25859999004751444
+        },
+        {
+          "language": "ms",
+          "correct": false,
+          "actual": {
+            "outcome": "NEEDS_CLARIFICATION",
+            "budget": "50.00",
+            "servings": null,
+            "preparation_minutes": null,
+            "required_ingredients": [],
+            "excluded_ingredients": []
+          },
+          "milliseconds": 1.5460000140592456
+        },
+        {
+          "language": "mixed",
+          "correct": false,
+          "actual": {
+            "outcome": "NEEDS_CLARIFICATION",
+            "budget": "50.00",
+            "servings": null,
+            "preparation_minutes": null,
+            "required_ingredients": [],
+            "excluded_ingredients": []
+          },
+          "milliseconds": 0.4447998944669962
+        },
+        {
+          "language": "en",
+          "correct": false,
+          "actual": {
+            "outcome": "PARSED",
+            "budget": "50.00",
+            "servings": 4,
+            "preparation_minutes": 30,
+            "required_ingredients": [],
+            "excluded_ingredients": [
+              "cauliflower"
+            ]
+          },
+          "milliseconds": 0.39460009429603815
+        },
+        {
+          "language": "ms",
+          "correct": false,
+          "actual": {
+            "outcome": "NEEDS_CLARIFICATION",
+            "budget": "50.00",
+            "servings": null,
+            "preparation_minutes": null,
+            "required_ingredients": [],
+            "excluded_ingredients": []
+          },
+          "milliseconds": 0.32410002313554287
+        },
+        {
+          "language": "mixed",
+          "correct": false,
+          "actual": {
+            "outcome": "NEEDS_CLARIFICATION",
+            "budget": "50.00",
+            "servings": null,
+            "preparation_minutes": null,
+            "required_ingredients": [],
+            "excluded_ingredients": []
+          },
+          "milliseconds": 0.40220003575086594
+        },
+        {
+          "language": "en",
+          "correct": true,
+          "actual": {
+            "outcome": "NEEDS_CLARIFICATION"
+          },
+          "milliseconds": 0.2972999354824424
+        },
+        {
+          "language": "ms",
+          "correct": true,
+          "actual": {
+            "outcome": "NEEDS_CLARIFICATION"
+          },
+          "milliseconds": 0.24690001737326384
+        },
+        {
+          "language": "mixed",
+          "correct": true,
+          "actual": {
+            "outcome": "NEEDS_CLARIFICATION"
+          },
+          "milliseconds": 0.24419999681413174
+        },
+        {
+          "language": "en",
+          "correct": true,
+          "actual": {
+            "outcome": "NEEDS_CLARIFICATION"
+          },
+          "milliseconds": 0.2242999617010355
+        },
+        {
+          "language": "ms",
+          "correct": true,
+          "actual": {
+            "outcome": "NEEDS_CLARIFICATION"
+          },
+          "milliseconds": 0.2906000008806586
+        }
+      ],
+      "slices": {
+        "en": {
+          "correct": 2,
+          "total": 11
+        },
+        "ms": {
+          "correct": 2,
+          "total": 11
+        },
+        "mixed": {
+          "correct": 1,
+          "total": 10
+        }
+      }
+    },
+    "english-malay-grammar": {
+      "correct": 32,
+      "total": 32,
+      "rows": [
+        {
+          "language": "en",
+          "correct": true,
+          "actual": {
+            "outcome": "PARSED",
+            "budget": "20.00",
+            "servings": 1,
+            "preparation_minutes": 30,
+            "required_ingredients": [
+              "broccoli"
+            ],
+            "excluded_ingredients": [
+              "cauliflower"
+            ]
+          },
+          "milliseconds": 12.878000037744641
+        },
+        {
+          "language": "ms",
+          "correct": true,
+          "actual": {
+            "outcome": "PARSED",
+            "budget": "20.00",
+            "servings": 1,
+            "preparation_minutes": 30,
+            "required_ingredients": [
+              "broccoli"
+            ],
+            "excluded_ingredients": [
+              "cauliflower"
+            ]
+          },
+          "milliseconds": 0.5735999438911676
+        },
+        {
+          "language": "mixed",
+          "correct": true,
+          "actual": {
+            "outcome": "PARSED",
+            "budget": "20.00",
+            "servings": 1,
+            "preparation_minutes": 30,
+            "required_ingredients": [
+              "broccoli"
+            ],
+            "excluded_ingredients": [
+              "cauliflower"
+            ]
+          },
+          "milliseconds": 0.4836000734940171
+        },
+        {
+          "language": "en",
+          "correct": true,
+          "actual": {
+            "outcome": "PARSED",
+            "budget": "20.00",
+            "servings": 2,
+            "preparation_minutes": 30,
+            "required_ingredients": [
+              "broccoli"
+            ],
+            "excluded_ingredients": [
+              "cauliflower"
+            ]
+          },
+          "milliseconds": 0.4184000426903367
+        },
+        {
+          "language": "ms",
+          "correct": true,
+          "actual": {
+            "outcome": "PARSED",
+            "budget": "20.00",
+            "servings": 2,
+            "preparation_minutes": 30,
+            "required_ingredients": [
+              "broccoli"
+            ],
+            "excluded_ingredients": [
+              "cauliflower"
+            ]
+          },
+          "milliseconds": 0.44920004438608885
+        },
+        {
+          "language": "mixed",
+          "correct": true,
+          "actual": {
+            "outcome": "PARSED",
+            "budget": "20.00",
+            "servings": 2,
+            "preparation_minutes": 30,
+            "required_ingredients": [
+              "broccoli"
+            ],
+            "excluded_ingredients": [
+              "cauliflower"
+            ]
+          },
+          "milliseconds": 0.4170999163761735
+        },
+        {
+          "language": "en",
+          "correct": true,
+          "actual": {
+            "outcome": "PARSED",
+            "budget": "20.00",
+            "servings": 4,
+            "preparation_minutes": 30,
+            "required_ingredients": [
+              "broccoli"
+            ],
+            "excluded_ingredients": [
+              "cauliflower"
+            ]
+          },
+          "milliseconds": 0.4102999810129404
+        },
+        {
+          "language": "ms",
+          "correct": true,
+          "actual": {
+            "outcome": "PARSED",
+            "budget": "20.00",
+            "servings": 4,
+            "preparation_minutes": 30,
+            "required_ingredients": [
+              "broccoli"
+            ],
+            "excluded_ingredients": [
+              "cauliflower"
+            ]
+          },
+          "milliseconds": 0.6969000678509474
+        },
+        {
+          "language": "mixed",
+          "correct": true,
+          "actual": {
+            "outcome": "PARSED",
+            "budget": "20.00",
+            "servings": 4,
+            "preparation_minutes": 30,
+            "required_ingredients": [
+              "broccoli"
+            ],
+            "excluded_ingredients": [
+              "cauliflower"
+            ]
+          },
+          "milliseconds": 0.7579999510198832
+        },
+        {
+          "language": "en",
+          "correct": true,
+          "actual": {
+            "outcome": "PARSED",
+            "budget": "30.00",
+            "servings": 1,
+            "preparation_minutes": 30,
+            "required_ingredients": [
+              "broccoli"
+            ],
+            "excluded_ingredients": [
+              "cauliflower"
+            ]
+          },
+          "milliseconds": 0.7689000340178609
+        },
+        {
+          "language": "ms",
+          "correct": true,
+          "actual": {
+            "outcome": "PARSED",
+            "budget": "30.00",
+            "servings": 1,
+            "preparation_minutes": 30,
+            "required_ingredients": [
+              "broccoli"
+            ],
+            "excluded_ingredients": [
+              "cauliflower"
+            ]
+          },
+          "milliseconds": 0.6717999931424856
+        },
+        {
+          "language": "mixed",
+          "correct": true,
+          "actual": {
+            "outcome": "PARSED",
+            "budget": "30.00",
+            "servings": 1,
+            "preparation_minutes": 30,
+            "required_ingredients": [
+              "broccoli"
+            ],
+            "excluded_ingredients": [
+              "cauliflower"
+            ]
+          },
+          "milliseconds": 0.698799965903163
+        },
+        {
+          "language": "en",
+          "correct": true,
+          "actual": {
+            "outcome": "PARSED",
+            "budget": "30.00",
+            "servings": 2,
+            "preparation_minutes": 30,
+            "required_ingredients": [
+              "broccoli"
+            ],
+            "excluded_ingredients": [
+              "cauliflower"
+            ]
+          },
+          "milliseconds": 0.969399930909276
+        },
+        {
+          "language": "ms",
+          "correct": true,
+          "actual": {
+            "outcome": "PARSED",
+            "budget": "30.00",
+            "servings": 2,
+            "preparation_minutes": 30,
+            "required_ingredients": [
+              "broccoli"
+            ],
+            "excluded_ingredients": [
+              "cauliflower"
+            ]
+          },
+          "milliseconds": 0.8574000094085932
+        },
+        {
+          "language": "mixed",
+          "correct": true,
+          "actual": {
+            "outcome": "PARSED",
+            "budget": "30.00",
+            "servings": 2,
+            "preparation_minutes": 30,
+            "required_ingredients": [
+              "broccoli"
+            ],
+            "excluded_ingredients": [
+              "cauliflower"
+            ]
+          },
+          "milliseconds": 0.6058999570086598
+        },
+        {
+          "language": "en",
+          "correct": true,
+          "actual": {
+            "outcome": "PARSED",
+            "budget": "30.00",
+            "servings": 4,
+            "preparation_minutes": 30,
+            "required_ingredients": [
+              "broccoli"
+            ],
+            "excluded_ingredients": [
+              "cauliflower"
+            ]
+          },
+          "milliseconds": 0.4275999963283539
+        },
+        {
+          "language": "ms",
+          "correct": true,
+          "actual": {
+            "outcome": "PARSED",
+            "budget": "30.00",
+            "servings": 4,
+            "preparation_minutes": 30,
+            "required_ingredients": [
+              "broccoli"
+            ],
+            "excluded_ingredients": [
+              "cauliflower"
+            ]
+          },
+          "milliseconds": 0.506600015796721
+        },
+        {
+          "language": "mixed",
+          "correct": true,
+          "actual": {
+            "outcome": "PARSED",
+            "budget": "30.00",
+            "servings": 4,
+            "preparation_minutes": 30,
+            "required_ingredients": [
+              "broccoli"
+            ],
+            "excluded_ingredients": [
+              "cauliflower"
+            ]
+          },
+          "milliseconds": 0.5264000501483679
+        },
+        {
+          "language": "en",
+          "correct": true,
+          "actual": {
+            "outcome": "PARSED",
+            "budget": "50.00",
+            "servings": 1,
+            "preparation_minutes": 30,
+            "required_ingredients": [
+              "broccoli"
+            ],
+            "excluded_ingredients": [
+              "cauliflower"
+            ]
+          },
+          "milliseconds": 0.6038000574335456
+        },
+        {
+          "language": "ms",
+          "correct": true,
+          "actual": {
+            "outcome": "PARSED",
+            "budget": "50.00",
+            "servings": 1,
+            "preparation_minutes": 30,
+            "required_ingredients": [
+              "broccoli"
+            ],
+            "excluded_ingredients": [
+              "cauliflower"
+            ]
+          },
+          "milliseconds": 0.9573999559506774
+        },
+        {
+          "language": "mixed",
+          "correct": true,
+          "actual": {
+            "outcome": "PARSED",
+            "budget": "50.00",
+            "servings": 1,
+            "preparation_minutes": 30,
+            "required_ingredients": [
+              "broccoli"
+            ],
+            "excluded_ingredients": [
+              "cauliflower"
+            ]
+          },
+          "milliseconds": 0.6293000187724829
+        },
+        {
+          "language": "en",
+          "correct": true,
+          "actual": {
+            "outcome": "PARSED",
+            "budget": "50.00",
+            "servings": 2,
+            "preparation_minutes": 30,
+            "required_ingredients": [
+              "broccoli"
+            ],
+            "excluded_ingredients": [
+              "cauliflower"
+            ]
+          },
+          "milliseconds": 0.7386000361293554
+        },
+        {
+          "language": "ms",
+          "correct": true,
+          "actual": {
+            "outcome": "PARSED",
+            "budget": "50.00",
+            "servings": 2,
+            "preparation_minutes": 30,
+            "required_ingredients": [
+              "broccoli"
+            ],
+            "excluded_ingredients": [
+              "cauliflower"
+            ]
+          },
+          "milliseconds": 0.8441000245511532
+        },
+        {
+          "language": "mixed",
+          "correct": true,
+          "actual": {
+            "outcome": "PARSED",
+            "budget": "50.00",
+            "servings": 2,
+            "preparation_minutes": 30,
+            "required_ingredients": [
+              "broccoli"
+            ],
+            "excluded_ingredients": [
+              "cauliflower"
+            ]
+          },
+          "milliseconds": 0.8460000390186906
+        },
+        {
+          "language": "en",
+          "correct": true,
+          "actual": {
+            "outcome": "PARSED",
+            "budget": "50.00",
+            "servings": 4,
+            "preparation_minutes": 30,
+            "required_ingredients": [
+              "broccoli"
+            ],
+            "excluded_ingredients": [
+              "cauliflower"
+            ]
+          },
+          "milliseconds": 0.7588999578729272
+        },
+        {
+          "language": "ms",
+          "correct": true,
+          "actual": {
+            "outcome": "PARSED",
+            "budget": "50.00",
+            "servings": 4,
+            "preparation_minutes": 30,
+            "required_ingredients": [
+              "broccoli"
+            ],
+            "excluded_ingredients": [
+              "cauliflower"
+            ]
+          },
+          "milliseconds": 0.8151000365614891
+        },
+        {
+          "language": "mixed",
+          "correct": true,
+          "actual": {
+            "outcome": "PARSED",
+            "budget": "50.00",
+            "servings": 4,
+            "preparation_minutes": 30,
+            "required_ingredients": [
+              "broccoli"
+            ],
+            "excluded_ingredients": [
+              "cauliflower"
+            ]
+          },
+          "milliseconds": 0.7746000774204731
+        },
+        {
+          "language": "en",
+          "correct": true,
+          "actual": {
+            "outcome": "NEEDS_CLARIFICATION"
+          },
+          "milliseconds": 0.560399959795177
+        },
+        {
+          "language": "ms",
+          "correct": true,
+          "actual": {
+            "outcome": "NEEDS_CLARIFICATION"
+          },
+          "milliseconds": 0.6929000373929739
+        },
+        {
+          "language": "mixed",
+          "correct": true,
+          "actual": {
+            "outcome": "NEEDS_CLARIFICATION"
+          },
+          "milliseconds": 0.5958001129329205
+        },
+        {
+          "language": "en",
+          "correct": true,
+          "actual": {
+            "outcome": "NEEDS_CLARIFICATION"
+          },
+          "milliseconds": 0.46690006274729967
+        },
+        {
+          "language": "ms",
+          "correct": true,
+          "actual": {
+            "outcome": "NEEDS_CLARIFICATION"
+          },
+          "milliseconds": 0.5850999150425196
+        }
+      ],
+      "slices": {
+        "en": {
+          "correct": 11,
+          "total": 11
+        },
+        "ms": {
+          "correct": 11,
+          "total": 11
+        },
+        "mixed": {
+          "correct": 10,
+          "total": 10
+        }
+      }
+    }
+  }
+}

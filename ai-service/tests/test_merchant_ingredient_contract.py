@@ -19,7 +19,7 @@ def test_picker_contract_is_merchant_only_and_awaits_acceptance():
     assert OPERATION["x-required-role"] == "approved merchant"
     assert OPERATION["x-implementation-status"] == "implemented-pending-acceptance"
     assert OPERATION["security"] == [{"Bearer": []}]
-    assert set(OPERATION["responses"]) == {"200", "400", "401", "403"}
+    assert set(OPERATION["responses"]) == {"200", "400", "401", "403", "503"}
     assert OPERATION["parameters"] == [{"$ref": "#/components/parameters/Page"},
                                       {"$ref": "#/components/parameters/PageSize"}]
 

@@ -17,17 +17,30 @@ final class RecommendationIntent {
     private static final String SERVINGS = "(?<servings>[1-9][0-9]{0,2}|" + String.join("|", NUMBER_WORDS) + ")";
     private static final String MEAL = "(?:breakfast|lunch|dinner)";
     private static final List<Pattern> FORMS = List.of(
-            form(MONEY + " +for +" + SERVINGS + "(?: +servings?)?"),
-            form("I +have +" + MONEY + " +and +want +" + MEAL + " +for +" + SERVINGS),
+            form("(?:budget +)?" + MONEY + " +for +" + SERVINGS + "(?: +(?:people|persons|servings?))?"),
+            form("I +have +" + MONEY + " +and +want +" + MEAL + " +for +" + SERVINGS + "(?: +people)?"),
             form(MEAL + " +for +" + SERVINGS + " +under +" + MONEY));
     private static final Pattern INGREDIENT_CLAUSE = Pattern.compile(
             "^(?<base>.+?)[,;]? +(?<mode>without|must (?:include|use)|using) +(?<names>[a-z][a-z -]{0,120})[.!?]?$",
             Pattern.CASE_INSENSITIVE);
+    private static final Pattern TIME_CLAUSE = Pattern.compile(
+            "^(?<base>.+?) +(?:within|in|at most) +(?<minutes>[1-9][0-9]{0,3}) +minutes?[.!?]?$",
+            Pattern.CASE_INSENSITIVE);
+    private record Scope(String text, Integer minutes) {}
+
+    private static Scope scope(String text) {
+        var normalized = RequestLanguage.normalize(text).strip();
+        var timed = TIME_CLAUSE.matcher(normalized);
+        if (!timed.matches()) return new Scope(normalized, null);
+        int minutes = Integer.parseInt(timed.group("minutes"));
+        return minutes > 1440 ? new Scope("", null) : new Scope(timed.group("base"), minutes);
+    }
 
     private RecommendationIntent() {}
 
     static Optional<RecommendationClient.ConfirmedConstraints> parse(String text) {
-        var bounded = text.strip();
+        var scoped = scope(text);
+        var bounded = scoped.text();
         for (var form : FORMS) {
             var match = form.matcher(bounded);
             if (!match.matches()) continue;
@@ -36,19 +49,20 @@ final class RecommendationIntent {
             int servings = Character.isDigit(count.charAt(0))
                     ? Integer.parseInt(count) : NUMBER_WORDS.indexOf(count) + 1;
             if (budget.signum() <= 0 || servings > 100) return Optional.empty();
-            return Optional.of(new RecommendationClient.ConfirmedConstraints(budget, servings, Set.of(), Set.of(), null));
+            return Optional.of(new RecommendationClient.ConfirmedConstraints(budget, servings, Set.of(), Set.of(), scoped.minutes()));
         }
         return Optional.empty();
     }
 
     static boolean hasIngredientClause(String text) {
-        var suffix = INGREDIENT_CLAUSE.matcher(text.strip());
+        var suffix = INGREDIENT_CLAUSE.matcher(scope(text).text());
         return suffix.matches() && !suffix.group("names").toLowerCase(Locale.ROOT).matches(".*\\bseafood\\b.*")
                 && parse(suffix.group("base")).isPresent();
     }
 
     static Optional<RecommendationClient.ConfirmedConstraints> parse(String text, List<CognitiveSnapshot.Ingredient> ingredients) {
-        var suffix = INGREDIENT_CLAUSE.matcher(text.strip());
+        var scoped = scope(text);
+        var suffix = INGREDIENT_CLAUSE.matcher(scoped.text());
         if (!suffix.matches()) return parse(text);
         var base = parse(suffix.group("base"));
         if (base.isEmpty()) return Optional.empty();
@@ -62,7 +76,7 @@ final class RecommendationIntent {
         var confirmed = base.orElseThrow();
         boolean exclude = suffix.group("mode").equalsIgnoreCase("without");
         return Optional.of(new RecommendationClient.ConfirmedConstraints(confirmed.budget(), confirmed.servings(),
-                exclude ? Set.of() : ids, exclude ? ids : Set.of(), null));
+                exclude ? Set.of() : ids, exclude ? ids : Set.of(), scoped.minutes()));
     }
 
     private static Pattern form(String expression) {

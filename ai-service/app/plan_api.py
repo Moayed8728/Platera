@@ -140,6 +140,7 @@ def propose(request: PlanRequest) -> PlanResponse:
         choice = None if change.recipe is None else (change.recipe.day, change.recipe.recipeId)
         alternative, _ = run_workflow(WhatIfCommand(facts, desired, change.budgetCents, change.servings,
                                                     change.includePantry, recipe_choice=choice,
+                                                    original_schedule=tuple(request.previous.recipes) if request.previous else None,
                                                     substitution=change.substitution and change.substitution.consent(True)))
         result = alternative.proposed
     else:

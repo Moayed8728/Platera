@@ -43,6 +43,7 @@ paths:
       x-required-role: customer
       requestBody: {$ref: '#/components/requestBodies/NewPlan'}
       responses:
+        '413': {$ref: '#/components/responses/Problem'}
         '200': {$ref: '#/components/responses/PlanResult'}
         '400': {$ref: '#/components/responses/Problem'}
         '401': {$ref: '#/components/responses/Problem'}
@@ -56,6 +57,7 @@ paths:
       operationId: getOwnMealPlan
       x-required-role: customer
       responses:
+        '503': {$ref: '#/components/responses/Problem'}
         '200': {$ref: '#/components/responses/PlanResult'}
         '401': {$ref: '#/components/responses/Problem'}
         '403': {$ref: '#/components/responses/Problem'}
@@ -84,6 +86,7 @@ paths:
       x-required-role: customer
       requestBody: {$ref: '#/components/requestBodies/PlanReference'}
       responses: &planResponses
+        '413': {$ref: '#/components/responses/Problem'}
         '200': {$ref: '#/components/responses/PlanResult'}
         '400': {$ref: '#/components/responses/Problem'}
         '401': {$ref: '#/components/responses/Problem'}
@@ -138,6 +141,8 @@ paths:
           application/json:
             schema: {$ref: '#/components/schemas/Feedback'}
       responses:
+        '413': {$ref: '#/components/responses/Problem'}
+        '429': {$ref: '#/components/responses/RateLimited'}
         '204': {description: Recorded feedback or successful replay. No response body.}
         '400': {$ref: '#/components/responses/Problem'}
         '401': {$ref: '#/components/responses/Problem'}
@@ -150,6 +155,7 @@ paths:
       operationId: getOwnCognitivePreferences
       x-required-role: customer
       responses: &preferenceResponses
+        '413': {$ref: '#/components/responses/Problem'}
         '200': {$ref: '#/components/responses/Preferences'}
         '401': {$ref: '#/components/responses/Problem'}
         '403': {$ref: '#/components/responses/Problem'}
@@ -164,6 +170,7 @@ paths:
           application/json:
             schema: {$ref: '#/components/schemas/ConsentChange'}
       responses:
+        '413': {$ref: '#/components/responses/Problem'}
         <<: *preferenceResponses
         '400': {$ref: '#/components/responses/Problem'}
         '409': {$ref: '#/components/responses/Problem'}
@@ -205,7 +212,7 @@ components:
           schema: {$ref: '#/components/schemas/PlanReference'}
   responses:
     RateLimited:
-      description: REQUEST_RATE_LIMIT. A customer can issue 30 snapshots and start 30 planning operations per minute.
+      description: REQUEST_RATE_LIMIT. Per customer per minute, separately 30 snapshots, 30 planning operations and 30 new feedback submissions. An identical successful feedback replay does not consume the feedback allowance.
       headers:
         Retry-After:
           required: true

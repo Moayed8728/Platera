@@ -175,7 +175,7 @@ def test_repair_replaces_unavailable_listing_and_preserves_unchanged_line(scenar
     updated = KnowledgeGraph(Snapshot.model_validate(raw))
     storage = eligible(updated, storage) | {replacement: storage[UUID(unavailable["id"])]}
     repair = repair_plan(updated, original, (), storage)
-    assert repair.problems == ("OFFER_OR_STOCK_CHANGED",)
+    assert repair.problems == ("OFFER_UNAVAILABLE",)
     assert set(repair.package_changes) == {(UUID(unavailable["id"]), 2, 0), (replacement, 0, 2)}
     assert repair.changed_days == () and repair.cost_delta_cents == 200
 

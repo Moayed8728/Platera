@@ -1,0 +1,9 @@
+{
+  "productionActivation": "WITHHELD",
+  "files": {
+    "classical-vision/manifest.json": "77df624fa3ac3ff905bafe4faab05e97264a3a194a9485911bb73834b6f2a64e",
+    "classical-vision/report.json": "ac069e01afce87cb802c91db84da79c17c9bfe452478ff24225feb65ba254203",
+    "matching-calibration/manifest.json": "dd5031c24dfca1a4f7ab31ef34c99a5d53731123cc4352729bf68287f1daaf0c",
+    "matching-calibration/report.json": "db1f4c8412fb875fff35e1b7409824902305ec6b5fd9c22fb3049197fcd23ed6"
+  }
+}

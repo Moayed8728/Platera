@@ -1,0 +1,22 @@
+{
+  "productionActivation": "WITHHELD",
+  "freshIndependentEvaluation": "REQUIRED",
+  "academicApproval": "UNCONFIRMED",
+  "files": {
+    "custom-improved-calibration.json": "58cea9285f6f4343358a14c753d5f2583a40d1f5de0b6db6488746539d16d7bd",
+    "custom-improved-head.json": "0edae96ce3b36794ac46b3b24241e1eee6de501a702d440f80875cd0fbdf1b1f",
+    "custom-improved-head.pt": "bc6c19588797ae91fac82d3850ba16b43e2714f2eda1b8a7cf187cf2ca521318",
+    "custom-improved.pt": "a99eb2bc7ea0192ec6d29140ce424ca7f0b338755b417d6aa4da61668cbfe7da",
+    "custom-original-calibration.json": "4f604520d83371093c705440a76e9a09ad6925ab5bc90e110d241c25698bcb7c",
+    "data-manifest.json": "f95964d00c8bc7c554684fdb59fda11b9b38afd1796a48d4ded9ce457cc7472a",
+    "efficientnet-b0-calibration.json": "89882a751d0f2018710b0035930d1113be8054883405af5b40ca61f8919bac43",
+    "efficientnet-b0-head.json": "cea68622a50e9c23ac87ab78399cddfc27c9abe183afdb551be41a71a16b0d56",
+    "efficientnet-b0-head.pt": "4dc0e452aa54594f1dc8264ea24d96934dc3271ea79dac8e120f12c8fa0125dc",
+    "mobilenetv3-calibration.json": "f5a893be5952daeaff98082d6ceace1ebfd154734775607ba73caf0ea58960fa",
+    "mobilenetv3-head.json": "15aca285670c3544b605c7ef397a84de5b3b24808b6783f3938b4227ffb715ed",
+    "mobilenetv3-head.pt": "ef23b00e2c7023c4526227cb5e9618a0c85d3eb9894c8d969edc4c066a97235a",
+    "partial-results.json": "3651c6bc7640ab62dc1563d586b1a5f5e53457005fbabac5551172152e92f436",
+    "protocol.json": "f8d21bd413ac20478db3c4f4e82bb47550dcc462c249cc1a73b99bb784c32c9e",
+    "report.json": "31ea9e192b9b0248d6512d5264e77790ad7dea9ccb081b38c76ce3990d6850f9"
+  }
+}

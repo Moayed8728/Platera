@@ -1,0 +1,26 @@
+{
+  "scope": "Synthetic CLI inputs only; no protected run",
+  "productionActivation": "WITHHELD",
+  "nlp": {
+    "id": "synthetic-cli",
+    "answer": {
+      "outcome": "PARSED",
+      "fields": {
+        "budget": "30.00",
+        "servings": 2,
+        "excluded_ingredients": [
+          "broccoli"
+        ]
+      }
+    },
+    "ms": 9.881900041364133
+  },
+  "malformedPhoto": {
+    "id": "synthetic-invalid",
+    "answer": "unknown",
+    "forced": null,
+    "error": "INPUT_REJECTED",
+    "ms": 127.18269997276366
+  },
+  "bundleManifestSha256": "83a6bc03ebcf292383ec69d010c58bba3c10835cac5cc167ab97f9f57c02ac71"
+}

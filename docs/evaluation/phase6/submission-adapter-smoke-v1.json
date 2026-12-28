@@ -1,0 +1,88 @@
+{
+  "scope": "Adapter smoke only; one synthetic request and one original TRAIN photo; no accuracy claim or protected inputs",
+  "productionActivation": "WITHHELD",
+  "bundleManifestSha256": "db0ee821abd06be98152b31dcc5bcea85d41e8ce21c32710ffda45279703d2cc",
+  "checks": [
+    {
+      "study": "matching",
+      "method": "exact",
+      "passed": true
+    },
+    {
+      "study": "matching",
+      "method": "alias",
+      "passed": true
+    },
+    {
+      "study": "matching",
+      "method": "rapidfuzz",
+      "passed": true
+    },
+    {
+      "study": "matching",
+      "method": "embedding",
+      "passed": true
+    },
+    {
+      "study": "matching",
+      "method": "logistic",
+      "passed": true
+    },
+    {
+      "study": "matching",
+      "method": "ann-20261229",
+      "passed": true
+    },
+    {
+      "study": "matching",
+      "method": "dnn-20261228",
+      "passed": true
+    },
+    {
+      "study": "matching",
+      "method": "ann-20261229-risk2-v1",
+      "passed": true
+    },
+    {
+      "study": "matching",
+      "method": "dnn-20261228-risk2-v1",
+      "passed": true
+    },
+    {
+      "study": "vision",
+      "method": "colour-texture",
+      "passed": true
+    },
+    {
+      "study": "vision",
+      "method": "phase5-cnn-gate-v3",
+      "passed": true
+    },
+    {
+      "study": "vision",
+      "method": "custom-improved",
+      "passed": true
+    },
+    {
+      "study": "vision",
+      "method": "mobilenetv3",
+      "passed": true
+    },
+    {
+      "study": "vision",
+      "method": "efficientnet-b0",
+      "passed": true
+    },
+    {
+      "study": "nlp",
+      "method": "phase5-english-parser",
+      "passed": true
+    },
+    {
+      "study": "nlp",
+      "method": "english-malay-parser",
+      "passed": true
+    }
+  ],
+  "passed": 16
+}

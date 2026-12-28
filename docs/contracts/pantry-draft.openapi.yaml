@@ -15,6 +15,7 @@ paths:
       operationId: issueOwnPantryCreateCapability
       x-required-role: CUSTOMER
       responses:
+        '503': {$ref: '#/components/responses/Problem'}
         '201':
           description: An owner-scoped create capability valid for 24 hours.
           content:
@@ -40,6 +41,7 @@ paths:
       operationId: listCustomerPantryIngredients
       x-required-role: CUSTOMER
       responses:
+        '503': {$ref: '#/components/responses/Problem'}
         '200':
           description: Canonical ingredient IDs and names for the picker.
           content:
@@ -82,6 +84,7 @@ paths:
           application/json:
             schema: {$ref: '#/components/schemas/PantryCreateRequest'}
       responses:
+        '413': {$ref: '#/components/responses/Problem'}
         '201':
           description: Confirmed entry created; identical key/payload retries replay this result.
           content:
@@ -121,6 +124,7 @@ paths:
           application/json:
             schema: {$ref: '#/components/schemas/PantryCorrection'}
       responses:
+        '413': {$ref: '#/components/responses/Problem'}
         '200':
           description: Fully reconfirmed identity/amount/source; version increments once.
           content:
@@ -164,6 +168,7 @@ paths:
           application/json:
             schema: {$ref: '#/components/schemas/PantryConsumption'}
       responses:
+        '413': {$ref: '#/components/responses/Problem'}
         '200':
           description: Atomic confirmed deduction; identical key/payload retries replay receipt.
           content:

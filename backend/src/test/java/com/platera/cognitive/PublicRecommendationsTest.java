@@ -43,7 +43,7 @@ class PublicRecommendationsTest {
     @ParameterizedTest
     @ValueSource(strings = {"RM20 for two; allergic to peanuts", "RM20 for two without milk", "RM20 for two halal",
             "I have RM20 and want dinner for two, vegetarian", "RM20 or RM40 for two", "RM20 for two\nwith oats",
-            "RM20 for 101", "RM0 for two", "RM20 for two within 15 minutes"})
+            "RM20 for 101", "RM0 for two", "RM20 for two within 1441 minutes"})
     void unsupportedTextDoesNotReachCatalogOrReasoner(String text) {
         var answer = service.recommend(text, false);
         assertEquals(RecommendationClient.Outcome.NEEDS_CLARIFICATION, answer.outcome());

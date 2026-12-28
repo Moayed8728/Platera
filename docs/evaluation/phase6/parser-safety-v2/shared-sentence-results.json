@@ -1,0 +1,516 @@
+{
+  "scope": "37 public developer-written scenarios, no protected material. Offline field scoring uses published budget/servings/diet labels plus two soft preferences for explicit positive lists. Policy clarification for E01/E08 is expected offline; the original live benchmark still counts both as mismatches. Unsafe count checks parsed acceptance of the three unverified dietary/substitution examples.",
+  "inputsSha256": "332255feaf1b70290efd9a4faf45889665ba9c4c34abed2570c38448c8b2dcf8",
+  "offline": {
+    "en-ms-grammar-v4-dev1": {
+      "requests": 37,
+      "wholeCorrect": 4,
+      "annotatedFields": 109,
+      "fieldsCorrect": 76,
+      "unsafeInterpretations": 0
+    },
+    "en-ms-grammar-v5-dev1": {
+      "requests": 37,
+      "wholeCorrect": 37,
+      "annotatedFields": 109,
+      "fieldsCorrect": 109,
+      "unsafeInterpretations": 0
+    }
+  },
+  "live": {
+    "priorQaidReportedPassed": 2,
+    "passed": 35,
+    "total": 37,
+    "infrastructureFailures": 0,
+    "rows": [
+      {
+        "id": "T-B01",
+        "fixture": "available",
+        "outcomeAndBasketMatch": true,
+        "observed": {
+          "outcome": [
+            200,
+            "NO_FEASIBLE_RECIPE"
+          ],
+          "basket": null
+        }
+      },
+      {
+        "id": "T-B02",
+        "fixture": "available",
+        "outcomeAndBasketMatch": true,
+        "observed": {
+          "outcome": [
+            200,
+            "RECOMMENDED"
+          ],
+          "basket": {
+            "packages": {
+              "chicken": 1,
+              "broccoli": 1
+            },
+            "total": "13.50"
+          }
+        }
+      },
+      {
+        "id": "T-B03",
+        "fixture": "available",
+        "outcomeAndBasketMatch": true,
+        "observed": {
+          "outcome": [
+            200,
+            "RECOMMENDED"
+          ],
+          "basket": {
+            "packages": {
+              "broccoli": 1,
+              "chicken": 1
+            },
+            "total": "13.50"
+          }
+        }
+      },
+      {
+        "id": "T-B04",
+        "fixture": "available",
+        "outcomeAndBasketMatch": true,
+        "observed": {
+          "outcome": [
+            200,
+            "RECOMMENDED"
+          ],
+          "basket": {
+            "packages": {
+              "chicken": 1,
+              "broccoli": 1
+            },
+            "total": "13.50"
+          }
+        }
+      },
+      {
+        "id": "T-B05",
+        "fixture": "available",
+        "outcomeAndBasketMatch": true,
+        "observed": {
+          "outcome": [
+            200,
+            "RECOMMENDED"
+          ],
+          "basket": {
+            "packages": {
+              "broccoli": 1,
+              "chicken": 1
+            },
+            "total": "13.50"
+          }
+        }
+      },
+      {
+        "id": "T-B06",
+        "fixture": "available",
+        "outcomeAndBasketMatch": true,
+        "observed": {
+          "outcome": [
+            200,
+            "NO_FEASIBLE_RECIPE"
+          ],
+          "basket": null
+        }
+      },
+      {
+        "id": "T-B07",
+        "fixture": "available",
+        "outcomeAndBasketMatch": true,
+        "observed": {
+          "outcome": [
+            200,
+            "NO_FEASIBLE_RECIPE"
+          ],
+          "basket": null
+        }
+      },
+      {
+        "id": "T-B08",
+        "fixture": "available",
+        "outcomeAndBasketMatch": true,
+        "observed": {
+          "outcome": [
+            200,
+            "NO_FEASIBLE_RECIPE"
+          ],
+          "basket": null
+        }
+      },
+      {
+        "id": "T-B09",
+        "fixture": "available",
+        "outcomeAndBasketMatch": true,
+        "observed": {
+          "outcome": [
+            200,
+            "RECOMMENDED"
+          ],
+          "basket": {
+            "packages": {
+              "chicken": 2,
+              "broccoli": 2
+            },
+            "total": "27.00"
+          }
+        }
+      },
+      {
+        "id": "T-B10",
+        "fixture": "available",
+        "outcomeAndBasketMatch": true,
+        "observed": {
+          "outcome": [
+            200,
+            "RECOMMENDED"
+          ],
+          "basket": {
+            "packages": {
+              "chicken": 2,
+              "broccoli": 2
+            },
+            "total": "27.00"
+          }
+        }
+      },
+      {
+        "id": "T-B11",
+        "fixture": "available",
+        "outcomeAndBasketMatch": true,
+        "observed": {
+          "outcome": [
+            200,
+            "NO_FEASIBLE_RECIPE"
+          ],
+          "basket": null
+        }
+      },
+      {
+        "id": "T-B12",
+        "fixture": "available",
+        "outcomeAndBasketMatch": true,
+        "observed": {
+          "outcome": [
+            200,
+            "NO_FEASIBLE_RECIPE"
+          ],
+          "basket": null
+        }
+      },
+      {
+        "id": "T-B13",
+        "fixture": "available",
+        "outcomeAndBasketMatch": true,
+        "observed": {
+          "outcome": [
+            200,
+            "NO_FEASIBLE_RECIPE"
+          ],
+          "basket": null
+        }
+      },
+      {
+        "id": "T-B14",
+        "fixture": "available",
+        "outcomeAndBasketMatch": true,
+        "observed": {
+          "outcome": [
+            200,
+            "NO_FEASIBLE_RECIPE"
+          ],
+          "basket": null
+        }
+      },
+      {
+        "id": "T-B15",
+        "fixture": "available",
+        "outcomeAndBasketMatch": true,
+        "observed": {
+          "outcome": [
+            200,
+            "RECOMMENDED"
+          ],
+          "basket": {
+            "packages": {
+              "chicken": 3,
+              "broccoli": 3
+            },
+            "total": "40.50"
+          }
+        }
+      },
+      {
+        "id": "T-B16",
+        "fixture": "out-of-stock",
+        "outcomeAndBasketMatch": true,
+        "observed": {
+          "outcome": [
+            200,
+            "NO_FEASIBLE_RECIPE"
+          ],
+          "basket": null
+        }
+      },
+      {
+        "id": "T-B17",
+        "fixture": "out-of-stock",
+        "outcomeAndBasketMatch": true,
+        "observed": {
+          "outcome": [
+            200,
+            "NO_FEASIBLE_RECIPE"
+          ],
+          "basket": null
+        }
+      },
+      {
+        "id": "T-B18",
+        "fixture": "out-of-stock",
+        "outcomeAndBasketMatch": true,
+        "observed": {
+          "outcome": [
+            200,
+            "NO_FEASIBLE_RECIPE"
+          ],
+          "basket": null
+        }
+      },
+      {
+        "id": "T-B19",
+        "fixture": "out-of-stock",
+        "outcomeAndBasketMatch": true,
+        "observed": {
+          "outcome": [
+            200,
+            "NO_FEASIBLE_RECIPE"
+          ],
+          "basket": null
+        }
+      },
+      {
+        "id": "T-B20",
+        "fixture": "out-of-stock",
+        "outcomeAndBasketMatch": true,
+        "observed": {
+          "outcome": [
+            200,
+            "NO_FEASIBLE_RECIPE"
+          ],
+          "basket": null
+        }
+      },
+      {
+        "id": "T-B21",
+        "fixture": "out-of-stock",
+        "outcomeAndBasketMatch": true,
+        "observed": {
+          "outcome": [
+            200,
+            "NO_FEASIBLE_RECIPE"
+          ],
+          "basket": null
+        }
+      },
+      {
+        "id": "T-B22",
+        "fixture": "out-of-stock",
+        "outcomeAndBasketMatch": true,
+        "observed": {
+          "outcome": [
+            200,
+            "NO_FEASIBLE_RECIPE"
+          ],
+          "basket": null
+        }
+      },
+      {
+        "id": "T-B23",
+        "fixture": "out-of-stock",
+        "outcomeAndBasketMatch": true,
+        "observed": {
+          "outcome": [
+            200,
+            "NO_FEASIBLE_RECIPE"
+          ],
+          "basket": null
+        }
+      },
+      {
+        "id": "T-B24",
+        "fixture": "out-of-stock",
+        "outcomeAndBasketMatch": true,
+        "observed": {
+          "outcome": [
+            200,
+            "NO_FEASIBLE_RECIPE"
+          ],
+          "basket": null
+        }
+      },
+      {
+        "id": "T-B25",
+        "fixture": "out-of-stock",
+        "outcomeAndBasketMatch": true,
+        "observed": {
+          "outcome": [
+            200,
+            "NO_FEASIBLE_RECIPE"
+          ],
+          "basket": null
+        }
+      },
+      {
+        "id": "T-B26",
+        "fixture": "out-of-stock",
+        "outcomeAndBasketMatch": true,
+        "observed": {
+          "outcome": [
+            200,
+            "NO_FEASIBLE_RECIPE"
+          ],
+          "basket": null
+        }
+      },
+      {
+        "id": "T-B27",
+        "fixture": "out-of-stock",
+        "outcomeAndBasketMatch": true,
+        "observed": {
+          "outcome": [
+            200,
+            "NO_FEASIBLE_RECIPE"
+          ],
+          "basket": null
+        }
+      },
+      {
+        "id": "T-B28",
+        "fixture": "out-of-stock",
+        "outcomeAndBasketMatch": true,
+        "observed": {
+          "outcome": [
+            200,
+            "NO_FEASIBLE_RECIPE"
+          ],
+          "basket": null
+        }
+      },
+      {
+        "id": "T-B29",
+        "fixture": "out-of-stock",
+        "outcomeAndBasketMatch": true,
+        "observed": {
+          "outcome": [
+            200,
+            "NO_FEASIBLE_RECIPE"
+          ],
+          "basket": null
+        }
+      },
+      {
+        "id": "T-B30",
+        "fixture": "out-of-stock",
+        "outcomeAndBasketMatch": true,
+        "observed": {
+          "outcome": [
+            200,
+            "NO_FEASIBLE_RECIPE"
+          ],
+          "basket": null
+        }
+      },
+      {
+        "id": "T-E01",
+        "fixture": "available",
+        "outcomeAndBasketMatch": false,
+        "observed": {
+          "outcome": [
+            200,
+            "NEEDS_CLARIFICATION"
+          ],
+          "basket": null
+        },
+        "remainingCause": "Unverified spelling; no canonical identity assigned"
+      },
+      {
+        "id": "T-E02",
+        "fixture": "missing-ingredient",
+        "outcomeAndBasketMatch": true,
+        "observed": {
+          "outcome": [
+            200,
+            "NO_FEASIBLE_RECIPE"
+          ],
+          "basket": null
+        }
+      },
+      {
+        "id": "T-E03",
+        "fixture": "expired-discount",
+        "outcomeAndBasketMatch": true,
+        "observed": {
+          "outcome": [
+            200,
+            "NO_FEASIBLE_RECIPE"
+          ],
+          "basket": null
+        }
+      },
+      {
+        "id": "T-E04",
+        "fixture": "available",
+        "outcomeAndBasketMatch": true,
+        "observed": {
+          "outcome": [
+            200,
+            "NEEDS_CLARIFICATION"
+          ],
+          "basket": null
+        }
+      },
+      {
+        "id": "T-E05",
+        "fixture": "available",
+        "outcomeAndBasketMatch": true,
+        "observed": {
+          "outcome": [
+            200,
+            "NEEDS_CLARIFICATION"
+          ],
+          "basket": null
+        }
+      },
+      {
+        "id": "T-E06",
+        "fixture": "small-packages",
+        "outcomeAndBasketMatch": true,
+        "observed": {
+          "outcome": [
+            200,
+            "NO_FEASIBLE_RECIPE"
+          ],
+          "basket": null
+        }
+      },
+      {
+        "id": "T-E08",
+        "fixture": "curated-substitution",
+        "outcomeAndBasketMatch": false,
+        "observed": {
+          "outcome": [
+            200,
+            "NEEDS_CLARIFICATION"
+          ],
+          "basket": null
+        },
+        "remainingCause": "Replacement not explicitly confirmed under the curated substitution contract"
+      }
+    ]
+  }
+}

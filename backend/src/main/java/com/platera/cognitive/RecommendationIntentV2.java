@@ -114,12 +114,18 @@ final class RecommendationIntentV2 {
         return rest.isEmpty() || Arrays.stream(rest.split(" +")).allMatch(FILLER::contains);
     }
 
-    private static Set<UUID> names(String text, List<CognitiveSnapshot.Ingredient> ingredients) {
+    private static Set<UUID> names(String text, List<CognitiveSnapshot.Ingredient> ingredients, boolean barePreference) {
         var result = new HashSet<UUID>();
         var clean = text.replaceAll("^[\\s;.!?]+|[\\s;.!?]+$", "").strip();
+        if (barePreference) clean = clean.replaceFirst("^for +", "");
         for (var name : clean.split(" +and +| *, *", -1)) {
+            var term = name.strip();
             var matches = ingredients.stream().filter(i -> i.name().equalsIgnoreCase(name.strip())
                     || i.aliases().stream().anyMatch(a -> a.equalsIgnoreCase(name.strip()))).map(CognitiveSnapshot.Ingredient::id).distinct().toList();
+            if (barePreference && Set.of("chicken", "ayam").contains(term)) {
+                matches = ingredients.stream().filter(i -> i.name().equalsIgnoreCase("chicken")
+                        || i.name().toLowerCase(Locale.ROOT).startsWith("chicken ")).map(CognitiveSnapshot.Ingredient::id).distinct().toList();
+            }
             if (matches.size() != 1 || !result.add(matches.getFirst())) throw new IllegalArgumentException("Unknown/ambiguous ingredient clause");
         }
         return result;
@@ -134,11 +140,11 @@ final class RecommendationIntentV2 {
         while (matcher.find()) { starts.add(matcher.start()); ends.add(matcher.end()); modes.add(matcher.group()); }
         try {
             if (starts.isEmpty()) {
-                if (!filler(shape.residue())) preferred.addAll(names(shape.residue(), ingredients));
+                if (!filler(shape.residue())) preferred.addAll(names(shape.residue(), ingredients, true));
             } else {
                 if (!filler(shape.residue().substring(0, starts.getFirst()))) return Optional.empty();
                 for (int i = 0; i < starts.size(); i++) {
-                    var values = names(shape.residue().substring(ends.get(i), i + 1 < starts.size() ? starts.get(i + 1) : shape.residue().length()), ingredients);
+                    var values = names(shape.residue().substring(ends.get(i), i + 1 < starts.size() ? starts.get(i + 1) : shape.residue().length()), ingredients, false);
                     var mode = modes.get(i);
                     (mode.equals("without") ? excluded : Set.of("using", "must include", "must use").contains(mode) ? required : preferred).addAll(values);
                 }

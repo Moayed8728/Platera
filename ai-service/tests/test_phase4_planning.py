@@ -9,7 +9,7 @@ from pydantic import ValidationError
 import pytest
 
 from app.adaptation import PreferenceState, learn
-from app.knowledge import Constraints, KnowledgeGraph, SubstitutionConsent
+from app.knowledge import Constraints, KnowledgeGraph, SafetyFact, SubstitutionConsent
 from app.plan_api import PlanRequest, propose
 from app.planning import PantryLot, PlanningInput, plan_meals, repair_plan, what_if
 from app.ranking import RankCandidate, rank_baskets
@@ -160,6 +160,48 @@ def test_unknown_allergen_and_diet_are_not_budget_claims(scenario):
     assert result.outcome == "NEEDS_CLARIFICATION"
     assert set(result.reasons) == {"ALLERGEN_UNVERIFIED", "DIET_UNVERIFIED"}
     assert result.minimum_feasible_cents is None
+
+
+def test_budget_diagnostics_do_not_spend_the_affordable_search_allowance(scenario, monkeypatch):
+    from app import planning
+
+    graph, request, storage = scenario
+    raw = graph.snapshot.model_dump(mode="json")
+    original = raw["recipes"][0]
+    raw["recipes"].append(dict(original, id=str(UUID(int=2**128 - 1)), name="Broccoli only",
+                               ingredients=original["ingredients"][1:]))
+    graph = KnowledgeGraph(Snapshot.model_validate(raw))
+    calls = []
+    search = planning.search_schedule
+
+    def record(graph, schedule, budget_cents, *args):
+        calls.append(budget_cents)
+        return search(graph, schedule, budget_cents, *args)
+
+    monkeypatch.setattr(planning, "search_schedule", record)
+    result = plan_meals(graph, replace(request, budget_cents=900), (), storage)
+    assert result.plan.basket.cost_cents == 900
+    assert len(calls) == 3
+    assert set(calls) == {900}
+
+
+def test_unverified_product_that_could_close_same_store_gap_is_explained(scenario):
+    graph, request, storage = scenario
+    raw = graph.snapshot.model_dump(mode="json")
+    chicken, broccoli = raw["listings"]
+    broccoli["storeId"] = str(UUID(int=42))
+    unknown_id = UUID(int=43)
+    raw["listings"].append(dict(chicken, id=str(unknown_id), productId=str(UUID(int=44)), storeId=broccoli["storeId"]))
+    facts = [SafetyFact("ingredient", ingredient, "Reviewed fixture", complete_allergens=frozenset())
+             for ingredient in graph.ingredients]
+    facts += [SafetyFact("product", offer.productId, "Reviewed fixture", complete_allergens=frozenset())
+              for offer in graph.offers.values()]
+    graph = KnowledgeGraph(Snapshot.model_validate(raw), facts)
+    restricted = replace(request, constraints=Constraints(allergies=frozenset({"egg"})))
+    result = plan_meals(graph, restricted, (), storage | {unknown_id: storage[next(iter(storage))]})
+    assert result.outcome == "NEEDS_CLARIFICATION"
+    assert result.reasons == ("ALLERGEN_UNVERIFIED",)
+    assert result.plan is None and result.minimum_feasible_cents is None
 
 
 def test_combined_quantity_can_share_a_package_between_meals(scenario):

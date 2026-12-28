@@ -223,6 +223,15 @@ def _safety_problems(evidence):
     return {codes[key] for row in evidence if (key := (row.rule, row.decision)) in codes}
 
 
+def _unverified_offer_problems(graph, schedule, constraints):
+    keys = {(option.ingredient, option.unit) for day in schedule
+            for requirement in day.requirements for option in requirement.options}
+    return {reason for offer in graph.offers.values()
+            if (offer.ingredientId, offer.packageUnit) in keys
+            for reason in _safety_problems(graph.validate_candidate(offer.ingredientId, offer.id, constraints))
+            if reason in {"ALLERGEN_UNVERIFIED", "DIET_UNVERIFIED"}}
+
+
 def plan_meals(graph, request, lots, offer_storage, consents=(), *, original=None, recipe_choice=None,
                required_recipe=None, fixed_recipes=None, limits=Limits()):
     """Read-only planner. Provider must establish storage and pickup evidence before calling."""
@@ -265,9 +274,7 @@ def plan_meals(graph, request, lots, offer_storage, consents=(), *, original=Non
         schedules = _original_first(first, schedules)
 
     best = None
-    problems = set()
-    minimums = []
-    every_schedule_priced = True
+    failed = []
     complete = True
     states = limits.maximum_states
     for index, schedule in enumerate(schedules):
@@ -282,19 +289,7 @@ def plan_meals(graph, request, lots, offer_storage, consents=(), *, original=Non
         complete &= basket.complete
         unknown |= basket.outcome == "NEEDS_CLARIFICATION"
         if basket.cost_cents is None:
-            seconds = deadline - monotonic()
-            diagnostic = None
-            if basket.complete and states > 0 and seconds > 0:
-                diagnostic = search_schedule(eligible, schedule, 999999999999, request.constraints,
-                        pantry, replace(limits, maximum_seconds=seconds, maximum_states=states), consents)
-                states -= diagnostic.expanded_states + diagnostic.package_states
-                complete &= diagnostic.complete
-            if diagnostic and diagnostic.optimal and diagnostic.cost_cents is not None:
-                problems.add("BUDGET_EXCEEDED")
-                minimums.append(diagnostic.cost_cents)
-            else:
-                every_schedule_priced = False
-                problems.update(_source_problems(graph, eligible, schedule, request.constraints, pantry, lots, request.times[-1]))
+            failed.append((schedule, basket.outcome))
             continue
         recipe_ids = tuple(day.recipe for day in schedule)
         price_order = basket.cost_cents, recipe_ids, basket.lines
@@ -314,6 +309,29 @@ def plan_meals(graph, request, lots, offer_storage, consents=(), *, original=Non
         has_all_sources = len(usable_lots) == len(lots) and len(eligible.offers) == len(graph.offers)
         return PlanResult("FEASIBLE", _assemble(eligible, request, best[1], best[2], usable_lots),
                           complete, complete and not unknown and has_all_sources and original is None)
+    if not complete:
+        return PlanResult("INCOMPLETE", complete=False, reasons=("SEARCH_LIMIT",))
+
+    # Explain only after the primary search has tried all bounded schedules.
+    # The diagnostic never competes with a search for a purchasable plan.
+    problems = set()
+    minimums = []
+    for schedule, outcome in failed:
+        seconds = deadline - monotonic()
+        if states <= 0 or seconds <= 0:
+            complete = False
+            break
+        diagnostic = search_schedule(eligible, schedule, 999999999999, request.constraints,
+                pantry, replace(limits, maximum_seconds=seconds, maximum_states=states), consents)
+        states -= diagnostic.expanded_states + diagnostic.package_states
+        complete &= diagnostic.complete
+        if diagnostic.optimal and diagnostic.cost_cents is not None and diagnostic.cost_cents > request.budget_cents:
+            problems.add("BUDGET_EXCEEDED")
+            minimums.append(diagnostic.cost_cents)
+        else:
+            problems.update(_source_problems(graph, eligible, schedule, request.constraints, pantry, lots, request.times[-1]))
+        if outcome == "NEEDS_CLARIFICATION":
+            problems.update(_unverified_offer_problems(eligible, schedule, request.constraints))
     selected_ids = set((fixed_recipes or {}).values())
     if recipe_choice:
         selected_ids.add(recipe_choice[1])
@@ -327,7 +345,7 @@ def plan_meals(graph, request, lots, offer_storage, consents=(), *, original=Non
     unresolved = {"ALLERGEN_UNVERIFIED", "DIET_UNVERIFIED", "STORAGE_UNVERIFIED"}
     if problems & unresolved or (unknown and not problems):
         return PlanResult("NEEDS_CLARIFICATION", reasons=tuple(sorted(problems or {"AUTHORITATIVE_EVIDENCE_REQUIRED"})))
-    minimum = min(minimums) if minimums and every_schedule_priced and not unknown and problems == {"BUDGET_EXCEEDED"} else None
+    minimum = min(minimums) if minimums and len(minimums) == len(failed) and not unknown and problems == {"BUDGET_EXCEEDED"} else None
     return PlanResult("INFEASIBLE", reasons=tuple(sorted(problems or {"NO_VALIDATED_SCHEDULE"})),
                       minimum_feasible_cents=minimum)
 

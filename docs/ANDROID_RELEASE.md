@@ -60,3 +60,41 @@ adb logcat -d -v time "*:E" flutter:V > crash.txt
 ```
 
 Read `crash.txt` before sharing it and remove personal details.
+
+## Phase 6 device verification
+
+The [coordination handoff](handovers/PHASE6-COGNITIVE-COORDINATION.md) records a
+successful debug build and signature check. Run the signed build only with the
+authorized release key and the actual HTTPS Java origin. Verify its signer
+against the expected release certificate before distribution.
+
+Run the following on an authorized USB phone and tablet separately. Use the
+device serial from `adb devices -l` when more than one device is attached. Start
+the development Java backend on port 8080 for debug. The release APK uses its
+compiled HTTPS origin. Record ABI, Android version, device model, APK checksum
+and the test account role alongside each result.
+
+```powershell
+adb -s <serial> shell getprop ro.product.cpu.abilist
+adb -s <serial> reverse tcp:8080 tcp:8080
+adb -s <serial> install -r mobile/build/app/outputs/flutter-apk/app-debug.apk
+adb -s <serial> shell am start -W -n com.platera.platera/.MainActivity
+adb -s <serial> logcat -d -b crash -v threadtime > platera-crash.txt
+adb -s <serial> shell dumpsys gfxinfo com.platera.platera reset
+# Perform the agreed customer run on the device, then collect:
+adb -s <serial> shell dumpsys gfxinfo com.platera.platera framestats > platera-frames.txt
+adb -s <serial> shell dumpsys meminfo com.platera.platera > platera-memory.txt
+```
+
+For startup latency, use `am start -W` after force-stopping the app between at
+least three cold runs. Record `TotalTime` where available, plus time to a usable
+screen measured separately. For dropped frames, prioritize the release build and
+record the reported total and janky frame counts during the same scripted flows
+on both devices. Record total PSS after startup and after the flows. If startup
+crashes, keep the crash buffer, the device ABI, and the exact build ID. Review
+logs for personal data before sharing.
+
+Check cold start, sign-in, lost-network recovery, shopping and pickup checkout,
+English/Malay requests, pantry changes, saved plans, repair, budget and
+ingredient what-ifs, feedback consent/reset, and the manual camera fallback.
+Use synthetic accounts and inventory on an isolated development backend.

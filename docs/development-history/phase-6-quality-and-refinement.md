@@ -2,6 +2,10 @@
 
 **Started:** 28 December 2026 (planned: 13–16 January 2027) · **State: in progress** · Previous: [Phase 5](phase-5-scientific-evaluation.md) · [Index](MASTER-INDEX.md)
 
+The [final coordination follow-up](../handovers/PHASE6-COGNITIVE-COORDINATION.md)
+tracks the merged owner work, explains why the planner now searches before it
+diagnoses, and records the V5 decimal-money candidate and memory approval status.
+
 The final Cognitive review fixes and independent acceptance handoff are recorded
 in the [acceptance preparation](../handovers/PHASE6-COGNITIVE-ACCEPTANCE.md).
 It covers safety scope, parser identity, structured failure reasons and tests.

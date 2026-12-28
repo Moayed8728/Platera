@@ -63,8 +63,12 @@ class CognitivePersistenceIntegrationTest {
         var auth = customer();
         seedPickup();
         send(post("/api/v1/recommendations"), auth,
-                Map.of("contractVersion", 2, "text", "I have RM20 and want dinner for two."))
+                Map.of("contractVersion", 2, "text", "I have RM20.0 and want dinner for two."))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.outcome").value("RECOMMENDED"));
+        send(post("/api/v1/recommendations"), auth,
+                Map.of("contractVersion", 2, "text", "I have RM15 for chicken and broccoli for 2."))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.outcome").value("RECOMMENDED"))
+                .andExpect(jsonPath("$.results[0].total").value("13.50"));
         var examples = Map.of(
                 "What can I cook using rice and eggs?", "CONFIRM_BUDGET_SERVINGS_AND_INGREDIENTS",
                 "Recommend a meal without seafood.", "AUTHORITATIVE_EVIDENCE_REQUIRED",

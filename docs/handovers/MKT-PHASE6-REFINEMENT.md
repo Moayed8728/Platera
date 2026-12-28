@@ -120,9 +120,21 @@ These are the "no plan fits" texts that Moayed and Omar Elnamla asked Omar Qaid 
 
 **Still true:** the 37 shared sentences are not understood as written, for example "I have RM15 for chicken and broccoli for 2."
 
+## Customer review of PR #141
+
+29 December 2026, branch `feature/marketplace-phase6-named-foods`, from `main` at `d5a2d62`. Prepared for Omar Qaid with AI assistance; not a human approval. Throwaway stack, synthetic data.
+
+**Confirmed:** 35 of 37 shared sentences, 53 of 53 checkouts, 69 of 69 baskets, 59 of 60 possible journeys. `RM30.0` works. T-E01 (typo) and T-E08 (a swap) still ask back.
+
+**Fixed in the app:** a food in the sentence is a wish, not a requirement. "I have RM30 for cauliflower for 2" therefore returned a chicken and broccoli meal without a word. The match now says "Without cauliflower" and how to require it ([screen](../evidence/mkt-phase6-named-food.jpg)).
+
+**For Moayed, not changed here:** when every meal set was tried and none fits, `plan_meals` can still answer `INCOMPLETE`, because the search for the reason ran out of steps. Customers then read "The check didn't finish" and "a plan may still exist", although none does. With RM 3 in invented kitchens this was 11 of 40 with 3 recipes and 38 of 40 with 5. With 8 recipes the main search itself did not finish. Checked again on Moayed's open branch at `18169c7`, which finishes that search: 7 of 25 with 3 recipes, 24 of 25 with 5 and 25 of 25 with 8. Suggested fix: once the main search is complete, answer `INFEASIBLE` without a lowest budget.
+
+**Tests:** 204 Flutter tests passed. Java and Python code is unchanged, so their suites were not run again.
+
 ### Conversation memory
 
-Moayed asked for this in Phase 6, after approval of a shared contract. This replaces the earlier suggestion here to leave it out. The [customer contract](../contracts/CONVERSATION_CUSTOMER_CONTRACT.md) is a draft. Omar Qaid, Omar Elnamla and Moayed still have to approve it, and nothing is built.
+Moayed asked for this in Phase 6, after approval of a shared contract. This replaces the earlier suggestion here to leave it out. The [customer contract](../contracts/CONVERSATION_CUSTOMER_CONTRACT.md) has [Omar Qaid's decision](../contracts/CONVERSATION_CUSTOMER_CONTRACT.md#omar-qaids-decision) of 29 December 2026. It follows Moayed's choices: exact allergy codes and at most three conversations. Omar Elnamla's privacy contract still asks for "mentioned only" and one conversation, so those two points are open. Nothing is built.
 
 ## Performance
 
@@ -137,5 +149,5 @@ Moayed asked for this in Phase 6, after approval of a shared contract. This repl
 1. Build and install the debug and signed release APKs, then test on a phone and a tablet.
 2. Capture the tablet crash log if it still happens.
 3. Approval of the [conversation memory contract](#conversation-memory), then the build. Moayed arranges the APKs and device tests in points 1 and 2.
-4. Findings 5 to 7 of [Elnamla's review](PHASE6-FIX-REVIEW.md) (plans that the planner misses, `RM30.0`, a missing hint) are Moayed's.
+4. Moayed: impossible plans reported as unfinished, see the [review of PR #141](#customer-review-of-pr-141).
 5. Accepted Phase 6 models: none released, so nothing to connect.

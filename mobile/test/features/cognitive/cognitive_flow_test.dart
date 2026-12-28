@@ -393,6 +393,21 @@ void main() {
       });
     }
 
+    testWidgets('a match says when it lacks a food the customer named', (
+      tester,
+    ) async {
+      await openAt(tester, '/customer/meals');
+      await ask(tester, 'RM20 for 2 with carrots');
+      expect(find.textContaining('2 matches'), findsOneWidget);
+      // Only the fried rice has no carrots.
+      expect(
+        find.textContaining('Without carrots', skipOffstage: false),
+        findsOneWidget,
+      );
+      await ask(tester, 'RM20 for 2 using carrots');
+      expect(find.textContaining('Without carrots'), findsNothing);
+    });
+
     testWidgets('matches and baskets say allergens were not checked', (
       tester,
     ) async {

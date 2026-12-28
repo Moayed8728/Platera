@@ -75,6 +75,10 @@ class ResultScreen extends ConsumerWidget {
               ),
           ],
         ),
+        MissingWishes(
+          recommendation: result,
+          wanted: response.preferredIngredientIds,
+        ),
         const AllergenNote(),
         SectionCard(
           open: true,

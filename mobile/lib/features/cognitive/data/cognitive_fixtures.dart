@@ -135,7 +135,7 @@ class SyntheticCognitiveRepository implements CognitiveRepository {
   Future<RecommendationResponse> recommend(MealRequest request) async {
     final text = _prompts[request.text] ?? request.text;
     final form = RegExp(
-      r'^RM ?(\d+(?:\.\d{1,2})?) for (\d+)(?: (using|without) (.+))?$',
+      r'^RM ?(\d+(?:\.\d{1,2})?) for (\d+)(?: (using|without|with) (.+))?$',
     ).firstMatch(text);
     final clause = [
       for (final name in form?.group(4)?.split(' and ') ?? const <String>[])
@@ -169,15 +169,18 @@ class SyntheticCognitiveRepository implements CognitiveRepository {
     final budget = normalizeMaximumPrice(form.group(1)!);
     final servings = int.parse(form.group(2)!);
     final packages = (servings / 2).ceil();
+    // As with live Java: "with" is a wish and doesn't limit the matches.
+    final wish = form.group(3) == 'with';
     final options = <(RecipeDetails, BasketCandidate)>[];
     for (final recipe in _recipes) {
       final needed = {
         for (final item in recipe.ingredients)
           item.ingredientId: double.parse(item.quantity) * servings / 2,
       };
-      if (clause.any(
-        (id) => needed.containsKey(id) != (form.group(3) == 'using'),
-      )) {
+      if (!wish &&
+          clause.any(
+            (id) => needed.containsKey(id) != (form.group(3) == 'using'),
+          )) {
         continue;
       }
       final basket = _basket({
@@ -231,11 +234,14 @@ class SyntheticCognitiveRepository implements CognitiveRepository {
       budget: budget,
       servings: servings,
       allergyStatement: 'UNPROVIDED',
+      preferredIngredientIds: {if (wish) ...clause.nonNulls},
       understoodFields: {
         'budget',
         'servings',
         if (clause.isNotEmpty)
-          form.group(3) == 'using'
+          wish
+              ? 'preferred_ingredients'
+              : form.group(3) == 'using'
               ? 'required_ingredients'
               : 'excluded_ingredients',
       },

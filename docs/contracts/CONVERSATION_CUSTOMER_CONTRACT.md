@@ -2,7 +2,7 @@
 
 Omar Qaid's part of [ADR 0006](../decisions/0006-conversational-context-proposal.md) and the [context proposal](COGNITIVE_CONTEXT_PROPOSAL.md). 29 December 2026, Refs #43. Prepared with AI assistance (Claude Code).
 
-**Status: revised for the lead decision of 29 December 2026. Qaid and Elnamla approval of this revision remains pending. Nothing here is built.** Flutter and Java work starts after the [approvals](#approvals). Example data: [conversation-context.json](fixtures/conversation-context.json).
+**Status: revised for the lead decision of 29 December 2026. Omar Qaid approved the customer side on the same day. Omar Elnamla's approval remains pending. Nothing here is built.** Flutter and Java work starts after the [approvals](#approvals). Example data: [conversation-context.json](fixtures/conversation-context.json).
 
 ## What the current proposal is missing
 
@@ -49,6 +49,7 @@ Creating and confirming need an `Idempotency-Key`. The same key and body give th
 | `404 CONVERSATION_NOT_FOUND` | "This conversation has ended." Offers a new one and fills nothing in |
 | `409 CONVERSATION_CHANGED` | Loads it again and shows the current facts |
 | `409 PROPOSAL_EXPIRED` | Asks the customer to send the change again |
+| `409 RESTRICTION_OPEN` | Shows the unanswered allergy, diet or leave-out question. No search until it is answered |
 | `409 CONSENT_REQUIRED` | Offers the setting; never turns it on |
 | `409 IDEMPOTENCY_CONFLICT` | Loads again |
 | `429`, `503` | Keeps the typed text and offers to try again. The normal assistant still works |
@@ -74,6 +75,28 @@ Creating and confirming need an `Idempotency-Key`. The same key and body give th
 | 5 | Who writes the Java controller and the store? | Moayed decides | Omar Elnamla the store, consent and deletion, as Moayed asked; the controller is not assigned yet |
 | 6 | Migration number | Moayed | Reserve one in [DATABASE.md](../DATABASE.md) after the decisions |
 
+## Omar Qaid's decision
+
+Given by Omar Qaid on 29 December 2026 and written down by an AI assistant (Claude Code). It covers the customer side only. Omar Qaid first chose "mentioned only" and one conversation, then changed both the same day; this is the current decision. Where it differs from the text above, this section counts.
+
+| Point | Decision |
+|---|---|
+| Allergies | **Follows Moayed:** store the exact normalized allergy code, with separate consent and never the customer's sentence. Diets stay stored as codes, as in [Facts](#a-turn). This differs from Omar Elnamla's [change 2](CONVERSATION_PRIVACY_CONTRACT.md#changes-required), which stores only that one was mentioned |
+| Number of conversations | **Follows Moayed:** at most **three** per customer. This differs from Omar Elnamla's rule of one |
+| Everything else here | **Approved:** off by default, before and after for every change, 30 minutes idle and 2 hours at most, `404` for an expired conversation |
+| Open restriction | **Approved:** an unanswered allergy, diet or leave-out question blocks the search (`RESTRICTION_OPEN`) |
+
+For the app this means:
+
+- The chips name the confirmed allergy or diet.
+- The consent text must say that allergies and diets are kept. The switch text above does not say so yet; Omar Elnamla agrees the new wording.
+- A list shows up to three conversations by their remembered facts, because no messages are kept. The customer picks one; the app never picks. **Start over** deletes only the open one.
+- Proposed, not yet agreed: with three active, a new one needs the customer to delete one first. The app never deletes one by itself.
+- An open question stays on screen with two answers: confirm it, or "Search without this restriction", which asks once more.
+- The planner may show the remembered allergy and diet, but the customer must confirm both before a plan can be made. Today the planner asks only about allergies.
+
+**Before building:** Omar Elnamla must accept the first two points or settle them with Moayed, the controller needs an owner, and the migration number must be reserved.
+
 ## Customer tests to write
 
 Consent off and on; first message, follow-up and correction; unclear message changes nothing; a safety change needs its own yes; start over; expired; changed on another phone; turned off during a request; lost answer retried once; account switch; no memory service; preview without a server; 320-wide screens with large text. Then a live run from two messages to a cart.
@@ -97,6 +120,6 @@ available Flyway version after these decisions and the required merged reservati
 
 | Owner | Part | Approved |
 |---|---|---|
-| Omar Qaid | Customer flow and app contract | **Pending** |
+| Omar Qaid | Customer flow and app contract | **Approved, 29 December 2026**, as written in [the decision](#omar-qaids-decision) |
 | Omar Elnamla | Consent, storage, retention, ownership, deletion | **Pending** |
 | Moayed Mohamed | Exact normalized allergy codes, separate consent, 30-minute idle and two-hour absolute expiry, maximum three contexts, immediate reset/deletion, preserved safety restrictions | **Lead decision recorded, 29 December 2026. Revised owner approvals and migration allocation pending.** |

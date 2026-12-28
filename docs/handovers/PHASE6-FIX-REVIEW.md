@@ -2,6 +2,8 @@
 
 For Moayed Mohamed and Omar Qaid. 29 December 2026, branch `feature/admin-phase6-candidate-review`, checked on `main` `a6b7689`. Refs #43. Prepared for Omar Elnamla with AI assistance (Claude Code). **This is not a human approval, and no protected test was opened.**
 
+**Update, 29 December 2026, after PR #141 (`d5a2d62`):** findings 5 and 6 are fixed, and 7 is almost gone. See [the second check](#second-check-after-pr-141).
+
 **Result: all four findings of the [first review](PHASE6-CANDIDATE-REVIEW.md) are fixed. The fix for finding 3 causes a new problem: the planner now misses plans that it found before. Please fix that first.**
 
 ## The four earlier findings
@@ -76,3 +78,20 @@ The [rule checker](../../scripts/phase6_invariants.py) now calculates the lowest
 | Omar Elnamla | Confirm this review, the session review and [ADR 0006](../decisions/0006-conversational-context-proposal.md) |
 
 All three model tests stay closed.
+
+## Second check, after PR #141
+
+| # | Finding | Now |
+|---|---|---|
+| 5 | The planner misses plans that exist | **Fixed.** 279 of 302 found, 23 missed, 219 at the lowest cost: the same as before PR #138 |
+| 6 | `RM30.0` | **Fixed**, also for `RM5.0` and `RM12.0`. No wrong reading in the 1,248 allergy sentences |
+| 7 | Missing hint about unchecked information | **Almost.** 1 of 186 answers, before 4 of 220. We accept this |
+| 8 | **New, Moayed, small:** "chicken" can mean the wrong food | See below |
+
+**Finding 8.** "Chicken" or "ayam" now means the only catalogue entry whose name is or starts with "chicken". If that entry is "chicken egg" or "chicken stock", the customer gets that. The demo catalogue has only "chicken breast", so it does not happen there. Java uses the same rule. Suggested fix: a list of the names that count as chicken meat.
+
+**The 35 of 37 shared sentences** are a real improvement, but the parser was changed after reading them. They are development evidence and do not replace the closed request test. We did not repeat the live run. None of these sentences overlaps with the closed test.
+
+Checked: 3,000 invented kitchens with no broken rule; 416 AI service tests and 42 Java request tests passed. The 5 Java tests that need the AI service were skipped here; they are part of Foundation, which passed on GitHub for `d5a2d62`.
+
+**Android:** at `a6a149e`, before PR #141, the debug and the release APK were built on Omar Elnamla's computer and both opened the sign-in screen on an Android 16 emulator. The release was signed with a temporary key, which was deleted, so the signing setup works. Not tested: signing in, a real phone or tablet, and the reported tablet crash.

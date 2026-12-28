@@ -217,6 +217,22 @@ void main() {
     expect(selected, 1);
   });
 
+  testWidgets('one cart item is read out in the singular', (tester) async {
+    await tester.pumpWidget(
+      _app(
+        CustomerNavigationShell(
+          title: 'Customer home',
+          selectedIndex: 0,
+          cartItemCount: 1,
+          onCartPressed: () {},
+          onDestinationSelected: (_) {},
+          child: const SizedBox(),
+        ),
+      ),
+    );
+    expect(find.byTooltip('Shopping cart, 1 item'), findsOneWidget);
+  });
+
   testWidgets('navigation shell fits a compact screen with large text', (
     tester,
   ) async {

@@ -273,6 +273,25 @@ class _FeedbackCardState extends ConsumerState<FeedbackCard> {
     }
   }
 
+  Future<void> _openSettings() async {
+    await context.push('/customer/meals/personalization');
+    if (!mounted) return;
+    final bool enabled;
+    try {
+      final settings = await ref.refresh(personalizationProvider.future);
+      enabled = settings.enabled;
+    } on Exception {
+      return;
+    }
+    if (!mounted || !enabled) return;
+    // Java accepts feedback only on matches made after the choice.
+    setState(() {
+      _needsConsent = false;
+      _outdated = true;
+      _problem = 'Personalization is on. Ask again to rate a fresh match.';
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final available = widget.recommendation.feedback != null;
@@ -316,8 +335,7 @@ class _FeedbackCardState extends ConsumerState<FeedbackCard> {
             ),
             if (_needsConsent && _sent == null)
               TextButton(
-                onPressed: () =>
-                    context.push('/customer/meals/personalization'),
+                onPressed: _openSettings,
                 child: const Text('Personalization settings'),
               ),
             if (_outdated)

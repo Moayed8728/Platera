@@ -122,6 +122,46 @@ def test_plan_distinguishes_infeasible_unknown_and_search_cap(scenario):
     assert plan_meals(graph, request, (), storage, limits=Limits(maximum_states=1)).outcome == "INCOMPLETE"
 
 
+def test_budget_is_proven_despite_unrelated_unverified_pantry(scenario):
+    graph, request, storage = scenario
+    chicken = graph.snapshot.listings[0]
+    unverified = PantryLot(UUID(int=99), chicken.ingredientId, "ML", Fraction(250), None, None)
+    result = plan_meals(graph, replace(request, budget_cents=100), (unverified,), storage)
+    assert (result.outcome, result.reasons, result.minimum_feasible_cents) == (
+        "INFEASIBLE", ("BUDGET_EXCEEDED",), 2700)
+    saved = plan_meals(graph, request, (), storage).plan
+    assert repair_plan(graph, saved, (), storage, budget_cents=100).proposed.minimum_feasible_cents == 2700
+    assert what_if(graph, request, (), storage, budget_cents=100).proposed.minimum_feasible_cents == 2700
+
+
+def test_causal_storage_missing_ingredient_and_combined_stock(scenario):
+    graph, request, storage = scenario
+    broccoli = graph.snapshot.listings[1]
+    missing = changed(graph, 1)
+    result = plan_meals(missing, request, (), eligible(missing, storage))
+    assert result.reasons == ("INGREDIENT_UNAVAILABLE",)
+    short = changed(graph, 1, availablePackages=1)
+    result = plan_meals(short, request, (), storage)
+    assert result.reasons == ("INSUFFICIENT_STOCK",)
+    del storage[broccoli.id]
+    first = graph.snapshot.listings[0]
+    combined = changed(graph, 0, availablePackages=1)
+    result = plan_meals(combined, replace(request, budget_cents=100), (), storage)
+    assert result.outcome == "NEEDS_CLARIFICATION"
+    assert result.reasons == ("INSUFFICIENT_STOCK", "STORAGE_UNVERIFIED")
+    assert result.minimum_feasible_cents is None and first.id in storage
+
+
+def test_unknown_allergen_and_diet_are_not_budget_claims(scenario):
+    graph, request, storage = scenario
+    restricted = replace(request, budget_cents=100, constraints=Constraints(
+        allergies=frozenset({"egg"}), diets=frozenset({"halal"})))
+    result = plan_meals(graph, restricted, (), storage)
+    assert result.outcome == "NEEDS_CLARIFICATION"
+    assert set(result.reasons) == {"ALLERGEN_UNVERIFIED", "DIET_UNVERIFIED"}
+    assert result.minimum_feasible_cents is None
+
+
 def test_combined_quantity_can_share_a_package_between_meals(scenario):
     graph, request, storage = scenario
     graph = changed(graph, 1, packageQuantity="450.000", availablePackages=1)

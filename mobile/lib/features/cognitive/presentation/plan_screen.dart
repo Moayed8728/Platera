@@ -217,7 +217,11 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
           title: result.outcome == PlanOutcome.infeasible
               ? 'No plan fits'
               : 'More information is needed',
-          message: result.reasons.map(planReason).join('\n'),
+          message: [
+            ...result.reasons.map(planReason),
+            if (result.minimumFeasibleCost case final cost?)
+              'Minimum verified cost: RM$cost.',
+          ].join('\n'),
           actionLabel: 'Change my plan',
           onAction: () => context.pushReplacement('/customer/meals/planner'),
         ),
@@ -385,6 +389,8 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
         reason == 'BUDGET' && after != null
             ? 'A price changed.'
             : planReason(reason),
+      if (proposal.minimumFeasibleCost case final cost?)
+        'Minimum verified cost: RM$cost.',
     }.join('\n');
     final keep = OutlinedButton(
       onPressed: _busy ? null : () => setState(() => _proposal = null),

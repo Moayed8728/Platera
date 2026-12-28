@@ -34,7 +34,7 @@ class MealPlanWorkflow {
                 .mapToObj(day -> spec.first().plus(Duration.ofDays(day)).toString()).toList(), spec.servings(),
                 cents(spec.budget()), spec.restrictions().allergies(), spec.restrictions().diets(),
                 facts.lots().stream().map(Lot::from).toList(), facts.storage(),
-                operation == Operation.REPAIR ? WireDraft.from(original) : null,
+                original == null ? null : WireDraft.from(original),
                 change == null ? null : WireChange.from(change),
                 kept.stream().map(WireConsent::from).toList());
         Reply reply;
@@ -48,7 +48,13 @@ class MealPlanWorkflow {
                 || reply.problems().size() > 20 || (reply.outcome() == Outcome.FEASIBLE) != (reply.draft() != null)) {
             throw new RecommendationClient.Failure("INVALID_RESPONSE");
         }
-        if (reply.outcome() != Outcome.FEASIBLE) return new Proposal(reply.outcome(), null, reply.problems());
+        var minimum = reply.minimumFeasibleCents();
+        var requestedBudget = change != null && change.budgetCents() != null ? change.budgetCents() : cents(spec.budget());
+        if (minimum != null && (reply.outcome() != Outcome.INFEASIBLE || !reply.problems().contains("BUDGET_EXCEEDED")
+                || minimum <= requestedBudget || minimum > 999999999999L)) {
+            throw new RecommendationClient.Failure("INVALID_RESPONSE");
+        }
+        if (reply.outcome() != Outcome.FEASIBLE) return new Proposal(reply.outcome(), null, reply.problems(), minimum);
         try {
             var wire = reply.draft();
             var budget = change != null && change.budgetCents() != null ? BigDecimal.valueOf(change.budgetCents(), 2) : spec.budget();
@@ -66,7 +72,8 @@ class MealPlanWorkflow {
                     allocations, spec.first(), basket, used(kept, requested, wire.recipes(), allocations));
             if (wire.recipes().size() != spec.days() || basket == null && (!purchases.isEmpty() || wire.totalCents() != 0)
                     || change != null && change.recipe() != null
-                    && !wire.recipes().get(change.recipe().day() - 1).equals(change.recipe().recipeId())
+                    && !IntStream.range(0, wire.recipes().size()).allMatch(i -> wire.recipes().get(i).equals(
+                            i + 1 == change.recipe().day() ? change.recipe().recipeId() : original.meals().get(i).recipeId()))
                     || requested != null && !draft.consents().contains(requested)
                     || !valid(draft, facts)) throw new RecommendationClient.Failure("INVALID_RESPONSE");
             return new Proposal(reply.outcome(), draft, reply.problems());
@@ -200,7 +207,11 @@ class MealPlanWorkflow {
     record Change(Long budgetCents, Integer servings, Boolean includePantry, RecipeChoice recipe,
                   MealPlanStore.Consent substitution) {}
     record RecipeChoice(Integer day, UUID recipeId) {}
-    record Proposal(Outcome outcome, MealPlanStore.Draft draft, List<String> problems) {}
+    record Proposal(Outcome outcome, MealPlanStore.Draft draft, List<String> problems, Long minimumFeasibleCents) {
+        Proposal(Outcome outcome, MealPlanStore.Draft draft, List<String> problems) {
+            this(outcome, draft, problems, null);
+        }
+    }
     private record Input(UUID snapshotId, Operation operation, CognitiveSnapshot catalog, List<String> times,
                          int servings, long budgetCents, Set<String> allergies, Set<String> diets, List<Lot> pantry,
                          Map<UUID, Instant> offerStorage, WireDraft previous, WireChange change,
@@ -223,7 +234,7 @@ class MealPlanWorkflow {
                     entry.expiry().toString(), entry.storageUntil() == null ? null : entry.storageUntil().toString());
         }
     }
-    private record Reply(UUID snapshotId, Outcome outcome, WireDraft draft, List<String> problems) {}
+    private record Reply(UUID snapshotId, Outcome outcome, WireDraft draft, List<String> problems, Long minimumFeasibleCents) {}
     private record WireDraft(List<UUID> recipes, List<Use> allocations, UUID storeId, List<Line> items, long totalCents) {
         static WireDraft from(MealPlanStore.Draft draft) {
             var basket = draft.basket();

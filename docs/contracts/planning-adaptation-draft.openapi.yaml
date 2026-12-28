@@ -423,7 +423,10 @@ components:
           type: array
           maxItems: 20
           uniqueItems: true
-          items: {enum: [BUDGET, STOCK, EXPIRY, SAFETY, UNVERIFIED_FACT, INPUT_REQUIRED, PREFERENCE_CHANGED]}
+          items: {enum: [BUDGET, STOCK, EXPIRY, SAFETY, UNVERIFIED_FACT, INPUT_REQUIRED, PREFERENCE_CHANGED, INGREDIENT_UNAVAILABLE, ALLERGEN_UNVERIFIED, DIET_UNVERIFIED, STORAGE_UNVERIFIED, ALLERGY_RESTRICTION, DIET_INCOMPATIBLE, SUBSTITUTION_UNSUPPORTED, SEARCH_LIMIT, NO_VALIDATED_SCHEDULE]}
+        minimumFeasibleCost:
+          description: Minimum purchase cost over fully searched, verified schedules when budget is the sole established blocker.
+          $ref: '#/components/schemas/Money'
       allOf:
         - if: {properties: {outcome: {enum: [INFEASIBLE, NEEDS_CLARIFICATION]}}}
           then: {properties: {drafts: {maxItems: 0}, reasons: {minItems: 1}}}

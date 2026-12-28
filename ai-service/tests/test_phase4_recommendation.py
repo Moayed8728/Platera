@@ -49,7 +49,7 @@ def test_v2_contract_and_deterministic_fixture(client, case):
     if case == "success":
         # Preserve the original shared fixture; Phase 6 adds factual explanations.
         expected = json.loads(json.dumps(FIXTURE[case]["response"]))
-        assert result["ruleVersion"] == "en-ms-grammar-v3-dev1+symbolic-search-mamdani-v2"
+        assert result["ruleVersion"] == "en-ms-grammar-v4-dev1+symbolic-search-mamdani-v2"
         expected["ruleVersion"] = result["ruleVersion"]
         for actual_row, expected_row in zip(result["results"], expected["results"], strict=True):
             assert 1 <= len(actual_row["explanation"]) <= 500

@@ -1153,7 +1153,7 @@ void main() {
       await tester.tap(find.text('Check this change'));
       await tester.pumpAndSettle();
       expect(find.text('That change doesn\'t work'), findsOneWidget);
-      expect(find.textContaining('no longer fits the budget'), findsOneWidget);
+      expect(find.textContaining('cost more than this budget'), findsOneWidget);
       expect(container.read(planProvider)!.saved!.budget, '40.00');
     });
   });

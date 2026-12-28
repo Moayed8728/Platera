@@ -396,6 +396,7 @@ class PlanResult {
     this.plan,
     this.evidence = const [],
     this.quote,
+    this.minimumFeasibleCost,
   });
 
   factory PlanResult.fromJson(Map<String, dynamic> json) {
@@ -415,6 +416,7 @@ class PlanResult {
       outcome: outcome,
       drafts: drafts,
       reasons: (json['reasons'] as List<dynamic>).cast<String>(),
+      minimumFeasibleCost: json['minimumFeasibleCost'] as String?,
       plan: plan == null
           ? null
           : (id: plan['planId'] as String, version: plan['version'] as int),
@@ -435,6 +437,7 @@ class PlanResult {
   final PlanOutcome outcome;
   final List<PlanDraft> drafts;
   final List<String> reasons;
+  final String? minimumFeasibleCost;
   final ({String id, int version})? plan;
   final List<({String reason, String subjectId})> evidence;
 

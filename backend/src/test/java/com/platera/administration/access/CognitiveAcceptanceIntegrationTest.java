@@ -383,7 +383,8 @@ class CognitiveAcceptanceIntegrationTest {
         for (var request : List.of(allergy, planRequest(snapshot(owner), lots, "USER_STATED_NONE", List.of("vegan")))) {
             var answer = json(send(owner, post(PLANS), request), 200);
             assertThat(JsonPath.<String>read(answer, "$.outcome")).isEqualTo("NEEDS_CLARIFICATION");
-            assertThat(JsonPath.<List<String>>read(answer, "$.reasons")).containsExactly("UNVERIFIED_FACT");
+            assertThat(JsonPath.<List<String>>read(answer, "$.reasons"))
+                    .containsExactly(request == allergy ? "ALLERGEN_UNVERIFIED" : "DIET_UNVERIFIED");
             assertThat(JsonPath.<List<?>>read(answer, "$.drafts")).isEmpty();
         }
         assertThat(rows("meal_plan", owner)).isZero();

@@ -1,5 +1,11 @@
 # Phase 6 follow-up: language, context and personalization
 
+The later [v4 safety and planning study](../handovers/PHASE6-COGNITIVE-ACCEPTANCE.md)
+traces the reviewed short-allergy and zero-exclusion defect to the parser's
+default positive scope. It covers span-preserving normalization, the shared
+candidate registry, the bounded budget diagnostic and the evidence carried
+through Java and Flutter.
+
 28 December 2026. Follow-up to merged PR #136 (`fa1c8fb`), based on main `7efb24d`.
 Moayed Mohamed's work with disclosed Codex assistance. See the
 [engineering results](../evaluation/phase6/language-context-v1/REPORT.md) and

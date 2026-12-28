@@ -54,6 +54,8 @@ Future<bool> showConfirmationDialog(
   return await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
+          // Long questions stay readable with large text.
+          scrollable: true,
           title: Text(title),
           content: Text(message),
           actions: [

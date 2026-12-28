@@ -10,6 +10,7 @@ import '../../marketplace/presentation/marketplace_imagery.dart';
 import '../data/cognitive_fixtures.dart';
 import '../data/cognitive_providers.dart';
 import '../data/cognitive_repository.dart';
+import '../recommendation.dart';
 
 /// The accepted PLATERA accent pair, also used on the profile header.
 const forest = Color(0xFF183D32);
@@ -518,6 +519,11 @@ class CognitiveError extends StatelessWidget {
     return ErrorState(message: cognitiveMessage(error), retry: retry);
   }
 }
+
+/// Where a request can be changed: its conversation or the Meals screen.
+String requestPath(MealRequest? request) => request?.conversation == null
+    ? '/customer/meals'
+    : '/customer/meals/conversation';
 
 void showNote(BuildContext context, String message) =>
     ScaffoldMessenger.of(context)

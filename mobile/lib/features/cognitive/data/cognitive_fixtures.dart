@@ -5,12 +5,15 @@ import '../../marketplace/data/marketplace_repository.dart';
 import '../recommendation.dart';
 import 'cognitive_models.dart';
 import 'cognitive_repository.dart';
+import 'conversation_fixtures.dart';
 
 /// Synthetic, in-memory double of the cognitive contracts for debug previews
 /// and tests. It follows the contract rules (versions, replay, consent), but
 /// its answers are fixed samples over the synthetic Marketplace catalogue.
 /// It performs no reasoning and never recognises a photo.
-class SyntheticCognitiveRepository implements CognitiveRepository {
+class SyntheticCognitiveRepository
+    with SyntheticConversations
+    implements CognitiveRepository {
   SyntheticCognitiveRepository({this.changeOnFirstCheck = false});
 
   /// The next plan check reports sold-out carrots once.
@@ -133,6 +136,9 @@ class SyntheticCognitiveRepository implements CognitiveRepository {
   /// The same sentence forms as Java, over the sample ingredients.
   @override
   Future<RecommendationResponse> recommend(MealRequest request) async {
+    if (request.conversation case final conversation?) {
+      return recommend(MealRequest(sentenceFor(conversation)));
+    }
     final text = _prompts[request.text] ?? request.text;
     final form = RegExp(
       r'^RM ?(\d+(?:\.\d{1,2})?) for (\d+)(?: (using|without|with) (.+))?$',

@@ -19,6 +19,13 @@ typedef PlannerSeed = ({
   Set<String> diets,
 });
 
+/// A seed from a remembered conversation. The customer confirms the allergy
+/// and the diet again before anything is planned with them.
+class RememberedNeeds {
+  const RememberedNeeds(this.seed);
+  final PlannerSeed seed;
+}
+
 final _snapshotProvider = FutureProvider.autoDispose<PlanSnapshot>(
   (ref) => ref.watch(cognitiveRepositoryProvider).planSnapshot(),
   retry: (_, _) => null,
@@ -27,8 +34,9 @@ final _snapshotProvider = FutureProvider.autoDispose<PlanSnapshot>(
 /// Collects the constraints for a two or three day plan. Java and the
 /// planning engine decide every meal, amount and price.
 class PlannerScreen extends ConsumerStatefulWidget {
-  const PlannerScreen({this.seed, super.key});
+  const PlannerScreen({this.seed, this.remembered = false, super.key});
   final PlannerSeed? seed;
+  final bool remembered;
 
   @override
   ConsumerState<PlannerScreen> createState() => _PlannerScreenState();
@@ -43,6 +51,7 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
 
   /// Null until the customer says; silence is never read as "no allergies".
   late bool? _hasAllergies = _allergies.isEmpty ? null : true;
+  late bool _needsChecked = !widget.remembered;
   bool _usePantry = false;
   bool _accepted = false;
   bool _busy = false;
@@ -60,6 +69,8 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
       ? 'Say whether anyone has an allergy.'
       : _hasAllergies! && _allergies.isEmpty
       ? 'Choose the allergies to avoid.'
+      : !_needsChecked
+      ? 'Confirm the allergies and diet.'
       : !_accepted
       ? 'Accept how your needs are stored.'
       : null;
@@ -184,6 +195,16 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
         selected: _diets,
         onChanged: (value) => setState(() => _diets = value),
       ),
+      if (widget.remembered)
+        CheckboxListTile(
+          contentPadding: EdgeInsets.zero,
+          controlAffinity: ListTileControlAffinity.leading,
+          title: const Text(
+            'The allergies and diet above are right for everyone eating',
+          ),
+          value: _needsChecked,
+          onChanged: (value) => setState(() => _needsChecked = value ?? false),
+        ),
       PantrySwitch(
         value: _usePantry,
         onChanged: (value) => setState(() => _usePantry = value),

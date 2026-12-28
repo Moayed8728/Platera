@@ -51,7 +51,7 @@ class _BasketReviewScreenState extends ConsumerState<BasketReviewScreen> {
   /// Asks the same question again: only Java can issue a fresh quote.
   void _askAgain(MealRequest source) {
     ref.read(assistantProvider.notifier).ask(source);
-    context.go('/customer/meals');
+    context.go(requestPath(source));
   }
 
   Future<void> _confirm(BasketReview review, CartQuote quote) async {

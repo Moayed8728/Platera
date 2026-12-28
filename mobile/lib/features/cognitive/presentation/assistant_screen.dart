@@ -11,6 +11,7 @@ import '../../marketplace/presentation/cart_widgets.dart';
 import '../../marketplace/presentation/marketplace_imagery.dart';
 import '../data/cognitive_models.dart';
 import '../data/cognitive_providers.dart';
+import '../data/conversation_providers.dart';
 import '../recommendation.dart';
 import 'cognitive_widgets.dart';
 import 'result_screen.dart';
@@ -160,6 +161,8 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
     // Signing in as someone else must not show the previous request.
     ref.listen(assistantProvider, (previous, next) {
       if (next.request case final request?) {
+        // Shown in its own conversation, not here.
+        if (request.conversation != null) return;
         // An applied what-if brings its own request.
         if (request != previous?.request) {
           if (request.text != _text.text.trim()) _text.text = request.text;
@@ -177,7 +180,10 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
         _ingredients = const [];
       });
     });
-    final assistant = ref.watch(assistantProvider);
+    final current = ref.watch(assistantProvider);
+    final assistant = current.request?.conversation == null
+        ? current
+        : const AssistantState();
     final busy = _sending || (assistant.answer?.isLoading ?? false);
     return ShoppingPage(
       children: [
@@ -216,8 +222,10 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
                         .read(assistantProvider.notifier)
                         .ask(assistant.request!),
                   ),
-                  data: (response) =>
-                      _Answer(request: assistant.request!, response: response),
+                  data: (response) => AssistantAnswer(
+                    request: assistant.request!,
+                    response: response,
+                  ),
                 ),
               ),
             },
@@ -476,11 +484,11 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
   }
 }
 
-class _Shortcuts extends StatelessWidget {
+class _Shortcuts extends ConsumerWidget {
   const _Shortcuts();
 
   @override
-  Widget build(BuildContext context) => LayoutBuilder(
+  Widget build(BuildContext context, WidgetRef ref) => LayoutBuilder(
     builder: (context, constraints) {
       final large = MediaQuery.textScalerOf(context).scale(16) > 22;
       final columns = large ? 1 : (constraints.maxWidth >= 600 ? 4 : 2);
@@ -489,7 +497,15 @@ class _Shortcuts extends StatelessWidget {
         spacing: 10,
         runSpacing: 10,
         children: [
-          for (final (icon, title, detail, path) in const [
+          for (final (icon, title, detail, path) in [
+            // Only offered when this PLATERA server has the service.
+            if (ref.watch(conversationMemoryProvider).hasValue)
+              (
+                Icons.forum_outlined,
+                'Conversations',
+                'Ask follow-ups',
+                'conversation',
+              ),
             (Icons.kitchen, 'Pantry', 'What you have', 'pantry'),
             (Icons.center_focus_strong, 'Scan', 'Add an ingredient', 'camera'),
             (Icons.calendar_month, 'Meal plans', 'Two or three days', 'plans'),
@@ -537,8 +553,12 @@ class _Shortcuts extends StatelessWidget {
   );
 }
 
-class _Answer extends ConsumerWidget {
-  const _Answer({required this.request, required this.response});
+class AssistantAnswer extends ConsumerWidget {
+  const AssistantAnswer({
+    required this.request,
+    required this.response,
+    super.key,
+  });
   final MealRequest request;
   final RecommendationResponse response;
 
@@ -547,7 +567,9 @@ class _Answer extends ConsumerWidget {
     final asked = response.budget == null || response.servings == null
         ? 'your request'
         : 'RM ${response.budget} for ${response.servings}';
-    final canVary = response.onlyBudgetAndServings;
+    // In a conversation, a follow-up message does what a what-if does here.
+    final canVary =
+        response.onlyBudgetAndServings && request.conversation == null;
     switch (response.outcome) {
       case RecommendationOutcome.recommended:
         return Column(

@@ -2,7 +2,7 @@
 
 Omar Qaid's part of [ADR 0006](../decisions/0006-conversational-context-proposal.md) and the [context proposal](COGNITIVE_CONTEXT_PROPOSAL.md). 29 December 2026, Refs #43. Prepared with AI assistance (Claude Code).
 
-**Status: draft. Nobody has approved it, and nothing here is built.** Flutter and Java work starts after the [approvals](#approvals). Example data: [conversation-context.json](fixtures/conversation-context.json).
+**Status: revised for the lead decision of 29 December 2026. Qaid and Elnamla approval of this revision remains pending. Nothing here is built.** Flutter and Java work starts after the [approvals](#approvals). Example data: [conversation-context.json](fixtures/conversation-context.json).
 
 ## What the current proposal is missing
 
@@ -12,7 +12,7 @@ Omar Qaid's part of [ADR 0006](../decisions/0006-conversational-context-proposal
 | 2 | Nothing says how confirmed facts become a meal match | `POST /recommendations` accepts a conversation and its revision instead of text |
 | 3 | After a restart the app has no conversation ID, and it must not keep one on the phone | A list of the customer's own active conversations. The customer picks one; the app never picks |
 | 4 | Expired is `410`, but [ADR 0005](../decisions/0005-phase4-cognitive-access-and-privacy.md) says never to tell expired from missing or foreign | `404` for all three |
-| 5 | Three active conversations | One. Starting over deletes the old one. This is simpler to see, and less is stored |
+| 5 | Active conversation count | Lead selects at most three. Starting over deletes the explicitly selected context; other contexts require explicit selection |
 | 6 | "Retained preferences" could mean this conversation or for good | This conversation only. Lasting preferences stay in Personalization, with its own consent |
 
 ## Operations
@@ -24,7 +24,7 @@ All are under `/api/v1`, for signed-in customers. Java takes the customer from t
 | `GET /conversation-memory` | – | `enabled`, `version` |
 | `PATCH /conversation-memory` | `enabled`, `expectedVersion`, like `/cognitive-preferences` | The new setting. Turning it off deletes every conversation in the same transaction |
 | `POST /conversations` | `text`, `consentVersion` | `201`, a [turn](#a-turn) |
-| `GET /conversations` | – | Own active conversations: none or one |
+| `GET /conversations` | – | Own active conversations: zero to three, explicitly selected |
 | `GET /conversations/{id}` | – | The conversation |
 | `POST /conversations/{id}/turns` | `text`, `expectedRevision` | A turn. Nothing has changed yet |
 | `POST /conversations/{id}/confirmations` | `proposalId`, `expectedRevision`, `acceptSafetyChange` | The conversation with its next revision |
@@ -68,7 +68,7 @@ Creating and confirming need an `Idempotency-Key`. The same key and body give th
 
 | # | Question | Who | Suggestion |
 |---|---|---|---|
-| 1 | May allergy and diet codes be stored? | Omar Elnamla | Diets yes. For allergies, store only that one was mentioned, not which. One-meal matching refuses them today anyway, and the planner asks again |
+| 1 | May allergy and diet codes be stored? | Omar Elnamla reviews revised lead decision | Store normalized allergy codes with separate explicit memory consent. No raw medical statements. Preserve Java safety validation and fail safely for unavailable, expired or ambiguous context |
 | 2 | How long? | Omar Elnamla | As proposed: 30 minutes idle, 2 hours at most |
 | 3 | Disabled accounts, rate limits and backups | Omar Elnamla | Delete when the account is disabled; share the recommendation limit; state the backup period in the notice |
 | 4 | Are gaps 1 to 6 answered correctly? | All three | – |
@@ -100,8 +100,23 @@ Consent off and on; first message, follow-up and correction; unclear message cha
 
 ## Approvals
 
+The lead selected exact normalized allergy codes on 29 December 2026 with separate
+explicit consent, 30-minute idle expiry, a two-hour absolute ceiling and at most
+three contexts. Context deletion and reset take effect immediately. Authorization
+is customer-scoped, unaffected restrictions survive every revision, and Java
+independently validates safety against fresh authoritative facts. Raw medical
+statements are never persisted. This replaces the earlier flag-only suggestion.
+The earlier team approvals reported by the lead do not establish approval of this
+revision. Qaid and Elnamla must explicitly approve this revised design.
+
+Qaid's proposed 404 for foreign/missing/expired contexts still conflicts with the
+ADR's 410 for expired contexts. Elnamla must resolve this privacy behavior before
+integration. Controller/store allocation, backup retention, account disablement,
+rate limits and exact DTOs must also be settled. The lead coordinates the next
+available Flyway version after these decisions and the required merged reservation.
+
 | Owner | Part | Approved |
 |---|---|---|
 | Omar Qaid | Customer flow and app contract | **Approved, 29 December 2026**, as written in [the decision](#omar-qaids-decision) |
 | Omar Elnamla | Consent, storage, retention, ownership, deletion | **Pending** |
-| Moayed Mohamed | Final contract, Python input and output, migration | **Pending** |
+| Moayed Mohamed | Exact normalized allergy codes, separate consent, 30-minute idle and two-hour absolute expiry, maximum three contexts, immediate reset/deletion, preserved safety restrictions | **Lead decision recorded, 29 December 2026. Revised owner approvals and migration allocation pending.** |

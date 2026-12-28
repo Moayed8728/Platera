@@ -132,3 +132,10 @@ Sources: [independent evaluation](../handovers/PHASE6-INDEPENDENT-EVALUATION.md)
 - An impossible plan can be reported as an unfinished check ([customer review of PR #141](../handovers/MKT-PHASE6-REFINEMENT.md#customer-review-of-pr-141)).
 - Seven proposed rules for the next model tests are not accepted yet.
 - Elnamla's review of the changed sign-in start-up code is not recorded.
+
+## 29 December follow-up
+
+The earlier findings above are historical. The public shared replay reached 35/37
+under commit 1408da2. The [schedule follow-up](phase-6-schedule-completeness.md)
+explains removal of the extra schedule cutoff, the exhaustive comparison and the
+lead's revised memory decision requiring Qaid and Elnamla review.

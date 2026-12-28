@@ -122,6 +122,25 @@ def test_plan_distinguishes_infeasible_unknown_and_search_cap(scenario):
     assert plan_meals(graph, request, (), storage, limits=Limits(maximum_states=1)).outcome == "INCOMPLETE"
 
 
+def test_schedule_search_uses_remaining_resources_after_64_schedules(scenario):
+    graph, request, storage = scenario
+    raw = graph.snapshot.model_dump(mode="json")
+    recipe = raw["recipes"][0]
+    # Duplicate recipes create 120 three-day schedules with the same small basket.
+    raw["recipes"] = [dict(recipe, id=str(UUID(int=900 + index))) for index in range(8)]
+    graph = KnowledgeGraph(Snapshot.model_validate(raw))
+    request = replace(request, times=(*request.times, request.times[0] + timedelta(days=2)),
+                      budget_cents=10000)
+    answer = plan_meals(graph, request, (), storage, limits=Limits(maximum_seconds=10))
+    assert answer.outcome == "FEASIBLE"
+    assert answer.complete and answer.minimum_cost_proven
+    capped = plan_meals(graph, request, (), storage, limits=Limits(maximum_states=1))
+    assert capped.outcome == "INCOMPLETE"
+    assert not capped.complete and not capped.minimum_cost_proven
+    assert capped.reasons == ("SEARCH_LIMIT",)
+    assert capped.minimum_feasible_cents is None
+
+
 def test_budget_is_proven_despite_unrelated_unverified_pantry(scenario):
     graph, request, storage = scenario
     chicken = graph.snapshot.listings[0]

@@ -1,0 +1,62 @@
+{
+  "evidence": "SYNTHETIC_DEVELOPMENT",
+  "seed": 20261229,
+  "worlds": 1500,
+  "outcomes": {
+    "recommendation": {
+      "NEEDS_CLARIFICATION": 649,
+      "NO_FEASIBLE_RECIPE": 350,
+      "RECOMMENDED": 501
+    },
+    "plan": {
+      "FEASIBLE": 481,
+      "INFEASIBLE": 472,
+      "NEEDS_CLARIFICATION": 547
+    },
+    "what-if": {
+      "FEASIBLE": 328,
+      "INCOMPLETE": 75,
+      "INFEASIBLE": 543,
+      "NEEDS_CLARIFICATION": 554
+    },
+    "what-if one meal": {
+      "FEASIBLE": 264,
+      "INFEASIBLE": 177,
+      "NEEDS_CLARIFICATION": 40
+    },
+    "repair": {
+      "FEASIBLE": 307,
+      "INFEASIBLE": 74,
+      "NEEDS_CLARIFICATION": 78
+    }
+  },
+  "brokenRules": 0,
+  "examples": [],
+  "seconds": 50.8,
+  "largeKitchens": {
+    "3 recipes": {
+      "kitchens": 60,
+      "planExists": 48,
+      "planFound": 45,
+      "existsButNotFound": 3,
+      "foundAtLowestCost": 43,
+      "brokenRules": 0
+    },
+    "5 recipes": {
+      "kitchens": 60,
+      "planExists": 46,
+      "planFound": 30,
+      "existsButNotFound": 16,
+      "foundAtLowestCost": 15,
+      "brokenRules": 0
+    },
+    "8 recipes": {
+      "kitchens": 60,
+      "planExists": 53,
+      "planFound": 32,
+      "existsButNotFound": 21,
+      "foundAtLowestCost": 8,
+      "brokenRules": 0
+    }
+  }
+}

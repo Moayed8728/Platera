@@ -1,6 +1,6 @@
 """Check the hard rules of recommendations, plans, repairs and what-ifs on random synthetic kitchens.
 
-    uv --directory ai-service run --locked python ../scripts/phase6_invariants.py [--worlds 400] [--out <new file>.json]
+    uv --directory ai-service run --locked python ../scripts/phase6_invariants.py [--worlds 400] [--large 0] [--out <new file>.json]
 
 The rules and the cheapest possible cost are calculated here from the raw case with whole numbers and fractions. None of
 the service's own validators or safety decisions are used, so a mistake there does not hide itself. Everything is invented:
@@ -31,6 +31,7 @@ SEED = 20270113
 NOW = datetime(2027, 1, 13, 8, tzinfo=timezone.utc)
 NAMES = ("chicken breast", "broccoli", "cauliflower", "rice", "tofu")
 ALLERGENS = ("milk", "egg", "peanuts")
+UNMATCHED = {"egg"}  # The contract code is "eggs". A list with a code that nobody can match proves nothing.
 LIMITS = Limits(maximum_seconds=5.0)
 
 
@@ -114,7 +115,8 @@ def allowed(case, constraints, kind, subject):
         return False
     fact = case["facts"].get((kind, subject))
     diets = all(fact and diet in fact.diets_supported and diet not in fact.diets_blocked for diet in constraints.diets)
-    allergens = all(fact and fact.complete_allergens is not None and item not in fact.complete_allergens for item in constraints.allergies)
+    allergens = all(fact and fact.complete_allergens is not None and item not in fact.complete_allergens
+                    and not UNMATCHED & {item, *fact.complete_allergens} for item in constraints.allergies)
     return diets and allergens
 
 
@@ -265,6 +267,19 @@ def audit_plan(case, request, plan, lots, consents, storage):
     return broken
 
 
+def explanation_problems(least, budget, result):
+    """Is what the customer reads about money true? `least` is the exact lowest cost, or None if no budget is enough."""
+    claimed, blamed = result.minimum_feasible_cents, "BUDGET_EXCEEDED" in result.reasons
+    broken = []
+    if claimed is not None and claimed != least:
+        broken.append("names a wrong lowest cost")
+    if blamed and least is None:
+        broken.append("blames the budget although no budget is enough")
+    if result.outcome == "INFEASIBLE" and not blamed and least is not None and least > budget:
+        broken.append("hides that the budget is too small")
+    return broken
+
+
 def outcome_problems(case, request, lots, consents, storage, result):
     """Does the outcome agree with the exact calculation?"""
     if result.plan:
@@ -275,10 +290,11 @@ def outcome_problems(case, request, lots, consents, storage, result):
         elif result.minimum_cost_proven and result.plan.basket.cost_cents != least:
             broken.append("claims the lowest cost wrongly")
         return broken
-    if result.outcome == "INFEASIBLE":
+    if result.outcome == "INFEASIBLE" or "BUDGET_EXCEEDED" in result.reasons:
         least = plan_oracle(case, request, lots, consents, storage)
-        if least is not None and least <= request.budget_cents:
+        if result.outcome == "INFEASIBLE" and least is not None and least <= request.budget_cents:
             return ["says impossible although a plan exists"]
+        return explanation_problems(least, request.budget_cents, result)
     return []
 
 
@@ -319,6 +335,34 @@ def change_of(case, request, rng):
     return {"requested_substitution": consent}, request, case["lots"], (*case["consents"], consent)
 
 
+def meal_change_problems(case, request, plan, rng):
+    """The customer asks for another meal on one day of a saved plan. Every other day has to stay as it was."""
+    recipes = {UUID(row["id"]): row for row in case["snapshot"]["recipes"]}
+    saved = tuple(meal.recipe for meal in plan.meals)
+    day, wanted = rng.randint(1, len(saved)), rng.choice(sorted(recipes))
+    schedule = tuple(wanted if number == day else recipe for number, recipe in enumerate(saved, 1))
+    answer = what_if(graph_of(case), request, case["lots"], case["storage"], consents=case["consents"], limits=LIMITS,
+                     recipe_choice=(day, wanted), original_schedule=saved).proposed
+    if answer.plan:
+        broken = audit_plan(case, request, answer.plan, case["lots"], case["consents"], case["storage"])
+        got = tuple(meal.recipe for meal in answer.plan.meals)
+        if got[day - 1] != wanted:
+            broken.append("not the meal that was asked for")
+        if any(new != old for number, (new, old) in enumerate(zip(got, saved), 1) if number != day):
+            broken.append("changed a day nobody asked about")
+        return answer.outcome, broken
+    if answer.outcome == "INFEASIBLE":
+        pantry = defaultdict(Fraction)
+        for lot in usable_lots(case, case["lots"], request.constraints, request.times[-1]):
+            pantry[lot.ingredient] += lot.quantity
+        cost = cheapest(case, [(recipes[key], request.servings) for key in schedule], request.constraints, case["consents"], pantry,
+                        usable_listings(case, request.constraints, request.times[-1], case["storage"]))
+        if cost is not None and cost <= request.budget_cents:
+            return answer.outcome, ["says impossible although the changed plan exists"]
+        return answer.outcome, explanation_problems(cost, request.budget_cents, answer)
+    return answer.outcome, []
+
+
 def recommendation_problems(case, rng):
     """The whole path from a sentence to baskets, with one meal."""
     budget, servings = rng.choice((8, 20, 45)), rng.randint(1, 4)
@@ -356,6 +400,43 @@ def recommendation_problems(case, rng):
     return result.outcome, broken
 
 
+def large_world(rng, recipes):
+    """A kitchen with a fuller catalogue and complete evidence, so that only the budget and the search limit matter."""
+    ingredients = [uid(3, n) for n in range(1, 13)]
+    snapshot = {"referenceTime": NOW.isoformat(), "text": "Invented", "substitutions": [],
+                "ingredients": [{"id": str(item), "name": f"food {chr(97 + n)}", "aliases": []} for n, item in enumerate(ingredients)],
+                "recipes": [{"id": str(uid(6, n)), "name": f"Recipe {n}", "baseServings": 2, "preparationMinutes": 20, "provenance": "Invented",
+                             "ingredients": [{"ingredientId": str(item), "quantity": str(rng.choice((100, 150, 200, 300))), "unit": "G"}
+                                             for item in rng.sample(ingredients, rng.randint(2, 4))]} for n in range(1, recipes + 1)],
+                "listings": [{"id": str(uid(5, n)), "storeId": str(uid(2, 1 + n % 2)), "productId": str(uid(4, n)),
+                              "ingredientId": str(ingredients[n // 2 % 12]), "name": f"Pack {n}", "packageUnit": "G",
+                              "packageQuantity": str(rng.choice((100, 250, 400, 500))), "discountedPrice": f"{rng.randint(2, 12)}.00",
+                              "availablePackages": rng.randint(3, 8), "expiresAt": (NOW + timedelta(hours=200)).isoformat()} for n in range(1, 49)]}
+    request = PlanningInput(tuple(NOW + timedelta(hours=5, days=day) for day in range(3)), 2, rng.choice((1500, 2000, 2500, 3000, 4000)), Constraints())
+    return {"snapshot": snapshot, "facts": {}, "lots": (), "consents": (), "request": request,
+            "storage": {uid(5, n): NOW + timedelta(hours=200) for n in range(1, 49)}}
+
+
+def run_large(worlds, seed=SEED):
+    """How often the search limit hides a plan that exists. A measurement: giving up is honest, so it breaks no rule."""
+    rows = {}
+    for recipes in (3, 5, 8):
+        counts, broken = Counter(), []
+        for number in range(worlds):
+            case = large_world(random.Random(f"{seed}:large:{recipes}:{number}"), recipes)
+            request = case["request"]
+            result = plan_meals(graph_of(case), request, (), case["storage"], limits=LIMITS)
+            least = plan_oracle(case, request, (), (), case["storage"])
+            exists = least is not None and least <= request.budget_cents
+            counts["planExists"] += exists
+            counts["planFound"] += bool(result.plan)
+            counts["existsButNotFound"] += exists and not result.plan
+            counts["foundAtLowestCost"] += bool(result.plan) and result.plan.basket.cost_cents == least
+            broken += outcome_problems(case, request, (), (), case["storage"], result)
+        rows[f"{recipes} recipes"] = {"kitchens": worlds, **counts, "brokenRules": len(broken)}
+    return rows
+
+
 def run(worlds, seed=SEED):
     counts, broken, started = defaultdict(Counter), [], time.monotonic()
     for number in range(worlds):
@@ -373,7 +454,12 @@ def run(worlds, seed=SEED):
         arguments, wanted, lots, consents = change_of(case, request, rng)
         answer = what_if(graph, request, case["lots"], case["storage"], consents=case["consents"], limits=LIMITS, **arguments).proposed
         problems = audit_plan(case, wanted, answer.plan, lots, consents, case["storage"]) if answer.plan else []
+        if not answer.plan and "requested_substitution" not in arguments:
+            problems = outcome_problems(case, wanted, lots, consents, case["storage"], answer)
         note("what-if", answer.outcome, problems)
+        if result.plan and len(result.plan.meals) == len(request.times):
+            # Its own random numbers, so that the other steps stay comparable with earlier records.
+            note("what-if one meal", *meal_change_problems(case, request, result.plan, random.Random(f"{seed}:{number}:meal")))
         if result.plan and result.plan.basket.lines:
             later, before = shaken(case, result.plan, rng), repr(result.plan)
             fixed = repair_plan(graph_of(later), result.plan, case["lots"], later["storage"], consents=case["consents"], limits=LIMITS)
@@ -394,10 +480,15 @@ def run(worlds, seed=SEED):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--worlds", type=int, default=400)
+    parser.add_argument("--large", type=int, default=0, help="kitchens per catalogue size for the search limit measurement")
     parser.add_argument("--seed", type=int, default=SEED)
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
-    report = json.dumps(run(args.worlds, args.seed), indent=2) + "\n"
+    result = run(args.worlds, args.seed)
+    if args.large:
+        result["largeKitchens"] = run_large(args.large, args.seed)
+        result["brokenRules"] += sum(row["brokenRules"] for row in result["largeKitchens"].values())
+    report = json.dumps(result, indent=2) + "\n"
     if args.out:
         with args.out.open("x", encoding="utf-8", newline="\n") as stream:
             stream.write(report)

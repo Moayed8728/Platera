@@ -277,9 +277,11 @@ def plan_meals(graph, request, lots, offer_storage, consents=(), *, original=Non
     failed = []
     complete = True
     states = limits.maximum_states
-    for index, schedule in enumerate(schedules):
+    # Enumeration is lazy and shares the basket state budget and wall deadline.
+    # A separate schedule-count cutoff would discard work within those limits.
+    for schedule in schedules:
         seconds = deadline - monotonic()
-        if index >= 64 or states <= 0 or seconds <= 0:
+        if states <= 0 or seconds <= 0:
             complete = False
             break
         options = replace(limits, maximum_seconds=seconds, maximum_states=states)

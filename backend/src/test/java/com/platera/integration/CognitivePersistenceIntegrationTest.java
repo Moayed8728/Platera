@@ -215,7 +215,7 @@ class CognitivePersistenceIntegrationTest {
 
     private static void assertRefused(ResultActions plan) throws Exception {
         plan.andExpect(jsonPath("$.outcome").value("NEEDS_CLARIFICATION"))
-                .andExpect(jsonPath("$.reasons[0]").value("UNVERIFIED_FACT"))
+                .andExpect(jsonPath("$.reasons[0]").value("STORAGE_UNVERIFIED"))
                 .andExpect(jsonPath("$.drafts").isEmpty());
     }
 

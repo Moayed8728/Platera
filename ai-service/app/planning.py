@@ -166,7 +166,7 @@ def _assemble(graph, request, schedule, basket, lots):
     ))
 
 
-def _source_problems(graph, eligible, schedule, constraints, pantry, lots, storage):
+def _source_problems(graph, eligible, schedule, constraints, pantry, lots, last_meal):
     """Report only blockers on unmet requirements, never unrelated catalog rows."""
     problems = set()
     fixed = defaultdict(Fraction)
@@ -189,7 +189,7 @@ def _source_problems(graph, eligible, schedule, constraints, pantry, lots, stora
             blocked = set()
             for offer in matching:
                 if offer.id not in eligible.offers:
-                    blocked.add("STORAGE_UNVERIFIED" if storage.get(offer.id) is None else "EXPIRY_OR_STORAGE_CHANGED")
+                    blocked.add("EXPIRY_OR_STORAGE_CHANGED" if offer.expiresAt <= last_meal else "STORAGE_UNVERIFIED")
                     continue
                 checks = graph.validate_candidate(option.ingredient, offer.id, constraints)
                 if graph.decision(checks) == "PASS":
@@ -294,7 +294,7 @@ def plan_meals(graph, request, lots, offer_storage, consents=(), *, original=Non
                 minimums.append(diagnostic.cost_cents)
             else:
                 every_schedule_priced = False
-                problems.update(_source_problems(graph, eligible, schedule, request.constraints, pantry, lots, offer_storage))
+                problems.update(_source_problems(graph, eligible, schedule, request.constraints, pantry, lots, request.times[-1]))
             continue
         recipe_ids = tuple(day.recipe for day in schedule)
         price_order = basket.cost_cents, recipe_ids, basket.lines

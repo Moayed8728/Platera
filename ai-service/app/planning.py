@@ -65,6 +65,7 @@ class PlanResult:
     complete: bool = True
     minimum_cost_proven: bool = False
     reasons: tuple[str, ...] = ()
+    minimum_feasible_cents: int | None = None
 
 
 @dataclass(frozen=True)
@@ -165,6 +166,63 @@ def _assemble(graph, request, schedule, basket, lots):
     ))
 
 
+def _source_problems(graph, eligible, schedule, constraints, pantry, lots, last_meal):
+    """Report only blockers on unmet requirements, never unrelated catalog rows."""
+    problems = set()
+    fixed = defaultdict(Fraction)
+    requirements = [r for day in schedule for r in day.requirements]
+    for requirement in requirements:
+        if len(requirement.options) == 1:
+            option = requirement.options[0]
+            fixed[option.ingredient, option.unit] += option.quantity
+    for requirement in requirements:
+        blockers = []
+        for option in requirement.options:
+            key = option.ingredient, option.unit
+            available = pantry.get(key, Fraction(0))
+            need = max(option.quantity, fixed[key])
+            if available >= need:
+                blockers.append(set())
+                continue
+            matching = [o for o in graph.offers.values() if (o.ingredientId, o.packageUnit) == key]
+            by_store = defaultdict(Fraction)
+            blocked = set()
+            for offer in matching:
+                if offer.id not in eligible.offers:
+                    blocked.add("EXPIRY_OR_STORAGE_CHANGED" if offer.expiresAt <= last_meal else "STORAGE_UNVERIFIED")
+                    continue
+                checks = graph.validate_candidate(option.ingredient, offer.id, constraints)
+                if graph.decision(checks) == "PASS":
+                    by_store[offer.storeId] += offer.availablePackages * Fraction(offer.packageQuantity)
+                else:
+                    blocked.update(_safety_problems(checks))
+            if available + max(by_store.values(), default=Fraction(0)) >= need:
+                blockers.append(set())
+                continue
+            if any((lot.ingredient, lot.unit) == key and lot.storage_valid_until is None for lot in lots):
+                blocked.add("STORAGE_UNVERIFIED")
+            if by_store:
+                blocked.add("INSUFFICIENT_STOCK")
+            blockers.append(blocked or {"INGREDIENT_UNAVAILABLE"})
+        if blockers and all(blockers):
+            problems.update(set.union(*blockers))
+    return problems
+
+
+def _safety_problems(evidence):
+    codes = {
+        ("K-ALLERGY", "UNKNOWN"): "ALLERGEN_UNVERIFIED",
+        ("K-ALLERGY", "BLOCK"): "ALLERGY_RESTRICTION",
+        ("K-DIET", "UNKNOWN"): "DIET_UNVERIFIED",
+        ("K-DIET", "BLOCK"): "DIET_INCOMPATIBLE",
+        ("K-EXCLUSION", "BLOCK"): "INGREDIENT_EXCLUDED",
+        ("K-SUB-UNIT", "BLOCK"): "SUBSTITUTION_UNSUPPORTED",
+        ("K-REQUIRED", "BLOCK"): "REQUIRED_INGREDIENT_ABSENT",
+        ("K-TIME", "BLOCK"): "PREPARATION_LIMIT",
+    }
+    return {codes[key] for row in evidence if (key := (row.rule, row.decision)) in codes}
+
+
 def plan_meals(graph, request, lots, offer_storage, consents=(), *, original=None, recipe_choice=None,
                required_recipe=None, fixed_recipes=None, limits=Limits()):
     """Read-only planner. Provider must establish storage and pickup evidence before calling."""
@@ -207,6 +265,9 @@ def plan_meals(graph, request, lots, offer_storage, consents=(), *, original=Non
         schedules = _original_first(first, schedules)
 
     best = None
+    problems = set()
+    minimums = []
+    every_schedule_priced = True
     complete = True
     states = limits.maximum_states
     for index, schedule in enumerate(schedules):
@@ -221,6 +282,19 @@ def plan_meals(graph, request, lots, offer_storage, consents=(), *, original=Non
         complete &= basket.complete
         unknown |= basket.outcome == "NEEDS_CLARIFICATION"
         if basket.cost_cents is None:
+            seconds = deadline - monotonic()
+            diagnostic = None
+            if basket.complete and states > 0 and seconds > 0:
+                diagnostic = search_schedule(eligible, schedule, 999999999999, request.constraints,
+                        pantry, replace(limits, maximum_seconds=seconds, maximum_states=states), consents)
+                states -= diagnostic.expanded_states + diagnostic.package_states
+                complete &= diagnostic.complete
+            if diagnostic and diagnostic.optimal and diagnostic.cost_cents is not None:
+                problems.add("BUDGET_EXCEEDED")
+                minimums.append(diagnostic.cost_cents)
+            else:
+                every_schedule_priced = False
+                problems.update(_source_problems(graph, eligible, schedule, request.constraints, pantry, lots, request.times[-1]))
             continue
         recipe_ids = tuple(day.recipe for day in schedule)
         price_order = basket.cost_cents, recipe_ids, basket.lines
@@ -240,13 +314,22 @@ def plan_meals(graph, request, lots, offer_storage, consents=(), *, original=Non
         has_all_sources = len(usable_lots) == len(lots) and len(eligible.offers) == len(graph.offers)
         return PlanResult("FEASIBLE", _assemble(eligible, request, best[1], best[2], usable_lots),
                           complete, complete and not unknown and has_all_sources and original is None)
+    selected_ids = set((fixed_recipes or {}).values())
+    if recipe_choice:
+        selected_ids.add(recipe_choice[1])
+    for day in derived:
+        if day.outcome != "KNOWLEDGE_READY" and (not selected_ids or day.recipe in selected_ids):
+            problems.update(_safety_problems(day.evidence))
+    if required_recipe and not minimums and not problems:
+        problems.add("SUBSTITUTION_UNSUPPORTED")
     if not complete:
-        return PlanResult("INCOMPLETE", complete=False, reasons=("SEARCH_LIMIT",))
-    if unknown:
-        return PlanResult("NEEDS_CLARIFICATION", reasons=("AUTHORITATIVE_EVIDENCE_REQUIRED",))
-    if len(usable_lots) < len(lots) or len(eligible.offers) < len(graph.offers):
-        return PlanResult("NEEDS_CLARIFICATION", reasons=("HORIZON_SOURCE_EVIDENCE_REQUIRED",))
-    return PlanResult("INFEASIBLE", reasons=("NO_SCHEDULE_WITHIN_VALIDATED_STOCK_AND_BUDGET",))
+        return PlanResult("INCOMPLETE", complete=False, reasons=tuple(sorted(problems | {"SEARCH_LIMIT"})))
+    unresolved = {"ALLERGEN_UNVERIFIED", "DIET_UNVERIFIED", "STORAGE_UNVERIFIED"}
+    if problems & unresolved or (unknown and not problems):
+        return PlanResult("NEEDS_CLARIFICATION", reasons=tuple(sorted(problems or {"AUTHORITATIVE_EVIDENCE_REQUIRED"})))
+    minimum = min(minimums) if minimums and every_schedule_priced and not unknown and problems == {"BUDGET_EXCEEDED"} else None
+    return PlanResult("INFEASIBLE", reasons=tuple(sorted(problems or {"NO_VALIDATED_SCHEDULE"})),
+                      minimum_feasible_cents=minimum)
 
 
 def _original_first(original, schedules):
@@ -275,7 +358,7 @@ def repair_plan(graph, original, lots, offer_storage, *, budget_cents=None, cons
             problems.add("BUDGET_EXCEEDED")
     result = plan_meals(graph, request, lots, offer_storage, consents, original=original, limits=limits)
     if not result.plan:
-        return Repair(original, result, tuple(sorted(problems or {"SOURCE_OR_CONSTRAINT_CHANGED"})), (), (), None)
+        return Repair(original, result, tuple(sorted(problems)), (), (), None)
     revised = result.plan
     after = dict(revised.basket.lines)
     edits = tuple((key, before.get(key, 0), after.get(key, 0))

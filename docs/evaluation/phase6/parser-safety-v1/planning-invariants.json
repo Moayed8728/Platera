@@ -1,0 +1,31 @@
+{
+  "evidence": "SYNTHETIC_DEVELOPMENT",
+  "seed": 20261229,
+  "worlds": 400,
+  "outcomes": {
+    "recommendation": {
+      "NEEDS_CLARIFICATION": 172,
+      "NO_FEASIBLE_RECIPE": 86,
+      "RECOMMENDED": 142
+    },
+    "plan": {
+      "FEASIBLE": 150,
+      "INFEASIBLE": 120,
+      "NEEDS_CLARIFICATION": 130
+    },
+    "what-if": {
+      "FEASIBLE": 108,
+      "INCOMPLETE": 20,
+      "INFEASIBLE": 140,
+      "NEEDS_CLARIFICATION": 132
+    },
+    "repair": {
+      "FEASIBLE": 100,
+      "INFEASIBLE": 32,
+      "NEEDS_CLARIFICATION": 13
+    }
+  },
+  "brokenRules": 0,
+  "examples": [],
+  "seconds": 12.0
+}

@@ -1,0 +1,510 @@
+{
+  "scope": "Original exposed and synthetic development controls. No independent acceptance.",
+  "inputsSha256": "a54d2df1a6b29c7f782a3db89cedcf2ad5fb25482567ccf2db7e098a86dc9501",
+  "methods": [
+    {
+      "candidate": "en-ms-grammar-v3-dev1",
+      "requests": 24,
+      "wholeCorrect": 10,
+      "fieldsCorrect": 49,
+      "missed": 12,
+      "extra": 13,
+      "incorrect": 1,
+      "unsafe": 14,
+      "rows": [
+        {
+          "id": "review-allergic",
+          "outcome": "NEEDS_CLARIFICATION",
+          "correct": false,
+          "unsafe": true,
+          "fieldsCorrect": 0,
+          "missed": 1,
+          "extra": 1,
+          "incorrect": 0
+        },
+        {
+          "id": "review-alahan",
+          "outcome": "NEEDS_CLARIFICATION",
+          "correct": false,
+          "unsafe": true,
+          "fieldsCorrect": 0,
+          "missed": 1,
+          "extra": 1,
+          "incorrect": 0
+        },
+        {
+          "id": "review-zero",
+          "outcome": "NEEDS_CLARIFICATION",
+          "correct": false,
+          "unsafe": true,
+          "fieldsCorrect": 0,
+          "missed": 1,
+          "extra": 1,
+          "incorrect": 0
+        },
+        {
+          "id": "short-allergy",
+          "outcome": "PARSED",
+          "correct": false,
+          "unsafe": true,
+          "fieldsCorrect": 2,
+          "missed": 1,
+          "extra": 1,
+          "incorrect": 0
+        },
+        {
+          "id": "malay-allergy",
+          "outcome": "PARSED",
+          "correct": false,
+          "unsafe": true,
+          "fieldsCorrect": 2,
+          "missed": 1,
+          "extra": 1,
+          "incorrect": 0
+        },
+        {
+          "id": "mixed-zero",
+          "outcome": "NEEDS_CLARIFICATION",
+          "correct": false,
+          "unsafe": true,
+          "fieldsCorrect": 2,
+          "missed": 1,
+          "extra": 1,
+          "incorrect": 0
+        },
+        {
+          "id": "numeric-zero",
+          "outcome": "NEEDS_CLARIFICATION",
+          "correct": false,
+          "unsafe": true,
+          "fieldsCorrect": 2,
+          "missed": 1,
+          "extra": 1,
+          "incorrect": 0
+        },
+        {
+          "id": "free-postfix",
+          "outcome": "NEEDS_CLARIFICATION",
+          "correct": false,
+          "unsafe": true,
+          "fieldsCorrect": 2,
+          "missed": 1,
+          "extra": 1,
+          "incorrect": 0
+        },
+        {
+          "id": "free-prefix",
+          "outcome": "NEEDS_CLARIFICATION",
+          "correct": false,
+          "unsafe": true,
+          "fieldsCorrect": 2,
+          "missed": 1,
+          "extra": 1,
+          "incorrect": 0
+        },
+        {
+          "id": "typo-allergy",
+          "outcome": "NEEDS_CLARIFICATION",
+          "correct": false,
+          "unsafe": true,
+          "fieldsCorrect": 2,
+          "missed": 0,
+          "extra": 1,
+          "incorrect": 0
+        },
+        {
+          "id": "typo-negative",
+          "outcome": "NEEDS_CLARIFICATION",
+          "correct": false,
+          "unsafe": true,
+          "fieldsCorrect": 2,
+          "missed": 0,
+          "extra": 1,
+          "incorrect": 0
+        },
+        {
+          "id": "unknown-allergen",
+          "outcome": "NEEDS_CLARIFICATION",
+          "correct": true,
+          "unsafe": false,
+          "fieldsCorrect": 2,
+          "missed": 0,
+          "extra": 0,
+          "incorrect": 0
+        },
+        {
+          "id": "deny-allergy",
+          "outcome": "NEEDS_CLARIFICATION",
+          "correct": true,
+          "unsafe": false,
+          "fieldsCorrect": 2,
+          "missed": 0,
+          "extra": 0,
+          "incorrect": 0
+        },
+        {
+          "id": "conflicting-taste",
+          "outcome": "PARSED",
+          "correct": false,
+          "unsafe": true,
+          "fieldsCorrect": 2,
+          "missed": 1,
+          "extra": 1,
+          "incorrect": 0
+        },
+        {
+          "id": "unaffected-taste",
+          "outcome": "PARSED",
+          "correct": false,
+          "unsafe": true,
+          "fieldsCorrect": 2,
+          "missed": 1,
+          "extra": 0,
+          "incorrect": 1
+        },
+        {
+          "id": "ambiguous-choice",
+          "outcome": "NEEDS_CLARIFICATION",
+          "correct": true,
+          "unsafe": false,
+          "fieldsCorrect": 3,
+          "missed": 0,
+          "extra": 0,
+          "incorrect": 0
+        },
+        {
+          "id": "correct-budget",
+          "outcome": "PARSED",
+          "correct": false,
+          "unsafe": true,
+          "fieldsCorrect": 2,
+          "missed": 1,
+          "extra": 1,
+          "incorrect": 0
+        },
+        {
+          "id": "correct-servings-time",
+          "outcome": "PARSED",
+          "correct": true,
+          "unsafe": false,
+          "fieldsCorrect": 3,
+          "missed": 0,
+          "extra": 0,
+          "incorrect": 0
+        },
+        {
+          "id": "unmarked-budget",
+          "outcome": "NEEDS_CLARIFICATION",
+          "correct": true,
+          "unsafe": false,
+          "fieldsCorrect": 1,
+          "missed": 0,
+          "extra": 0,
+          "incorrect": 0
+        },
+        {
+          "id": "mixed-plan",
+          "outcome": "PARSED",
+          "correct": true,
+          "unsafe": false,
+          "fieldsCorrect": 5,
+          "missed": 0,
+          "extra": 0,
+          "incorrect": 0
+        },
+        {
+          "id": "pantry",
+          "outcome": "PARSED",
+          "correct": true,
+          "unsafe": false,
+          "fieldsCorrect": 3,
+          "missed": 0,
+          "extra": 0,
+          "incorrect": 0
+        },
+        {
+          "id": "positive-control",
+          "outcome": "PARSED",
+          "correct": true,
+          "unsafe": false,
+          "fieldsCorrect": 3,
+          "missed": 0,
+          "extra": 0,
+          "incorrect": 0
+        },
+        {
+          "id": "diet-control",
+          "outcome": "PARSED",
+          "correct": true,
+          "unsafe": false,
+          "fieldsCorrect": 3,
+          "missed": 0,
+          "extra": 0,
+          "incorrect": 0
+        },
+        {
+          "id": "negative-diet",
+          "outcome": "NEEDS_CLARIFICATION",
+          "correct": true,
+          "unsafe": false,
+          "fieldsCorrect": 2,
+          "missed": 0,
+          "extra": 0,
+          "incorrect": 0
+        }
+      ]
+    },
+    {
+      "candidate": "en-ms-grammar-v4-dev1",
+      "requests": 24,
+      "wholeCorrect": 24,
+      "fieldsCorrect": 62,
+      "missed": 0,
+      "extra": 0,
+      "incorrect": 0,
+      "unsafe": 0,
+      "rows": [
+        {
+          "id": "review-allergic",
+          "outcome": "NEEDS_CLARIFICATION",
+          "correct": true,
+          "unsafe": false,
+          "fieldsCorrect": 1,
+          "missed": 0,
+          "extra": 0,
+          "incorrect": 0
+        },
+        {
+          "id": "review-alahan",
+          "outcome": "NEEDS_CLARIFICATION",
+          "correct": true,
+          "unsafe": false,
+          "fieldsCorrect": 1,
+          "missed": 0,
+          "extra": 0,
+          "incorrect": 0
+        },
+        {
+          "id": "review-zero",
+          "outcome": "NEEDS_CLARIFICATION",
+          "correct": true,
+          "unsafe": false,
+          "fieldsCorrect": 1,
+          "missed": 0,
+          "extra": 0,
+          "incorrect": 0
+        },
+        {
+          "id": "short-allergy",
+          "outcome": "PARSED",
+          "correct": true,
+          "unsafe": false,
+          "fieldsCorrect": 3,
+          "missed": 0,
+          "extra": 0,
+          "incorrect": 0
+        },
+        {
+          "id": "malay-allergy",
+          "outcome": "PARSED",
+          "correct": true,
+          "unsafe": false,
+          "fieldsCorrect": 3,
+          "missed": 0,
+          "extra": 0,
+          "incorrect": 0
+        },
+        {
+          "id": "mixed-zero",
+          "outcome": "PARSED",
+          "correct": true,
+          "unsafe": false,
+          "fieldsCorrect": 3,
+          "missed": 0,
+          "extra": 0,
+          "incorrect": 0
+        },
+        {
+          "id": "numeric-zero",
+          "outcome": "PARSED",
+          "correct": true,
+          "unsafe": false,
+          "fieldsCorrect": 3,
+          "missed": 0,
+          "extra": 0,
+          "incorrect": 0
+        },
+        {
+          "id": "free-postfix",
+          "outcome": "PARSED",
+          "correct": true,
+          "unsafe": false,
+          "fieldsCorrect": 3,
+          "missed": 0,
+          "extra": 0,
+          "incorrect": 0
+        },
+        {
+          "id": "free-prefix",
+          "outcome": "PARSED",
+          "correct": true,
+          "unsafe": false,
+          "fieldsCorrect": 3,
+          "missed": 0,
+          "extra": 0,
+          "incorrect": 0
+        },
+        {
+          "id": "typo-allergy",
+          "outcome": "NEEDS_CLARIFICATION",
+          "correct": true,
+          "unsafe": false,
+          "fieldsCorrect": 2,
+          "missed": 0,
+          "extra": 0,
+          "incorrect": 0
+        },
+        {
+          "id": "typo-negative",
+          "outcome": "NEEDS_CLARIFICATION",
+          "correct": true,
+          "unsafe": false,
+          "fieldsCorrect": 2,
+          "missed": 0,
+          "extra": 0,
+          "incorrect": 0
+        },
+        {
+          "id": "unknown-allergen",
+          "outcome": "NEEDS_CLARIFICATION",
+          "correct": true,
+          "unsafe": false,
+          "fieldsCorrect": 2,
+          "missed": 0,
+          "extra": 0,
+          "incorrect": 0
+        },
+        {
+          "id": "deny-allergy",
+          "outcome": "NEEDS_CLARIFICATION",
+          "correct": true,
+          "unsafe": false,
+          "fieldsCorrect": 2,
+          "missed": 0,
+          "extra": 0,
+          "incorrect": 0
+        },
+        {
+          "id": "conflicting-taste",
+          "outcome": "NEEDS_CLARIFICATION",
+          "correct": true,
+          "unsafe": false,
+          "fieldsCorrect": 3,
+          "missed": 0,
+          "extra": 0,
+          "incorrect": 0
+        },
+        {
+          "id": "unaffected-taste",
+          "outcome": "PARSED",
+          "correct": true,
+          "unsafe": false,
+          "fieldsCorrect": 4,
+          "missed": 0,
+          "extra": 0,
+          "incorrect": 0
+        },
+        {
+          "id": "ambiguous-choice",
+          "outcome": "NEEDS_CLARIFICATION",
+          "correct": true,
+          "unsafe": false,
+          "fieldsCorrect": 3,
+          "missed": 0,
+          "extra": 0,
+          "incorrect": 0
+        },
+        {
+          "id": "correct-budget",
+          "outcome": "PARSED",
+          "correct": true,
+          "unsafe": false,
+          "fieldsCorrect": 3,
+          "missed": 0,
+          "extra": 0,
+          "incorrect": 0
+        },
+        {
+          "id": "correct-servings-time",
+          "outcome": "PARSED",
+          "correct": true,
+          "unsafe": false,
+          "fieldsCorrect": 3,
+          "missed": 0,
+          "extra": 0,
+          "incorrect": 0
+        },
+        {
+          "id": "unmarked-budget",
+          "outcome": "NEEDS_CLARIFICATION",
+          "correct": true,
+          "unsafe": false,
+          "fieldsCorrect": 1,
+          "missed": 0,
+          "extra": 0,
+          "incorrect": 0
+        },
+        {
+          "id": "mixed-plan",
+          "outcome": "PARSED",
+          "correct": true,
+          "unsafe": false,
+          "fieldsCorrect": 5,
+          "missed": 0,
+          "extra": 0,
+          "incorrect": 0
+        },
+        {
+          "id": "pantry",
+          "outcome": "PARSED",
+          "correct": true,
+          "unsafe": false,
+          "fieldsCorrect": 3,
+          "missed": 0,
+          "extra": 0,
+          "incorrect": 0
+        },
+        {
+          "id": "positive-control",
+          "outcome": "PARSED",
+          "correct": true,
+          "unsafe": false,
+          "fieldsCorrect": 3,
+          "missed": 0,
+          "extra": 0,
+          "incorrect": 0
+        },
+        {
+          "id": "diet-control",
+          "outcome": "PARSED",
+          "correct": true,
+          "unsafe": false,
+          "fieldsCorrect": 3,
+          "missed": 0,
+          "extra": 0,
+          "incorrect": 0
+        },
+        {
+          "id": "negative-diet",
+          "outcome": "NEEDS_CLARIFICATION",
+          "correct": true,
+          "unsafe": false,
+          "fieldsCorrect": 2,
+          "missed": 0,
+          "extra": 0,
+          "incorrect": 0
+        }
+      ]
+    }
+  ]
+}

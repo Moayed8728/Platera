@@ -100,6 +100,7 @@ class PlanResponse(WireModel):
     outcome: Literal["FEASIBLE", "NEEDS_CLARIFICATION", "INFEASIBLE", "INCOMPLETE"]
     draft: Previous | None = None
     problems: list[str] = Field(default_factory=list, max_length=20)
+    minimumFeasibleCents: int | None = Field(default=None, ge=1, le=999999999999)
 
 
 def _quantity(value):
@@ -147,7 +148,8 @@ def propose(request: PlanRequest) -> PlanResponse:
         result, _ = run_workflow(PlanCommand(facts, desired))
     if result.plan is None:
         return PlanResponse(snapshotId=request.snapshotId, outcome=result.outcome,
-                            problems=sorted(set(problems + list(result.reasons))))
+                            problems=sorted(set(problems + list(result.reasons))),
+                            minimumFeasibleCents=result.minimum_feasible_cents)
     plan = result.plan
 
     def allocation(day, use):

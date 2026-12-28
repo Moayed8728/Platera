@@ -106,9 +106,15 @@ void main() {
     final other = await file('other/keep.txt');
 
     await deletePickerCopies(scaled, sweep: true);
-    expect(await cache.list().map((entry) => entry.path).toList(), [
-      other.parent.path,
-    ]);
+    final remaining = await cache.list().toList();
+    expect(remaining, hasLength(1));
+    expect(
+      await FileSystemEntity.identical(
+        remaining.single.path,
+        other.parent.path,
+      ),
+      isTrue,
+    );
 
     // A photo that wasn't resized is returned from its own folder.
     final original = await file('$uuid/photo.jpg');

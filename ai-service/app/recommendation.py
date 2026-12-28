@@ -15,7 +15,7 @@ from app.ranking import RankCandidate, rank_baskets
 from app.search import Limits, search_basket
 from app.snapshot import Amount, Money, Note, PositiveCount, Quantity, Snapshot, Timestamp, Unit, WireModel
 from app.understanding import UnderstoodRequest
-from app.understanding_v3 import understand_request
+from app.parser_selection import LIVE_PARSER, parse_request
 
 
 class ReviewedSafetyFact(WireModel):
@@ -123,7 +123,7 @@ class LegacyResult(WireModel):
 class RecommendationResult(WireModel):
     contractVersion: Literal[2] = 2
     snapshotId: UUID
-    ruleVersion: str = "en-ms-grammar-v3-dev1+symbolic-search-mamdani-v2"
+    ruleVersion: str = LIVE_PARSER + "+symbolic-search-mamdani-v2"
     outcome: Literal["RECOMMENDED", "NEEDS_CLARIFICATION", "NO_FEASIBLE_RECIPE", "INCOMPLETE"]
     parsed: Parsed
     clarifications: list[str] = Field(max_length=25)
@@ -162,7 +162,7 @@ def compute_recommendations(snapshot: RecommendationSnapshot | Snapshot,
     graph = KnowledgeGraph(Snapshot.model_validate(snapshot.model_dump(
         mode="json", include=set(Snapshot.model_fields))), facts)
     pantry, consents = _confirmed(snapshot, graph)
-    request = interpretation if interpretation is not None else understand_request(snapshot.text, graph.snapshot.ingredients)
+    request = interpretation if interpretation is not None else parse_request(snapshot.text, graph.snapshot.ingredients)
 
     def resolve(names):
         return sorted({graph.resolve(name) for name in names} - {None})

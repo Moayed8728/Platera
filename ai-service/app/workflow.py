@@ -16,7 +16,7 @@ from app.planning import (
 from app.recommendation import LegacyResult, RecommendationResult, RecommendationSnapshot, compute_recommendations
 from app.snapshot import Snapshot
 from app.understanding import UnderstoodRequest
-from app.understanding_v3 import understand_request
+from app.parser_selection import parse_request
 
 
 @dataclass(frozen=True)
@@ -97,7 +97,7 @@ def _dispatch(state: WorkflowState) -> str:
 def _interpret(state: WorkflowState) -> dict:
     command = state["command"]
     assert isinstance(command, RecommendationCommand)
-    return {"interpretation": understand_request(command.snapshot.text, command.snapshot.ingredients),
+    return {"interpretation": parse_request(command.snapshot.text, command.snapshot.ingredients),
             "path": ("interpret",)}
 
 

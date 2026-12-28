@@ -76,7 +76,14 @@ Initial `matching-embeddings-v1/v1b` failed on an expired implicit HF token; v1c
 completed after disabling implicit authentication. Initial language receipts and
 classical optimizer failures are preserved. No protected scientific run was made.
 
-Actual checks, final commit and CI link are supplied in the branch handoff. The
+Model/runtime source commit: `bc5ea981ef82f1ad5199c34573d5541425bfbc1c`.
+The [frozen declaration](../evaluation/phase6/candidate-submission-v1.json) records
+14 candidate/baseline entries, fixed settings, artifact hashes and bundle checksum.
+The original English baseline function body was compared against the archived
+Phase 5 source and is unchanged except its private function name. This is a
+developer declaration, not an independent approval.
+
+Actual checks, final delivery commit and CI link are supplied in the branch handoff. The
 following recorded evidence is already available:
 
 - Local Python/service/scripts regression: **532 passed, 11 optional-dependency

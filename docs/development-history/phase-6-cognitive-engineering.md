@@ -43,6 +43,10 @@ Name accuracy asks whether the final ingredient or unmatched answer is correct.
 Pair F1 measures a different task: correct positive name/ingredient pairs among
 all 48 candidates. They must not be reported interchangeably. An exact matcher
 can get unmatched cases right while recognizing none of the actual products.
+`original_matching_comparison.py` also benchmarks the unchanged old ANN/DNN on
+the new public corpus, using their original thresholds and validating numeric
+replay. It never reads their old protected names or labels. That comparison changes
+both training data and representation, so it cannot isolate a pretrained-only effect.
 
 Sigmoid/softmax scores are not automatically calibrated real-world probabilities.
 A model can be confidently wrong. The first DNN settings maximized development

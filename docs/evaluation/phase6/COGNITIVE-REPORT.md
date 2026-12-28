@@ -62,6 +62,14 @@ are unmatched-name rejections, **not successful ingredient recognition**.
 Pair F1, language slices, false matches and all seeds are retained in the
 [actual report](results-v1/matching/report.json).
 
+An additional [same-corpus comparison](original-matching-development-v1.json)
+ran the original frozen Phase 5 ANN/DNN on these **new public development** inputs,
+against all 48 canonical English names, with their original weights and thresholds:
+ANN **111/308 (36.04%)**, DNN **118/308 (38.31%)**. Numeric batched inference was
+checked against the original matcher. This does not repeat either protected test.
+The new system changes training data and bilingual metadata as well as representations,
+so the difference cannot be attributed to pretrained embeddings alone.
+
 The accuracy winner accepted too many development negatives. A separate
 validation-only calibration, **without changing trained weights**, targets at most
 2% unsupported acceptance. It leaves the proposed independent 5% rule unchanged:
@@ -122,7 +130,7 @@ or accuracy threshold was used to change its regularization. [Converged receipt]
 ## Performance and model provenance
 
 Measured hardware reports **RTX 3050 Ti Laptop, 4,096 MiB**, rather than the task's
-shortened RTX 3050 name. Training peak allocated CUDA memory was 379,003,392 bytes;
+shortened RTX 3050 name. Vision training peak allocated CUDA memory was 379,003,392 bytes;
 this excludes driver/context overhead and is not whole-machine memory use.
 The fixed optional experiment environment is isolated from the live service and
 original training lockfiles.

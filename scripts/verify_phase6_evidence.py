@@ -57,6 +57,13 @@ def verify(root=ROOT):
     classical = json.loads((supplemental / "classical-vision/report.json").read_text())
     assert classical["converged"] is True
     assert max(classical["actualIterations"]) < classical["maxIterations"]
+    original = json.loads((evidence / "original-matching-development-v1.json").read_text())
+    assert original["productionActivation"] == "WITHHELD"
+    for method in original["methods"].values():
+        assert method["weightsChanged"] is False and method["thresholdsChanged"] is False
+        assert method["names"] == 308
+        assert method["namesCorrect"] == method["knownCorrect"] + method["unknownTotal"] - method["unknownAccepted"]
+        assert abs(method["nameAccuracy"] - method["namesCorrect"] / method["names"]) < 1e-12
     return {"hashedPublishedFiles": checked, "matchingMethodsReconciled": len(matching["methods"]),
             "visionMethodsReconciled": len(vision["methods"]), "protectedScoringExecuted": False}
 

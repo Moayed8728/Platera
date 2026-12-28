@@ -1,0 +1,94 @@
+{
+  "scope": "Original unchanged models on NEW synthetic DEVELOPMENT validation, not a repeated protected evaluation",
+  "productionActivation": "WITHHELD",
+  "originalManifestSha256": "16032c0a9b12181a912aa9a188ed76d2abb04198ba43a85f4318315d4d56f8bf",
+  "datasetSha256": "716a9461ac9a551137cabd466f4242dd3e354442b1f72289539becefb3efe519",
+  "featureBuildingSeconds": 1.4713202000129968,
+  "methods": {
+    "ann": {
+      "namesCorrect": 111,
+      "names": 308,
+      "nameAccuracy": 0.36038961038961037,
+      "pairPrecision": 0.5555555555555556,
+      "pairRecall": 0.025380710659898477,
+      "pairF1": 0.04854368932038835,
+      "pairConfusionTN_FP_FN_TP": [
+        14583,
+        4,
+        192,
+        5
+      ],
+      "pairCount": 14784,
+      "coverage": 0.025974025974025976,
+      "unknownAccepted": 4,
+      "unknownTotal": 111,
+      "knownWrongMatch": 0,
+      "knownCorrect": 4,
+      "knownTotal": 197,
+      "threshold": 0.93,
+      "margin": 0.05,
+      "slices": {
+        "en": {
+          "correct": 33,
+          "total": 99
+        },
+        "ms": {
+          "correct": 33,
+          "total": 99
+        },
+        "mixed": {
+          "correct": 45,
+          "total": 110
+        }
+      },
+      "artifactSha256": "09c17e2b7025be5ffe79dce3ce4b208909176f752b11a9dcb10a23f20bd62abf",
+      "modelVersion": "cog-005-preliminary-family-v1-ann",
+      "weightsChanged": false,
+      "thresholdsChanged": false,
+      "batchedHeadInferenceSeconds": 0.1488169999793172
+    },
+    "dnn": {
+      "namesCorrect": 118,
+      "names": 308,
+      "nameAccuracy": 0.38311688311688313,
+      "pairPrecision": 0.6666666666666666,
+      "pairRecall": 0.04060913705583756,
+      "pairF1": 0.07655502392344497,
+      "pairConfusionTN_FP_FN_TP": [
+        14583,
+        4,
+        189,
+        8
+      ],
+      "pairCount": 14784,
+      "coverage": 0.022727272727272728,
+      "unknownAccepted": 0,
+      "unknownTotal": 111,
+      "knownWrongMatch": 0,
+      "knownCorrect": 7,
+      "knownTotal": 197,
+      "threshold": 0.76,
+      "margin": 0.05,
+      "slices": {
+        "en": {
+          "correct": 34,
+          "total": 99
+        },
+        "ms": {
+          "correct": 33,
+          "total": 99
+        },
+        "mixed": {
+          "correct": 51,
+          "total": 110
+        }
+      },
+      "artifactSha256": "5365b6ad8cb355a16ab18957c468cd942b37ae46bd3eb18d3cd814860cfa2404",
+      "modelVersion": "cog-005-preliminary-family-v1-dnn",
+      "weightsChanged": false,
+      "thresholdsChanged": false,
+      "batchedHeadInferenceSeconds": 0.07272629998624325
+    }
+  },
+  "comparisonLimit": "The new pipeline changes development training data and bilingual metadata as well as representations; not a pretrained-only causal ablation."
+}

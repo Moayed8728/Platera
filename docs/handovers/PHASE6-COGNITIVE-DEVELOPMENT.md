@@ -96,6 +96,9 @@ following recorded evidence is already available:
 
 - `adapter-benchmark-v1.json`: actual CPU/CUDA timings; default withheld-loading
   refusals, malformed-image refusals and zero request-derived cache writes.
+- `original-matching-development-v1.json`: the unchanged original ANN/DNN on the
+  new synthetic development corpus, **111/308 and 118/308**, original thresholds.
+  This fills the original-model comparison without rerunning protected tests.
 - `submission-adapter-smoke-v1.json`: **16/16** adapters exercised using a synthetic
   request and one approved original **TRAIN** photo. Not an accuracy experiment.
 - `live-integration-v2.json`: **9/9**, live Java/PostgreSQL/FastAPI after main sync.

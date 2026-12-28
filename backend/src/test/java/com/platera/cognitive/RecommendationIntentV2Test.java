@@ -18,7 +18,7 @@ class RecommendationIntentV2Test {
             new CognitiveSnapshot.Ingredient(CAULIFLOWER, "cauliflower", List.of()));
 
     @ParameterizedTest
-    @ValueSource(strings = {"RM30 for two", "Budget RM30, 2 people", "30 ringgit untuk dua orang",
+    @ValueSource(strings = {"RM30 for two", "RM30.0 for two", "Budget RM30, 2 people", "30 ringgit untuk dua orang",
             "Need to feed two people, budget is RM30", "We are two people and we can spend RM30",
             "RM30 dinner for a family of two", "Cook for two people under RM30"})
     void derivesBudgetAndServingsIndependently(String text) {
@@ -36,6 +36,19 @@ class RecommendationIntentV2Test {
         assertEquals(Set.of(BROCCOLI), value.preferred());
         assertEquals(30, value.maximumMinutes());
         assertEquals(Set.of(BROCCOLI), RecommendationIntentV2.parse("RM40 for two; broccoli", KNOWN).orElseThrow().preferred());
+    }
+
+    @Test
+    void genericChickenResolvesOnlyForASoftRequestWithOneCatalogChoice() {
+        String text = "I have RM15 for chicken and broccoli for 2.";
+        var result = RecommendationIntentV2.parse(text, KNOWN).orElseThrow();
+        assertEquals(Set.of(CHICKEN, BROCCOLI), result.preferred());
+        assertTrue(result.required().isEmpty());
+        var ambiguous = new java.util.ArrayList<>(KNOWN);
+        ambiguous.add(new CognitiveSnapshot.Ingredient(new UUID(0, 4), "chicken thigh", List.of()));
+        assertTrue(RecommendationIntentV2.parse(text, ambiguous).isEmpty());
+        assertTrue(RecommendationIntentV2.parse("RM15 for two without chicken", KNOWN).isEmpty());
+        assertTrue(RecommendationIntentV2.parse("RM15 for two using chicken", KNOWN).isEmpty());
     }
 
     @ParameterizedTest

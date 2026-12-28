@@ -1,0 +1,35 @@
+{
+  "evidence": "SYNTHETIC_DEVELOPMENT",
+  "seed": 20261229,
+  "worlds": 0,
+  "outcomes": {},
+  "brokenRules": 0,
+  "examples": [],
+  "seconds": 0.0,
+  "largeKitchens": {
+    "3 recipes": {
+      "kitchens": 60,
+      "planExists": 48,
+      "planFound": 48,
+      "existsButNotFound": 0,
+      "foundAtLowestCost": 48,
+      "brokenRules": 0
+    },
+    "5 recipes": {
+      "kitchens": 60,
+      "planExists": 46,
+      "planFound": 46,
+      "existsButNotFound": 0,
+      "foundAtLowestCost": 43,
+      "brokenRules": 0
+    },
+    "8 recipes": {
+      "kitchens": 60,
+      "planExists": 53,
+      "planFound": 40,
+      "existsButNotFound": 13,
+      "foundAtLowestCost": 12,
+      "brokenRules": 0
+    }
+  }
+}

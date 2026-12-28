@@ -1,0 +1,23 @@
+{
+  "candidate": "en-ms-grammar-v5-dev1",
+  "status": "DEVELOPMENT_CANDIDATE_PENDING_FRESH_INDEPENDENT_ACCEPTANCE",
+  "runtimeSelection": "Code pin in app.parser_selection.LIVE_PARSER. Docker and local FastAPI both use it. No mutable environment flag.",
+  "sourceSha256": {
+    "ai-service/app/parser_selection.py": "556ce90172a42ff17656b62d27087277aa2cc3412d37939a0ec1cad8d1274b31",
+    "ai-service/app/understanding_v4.py": "d592937116c576872d9d65a738cc6ebd652f48dd0261c69a64a092ad33eb1311",
+    "ai-service/app/understanding_v3.py": "d3bac457f9305bd6d128364b8dfa0804031b314545d2bf8e2c3186564182326c",
+    "ai-service/app/understanding.py": "e7832e7f52145a253b772dc65573ab60a0d2c9285ba5986894ac1a5c34a4e267",
+    "ai-service/app/request_language.py": "6d496381966f83832be97bc98602da6c1285307322e9835f699b83dd19c659a8",
+    "ai-service/app/snapshot.py": "65173b2819e2ff780c72c05adc4f95c313495383de21b08d0b81ec6c89eea7f4",
+    "scripts/phase6_parser_candidate.py": "fdbf84b3cc25adb22f2ad7e8973b06a997d5572c891fc954cedf645e1463f49d",
+    "docs/evaluation/phase6/request-patterns-development.json": "05bd9ff2441e4c229c6bf23e68868a916bcbce8d4499e12115a5f9cd1ce343ea",
+    "ai-service/app/understanding_v5.py": "4231a7bae497b00780d56416c630bb637ca17736262a1ad1283ba1ab4e48af45"
+  },
+  "productionActivation": "WITHHELD",
+  "activationScope": "Neural models. Deterministic safety fix is wired into development and branch runtime.",
+  "priorCandidatesPreserved": true,
+  "previousCandidateSnapshot": {
+    "ref": "a6b768917c03afc58fc259259e73aeda3367a776",
+    "descriptor": "docs/evaluation/phase6/parser-safety-v1/candidate.json"
+  }
+}

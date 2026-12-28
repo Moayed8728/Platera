@@ -88,6 +88,8 @@ All three model tests stay closed.
 | 7 | Missing hint about unchecked information | **Almost.** 1 of 186 answers, before 4 of 220. We accept this |
 | 8 | **New, Moayed, small:** "chicken" can mean the wrong food | See below |
 
+**Third check, after PR #144 (main `ff08b83`):** all **302 of 302** plans are found, 250 at the lowest cost, and no rule is broken in 3,000 kitchens. 417 AI service tests passed. Finding 8 is still open.
+
 **Finding 8.** "Chicken" or "ayam" now means the only catalogue entry whose name is or starts with "chicken". If that entry is "chicken egg" or "chicken stock", the customer gets that. The demo catalogue has only "chicken breast", so it does not happen there. Java uses the same rule. Suggested fix: a list of the names that count as chicken meat.
 
 **The 35 of 37 shared sentences** are a real improvement, but the parser was changed after reading them. They are development evidence and do not replace the closed request test. We did not repeat the live run. None of these sentences overlaps with the closed test.

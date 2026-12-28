@@ -129,6 +129,6 @@ Sources: [independent evaluation](../handovers/PHASE6-INDEPENDENT-EVALUATION.md)
 - Start-up time, dropped frames and memory not measured.
 - Repair can offer a dear basket: RM35.80 when RM24.60 was enough. The code prefers few changes over price.
 - Changing the number of people can change the meals. The same fault for a one-day change, and the budget being blamed for a sold-out product, were fixed in PR [#138](https://github.com/Moayed8728/Platera/pull/138).
+- An impossible plan can be reported as an unfinished check ([customer review of PR #141](../handovers/MKT-PHASE6-REFINEMENT.md#customer-review-of-pr-141)).
 - Seven proposed rules for the next model tests are not accepted yet.
 - Elnamla's review of the changed sign-in start-up code is not recorded.
-- An impossible plan can be reported as an unfinished check ([customer review of PR #141](../handovers/MKT-PHASE6-REFINEMENT.md#customer-review-of-pr-141)).

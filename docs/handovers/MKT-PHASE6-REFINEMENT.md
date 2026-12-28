@@ -128,7 +128,7 @@ These are the "no plan fits" texts that Moayed and Omar Elnamla asked Omar Qaid 
 
 **Fixed in the app:** a food in the sentence is a wish, not a requirement. "I have RM30 for cauliflower for 2" therefore returned a chicken and broccoli meal without a word. The match now says "Without cauliflower" and how to require it ([screen](../evidence/mkt-phase6-named-food.jpg)).
 
-**For Moayed, not changed here:** when every meal set was tried and none fits, `plan_meals` can still answer `INCOMPLETE`, because the search for the reason ran out of steps. Customers then read "The check didn't finish" and "a plan may still exist", although none does. With RM 3 in invented kitchens this was 11 of 40 with 3 recipes and 38 of 40 with 5. With 8 recipes the main search itself did not finish. Suggested fix: once the main search is complete, answer `INFEASIBLE` without a lowest budget.
+**For Moayed, not changed here:** when every meal set was tried and none fits, `plan_meals` can still answer `INCOMPLETE`, because the search for the reason ran out of steps. Customers then read "The check didn't finish" and "a plan may still exist", although none does. With RM 3 in invented kitchens this was 11 of 40 with 3 recipes and 38 of 40 with 5. With 8 recipes the main search itself did not finish. Checked again on Moayed's open branch at `18169c7`, which finishes that search: 7 of 25 with 3 recipes, 24 of 25 with 5 and 25 of 25 with 8. Suggested fix: once the main search is complete, answer `INFEASIBLE` without a lowest budget.
 
 **Tests:** 204 Flutter tests passed. Java and Python code is unchanged, so their suites were not run again.
 

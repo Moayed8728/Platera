@@ -565,6 +565,7 @@ class _Answer extends ConsumerWidget {
               RecommendationCard(
                 recommendation: result,
                 budget: response.budget,
+                wanted: response.preferredIngredientIds,
                 onOpen: () => context.push('/customer/meals/result/$index'),
               ),
           ],
@@ -670,16 +671,67 @@ String recommendationTitle(WidgetRef ref, Recommendation recommendation) {
   return names.isEmpty ? 'Meal basket' : names.join(' + ');
 }
 
+/// Says when a match lacks a food the customer named. Java treats such foods
+/// as wishes, so a match can be offered without them.
+class MissingWishes extends ConsumerWidget {
+  const MissingWishes({
+    required this.recommendation,
+    required this.wanted,
+    super.key,
+  });
+
+  final Recommendation recommendation;
+  final Set<String> wanted;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final recipe = ref.watch(recipeProvider(recommendation.recipeId)).value;
+    // Without the recipe, something from the pantry could look missing.
+    if (recipe == null) return const SizedBox.shrink();
+    final names = ref.watch(ingredientNamesProvider);
+    final missing = [
+      for (final id in wanted.difference({
+        for (final item in recipe.ingredients) item.ingredientId,
+        for (final match in recommendation.evidence) match.ingredientId,
+      }))
+        names[id] ?? 'a food you named',
+    ];
+    if (missing.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpacing.small),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(
+            Icons.info_outline,
+            size: 20,
+            color: Theme.of(context).colorScheme.primary,
+          ),
+          const SizedBox(width: AppSpacing.small),
+          Expanded(
+            child: Text(
+              'Without ${missing.join(' or ')}. To see only meals with it, '
+              'write "using ${missing.first}".',
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class RecommendationCard extends ConsumerWidget {
   const RecommendationCard({
     required this.recommendation,
     required this.budget,
+    this.wanted = const {},
     required this.onOpen,
     super.key,
   });
 
   final Recommendation recommendation;
   final String? budget;
+  final Set<String> wanted;
   final VoidCallback onOpen;
 
   @override
@@ -752,6 +804,7 @@ class RecommendationCard extends ConsumerWidget {
                     Text(left),
                 ],
               ),
+              MissingWishes(recommendation: recommendation, wanted: wanted),
               const SizedBox(height: AppSpacing.small),
               Wrap(
                 spacing: AppSpacing.small,

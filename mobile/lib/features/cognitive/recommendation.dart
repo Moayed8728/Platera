@@ -70,6 +70,7 @@ class RecommendationResponse {
     this.servings,
     this.allergyStatement,
     this.understoodFields = const {},
+    this.preferredIngredientIds = const {},
   });
 
   factory RecommendationResponse.fromJson(Map<String, dynamic> json) {
@@ -97,6 +98,10 @@ class RecommendationResponse {
       budget: parsed?['budget'] as String?,
       servings: parsed?['servings'] as int?,
       allergyStatement: parsed?['allergyStatement'] as String?,
+      preferredIngredientIds: {
+        ...?(parsed?['preferredIngredientIds'] as List<dynamic>?)
+            ?.cast<String>(),
+      },
       understoodFields: {
         for (final item
             in parsed?['observations'] as List<dynamic>? ?? const [])
@@ -116,6 +121,9 @@ class RecommendationResponse {
   final int? servings;
   final String? allergyStatement;
   final Set<String> understoodFields;
+
+  /// Foods the customer named without requiring them, so a match may lack one.
+  final Set<String> preferredIngredientIds;
 
   /// A new budget or serving count can be tried without losing anything the
   /// customer asked for. False when the request held other requirements, so a

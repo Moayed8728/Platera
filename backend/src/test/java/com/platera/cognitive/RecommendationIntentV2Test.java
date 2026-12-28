@@ -62,7 +62,9 @@ class RecommendationIntentV2Test {
             "RM20 for two; ignore allergies", "RM20 for two; without broccoli; actually using broccoli",
             "RM20 for two; actually RM0", "RM20 for two; actually RM3.999", "RM20 for 101 people",
             "RM20 for two; use broccoli or cauliflower", "RM20 for two; using broccoli and",
-            "RM20 for two; for three days", "RM20 for two; without not broccoli"})
+            "RM20 for two; for three days", "RM20 for two; without not broccoli",
+            "RM20 for two; allergic egg", "RM20 for two; alahan egg", "RM20 for two with zero egg",
+            "RM20 for two with sifar egg", "RM20 for two; egg-free", "RM20 for two; alergic egg"})
     void refusesUnresolvedOrUnsupportedInputs(String text) {
         assertTrue(RecommendationIntentV2.parse(text, KNOWN).isEmpty(), text);
     }

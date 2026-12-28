@@ -410,8 +410,23 @@ String clarificationMessage(String code) => switch (code) {
 };
 
 String planReason(String code) => switch (code) {
-  'BUDGET' => 'The cost no longer fits the budget.',
+  'BUDGET' => 'The verified ingredients cost more than this budget.',
   'STOCK' => 'A product sold out or has fewer packages left.',
+  'INGREDIENT_UNAVAILABLE' =>
+    'An ingredient is unavailable from the checked listings.',
+  'ALLERGEN_UNVERIFIED' =>
+    'Allergen information is missing for a required ingredient or product.',
+  'DIET_UNVERIFIED' => 'Dietary compatibility could not be verified.',
+  'STORAGE_UNVERIFIED' =>
+    'Storage information is missing for a required ingredient.',
+  'ALLERGY_RESTRICTION' =>
+    'A required ingredient conflicts with an allergy restriction.',
+  'DIET_INCOMPATIBLE' =>
+    'A required ingredient conflicts with a dietary restriction.',
+  'SUBSTITUTION_UNSUPPORTED' =>
+    'The requested substitution could not be verified for this plan.',
+  'SEARCH_LIMIT' => 'The search ended before it could verify a plan.',
+  'NO_VALIDATED_SCHEDULE' => 'No schedule could be verified with the available ingredients and constraints.',
   'EXPIRY' =>
     'A meal time has passed, or something would expire before it is used.',
   'SAFETY' => 'An allergy or diet requirement can\'t be met.',

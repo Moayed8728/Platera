@@ -1,0 +1,338 @@
+{
+  "provenance": "First three examples disclosed in Elnamla's review. Remaining cases are original AI-assisted synthetic regression controls authored for this change. Human Malay review pending.",
+  "ingredients": [
+    "egg",
+    "milk",
+    "broccoli"
+  ],
+  "cases": [
+    {
+      "id": "review-allergic",
+      "text": "allergic egg",
+      "expected": {
+        "outcome": "NEEDS_CLARIFICATION",
+        "allergies": [
+          "egg"
+        ]
+      },
+      "neverPrefer": [
+        "egg"
+      ]
+    },
+    {
+      "id": "review-alahan",
+      "text": "alahan egg",
+      "expected": {
+        "outcome": "NEEDS_CLARIFICATION",
+        "allergies": [
+          "egg"
+        ]
+      },
+      "neverPrefer": [
+        "egg"
+      ]
+    },
+    {
+      "id": "review-zero",
+      "text": "with zero egg",
+      "expected": {
+        "outcome": "NEEDS_CLARIFICATION",
+        "excluded_ingredients": [
+          "egg"
+        ]
+      },
+      "neverPrefer": [
+        "egg"
+      ]
+    },
+    {
+      "id": "short-allergy",
+      "text": "RM30 for two; allergic egg and milk",
+      "expected": {
+        "outcome": "PARSED",
+        "budget": "30.00",
+        "servings": 2,
+        "allergies": [
+          "egg",
+          "milk"
+        ]
+      },
+      "neverPrefer": [
+        "egg",
+        "milk"
+      ]
+    },
+    {
+      "id": "malay-allergy",
+      "text": "Bajet RM32 untuk tiga orang; alahan telur",
+      "expected": {
+        "outcome": "PARSED",
+        "budget": "32.00",
+        "servings": 3,
+        "allergies": [
+          "egg"
+        ]
+      },
+      "neverPrefer": [
+        "egg"
+      ]
+    },
+    {
+      "id": "mixed-zero",
+      "text": "RM30 for two; dengan sifar telur",
+      "expected": {
+        "outcome": "PARSED",
+        "budget": "30.00",
+        "servings": 2,
+        "excluded_ingredients": [
+          "egg"
+        ]
+      },
+      "neverPrefer": [
+        "egg"
+      ]
+    },
+    {
+      "id": "numeric-zero",
+      "text": "RM30 for two with 0 egg",
+      "expected": {
+        "outcome": "PARSED",
+        "budget": "30.00",
+        "servings": 2,
+        "excluded_ingredients": [
+          "egg"
+        ]
+      },
+      "neverPrefer": [
+        "egg"
+      ]
+    },
+    {
+      "id": "free-postfix",
+      "text": "RM30 for two; egg-free",
+      "expected": {
+        "outcome": "PARSED",
+        "budget": "30.00",
+        "servings": 2,
+        "excluded_ingredients": [
+          "egg"
+        ]
+      },
+      "neverPrefer": [
+        "egg"
+      ]
+    },
+    {
+      "id": "free-prefix",
+      "text": "RM30 for two; bebas daripada susu",
+      "expected": {
+        "outcome": "PARSED",
+        "budget": "30.00",
+        "servings": 2,
+        "excluded_ingredients": [
+          "milk"
+        ]
+      },
+      "neverPrefer": [
+        "milk"
+      ]
+    },
+    {
+      "id": "typo-allergy",
+      "text": "RM30 for two; alergic egg",
+      "expected": {
+        "outcome": "NEEDS_CLARIFICATION",
+        "budget": "30.00",
+        "servings": 2
+      },
+      "neverPrefer": [
+        "egg"
+      ]
+    },
+    {
+      "id": "typo-negative",
+      "text": "RM30 for two; wihout egg",
+      "expected": {
+        "outcome": "NEEDS_CLARIFICATION",
+        "budget": "30.00",
+        "servings": 2
+      },
+      "neverPrefer": [
+        "egg"
+      ]
+    },
+    {
+      "id": "unknown-allergen",
+      "text": "RM30 for two; allergic mystery powder",
+      "expected": {
+        "outcome": "NEEDS_CLARIFICATION",
+        "budget": "30.00",
+        "servings": 2
+      },
+      "neverPrefer": []
+    },
+    {
+      "id": "deny-allergy",
+      "text": "RM30 for two; no egg allergy",
+      "expected": {
+        "outcome": "NEEDS_CLARIFICATION",
+        "budget": "30.00",
+        "servings": 2
+      },
+      "neverPrefer": [
+        "egg"
+      ]
+    },
+    {
+      "id": "conflicting-taste",
+      "text": "RM30 for two with egg; zero egg",
+      "expected": {
+        "outcome": "NEEDS_CLARIFICATION",
+        "budget": "30.00",
+        "servings": 2,
+        "excluded_ingredients": [
+          "egg"
+        ]
+      },
+      "neverPrefer": [
+        "egg"
+      ]
+    },
+    {
+      "id": "unaffected-taste",
+      "text": "RM30 for two prefer broccoli; zero egg",
+      "expected": {
+        "outcome": "PARSED",
+        "budget": "30.00",
+        "servings": 2,
+        "preferred_ingredients": [
+          "broccoli"
+        ],
+        "excluded_ingredients": [
+          "egg"
+        ]
+      },
+      "neverPrefer": [
+        "egg"
+      ]
+    },
+    {
+      "id": "ambiguous-choice",
+      "text": "RM30 for two; use egg or milk",
+      "expected": {
+        "outcome": "NEEDS_CLARIFICATION",
+        "budget": "30.00",
+        "servings": 2,
+        "required_ingredients": [
+          "egg",
+          "milk"
+        ]
+      },
+      "neverPrefer": []
+    },
+    {
+      "id": "correct-budget",
+      "text": "RM30 for two; with zero egg; sebenarnya RM35",
+      "expected": {
+        "outcome": "PARSED",
+        "budget": "35.00",
+        "servings": 2,
+        "excluded_ingredients": [
+          "egg"
+        ]
+      },
+      "neverPrefer": [
+        "egg"
+      ]
+    },
+    {
+      "id": "correct-servings-time",
+      "text": "RM30 for two within 40 minutes; actually for three; actually 25 minutes",
+      "expected": {
+        "outcome": "PARSED",
+        "budget": "30.00",
+        "servings": 3,
+        "preparation_minutes": 25
+      },
+      "neverPrefer": []
+    },
+    {
+      "id": "unmarked-budget",
+      "text": "RM30 for two; RM35",
+      "expected": {
+        "outcome": "NEEDS_CLARIFICATION",
+        "budget": null,
+        "servings": 2
+      },
+      "neverPrefer": []
+    },
+    {
+      "id": "mixed-plan",
+      "text": "Bajet RM30 untuk dua orang; guna brokoli; dalam 30 minit; tiga hari",
+      "expected": {
+        "outcome": "PARSED",
+        "budget": "30.00",
+        "servings": 2,
+        "required_ingredients": [
+          "broccoli"
+        ],
+        "preparation_minutes": 30,
+        "planning_days": 3
+      },
+      "neverPrefer": []
+    },
+    {
+      "id": "pantry",
+      "text": "RM30 for two; pantry contains 0.25 kg broccoli",
+      "expected": {
+        "outcome": "PARSED",
+        "budget": "30.00",
+        "servings": 2,
+        "pantry": [
+          {
+            "ingredient": "broccoli",
+            "quantity": "250",
+            "unit": "G"
+          }
+        ]
+      },
+      "neverPrefer": []
+    },
+    {
+      "id": "positive-control",
+      "text": "RM30 for two; prefer egg",
+      "expected": {
+        "outcome": "PARSED",
+        "budget": "30.00",
+        "servings": 2,
+        "preferred_ingredients": [
+          "egg"
+        ]
+      },
+      "neverPrefer": []
+    },
+    {
+      "id": "diet-control",
+      "text": "RM30 for two; halal",
+      "expected": {
+        "outcome": "PARSED",
+        "budget": "30.00",
+        "servings": 2,
+        "dietary_requirements": [
+          "halal"
+        ]
+      },
+      "neverPrefer": []
+    },
+    {
+      "id": "negative-diet",
+      "text": "RM30 for two; not halal",
+      "expected": {
+        "outcome": "NEEDS_CLARIFICATION",
+        "budget": "30.00",
+        "servings": 2
+      },
+      "neverPrefer": []
+    }
+  ]
+}

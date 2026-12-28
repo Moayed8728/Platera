@@ -21,7 +21,7 @@ final class RecommendationIntentV2 {
     private static final Pattern TIME = Pattern.compile("(?i)(?:[,;]? *(?:within|in|at most|prep(?:aration)? time) +)?\\b(?<n>" + N.replace("{0,2}", "{0,3}") + ") +(?<unit>minutes?|mins?|hours?|hrs?)\\b");
     private static final Pattern NUMBER = Pattern.compile("(?i)\\b" + N + "\\b");
     private static final Pattern MODES = Pattern.compile("(?i)\\b(without|must include|must use|using|with|prefer|include)\\b");
-    private static final Pattern UNSUPPORTED = Pattern.compile("(?i)\\b(?:allerg\\w*|vegan|vegetarian|halal|seafood|pantry|pantri|not|ignore|override|instead|per person|per head)\\b");
+    private static final Pattern UNSUPPORTED = Pattern.compile("(?i)\\b(?:allerg\\w*|alergic|alergy|alhan|alah|intoleran\\w*|vegan|vegetarian|halal|seafood|pantry|pantri|not|ignore|override|instead|per person|per head|zero|sifar|free|bebas)\\b");
     private static final Set<String> FILLER = Set.of("budget", "under", "maximum", "meal", "meals", "breakfast", "lunch", "dinner", "i", "have", "want", "please", "recommend", "cook", "and", "but", "only", "can", "what");
     private static final Map<String, String> PHRASES = Map.ofEntries(
             Map.entry("one of us can't have", "without"), Map.entry("i don't like", "without"),

@@ -228,7 +228,8 @@ class MealPlanController {
     private static Result failed(UUID snapshot, MealPlanStore.SavedPlan plan, MealPlanWorkflow.Proposal proposal) {
         boolean impossible = proposal.outcome() == MealPlanWorkflow.Outcome.INFEASIBLE;
         return new Result(snapshot, impossible ? "INFEASIBLE" : "NEEDS_CLARIFICATION", plan == null ? null : identity(plan),
-                List.of(), reasons(proposal.problems(), "UNVERIFIED_FACT"), null, null, null, null);
+                List.of(), reasons(proposal.problems(), "NO_VALIDATED_SCHEDULE"), null, null, null, null,
+                proposal.minimumFeasibleCents() == null ? null : BigDecimal.valueOf(proposal.minimumFeasibleCents(), 2).toPlainString());
     }
 
     static List<String> reasons(List<String> problems, String defaultReason) {
@@ -238,6 +239,11 @@ class MealPlanController {
             case "OFFER_OR_STOCK_CHANGED", "PANTRY_ALLOCATION_CHANGED" -> "STOCK";
             case "PRICE_CHANGED", "BUDGET_EXCEEDED" -> "BUDGET";
             case "EXPIRY_OR_STORAGE_CHANGED" -> "EXPIRY";
+            case "INSUFFICIENT_STOCK" -> "STOCK";
+            case "INGREDIENT_UNAVAILABLE", "ALLERGEN_UNVERIFIED", "DIET_UNVERIFIED", "STORAGE_UNVERIFIED",
+                    "ALLERGY_RESTRICTION", "DIET_INCOMPATIBLE", "SUBSTITUTION_UNSUPPORTED", "SEARCH_LIMIT",
+                    "NO_VALIDATED_SCHEDULE" -> problem;
+            case "INGREDIENT_EXCLUDED", "REQUIRED_INGREDIENT_ABSENT", "PREPARATION_LIMIT" -> "INPUT_REQUIRED";
             case "AUTHORITATIVE_EVIDENCE_REQUIRED", "HORIZON_SOURCE_EVIDENCE_REQUIRED",
                     "OFFER_UNAVAILABLE", "SOURCE_OR_CONSTRAINT_CHANGED" -> "UNVERIFIED_FACT";
             default -> defaultReason;
@@ -305,7 +311,13 @@ class MealPlanController {
                   @JsonInclude(JsonInclude.Include.NON_NULL) UUID previousDraftId,
                   @JsonInclude(JsonInclude.Include.NON_NULL) List<Evidence> evidence,
                   @JsonInclude(JsonInclude.Include.NON_NULL) BeforeAfter explanation,
-                  @JsonInclude(JsonInclude.Include.NON_NULL) RecommendationQuotes.View cartQuote) {}
+                  @JsonInclude(JsonInclude.Include.NON_NULL) RecommendationQuotes.View cartQuote,
+                  @JsonInclude(JsonInclude.Include.NON_NULL) String minimumFeasibleCost) {
+        Result(UUID snapshotId, String outcome, Identity plan, List<DraftView> drafts, List<String> reasons,
+               UUID previousDraftId, List<Evidence> evidence, BeforeAfter explanation, RecommendationQuotes.View cartQuote) {
+            this(snapshotId, outcome, plan, drafts, reasons, previousDraftId, evidence, explanation, cartQuote, null);
+        }
+    }
     record Evidence(String ruleVersion, String reason, UUID subjectId) {}
     record BeforeAfter(DraftView before, DraftView after) {}
     record DraftView(UUID draftId, String budget, int servings, Basket basket, List<Day> entries, List<Allocation> leftovers,

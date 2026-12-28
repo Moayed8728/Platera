@@ -118,6 +118,12 @@ class CognitivePersistenceIntegrationTest {
                 .andExpect(jsonPath("$.drafts[0].entries[0].allocations[0].sourceId").value(lot.toString()));
         UUID plan = id(initial, "$.plan.planId");
         String path = PLANS + "/" + plan;
+        send(post(path + "/alternatives"), auth, Map.of("snapshotId", snapshot(auth), "expectedVersion", 0,
+                "change", Map.of("budget", "1.00"))).andExpect(status().isOk())
+                .andExpect(jsonPath("$.outcome").value("INFEASIBLE"))
+                .andExpect(jsonPath("$.reasons.length()").value(1))
+                .andExpect(jsonPath("$.reasons[0]").value("BUDGET"))
+                .andExpect(jsonPath("$.minimumFeasibleCost").value("9.00"));
         mvc.perform(get(PLANS).header("Authorization", auth)).andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].plan.planId").value(plan.toString()));
         var cartBefore = id(mvc.perform(get("/api/v1/cart").header("Authorization", auth)).andExpect(status().isOk()), "$.revision");
@@ -141,7 +147,8 @@ class CognitivePersistenceIntegrationTest {
         oneIngredient(broccoliRecipe, BROCCOLI, "Alternative broccoli", 250);
         send(post(path + "/alternatives"), auth, Map.of("snapshotId", refresh, "expectedVersion", 0, "change",
                 Map.of("recipe", Map.of("day", 2, "recipeId", broccoliRecipe))))
-                .andExpect(status().isOk()).andExpect(jsonPath("$.drafts[0].entries[1].recipeId").value(broccoliRecipe.toString()));
+                .andExpect(status().isOk()).andExpect(jsonPath("$.drafts[0].entries[1].recipeId").value(broccoliRecipe.toString()))
+                .andExpect(jsonPath("$.drafts[0].entries[0].recipeId").value(SKILLET.toString()));
         mvc.perform(get(path).header("Authorization", auth)).andExpect(status().isOk())
                 .andExpect(jsonPath("$.drafts[0].basket.total").value("9.00"));
         var confirm = Map.of("snapshotId", refresh, "expectedVersion", 0, "draftId", draft);

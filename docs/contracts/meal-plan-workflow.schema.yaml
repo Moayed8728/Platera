@@ -112,3 +112,4 @@ $defs:
       outcome: {enum: [FEASIBLE, INFEASIBLE, INCOMPLETE, NEEDS_CLARIFICATION]}
       draft: {anyOf: [{$ref: '#/$defs/Draft'}, {type: 'null'}]}
       problems: {type: array, maxItems: 20, items: {type: string}}
+      minimumFeasibleCents: {type: [integer, 'null'], minimum: 1, maximum: 999999999999}

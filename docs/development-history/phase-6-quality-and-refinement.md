@@ -2,6 +2,10 @@
 
 **Started:** 28 December 2026 (planned: 13–16 January 2027) · **State: in progress** · Previous: [Phase 5](phase-5-scientific-evaluation.md) · [Index](MASTER-INDEX.md)
 
+The final Cognitive review fixes and independent acceptance handoff are recorded
+in the [acceptance preparation](../handovers/PHASE6-COGNITIVE-ACCEPTANCE.md).
+It covers safety scope, parser identity, structured failure reasons and tests.
+
 The follow-up [language/context study notes](phase-6-language-and-context.md) cover
 the next Cognitive branch after PR #136: versioned grammar, in-text corrections,
 preference integration and a concrete, unimplemented memory/privacy proposal.

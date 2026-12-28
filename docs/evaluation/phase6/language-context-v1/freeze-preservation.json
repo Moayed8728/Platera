@@ -1,0 +1,9 @@
+{
+  "scope": "Functional checksum verification only; no model loading, inference, training, labels or protected evaluation",
+  "originalSourceCommit": "bc5ea981ef82f1ad5199c34573d5541425bfbc1c",
+  "declaredSourcesUnchanged": 28,
+  "bundleFilesUnchanged": 69,
+  "bundleManifestUnchanged": true,
+  "changedFrozenFiles": [],
+  "neuralModels": "DISABLED"
+}

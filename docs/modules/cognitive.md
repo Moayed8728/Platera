@@ -1,5 +1,10 @@
 # Cognitive AI and recommendation
 
+The [Phase 6 language/context follow-up](../handovers/PHASE6-LANGUAGE-CONTEXT.md)
+adds a separately versioned grammar and checked soft request preferences while
+preserving frozen model/parser sources. Broader memory remains an unimplemented
+contract/privacy proposal pending Qaid/Elnamla review.
+
 Phase 6 development is documented in the [measured report](../evaluation/phase6/COGNITIVE-REPORT.md),
 [engineering study guide](../development-history/phase-6-cognitive-engineering.md) and
 [branch handover](../handovers/PHASE6-COGNITIVE-DEVELOPMENT.md). New pretrained candidates

@@ -38,10 +38,10 @@ public class PublicRecommendations {
                                 List<RecommendationClient.PantryAmount> pantry, java.util.function.BooleanSupplier stillCurrent,
                                 boolean extended) {
         UUID snapshotId = UUID.randomUUID();
-        var ingredientSnapshot = extended && !hasConfirmedInputs && RecommendationIntent.hasIngredientClause(text)
+        var ingredientSnapshot = extended && !hasConfirmedInputs && RecommendationIntentV2.needsKnowledge(text)
                 ? takeSnapshot(text) : null;
-        var confirmed = ingredientSnapshot == null ? RecommendationIntent.parse(text)
-                : RecommendationIntent.parse(text, ingredientSnapshot.ingredients());
+        var confirmed = extended ? RecommendationIntentV2.parse(text, ingredientSnapshot == null ? List.of() : ingredientSnapshot.ingredients())
+                : RecommendationIntent.parse(text);
         if (hasConfirmedInputs || confirmed.isEmpty()) {
             var reason = clarification(text, hasConfirmedInputs, extended);
             var parsed = new RecommendationClient.Parsed(RecommendationClient.AllergyState.UNRESOLVED, null, null,
@@ -58,7 +58,7 @@ public class PublicRecommendations {
                 : cognitive.recommend(original, snapshotId, constraints, applicable, pantry);
         if (result.outcome() != RecommendationClient.Outcome.RECOMMENDED) return new Assessment(result, null);
         if (result.parsed().allergyStatement() != RecommendationClient.AllergyState.UNPROVIDED
-                || !result.parsed().preferredIngredientIds().isEmpty()) {
+                || !constraints.preferred().equals(java.util.Set.copyOf(result.parsed().preferredIngredientIds()))) {
             throw new RecommendationClient.Failure("INVALID_RESPONSE");
         }
 

@@ -922,7 +922,18 @@ paths:
       operationId: recommend
       x-implementation-status: verified-basket-provider
       x-max-request-bytes: 8192
-      description: A text-only request keeps the legacy response. Contract version 2 supplies typed evidence, owner-scoped quotes, verified pantry quantities and consented personalization. Supported text gives a MYR budget and servings for one meal, optionally followed by exact known ingredients to use or omit. Allergies and ambiguous ingredient groups require reviewed facts. Use the meal-plan workflow for multiple days. Java verifies every basket against the current snapshot. Marketplace requires explicit cart confirmation and revalidates the quote.
+      description: >-
+        A text-only request keeps the legacy response. Contract version 2 supplies typed evidence,
+        owner-scoped quotes, verified pantry quantities and consented personalization.
+        The versioned deterministic EN/MS grammar supports bounded MYR budget and servings,
+        exact known ingredients to use, prefer or omit, and preparation time across several clauses.
+        One explicit scalar correction inside the same text may supersede that scalar; it never
+        clears an allergy/exclusion or edits a stored plan/cart. There is no conversational storage.
+        Java independently confirms every constraint and soft preference against its snapshot.
+        Request preferences influence this response only, never grant learning consent or create feedback.
+        Allergies and ambiguous ingredient groups require reviewed facts. Use the meal-plan workflow
+        for multiple days and confirmed pantry CRUD for quantities. Marketplace requires explicit
+        cart confirmation and revalidates the quote.
       x-required-role: customer
       security: [{Bearer: []}]
       requestBody:

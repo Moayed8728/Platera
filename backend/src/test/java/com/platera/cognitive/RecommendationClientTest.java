@@ -86,6 +86,16 @@ class RecommendationClientTest {
                 () -> RecommendationClient.verify(fixture.snapshot(), fixture.id(), limited, response)).getMessage());
     }
 
+    @Test
+    void reasonerCannotInventASoftPreference() throws Exception {
+        var fixture = fixture();
+        ((ObjectNode) fixture.response().path("parsed")).putArray("preferredIngredientIds")
+                .add(fixture.snapshot().ingredients().getFirst().id().toString());
+        var response = JSON.treeToValue(fixture.response(), RecommendationClient.Result.class);
+        assertEquals("INVALID_RESPONSE", assertThrows(RecommendationClient.Failure.class,
+                () -> RecommendationClient.verify(fixture.snapshot(), fixture.id(), CONFIRMED, response)).getMessage());
+    }
+
     private static Fixture fixture() throws IOException {
         var root = JSON.readTree(Files.readAllBytes(Path.of("../docs/contracts/fixtures/phase4-recommendations.json")));
         var snapshot = (ObjectNode) root.path("snapshot");

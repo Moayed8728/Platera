@@ -109,6 +109,7 @@ public class RecommendationClient {
                 && constraints.servings().equals(parsed.servings())
                 && constraints.budget().compareTo(decimal(parsed.budget(), MONEY)) == 0
                 && constraints.required().equals(Set.copyOf(parsed.requiredIngredientIds()))
+                && constraints.preferred().equals(Set.copyOf(parsed.preferredIngredientIds()))
                 && constraints.excluded().equals(Set.copyOf(parsed.excludedIngredientIds())));
         require(parsed.observations().stream().noneMatch(observation -> Set.of(
                 "allergies", "dietary_requirements", "pantry", "pantry_quantity").contains(observation.field())));
@@ -185,7 +186,10 @@ public class RecommendationClient {
 
     /** Values must come from Java-confirmed inputs, independently of the Python reply. */
     public record ConfirmedConstraints(BigDecimal budget, Integer servings, Set<UUID> required,
-                                       Set<UUID> excluded, Integer maximumMinutes) {
+                                       Set<UUID> excluded, Integer maximumMinutes, Set<UUID> preferred) {
+        public ConfirmedConstraints(BigDecimal budget, Integer servings, Set<UUID> required, Set<UUID> excluded, Integer maximumMinutes) {
+            this(budget, servings, required, excluded, maximumMinutes, Set.of());
+        }
         public ConfirmedConstraints {
             if (budget == null || budget.signum() <= 0 || servings == null || servings < 1 || servings > 100
                     || (maximumMinutes != null && maximumMinutes < 1)) {
@@ -193,6 +197,7 @@ public class RecommendationClient {
             }
             required = Set.copyOf(required);
             excluded = Set.copyOf(excluded);
+            preferred = Set.copyOf(preferred);
         }
     }
 

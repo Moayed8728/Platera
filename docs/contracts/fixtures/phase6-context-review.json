@@ -1,0 +1,15 @@
+{
+  "status": "UNREVIEWED_PROPOSAL_NOT_IMPLEMENTED",
+  "executed": false,
+  "data": "Original synthetic control identities, no real customer records",
+  "scenarios": [
+    {"case": "foreign owner", "actor": "customer-b", "contextOwner": "customer-a", "expected": "404"},
+    {"case": "expired follow-up", "idleMinutes": 31, "expected": "410; ask for a fresh request"},
+    {"case": "ambiguous context", "contextId": null, "activeContexts": 2, "expected": "clarify; select none"},
+    {"case": "scalar correction", "before": {"budget": "20.00", "excluded": ["broccoli"]}, "change": {"budget": "30.00"}, "expectedProposal": {"budget": "30.00", "excluded": ["broccoli"]}},
+    {"case": "implicit safety removal", "change": {"excluded": []}, "explicitSafetyConfirmation": false, "expected": "clarify; no update"},
+    {"case": "withdrawal race", "capturedGeneration": 1, "currentGeneration": 2, "expected": "409; no update"},
+    {"case": "same confirmation replay", "sameKeyAndPayload": true, "expected": "original revision; update once"},
+    {"case": "stale pantry", "capturedVersion": 1, "currentVersion": 2, "expected": "409; reacquire authoritative quantities"}
+  ]
+}

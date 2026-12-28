@@ -1,0 +1,19 @@
+{
+  "candidateId": "en-ms-grammar-v3-dev1",
+  "type": "DETERMINISTIC_RULE_GRAMMAR",
+  "status": "DEVELOPMENT_BRANCH_ONLY_NOT_INDEPENDENTLY_ACCEPTED",
+  "memoryPersistence": "NOT_IMPLEMENTED_UNREVIEWED",
+  "neuralModels": "DISABLED",
+  "baseMain": "7efb24d",
+  "sourceSha256": {
+    "ai-service/app/understanding_v3.py": "d3bac457f9305bd6d128364b8dfa0804031b314545d2bf8e2c3186564182326c",
+    "ai-service/app/understanding.py": "e7832e7f52145a253b772dc65573ab60a0d2c9285ba5986894ac1a5c34a4e267",
+    "ai-service/app/request_language.py": "6d496381966f83832be97bc98602da6c1285307322e9835f699b83dd19c659a8",
+    "scripts/phase6_language_refinement.py": "df06c09cf0d4a14f4eb11eea1bdf66817acee1799c95206c41a8913d46ecec6a"
+  },
+  "vocabulary": "Public foods in request-patterns-development.json; canonical identities supplied by Java in live requests",
+  "frozenPriorDeclarationSha256": "3df791b4664b4b79876f2efe00ad8e8f390b934e899f203a456fad48fb21f58e",
+  "oldCandidatesReplaced": false,
+  "testDataUsed": "Only disclosed synthetic/public development patterns and controls",
+  "independentApproval": "PENDING; evaluator must declare this separate candidate before a protected opening"
+}

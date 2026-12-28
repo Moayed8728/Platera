@@ -14,7 +14,8 @@ from app.knowledge import Constraints, KnowledgeGraph, SafetyFact, SubstitutionC
 from app.ranking import RankCandidate, rank_baskets
 from app.search import Limits, search_basket
 from app.snapshot import Amount, Money, Note, PositiveCount, Quantity, Snapshot, Timestamp, Unit, WireModel
-from app.understanding import UnderstoodRequest, understand_request
+from app.understanding import UnderstoodRequest
+from app.understanding_v3 import understand_request
 
 
 class ReviewedSafetyFact(WireModel):
@@ -122,7 +123,7 @@ class LegacyResult(WireModel):
 class RecommendationResult(WireModel):
     contractVersion: Literal[2] = 2
     snapshotId: UUID
-    ruleVersion: str = "english-rules-v2+symbolic-search-mamdani-v2"
+    ruleVersion: str = "en-ms-grammar-v3-dev1+symbolic-search-mamdani-v2"
     outcome: Literal["RECOMMENDED", "NEEDS_CLARIFICATION", "NO_FEASIBLE_RECIPE", "INCOMPLETE"]
     parsed: Parsed
     clarifications: list[str] = Field(max_length=25)
@@ -253,13 +254,16 @@ def compute_recommendations(snapshot: RecommendationSnapshot | Snapshot,
         used_pantry = sum(balance.pantry > 0 and balance.consumed > 0 for balance in basket.balances)
         remaining = Decimal(request.budget) - cost
         recipe = graph.recipes[candidate.derivation.recipe]
+        source = "request preferences and saved feedback" if preferred and learning and learning.weights else (
+            "request preferences" if preferred else "saved ingredient feedback" if learning and learning.weights else "neutral defaults")
+        preference_note = f"Preference fit is {dict(ranked.features)['preferences'] * 100:.0f}/100 from {source}. "
         explanation = (f"This basket costs RM{cost:.2f}, leaving RM{remaining:.2f} of your budget. "
                        f"The recipe estimates {recipe.preparationMinutes} minutes of preparation. "
-                       f"It uses {used_pantry} confirmed pantry ingredient/unit combinations; whole packages cover the rest. "
-                       f"Its computed ranking score is {ranked.evaluation.score:.1f}/100 among validated feasible baskets. "
+                       f"It uses {used_pantry} confirmed pantry ingredient/unit combinations. Packages cover the rest. "
+                       + preference_note + f"Its computed ranking score is {ranked.evaluation.score:.1f}/100. "
                        "Checkout rechecks current prices and stock.")
         if not basket.complete:
-            explanation += " Search was bounded and this basket is a feasible option found within the limit."
+            explanation += " Bounded search found this feasible option."
         results.append(RecommendationV2(recipeId=candidate.derivation.recipe, storeId=basket.store,
                          items=[Line(listingId=key, packages=count) for key, count in basket.lines],
                          total=f"{cost:.2f}", explanation=explanation, allocationEvidence=evidence))

@@ -15,7 +15,8 @@ from app.planning import (
 )
 from app.recommendation import LegacyResult, RecommendationResult, RecommendationSnapshot, compute_recommendations
 from app.snapshot import Snapshot
-from app.understanding import UnderstoodRequest, understand_request
+from app.understanding import UnderstoodRequest
+from app.understanding_v3 import understand_request
 
 
 @dataclass(frozen=True)

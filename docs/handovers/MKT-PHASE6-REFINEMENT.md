@@ -84,6 +84,49 @@ For Moayed's service, not changed here:
 
 Not covered: the budget, pantry and ingredient what-ifs on screen, and Android.
 
+## After Moayed's PRs #136 to #138
+
+29 December 2026, branch `feature/marketplace-phase6-completion`, from `main` at `a6b7689`. Same kind of throwaway stack and Chrome at phone size, synthetic data. [Screens](../evidence/mkt-phase6-plan-answers.png).
+
+**Fixed in Moayed's service:** another meal on day 2 now leaves day 1 alone, and sold-out chicken no longer blames the budget. This replaces those two points in the list above.
+
+**Changed in the app**
+
+| Before | Now |
+|---|---|
+| "Minimum verified cost: RM24.20" and similar technical reasons | Plain sentences, such as "The lowest budget that works today is RM 24.20" |
+| "Change my plan" opened an empty form | Keeps days, people, diets and allergies, and fills in the lowest budget when there is one. Nothing is sent until the customer creates the plan again |
+| A search that ran out of steps was titled "More information is needed" | "The check didn't finish" |
+| A repair that works could say that safety information is missing | Says that something is no longer offered or changed |
+| A product that left the shop was shown as "Product 03cb7b58" | "Chicken breast (no longer offered)", and only after the server confirms it |
+| Nothing said that Malay works | The header says so, and there is a Malay example |
+
+These are the "no plan fits" texts that Moayed and Omar Elnamla asked Omar Qaid to confirm. No Java, Python or contract file changed.
+
+**Checked on screen**
+
+| Flow | What happened |
+|---|---|
+| "Makan malam untuk dua orang, bajet RM20" | One match, RM 12.10 |
+| Plan with RM 5 | Refused with the lowest budget, RM 24.20; that budget then gave a plan |
+| What-if: 3 people, or RM 10 | Refused with RM 26.70 and RM 24.20; the saved plan stayed |
+| What-if: budget RM 34 | Accepted by the service, same basket |
+| What-if: pantry broccoli | RM 24.20 to RM 19.20, saved after accepting |
+| What-if: cauliflower for broccoli | Needs the condition agreed; RM 24.20 to RM 22.20, saved |
+| One chicken product sold out | Replaced, RM 24.60 |
+| All chicken sold out | "No repair works", without blaming the budget |
+
+**Tests:** all 203 Flutter tests passed on the final code. All customer journeys were run again: 53 of 53 checkouts, 69 of 69 baskets, 59 of 60 possible journeys, 65 of 67 correct refusals and 2 of 37 shared sentences. W07 (other meal on day 2) now passes. P08 and X06 count as failed because they expect the old reason codes; the plans were still refused. X04 still fails: an expired product is reported with a general reason. The results recorded for Phase 5 were not changed.
+
+**Still true:** the 37 shared sentences are not understood as written, for example "I have RM15 for chicken and broccoli for 2."
+
+### ADR 0006: prepared for Omar Qaid, not decided
+
+[ADR 0006](../decisions/0006-conversational-context-proposal.md) proposes remembering a request between messages, and asks Omar Qaid about the customer side. Suggested answer, for Omar Qaid to accept or change:
+
+- **Not in Phase 6 or 7.** It needs new storage, consent and screens, can store allergy codes, and the brief rules out new features. Corrections inside one message already work.
+- If it is built later: a separate choice that is off by default; what is remembered always visible with one "Forget this" button; nothing applied until the customer confirms the before and after; an expired conversation says so and starts empty; an allergy is removed only by its own confirmation.
+
 ## Performance
 
 - **Home:** in Chrome, offers were requested 0.8 to 1.4 seconds after the stores on the old build and within 0.02 seconds on the new one (one phone-size and one tablet-size run each).
@@ -96,5 +139,6 @@ Not covered: the budget, pantry and ingredient what-ifs on screen, and Android.
 
 1. Build and install the debug and signed release APKs, then test on a phone and a tablet.
 2. Capture the tablet crash log if it still happens.
-3. Moayed's service: changing one day's meal can change another; a sold-out product also reports the budget; an expired product reports as sold out. The app shows these answers and does not hide them.
-4. Accepted Phase 6 models: none released, so nothing to connect.
+3. Omar Qaid's decision on [ADR 0006](#adr-0006-prepared-for-omar-qaid-not-decided).
+4. Findings 5 to 7 of [Elnamla's review](PHASE6-FIX-REVIEW.md) (plans that the planner misses, `RM30.0`, a missing hint) are Moayed's.
+5. Accepted Phase 6 models: none released, so nothing to connect.

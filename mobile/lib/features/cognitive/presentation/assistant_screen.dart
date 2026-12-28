@@ -237,7 +237,7 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
   Widget _requestPanel(bool busy) => AccentPanel(
     icon: Icons.auto_awesome,
     title: 'What are we cooking?',
-    subtitle: 'Matched to food you can collect today',
+    subtitle: 'Ask in English or Malay for today\'s food',
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -294,6 +294,11 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
             Icons.lunch_dining,
             'Lunch for one under RM10',
             () => _use('Lunch for one under RM10'),
+          ),
+          (
+            Icons.translate,
+            'Makan malam dua orang, RM20',
+            () => _use('Makan malam untuk dua orang, bajet RM20'),
           ),
           (
             Icons.calendar_month,

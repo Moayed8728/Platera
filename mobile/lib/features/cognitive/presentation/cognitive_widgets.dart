@@ -419,7 +419,7 @@ class ProductLine extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '$packages × ${offer?.name ?? _fallback(current)}',
+                  '$packages × ${offer?.name ?? missingProduct(current)}',
                   style: theme.textTheme.titleSmall,
                 ),
                 if (offer != null &&
@@ -439,10 +439,13 @@ class ProductLine extends ConsumerWidget {
       ),
     );
   }
+}
 
-  String _fallback(AsyncValue<Object?> current) => current.isLoading
-      ? 'loading product'
-      : 'item ${listingId.substring(0, 8)}';
+/// Stands in for a product name. Only a confirmed answer says it is gone.
+String missingProduct(AsyncValue<Object?> offer, [String? ingredient]) {
+  final name = ingredient == null ? 'A product' : titleCase(ingredient);
+  if (offer.hasValue) return '$name (no longer offered)';
+  return offer.isLoading ? 'Loading product' : name;
 }
 
 /// Placeholder while Java answers.

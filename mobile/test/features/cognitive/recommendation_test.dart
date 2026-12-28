@@ -3,11 +3,14 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:platera/features/cognitive/data/cognitive_models.dart';
+import 'package:platera/features/cognitive/data/cognitive_providers.dart';
 import 'package:platera/features/cognitive/data/cognitive_repository.dart';
 import 'package:platera/features/cognitive/data/photo_source.dart';
 import 'package:platera/features/cognitive/data/plan_changes.dart';
+import 'package:platera/features/cognitive/presentation/cognitive_widgets.dart';
 import 'package:platera/features/cognitive/recommendation.dart';
 import 'package:platera/features/marketplace/data/basket_candidate.dart';
 import 'package:platera/features/marketplace/data/checkout_repository.dart';
@@ -195,6 +198,62 @@ void main() {
     });
     expect(result.minimumFeasibleCost, '27.00');
     expect(result.drafts, isEmpty);
+    expect(planReasons(result), endsWith('works today is RM\u00A027.00.'));
+  });
+
+  test('only a confirmed answer calls a product unavailable', () {
+    expect(
+      missingProduct(const AsyncData<Object?>(null), 'chicken breast'),
+      'Chicken breast (no longer offered)',
+    );
+    expect(missingProduct(const AsyncLoading<Object?>()), 'Loading product');
+    expect(
+      missingProduct(AsyncError<Object?>('offline', StackTrace.empty)),
+      'A product',
+    );
+  });
+
+  test('a working repair is not described as missing safety facts', () {
+    PlanResult changed(List<PlanDraft> drafts) => PlanResult(
+      snapshotId: 's',
+      outcome: PlanOutcome.changed,
+      drafts: drafts,
+      reasons: const ['UNVERIFIED_FACT'],
+    );
+    const draft = PlanDraft(
+      id: 'd',
+      budget: '20.00',
+      servings: 2,
+      basket: null,
+      meals: [],
+      leftovers: [],
+    );
+    expect(planReasons(changed([draft])), contains('no longer offered'));
+    expect(planReasons(changed([])), contains('enough checked storage'));
+    // A failed repair names the shortage, not missing facts.
+    final soldOut = planReasons(
+      const PlanResult(
+        snapshotId: 's',
+        outcome: PlanOutcome.infeasible,
+        drafts: [],
+        plan: (id: 'p', version: 1),
+        reasons: ['INGREDIENT_UNAVAILABLE', 'UNVERIFIED_FACT'],
+      ),
+    );
+    expect(soldOut, contains('No store has everything'));
+    expect(soldOut, isNot(contains('enough checked storage')));
+  });
+
+  test('every reason Java can send has its own words', () {
+    final unknown = planReason('SOMETHING_NEW');
+    for (final code in [
+      ...['BUDGET', 'STOCK', 'EXPIRY', 'UNVERIFIED_FACT', 'INPUT_REQUIRED'],
+      ...['INGREDIENT_UNAVAILABLE', 'ALLERGEN_UNVERIFIED', 'DIET_UNVERIFIED'],
+      ...['STORAGE_UNVERIFIED', 'ALLERGY_RESTRICTION', 'DIET_INCOMPATIBLE'],
+      ...['SUBSTITUTION_UNSUPPORTED', 'SEARCH_LIMIT', 'NO_VALIDATED_SCHEDULE'],
+    ]) {
+      expect(planReason(code), isNot(unknown), reason: code);
+    }
   });
 
   test('quotes and their confirmation match the shared fixture', () async {

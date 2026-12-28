@@ -517,6 +517,8 @@ void main() {
     expect(find.text('2 matches for RM 20.00 for 2'), findsOneWidget);
     await tapOn(tester, find.text('Lunch for one under RM10'));
     expect(find.text('Nothing fits RM 10.00 for 1'), findsOneWidget);
+    await tapOn(tester, find.text('Makan malam dua orang, RM20'));
+    expect(find.text('2 matches for RM 20.00 for 2'), findsOneWidget);
   });
 
   testWidgets('shortcuts stay reachable by screen readers after going back', (
@@ -1141,6 +1143,42 @@ void main() {
       expect(find.text('Save this plan'), findsNothing);
     });
 
+    testWidgets('a refused budget offers the lowest one that works', (
+      tester,
+    ) async {
+      final cognitive = TestCognitive();
+      await openAt(tester, '/customer/meals/planner', cognitive: cognitive);
+      await tapOn(tester, find.text('3 days'));
+      await tester.enterText(find.byType(TextField).first, '5');
+      await tester.pumpAndSettle();
+      await tapOn(tester, find.text('No'));
+      await tapOn(tester, find.byType(Checkbox));
+      await tapOn(tester, find.text('Create my plan'));
+      expect(find.text('No plan fits'), findsOneWidget);
+      final message = tester
+          .widget<Text>(find.textContaining('The lowest budget that works'))
+          .data!;
+      final lowest = RegExp(r'RM\s([0-9.]+)\.$').firstMatch(message)![1]!;
+
+      // The form keeps the days and takes that budget, but nothing is sent.
+      await tapOn(tester, find.text('Change my plan'));
+      expect(
+        tester
+            .widget<SegmentedButton<int>>(find.byType(SegmentedButton<int>))
+            .selected,
+        {3},
+      );
+      expect(
+        tester.widget<TextField>(find.byType(TextField).first).controller!.text,
+        lowest,
+      );
+      await tapOn(tester, find.text('No'));
+      await tapOn(tester, find.byType(Checkbox));
+      await tapOn(tester, find.text('Create my plan'));
+      await tapOn(tester, find.text('Save this plan'));
+      expect(find.textContaining('Plan saved'), findsOneWidget);
+    });
+
     testWidgets('an impossible what-if explains the blocker', (tester) async {
       final container = await savedPlan(
         tester,
@@ -1153,7 +1191,10 @@ void main() {
       await tester.tap(find.text('Check this change'));
       await tester.pumpAndSettle();
       expect(find.text('That change doesn\'t work'), findsOneWidget);
-      expect(find.textContaining('cost more than this budget'), findsOneWidget);
+      expect(
+        find.textContaining('costs more than your budget'),
+        findsOneWidget,
+      );
       expect(container.read(planProvider)!.saved!.budget, '40.00');
     });
   });

@@ -140,5 +140,5 @@ These are the "no plan fits" texts that Moayed and Omar Elnamla asked Omar Qaid 
 1. Build and install the debug and signed release APKs, then test on a phone and a tablet.
 2. Capture the tablet crash log if it still happens.
 3. Omar Qaid's decision on [ADR 0006](#adr-0006-prepared-for-omar-qaid-not-decided).
-4. Findings 5 to 7 of Elnamla's review on `feature/admin-phase6-candidate-review` (plans that the planner misses, `RM30.0`, a missing hint) are Moayed's.
+4. Findings 5 to 7 of [Elnamla's review](PHASE6-FIX-REVIEW.md) (plans that the planner misses, `RM30.0`, a missing hint) are Moayed's.
 5. Accepted Phase 6 models: none released, so nothing to connect.

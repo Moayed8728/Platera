@@ -125,7 +125,7 @@ Sources: [independent evaluation](../handovers/PHASE6-INDEPENDENT-EVALUATION.md)
 - Start-up time, dropped frames and memory not measured.
 - Repair can offer a dear basket: RM35.80 when RM24.60 was enough. The code prefers few changes over price.
 - Changing the number of people can change the meals. The same fault for a one-day change, and the budget being blamed for a sold-out product, were fixed in PR [#138](https://github.com/Moayed8728/Platera/pull/138).
-- Since PR [#138](https://github.com/Moayed8728/Platera/pull/138) the planner can miss plans that exist when there are several recipes. Omar Elnamla found this on a branch that is not merged yet.
+- Since PR [#138](https://github.com/Moayed8728/Platera/pull/138) the planner can miss plans that exist when there are several recipes. Omar Elnamla's [review](../handovers/PHASE6-FIX-REVIEW.md) measured it.
 - None of the 35 shared sentences that need a meal answer is understood as written.
 - Seven proposed rules for the next model tests are not accepted yet.
 - Elnamla's review of the changed sign-in start-up code is not recorded.

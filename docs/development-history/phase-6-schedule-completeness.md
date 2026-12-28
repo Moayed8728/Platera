@@ -82,6 +82,12 @@ coordination remains required. The concrete review requests are:
   deletion, backup retention, disabled accounts, rate limits and expired-context
   disclosure. Qaid proposes 404 for missing/foreign/expired while ADR says 410 for
   expired. Resolve this conflict explicitly.
+  His subsequently merged privacy proposal in PR #143 (`1d393c4`) retains no
+  allergy/diet names and proposes different replay semantics. Those choices
+  conflict with the lead-selected normalized-code design and the current
+  idempotency proposal. Its approval table also remains pending. Elnamla's formal
+  PR #144 approval of `e7c81b9` is recorded as code-review evidence, with no
+  accompanying specific resolution of these contract conflicts.
 - Moayed confirms the final DTOs and Java controller allocation with the owners.
   Elnamla owns the store, consent and deletion. Rescan migration heads and merge a
   reservation before SQL. Main currently has V1 through V15; V16 is a candidate

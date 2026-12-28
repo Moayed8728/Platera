@@ -1,6 +1,6 @@
 # Conversational context contract — review packet
 
-**Draft, not approved, not routed, no tables or migration.** See
+**Revised lead design recorded, Qaid/Elnamla review pending, no routes or migration.** See
 [ADR 0006](../decisions/0006-conversational-context-proposal.md). Refs #43.
 Qaid reviews the customer contract, Elnamla reviews privacy/ownership, and Moayed
 coordinates the final architecture and migration reservation. AI assistance: Codex.
@@ -51,10 +51,12 @@ No context content enters admin audit, analytics, model caches or research expor
 No migration number is assumed. SQL waits for contract decisions and a merged
 reservation in `docs/DATABASE.md`.
 
-Review decisions needed: separate context-consent UX, whether retaining any sensitive
-codes is acceptable, idle/absolute retention limits (30 minutes/2 hours proposed),
-active-context bound (3 proposed), exact explicit safety-retraction confirmation,
-retry semantics and deletion races. These are **pending**, not approvals implied
-by merging unrelated Phase 4/5 work. Expected scenarios in
-[phase6-context-review.json](fixtures/phase6-context-review.json) are review fixtures,
-not implemented tests or evidence of acceptance.
+The lead selected normalized allergy codes, separate explicit consent, 30-minute
+idle expiry, two-hour absolute expiry and at most three contexts on 29 December
+2026. This decision preserves hard restrictions and independent Java safety
+validation, with immediate reset/deletion and safe failure on ambiguous context.
+Qaid and Elnamla must approve the revised design. Remaining review choices include
+404 versus 410 for expired contexts, confirmation/replay DTOs, disablement,
+backup retention, rate limits and controller/store allocation. No migration is
+allocated. See the revised customer contract for the decision packet. Fixtures
+remain proposed outcomes, without executed memory acceptance evidence.

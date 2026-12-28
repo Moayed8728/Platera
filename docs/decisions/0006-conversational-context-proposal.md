@@ -1,6 +1,6 @@
 # ADR 0006 — Typed conversational context: proposal for review
 
-Status: **DRAFT, UNREVIEWED, NOT IMPLEMENTED**. 28 December 2026. Moayed Mohamed,
+Status: **LEAD DESIGN RECORDED; REVISED OWNER REVIEW PENDING; NOT IMPLEMENTED**. 28 December 2026. Moayed Mohamed,
 with Codex assistance. This is a concrete coordination proposal under #43, not a
 record of Qaid/Elnamla approval. Existing ADR 0005 and the current API do not
 authorize storing conversational context or using transcripts as learning data.
@@ -73,7 +73,7 @@ is created by this branch.
 |---|---|---|
 | Qaid | Typed request/response shapes, explicit confirmation, expiry/withdrawal UX | **Pending** |
 | Elnamla | Consent purpose/generation, sensitive codes, retention, ownership, deletion/races and threat tests | **Pending** |
-| Moayed | Architectural scope, correction semantics and migration allocation after owner reviews | **Pending final decision** |
+| Moayed | Exact normalized allergy codes, separate consent, 30-minute idle / two-hour absolute expiry, maximum three contexts, preserved hard restrictions, reset/deletion and Java safety validation | **Lead decision recorded in the project conversation on 29 December 2026. Revised Qaid/Elnamla review and migration allocation remain pending.** |
 
 No Flyway version is reserved and no SQL may be written for this proposal until
 the lead coordinates and merges its reservation after the contract decisions.

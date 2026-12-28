@@ -133,3 +133,10 @@ Sources: [independent evaluation](../handovers/PHASE6-INDEPENDENT-EVALUATION.md)
 - None of the 35 shared sentences that need a meal answer is understood as written.
 - Seven proposed rules for the next model tests are not accepted yet.
 - Elnamla's review of the changed sign-in start-up code is not recorded.
+
+## 29 December follow-up
+
+The earlier findings above are historical. The public shared replay reached 35/37
+under commit 1408da2. The [schedule follow-up](phase-6-schedule-completeness.md)
+explains removal of the extra schedule cutoff, the exhaustive comparison and the
+lead's revised memory decision requiring Qaid and Elnamla review.

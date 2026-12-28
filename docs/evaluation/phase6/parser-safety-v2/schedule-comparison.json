@@ -1,0 +1,292 @@
+{
+  "evidence": "SYNTHETIC_DEVELOPMENT",
+  "baseline": "1408da2",
+  "limits": {
+    "states": 20000,
+    "seconds": 5.0
+  },
+  "kitchens": 360,
+  "results": {
+    "baseline": {
+      "feasible": 302,
+      "found": 279,
+      "optimal": 219,
+      "missed": 23,
+      "brokenRules": 0
+    },
+    "current": {
+      "feasible": 302,
+      "found": 302,
+      "optimal": 250,
+      "missed": 0,
+      "brokenRules": 0
+    }
+  },
+  "misses": [
+    {
+      "seed": 20270113,
+      "recipes": 8,
+      "case": 1,
+      "implementation": "baseline",
+      "outcome": "INCOMPLETE",
+      "complete": false,
+      "reasons": [
+        "SEARCH_LIMIT"
+      ]
+    },
+    {
+      "seed": 20270113,
+      "recipes": 8,
+      "case": 3,
+      "implementation": "baseline",
+      "outcome": "INCOMPLETE",
+      "complete": false,
+      "reasons": [
+        "SEARCH_LIMIT"
+      ]
+    },
+    {
+      "seed": 20270113,
+      "recipes": 8,
+      "case": 4,
+      "implementation": "baseline",
+      "outcome": "INCOMPLETE",
+      "complete": false,
+      "reasons": [
+        "SEARCH_LIMIT"
+      ]
+    },
+    {
+      "seed": 20270113,
+      "recipes": 8,
+      "case": 23,
+      "implementation": "baseline",
+      "outcome": "INCOMPLETE",
+      "complete": false,
+      "reasons": [
+        "SEARCH_LIMIT"
+      ]
+    },
+    {
+      "seed": 20270113,
+      "recipes": 8,
+      "case": 27,
+      "implementation": "baseline",
+      "outcome": "INCOMPLETE",
+      "complete": false,
+      "reasons": [
+        "SEARCH_LIMIT"
+      ]
+    },
+    {
+      "seed": 20270113,
+      "recipes": 8,
+      "case": 29,
+      "implementation": "baseline",
+      "outcome": "INCOMPLETE",
+      "complete": false,
+      "reasons": [
+        "SEARCH_LIMIT"
+      ]
+    },
+    {
+      "seed": 20270113,
+      "recipes": 8,
+      "case": 35,
+      "implementation": "baseline",
+      "outcome": "INCOMPLETE",
+      "complete": false,
+      "reasons": [
+        "SEARCH_LIMIT"
+      ]
+    },
+    {
+      "seed": 20270113,
+      "recipes": 8,
+      "case": 39,
+      "implementation": "baseline",
+      "outcome": "INCOMPLETE",
+      "complete": false,
+      "reasons": [
+        "SEARCH_LIMIT"
+      ]
+    },
+    {
+      "seed": 20270113,
+      "recipes": 8,
+      "case": 50,
+      "implementation": "baseline",
+      "outcome": "INCOMPLETE",
+      "complete": false,
+      "reasons": [
+        "SEARCH_LIMIT"
+      ]
+    },
+    {
+      "seed": 20270113,
+      "recipes": 8,
+      "case": 51,
+      "implementation": "baseline",
+      "outcome": "INCOMPLETE",
+      "complete": false,
+      "reasons": [
+        "SEARCH_LIMIT"
+      ]
+    },
+    {
+      "seed": 20261229,
+      "recipes": 8,
+      "case": 1,
+      "implementation": "baseline",
+      "outcome": "INCOMPLETE",
+      "complete": false,
+      "reasons": [
+        "SEARCH_LIMIT"
+      ]
+    },
+    {
+      "seed": 20261229,
+      "recipes": 8,
+      "case": 2,
+      "implementation": "baseline",
+      "outcome": "INCOMPLETE",
+      "complete": false,
+      "reasons": [
+        "SEARCH_LIMIT"
+      ]
+    },
+    {
+      "seed": 20261229,
+      "recipes": 8,
+      "case": 7,
+      "implementation": "baseline",
+      "outcome": "INCOMPLETE",
+      "complete": false,
+      "reasons": [
+        "SEARCH_LIMIT"
+      ]
+    },
+    {
+      "seed": 20261229,
+      "recipes": 8,
+      "case": 15,
+      "implementation": "baseline",
+      "outcome": "INCOMPLETE",
+      "complete": false,
+      "reasons": [
+        "SEARCH_LIMIT"
+      ]
+    },
+    {
+      "seed": 20261229,
+      "recipes": 8,
+      "case": 16,
+      "implementation": "baseline",
+      "outcome": "INCOMPLETE",
+      "complete": false,
+      "reasons": [
+        "SEARCH_LIMIT"
+      ]
+    },
+    {
+      "seed": 20261229,
+      "recipes": 8,
+      "case": 17,
+      "implementation": "baseline",
+      "outcome": "INCOMPLETE",
+      "complete": false,
+      "reasons": [
+        "SEARCH_LIMIT"
+      ]
+    },
+    {
+      "seed": 20261229,
+      "recipes": 8,
+      "case": 20,
+      "implementation": "baseline",
+      "outcome": "INCOMPLETE",
+      "complete": false,
+      "reasons": [
+        "SEARCH_LIMIT"
+      ]
+    },
+    {
+      "seed": 20261229,
+      "recipes": 8,
+      "case": 25,
+      "implementation": "baseline",
+      "outcome": "INCOMPLETE",
+      "complete": false,
+      "reasons": [
+        "SEARCH_LIMIT"
+      ]
+    },
+    {
+      "seed": 20261229,
+      "recipes": 8,
+      "case": 30,
+      "implementation": "baseline",
+      "outcome": "INCOMPLETE",
+      "complete": false,
+      "reasons": [
+        "SEARCH_LIMIT"
+      ]
+    },
+    {
+      "seed": 20261229,
+      "recipes": 8,
+      "case": 33,
+      "implementation": "baseline",
+      "outcome": "INCOMPLETE",
+      "complete": false,
+      "reasons": [
+        "SEARCH_LIMIT"
+      ]
+    },
+    {
+      "seed": 20261229,
+      "recipes": 8,
+      "case": 38,
+      "implementation": "baseline",
+      "outcome": "INCOMPLETE",
+      "complete": false,
+      "reasons": [
+        "SEARCH_LIMIT"
+      ]
+    },
+    {
+      "seed": 20261229,
+      "recipes": 8,
+      "case": 41,
+      "implementation": "baseline",
+      "outcome": "INCOMPLETE",
+      "complete": false,
+      "reasons": [
+        "SEARCH_LIMIT"
+      ]
+    },
+    {
+      "seed": 20261229,
+      "recipes": 8,
+      "case": 59,
+      "implementation": "baseline",
+      "outcome": "INCOMPLETE",
+      "complete": false,
+      "reasons": [
+        "SEARCH_LIMIT"
+      ]
+    }
+  ],
+  "latencyMs": {
+    "baseline": {
+      "p50": 268.78560008481145,
+      "p95": 616.5420999750495,
+      "maximum": 1023.3246998395771
+    },
+    "current": {
+      "p50": 390.7006500521675,
+      "p95": 652.7633999940008,
+      "maximum": 1014.1607001423836
+    }
+  }
+}

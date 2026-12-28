@@ -1,0 +1,153 @@
+{
+  "status": "DRAFT_NOT_APPROVED_NOT_IMPLEMENTED",
+  "data": "Synthetic examples, no real customer",
+  "memory": {
+    "enabled": true,
+    "version": 1
+  },
+  "followUp": {
+    "request": {
+      "text": "make it RM30",
+      "expectedRevision": 1
+    },
+    "response": {
+      "outcome": "PROPOSED",
+      "conversation": {
+        "id": "76000000-0000-4000-8000-000000000001",
+        "revision": 1,
+        "expiresAt": "2027-01-05T10:30:00Z",
+        "facts": {
+          "budget": "20.00",
+          "servings": 2,
+          "days": 1,
+          "maximumMinutes": null,
+          "requiredIngredientIds": [],
+          "excludedIngredientIds": [
+            "30000000-0000-4000-8000-000000000002"
+          ],
+          "preferredIngredientIds": [],
+          "dietaryRestrictions": [],
+          "allergyStatement": "UNPROVIDED"
+        }
+      },
+      "proposal": {
+        "id": "77000000-0000-4000-8000-000000000001",
+        "expiresAt": "2027-01-05T10:10:00Z",
+        "changes": [
+          {
+            "field": "budget",
+            "before": "20.00",
+            "after": "30.00",
+            "relaxesRestriction": false
+          }
+        ]
+      },
+      "clarifications": []
+    }
+  },
+  "confirmation": {
+    "request": {
+      "proposalId": "77000000-0000-4000-8000-000000000001",
+      "expectedRevision": 1,
+      "acceptSafetyChange": false
+    },
+    "response": {
+      "id": "76000000-0000-4000-8000-000000000001",
+      "revision": 2,
+      "expiresAt": "2027-01-05T10:30:00Z",
+      "facts": {
+        "budget": "30.00",
+        "servings": 2,
+        "days": 1,
+        "maximumMinutes": null,
+        "requiredIngredientIds": [],
+        "excludedIngredientIds": [
+          "30000000-0000-4000-8000-000000000002"
+        ],
+        "preferredIngredientIds": [],
+        "dietaryRestrictions": [],
+        "allergyStatement": "UNPROVIDED"
+      }
+    }
+  },
+  "unclear": {
+    "request": {
+      "text": "make it a bit more",
+      "expectedRevision": 2
+    },
+    "response": {
+      "outcome": "NEEDS_CLARIFICATION",
+      "conversation": {
+        "id": "76000000-0000-4000-8000-000000000001",
+        "revision": 2,
+        "expiresAt": "2027-01-05T10:30:00Z",
+        "facts": {
+          "budget": "30.00",
+          "servings": 2,
+          "days": 1,
+          "maximumMinutes": null,
+          "requiredIngredientIds": [],
+          "excludedIngredientIds": [
+            "30000000-0000-4000-8000-000000000002"
+          ],
+          "preferredIngredientIds": [],
+          "dietaryRestrictions": [],
+          "allergyStatement": "UNPROVIDED"
+        }
+      },
+      "proposal": null,
+      "clarifications": [
+        "budget.UNKNOWN"
+      ]
+    }
+  },
+  "restrictionRemoved": {
+    "request": {
+      "text": "broccoli is fine now",
+      "expectedRevision": 2
+    },
+    "response": {
+      "outcome": "PROPOSED",
+      "conversation": {
+        "id": "76000000-0000-4000-8000-000000000001",
+        "revision": 2,
+        "expiresAt": "2027-01-05T10:30:00Z",
+        "facts": {
+          "budget": "30.00",
+          "servings": 2,
+          "days": 1,
+          "maximumMinutes": null,
+          "requiredIngredientIds": [],
+          "excludedIngredientIds": [
+            "30000000-0000-4000-8000-000000000002"
+          ],
+          "preferredIngredientIds": [],
+          "dietaryRestrictions": [],
+          "allergyStatement": "UNPROVIDED"
+        }
+      },
+      "proposal": {
+        "id": "77000000-0000-4000-8000-000000000002",
+        "expiresAt": "2027-01-05T10:10:00Z",
+        "changes": [
+          {
+            "field": "excludedIngredientIds",
+            "before": [
+              "30000000-0000-4000-8000-000000000002"
+            ],
+            "after": [],
+            "relaxesRestriction": true
+          }
+        ]
+      },
+      "clarifications": []
+    }
+  },
+  "recommendation": {
+    "request": {
+      "contractVersion": 3,
+      "conversationId": "76000000-0000-4000-8000-000000000001",
+      "expectedRevision": 2
+    }
+  }
+}

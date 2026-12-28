@@ -49,6 +49,7 @@ Creating and confirming need an `Idempotency-Key`. The same key and body give th
 | `404 CONVERSATION_NOT_FOUND` | "This conversation has ended." Offers a new one and fills nothing in |
 | `409 CONVERSATION_CHANGED` | Loads it again and shows the current facts |
 | `409 PROPOSAL_EXPIRED` | Asks the customer to send the change again |
+| `409 RESTRICTION_OPEN` | Shows the unanswered allergy, diet or leave-out question. No search until it is answered |
 | `409 CONSENT_REQUIRED` | Offers the setting; never turns it on |
 | `409 IDEMPOTENCY_CONFLICT` | Loads again |
 | `429`, `503` | Keeps the typed text and offers to try again. The normal assistant still works |
@@ -74,6 +75,25 @@ Creating and confirming need an `Idempotency-Key`. The same key and body give th
 | 5 | Who writes the Java controller and the store? | Moayed decides | Omar Elnamla the store, consent and deletion, as Moayed asked; the controller is not assigned yet |
 | 6 | Migration number | Moayed | Reserve one in [DATABASE.md](../DATABASE.md) after the decisions |
 
+## Omar Qaid's decision
+
+Given by Omar Qaid on 29 December 2026 and written down by an AI assistant (Claude Code). It covers the customer side only. Where it differs from the text above, this section counts.
+
+| Point | Decision |
+|---|---|
+| Allergies | Store only that one was **mentioned**, never which. This is Omar Elnamla's [change 2](CONVERSATION_PRIVACY_CONTRACT.md#changes-required). Diets are treated the same way, which replaces the earlier suggestion here to store them. It differs from Moayed's choice of exact allergy codes |
+| Number of conversations | **One** per customer, with "Start over". It differs from Moayed's choice of up to three |
+| Everything else here | **Approved:** off by default, before and after for every change, 30 minutes idle and 2 hours at most, `404` for an expired conversation |
+| Open restriction | **Approved:** an unanswered allergy, diet or leave-out question blocks the search (`RESTRICTION_OPEN`) |
+
+For the app this means:
+
+- The chips show "Allergy mentioned" or "Diet mentioned", without a name.
+- An open question stays on screen with two answers: confirm it, or "Search without this restriction", which asks once more.
+- When an allergy or a diet was mentioned, the planner opens with neither filled in. The customer must answer both before a plan can be made. Today the planner asks only about allergies.
+
+**Before building:** Moayed and Omar Elnamla must agree on the first two points, the controller needs an owner, and the migration number must be reserved.
+
 ## Customer tests to write
 
 Consent off and on; first message, follow-up and correction; unclear message changes nothing; a safety change needs its own yes; start over; expired; changed on another phone; turned off during a request; lost answer retried once; account switch; no memory service; preview without a server; 320-wide screens with large text. Then a live run from two messages to a cart.
@@ -82,6 +102,6 @@ Consent off and on; first message, follow-up and correction; unclear message cha
 
 | Owner | Part | Approved |
 |---|---|---|
-| Omar Qaid | Customer flow and app contract | **Pending** |
+| Omar Qaid | Customer flow and app contract | **Approved, 29 December 2026**, as written in [the decision](#omar-qaids-decision) |
 | Omar Elnamla | Consent, storage, retention, ownership, deletion | **Pending** |
 | Moayed Mohamed | Final contract, Python input and output, migration | **Pending** |

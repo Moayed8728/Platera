@@ -134,7 +134,7 @@ These are the "no plan fits" texts that Moayed and Omar Elnamla asked Omar Qaid 
 
 ### Conversation memory
 
-Moayed asked for this in Phase 6, after approval of a shared contract. This replaces the earlier suggestion here to leave it out. The [customer contract](../contracts/CONVERSATION_CUSTOMER_CONTRACT.md) is a draft. Omar Qaid, Omar Elnamla and Moayed still have to approve it, and nothing is built.
+Moayed asked for this in Phase 6, after approval of a shared contract. This replaces the earlier suggestion here to leave it out. The [customer contract](../contracts/CONVERSATION_CUSTOMER_CONTRACT.md) has [Omar Qaid's decision](../contracts/CONVERSATION_CUSTOMER_CONTRACT.md#omar-qaids-decision) of 29 December 2026. Moayed and Omar Elnamla still disagree on allergy codes and on the number of conversations, and nothing is built.
 
 ## Performance
 

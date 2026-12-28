@@ -144,9 +144,12 @@ final savedPlansProvider = FutureProvider.autoDispose<List<PlanResult>>((
 /// The plan being reviewed: Java's latest answer about it, and the draft the
 /// customer confirmed. A plan nobody confirmed yet has version 0.
 class PlanState {
-  const PlanState(this.result, {this.saved});
+  const PlanState(this.result, {this.saved, this.request});
   final PlanResult result;
   final PlanDraft? saved;
+
+  /// What a new plan was asked for, so a refusal can be changed and retried.
+  final PlanRequest? request;
 }
 
 final planProvider = NotifierProvider<PlanController, PlanState?>(
@@ -167,7 +170,7 @@ class PlanController extends Notifier<PlanState?> {
     final result = await _repository.createPlan(request, snapshot);
     if (!_same(customer)) return;
     ref.invalidate(savedPlansProvider);
-    state = PlanState(result);
+    state = PlanState(result, request: request);
   }
 
   /// Shows a plan from the saved list. It still has to be checked.
@@ -372,9 +375,10 @@ String cognitiveMessage(Object error) => switch (error) {
 /// Explains why Java asked for more detail or stopped early.
 String clarificationMessage(String code) => switch (code) {
   'REQUEST_REQUIRES_CLARIFICATION' =>
-    'PLATERA can match a budget, a number of people and ingredients, like '
-        '"RM20 for two using broccoli". It can\'t check allergies or diets '
-        'for one meal yet, so it recommended nothing.',
+    'PLATERA can match one budget, a number of people, ingredients and a '
+        'time limit, like "RM20 for two using broccoli within 30 minutes". '
+        'It can\'t check allergies or diets for one meal yet, so it '
+        'recommended nothing.',
   'CONFIRM_BUDGET_SERVINGS_AND_INGREDIENTS' =>
     'Say your budget, how many people and the exact ingredient, like "RM20 '
         'for two using broccoli". You can pick ingredients PLATERA knows '
@@ -409,24 +413,46 @@ String clarificationMessage(String code) => switch (code) {
   _ => 'Part of your request wasn\'t clear. Try saying it another way.',
 };
 
+/// Every reason for a plan answer, with the lowest budget that would work
+/// when Java proved one.
+String planReasons(PlanResult result) {
+  final works = result.drafts.isNotEmpty;
+  // Java also uses this code when a product left the shop. Alone, on a refusal,
+  // it does mean that checked facts are missing.
+  final moved = works || (result.plan != null && result.reasons.length > 1);
+  return {
+    for (final reason in result.reasons)
+      switch (reason) {
+        // A proposal still fits the budget.
+        'BUDGET' when works => 'A price changed.',
+        'UNVERIFIED_FACT' when moved =>
+          'Something in your plan is no longer offered, or its details or a '
+              'swap changed.',
+        _ => planReason(reason),
+      },
+    if (result.minimumFeasibleCost case final cost?)
+      'The lowest budget that works today is RM\u00A0$cost.',
+  }.join('\n');
+}
+
 String planReason(String code) => switch (code) {
-  'BUDGET' => 'The verified ingredients cost more than this budget.',
-  'STOCK' => 'A product sold out or has fewer packages left.',
+  'BUDGET' => 'Today\'s food for this costs more than your budget.',
+  'STOCK' => 'A product sold out or doesn\'t have enough packages left.',
   'INGREDIENT_UNAVAILABLE' =>
-    'An ingredient is unavailable from the checked listings.',
+    'No store has everything a meal needs with details PLATERA can check.',
   'ALLERGEN_UNVERIFIED' =>
-    'Allergen information is missing for a required ingredient or product.',
-  'DIET_UNVERIFIED' => 'Dietary compatibility could not be verified.',
+    'Some of the food has no checked allergen information.',
+  'DIET_UNVERIFIED' => 'Some of the food has no checked diet information.',
   'STORAGE_UNVERIFIED' =>
-    'Storage information is missing for a required ingredient.',
-  'ALLERGY_RESTRICTION' =>
-    'A required ingredient conflicts with an allergy restriction.',
-  'DIET_INCOMPATIBLE' =>
-    'A required ingredient conflicts with a dietary restriction.',
-  'SUBSTITUTION_UNSUPPORTED' =>
-    'The requested substitution could not be verified for this plan.',
-  'SEARCH_LIMIT' => 'The search ended before it could verify a plan.',
-  'NO_VALIDATED_SCHEDULE' => 'No schedule could be verified with the available ingredients and constraints.',
+    'Some of the food has no checked storage date, so PLATERA can\'t tell '
+        'if it keeps until the meal.',
+  'ALLERGY_RESTRICTION' => 'A meal needs something you\'re allergic to.',
+  'DIET_INCOMPATIBLE' => 'A meal needs something that doesn\'t fit your diet.',
+  'SUBSTITUTION_UNSUPPORTED' => 'That ingredient swap doesn\'t work here.',
+  'SEARCH_LIMIT' =>
+    'There were too many combinations to check, so a plan may still exist. '
+        'Try fewer days.',
+  'NO_VALIDATED_SCHEDULE' => 'No set of meals works with today\'s food.',
   'EXPIRY' =>
     'A meal time has passed, or something would expire before it is used.',
   'SAFETY' => 'An allergy or diet requirement can\'t be met.',

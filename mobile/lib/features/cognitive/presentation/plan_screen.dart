@@ -204,26 +204,37 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
         else if (state.saved case final saved?)
           ..._saved(saved)
         else
-          ..._options(state.result),
+          ..._options(state.result, state.request),
       ],
     );
   }
 
-  List<Widget> _options(PlanResult result) {
+  List<Widget> _options(PlanResult result, PlanRequest? asked) {
     if (result.drafts.isEmpty) {
+      final unfinished = result.reasons.contains('SEARCH_LIMIT');
       return [
         NoticeCard(
-          icon: Icons.search_off,
-          title: result.outcome == PlanOutcome.infeasible
+          icon: unfinished ? Icons.update : Icons.search_off,
+          title: unfinished
+              ? 'The check didn\'t finish'
+              : result.outcome == PlanOutcome.infeasible
               ? 'No plan fits'
               : 'More information is needed',
-          message: [
-            ...result.reasons.map(planReason),
-            if (result.minimumFeasibleCost case final cost?)
-              'Minimum verified cost: RM$cost.',
-          ].join('\n'),
+          message: planReasons(result),
           actionLabel: 'Change my plan',
-          onAction: () => context.pushReplacement('/customer/meals/planner'),
+          // Nothing is resent until the customer creates the plan again.
+          onAction: () => context.pushReplacement(
+            '/customer/meals/planner',
+            extra: asked == null
+                ? null
+                : (
+                    days: asked.days,
+                    servings: asked.servings,
+                    budget: result.minimumFeasibleCost ?? asked.budget,
+                    allergies: asked.allergies,
+                    diets: asked.diets,
+                  ),
+          ),
         ),
       ];
     }
@@ -382,16 +393,7 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
     final before = state.saved ?? state.result.drafts.first;
     final after = proposal.drafts.firstOrNull;
     final theme = Theme.of(context);
-    final reasons = {
-      for (final reason in proposal.reasons)
-        // Java uses this code for any price change. A proposal that exists
-        // still fits the budget.
-        reason == 'BUDGET' && after != null
-            ? 'A price changed.'
-            : planReason(reason),
-      if (proposal.minimumFeasibleCost case final cost?)
-        'Minimum verified cost: RM$cost.',
-    }.join('\n');
+    final reasons = planReasons(proposal);
     final keep = OutlinedButton(
       onPressed: _busy ? null : () => setState(() => _proposal = null),
       child: const Text('Keep my current plan'),
@@ -413,7 +415,7 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
               extra: (
                 days: before.days.length,
                 servings: before.servings,
-                budget: before.budget,
+                budget: proposal.minimumFeasibleCost ?? before.budget,
                 allergies: const <String>{},
                 diets: const <String>{},
               ),
@@ -573,9 +575,19 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
   }
 
   String _product(String id) {
-    final offer = ref.watch(currentOfferProvider(id)).value;
-    return (offer ?? ref.watch(seenCatalogProvider).listings[id])?.name ??
-        'Product ${id.substring(0, 8)}';
+    final offer = ref.watch(currentOfferProvider(id));
+    final known = offer.value ?? ref.watch(seenCatalogProvider).listings[id];
+    if (known != null) return known.name;
+    // Java no longer shows it, but the plan still knows what it was for.
+    final plan = ref.read(planProvider);
+    final use = [
+      for (final draft in [?plan?.saved, ...?plan?.result.drafts])
+        for (final meal in draft.meals) ...meal.allocations,
+    ].where((use) => use.sourceId == id).firstOrNull;
+    return missingProduct(
+      offer,
+      ref.watch(ingredientNamesProvider)[use?.ingredientId],
+    );
   }
 }
 

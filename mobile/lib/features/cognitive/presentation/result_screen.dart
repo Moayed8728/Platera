@@ -153,7 +153,9 @@ class ResultScreen extends ConsumerWidget {
                           .watch(currentOfferProvider(match.listingId))
                           .value
                           ?.name ??
-                      'Product ${match.listingId.substring(0, 8)}',
+                      missingProduct(
+                        ref.watch(currentOfferProvider(match.listingId)),
+                      ),
                   '${amountText(match.suppliedQuantity, match.unit)} · '
                   '${switch (match.method) {
                     'EXACT' => 'exact ingredient',

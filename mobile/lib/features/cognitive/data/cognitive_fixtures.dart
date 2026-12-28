@@ -63,6 +63,7 @@ class SyntheticCognitiveRepository implements CognitiveRepository {
   static const _prompts = {
     'I have RM20 and want dinner for two.': 'RM20 for 2',
     'Lunch for one under RM10': 'RM10 for 1',
+    'Makan malam untuk dua orang, bajet RM20': 'RM20 for 2',
   };
 
   final entries = <PantryEntry>[];
@@ -502,12 +503,14 @@ class SyntheticCognitiveRepository implements CognitiveRepository {
     PlanRequest request,
     PlanSnapshot snapshot,
   ) async {
-    PlanResult refused(PlanOutcome outcome, String reason) => PlanResult(
-      snapshotId: snapshot.id,
-      outcome: outcome,
-      drafts: const [],
-      reasons: [reason],
-    );
+    PlanResult refused(PlanOutcome outcome, String reason, {String? minimum}) =>
+        PlanResult(
+          snapshotId: snapshot.id,
+          outcome: outcome,
+          drafts: const [],
+          reasons: [reason],
+          minimumFeasibleCost: minimum,
+        );
     // As with live Java: no reviewed allergy or diet facts, so no plan.
     if (request.allergies.isNotEmpty || request.diets.isNotEmpty) {
       return refused(PlanOutcome.needsClarification, 'UNVERIFIED_FACT');
@@ -519,7 +522,7 @@ class SyntheticCognitiveRepository implements CognitiveRepository {
       pantryCarrots: request.pantry.any((e) => e.ingredientId == carrots),
     );
     if (moneyCents(draft.total) > moneyCents(request.budget)) {
-      return refused(PlanOutcome.infeasible, 'BUDGET');
+      return refused(PlanOutcome.infeasible, 'BUDGET', minimum: draft.total);
     }
     final id = _id('93000000');
     _plans[id] = _Plan(draft);

@@ -1061,6 +1061,21 @@ void main() {
       expect(container.read(planProvider)!.saved!.total, '17.50');
     });
 
+    testWidgets('fewer people that also bring other meals say so', (
+      tester,
+    ) async {
+      final cognitive = TestCognitive()..otherDayMoves = true;
+      await savedPlan(tester, cognitive, FakeCheckout());
+      await tapOn(tester, find.text('What if?'));
+      await tester.tap(find.widgetWithText(ChoiceChip, 'People'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('fewer people'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Check this change'));
+      await tester.pumpAndSettle();
+      expect(find.text('Your meals change too'), findsOneWidget);
+    });
+
     testWidgets('a meal change that spreads to other days says so', (
       tester,
     ) async {
@@ -1161,6 +1176,10 @@ void main() {
       container.read(routerProvider).pop();
       await tester.pumpAndSettle();
       // Java accepts feedback only on matches made after the choice.
+      expect(
+        find.text('Personalization is on. Ask again to rate a fresh match.'),
+        findsOneWidget,
+      );
       await tapOn(tester, find.text('Yes'));
       expect(cognitive.feedback, isEmpty);
       await tapOn(tester, find.text('Get a fresh match'));

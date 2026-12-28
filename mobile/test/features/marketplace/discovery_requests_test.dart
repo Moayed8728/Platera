@@ -95,20 +95,24 @@ void _tall(WidgetTester tester) {
 
 void main() {
   test('a package size is written once', () {
-    MarketplaceListing named(String name) => MarketplaceListing(
-      id: 'l',
-      storeId: 's',
-      productId: 'p',
-      name: name,
-      originalPrice: '2.00',
-      discountedPrice: '1.00',
-      expiresAt: DateTime.utc(2030),
-      packageQuantity: '250',
-      packageUnit: 'G',
-      availablePackages: 1,
-    );
+    MarketplaceListing named(String name, [String quantity = '250']) =>
+        MarketplaceListing(
+          id: 'l',
+          storeId: 's',
+          productId: 'p',
+          name: name,
+          originalPrice: '2.00',
+          discountedPrice: '1.00',
+          expiresAt: DateTime.utc(2030),
+          packageQuantity: quantity,
+          packageUnit: 'G',
+          availablePackages: 1,
+        );
     expect(named('Broccoli · 250 g').nameWithPackage, 'Broccoli · 250 g');
     expect(named('Broccoli').nameWithPackage, 'Broccoli (250 g)');
+    expect(named('Broccoli, 250 g').nameWithPackage, 'Broccoli, 250 g');
+    expect(named('Chicken', '1000').nameWithPackage, 'Chicken (1 kg)');
+    expect(named('Chicken', '1500').packageLabel, '1500 g');
   });
 
   testWidgets('home asks for stores and offers at the same time', (

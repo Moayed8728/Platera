@@ -58,7 +58,7 @@ class CartIconButton extends StatelessWidget {
   Widget build(BuildContext context) => IconButton(
     tooltip: itemCount == 0
         ? 'Shopping cart, empty'
-        : 'Shopping cart, $itemCount items',
+        : 'Shopping cart, $itemCount ${itemCount == 1 ? 'item' : 'items'}',
     onPressed: onPressed,
     icon: Badge(
       isLabelVisible: itemCount > 0,

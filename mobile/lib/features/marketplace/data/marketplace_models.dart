@@ -1,3 +1,5 @@
+import '../../../core/format/package_name.dart';
+
 class CatalogPage<T> {
   const CatalogPage({
     required this.items,
@@ -80,16 +82,21 @@ class MarketplaceListing {
   final String? category;
   final String? description;
 
+  String _metric(String small, String large) {
+    final amount = int.tryParse(packageQuantity) ?? 0;
+    return amount >= 1000 && amount % 1000 == 0
+        ? '${amount ~/ 1000} $large'
+        : '$packageQuantity $small';
+  }
+
   /// The name with its package size, unless the name already ends with it.
   String get nameWithPackage =>
-      name.toLowerCase().endsWith(' · ${packageLabel.toLowerCase()}')
-      ? name
-      : '$name ($packageLabel)';
+      packageAddsToName(name, packageLabel) ? '$name ($packageLabel)' : name;
 
-  /// The unit in the way people write it: `500 g`, `250 ml`, `6 pcs`.
+  /// The unit in the way people write it: `500 g`, `1 kg`, `250 ml`, `6 pcs`.
   String get packageLabel => switch (packageUnit) {
-    'G' => '$packageQuantity g',
-    'ML' => '$packageQuantity ml',
+    'G' => _metric('g', 'kg'),
+    'ML' => _metric('ml', 'L'),
     'EACH' => '$packageQuantity pcs',
     _ => '$packageQuantity $packageUnit',
   };

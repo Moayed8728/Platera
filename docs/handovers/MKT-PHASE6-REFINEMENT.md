@@ -49,9 +49,40 @@ Run on 28 December 2026 after merging `main` at `7ce126b`.
 | Chrome, live backend, tablet size (1280 × 800) | Orders, profile, pantry, camera page and planner opened; reconnected the same way |
 | `scripts/customer_journeys.py` on a throwaway stack | 52 of 52 checkouts, 68 of 68 baskets, 58 of 60 possible journeys, 66 of 67 correct refusals, 2 of 37 shared sentences. The same as Phase 5, except that J22 now passes |
 
-Java and Python tests were not rerun, because this branch does not change that code. The Phase 5 results in Git were not changed. The journeys test the services, not the app's screens. The Chrome run did not cover collection, repair, what-if or feedback in the new screens; widget tests cover the last three with sample data.
+Java and Python tests were not rerun, because this branch does not change that code. The Phase 5 results in Git were not changed. The journeys test the services, not the app's screens. Collection, repair, what-if and feedback were tested on screen afterwards; see [below](#live-check-of-the-remaining-screens).
 
 Screens: [phone before and after](../evidence/mkt-phase6-phone-before-after.png), [tablet before and after](../evidence/mkt-phase6-tablet-before-after.png), [ordering, assistant and offline](../evidence/mkt-phase6-screens.png). All use synthetic data in Chrome, not Android.
+
+## Live check of the remaining screens
+
+Run on 28 December 2026 on branch `feature/marketplace-phase6-live-screens`, from `main` at `1ac7d25` (after PR #133), in Chrome at phone size against a throwaway Java, Python and PostgreSQL stack with synthetic data. One scripted pass by the developer's AI assistant, not a user study. [Screens](../evidence/mkt-phase6-live-flows.png).
+
+| Flow | What happened |
+|---|---|
+| Feedback | Off by default and refused; sent once after opting in; reset forgot it but kept the choice; turning off asked first |
+| Collection | Match, basket, cart and order RM 13.50; the store marked it ready and collected on the merchant screens; the customer saw "Collected". Stock went from 6 to 5 with nothing left reserved |
+| Plan | RM 24.20 for two days, the hand-worked total; its basket reached the cart after confirmation |
+| Repair, price rise | RM 24.20 to 27.40 shown; keeping changed nothing; accepting saved it |
+| Repair, stock cut to 1 | Replacement and new amount shown, RM 35.80 |
+| Repair, all chicken sold out | "No repair works"; the plan was kept |
+| What-if | People, and another meal on day 2, compared before anything was saved |
+
+Fixed as a result, with tests (198 Flutter tests pass):
+
+- After opting in, the match still said "Turn on personalization first".
+- Changing the number of people could also bring other meals without saying so. The notice is covered by a widget test; it was not seen live after the fix.
+- Sizes were still repeated for names such as "Chicken breast, 1 kg", and 1000 g is now shown as 1 kg.
+- Screen readers heard "1 packages" and "1 items".
+
+For Moayed's service, not changed here:
+
+- With stock cut to 1, repair offered RM 35.80 although one 1 kg pack would have covered both days for RM 24.60.
+- Fewer people, or another meal on one day, can replace the meals on every day.
+- With all chicken sold out, the reasons also include the budget.
+- There is no list of recipes, so a what-if offers only meals the customer has already seen in a match.
+- The explanation "It uses 0 confirmed pantry ingredient and unit combinations" is hard for customers to understand.
+
+Not covered: the budget, pantry and ingredient what-ifs on screen, and Android.
 
 ## Performance
 

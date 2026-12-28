@@ -422,8 +422,9 @@ class ProductLine extends ConsumerWidget {
                   '$packages × ${offer?.name ?? _fallback(current)}',
                   style: theme.textTheme.titleSmall,
                 ),
-                if (offer != null)
-                  Text(amountText(offer.packageQuantity, offer.packageUnit)),
+                if (offer != null &&
+                    packageAddsToName(offer.name, offer.packageLabel))
+                  Text(offer.packageLabel),
                 if (gone)
                   Text(
                     'No longer available',

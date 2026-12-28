@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../format/package_name.dart';
 import '../theme/app_theme.dart';
+
+export '../format/package_name.dart';
 
 class DiscountBadge extends StatelessWidget {
   const DiscountBadge({
@@ -229,10 +232,6 @@ double offerCardExtent(
   final price = scale(40) > 48 ? scale(40) : 48.0;
   return width / 1.85 + 44 + price + scale(showsPackage ? 76 : 56);
 }
-
-/// False when the name already ends with the package size.
-bool packageAddsToName(String name, String packageLabel) =>
-    !name.toLowerCase().endsWith(' · ${packageLabel.toLowerCase()}');
 
 class OfferCard extends StatelessWidget {
   const OfferCard({

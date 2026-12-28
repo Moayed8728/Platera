@@ -424,6 +424,9 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
         for (final (day, _, _) in changes.meals)
           if (day != asked) 'day $day',
     ];
+    // Fewer people or a new budget can also bring other meals.
+    final mealsMoved =
+        !_isRepair && _askedDay == null && changes.meals.isNotEmpty;
     String recipes(List<String> ids) => ids.isEmpty
         ? 'No meal'
         : ids
@@ -444,6 +447,13 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
           message:
               'You asked about day $_askedDay, but this also changes '
               '${otherDays.join(' and ')}.',
+        ),
+      if (mealsMoved)
+        const NoticeCard(
+          title: 'Your meals change too',
+          message:
+              'You didn\'t ask for other meals, but this change brings them. '
+              'Check them below.',
         ),
       const SizedBox(height: AppSpacing.small),
       Row(

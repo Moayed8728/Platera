@@ -107,7 +107,7 @@ class PackageStepper extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.regular),
         child: Text(
           '$packages',
-          semanticsLabel: '$packages packages',
+          semanticsLabel: '$packages ${packages == 1 ? 'package' : 'packages'}',
           style: Theme.of(context).textTheme.titleMedium,
         ),
       ),

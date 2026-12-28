@@ -75,3 +75,21 @@ def test_a_changed_day_that_nobody_asked_about_is_noticed(monkeypatch):
     original = planning.plan_meals
     monkeypatch.setattr(planning, "plan_meals", lambda *args, fixed_recipes=None, **options: original(*args, **options))
     assert "changed a day nobody asked about" in rules(150)
+
+
+@pytest.mark.parametrize("fault, rule", [
+    (lambda result: {"minimum_feasible_cents": result.minimum_feasible_cents and result.minimum_feasible_cents + 1}, "names a wrong lowest cost"),
+    (lambda result: {"reasons": ("NO_VALIDATED_SCHEDULE",)}, "hides that the budget is too small"),
+    (lambda result: {"reasons": ("BUDGET_EXCEEDED",)}, "blames the budget although no budget is enough"),
+])
+def test_a_false_reason_for_no_plan_is_noticed(monkeypatch, fault, rule):
+    original = check.plan_meals
+    monkeypatch.setattr(check, "plan_meals", lambda *args, **options: (
+        lambda result: result if result.plan else dataclasses.replace(result, **fault(result)))(original(*args, **options)))
+    assert rule in rules(150)
+
+
+def test_the_large_kitchens_count_plans_that_exist_but_were_not_found(monkeypatch):
+    monkeypatch.setattr(check, "plan_meals", lambda *args, **options: planning.PlanResult("INCOMPLETE", complete=False))
+    for row in check.run_large(5).values():
+        assert row["planFound"] == 0 and row["existsButNotFound"] == row["planExists"] > 0

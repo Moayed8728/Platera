@@ -2,6 +2,8 @@
 
 For Moayed Mohamed and Omar Qaid. 28 December 2026, branch `feature/admin-phase6-candidate-review`, based on `main` `9b9843e` (PRs #133–#137). Refs #43. Prepared for Omar Elnamla with AI assistance (Claude Code). **This is not a human approval, and no protected test was opened.**
 
+**Update, 29 December 2026:** all four findings are fixed in PR #138. See the [review of the fixes](PHASE6-FIX-REVIEW.md), which has three new findings.
+
 **Result: the merged code keeps every hard rule we can check, but three things need a fix or a decision before the request test opens.**
 
 ## Findings

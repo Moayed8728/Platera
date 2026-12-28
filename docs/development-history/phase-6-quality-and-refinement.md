@@ -10,7 +10,7 @@ The follow-up [language/context study notes](phase-6-language-and-context.md) co
 the next Cognitive branch after PR #136: versioned grammar, in-text corrections,
 preference integration and a concrete, unimplemented memory/privacy proposal.
 
-This record covers `main` up to [`fe03ecd`](https://github.com/Moayed8728/Platera/commit/fe03ecd) (PR [#134](https://github.com/Moayed8728/Platera/pull/134)). Update it as the phase continues.
+This record covers `main` up to [`a6b7689`](https://github.com/Moayed8728/Platera/commit/a6b7689) (PR [#138](https://github.com/Moayed8728/Platera/pull/138)); sections 6 and 7 describe the work before PR #136. Update it as the phase continues.
 
 Moayed's subsequent Cognitive feature-branch delivery is covered separately in
 the [Cognitive engineering study guide](phase-6-cognitive-engineering.md), including
@@ -35,7 +35,15 @@ Make the app reliable, secure and pleasant to use, fix what Phase 5 found, and p
 - Clearer assistant, plan, repair and feedback messages.
 - Collection, repair, what-if and feedback checked on screen with live services.
 
-**Moayed Mohamed and Garrah Thabit:** no Phase 6 work was on `main` at this point.
+**Moayed Mohamed (PRs [#136](https://github.com/Moayed8728/Platera/pull/136)–[#138](https://github.com/Moayed8728/Platera/pull/138))**
+- Improved matching and photo models, delivered for review and switched off.
+- Requests in English, Malay or both, with corrections inside one message.
+- Allergy wordings are no longer read as a wish for that food.
+- "No plan fits" gives the real reason and the lowest budget that works. A one-day change keeps the other days.
+
+**After PR [#138](https://github.com/Moayed8728/Platera/pull/138), on Omar Qaid's branch `feature/marketplace-phase6-completion`:** plainer plan reasons, a retry that keeps the customer's choices, a Malay example, and the remaining what-ifs checked on screen.
+
+**Garrah Thabit:** no Phase 6 work was on `main` at this point.
 
 ## 3. Technologies and concepts introduced
 
@@ -116,7 +124,8 @@ Sources: [independent evaluation](../handovers/PHASE6-INDEPENDENT-EVALUATION.md)
 - APKs not built, and no test on a physical phone or tablet.
 - Start-up time, dropped frames and memory not measured.
 - Repair can offer a dear basket: RM35.80 when RM24.60 was enough. The code prefers few changes over price.
-- Changing one day or the number of people can change other meals. From reading [planning.py](../../ai-service/app/planning.py): what-if fixes only the chosen day and plans the others again.
-- When a product sells out, the app also blames the budget. When it expires, the app says it sold out.
+- Changing the number of people can change the meals. The same fault for a one-day change, and the budget being blamed for a sold-out product, were fixed in PR [#138](https://github.com/Moayed8728/Platera/pull/138).
+- Since PR [#138](https://github.com/Moayed8728/Platera/pull/138) the planner can miss plans that exist when there are several recipes. Omar Elnamla found this on a branch that is not merged yet.
+- None of the 35 shared sentences that need a meal answer is understood as written.
 - Seven proposed rules for the next model tests are not accepted yet.
 - Elnamla's review of the changed sign-in start-up code is not recorded.

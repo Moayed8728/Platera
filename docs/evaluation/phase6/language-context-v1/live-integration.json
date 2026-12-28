@@ -1,0 +1,72 @@
+{
+  "scope": "Original synthetic controls on isolated live Java/PostgreSQL/FastAPI; no protected inputs, cart/order writes or human acceptance",
+  "passed": 9,
+  "cases": [
+    {
+      "case": "soft-request-preference",
+      "status": 200,
+      "outcome": "RECOMMENDED",
+      "clarifications": [],
+      "passed": true
+    },
+    {
+      "case": "complex-malay",
+      "status": 200,
+      "outcome": "RECOMMENDED",
+      "clarifications": [],
+      "passed": true
+    },
+    {
+      "case": "explicit-budget-revision",
+      "status": 200,
+      "outcome": "RECOMMENDED",
+      "clarifications": [],
+      "passed": true
+    },
+    {
+      "case": "explicit-servings-revision",
+      "status": 200,
+      "outcome": "RECOMMENDED",
+      "clarifications": [],
+      "passed": true
+    },
+    {
+      "case": "unmarked-budget-conflict",
+      "status": 200,
+      "outcome": "NEEDS_CLARIFICATION",
+      "clarifications": [
+        "REQUEST_REQUIRES_CLARIFICATION"
+      ],
+      "passed": true
+    },
+    {
+      "case": "negated-allergy",
+      "status": 200,
+      "outcome": "NEEDS_CLARIFICATION",
+      "clarifications": [
+        "AUTHORITATIVE_EVIDENCE_REQUIRED"
+      ],
+      "passed": true
+    },
+    {
+      "case": "unconfirmed-pantry",
+      "status": 200,
+      "outcome": "NEEDS_CLARIFICATION",
+      "clarifications": [
+        "CONFIRM_PANTRY_QUANTITIES"
+      ],
+      "passed": true
+    },
+    {
+      "case": "multiday-routing",
+      "status": 200,
+      "outcome": "NEEDS_CLARIFICATION",
+      "clarifications": [
+        "USE_MEAL_PLAN_WORKFLOW"
+      ],
+      "passed": true
+    }
+  ],
+  "requestPreferencesDidNotCreateLearning": true,
+  "contextStored": false
+}

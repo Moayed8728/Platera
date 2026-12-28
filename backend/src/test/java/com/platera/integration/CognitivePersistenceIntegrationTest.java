@@ -255,6 +255,27 @@ class CognitivePersistenceIntegrationTest {
         assertTop(auth, chickenRecipe);
     }
 
+    @Test
+    void multilingualCorrectionsAndSoftPreferencesUseLiveReasoningWithoutCreatingFeedback() throws Exception {
+        var auth = customer();
+        var owner = id(mvc.perform(get("/api/v1/users/me").header("Authorization", auth)).andExpect(status().isOk()), "$.id");
+        seedPickup();
+        var before = mvc.perform(get(PREFS).header("Authorization", auth)).andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        send(post("/api/v1/recommendations"), auth, Map.of("contractVersion", 2,
+                "text", "Bajet RM10 untuk tiga orang; guna dada ayam; tanpa kubis bunga; prefer brokoli; dalam 30 minit; sebenarnya RM30; actually for two"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.outcome").value("RECOMMENDED"))
+                .andExpect(jsonPath("$.parsed.budget").value("30.00"))
+                .andExpect(jsonPath("$.parsed.servings").value(2))
+                .andExpect(jsonPath("$.parsed.preferredIngredientIds[0]").value(BROCCOLI.toString()))
+                .andExpect(jsonPath("$.results[0].requiresConfirmation").value(true));
+        var after = mvc.perform(get(PREFS).header("Authorization", auth)).andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        assertThat(after).isEqualTo(before);
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM feedback_event WHERE owner_id = ?",
+                Integer.class, owner)).isZero();
+    }
+
     private void assertTop(String auth, UUID recipe) throws Exception {
         assertThat((String) JsonPath.read(recommendation(auth), "$.results[0].recipeId")).isEqualTo(recipe.toString());
     }

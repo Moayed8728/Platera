@@ -2,6 +2,10 @@
 
 **Started:** 28 December 2026 (planned: 13–16 January 2027) · **State: in progress** · Previous: [Phase 5](phase-5-scientific-evaluation.md) · [Index](MASTER-INDEX.md)
 
+The follow-up [language/context study notes](phase-6-language-and-context.md) cover
+the next Cognitive branch after PR #136: versioned grammar, in-text corrections,
+preference integration and a concrete, unimplemented memory/privacy proposal.
+
 This record covers `main` up to [`fe03ecd`](https://github.com/Moayed8728/Platera/commit/fe03ecd) (PR [#134](https://github.com/Moayed8728/Platera/pull/134)). Update it as the phase continues.
 
 Moayed's subsequent Cognitive feature-branch delivery is covered separately in

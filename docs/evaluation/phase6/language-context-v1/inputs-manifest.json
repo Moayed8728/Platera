@@ -1,0 +1,10 @@
+{
+  "scope": "Public development inputs; no scoring repeated",
+  "patternsSha256": "05bd9ff2441e4c229c6bf23e68868a916bcbce8d4499e12115a5f9cd1ce343ea",
+  "generatorSha256": "8dcdb551c8dcaa75e96662607c402ea6f71c72c61def8beb8c081cf4ae4791d9",
+  "scorerSha256": "5af0d2ec332fe8e849eab5f7f2ead2525071707591f710cfbd145db1edd67d04",
+  "seed": 6,
+  "each": 2,
+  "uniqueRequests": 94,
+  "generatedCasesCanonicalSha256": "5d05567bd063893d337aa879ca6ebfb11e59d01a5a0389da43aa3b071a478098"
+}

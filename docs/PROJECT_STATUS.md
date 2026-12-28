@@ -1,5 +1,16 @@
 # Project status
 
+## Phase 6 language/context follow-up — 28 December 2026
+
+After merged PR #136, branch `feature/cognitive-phase6-language-context` adds a
+separately versioned deterministic EN/MS grammar, in-text corrections and checked
+soft-preference integration. Public inspected development patterns improve from
+38/94 to 92/94 whole requests; this is not independent accuracy evidence. Frozen
+model/parser sources and neural activation gates are preserved. Conversational
+storage is not implemented before Qaid/Elnamla review of draft ADR 0006.
+See the [handover](handovers/PHASE6-LANGUAGE-CONTEXT.md) and
+[study notes](development-history/phase-6-language-and-context.md).
+
 ## Phase 6 Cognitive development — 28 December 2026
 
 Branch `feature/cognitive-phase6-development` preserves the completed development

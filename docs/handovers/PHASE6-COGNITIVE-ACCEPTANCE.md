@@ -56,8 +56,9 @@ alternatives and repair with zero broken rules. Dedicated cases cover a
 RM27.00 verified minimum, missing ingredients, insufficient stock, mixed stock
 and storage failures, unknown allergen/diet metadata and search limits.
 Novel composition and real-world performance require independent review.
-Windows picker cleanup coverage now compares filesystem identity so path separator
-spelling cannot cause a false failure. The user-facing checkout and pantry
+Windows picker cleanup coverage compares filesystem identity. The cleanup helper
+also handles mixed path separators on Windows so it can find the picker's parent
+cache. The user-facing checkout and pantry
 semantics are exercised by Foundation's configured external test environment.
 
 ## Frozen vision and matching
@@ -71,12 +72,14 @@ on the same 619 unknown development images.
 
 | Candidate | Known accuracy | Known coverage | Unknown accepted | MSP threshold | Temperature | CPU / CUDA median |
 |---|---:|---:|---:|---:|---:|---:|
-| Improved custom CNN | 98.07% | 796/1190 | 12/619 | 0.9899643659591675 | 0.75 | See scope below |
+| Improved custom CNN | 98.07% | 796/1190 | 12/619 | 0.9899643659591675 | 0.75 | 6.20 / 2.94 ms |
 | MobileNetV3 | 99.58% | 1189/1190 | 12/619 | 0.6737838387489319 | 0.75 | 15.22 / 20.10 ms |
 | EfficientNet-B0 | 99.66% | 1174/1190 | 12/619 | 0.9890578985214233 | 0.5 | 33.91 / 27.86 ms |
 
-CPU/CUDA latency here is the existing warmed single-image transfer adapter
-measurement. The earlier custom CNN received an adapter smoke check only.
+CPU/CUDA latency uses the saved warmed single-image transfer adapter measurements.
+The custom CNN receipt adds 20 serial measurements on one synthetic flat PNG.
+It includes decoding and inference and excludes model loading.
+See [custom CNN timing](../evaluation/phase6/parser-safety-v1/custom-camera-timing.json).
 See [frozen vision results](../evaluation/phase6/results-v1/vision/report.json)
 and [adapter benchmark](../evaluation/phase6/adapter-benchmark-v1.json).
 

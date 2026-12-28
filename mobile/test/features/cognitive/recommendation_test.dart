@@ -185,6 +185,18 @@ void main() {
     );
   });
 
+  test('an infeasible plan can carry a verified minimum purchase cost', () {
+    final result = PlanResult.fromJson({
+      'snapshotId': 's',
+      'outcome': 'INFEASIBLE',
+      'drafts': [],
+      'reasons': ['BUDGET'],
+      'minimumFeasibleCost': '27.00',
+    });
+    expect(result.minimumFeasibleCost, '27.00');
+    expect(result.drafts, isEmpty);
+  });
+
   test('quotes and their confirmation match the shared fixture', () async {
     final shared = fixture('cart-quote-proposal');
     final quote = CartQuote.fromJson(shared['quote'] as Map<String, dynamic>);

@@ -62,8 +62,13 @@ class DevicePhotoSource implements PhotoSource {
 /// all, including any left behind when the app was closed in between.
 Future<void> deletePickerCopies(File picked, {required bool sweep}) async {
   final uuid = RegExp(r'^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}');
-  String name(FileSystemEntity entry) =>
-      entry.path.split(Platform.pathSeparator).last;
+  String name(FileSystemEntity entry) {
+    final path = Platform.isWindows
+        ? entry.path.replaceAll('/', Platform.pathSeparator)
+        : entry.path;
+    return path.split(Platform.pathSeparator).last;
+  }
+
   Future<void> delete(FileSystemEntity entry) async {
     try {
       await entry.delete(recursive: true);

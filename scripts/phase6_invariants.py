@@ -319,6 +319,33 @@ def change_of(case, request, rng):
     return {"requested_substitution": consent}, request, case["lots"], (*case["consents"], consent)
 
 
+def meal_change_problems(case, request, plan, rng):
+    """The customer asks for another meal on one day of a saved plan. Every other day has to stay as it was."""
+    recipes = {UUID(row["id"]): row for row in case["snapshot"]["recipes"]}
+    saved = tuple(meal.recipe for meal in plan.meals)
+    day, wanted = rng.randint(1, len(saved)), rng.choice(sorted(recipes))
+    schedule = tuple(wanted if number == day else recipe for number, recipe in enumerate(saved, 1))
+    answer = what_if(graph_of(case), request, case["lots"], case["storage"], consents=case["consents"], limits=LIMITS,
+                     recipe_choice=(day, wanted), original_schedule=saved).proposed
+    if answer.plan:
+        broken = audit_plan(case, request, answer.plan, case["lots"], case["consents"], case["storage"])
+        got = tuple(meal.recipe for meal in answer.plan.meals)
+        if got[day - 1] != wanted:
+            broken.append("not the meal that was asked for")
+        if any(new != old for number, (new, old) in enumerate(zip(got, saved), 1) if number != day):
+            broken.append("changed a day nobody asked about")
+        return answer.outcome, broken
+    if answer.outcome == "INFEASIBLE":
+        pantry = defaultdict(Fraction)
+        for lot in usable_lots(case, case["lots"], request.constraints, request.times[-1]):
+            pantry[lot.ingredient] += lot.quantity
+        cost = cheapest(case, [(recipes[key], request.servings) for key in schedule], request.constraints, case["consents"], pantry,
+                        usable_listings(case, request.constraints, request.times[-1], case["storage"]))
+        if cost is not None and cost <= request.budget_cents:
+            return answer.outcome, ["says impossible although the changed plan exists"]
+    return answer.outcome, []
+
+
 def recommendation_problems(case, rng):
     """The whole path from a sentence to baskets, with one meal."""
     budget, servings = rng.choice((8, 20, 45)), rng.randint(1, 4)
@@ -374,6 +401,9 @@ def run(worlds, seed=SEED):
         answer = what_if(graph, request, case["lots"], case["storage"], consents=case["consents"], limits=LIMITS, **arguments).proposed
         problems = audit_plan(case, wanted, answer.plan, lots, consents, case["storage"]) if answer.plan else []
         note("what-if", answer.outcome, problems)
+        if result.plan and len(result.plan.meals) == len(request.times):
+            # Its own random numbers, so that the other steps stay comparable with earlier records.
+            note("what-if one meal", *meal_change_problems(case, request, result.plan, random.Random(f"{seed}:{number}:meal")))
         if result.plan and result.plan.basket.lines:
             later, before = shaken(case, result.plan, rng), repr(result.plan)
             fixed = repair_plan(graph_of(later), result.plan, case["lots"], later["storage"], consents=case["consents"], limits=LIMITS)

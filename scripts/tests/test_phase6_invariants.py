@@ -17,7 +17,7 @@ def rules(worlds=60):
 def test_the_service_keeps_every_rule_and_all_outcomes_occur():
     report = check.run(150)
     assert report["examples"] == []
-    for step in ("plan", "repair", "what-if"):
+    for step in ("plan", "repair", "what-if", "what-if one meal"):
         assert report["outcomes"][step]["FEASIBLE"] >= 15
     assert report["outcomes"]["plan"]["INFEASIBLE"] >= 5 and report["outcomes"]["recommendation"]["RECOMMENDED"] >= 15
 
@@ -69,3 +69,9 @@ def test_a_search_that_gives_up_is_noticed(monkeypatch):
     monkeypatch.setattr(planning, "search_schedule", lambda *args: dataclasses.replace(original(*args), cost_cents=None, complete=True, outcome="INFEASIBLE"))
     assert "says impossible although a plan exists" in rules(150)
     assert search.search_schedule is original
+
+
+def test_a_changed_day_that_nobody_asked_about_is_noticed(monkeypatch):
+    original = planning.plan_meals
+    monkeypatch.setattr(planning, "plan_meals", lambda *args, fixed_recipes=None, **options: original(*args, **options))
+    assert "changed a day nobody asked about" in rules(150)

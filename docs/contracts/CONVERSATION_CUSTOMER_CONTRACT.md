@@ -2,7 +2,7 @@
 
 Omar Qaid's part of [ADR 0006](../decisions/0006-conversational-context-proposal.md) and the [context proposal](COGNITIVE_CONTEXT_PROPOSAL.md). 29 December 2026, Refs #43. Prepared with AI assistance (Claude Code).
 
-**Status: revised for the lead decision of 29 December 2026. Qaid and Elnamla approval of this revision remains pending. Nothing here is built.** Flutter and Java work starts after the [approvals](#approvals). Example data: [conversation-context.json](fixtures/conversation-context.json).
+**Status: revised for the lead decision of 29 December 2026. Omar Qaid approved the customer side on the same day. Omar Elnamla's approval remains pending. Nothing here is built.** Flutter and Java work starts after the [approvals](#approvals). Example data: [conversation-context.json](fixtures/conversation-context.json).
 
 ## What the current proposal is missing
 
@@ -77,22 +77,25 @@ Creating and confirming need an `Idempotency-Key`. The same key and body give th
 
 ## Omar Qaid's decision
 
-Given by Omar Qaid on 29 December 2026 and written down by an AI assistant (Claude Code). It covers the customer side only. Where it differs from the text above, this section counts.
+Given by Omar Qaid on 29 December 2026 and written down by an AI assistant (Claude Code). It covers the customer side only. Omar Qaid first chose "mentioned only" and one conversation, then changed both the same day; this is the current decision. Where it differs from the text above, this section counts.
 
 | Point | Decision |
 |---|---|
-| Allergies | Store only that one was **mentioned**, never which. This is Omar Elnamla's [change 2](CONVERSATION_PRIVACY_CONTRACT.md#changes-required). Diets are treated the same way, which replaces the earlier suggestion here to store them. It differs from Moayed's choice of exact allergy codes |
-| Number of conversations | **One** per customer, with "Start over". It differs from Moayed's choice of up to three |
+| Allergies | **Follows Moayed:** store the exact normalized allergy code, with separate consent and never the customer's sentence. Diets stay stored as codes, as in [Facts](#a-turn). This differs from Omar Elnamla's [change 2](CONVERSATION_PRIVACY_CONTRACT.md#changes-required), which stores only that one was mentioned |
+| Number of conversations | **Follows Moayed:** at most **three** per customer. This differs from Omar Elnamla's rule of one |
 | Everything else here | **Approved:** off by default, before and after for every change, 30 minutes idle and 2 hours at most, `404` for an expired conversation |
 | Open restriction | **Approved:** an unanswered allergy, diet or leave-out question blocks the search (`RESTRICTION_OPEN`) |
 
 For the app this means:
 
-- The chips show "Allergy mentioned" or "Diet mentioned", without a name.
+- The chips name the confirmed allergy or diet.
+- The consent text must say that allergies and diets are kept. The switch text above does not say so yet; Omar Elnamla agrees the new wording.
+- A list shows up to three conversations by their remembered facts, because no messages are kept. The customer picks one; the app never picks. **Start over** deletes only the open one.
+- Proposed, not yet agreed: with three active, a new one needs the customer to delete one first. The app never deletes one by itself.
 - An open question stays on screen with two answers: confirm it, or "Search without this restriction", which asks once more.
-- When an allergy or a diet was mentioned, the planner opens with neither filled in. The customer must answer both before a plan can be made. Today the planner asks only about allergies.
+- The planner may show the remembered allergy and diet, but the customer must confirm both before a plan can be made. Today the planner asks only about allergies.
 
-**Before building:** Moayed and Omar Elnamla must agree on the first two points, the controller needs an owner, and the migration number must be reserved.
+**Before building:** Omar Elnamla must accept the first two points or settle them with Moayed, the controller needs an owner, and the migration number must be reserved.
 
 ## Customer tests to write
 

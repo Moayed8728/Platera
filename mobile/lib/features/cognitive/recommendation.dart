@@ -1,24 +1,42 @@
 import '../marketplace/data/basket_candidate.dart';
 
+/// One confirmed state of a remembered conversation.
+typedef ConversationRef = ({String id, int revision});
+
 class MealRequest {
-  MealRequest(String text, {this.pantry = const []}) : text = text.trim() {
+  MealRequest(String text, {this.pantry = const []})
+    : text = text.trim(),
+      conversation = null {
     if (this.text.isEmpty || this.text.runes.length > 500) {
       throw const FormatException('Enter between 1 and 500 characters.');
     }
   }
 
+  /// Asks with the facts Java remembers instead of a sentence.
+  const MealRequest.conversation(ConversationRef this.conversation)
+    : text = '',
+      pantry = const [];
+
   final String text;
+  final ConversationRef? conversation;
 
   /// Amounts the customer confirmed for this request.
   final List<IngredientAmount> pantry;
 
-  Map<String, dynamic> toJson() => {
-    'contractVersion': 2,
-    'text': text,
-    if (pantry.isNotEmpty)
-      'confirmedInputs': {
-        'pantry': [for (final amount in pantry) amount.toJson()],
-      },
+  Map<String, dynamic> toJson() => switch (conversation) {
+    final conversation? => {
+      'contractVersion': 3,
+      'conversationId': conversation.id,
+      'expectedRevision': conversation.revision,
+    },
+    null => {
+      'contractVersion': 2,
+      'text': text,
+      if (pantry.isNotEmpty)
+        'confirmedInputs': {
+          'pantry': [for (final amount in pantry) amount.toJson()],
+        },
+    },
   };
 }
 

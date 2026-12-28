@@ -1,5 +1,5 @@
 {
-  "status": "DRAFT_NOT_APPROVED_NOT_IMPLEMENTED",
+  "status": "DESIGN_AGREED_SHAPES_PROPOSED_FLUTTER_ONLY",
   "data": "Synthetic examples, no real customer",
   "memory": {
     "enabled": true,
@@ -27,8 +27,10 @@
           ],
           "preferredIngredientIds": [],
           "dietaryRestrictions": [],
-          "allergyStatement": "UNPROVIDED"
-        }
+          "allergyStatement": "UNPROVIDED",
+          "allergies": []
+        },
+        "openRestrictions": []
       },
       "proposal": {
         "id": "77000000-0000-4000-8000-000000000001",
@@ -66,8 +68,10 @@
         ],
         "preferredIngredientIds": [],
         "dietaryRestrictions": [],
-        "allergyStatement": "UNPROVIDED"
-      }
+        "allergyStatement": "UNPROVIDED",
+        "allergies": []
+      },
+      "openRestrictions": []
     }
   },
   "unclear": {
@@ -92,8 +96,10 @@
           ],
           "preferredIngredientIds": [],
           "dietaryRestrictions": [],
-          "allergyStatement": "UNPROVIDED"
-        }
+          "allergyStatement": "UNPROVIDED",
+          "allergies": []
+        },
+        "openRestrictions": []
       },
       "proposal": null,
       "clarifications": [
@@ -123,8 +129,10 @@
           ],
           "preferredIngredientIds": [],
           "dietaryRestrictions": [],
-          "allergyStatement": "UNPROVIDED"
-        }
+          "allergyStatement": "UNPROVIDED",
+          "allergies": []
+        },
+        "openRestrictions": []
       },
       "proposal": {
         "id": "77000000-0000-4000-8000-000000000002",
@@ -149,5 +157,155 @@
       "conversationId": "76000000-0000-4000-8000-000000000001",
       "expectedRevision": 2
     }
+  },
+  "create": {
+    "request": {
+      "text": "RM20 for 2 without broccoli",
+      "consentVersion": 1
+    }
+  },
+  "allergyUnclear": {
+    "request": {
+      "text": "I have a food allergy",
+      "expectedRevision": 2
+    },
+    "response": {
+      "outcome": "NEEDS_CLARIFICATION",
+      "conversation": {
+        "id": "76000000-0000-4000-8000-000000000001",
+        "revision": 2,
+        "expiresAt": "2027-01-05T10:30:00Z",
+        "facts": {
+          "budget": "30.00",
+          "servings": 2,
+          "days": 1,
+          "maximumMinutes": null,
+          "requiredIngredientIds": [],
+          "excludedIngredientIds": [
+            "30000000-0000-4000-8000-000000000002"
+          ],
+          "preferredIngredientIds": [],
+          "dietaryRestrictions": [],
+          "allergyStatement": "UNPROVIDED",
+          "allergies": []
+        },
+        "openRestrictions": [
+          "ALLERGY"
+        ]
+      },
+      "proposal": null,
+      "clarifications": [
+        "allergies.UNKNOWN"
+      ]
+    }
+  },
+  "dropOpenRestriction": {
+    "request": {
+      "dropOpenRestriction": true,
+      "acceptSafetyChange": true,
+      "expectedRevision": 2
+    },
+    "response": {
+      "id": "76000000-0000-4000-8000-000000000001",
+      "revision": 3,
+      "expiresAt": "2027-01-05T10:30:00Z",
+      "facts": {
+        "budget": "30.00",
+        "servings": 2,
+        "days": 1,
+        "maximumMinutes": null,
+        "requiredIngredientIds": [],
+        "excludedIngredientIds": [
+          "30000000-0000-4000-8000-000000000002"
+        ],
+        "preferredIngredientIds": [],
+        "dietaryRestrictions": [],
+        "allergyStatement": "UNPROVIDED",
+        "allergies": []
+      },
+      "openRestrictions": []
+    }
+  },
+  "allergyNamed": {
+    "request": {
+      "text": "allergic to peanuts",
+      "expectedRevision": 2
+    },
+    "response": {
+      "outcome": "PROPOSED",
+      "conversation": {
+        "id": "76000000-0000-4000-8000-000000000001",
+        "revision": 2,
+        "expiresAt": "2027-01-05T10:30:00Z",
+        "facts": {
+          "budget": "30.00",
+          "servings": 2,
+          "days": 1,
+          "maximumMinutes": null,
+          "requiredIngredientIds": [],
+          "excludedIngredientIds": [
+            "30000000-0000-4000-8000-000000000002"
+          ],
+          "preferredIngredientIds": [],
+          "dietaryRestrictions": [],
+          "allergyStatement": "UNPROVIDED",
+          "allergies": []
+        },
+        "openRestrictions": [
+          "ALLERGY"
+        ]
+      },
+      "proposal": {
+        "id": "77000000-0000-4000-8000-000000000003",
+        "expiresAt": "2027-01-05T10:10:00Z",
+        "changes": [
+          {
+            "field": "allergyStatement",
+            "before": "UNPROVIDED",
+            "after": "REPORTED",
+            "relaxesRestriction": false
+          },
+          {
+            "field": "allergies",
+            "before": [],
+            "after": [
+              "peanuts"
+            ],
+            "relaxesRestriction": false
+          }
+        ]
+      },
+      "clarifications": []
+    }
+  },
+  "list": {
+    "response": {
+      "items": [
+        {
+          "id": "76000000-0000-4000-8000-000000000001",
+          "revision": 2,
+          "expiresAt": "2027-01-05T10:30:00Z",
+          "facts": {
+            "budget": "30.00",
+            "servings": 2,
+            "days": 1,
+            "maximumMinutes": null,
+            "requiredIngredientIds": [],
+            "excludedIngredientIds": [
+              "30000000-0000-4000-8000-000000000002"
+            ],
+            "preferredIngredientIds": [],
+            "dietaryRestrictions": [],
+            "allergyStatement": "UNPROVIDED",
+            "allergies": []
+          },
+          "openRestrictions": []
+        }
+      ]
+    }
+  },
+  "limitReached": {
+    "status": 409,
+    "code": "CONVERSATION_LIMIT"
   }
 }

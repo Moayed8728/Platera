@@ -63,11 +63,13 @@ class ResultScreen extends ConsumerWidget {
           spacing: AppSpacing.small,
           children: [
             OutlinedButton.icon(
-              onPressed: () => context.go('/customer/meals'),
+              onPressed: () =>
+                  context.go(requestPath(ref.read(assistantProvider).request)),
               icon: const Icon(Icons.tune),
               label: const Text('Adjust request'),
             ),
-            if (response.onlyBudgetAndServings)
+            if (response.onlyBudgetAndServings &&
+                ref.watch(assistantProvider).request?.conversation == null)
               OutlinedButton.icon(
                 onPressed: () => context.push('/customer/meals/what-if'),
                 icon: const Icon(Icons.alt_route),

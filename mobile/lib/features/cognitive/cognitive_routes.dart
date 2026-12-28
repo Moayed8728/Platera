@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../marketplace/presentation/marketplace_discovery.dart';
 import 'presentation/basket_review_screen.dart';
 import 'presentation/camera_screen.dart';
+import 'presentation/conversation_screen.dart';
 import 'presentation/pantry_screen.dart';
 import 'presentation/personalization_screen.dart';
 import 'presentation/plan_screen.dart';
@@ -22,12 +23,18 @@ List<RouteBase> cognitiveRoutes(GlobalKey<NavigatorState> root) => [
     ),
     ('what-if', (_) => const WhatIfScreen()),
     ('basket', (_) => const BasketReviewScreen()),
+    ('conversation', (_) => const ConversationScreen()),
     ('pantry', (_) => const PantryScreen()),
     ('camera', (_) => const CameraScreen()),
     (
       'planner',
       (state) => PlannerScreen(
-        seed: state.extra is PlannerSeed ? state.extra as PlannerSeed : null,
+        seed: switch (state.extra) {
+          final PlannerSeed seed => seed,
+          RememberedNeeds(:final seed) => seed,
+          _ => null,
+        },
+        remembered: state.extra is RememberedNeeds,
       ),
     ),
     ('plans', (_) => const SavedPlansScreen()),

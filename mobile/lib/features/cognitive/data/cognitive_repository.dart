@@ -6,6 +6,7 @@ import '../../../core/network/api_client.dart';
 import '../recommendation.dart';
 import 'cognitive_fixtures.dart';
 import 'cognitive_models.dart';
+import 'conversation.dart';
 
 final cognitiveRepositoryProvider = Provider<CognitiveRepository>((ref) {
   const fixtures = bool.fromEnvironment('PLATERA_COGNITIVE_FIXTURES');
@@ -86,6 +87,38 @@ abstract interface class CognitiveRepository {
     required bool enabled,
   });
   Future<Personalization> resetPersonalization(Personalization current);
+
+  /// Proposed operations, not in Java yet: CONVERSATION_CUSTOMER_CONTRACT.md.
+  Future<ConversationMemory> conversationMemory();
+  Future<ConversationMemory> setConversationMemory(
+    ConversationMemory current, {
+    required bool enabled,
+  });
+  Future<List<Conversation>> conversations();
+  Future<Conversation> conversation(String id);
+  Future<ConversationTurn> startConversation(
+    String text,
+    ConversationMemory consent,
+    String idempotencyKey,
+  );
+  Future<ConversationTurn> continueConversation(
+    Conversation conversation,
+    String text,
+  );
+  Future<Conversation> confirmConversation(
+    Conversation conversation,
+    String proposalId,
+    String idempotencyKey, {
+    required bool acceptSafetyChange,
+  });
+
+  /// Search without an allergy, diet or food that was mentioned but never
+  /// answered. Only after the customer's own separate yes.
+  Future<Conversation> dropOpenRestrictions(
+    Conversation conversation,
+    String idempotencyKey,
+  );
+  Future<void> deleteConversation(Conversation conversation);
 }
 
 typedef PlanRef = ({String id, int version});
@@ -354,6 +387,99 @@ class DioCognitiveRepository implements CognitiveRepository {
         ),
         Personalization.fromJson,
       );
+
+  static const _memory = '/api/v1/conversation-memory';
+  static const _conversations = '/api/v1/conversations';
+
+  @override
+  Future<ConversationMemory> conversationMemory() =>
+      _json(() => _client.get(_memory), ConversationMemory.fromJson);
+
+  @override
+  Future<ConversationMemory> setConversationMemory(
+    ConversationMemory current, {
+    required bool enabled,
+  }) => _json(
+    () => _client.patch(
+      _memory,
+      data: {'expectedVersion': current.version, 'enabled': enabled},
+    ),
+    ConversationMemory.fromJson,
+  );
+
+  @override
+  Future<List<Conversation>> conversations() => _json(
+    () => _client.get(_conversations),
+    (Map<String, dynamic> body) =>
+        _list(body['items'] as List<dynamic>, Conversation.fromJson),
+  );
+
+  @override
+  Future<Conversation> conversation(String id) =>
+      _json(() => _client.get('$_conversations/$id'), Conversation.fromJson);
+
+  @override
+  Future<ConversationTurn> startConversation(
+    String text,
+    ConversationMemory consent,
+    String idempotencyKey,
+  ) => _json(
+    () => _client.post(
+      _conversations,
+      data: {'text': text, 'consentVersion': consent.version},
+      options: _once(idempotencyKey),
+    ),
+    ConversationTurn.fromJson,
+  );
+
+  @override
+  Future<ConversationTurn> continueConversation(
+    Conversation conversation,
+    String text,
+  ) => _json(
+    () => _client.post(
+      '$_conversations/${conversation.id}/turns',
+      data: {'text': text, 'expectedRevision': conversation.revision},
+    ),
+    ConversationTurn.fromJson,
+  );
+
+  @override
+  Future<Conversation> confirmConversation(
+    Conversation conversation,
+    String proposalId,
+    String idempotencyKey, {
+    required bool acceptSafetyChange,
+  }) => _confirm(conversation, idempotencyKey, {
+    'proposalId': proposalId,
+    'acceptSafetyChange': acceptSafetyChange,
+  });
+
+  @override
+  Future<Conversation> dropOpenRestrictions(
+    Conversation conversation,
+    String idempotencyKey,
+  ) => _confirm(conversation, idempotencyKey, {
+    'dropOpenRestriction': true,
+    'acceptSafetyChange': true,
+  });
+
+  Future<Conversation> _confirm(
+    Conversation conversation,
+    String idempotencyKey,
+    Map<String, Object> body,
+  ) => _json(
+    () => _client.post(
+      '$_conversations/${conversation.id}/confirmations',
+      data: {...body, 'expectedRevision': conversation.revision},
+      options: _once(idempotencyKey),
+    ),
+    Conversation.fromJson,
+  );
+
+  @override
+  Future<void> deleteConversation(Conversation conversation) =>
+      _send(() => _client.delete('$_conversations/${conversation.id}'));
 
   static Options _once(String key) =>
       Options(headers: {'Idempotency-Key': key});

@@ -134,7 +134,22 @@ These are the "no plan fits" texts that Moayed and Omar Elnamla asked Omar Qaid 
 
 ### Conversation memory
 
-Moayed asked for this in Phase 6, after approval of a shared contract. This replaces the earlier suggestion here to leave it out. The [customer contract](../contracts/CONVERSATION_CUSTOMER_CONTRACT.md) has [Omar Qaid's decision](../contracts/CONVERSATION_CUSTOMER_CONTRACT.md#omar-qaids-decision) of 29 December 2026. It follows Moayed's choices: exact allergy codes and at most three conversations. Omar Elnamla's privacy contract still asks for "mentioned only" and one conversation, so those two points are open. Nothing is built.
+Moayed asked for this in Phase 6, after approval of a shared contract. This replaces the earlier suggestion here to leave it out. The [customer contract](../contracts/CONVERSATION_CUSTOMER_CONTRACT.md) has [Omar Qaid's decision](../contracts/CONVERSATION_CUSTOMER_CONTRACT.md#omar-qaids-decision) of 29 December 2026. It follows Moayed's choices: exact allergy codes and at most three conversations. Omar Qaid passed on that Moayed confirmed this and that Omar Elnamla agreed.
+
+**Built in Flutter, tested only with preview data.** The server side doesn't exist yet. The Meals screen shows "Conversations" only when the server answers `GET /conversation-memory`, so customers see nothing new until then. Prepared with AI assistance (Claude Code).
+
+- Consent switch, up to three conversations, chips for what is remembered, before and after for each change, and "Start over".
+- An unanswered allergy, diet or leave-out question blocks the search. Removing a restriction asks separately.
+- An unsent message hides older changes and matches.
+- Several days open the planner, which asks the customer to confirm the allergies and the diet again.
+- Nothing is saved on the phone. Another account, the end of a conversation or turning it off clears the screen.
+- Not included: using the pantry in a conversation, and swaps.
+
+Checks on 29 December 2026: `flutter analyze` clean; 225 Flutter tests passed. After that run only the style of the "Search without this restriction" button changed, and the 21 conversation tests passed again. The flow was also used in Chrome with preview data ([screenshots](../evidence/mkt-phase6-conversation-preview.jpg)). Not tested on Android or with a real server.
+
+The shared confirmation dialog now scrolls, because long questions were cut off on small screens with large text.
+
+Next: a live run from two messages to a cart once the controller and the store exist.
 
 ## Performance
 

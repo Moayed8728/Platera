@@ -359,6 +359,19 @@ String cognitiveMessage(Object error) => switch (error) {
     'Turn on personalization first. Feedback isn\'t stored while it\'s off.',
   CognitiveFailure(code: 'IDEMPOTENCY_CONFLICT') =>
     'This was already sent with different details. Reload and check.',
+  CognitiveFailure(code: 'CONVERSATION_NOT_FOUND') =>
+    'This conversation has ended. Start a new one.',
+  CognitiveFailure(code: 'CONVERSATION_CHANGED') =>
+    'This conversation changed. Check what is remembered now, then try '
+        'again.',
+  CognitiveFailure(code: 'PROPOSAL_EXPIRED') =>
+    'That change has expired. Send it again.',
+  CognitiveFailure(code: 'RESTRICTION_OPEN') =>
+    'Answer the question about what to avoid first. Nothing was searched.',
+  CognitiveFailure(code: 'CONVERSATION_LIMIT') =>
+    'You already have three conversations. Delete one to start another.',
+  CognitiveFailure(code: 'CONVERSATION_MEMORY_VERSION_CHANGED') =>
+    'This setting was changed somewhere else. Check it and try again.',
   CognitiveFailure(code: 'RECOGNITION_UNAVAILABLE') =>
     'Photo recognition is switched off. Enter the ingredient yourself.',
   CognitiveFailure(code: 'TOO_MANY_ATTEMPTS' || 'HTTP_429') =>

@@ -101,11 +101,11 @@ def test_one_missed_rule_keeps_the_model_off():
         tool.evaluate(rules, "matching", NAMES, {"new": perfect})
 
 
-def test_the_committed_draft_is_closed_and_opens_nothing(tmp_path, capsys):
+def test_the_committed_protocol_is_closed_and_opens_nothing(tmp_path, capsys):
     draft = tool.load(tool.PROTOCOL)
     for study in tool.STUDIES:
         problems = tool.conditions(draft, study)
-        assert any("proposal" in item for item in problems) and any("Omar Elnamla has not accepted" in item for item in problems)
+        assert not any("proposal" in item for item in problems) and any("not frozen" in item for item in problems) and any("Omar Elnamla has not accepted" in item for item in problems)
         assert not (tool.ROOT / draft["studies"][study]["receiptFile"]).exists()
     assert tool.main(["open", "matching", "--data", str(tmp_path), "--work", str(tmp_path / "work")]) == 1
     assert "closed" in capsys.readouterr().err and not (tmp_path / "work").exists()

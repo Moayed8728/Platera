@@ -4,15 +4,17 @@ For Moayed Mohamed (lead). 28 December 2026, Omar Elnamla, branch `feature/admin
 
 **Result: the security and reliability work is done, and the model tests are prepared but closed.** No Phase 6 model was submitted, so no model was tested and no model result exists. The ANN, DNN and CNN of Phase 5 stay off.
 
-**Update, 29 December 2026.** Still **no result for the ANN, DNN, E5, CNN, EfficientNet or request parser**, so nothing is accepted or rejected in Phase 6. Development numbers are not a test. All neural models stay off. What each test waits for:
+**Update, 29 December 2026.** Omar Elnamla and Moayed accept all rules, before any test was opened. Still **no result for the ANN, DNN, E5, CNN, EfficientNet or request parser**, so nothing is accepted or rejected in Phase 6. Development numbers are not a test. All neural models stay off. What each test waits for:
 
 | Test | Ready | Missing |
 |---|---|---|
-| Requests | Test sentences, tool, scoring. **No labels needed, so this can be first** | Yes or no to rules N2 and N3; a Malay speaker's check; the final parser declared as frozen |
-| Matching (ANN, DNN, E5) | 476 names, tool, scoring | Yes or no to M2 and M3; labels by two people; Moayed's model files (544 MB) |
-| Photos (CNN, MobileNet, EfficientNet) | Tool, scoring, about 290 of 1,032 photos | Yes or no to V2, V3 and V4; the other photos, because the source is overloaded; labels by two people; the model files |
+| Requests | Test sentences, tool, scoring. **No labels needed, so this can be first** | A Malay speaker's check of 23 sentences on a private page; Moayed declares the parser final, or fixes finding 8 first |
+| Matching (ANN, DNN, E5) | 476 names, tool, scoring | Labels by two people; Moayed's model files (544 MB) |
+| Photos (CNN, MobileNet, EfficientNet) | Tool, scoring, about 290 of 1,032 photos | The other photos, because the source is overloaded; labels by two people; the model files |
 
-After that, each test also needs both acceptances and Moayed's written authorisation. It then runs once.
+After that, each test needs both acceptances of its final checksum and Moayed's authorisation, which he has given for the request test. It then runs once.
+
+**The request test was rehearsed on 189 public practice sentences**, with the old and the new parser, up to the decision per rule. The tools work. Moayed knows these sentences, so the numbers are not a result. One of the 244 closed test cases, a single word, also stood in a public test file and was removed; the other 243 share nothing with the developers' files.
 
 **Academic approval still missing:** the lecturer's permission to use pretrained models. It concerns E5, the ANN and DNN built on it, MobileNet and EfficientNet. Moayed's reports call it unconfirmed. The exact and alias methods, RapidFuzz, the team's own CNN and the request parser do not need it. Moayed, as project lead, should ask the lecturer; a "no" means that these models are reported as development work only.
 
@@ -35,7 +37,7 @@ After that, each test also needs both acceptances and Moayed's written authorisa
 
 | Who | Action |
 |---|---|
-| Moayed and Omar Elnamla | Accept, change or remove the seven proposed rules (M2, M3, V2, V3, V4, N2, N3 in the [protocol](../evaluation/phase6/PROTOCOL.md)) before any test opens |
+| Moayed and Omar Elnamla | Done on 29 December: all seven rules accepted |
 | Moayed | Build development data that covers the [listed kinds of names, photos and requests](../evaluation/phase6/DEVELOPMENT_DATA.md), then declare and freeze each candidate |
 | Moayed | Review the two changes in your files: the feedback limit in `RequestLimits` and `PreferenceController`. Add `413`, `429` and `503` to the OpenAPI contracts ([list](../modules/administration.md)) |
 | Omar Elnamla and one person who develops no model | Label the names and photos, each alone and without AI. A third person settles the differences |

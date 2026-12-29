@@ -2,7 +2,7 @@
 
 Omar Elnamla's part of [ADR 0006](../decisions/0006-conversational-context-proposal.md), next to Omar Qaid's [customer contract](CONVERSATION_CUSTOMER_CONTRACT.md). For Moayed Mohamed and Omar Qaid. 29 December 2026, Refs #43. Prepared with AI assistance (Claude Code).
 
-**Status: built on `feature/admin-phase6-conversation-storage` and switched off.** See the [handover](../handovers/PHASE6-CONVERSATION-STORAGE.md). This page describes what the server does now.
+**Status: built, merged in PR #149 and switched off.** See the [handover](../handovers/PHASE6-CONVERSATION-STORAGE.md). This page describes what the server does now.
 
 **Decision: approve, with the changes below.** The base is sound: off by default, no messages stored, one owner, short life, and before and after for every change.
 
@@ -164,6 +164,6 @@ Administration storage and security implementation passes independent review.
 
 | Owner | Part | Approved |
 |---|---|---|
-| Omar Elnamla | This page | **Agreed with these conditions on 29 December 2026, passed on by Omar Qaid and by the project lead.** Own confirmation pending |
+| Omar Elnamla | This page | **Approved by Omar Elnamla, 29 December 2026** |
 | Omar Qaid | `RESTRICTION_OPEN`, codes and three conversations: approved in [his decision](CONVERSATION_CUSTOMER_CONTRACT.md#omar-qaids-decision). New here: the consent text, `dropOpenRestriction`, `CONVERSATION_LIMIT`, and "No allergy given in this conversation" | **New parts pending** |
 | Moayed Mohamed | Codes, three conversations, `404`, 30 minutes and 2 hours, and the owners: decided. New here: the conditions, the storage operations and the migration number | **New parts pending** |

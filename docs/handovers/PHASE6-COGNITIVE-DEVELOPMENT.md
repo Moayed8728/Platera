@@ -1,5 +1,15 @@
 # Phase 6 Cognitive development handoff
 
+Final-round study update, 29 December 2026. Continue with the
+[final engineering handover](PHASE6-FINAL-ENGINEERING-ACCEPTANCE.md),
+[V16 source review](PHASE6-V16-TECHNICAL-REVIEW.md) and
+[activation runbook](PHASE6-ACTIVATION-RUNBOOK.md). These explain current
+Flutter-to-Java-to-Python live-client verification, optimistic revisions,
+PostgreSQL ownership/retention, checkout idempotency, truthful repair causes and
+controlled model integration. All 476 distinct Java checks were exercised across
+the ordinary and external-database runs. Frozen candidates and scientific
+thresholds remain unchanged. Human/device acceptance remains separate.
+
 Owner: Moayed Mohamed. Branch: `feature/cognitive-phase6-development`. Refs #43;
 algorithm follow-up relates to #23/#24/#25/#29/#30, without reopening or closing
 their historical issues. Synchronized from main `85ee3ce` (PRs #132–#135).

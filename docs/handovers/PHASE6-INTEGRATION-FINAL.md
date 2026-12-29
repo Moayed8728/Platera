@@ -1,5 +1,12 @@
 # Phase 6 targeted final integration
 
+Historical integration receipt retained below. The
+[final engineering handover](PHASE6-FINAL-ENGINEERING-ACCEPTANCE.md) adds the final
+476 distinct Java checks, live Flutter customer journey, Android debug build and
+remaining human/device acceptance. Dr. Sim's permission is now confirmed by the
+lead and Amendment 1 accepted by both owners through PR #158. Independent model
+acceptance and release authorization remain required.
+
 Baseline `702a090`, 29 December 2026. Refs #43. Codex assisted the implementation,
 technical review and automated verification. This report supplies technical
 evidence; human acceptance is recorded separately.

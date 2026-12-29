@@ -113,6 +113,21 @@ enabled. Default activation must follow the lead's release decision after review
 
 ## Final remaining checklist
 
+PR #152 (`1aaf05a`) adds Elnamla's second integration check and six further
+real-Python journey cases, including persistence of unanswered questions after
+later clear messages. His report records 65 conversation checks, 437 Python
+tests and 104 Cognitive Flutter tests passed. These remain automated evidence.
+Finding 14 concerns two remaining inferred safety kinds being attributed to the
+customer. The follow-up wording uses unresolved questions consistently for any
+number of open kinds, including the separate confirmation dialog. A widget
+regression supplies DIET/EXCLUSION after a later message and checks that searches
+remain blocked without asserting a customer declaration.
+
+The stricter pending-question behavior is retained. The earlier contract phrase
+about any clear message reopening search conflicts with it. The lead and Elnamla
+still need to record their contract decision. This wording fix changes no API,
+state, safety rules, retention or model gate, and supplies no model evaluation score.
+
 - Merge this focused integration fix after eligible independent review. Qaid reviews
   the customer wording/client compatibility; Elnamla reviews controller boundaries;
   Moayed records the human review of Administration persistence/security.

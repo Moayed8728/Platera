@@ -97,6 +97,22 @@ Future<void> say(WidgetTester tester, String text) async {
 Future<void> accept(WidgetTester tester) =>
     tapOn(tester, find.text('Use this and find meals'));
 
+class RemainingQuestions extends TestConversations {
+  @override
+  Future<ConversationTurn> continueConversation(
+    Conversation conversation,
+    String text,
+  ) async => ConversationTurn(
+    conversation: Conversation(
+      id: conversation.id,
+      revision: conversation.revision + 1,
+      expiresAt: conversation.expiresAt,
+      facts: conversation.facts,
+      openRestrictions: const ['DIET', 'EXCLUSION'],
+    ),
+  );
+}
+
 /// Answers with one body and records what the app sent.
 class Recorder implements HttpClientAdapter {
   Recorder(this.body);
@@ -188,6 +204,26 @@ void main() {
     expect(find.text('Allergy: Peanuts'), findsOneWidget);
     expect(server.searches, searches + 1);
     expect(find.text('Review basket'), findsNothing);
+  });
+
+  testWidgets('remaining inferred questions do not claim a user declaration', (
+    tester,
+  ) async {
+    final server = RemainingQuestions();
+    await openAt(tester, path, cognitive: server);
+    await say(tester, 'RM20 for 2');
+    await accept(tester);
+    final searches = server.searches;
+    await say(tester, 'allergic to milk');
+    expect(find.textContaining('unresolved safety questions'), findsOneWidget);
+    expect(find.textContaining('You mentioned'), findsNothing);
+    expect(server.searches, searches);
+    await tapOn(tester, find.text('Search without this restriction'));
+    expect(
+      find.textContaining('Confirmed restrictions will still apply'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('You mentioned'), findsNothing);
   });
 
   testWidgets('searching without a restriction needs a separate yes', (

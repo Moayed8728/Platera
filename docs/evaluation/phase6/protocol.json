@@ -115,7 +115,18 @@
    "dataSha256": null,
    "labelRecord": null,
    "candidates": [],
-   "scorerSha256": {},
+   "scorerSha256": {
+    "scripts/phase6_evaluation.py": "10e45b79430dcd46cf8a89233a3d5a1d5c89dbdeeef3bf27345ae48ba38ea2fb",
+    "scripts/verify_model_evidence.py": "6c80d431df8456e87d90f3f9e2748ea11a3bd14e09de25defd90635dc8ad7dfe",
+    "ai-service/experiments/phase6/predict.py": "b38d391924b508bcc557b950799cd8c400d2af8ee3b21018e669bba66e76903a",
+    "ai-service/experiments/phase6/data.py": "5431de37991c65aa629b51b3449be77bd9b58ab283cf59d3e0365d48d023ef41",
+    "ai-service/experiments/phase6/candidates.py": "3d9c005550fb69d69d849801a563e7dbd4a020eafe5d91a3a5b800203856202d",
+    "ai-service/experiments/phase6/encoder.py": "820eb435b92c569b5ec516547e8d7c5ae53d0327f6c05de6d9c0b9bb7a2dbf0b",
+    "ai-service/experiments/phase6/cache_embeddings.py": "c59f671ed942356f0c61b6cd3e9e0762aaa0f059142e9005cc2452b287e9666b",
+    "ai-service/experiments/phase6/train_matching.py": "28d0700ed3a8d347f0eaa02d65e2d395f8721e9b7a7f457ec04c573a2517ae19",
+    "ai-service/experiments/phase6/head.py": "2d22d34f6647cf7d2b748656f86e0838d93c79e5b70b7a2e0e6bb575b326fda4",
+    "ai-service/app/matching.py": "7d2aa1e667bbaee5de2de8415c316cc1377cad0f9767afb05ee45a466ade3d7b"
+   },
    "receiptFile": "docs/evaluation/phase6/matching-opened.json"
   },
   "vision": {
@@ -202,7 +213,22 @@
    "dataSha256": null,
    "labelRecord": null,
    "candidates": [],
-   "scorerSha256": {},
+   "scorerSha256": {
+    "scripts/phase6_evaluation.py": "10e45b79430dcd46cf8a89233a3d5a1d5c89dbdeeef3bf27345ae48ba38ea2fb",
+    "scripts/verify_model_evidence.py": "6c80d431df8456e87d90f3f9e2748ea11a3bd14e09de25defd90635dc8ad7dfe",
+    "scripts/image_data.py": "81fc1229555323ba08e74631f6218ea62cf07afafc4e72d7c8cc8945caaf6204",
+    "ai-service/experiments/phase6/predict.py": "b38d391924b508bcc557b950799cd8c400d2af8ee3b21018e669bba66e76903a",
+    "ai-service/experiments/phase6/data.py": "5431de37991c65aa629b51b3449be77bd9b58ab283cf59d3e0365d48d023ef41",
+    "ai-service/experiments/phase6/candidates.py": "3d9c005550fb69d69d849801a563e7dbd4a020eafe5d91a3a5b800203856202d",
+    "ai-service/experiments/phase6/encoder.py": "820eb435b92c569b5ec516547e8d7c5ae53d0327f6c05de6d9c0b9bb7a2dbf0b",
+    "ai-service/experiments/phase6/train_vision.py": "6ab26df1a5b0aabe62f2d0c58a0d8a6952278014272e1dd5f266db34842e1671",
+    "ai-service/experiments/phase6/classical_vision.py": "e21dd9fcbb1124ebece4e6b8f33534c3a8e353de65662671f0a82c4d6c08b6a8",
+    "ai-service/experiments/phase6/vision_data.py": "db2daaf68777b03976a21ecc12b4c66a241e12d7817b79394cca34312a5172d5",
+    "ai-service/experiments/phase6/head.py": "2d22d34f6647cf7d2b748656f86e0838d93c79e5b70b7a2e0e6bb575b326fda4",
+    "ai-service/training/cnn.py": "514b4510094d633e461ec3caab4a2258e5afc96fe34affaefb6b285ff83d4ef6",
+    "ai-service/training/ood_gate_v3_review.py": "2b0e589b336713d2444af977a07433d0c9f6db65e03968e9c00cc10dbdb61c06",
+    "scripts/image_baselines.py": "8a025108669c0f6cb86fe2a0210c94d164dc0f44a82ce67eb6cee292a8e2acc4"
+   },
    "receiptFile": "docs/evaluation/phase6/vision-opened.json"
   },
   "nlp": {
@@ -253,8 +279,60 @@
    ],
    "dataSha256": null,
    "labelRecord": null,
-   "candidates": [],
-   "scorerSha256": {},
+   "candidates": [
+    {
+     "name": "phase5-english-parser",
+     "study": "nlp",
+     "role": "BASELINE",
+     "commit": "1aaf05a5c2d2e7ef62f8f02e67ef5af9e625350a",
+     "artifactSha256": {
+      "ai-service/app/understanding.py": "e7832e7f52145a253b772dc65573ab60a0d2c9285ba5986894ac1a5c34a4e267",
+      "ai-service/app/snapshot.py": "65173b2819e2ff780c72c05adc4f95c313495383de21b08d0b81ec6c89eea7f4"
+     },
+     "settings": {
+      "vocabulary": "docs/evaluation/phase6/request-patterns-development.json",
+      "runner": "scripts/phase6_request_run.py"
+     },
+     "trainingData": "None: written rules",
+     "pretrained": "NONE",
+     "device": "cpu"
+    },
+    {
+     "name": "en-ms-grammar-v5-dev1",
+     "study": "nlp",
+     "role": "CANDIDATE",
+     "commit": "1aaf05a5c2d2e7ef62f8f02e67ef5af9e625350a",
+     "artifactSha256": {
+      "ai-service/app/parser_selection.py": "556ce90172a42ff17656b62d27087277aa2cc3412d37939a0ec1cad8d1274b31",
+      "ai-service/app/understanding.py": "e7832e7f52145a253b772dc65573ab60a0d2c9285ba5986894ac1a5c34a4e267",
+      "ai-service/app/understanding_v3.py": "d3bac457f9305bd6d128364b8dfa0804031b314545d2bf8e2c3186564182326c",
+      "ai-service/app/understanding_v4.py": "d592937116c576872d9d65a738cc6ebd652f48dd0261c69a64a092ad33eb1311",
+      "ai-service/app/understanding_v5.py": "4231a7bae497b00780d56416c630bb637ca17736262a1ad1283ba1ab4e48af45",
+      "ai-service/app/request_language.py": "6d496381966f83832be97bc98602da6c1285307322e9835f699b83dd19c659a8",
+      "ai-service/app/snapshot.py": "65173b2819e2ff780c72c05adc4f95c313495383de21b08d0b81ec6c89eea7f4"
+     },
+     "settings": {
+      "vocabulary": "docs/evaluation/phase6/request-patterns-development.json",
+      "runner": "scripts/phase6_request_run.py"
+     },
+     "trainingData": "None: written rules, developed on the public requests in docs/evaluation/phase6",
+     "pretrained": "NONE",
+     "device": "cpu"
+    }
+   ],
+   "scorerSha256": {
+    "scripts/phase6_evaluation.py": "10e45b79430dcd46cf8a89233a3d5a1d5c89dbdeeef3bf27345ae48ba38ea2fb",
+    "scripts/verify_model_evidence.py": "6c80d431df8456e87d90f3f9e2748ea11a3bd14e09de25defd90635dc8ad7dfe",
+    "scripts/phase6_request_run.py": "12443cc36e7e632787441e8b1bf0b432d6143dafd916af9f4e15741302f02621",
+    "docs/evaluation/phase6/request-patterns-development.json": "05bd9ff2441e4c229c6bf23e68868a916bcbce8d4499e12115a5f9cd1ce343ea",
+    "ai-service/app/parser_selection.py": "556ce90172a42ff17656b62d27087277aa2cc3412d37939a0ec1cad8d1274b31",
+    "ai-service/app/understanding.py": "e7832e7f52145a253b772dc65573ab60a0d2c9285ba5986894ac1a5c34a4e267",
+    "ai-service/app/understanding_v3.py": "d3bac457f9305bd6d128364b8dfa0804031b314545d2bf8e2c3186564182326c",
+    "ai-service/app/understanding_v4.py": "d592937116c576872d9d65a738cc6ebd652f48dd0261c69a64a092ad33eb1311",
+    "ai-service/app/understanding_v5.py": "4231a7bae497b00780d56416c630bb637ca17736262a1ad1283ba1ab4e48af45",
+    "ai-service/app/request_language.py": "6d496381966f83832be97bc98602da6c1285307322e9835f699b83dd19c659a8",
+    "ai-service/app/snapshot.py": "65173b2819e2ff780c72c05adc4f95c313495383de21b08d0b81ec6c89eea7f4"
+   },
    "receiptFile": "docs/evaluation/phase6/nlp-opened.json"
   }
  },

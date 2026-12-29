@@ -69,14 +69,16 @@ Release signing, [debounce](CONCEPTS.md#debounce), [invariant testing](CONCEPTS.
 
 ## 6. Dataset and model development
 
-- 476 candidate names collected privately; people have not labelled them.
+- 471 names collected privately; people have not labelled them.
+- 243 closed test sentences for the request parser. A Malay speaker still has to check 23 of them.
 - Photos only partly collected.
 - 48 request patterns in English, Malay and mixed language for development. No Malay speaker has checked them.
-- No improved model has been submitted. Planned candidates: text embeddings, MobileNetV3 and EfficientNet-B0.
+- Moayed submitted five neural candidates and a request parser ([list and decisions](../handovers/PHASE6-INDEPENDENT-EVALUATION.md#decisions-per-candidate)).
+- The scoring code was frozen on 29 December, before any test was opened.
 
 ## 7. Training and evaluation results
 
-No model result exists. Development measurements:
+**No independent result exists for any Phase 6 model on 29 December 2026: every decision is blocked by missing labels, declarations or files.** Development measurements of the first part:
 
 | Measure | Before | After |
 |---|---|---|

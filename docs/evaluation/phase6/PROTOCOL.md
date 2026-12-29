@@ -1,6 +1,6 @@
 # Phase 6 model tests: protocol
 
-Refs [QA-001 #43](https://github.com/Moayed8728/Platera/issues/43). Evaluation owner: Omar Elnamla. Written with AI assistance (Claude Code). **Status, 29 December 2026: Omar Elnamla and Moayed Mohamed accept all rules. Every test is still closed**, because the data and models are not frozen.
+Refs [QA-001 #43](https://github.com/Moayed8728/Platera/issues/43). Evaluation owner: Omar Elnamla. Written with AI assistance (Claude Code). **Status, 29 December 2026: Omar Elnamla and Moayed Mohamed accept all rules. Every test is still closed**. The scoring code is frozen since 29 December; what each test still waits for is in the [report](../../handovers/PHASE6-INDEPENDENT-EVALUATION.md#what-is-still-missing).
 
 The values are in [protocol.json](protocol.json) and the tool is [phase6_evaluation.py](../../../scripts/phase6_evaluation.py). See what still blocks each test with:
 
@@ -46,7 +46,7 @@ Meeting every rule means only that a model may be considered. It stays off until
 3. Two people label the names and photos alone, on [blind pages](../../../scripts/phase6_labels.py) that show no proposed answer. Neither may develop the models. Each file needs a statement of how the person worked; without it the tool refuses the file. A third person settles the differences. Generated requests need no labels, because the answer follows from the sentence pattern. A Malay speaker who develops no model checks the Malay and mixed patterns before the data is frozen.
 4. Both accept the checksum that `gate` prints. Moayed authorises the run. **For the request test he has said yes in the team chat (29 December); he still has to declare the parser final.**
 5. `open` writes the inputs without answers and records that the test was used. This happens once, even if something fails afterwards.
-6. Omar Elnamla runs each frozen candidate and saves one line per case: `{"id": ..., "answer": ..., "ms": ...}`, for photos also `"forced"`. A missing answer refuses the whole file, so failures cannot be left out.
+6. Omar Elnamla runs each frozen candidate and saves one line per case: `{"id": ..., "answer": ..., "ms": ...}`, for photos also `"forced"`. A missing answer refuses the whole file, so failures cannot be left out. For requests, [phase6_request_run.py](../../../scripts/phase6_request_run.py) does this for both parsers.
 7. `score` writes counts, rates with 95% intervals, comparisons and the decision per rule. It contains no name, photo or request.
 
 ## Who sees what
@@ -66,4 +66,4 @@ Phase 5 and Phase 6 numbers must not be put side by side as "improvement". Phase
 
 ## Acceptance record per model
 
-One file per candidate, `docs/evaluation/phase6/<name>-acceptance.md`, after scoring: candidate identity and artifact checksums; data and protocol checksums; results; comparison with the simple methods; each rule met or missed; limits; recommendation (`KEEP_OFF` or `MAY_BE_CONSIDERED`); links to the personal confirmations of Omar Elnamla and the decision of Moayed Mohamed. No file exists yet, because no candidate was submitted.
+One file per candidate, `docs/evaluation/phase6/<name>-acceptance.md`, after scoring: candidate identity and artifact checksums; data and protocol checksums; results; comparison with the simple methods; each rule met or missed; limits; recommendation (`KEEP_OFF` or `MAY_BE_CONSIDERED`); links to the personal confirmations of Omar Elnamla and the decision of Moayed Mohamed. No file exists yet, because no test was opened.

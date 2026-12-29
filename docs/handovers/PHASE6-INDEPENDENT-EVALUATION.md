@@ -2,21 +2,73 @@
 
 For Moayed Mohamed (lead). 28 December 2026, Omar Elnamla, branch `feature/admin-phase6-independent-evaluation`, based on `main` `84b5097`. Refs #43. Prepared with AI assistance (Claude Code). **This is not a human approval of anything.**
 
-**Result: the security and reliability work is done, and the model tests are prepared but closed.** No Phase 6 model was submitted, so no model was tested and no model result exists. The ANN, DNN and CNN of Phase 5 stay off.
+**Status on 29 December 2026, after PR #153: every Phase 6 model decision is BLOCKED.** No protected test was opened, so there is no independent result for any Phase 6 candidate. Nothing is accepted or rejected, and all neural models stay off. What is missing are labels, declarations and files from people ([list](#what-is-still-missing)). The security and reliability work is done.
 
-**Update, 29 December 2026.** Omar Elnamla and Moayed accept all rules, before any test was opened. Still **no result for the ANN, DNN, E5, CNN, EfficientNet or request parser**, so nothing is accepted or rejected in Phase 6. Development numbers are not a test. All neural models stay off. What each test waits for:
+## Decisions per candidate
+
+"Development" numbers come from Moayed's own practice data. They are not a test result and count for no decision.
+
+| Candidate | Development, from [Moayed's report](../evaluation/phase6/COGNITIVE-REPORT.md) | Independent result | Decision |
+|---|---|---|---|
+| E5 similarity (`embedding`) | 182 of 308 names (59.09%); 46 of 111 unsupported names accepted | None | **BLOCKED** |
+| ANN on E5 (`ann-20261229-risk2-v1`) | 283 of 308 names (91.88%); 0 of 111 unsupported names accepted | None | **BLOCKED** |
+| DNN on E5 (`dnn-20261228-risk2-v1`) | 292 of 308 names (94.81%); 2 of 111 unsupported names accepted | None | **BLOCKED** |
+| Own CNN (`custom-improved`) | 66.9% of known photos answered. **The rule asks for 70%** | None | **BLOCKED** |
+| MobileNetV3 (`mobilenetv3`) | 99.58% of known photos; 99.92% answered | None | **BLOCKED** |
+| EfficientNet-B0 (`efficientnet-b0`) | 99.66% of known photos; 98.66% answered | None | **BLOCKED** |
+| Request parser (`en-ms-grammar-v5-dev1`) | Everything right on practice sentences that shaped it, so this shows little | None | **BLOCKED** |
+| Phase 5 ANN, DNN and CNN | – | ANN 26 of 43 names, DNN 25 of 43, best simple method 28 of 43. CNN accepted 19 of 200 unknown photos | **REJECTED** in Phase 5. Not tested again |
+
+**Recommended for activation: no model.** Matching stays on the simple methods, the camera stays off, and the live request parser stays as it is: written rules, no neural model.
+
+## What each test measures
+
+| Test | Reported | Rules, fixed before any result |
+|---|---|---|
+| Names | Accuracy, precision, recall, F1; unsupported names accepted; look-alikes, languages and kinds apart; time per name | 80% right; at most 5% unsupported names accepted; better than the best simple method |
+| Photos | Accuracy, macro F1 and results per vegetable; share answered and share of answers right; unknown photos accepted, per kind of photo; time per photo | At most 5% of unknown photos accepted; 70% answered; 95% of answers right; better than the best simple method |
+| Requests | Whole requests and single facts right; facts missed, wrong and invented; unsafe readings; asked when needed and without need; per language and kind; time per request | 80% of facts right; no allergy, diet or exclusion lost; better than the Phase 5 parser |
+
+**The request test covers single messages only.** Corrections over several messages belong to the conversation memory, which has [its own tests](PHASE6-CONVERSATION-STORAGE.md#second-check-after-pr-151). Recipe coverage, stock and planning are not part of a parser result.
+
+## What is still missing
 
 | Test | Ready | Missing |
 |---|---|---|
-| Requests | Test sentences, tool, scoring. **No labels needed, so this can be first** | A Malay speaker's check of 23 sentences on a private page; Moayed declares the parser final, or fixes finding 8 first |
-| Matching (ANN, DNN, E5) | 476 names, tool, scoring | Labels by two people; Moayed's model files (544 MB) |
-| Photos (CNN, MobileNet, EfficientNet) | Tool, scoring, about 290 of 1,032 photos | The other photos, because the source is overloaded; labels by two people; the model files |
+| Requests | 243 sentences (200 needed), old and new parser, scoring code, all with checksums | 1. A Malay speaker checks 23 sentences. 2. Moayed answers [finding 8](PHASE6-FIX-REVIEW.md) ("chicken" can mean chicken egg) and says that the parser is final. 3. Both accept the final checksum |
+| Names | 471 names (400 needed), scoring code | 1. Labels by Omar Elnamla and a second person, alone and without AI. 2. A third person settles the differences. 3. Moayed's trained files. 4. Both acceptances and Moayed's authorisation |
+| Photos | Scoring code; photos are being collected | The rest of the photos, then the same four steps as for names |
 
-After that, each test needs both acceptances of its final checksum and Moayed's authorisation, which he has given for the request test. It then runs once.
+**The model files are much less than 544 MB.** Most of that is three public pretrained files, which can be downloaded and compared with their checksums. From the bundle `candidate-bundle-v4`, Moayed only needs to send everything **except** the `pretrained` folder.
 
-**The request test was rehearsed on 189 public practice sentences**, with the old and the new parser, up to the decision per rule. The tools work. Moayed knows these sentences, so the numbers are not a result. One of the 244 closed test cases, a single word, also stood in a public test file and was removed; the other 243 share nothing with the developers' files.
+**Changed today, before any test was opened:**
 
-**Academic approval still missing:** the lecturer's permission to use pretrained models. It concerns E5, the ANN and DNN built on it, MobileNet and EfficientNet. Moayed's reports call it unconfirmed. The exact and alias methods, RapidFuzz, the team's own CNN and the request parser do not need it. Moayed, as project lead, should ask the lecturer; a "no" means that these models are reported as development work only.
+- The scoring code and everything that runs a method are frozen with checksums. A later change shows up in `gate`.
+- [A small tool](../../scripts/phase6_request_run.py) runs both request parsers without the model bundle. On 189 public sentences it gave the same answers as Moayed's adapter, for both parsers.
+- The request score now separates missed, wrong and invented facts, and shows when the parser asks back. No rule changed.
+
+## Approvals that only people can give
+
+| Who | Approval |
+|---|---|
+| Lecturer, asked by Moayed | Use of pretrained models: E5 and the ANN and DNN built on it, MobileNetV3, EfficientNet-B0. Not needed for the simple methods without E5, the team's own CNN and the request parser. A "no" means that these models are reported as development work only |
+| Moayed | Final parser; authorisation of the name and photo tests; his own review of the conversation storage |
+| Moayed and Omar Elnamla | The final checksum of each test; the contract sentence about unclear messages |
+
+## Administration and security
+
+| Part | State |
+|---|---|
+| Security weaknesses found in Phase 6 | Fixed and tested ([below](#security-and-privacy)) |
+| Conversation memory: storage, access, separation of customers, deletion | Merged (PR #149) and checked after the last fixes (PR #152). Off by default |
+| PR #153, new text for open safety questions | Checked on `519b320`: 22 tests and the analysis pass, all four GitHub jobs pass, no safety rule changed. It fixes finding 14. It was merged before a review was recorded on GitHub |
+| **Still open** | Moayed's own storage review; no limit on registrations, which a public deployment needs at the gateway; the [Phase 5 records](#phase-5-evidence-that-is-still-missing) |
+
+Merged: PRs #132, #139, #143, #149, #150 and #152 (Omar Elnamla), #138, #141, #147, #148, #151 and #153 (Moayed).
+
+# First part, 28 December 2026
+
+The rest of this page describes the first part of the work and was correct on that day. Where it differs, the status above is right.
 
 ## Status of the assignment
 

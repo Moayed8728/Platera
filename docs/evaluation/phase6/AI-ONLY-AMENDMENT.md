@@ -2,7 +2,7 @@
 
 For Moayed Mohamed and Omar Elnamla, who both decide, and for Dr. Sim, whose approval Moayed makes a condition. 30 December 2026. Refs #43. Asked for by Moayed, prepared for Omar Elnamla with AI assistance (Claude Code).
 
-**Status: PROPOSED. Until the three approvals below are recorded, [Amendment 2](AI-LABEL-AMENDMENT.md) with its human checks applies.** No protected test has been opened, and no model prediction on test data exists. The first blind AI answers were already counted when these rules were written, so the rules were made knowing how often Claude and the sources agree.
+**Status: IN FORCE since 30 December 2026, with the approvals below. It replaces the human checks of [Amendment 2](AI-LABEL-AMENDMENT.md).** No protected test has been opened, and no model prediction on test data exists. The first blind AI answers were already counted when these rules were written, so the rules were made knowing how often Claude and the sources agree.
 
 **The change:** nobody has to check names or photos any more. A second blind AI session replaces the human sample.
 
@@ -55,6 +55,6 @@ For Moayed Mohamed and Omar Elnamla, who both decide, and for Dr. Sim, whose app
 
 | Person | Decision |
 |---|---|
-| Dr. Sim (lecturer) | **Open.** The approval of 30 December covered AI-assisted labelling and the Malay check. It was given before this change, which removes all human checks |
-| Moayed Mohamed | **Asked for it on 30 December, on condition that Dr. Sim approves this specific change.** Acceptance of this text: open |
-| Omar Elnamla | Open |
+| Dr. Sim (lecturer) | **Approved this specific change**, without any human check of names and photos, as confirmed by Omar Elnamla on 30 December 2026. No letter or message from the lecturer is on file |
+| Moayed Mohamed | **Decided on 30 December 2026** to go on without human labelling or sample checks, on condition that Dr. Sim approves this specific change; the condition is met. The checksum of each test, which names this amendment, is Moayed's acceptance of the details |
+| Omar Elnamla | **Accepted personally, 30 December 2026**, on the same condition |

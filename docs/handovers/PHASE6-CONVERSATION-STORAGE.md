@@ -85,8 +85,8 @@ Tests for this: `ConversationJourneyIntegrationTest` now has 18 cases against th
 
 | Who | Action |
 |---|---|
-| Moayed | Record a human review of the storage and its security. The review in [his report](PHASE6-INTEGRATION-FINAL.md) is described there as AI-assisted technical evidence |
-| Omar Elnamla and Moayed | Decide the contract sentence about an unclear message |
+| Moayed | **Done on 30 December 2026:** he reviewed the evidence and approves the storage with its documented limits ([his words](PHASE6-V16-TECHNICAL-REVIEW.md#moayeds-personal-decision-30-december-2026-approved)) |
+| Omar Elnamla and Moayed | **Done on 29 December 2026:** both approve the stricter sentence about an unclear message, and the contract has it |
 | Omar Qaid | Live test with the switch on |
 | Omar Elnamla | Confirm this review. The [privacy contract](../contracts/CONVERSATION_PRIVACY_CONTRACT.md) is approved since 29 December |
 | Moayed | Decide in writing whether the switch is turned on for the release |

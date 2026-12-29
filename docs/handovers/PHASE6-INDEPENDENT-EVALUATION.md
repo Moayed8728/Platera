@@ -71,7 +71,7 @@ and the v4 bundle transfer. Historical V5 and earlier pending items remain trace
 | Who | Approval |
 |---|---|
 | Lecturer permission | **Confirmed by Moayed on 29 December 2026** for E5, MobileNetV3 and EfficientNet, including E5-based ANN/DNN use. Records the lead confirmation, with no invented lecturer correspondence. Independent acceptance is still required. |
-| Moayed | His own review of the conversation storage ([technical evidence](PHASE6-V16-TECHNICAL-REVIEW.md) is ready for him) |
+| Moayed | **Done on 30 December:** his own review of the conversation storage, approved with its documented limits ([his words](PHASE6-V16-TECHNICAL-REVIEW.md#moayeds-personal-decision-30-december-2026-approved)). Memory stays off until the release checks are done |
 | Moayed and Omar Elnamla | The final checksum of each test. Moayed already authorises the name and photo runs once labels, data and checksums are final |
 | Both | Done on 29 December: the stricter contract sentence about unclear messages, and [Amendment 1](../evaluation/phase6/LABEL-AMENDMENT.md) |
 
@@ -80,9 +80,9 @@ and the v4 bundle transfer. Historical V5 and earlier pending items remain trace
 | Part | State |
 |---|---|
 | Security weaknesses found in Phase 6 | Fixed and tested ([below](#security-and-privacy)) |
-| Conversation memory: storage, access, separation of customers, deletion | Merged (PR #149) and checked after the last fixes (PR #152). Off by default |
+| Conversation memory: storage, access, separation of customers, deletion | Merged (PR #149), checked after the last fixes (PR #152) and approved by Moayed on 30 December. Off by default |
 | PR #153, new text for open safety questions | Checked on `519b320`: 22 tests and the analysis pass, all four GitHub jobs pass, no safety rule changed. It fixes finding 14. It was merged before a review was recorded on GitHub |
-| **Still open** | Moayed's own storage review; no limit on registrations, which a public deployment needs at the gateway; the [Phase 5 records](#phase-5-evidence-that-is-still-missing) |
+| **Still open** | No limit on registrations, which a public deployment needs at the gateway; the [Phase 5 records](#phase-5-evidence-that-is-still-missing) |
 
 Merged: PRs #132, #139, #143, #149, #150, #152, #154, #156 and #157 (Omar Elnamla), #138, #141, #147, #148, #151, #153 and #155 (Moayed).
 

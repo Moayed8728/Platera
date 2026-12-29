@@ -87,9 +87,9 @@ unchanged. Final Foundation results belong to the pushed PR head.
 
 ## Independent evaluations and release decision
 
-Main's model gates remain closed. The latest unmerged PR #150 (`a17ab6f`) records
+Main's model gates remain closed. PR #150 (`a17ab6f`), merged during this assignment as `4124ee2`, records
 acceptance of M2/M3/V2/V3/V4/N2/N3 by Elnamla and Moayed, with request-run
-authorization reported from team chat. Reuse those records after reconciliation;
+authorization reported from team chat. Reuse those merged records;
 do not ask for duplicate rule approval. That branch explicitly says all tests
 remain closed. No independent Phase 6 model acceptance results exist.
 
@@ -114,7 +114,7 @@ enabled. Default activation must follow the lead's release decision after review
   Moayed records the human review of Administration persistence/security.
 - Record customer screen acceptance and the bounded retraction behavior. Physical
   phone/tablet and release signing evidence remain in the Android release runbook.
-- Reconcile PR #150's existing protocol approvals and finish candidate/data freeze,
+- Use PR #150's merged protocol approvals and finish candidate/data freeze,
   independent evaluation and academic requirements before any model activation.
 - Record the lead's memory release switch decision after the required reviews and
   final-head CI. #43 remains partially covered; Phase 6 is not declared accepted.

@@ -1,5 +1,13 @@
 # Final independent evaluation packet
 
+Current status, 29 December 2026. PR #156 records verified receipt of the candidate
+package. PR #158 records both owners' acceptance of Amendment 1, which supersedes
+the older full-label workload described below. Name/photo labels, independent
+sampling and controls, Malay review, final freezes and checksum approvals remain
+evaluation prerequisites. No protected results are claimed. See the
+[final engineering handover](PHASE6-FINAL-ENGINEERING-ACCEPTANCE.md) for the
+current development regression evidence and release boundaries.
+
 Refs #43. Prepared with Codex assistance on 29 December 2026. No protected input,
 label, model training or independent score was accessed or generated.
 

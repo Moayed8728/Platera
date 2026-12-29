@@ -655,9 +655,9 @@
   "vision": {
    "evaluationOwner": {
     "name": "Omar Elnamla",
-    "acceptedOn": null,
-    "acceptedSha256": null,
-    "record": null
+    "acceptedOn": "2026-12-30",
+    "acceptedSha256": "23000d02fa9e279a6d602dce7045857407eece2428f7b25c921a734daffae76e",
+    "record": "Omar Elnamla, personally, asked with this checksum before the test was opened"
    },
    "projectLead": {
     "name": "Moayed Mohamed",

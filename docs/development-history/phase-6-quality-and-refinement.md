@@ -149,3 +149,7 @@ approval as he confirms it, both owners accepted [Amendment 2](../evaluation/pha
 source answers blind, people decide its questions and check a random sample. The method, the agreement and the weak points are in
 the [evaluation report](../handovers/PHASE6-INDEPENDENT-EVALUATION.md#ai-assisted-answers). The pass rules stayed the same, and no
 protected test had been opened when this was written.
+
+Later the same day Moayed asked to go on without any human check, and Omar Elnamla confirmed that the lecturer approved this
+specific change. [Amendment 3](../evaluation/phase6/AI-ONLY-AMENDMENT.md) replaced the human sample with a second blind AI session.
+An AI never changes a source answer; disputed cases were left out. All three tests were then frozen.

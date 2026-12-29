@@ -122,6 +122,24 @@ def test_plan_distinguishes_infeasible_unknown_and_search_cap(scenario):
     assert plan_meals(graph, request, (), storage, limits=Limits(maximum_states=1)).outcome == "INCOMPLETE"
 
 
+def test_exhausted_diagnostic_does_not_erase_affordable_infeasibility(scenario, monkeypatch):
+    import app.planning as planning
+    graph, request, storage = scenario
+    real = planning.search_schedule
+
+    def capped_diagnostic(graph, schedule, budget, *args):
+        result = real(graph, schedule, budget, *args)
+        if budget == 999999999999:
+            return replace(result, complete=False, optimal=False, cost_cents=None)
+        return result
+
+    monkeypatch.setattr(planning, 'search_schedule', capped_diagnostic)
+    result = plan_meals(graph, replace(request, budget_cents=1), (), storage)
+    assert result.outcome == 'INFEASIBLE' and result.complete
+    assert result.minimum_feasible_cents is None
+    assert 'MINIMUM_UNPROVEN' in result.reasons
+
+
 def test_schedule_search_uses_remaining_resources_after_64_schedules(scenario):
     graph, request, storage = scenario
     raw = graph.snapshot.model_dump(mode="json")

@@ -112,6 +112,13 @@ Consent off and on; first message, follow-up and correction; unclear message cha
 
 ## Approvals
 
+Implementation update. The project lead confirms all three owners' architectural
+agreement in the current assignment. ADR 0006 records that attribution and the
+final shapes. Moayed now implements the controller and stateless reasoning against
+`ConversationStorage`; Elnamla implements that transactional port under V16.
+The port and lifecycle details are in the Cognitive implementation handover.
+The earlier pending notes below are historical. No personal signature is added.
+
 The lead selected exact normalized allergy codes on 29 December 2026 with separate
 explicit consent, 30-minute idle expiry, a two-hour absolute ceiling and at most
 three contexts. Context deletion and reset take effect immediately. Authorization

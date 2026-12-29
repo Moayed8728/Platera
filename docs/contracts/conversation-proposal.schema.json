@@ -1,0 +1,239 @@
+{
+  "$defs": {
+    "ContextChange": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "title": "Field",
+          "type": "string"
+        },
+        "before": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Before"
+        },
+        "after": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "After"
+        },
+        "relaxesRestriction": {
+          "title": "Relaxesrestriction",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "field",
+        "before",
+        "after",
+        "relaxesRestriction"
+      ],
+      "title": "ContextChange",
+      "type": "object"
+    },
+    "ContextFacts": {
+      "additionalProperties": false,
+      "properties": {
+        "budget": {
+          "anyOf": [
+            {
+              "pattern": "^(0|[1-9][0-9]{0,9})\\.[0-9]{2}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Budget"
+        },
+        "servings": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Servings"
+        },
+        "days": {
+          "anyOf": [
+            {
+              "maximum": 3,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Days"
+        },
+        "maximumMinutes": {
+          "anyOf": [
+            {
+              "maximum": 1440,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Maximumminutes"
+        },
+        "requiredIngredientIds": {
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "maxItems": 100,
+          "title": "Requiredingredientids",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "excludedIngredientIds": {
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "maxItems": 100,
+          "title": "Excludedingredientids",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "preferredIngredientIds": {
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "maxItems": 100,
+          "title": "Preferredingredientids",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "dietaryRestrictions": {
+          "items": {
+            "enum": [
+              "vegan",
+              "vegetarian",
+              "halal"
+            ],
+            "type": "string"
+          },
+          "title": "Dietaryrestrictions",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "allergyStatement": {
+          "default": "UNPROVIDED",
+          "enum": [
+            "UNPROVIDED",
+            "USER_STATED_NONE",
+            "REPORTED"
+          ],
+          "title": "Allergystatement",
+          "type": "string"
+        },
+        "allergies": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 14,
+          "title": "Allergies",
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "title": "ContextFacts",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "outcome": {
+      "enum": [
+        "PROPOSED",
+        "UNCHANGED",
+        "NEEDS_CLARIFICATION"
+      ],
+      "title": "Outcome",
+      "type": "string"
+    },
+    "facts": {
+      "$ref": "#/$defs/ContextFacts"
+    },
+    "changes": {
+      "items": {
+        "$ref": "#/$defs/ContextChange"
+      },
+      "title": "Changes",
+      "type": "array"
+    },
+    "openRestrictions": {
+      "items": {
+        "enum": [
+          "ALLERGY",
+          "DIET",
+          "EXCLUSION"
+        ],
+        "type": "string"
+      },
+      "title": "Openrestrictions",
+      "type": "array"
+    },
+    "clarifications": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Clarifications",
+      "type": "array"
+    }
+  },
+  "required": [
+    "outcome",
+    "facts",
+    "changes",
+    "openRestrictions",
+    "clarifications"
+  ],
+  "title": "ContextProposal",
+  "type": "object"
+}

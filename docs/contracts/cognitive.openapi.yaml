@@ -3,6 +3,23 @@ info:
   title: PLATERA internal cognitive API
   version: 0.3.0
 paths:
+  /internal/v1/conversations/propose:
+    post:
+      operationId: proposeConversationContext
+      security: [{ServiceToken: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: './conversation-request.schema.json'}
+      responses:
+        '200':
+          description: Stateless proposal. Java confirms and independently checks safety changes.
+          content:
+            application/json:
+              schema: {$ref: './conversation-proposal.schema.json'}
+        '401': {description: Service authentication required.}
+        '422': {description: Invalid structured context.}
   /internal/v1/meal-plan-workflow:
     post:
       operationId: proposeValidatedMealPlan

@@ -1,6 +1,6 @@
 # ADR 0006 — Typed conversational context: proposal for review
 
-Status: **LEAD DESIGN RECORDED; REVISED OWNER REVIEW PENDING; NOT IMPLEMENTED**. 28 December 2026. Moayed Mohamed,
+Status: **ARCHITECTURE AGREED BY OWNER REPORT; IMPLEMENTATION IN PROGRESS, DISABLED**. 28 December 2026. Moayed Mohamed,
 with Codex assistance. This is a concrete coordination proposal under #43, not a
 record of Qaid/Elnamla approval. Existing ADR 0005 and the current API do not
 authorize storing conversational context or using transcripts as learning data.
@@ -58,7 +58,7 @@ is created by this branch.
 |---|---|
 | Foreign context ID | 404, no existence disclosure |
 | Missing context ID for a follow-up | Clarification; no guessing another context |
-| Expired context | 410 and a fresh explicit request; never resurrect it |
+| Expired context | 404, identical to missing/foreign; never resurrect it |
 | Stale context/consent/pantry/plan revision | 409; reacquire and show a new proposal |
 | Identical confirmation replay | Return original result without another update |
 | Same replay key, different payload | 409 |
@@ -68,6 +68,28 @@ is created by this branch.
 | Logs, analytics, development/evaluation exports | No raw/context facts or customer identifiers; no research reuse without separate lawful, reviewed permission |
 
 ## Approval and migration dependency
+
+29 December implementation update, recorded with Codex assistance. The project
+lead explicitly reports all three owners approved the main design and authorizes
+implementation. Qaid's decision and Flutter DTOs are merged in PR #146 (`703c0e5`).
+Elnamla's conditions are on `feature/admin-phase6-conversation-decisions`; its
+personal-signature table remains stale. This records the lead's confirmation,
+without manufacturing a personal signature or treating that draft table as one.
+The current accepted shapes supersede historical pending choices below:
+normalized fixed allergy/diet codes, separate consent, maximum three contexts,
+30-minute idle and two-hour absolute expiry, 404 for expired/missing/foreign,
+revision zero at create, `items` for list, `openRestrictions` as a list of ALLERGY,
+DIET and EXCLUSION, and explicit `dropOpenRestriction` with safety confirmation.
+Dropping an unanswered restriction never removes a confirmed restriction.
+The stale switch code is `CONVERSATION_MEMORY_VERSION_CHANGED`; a fourth create
+returns `CONVERSATION_LIMIT` and requires explicit customer deletion.
+
+V16 is reserved for Elnamla in PR #147, with SQL waiting for reservation merge.
+Moayed owns the Cognitive controller, stateless Python processing and reasoning.
+Elnamla owns persistence/authorization/retention/security and reviews the controller.
+Moayed independently reviews his persistence/security implementation; Qaid reviews
+customer compatibility. The runtime stays disabled until final integration and
+security checks pass. Historical approval rows below describe the earlier proposal.
 
 | Owner | Concrete review requested | Recorded approval |
 |---|---|---|

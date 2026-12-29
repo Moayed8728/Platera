@@ -100,8 +100,7 @@ synthetic development results. Model training and protected studies were not run
 ## Verification and remaining work
 
 Local focused checks passed 39 Python context/planning tests and 47 Java
-controller/admission tests. A full Python run passed 428 tests before two further
-regressions were added. Final Foundation results belong to the synchronized PR
+controller/admission tests. The final full local Python run passed 431 tests. Final Foundation results belong to the synchronized PR
 head. OpenAPI includes the new private operation and generated typed schemas.
 
 Moayed reviews Elnamla's implementation independently. Elnamla reviews the

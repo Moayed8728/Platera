@@ -100,3 +100,14 @@ questions are [explicit decisions].” Each owner must provide their own respons
 No messages or approvals have been posted on another person's behalf.
 
 Frozen neural candidates and activation controls are outside this change.
+
+## Conversational implementation and budget proof follow-up
+
+The lead subsequently confirms all owners' design agreement, selects Moayed for
+the Java controller/Python processor, and allocates Elnamla the transactional
+store/security implementation. V16 reservation is PR #147. The
+[implementation study and integration handover](../handovers/PHASE6-CONVERSATION-COGNITIVE.md)
+documents typed context merging, pending safety questions, revision/generation
+checks, default-off activation, fresh marketplace validation and ownership tests.
+It also explains preserving a primary infeasibility proof when a separate
+minimum-budget diagnostic is capped, with 18 new exhaustive-reference cases.

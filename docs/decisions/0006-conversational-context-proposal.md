@@ -97,8 +97,7 @@ security checks pass. Historical approval rows below describe the earlier propos
 | Elnamla | Consent purpose/generation, sensitive codes, retention, ownership, deletion/races and threat tests | **Pending** |
 | Moayed | Exact normalized allergy codes, separate consent, 30-minute idle / two-hour absolute expiry, maximum three contexts, preserved hard restrictions, reset/deletion and Java safety validation | **Lead decision recorded in the project conversation on 29 December 2026. Revised Qaid/Elnamla review and migration allocation remain pending.** |
 
-No Flyway version is reserved and no SQL may be written for this proposal until
-the lead coordinates and merges its reservation after the contract decisions.
+V16 is reserved in PR #147. SQL waits for the reservation merge and is owned by Elnamla.
 The human lead handles reviewer coordination under AGENTS.md. Review scenarios are
 in `docs/contracts/fixtures/phase6-context-review.json`; they are expected outcomes
 for a proposed contract, **not executed acceptance tests**. Broader memory remains

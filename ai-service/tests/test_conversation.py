@@ -77,3 +77,22 @@ def test_conflicting_allergy_statements_require_clarification():
 def test_boolean_servings_rejected():
     with pytest.raises(ValidationError):
         ContextFacts(servings=True)
+
+
+def test_private_context_endpoint_requires_token_and_returns_no_transcript(monkeypatch):
+    from fastapi.testclient import TestClient
+    from app.main import create_app
+    token = 'synthetic-context-service-token-for-tests'
+    monkeypatch.setenv('COGNITIVE_SERVICE_TOKEN', token)
+    client = TestClient(create_app())
+    payload = ContextRequest(text='make it RM30', facts=ContextFacts(budget='20.00'),
+                             ingredients=[]).model_dump(mode='json')
+    assert client.post('/internal/v1/conversations/propose', json=payload).status_code == 401
+    response = client.post('/internal/v1/conversations/propose', json=payload,
+                           headers={'X-Service-Token': token})
+    assert response.status_code == 200
+    assert response.json()['facts']['budget'] == '30.00'
+    assert 'make it' not in response.text
+    payload['owner'] = 'unexpected'
+    assert client.post('/internal/v1/conversations/propose', json=payload,
+                       headers={'X-Service-Token': token}).status_code == 422

@@ -177,6 +177,10 @@ In the app, the Overview tab shows **Orders placed** and **Orders collected**. I
 - **Private Python service.** `scripts/tests/test_recommendation_privacy.py` starts the service and checks the token, identity fields and logs. CI runs it in the Cognitive job.
 - **Rules for providers** are in [ADR 0005](../decisions/0005-phase4-cognitive-access-and-privacy.md), the evaluation tools in [HARNESS.md](../evaluation/HARNESS.md), and the results and open points in the [handover](../handovers/PHASE4-RESPONSIBLE-AI.md).
 
+## Implemented in Phase 6 (conversation memory)
+
+Storage, consent, deletion and access rules for remembered conversations ([contract](../contracts/CONVERSATION_PRIVACY_CONTRACT.md), [handover](../handovers/PHASE6-CONVERSATION-STORAGE.md)). Off unless `CONVERSATION_MEMORY_ENABLED=true`. The controller and the reading of messages are Moayed's.
+
 ## Pending
 
 - `ordersCancelled` and customer savings, if Moayed adds them to the contract.

@@ -80,6 +80,7 @@ def test_a_changed_day_that_nobody_asked_about_is_noticed(monkeypatch):
 @pytest.mark.parametrize("fault, rule", [
     (lambda result: {"minimum_feasible_cents": result.minimum_feasible_cents and result.minimum_feasible_cents + 1}, "names a wrong lowest cost"),
     (lambda result: {"reasons": ("NO_VALIDATED_SCHEDULE",)}, "hides that the budget is too small"),
+    (lambda result: {"reasons": ("NO_VALIDATED_SCHEDULE", "MINIMUM_UNPROVEN"), "minimum_feasible_cents": 100}, "names a lowest cost that it calls unproven"),
     (lambda result: {"reasons": ("BUDGET_EXCEEDED",)}, "blames the budget although no budget is enough"),
 ])
 def test_a_false_reason_for_no_plan_is_noticed(monkeypatch, fault, rule):

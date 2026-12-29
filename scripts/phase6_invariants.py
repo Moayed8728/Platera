@@ -275,7 +275,10 @@ def explanation_problems(least, budget, result):
         broken.append("names a wrong lowest cost")
     if blamed and least is None:
         broken.append("blames the budget although no budget is enough")
-    if result.outcome == "INFEASIBLE" and not blamed and least is not None and least > budget:
+    unproven = "MINIMUM_UNPROVEN" in result.reasons
+    if unproven and claimed is not None:
+        broken.append("names a lowest cost that it calls unproven")
+    if result.outcome == "INFEASIBLE" and not blamed and not unproven and least is not None and least > budget:
         broken.append("hides that the budget is too small")
     return broken
 
@@ -431,6 +434,8 @@ def run_large(worlds, seed=SEED):
             counts["planExists"] += exists
             counts["planFound"] += bool(result.plan)
             counts["existsButNotFound"] += exists and not result.plan
+            # Honest, but the customer is not told that more money would help.
+            counts["tooExpensiveWithoutSayingSo"] += bool(least) and not exists and "BUDGET_EXCEEDED" not in result.reasons
             counts["foundAtLowestCost"] += bool(result.plan) and result.plan.basket.cost_cents == least
             broken += outcome_problems(case, request, (), (), case["storage"], result)
         rows[f"{recipes} recipes"] = {"kitchens": worlds, **counts, "brokenRules": len(broken)}

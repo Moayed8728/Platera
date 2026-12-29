@@ -2,6 +2,8 @@
 
 For Moayed Mohamed and Omar Qaid. 29 December 2026, branch `feature/admin-phase6-candidate-review`, checked on `main` `a6b7689`. Refs #43. Prepared for Omar Elnamla with AI assistance (Claude Code). **This is not a human approval, and no protected test was opened.**
 
+**Update, after PR #148:** 1,500 small and 180 large invented kitchens, no rule broken, all 155 existing plans found ([record](../evaluation/phase6/invariants-conversation-review.json)). Findings 9 to 13 are in the [storage handover](PHASE6-CONVERSATION-STORAGE.md#review-of-pr-148). Finding 8 is still open.
+
 **Update, 29 December 2026, after PR #141 (`d5a2d62`):** findings 5 and 6 are fixed, and 7 is almost gone. See [the second check](#second-check-after-pr-141).
 
 **Result: all four findings of the [first review](PHASE6-CANDIDATE-REVIEW.md) are fixed. The fix for finding 3 causes a new problem: the planner now misses plans that it found before. Please fix that first.**

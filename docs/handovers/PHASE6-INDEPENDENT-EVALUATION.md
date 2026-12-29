@@ -2,7 +2,7 @@
 
 For Moayed Mohamed (lead). 28 December 2026, Omar Elnamla, branch `feature/admin-phase6-independent-evaluation`, based on `main` `84b5097`. Refs #43. Prepared with AI assistance (Claude Code). **This is not a human approval of anything.**
 
-**Status on 29 December 2026, after PR #157: every Phase 6 model decision is BLOCKED.** No protected test was opened, so there is no independent result for any Phase 6 candidate. Nothing is accepted or rejected, and all neural models stay off. All models and files have arrived; what is missing are labels, a language check and acceptances by people ([list](#what-is-still-missing)). The security and reliability work is done.
+**Status on 30 December 2026, after PR #161: every Phase 6 model decision is still BLOCKED.** The request test waits only for Moayed's yes to its checksum; names and photos wait for people. No protected test was opened, so there is no independent result for any Phase 6 candidate. Nothing is accepted or rejected, and all neural models stay off. All models and files have arrived; what is missing are labels, a language check and acceptances by people ([list](#what-is-still-missing)). The security and reliability work is done.
 
 ## Decisions per candidate
 
@@ -35,15 +35,28 @@ For Moayed Mohamed (lead). 28 December 2026, Omar Elnamla, branch `feature/admin
 
 | Test | Ready | Missing |
 |---|---|---|
-| Requests | 243 sentences, final parser V6 and the Phase 5 parser, scoring code | 1. A Malay speaker checks 23 sentences. 2. Both accept the final checksum |
-| Names | 471 names, all seven methods, scoring code | 1. The first person's answers. 2. The second person's part. 3. Both accept the final checksum |
-| Photos | 1,310 photos (760 needed, some will be left out), all five methods, scoring code | 1. **A new first person:** Omar Elnamla missed 5 of 89 control photos on 30 December (5.6%, limit 5%). 2. The second person's part. 3. Both accept the final checksum |
+| Requests | **Frozen:** 239 sentences (153 English, 50 Malay, 36 mixed), both parsers, scoring code. Omar Elnamla accepts the checksum `d1b60c90ccaac28e2480d393a1c78c450f781d4ae43c4b693eac604f7bb76c0b` | Moayed accepts the same checksum |
+| Names | 471 names, Claude's blind answers, all seven methods, scoring code | 1. Person A: 134 names. 2. Person B: the 27 vague names and those where A and the database differ. 3. Both accept the final checksum |
+| Photos | 1,310 photos, Claude's blind answers, all five methods, scoring code | 1. A person checks 259 photos. 2. Both accept the final checksum |
 
-**Less manual work, asked for by Moayed:** [Amendment 1](../evaluation/phase6/LABEL-AMENDMENT.md) is accepted by both and keeps every pass rule. Omar Elnamla checks 308 names and about 1,100 photos, 12 at a time, and the second person repeats about 75 to 120 names and 190 photos. A third person is no longer needed. The pages and the merging were tried with simulated clicks.
+## AI-assisted answers
 
-**30 December:** the team does not know many of the foods and has no Malay speaker. Moayed asked for AI-assisted labels. [Amendment 2](../evaluation/phase6/AI-LABEL-AMENDMENT.md) proposes that Claude checks the source answers blind, that people decide where it disagrees and check a random sample, and that the report discloses it. The Malay check stays. Both owners still have to accept the text. A names file filled in by an AI tool was refused and not used.
+[Amendment 2](../evaluation/phase6/AI-LABEL-AMENDMENT.md) was accepted by both owners on 30 December, before any test was opened. Moayed confirms that the lecturer approved it. **The test answers come from public sources and were checked by an AI model (Claude) and, for a part, by people. They are not human labels.** The [tool](../../scripts/phase6_ai_labels.py) and its questions were committed in `8670db8` before Claude saw a real case.
 
-**No second person and no Malay speaker has been found yet.** One person can do both if they speak good Malay and develop no model or parser.
+Claude ran in separate sessions without tools, project files, source answers or predictions. The answers come from `claude-opus-5-6`; the program also lists small helper calls to `claude-haiku-5-5`. No batch was asked twice.
+
+| Part | Claude agrees with the source | What people still check |
+|---|---|---|
+| Names from the database | 234 of 281 (83.3%, 95% interval 78.5% to 87.2%, kappa 0.75) | 60 agreed names at random, the 47 others, and 27 vague names |
+| Vegetable photos | 547 of 805 (68.0%, 64.6% to 71.1%, kappa 0.64). The others are left out: most show plants, dishes or something else | A random fifth |
+| Photos of other things | 490 of 505 (97.0%, 95.2% to 98.2%). Kappa says nothing here, because the source has only one answer | A random fifth, and every photo that Claude questions |
+| Malay and mixed sentences | 17 of 23 read exactly as meant | See below |
+
+**Malay check, AI-assisted, never a human one.** Of the six open sentences, three used another English word for the same food, as Malay dictionaries show. One was read correctly, and asking back there is the project's own rule, also in English. One is right but slightly unusual. One pattern was unclear, so its four sentences were left out. The words stay private, because the test is still closed. No Malay speaker confirmed the sentences.
+
+**Human answers so far.** Omar Elnamla's 1,064 photo answers missed 5 of 89 controls (5.6%, limit 5%) and do not count as the human check. Claude agrees with 948 of them (89.1%). The 54 usable photos that they doubt go to a person as well. A names file that an AI tool had filled in was refused and not used. Omar Elnamla has read some of it and cannot check names.
+
+**Known risk.** Omar Elnamla's answers doubt 15 of the 165 photos in the random sample. The limit allows 8. If the next person agrees with these doubts, a person must check all 833 usable photos. The rule is not changed.
 
 **Receipt of Moayed's files, 29 December, on Omar Elnamla's laptop:**
 

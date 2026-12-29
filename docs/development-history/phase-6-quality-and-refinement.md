@@ -141,3 +141,11 @@ The earlier findings above are historical. The public shared replay reached 35/3
 under commit 1408da2. The [schedule follow-up](phase-6-schedule-completeness.md)
 explains removal of the extra schedule cutoff, the exhaustive comparison and the
 lead's revised memory decision requiring Qaid and Elnamla review.
+
+## 30 December: AI-assisted test answers
+
+The team found no Malay speaker and nobody who knows all the regional foods. At Moayed's request, and with the lecturer's
+approval as he confirms it, both owners accepted [Amendment 2](../evaluation/phase6/AI-LABEL-AMENDMENT.md): Claude checks the
+source answers blind, people decide its questions and check a random sample. The method, the agreement and the weak points are in
+the [evaluation report](../handovers/PHASE6-INDEPENDENT-EVALUATION.md#ai-assisted-answers). The pass rules stayed the same, and no
+protected test had been opened when this was written.

@@ -62,12 +62,14 @@ void main() {
         expect(conversation.facts.budget, '40.00');
         expect(conversation.facts.servings, 2);
         expect((await repository.conversations()).single.id, conversation.id);
-        await repository.recommend(
+        final recommendation = await repository.recommend(
           MealRequest.conversation((
             id: conversation.id,
             revision: conversation.revision,
           )),
         );
+        expect(recommendation.outcome, RecommendationOutcome.recommended);
+        expect(recommendation.results, isNotEmpty);
         turn = await repository.continueConversation(
           conversation,
           'allergic to milk',

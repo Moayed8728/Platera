@@ -103,7 +103,10 @@ def main():
     turn = create('RM30 for 2 people')
     assert turn['conversation']['revision'] == 0
     view = confirm(turn)
-    search(view)
+    recommendation = search(view)
+    assert recommendation['outcome'] == 'RECOMMENDED', recommendation
+    assert recommendation['results']
+    checks.append('confirmed context produces a live recommendation')
     repeated = say(view, 'RM30')
     assert repeated['outcome'] == 'UNCHANGED' and not repeated['conversation']['openRestrictions']
     view = repeated['conversation']

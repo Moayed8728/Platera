@@ -11,6 +11,7 @@
   "passed": [
     "V15 records and authenticated session preserved through V16",
     "separate default-off consent and stale switch rejection",
+    "confirmed context produces a live recommendation",
     "multi-turn updates, unchanged facts and confirmed allergy retraction guard",
     "diet and allergy retention, cross-customer read/search isolation",
     "three-context limit, no cross-context allergy inheritance and deletion",

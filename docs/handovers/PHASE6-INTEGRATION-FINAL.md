@@ -19,6 +19,10 @@ ignored test override. V16 is successful in Flyway history. The baseline records
 and authenticated session survived. No volume or existing data was deleted.
 The repeatable seed and filled-database V15-to-V16 test are reused from the merged
 Administration tests and rechecked by the targeted migration test.
+The approved `scripts/phase6-live-fixture.sql` supplied the missing synthetic
+pickup slot in this isolated stack. Without that slot the authoritative service
+correctly refused a basket despite available stock. With it, the confirmed context
+produced a live `RECOMMENDED` result. No inventory or allergen facts were changed.
 
 ## Automated live evidence
 

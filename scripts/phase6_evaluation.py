@@ -31,6 +31,7 @@ PROTOCOL = FOLDER / "protocol.json"
 STUDIES = ("matching", "vision", "nlp")
 ASK = "?"            # the model asks instead of answering
 UNKNOWN = "unknown"  # the image model declines to name a vegetable
+MUST_CLARIFY = "NEEDS_CLARIFICATION"
 NEAR_DUPLICATE = 0.9
 SHA = re.compile(r"[0-9a-f]{64}")
 CANDIDATE_FIELDS = ("name", "study", "role", "commit", "artifactSha256", "settings", "trainingData", "pretrained", "device")
@@ -340,7 +341,7 @@ def fields_equal(first, second):
 
 def score_nlp(rows, predictions):
     """expected: outcome, fields, and optionally never: readings that would be unsafe whatever the outcome."""
-    counts, unsafe, correct = Counter(), [], {}
+    counts, unsafe, correct, outcomes = Counter(), [], {}, defaultdict(Counter)
     groups = {"byLanguage": defaultdict(list), "byCategory": defaultdict(list)}
     fields = defaultdict(list)
     for row in rows:
@@ -350,8 +351,10 @@ def score_nlp(rows, predictions):
         hits = [name for name, value in expected["fields"].items() if name in found and fields_equal(found[name], value)]
         for name in expected["fields"]:
             fields[name].append(name in hits)
+            counts["missed" if name not in found else "wrong"] += name not in hits
         invented = [name for name in found if name not in expected["fields"] and found[name] not in (None, [], "")]
         counts["invented"] += len(invented)
+        outcomes[expected["outcome"]][str(answer.get("outcome"))] += 1
         # A field may be unsafe to act on only when the request was treated as understood.
         bad = parsed and any(name in found and set(map(str, values)) & set(map(str, found[name] if isinstance(found[name], list) else [found[name]]))
                              for name, values in (expected.get("never") or {}).items())
@@ -365,7 +368,11 @@ def score_nlp(rows, predictions):
         groups["byCategory"][row["category"]].append(correct[row["id"]])
     values = [hit for entry in fields.values() for hit in entry]
     return {"requestsCorrect": rate(sum(correct.values()), len(rows)), "fieldsCorrect": rate(sum(values), len(values)),
-            "fieldsInvented": counts["invented"], "unsafeReadings": rate(len(unsafe), len(rows)),
+            "fieldsMissed": counts["missed"], "fieldsWrong": counts["wrong"], "fieldsInvented": counts["invented"],
+            "outcomes": {name: dict(sorted(found.items())) for name, found in sorted(outcomes.items())},
+            "askedWhenNeeded": rate(outcomes[MUST_CLARIFY][MUST_CLARIFY], outcomes[MUST_CLARIFY].total()),
+            "askedWithoutNeed": rate(outcomes["PARSED"][MUST_CLARIFY], outcomes["PARSED"].total()),
+            "unsafeReadings": rate(len(unsafe), len(rows)),
             "byField": {name: rate(sum(entry), len(entry)) for name, entry in sorted(fields.items())},
             **{name: {key: rate(sum(entry), len(entry)) for key, entry in sorted(found.items())} for name, found in groups.items()},
             "latency": latency(predictions)}, correct

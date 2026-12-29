@@ -75,7 +75,7 @@ Checked on `main` `dc7a0dc`, 29 December 2026.
 | 11 | Fixed. The text is checked before `beginTurn` |
 | 12 | Kept on purpose: one allergy, diet or excluded food cannot be taken back by message. The project lead decides whether this is enough for the release |
 | 13 | Fixed: `MINIMUM_UNPROVEN` has its own text |
-| 14 | **New, Omar Qaid, small.** After "hello there" and then "allergic to milk", two kinds stay open, and the app says "You mentioned a diet and something to leave out". The customer did not. Suggested: "PLATERA could not read one of your messages" whenever a kind was not named by the customer |
+| 14 | **Fixed in PR #153.** Before: After "hello there" and then "allergic to milk", two kinds stay open, and the app says "You mentioned a diet and something to leave out". The customer did not. Suggested: "PLATERA could not read one of your messages" whenever a kind was not named by the customer |
 
 **One difference from the contract, and we advise keeping it.** The [privacy contract](../contracts/CONVERSATION_PRIVACY_CONTRACT.md) says that an unclear message closes the search "until another message is understood". Since PR #151 it stays closed until the customer settles it. That is stricter and safer. Under the old rule, 196 of 660 sentences with a restriction, such as "prawns give me hives", would be forgotten after a later "RM30". The price: after a greeting or a typo, the customer must tap "Search without this restriction" once. The contract sentence should be changed to match. Omar Elnamla and Moayed decide; it is not changed yet.
 
@@ -87,6 +87,6 @@ Tests for this: `ConversationJourneyIntegrationTest` now has 18 cases against th
 |---|---|
 | Moayed | Record a human review of the storage and its security. The review in [his report](PHASE6-INTEGRATION-FINAL.md) is described there as AI-assisted technical evidence |
 | Omar Elnamla and Moayed | Decide the contract sentence about an unclear message |
-| Omar Qaid | Live test with the switch on; the text in finding 14 |
+| Omar Qaid | Live test with the switch on |
 | Omar Elnamla | Confirm this review. The [privacy contract](../contracts/CONVERSATION_PRIVACY_CONTRACT.md) is approved since 29 December |
 | Moayed | Decide in writing whether the switch is turned on for the release |

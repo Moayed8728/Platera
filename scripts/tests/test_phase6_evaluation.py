@@ -80,6 +80,21 @@ def test_nlp_notices_a_lost_or_reversed_restriction():
     metrics, correct = tool.score_nlp(rows, given)
     assert metrics["unsafeReadings"]["count"] == 3 and metrics["fieldsInvented"] == 1  # asking back (n5) is wrong but safe
     assert [key for key, value in correct.items() if value] == ["n1"]
+    assert (metrics["fieldsMissed"], metrics["fieldsWrong"], metrics["fieldsCorrect"]["count"]) == (2, 0, 7)
+    assert metrics["askedWhenNeeded"]["count"] == 0 and metrics["askedWithoutNeed"]["count"] == 1
+    assert metrics["outcomes"]["PARSED"] == {"NEEDS_CLARIFICATION": 1, "PARSED": 3}
+
+
+def test_both_request_parsers_answer_blind_sentences(tmp_path):
+    from phase6_request_run import METHODS, run
+    (tmp_path / "inputs.jsonl").write_text('{"id": "a", "text": "RM20 for 2 people"}\n', encoding="utf-8")
+    run(tmp_path)
+    for name in METHODS:
+        given = tool.read_predictions(tmp_path / f"{name}.jsonl", [{"id": "a"}])["a"]
+        assert given["answer"]["outcome"] == "PARSED" and given["answer"]["fields"]["servings"] == 2
+    (tmp_path / "inputs.jsonl").write_text('{"id": "a", "text": "x", "expected": {}}\n', encoding="utf-8")
+    with pytest.raises(ValueError):
+        run(tmp_path)
 
 
 def test_better_needs_more_than_a_few_names():

@@ -201,6 +201,21 @@ void main() {
     expect(planReasons(result), endsWith('works today is RM\u00A027.00.'));
   });
 
+  test('an unproven minimum explains the budget without blaming the food', () {
+    final result = PlanResult.fromJson({
+      'snapshotId': 's',
+      'outcome': 'INFEASIBLE',
+      'drafts': [],
+      'reasons': ['NO_VALIDATED_SCHEDULE', 'MINIMUM_UNPROVEN'],
+    });
+    expect(planReasons(result), contains('No plan fits this budget'));
+    expect(
+      planReasons(result),
+      contains('lowest budget has not been established'),
+    );
+    expect(planReasons(result), isNot(contains("works with today's food")));
+  });
+
   test('only a confirmed answer calls a product unavailable', () {
     expect(
       missingProduct(const AsyncData<Object?>(null), 'chicken breast'),

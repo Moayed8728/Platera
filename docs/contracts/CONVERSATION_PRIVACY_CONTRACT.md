@@ -164,6 +164,6 @@ Administration storage and security implementation passes independent review.
 
 | Owner | Part | Approved |
 |---|---|---|
-| Omar Elnamla | This page | **Approved by Omar Elnamla, 29 December 2026** |
+| Omar Elnamla | This page | **Approved by Omar Elnamla, 29 December 2026**, recorded in `d40be7d` on `feature/admin-phase6-conversation-storage`, also reproduced in PR #150. |
 | Omar Qaid | `RESTRICTION_OPEN`, codes and three conversations: approved in [his decision](CONVERSATION_CUSTOMER_CONTRACT.md#omar-qaids-decision). New here: the consent text, `dropOpenRestriction`, `CONVERSATION_LIMIT`, and "No allergy given in this conversation" | **New parts pending** |
 | Moayed Mohamed | Codes, three conversations, `404`, 30 minutes and 2 hours, and the owners: decided. New here: the conditions, the storage operations and the migration number | **New parts pending** |

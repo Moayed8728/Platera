@@ -1,0 +1,22 @@
+{
+  "evidence": "AUTOMATED_ISOLATED_LIVE_STACK",
+  "humanAcceptance": false,
+  "migration": 16,
+  "preservedV15Counts": {
+    "app_user": 6,
+    "listing": 6,
+    "inventory": 6,
+    "recipe": 1
+  },
+  "passed": [
+    "V15 records and authenticated session preserved through V16",
+    "separate default-off consent and stale switch rejection",
+    "confirmed context produces a live recommendation",
+    "multi-turn updates, unchanged facts and confirmed allergy retraction guard",
+    "diet and allergy retention, cross-customer read/search isolation",
+    "three-context limit, no cross-context allergy inheritance and deletion",
+    "unresolved restrictions block live search",
+    "expired context refused without existence disclosure",
+    "withdrawal atomically deletes retained conversations"
+  ]
+}

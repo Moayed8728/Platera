@@ -31,6 +31,13 @@ class ConversationControllerTest {
         request.setContent(json.getBytes(StandardCharsets.UTF_8));
         return request;
     }
+    @Test void invalidTextDoesNotStartATurn() {
+        for (var text : List.of(" ", "x".repeat(501))) {
+            assertThrows(CognitiveRequest.Problem.class, () -> controller().turn(owner, id,
+                    body("{\"text\":\"" + text + "\",\"expectedRevision\":2}")));
+        }
+        verifyNoInteractions(store, policy);
+    }
     @Test void failedPythonKeepsStorageGateAndNeverSaves() {
         var before = new ConversationStorage.Loaded(new ConversationStorage.View(id, 2,
                 Instant.now().plusSeconds(60), ConversationStorage.Facts.empty(), Set.of()), 1);

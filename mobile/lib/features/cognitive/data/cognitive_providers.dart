@@ -441,6 +441,9 @@ String planReasons(PlanResult result) {
         'UNVERIFIED_FACT' when moved =>
           'Something in your plan is no longer offered, or its details or a '
               'swap changed.',
+        'NO_VALIDATED_SCHEDULE'
+            when result.reasons.contains('MINIMUM_UNPROVEN') =>
+          'No plan fits this budget. A higher budget may help.',
         _ => planReason(reason),
       },
     if (result.minimumFeasibleCost case final cost?)
@@ -466,6 +469,7 @@ String planReason(String code) => switch (code) {
     'There were too many combinations to check, so a plan may still exist. '
         'Try fewer days.',
   'NO_VALIDATED_SCHEDULE' => 'No set of meals works with today\'s food.',
+  'MINIMUM_UNPROVEN' => 'The lowest budget has not been established.',
   'EXPIRY' =>
     'A meal time has passed, or something would expire before it is used.',
   'SAFETY' => 'An allergy or diet requirement can\'t be met.',

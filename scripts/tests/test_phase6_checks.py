@@ -36,6 +36,30 @@ def test_variants_follow_their_original_and_a_proposal_is_no_vote():
         tool.merge_names(NAMES, VOCABULARY, first, {})
 
 
+def test_not_knowing_is_no_vote_and_two_of_them_do_not_agree(tmp_path, monkeypatch):
+    monkeypatch.setattr(tool.blind, "possible_answers", lambda study: VOCABULARY)
+    people = tool.names_to_check(NAMES, VOCABULARY)
+    first = {"a": tool.DONT_KNOW, "b": tool.DONT_KNOW, "c": tool.DONT_KNOW, "B-f": "tofu"}
+    needed = {row["id"] for row in tool.second_names(people, first)}
+    assert {"a", "b", "c"} <= needed
+    second = {**{key: first[key] for key in needed}, "a": "garlic", "b": tool.DONT_KNOW, "c": tool.DONT_KNOW}
+    final, record = tool.merge_names(NAMES, VOCABULARY, first, second)
+    assert {row["id"]: row["label"] for row in final} == {"a": "garlic", "d": "garlic", "f": "tofu"}  # b, c and the variant e are left out
+    assert record["noMajority"] == 2 and record["notKnown"] == [3, 2]
+
+    page = tool.names_page(people, "A", True)
+    assert page.count('id="dk"') == 1 and "lookup" not in tool.names_page(people, "A", False)
+    said = {**dict.fromkeys(tool.blind.STATEMENT, True), "date": "2027-01-10"}
+    answers = {"study": "matching", "person": "A", "sheetSha256": tool.digest(tool.blind.items("matching", people)), "statement": said,
+               "labels": {"a": "?", "b": "?", "c": None, "B-f": "tofu"}, "notes": {"a": tool.DONT_KNOW, "b": "too general"}}
+    path = tmp_path / "a.json"
+    path.write_text(json.dumps(answers), encoding="utf-8")
+    with pytest.raises(tool.Refused, match="lookedUpAsAllowed"):
+        tool.read_names(path, people, True)
+    path.write_text(json.dumps({**answers, "statement": {**said, "lookedUpAsAllowed": True}}), encoding="utf-8")
+    assert tool.read_names(path, people, True) == {"a": tool.DONT_KNOW, "b": "?", "c": None, "B-f": "tofu"}
+
+
 def photo(number, label, category):
     return {"id": f"{label}-{category}-{number}", "file": f"images/{label}-{category}-{number}.jpg", "sha256": "0", "label": label, "category": category,
             "group": str(number), "source": "s", "licence": "l"}

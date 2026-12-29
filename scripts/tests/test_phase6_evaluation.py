@@ -116,14 +116,20 @@ def test_one_missed_rule_keeps_the_model_off():
         tool.evaluate(rules, "matching", NAMES, {"new": perfect})
 
 
-def test_the_committed_protocol_is_closed_and_opens_nothing(tmp_path, capsys):
+def test_the_committed_protocol_needs_both_signatures_and_the_frozen_data(tmp_path, capsys):
     draft = tool.load(tool.PROTOCOL)
     for study in tool.STUDIES:
-        problems = tool.conditions(draft, study)
-        assert not any("proposal" in item for item in problems) and any("not frozen" in item for item in problems) and any("Omar Elnamla has not accepted" in item for item in problems)
-        assert not (tool.ROOT / draft["studies"][study]["receiptFile"]).exists()
-    assert tool.main(["open", "matching", "--data", str(tmp_path), "--work", str(tmp_path / "work")]) == 1
-    assert "closed" in capsys.readouterr().err and not (tmp_path / "work").exists()
+        problems, current = tool.conditions(draft, study), tool.study_digest(draft, study)
+        assert not any("proposal" in item or "differs from the frozen" in item for item in problems)
+        signed = [draft["signatures"][study][role]["acceptedSha256"] == current for role in ("evaluationOwner", "projectLead")]
+        receipt = tool.ROOT / draft["studies"][study]["receiptFile"]
+        assert problems or all(signed)
+        assert not receipt.exists() or all(signed) and tool.load(receipt)["studySha256"] == current
+        # Whatever its state, a study is not opened, and its one run not used, without the frozen data.
+        before = receipt.exists()
+        (tmp_path / "cases.json").write_text("[]", encoding="utf-8")
+        assert tool.main(["open", study, "--data", str(tmp_path), "--work", str(tmp_path / "work")]) == 1
+        assert "closed" in capsys.readouterr().err and not (tmp_path / "work").exists() and receipt.exists() == before
 
 
 def test_agreed_rules_are_the_ones_that_failed_the_phase_5_models():

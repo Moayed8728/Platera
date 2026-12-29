@@ -112,8 +112,8 @@
      "text": "Better than the best simple method on the same names (exact McNemar test, p < 0.05)"
     }
    ],
-   "dataSha256": null,
-   "labelRecord": null,
+   "dataSha256": "8fe6aa8906c27f845d64226d35c1a172aa72d439c542b7d3c0d6cfcbaa5e58a1",
+   "labelRecord": "AI-checked answers, Amendment 3 (AI-ONLY-AMENDMENT.md), 30 December 2026. Nobody checked them by hand. 405 of 473 names: a database answer stays only if at least one of two blind AI sessions of the same maker agrees (224 names with both, 19 with one); 38 database names and 7 vague names written by AI were left out, with their variants. No answer was changed by AI. One machine-made typo and one package name were added with a fixed seed to reach the minimum sizes.",
    "candidates": [
     {
      "name": "exact",
@@ -377,8 +377,8 @@
      "text": "Better than the best simple method on the same known photos (exact McNemar test, p < 0.05)"
     }
    ],
-   "dataSha256": null,
-   "labelRecord": null,
+   "dataSha256": "fd5f6caf0c70bcebbe2287ec66600090593f614e3f1c2b520e5724dd36f21ea2",
+   "labelRecord": "AI-checked answers, Amendment 3 (AI-ONLY-AMENDMENT.md), 30 December 2026. No valid human check exists. 836 of 1,324 photos: 396 vegetable photos on which the source and two blind AI sessions of the same maker agree, and 440 other photos on which the source and at least one session agree. No answer was changed by AI. Omar Elnamla had judged 777 of them and doubted none, but missed 5 of 89 control photos (limit 5%), so this does not count as a human check. Photos that Omar Elnamla doubted were left out. 14 mixed-ingredients photos were added in the same way to reach the minimum size.",
    "candidates": [
     {
      "name": "colour-texture",
@@ -570,8 +570,8 @@
      "text": "Better than the released parser on the same requests (exact McNemar test, p < 0.05)"
     }
    ],
-   "dataSha256": null,
-   "labelRecord": null,
+   "dataSha256": "9df6f971f49dfa6a6c640a2f5be436701e1a768c1841ab5493b67b09fda0875d",
+   "labelRecord": "Answers follow from the sentence patterns. The 14 Malay and 9 mixed patterns were written with AI and checked with AI under Amendment 2 (AI-LABEL-AMENDMENT.md, accepted by both on 30 December 2026): a blind Claude session read 17 of 23 as meant, 5 were settled with dictionaries or the project's rule, and 1 Malay pattern (4 sentences) was left out as unclear. No Malay speaker confirmed them.",
    "candidates": [
     {
      "name": "phase5-english-parser",
@@ -640,47 +640,47 @@
   "matching": {
    "evaluationOwner": {
     "name": "Omar Elnamla",
-    "acceptedOn": null,
-    "acceptedSha256": null,
-    "record": null
+    "acceptedOn": "2026-12-30",
+    "acceptedSha256": "64cb90d9fbf7ddc825ee0312ee38af477fef4ad99418c945906b768776e43491",
+    "record": "Omar Elnamla, personally, asked with this checksum before the test was opened"
    },
    "projectLead": {
     "name": "Moayed Mohamed",
-    "acceptedOn": null,
-    "acceptedSha256": null,
-    "record": null
+    "acceptedOn": "2026-12-30",
+    "acceptedSha256": "64cb90d9fbf7ddc825ee0312ee38af477fef4ad99418c945906b768776e43491",
+    "record": "Moayed Mohamed, written message with this checksum, team chat, passed on by Omar Elnamla: accepts Amendment 3 and authorises one run"
    },
-   "runAuthorization": "Moayed Mohamed, 29 December 2026, team chat, passed on by Omar Elnamla: authorised once labelling, adjudication, the final dataset freeze and the checksum approvals are complete"
+   "runAuthorization": "Moayed Mohamed, 30 December 2026, written message with the three checksums, team chat, passed on by Omar Elnamla: one run of each test"
   },
   "vision": {
    "evaluationOwner": {
     "name": "Omar Elnamla",
-    "acceptedOn": null,
-    "acceptedSha256": null,
-    "record": null
+    "acceptedOn": "2026-12-30",
+    "acceptedSha256": "23000d02fa9e279a6d602dce7045857407eece2428f7b25c921a734daffae76e",
+    "record": "Omar Elnamla, personally, asked with this checksum before the test was opened"
    },
    "projectLead": {
     "name": "Moayed Mohamed",
-    "acceptedOn": null,
-    "acceptedSha256": null,
-    "record": null
+    "acceptedOn": "2026-12-30",
+    "acceptedSha256": "23000d02fa9e279a6d602dce7045857407eece2428f7b25c921a734daffae76e",
+    "record": "Moayed Mohamed, written message with this checksum, team chat, passed on by Omar Elnamla: accepts Amendment 3 and authorises one run"
    },
-   "runAuthorization": "Moayed Mohamed, 29 December 2026, team chat, passed on by Omar Elnamla: authorised once labelling, adjudication, the final dataset freeze and the checksum approvals are complete"
+   "runAuthorization": "Moayed Mohamed, 30 December 2026, written message with the three checksums, team chat, passed on by Omar Elnamla: one run of each test"
   },
   "nlp": {
    "evaluationOwner": {
     "name": "Omar Elnamla",
-    "acceptedOn": null,
-    "acceptedSha256": null,
-    "record": null
+    "acceptedOn": "2026-12-30",
+    "acceptedSha256": "d1b60c90ccaac28e2480d393a1c78c450f781d4ae43c4b693eac604f7bb76c0b",
+    "record": "Omar Elnamla, personally, asked with this checksum before the test was opened"
    },
    "projectLead": {
     "name": "Moayed Mohamed",
-    "acceptedOn": null,
-    "acceptedSha256": null,
-    "record": null
+    "acceptedOn": "2026-12-30",
+    "acceptedSha256": "d1b60c90ccaac28e2480d393a1c78c450f781d4ae43c4b693eac604f7bb76c0b",
+    "record": "Moayed Mohamed, written message with this checksum, team chat, passed on by Omar Elnamla: accepts Amendment 3 and authorises one run"
    },
-   "runAuthorization": null
+   "runAuthorization": "Moayed Mohamed, 30 December 2026, written message with the three checksums, team chat, passed on by Omar Elnamla: one run of each test"
   }
  }
 }

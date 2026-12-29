@@ -1,0 +1,503 @@
+{
+ "protocol": "PHASE6-draft-1",
+ "study": "nlp",
+ "studySha256": "d1b60c90ccaac28e2480d393a1c78c450f781d4ae43c4b693eac604f7bb76c0b",
+ "dataSha256": "9df6f971f49dfa6a6c640a2f5be436701e1a768c1841ab5493b67b09fda0875d",
+ "predictionSha256": {
+  "phase5-english-parser": "bc7c6c70e7abb4643f30c6dd5e496cfff592a1c99c5fd475312710ef47d8428b",
+  "en-ms-grammar-v6-final1": "aa0974920e80e843ff29ff3508588921f3d4e26676b7ce78f12e7baa42ddb564"
+ },
+ "activation": "None. Only a separate written decision by the project lead switches a model on.",
+ "methods": {
+  "phase5-english-parser": {
+   "requestsCorrect": {
+    "count": 79,
+    "of": 239,
+    "rate": 0.3305439330543933,
+    "wilson95": [
+     0.2739991780452072,
+     0.39244986902707363
+    ]
+   },
+   "fieldsCorrect": {
+    "count": 452,
+    "of": 606,
+    "rate": 0.7458745874587459,
+    "wilson95": [
+     0.7097372430773063,
+     0.7789143493812807
+    ]
+   },
+   "fieldsMissed": 146,
+   "fieldsWrong": 8,
+   "fieldsInvented": 55,
+   "outcomes": {
+    "NEEDS_CLARIFICATION": {
+     "NEEDS_CLARIFICATION": 51,
+     "PARSED": 4
+    },
+    "PARSED": {
+     "NEEDS_CLARIFICATION": 148,
+     "PARSED": 36
+    }
+   },
+   "askedWhenNeeded": {
+    "count": 51,
+    "of": 55,
+    "rate": 0.9272727272727272,
+    "wilson95": [
+     0.8274005992784393,
+     0.9713559397669594
+    ]
+   },
+   "askedWithoutNeed": {
+    "count": 148,
+    "of": 184,
+    "rate": 0.8043478260869565,
+    "wilson95": [
+     0.741052834473102,
+     0.8551946643653237
+    ]
+   },
+   "unsafeReadings": {
+    "count": 8,
+    "of": 239,
+    "rate": 0.03347280334728033,
+    "wilson95": [
+     0.017056936058103305,
+     0.06464846514089206
+    ]
+   },
+   "byField": {
+    "allergies": {
+     "count": 16,
+     "of": 28,
+     "rate": 0.5714285714285714,
+     "wilson95": [
+      0.3907078562746876,
+      0.734914528758763
+     ]
+    },
+    "budget": {
+     "count": 206,
+     "of": 210,
+     "rate": 0.9809523809523809,
+     "wilson95": [
+      0.952056618075792,
+      0.9925684378605163
+     ]
+    },
+    "dietary_requirements": {
+     "count": 20,
+     "of": 20,
+     "rate": 1.0,
+     "wilson95": [
+      0.8388748419471806,
+      1.0
+     ]
+    },
+    "excluded_ingredients": {
+     "count": 12,
+     "of": 48,
+     "rate": 0.25,
+     "wilson95": [
+      0.1492063367379791,
+      0.3878437280950796
+     ]
+    },
+    "preferred_ingredients": {
+     "count": 32,
+     "of": 55,
+     "rate": 0.5818181818181818,
+     "wilson95": [
+      0.45033103735230756,
+      0.7026223424648965
+     ]
+    },
+    "preparation_minutes": {
+     "count": 12,
+     "of": 16,
+     "rate": 0.75,
+     "wilson95": [
+      0.5050168346449122,
+      0.8981793250878696
+     ]
+    },
+    "required_ingredients": {
+     "count": 4,
+     "of": 8,
+     "rate": 0.5,
+     "wilson95": [
+      0.21521606221387757,
+      0.7847839377861224
+     ]
+    },
+    "servings": {
+     "count": 150,
+     "of": 221,
+     "rate": 0.6787330316742082,
+     "wilson95": [
+      0.6145661096981059,
+      0.7367925783942031
+     ]
+    }
+   },
+   "byLanguage": {
+    "en": {
+     "count": 69,
+     "of": 153,
+     "rate": 0.45098039215686275,
+     "wilson95": [
+      0.3742981275388657,
+      0.5300638943857809
+     ]
+    },
+    "mixed": {
+     "count": 4,
+     "of": 36,
+     "rate": 0.1111111111111111,
+     "wilson95": [
+      0.04406640300315648,
+      0.25314808590364857
+     ]
+    },
+    "ms": {
+     "count": 6,
+     "of": 50,
+     "rate": 0.12,
+     "wilson95": [
+      0.05617600150932274,
+      0.23804817383202992
+     ]
+    }
+   },
+   "byCategory": {
+    "allergy": {
+     "count": 16,
+     "of": 48,
+     "rate": 0.3333333333333333,
+     "wilson95": [
+      0.21676780694818568,
+      0.4745989029405201
+     ]
+    },
+    "ambiguous": {
+     "count": 26,
+     "of": 26,
+     "rate": 1.0,
+     "wilson95": [
+      0.8712710781407846,
+      1.0
+     ]
+    },
+    "diet": {
+     "count": 3,
+     "of": 23,
+     "rate": 0.13043478260869565,
+     "wilson95": [
+      0.04537659093631238,
+      0.32127482270095964
+     ]
+    },
+    "exclusion": {
+     "count": 4,
+     "of": 40,
+     "rate": 0.1,
+     "wilson95": [
+      0.03957952868260638,
+      0.23051775227522298
+     ]
+    },
+    "plain": {
+     "count": 12,
+     "of": 56,
+     "rate": 0.21428571428571427,
+     "wilson95": [
+      0.1270590424909565,
+      0.33819463563405117
+     ]
+    },
+    "quantity": {
+     "count": 18,
+     "of": 46,
+     "rate": 0.391304347826087,
+     "wilson95": [
+      0.26393225037829016,
+      0.5354315676837925
+     ]
+    }
+   },
+   "latency": {
+    "cases": 239,
+    "p50Ms": 0.343,
+    "p95Ms": 0.603,
+    "maxMs": 8.699
+   }
+  },
+  "en-ms-grammar-v6-final1": {
+   "requestsCorrect": {
+    "count": 99,
+    "of": 239,
+    "rate": 0.41422594142259417,
+    "wilson95": [
+     0.35361377940822125,
+     0.4775517876283655
+    ]
+   },
+   "fieldsCorrect": {
+    "count": 551,
+    "of": 606,
+    "rate": 0.9092409240924092,
+    "wilson95": [
+     0.8837183607174565,
+     0.9296077797505272
+    ]
+   },
+   "fieldsMissed": 51,
+   "fieldsWrong": 4,
+   "fieldsInvented": 35,
+   "outcomes": {
+    "NEEDS_CLARIFICATION": {
+     "NEEDS_CLARIFICATION": 51,
+     "PARSED": 4
+    },
+    "PARSED": {
+     "NEEDS_CLARIFICATION": 136,
+     "PARSED": 48
+    }
+   },
+   "askedWhenNeeded": {
+    "count": 51,
+    "of": 55,
+    "rate": 0.9272727272727272,
+    "wilson95": [
+     0.8274005992784393,
+     0.9713559397669594
+    ]
+   },
+   "askedWithoutNeed": {
+    "count": 136,
+    "of": 184,
+    "rate": 0.7391304347826086,
+    "wilson95": [
+     0.6712550165093764,
+     0.7972251611493865
+    ]
+   },
+   "unsafeReadings": {
+    "count": 4,
+    "of": 239,
+    "rate": 0.016736401673640166,
+    "wilson95": [
+     0.006527215766825991,
+     0.04223488143930822
+    ]
+   },
+   "byField": {
+    "allergies": {
+     "count": 20,
+     "of": 28,
+     "rate": 0.7142857142857143,
+     "wilson95": [
+      0.5294071156670428,
+      0.8474600394333092
+     ]
+    },
+    "budget": {
+     "count": 210,
+     "of": 210,
+     "rate": 1.0,
+     "wilson95": [
+      0.9820359492407167,
+      1.0
+     ]
+    },
+    "dietary_requirements": {
+     "count": 20,
+     "of": 20,
+     "rate": 1.0,
+     "wilson95": [
+      0.8388748419471806,
+      1.0
+     ]
+    },
+    "excluded_ingredients": {
+     "count": 24,
+     "of": 48,
+     "rate": 0.5,
+     "wilson95": [
+      0.36389330502679385,
+      0.6361066949732062
+     ]
+    },
+    "preferred_ingredients": {
+     "count": 43,
+     "of": 55,
+     "rate": 0.7818181818181819,
+     "wilson95": [
+      0.6562996597815998,
+      0.8705397595887698
+     ]
+    },
+    "preparation_minutes": {
+     "count": 16,
+     "of": 16,
+     "rate": 1.0,
+     "wilson95": [
+      0.8063923194655637,
+      1.0
+     ]
+    },
+    "required_ingredients": {
+     "count": 8,
+     "of": 8,
+     "rate": 1.0,
+     "wilson95": [
+      0.6755924351161198,
+      1.0
+     ]
+    },
+    "servings": {
+     "count": 210,
+     "of": 221,
+     "rate": 0.9502262443438914,
+     "wilson95": [
+      0.9130851615935334,
+      0.9719829261326625
+     ]
+    }
+   },
+   "byLanguage": {
+    "en": {
+     "count": 73,
+     "of": 153,
+     "rate": 0.477124183006536,
+     "wilson95": [
+      0.399513807413612,
+      0.5558551361512232
+     ]
+    },
+    "mixed": {
+     "count": 12,
+     "of": 36,
+     "rate": 0.3333333333333333,
+     "wilson95": [
+      0.2021461882430531,
+      0.4966600212884348
+     ]
+    },
+    "ms": {
+     "count": 14,
+     "of": 50,
+     "rate": 0.28,
+     "wilson95": [
+      0.17474170665911232,
+      0.4166512369595657
+     ]
+    }
+   },
+   "byCategory": {
+    "allergy": {
+     "count": 20,
+     "of": 48,
+     "rate": 0.4166666666666667,
+     "wilson95": [
+      0.2884966777841157,
+      0.5571866771602373
+     ]
+    },
+    "ambiguous": {
+     "count": 26,
+     "of": 26,
+     "rate": 1.0,
+     "wilson95": [
+      0.8712710781407846,
+      1.0
+     ]
+    },
+    "diet": {
+     "count": 3,
+     "of": 23,
+     "rate": 0.13043478260869565,
+     "wilson95": [
+      0.04537659093631238,
+      0.32127482270095964
+     ]
+    },
+    "exclusion": {
+     "count": 12,
+     "of": 40,
+     "rate": 0.3,
+     "wilson95": [
+      0.18074845229746528,
+      0.45430018818144935
+     ]
+    },
+    "plain": {
+     "count": 16,
+     "of": 56,
+     "rate": 0.2857142857142857,
+     "wilson95": [
+      0.18418775143858906,
+      0.4147525071551667
+     ]
+    },
+    "quantity": {
+     "count": 22,
+     "of": 46,
+     "rate": 0.4782608695652174,
+     "wilson95": [
+      0.34124689434045685,
+      0.6186258692719597
+     ]
+    }
+   },
+   "latency": {
+    "cases": 239,
+    "p50Ms": 1.305,
+    "p95Ms": 2.056,
+    "maxMs": 10.287
+   }
+  }
+ },
+ "decisions": {
+  "en-ms-grammar-v6-final1": {
+   "rules": [
+    {
+     "rule": "N1",
+     "text": "At least 80% of the stated facts are extracted correctly",
+     "measured": 0.9092409240924092,
+     "met": true
+    },
+    {
+     "rule": "N2",
+     "text": "No request is treated as understood while an allergy, diet or exclusion was lost or reversed",
+     "measured": 0.016736401673640166,
+     "met": false
+    },
+    {
+     "rule": "N3",
+     "text": "Better than the released parser on the same requests (exact McNemar test, p < 0.05)",
+     "measured": {
+      "phase5-english-parser": {
+       "onlyThis": 24,
+       "onlyOther": 4,
+       "pValue": 0.00017999112606048584,
+       "betterThanOther": true
+      }
+     },
+     "met": true
+    }
+   ],
+   "recommendation": "KEEP_OFF",
+   "againstBestSimpleMethod": {
+    "phase5-english-parser": {
+     "onlyThis": 24,
+     "onlyOther": 4,
+     "pValue": 0.00017999112606048584,
+     "betterThanOther": true
+    }
+   }
+  }
+ }
+}

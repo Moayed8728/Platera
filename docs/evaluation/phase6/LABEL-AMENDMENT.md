@@ -2,13 +2,13 @@
 
 For Moayed Mohamed and Omar Elnamla, who both decide. 29 December 2026. Refs #43. Asked for by Moayed, prepared for Omar Elnamla with AI assistance (Claude Code).
 
-**Status: accepted by Omar Elnamla and explicitly approved by Moayed in the final engineering assignment on 29 December 2026, before any protected test opened. Amendment 1 now governs step 3 of the [protocol](PROTOCOL.md#order-of-work). No human labels or test results are supplied by this approval.**
+**Status: ACCEPTED by both on 29 December 2026, before any test was opened. It replaces step 3 of the [protocol](PROTOCOL.md#order-of-work) for names and photos.**
 
 **It changes only who checks which answers.** The models, the acceptance rules M1 to N3, the minimum sizes and the scoring code stay the same. No AI and no tested model gives or checks an answer.
 
 ## Manual work
 
-| | Two complete label sets (now) | With this amendment |
+| | Two complete label sets (before) | With this amendment |
 |---|---|---|
 | Omar Elnamla | 471 names and 1,310 photos, one by one | 308 names, and about 1,100 photos, 12 on a screen: click only those that fit |
 | Second person | The same | About 75 to 120 names and 190 photos |
@@ -62,4 +62,4 @@ The Malay check cannot be replaced: an AI assistant wrote the sentence patterns,
 | Person | Decision |
 |---|---|
 | Omar Elnamla | **Accepted, 29 December 2026** |
-| Moayed Mohamed | **Accepted, 29 December 2026**, explicitly stated in the final engineering assignment. |
+| Moayed Mohamed | **Accepted, 29 December 2026**, in the team chat, passed on by Omar Elnamla |

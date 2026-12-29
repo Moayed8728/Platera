@@ -4,9 +4,26 @@ Final-round verification at `25a6e88`. The store, rules and V16 migration have n
 diff from merged `702a090`, so the findings below remain applicable. The final
 round reruns the complete Java suite and separate externally backed checks.
 Recommendation for Moayed is **approve the scoped implementation after personally
-reviewing this evidence and the documented retention/replay limits**. His personal
-approval is pending; the assistant's review and the architectural approvals do
-not supply that approval.
+reviewing this evidence and the documented retention/replay limits**. The
+assistant's review and the architectural approvals do not supply his approval.
+
+## Moayed's personal decision, 30 December 2026: approved
+
+Moayed's words, sent in the team chat and passed on by Omar Elnamla:
+
+> I have reviewed the V16 storage and security evidence and approve the implementation, including the documented retention, revision and replay limitations.
+>
+> I accept the documented limitations for Phase 6, with public deployment security requirements remaining outstanding for future production readiness.
+>
+> This is my personal implementation approval.
+>
+> Conversational memory activation remains subject to the remaining release acceptance requirements.
+
+The approval covers the storage as merged in `702a090`; the store, its rules, the
+clean-up job and V16 are unchanged on `main` `32c6c51`. It does not switch memory
+on. Statements below that his approval is pending describe the time before it.
+
+## Source references
 
 | Concern | Exact source reference |
 |---|---|

@@ -50,7 +50,7 @@ Moayed chose exact allergy codes and up to three conversations. The first versio
 - A message that was not read or not understood may contain a restriction. Recommendations remain blocked until its open safety questions are explicitly resolved or safely dismissed. A later clear budget or servings message cannot clear them. Safe dismissal requires the separate confirmation and preserves every confirmed allergy, diet and exclusion.
 
   Approved by project lead Moayed in the current assignment on 29 December 2026.
-  This records his express decision, without manufacturing Elnamla's signature.
+  Also approved by Omar Elnamla personally on 29 December 2026.
 - A restriction in an answer that came too late still counts, although the answer itself is refused.
 - Only two things clear it: confirming a restriction of that kind, or a separate yes to "Search without this restriction". When there is no proposal to confirm, the confirmation carries `dropOpenRestriction: true` instead of `proposalId`, always with `acceptSafetyChange: true`.
 - With a confirmed allergy or diet, one-meal matching refuses, as it does today, and offers the planner.

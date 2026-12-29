@@ -2,7 +2,7 @@
 
 For Moayed Mohamed (lead). 28 December 2026, Omar Elnamla, branch `feature/admin-phase6-independent-evaluation`, based on `main` `84b5097`. Refs #43. Prepared with AI assistance (Claude Code). **This is not a human approval of anything.**
 
-**Status on 29 December 2026, after PR #155: every Phase 6 model decision is BLOCKED.** No protected test was opened, so there is no independent result for any Phase 6 candidate. Nothing is accepted or rejected, and all neural models stay off. All models and files have arrived; what is missing are labels, a language check and acceptances by people ([list](#what-is-still-missing)). The security and reliability work is done.
+**Status on 29 December 2026, after PR #156: every Phase 6 model decision is BLOCKED.** No protected test was opened, so there is no independent result for any Phase 6 candidate. Nothing is accepted or rejected, and all neural models stay off. All models and files have arrived; what is missing are labels, a language check and acceptances by people ([list](#what-is-still-missing)). The security and reliability work is done.
 
 ## Decisions per candidate
 
@@ -39,6 +39,10 @@ For Moayed Mohamed (lead). 28 December 2026, Omar Elnamla, branch `feature/admin
 | Names | 471 names, all seven methods, scoring code | 1. Labels by Omar Elnamla and a second person, alone and without AI. 2. A third person settles the differences. 3. Both acceptances and Moayed's authorisation |
 | Photos | 1,310 photos (760 needed, some will be left out), all five methods, scoring code | The same three steps as for names |
 
+**Less manual work, asked for by Moayed:** [Amendment 1](../evaluation/phase6/LABEL-AMENDMENT.md) keeps every pass rule, but Omar Elnamla then checks 308 names and about 1,100 photos, 12 at a time, and the second person repeats about 75 to 120 names and 190 photos. A third person is no longer needed. The pages and the merging were tried with simulated clicks.
+
+**No second person and no Malay speaker has been found yet.** One person can do both if they speak good Malay and develop no model or parser.
+
 **Receipt of Moayed's files, 29 December, on Omar Elnamla's laptop:**
 
 - The bundle has the checksum `026139a2…bf` and the parser archive `aee0cd87…5a`, as he declared. The three public pretrained models were downloaded again, and all 69 files match the frozen list. The parser files are the same as on `main`.
@@ -69,7 +73,8 @@ and the v4 bundle transfer. Historical V5 and earlier pending items remain trace
 | Lecturer permission | **Confirmed by Moayed on 29 December 2026** for E5, MobileNetV3 and EfficientNet, including E5-based ANN/DNN use. Records the lead confirmation, with no invented lecturer correspondence. Independent acceptance is still required. |
 | Moayed | Authorisation of the name and photo tests; his own review of the conversation storage ([technical evidence](PHASE6-V16-TECHNICAL-REVIEW.md) is ready for him) |
 | Moayed and Omar Elnamla | The final checksum of each test |
-| Omar Elnamla | The contract sentence about unclear messages, which Moayed approved on 29 December |
+| Moayed | [Amendment 1](../evaluation/phase6/LABEL-AMENDMENT.md), which cuts the manual labelling. Omar Elnamla accepts it since 29 December |
+| Both | Done: the stricter contract sentence about unclear messages |
 
 ## Administration and security
 
@@ -80,7 +85,7 @@ and the v4 bundle transfer. Historical V5 and earlier pending items remain trace
 | PR #153, new text for open safety questions | Checked on `519b320`: 22 tests and the analysis pass, all four GitHub jobs pass, no safety rule changed. It fixes finding 14. It was merged before a review was recorded on GitHub |
 | **Still open** | Moayed's own storage review; no limit on registrations, which a public deployment needs at the gateway; the [Phase 5 records](#phase-5-evidence-that-is-still-missing) |
 
-Merged: PRs #132, #139, #143, #149, #150, #152 and #154 (Omar Elnamla), #138, #141, #147, #148, #151, #153 and #155 (Moayed).
+Merged: PRs #132, #139, #143, #149, #150, #152, #154 and #156 (Omar Elnamla), #138, #141, #147, #148, #151, #153 and #155 (Moayed).
 
 # First part, 28 December 2026
 

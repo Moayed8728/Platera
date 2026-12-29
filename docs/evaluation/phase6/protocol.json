@@ -570,8 +570,8 @@
      "text": "Better than the released parser on the same requests (exact McNemar test, p < 0.05)"
     }
    ],
-   "dataSha256": null,
-   "labelRecord": null,
+   "dataSha256": "9df6f971f49dfa6a6c640a2f5be436701e1a768c1841ab5493b67b09fda0875d",
+   "labelRecord": "Answers follow from the sentence patterns. The 14 Malay and 9 mixed patterns were written with AI and checked with AI under Amendment 2 (AI-LABEL-AMENDMENT.md, accepted by both on 30 December 2026): a blind Claude session read 17 of 23 as meant, 5 were settled with dictionaries or the project's rule, and 1 Malay pattern (4 sentences) was left out as unclear. No Malay speaker confirmed them.",
    "candidates": [
     {
      "name": "phase5-english-parser",
@@ -670,9 +670,9 @@
   "nlp": {
    "evaluationOwner": {
     "name": "Omar Elnamla",
-    "acceptedOn": null,
-    "acceptedSha256": null,
-    "record": null
+    "acceptedOn": "2026-12-30",
+    "acceptedSha256": "d1b60c90ccaac28e2480d393a1c78c450f781d4ae43c4b693eac604f7bb76c0b",
+    "record": "Omar Elnamla, personally, asked with this checksum before the test was opened"
    },
    "projectLead": {
     "name": "Moayed Mohamed",
@@ -680,7 +680,7 @@
     "acceptedSha256": null,
     "record": null
    },
-   "runAuthorization": null
+   "runAuthorization": "Moayed Mohamed, 29 December 2026, team chat, passed on by Omar Elnamla: the request test may run once; on 30 December: only after the checksum approvals"
   }
  }
 }

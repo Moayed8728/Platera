@@ -4,6 +4,10 @@
     python scripts/phase6_ai_labels.py page  <matching|vision> --data <private folder> --ai <answers.json> --person <name> --out <new>.html [--first A.json] [--earlier E.json]
     python scripts/phase6_ai_labels.py merge <matching|vision> --data <private folder> --ai <answers.json> --first A.json [--second B.json] [--earlier E.json] --out <new folder>
     python scripts/phase6_ai_labels.py malay --data <private folder> --ai <answers.json>
+    python scripts/phase6_ai_labels.py merge-ai <matching|vision> --data <private folder> --ai <answers.json> --second-ai <answers.json> [--earlier E.json] --out <new folder>
+
+`merge-ai` and `ask --second` belong to amendment 3 (AI-ONLY-AMENDMENT.md), which works without people and applies only after
+its approvals. There, too, an AI answer never changes a source answer: a case keeps it or is left out.
 
 `ask` starts sessions without tools, project files or memory. They see neutral numbers with names, photos or sentences and
 never a source answer. A batch that has an answer is never asked again. Claude's answer never outvotes a person: it lets a
@@ -27,6 +31,8 @@ from evaluation_data import agreement  # noqa: E402
 from phase6_evaluation import ASK, UNKNOWN, Refused, digest, load, rate, read_cases, render, sha, write_new  # noqa: E402
 
 MODEL, EFFORT, SESSIONS = "claude-opus-5-6", "high", 4
+SECOND_MODEL = "claude-sonnet-5-6"  # amendment 3: another model of the same maker
+LEAST_KNOWN = 60
 UNSURE, SEVERAL = "UNSURE", "SEVERAL"
 NAMES_SAMPLE = 30           # with an ingredient, and again 30 without
 CONTROLS = 40
@@ -83,10 +89,10 @@ def content(study, batch, data):
     return [{"type": "text", "text": QUESTION[study].format(items=items, answers=answers)}]
 
 
-def session(claude, parts):
+def session(claude, parts, model=MODEL):
     """One new Claude session in an empty folder, without tools, settings, memory or saved history."""
     with tempfile.TemporaryDirectory(prefix="blind-") as folder:
-        done = subprocess.run([str(claude), "-p", "--model", MODEL, "--effort", EFFORT, "--system-prompt", SYSTEM, "--tools", "", "--strict-mcp-config",
+        done = subprocess.run([str(claude), "-p", "--model", model, "--effort", EFFORT, "--system-prompt", SYSTEM, "--tools", "", "--strict-mcp-config",
                                "--setting-sources", "", "--disable-slash-commands", "--no-session-persistence",
                                "--input-format", "stream-json", "--output-format", "stream-json", "--verbose"],
                               input=json.dumps({"type": "user", "message": {"role": "user", "content": parts}}) + "\n",
@@ -122,13 +128,13 @@ def read_answer(study, value):
     return allowed.get(text, UNSURE)
 
 
-def ask(study, data, out, run):
+def ask(study, data, out, run, model=MODEL):
     """Asks every batch once and saves each reply at once, so that an interrupted run goes on without repeating a batch."""
     rows = cases_of(study, data)
     size = BATCH[study]
     batches = [rows[start:start + size] for start in range(0, len(rows), size)]
     (out / "replies").mkdir(parents=True, exist_ok=True)
-    settings = {"model": MODEL, "effort": EFFORT, "system": SYSTEM, "question": QUESTION[study], "batch": size,
+    settings = {"model": model, "effort": EFFORT, "system": SYSTEM, "question": QUESTION[study], "batch": size,
                 "cases": digest([row["id"] for row in rows]), "tool": sha(Path(__file__))}
     if (out / "settings.json").exists():
         if load(out / "settings.json") != settings:
@@ -208,6 +214,35 @@ def names_for(people, ai, first=None):
     return [row for row in sample + differ if first[row["id"]] != row["label"]] + vague
 
 
+def spread(rows, people, vocabulary, final):
+    """The answers of the checked names, also for their machine-made variants. Names without an answer are left out."""
+    by_text = {row["text"].casefold(): final.get(row["id"], "LEFT OUT") for row in people}
+    by_text.update({name.casefold(): key for key, name in vocabulary.items()})
+    result = []
+    for row in rows:
+        answer = by_text[row["base"].casefold()] if row["origin"] == "MACHINE_MADE" else final.get(row["id"], "LEFT OUT")
+        if answer != "LEFT OUT":
+            result.append({**row, "label": answer})
+    return result
+
+
+def names_by_ai(rows, vocabulary, one, two):
+    """Amendment 3. The database answer stays if at least one of two blind sessions agrees; a vague name needs both."""
+    people, final, agree = checks.names_to_check(rows, vocabulary), {}, Counter()
+    for row in people:
+        same = (one[row["id"]] == row["label"]) + (two[row["id"]] == row["label"])
+        written = row["origin"] == "WRITTEN_BY_ASSISTANT"
+        agree[("vague" if written else "database") + f"NamesWith{same}Agreeing"] += 1
+        if same >= (2 if written else 1):
+            final[row["id"]] = row["label"]
+    result = spread(rows, people, vocabulary, final)
+    source = {row["id"]: row["label"] for row in people if row["origin"] != "WRITTEN_BY_ASSISTANT"}
+    return result, {**agree, "firstWithDatabase": compared({key: one[key] for key in source}, source),
+                    "secondWithDatabase": compared({key: two[key] for key in source}, source),
+                    "firstWithSecond": compared({key: one[key] for key in source}, {key: two[key] for key in source}),
+                    "leftOut": len(rows) - len(result), "answersChanged": 0, "checkedByPeople": 0}
+
+
 def merge_names(rows, vocabulary, ai, first, second):
     people = checks.names_to_check(rows, vocabulary)
     source, sample, differ, vague = name_parts(people, ai)
@@ -224,13 +259,7 @@ def merge_names(rows, vocabulary, ai, first, second):
         else:
             final.pop(key, None)
             out.add(key)
-    by_text = {row["text"].casefold(): final.get(row["id"], "LEFT OUT") for row in people}
-    by_text.update({name.casefold(): key for key, name in vocabulary.items()})
-    result = []
-    for row in rows:
-        answer = by_text[row["base"].casefold()] if row["origin"] == "MACHINE_MADE" else final.get(row["id"], "LEFT OUT")
-        if answer != "LEFT OUT":
-            result.append({**row, "label": answer})
+    result = spread(rows, people, vocabulary, final)
     database, wrong = {row["id"]: row["label"] for row in source}, sum(first[row["id"]] != row["label"] for row in sample)
     seen = {key: value for key, value in first.items() if value != checks.DONT_KNOW}
     record = {"databaseNames": len(source), "claudeWithDatabase": compared({key: ai[key] for key in database}, database),
@@ -292,6 +321,25 @@ def photo_sheet(rows, ai, earlier=None):
 def photo_page(rows, ai, person, earlier=None):
     groups, _ = photo_sheet(rows, ai, earlier)
     return checks.page_of({"study": "vision", "person": person, "groups": groups})
+
+
+def photos_by_ai(rows, one, two, earlier=None):
+    """Amendment 3. A photo that a person doubted never counts. A vegetable needs both blind sessions; if that gives too few,
+    photos with one of them fill up to the minimum. A photo of something else stays if at least one session sees nothing."""
+    earlier, final, groups = earlier or {}, [], {}
+    for group in plain_groups(rows):
+        same = {row["id"]: (one[row["id"]] == row["label"]) + (two[row["id"]] == row["label"]) for row in group["items"]}
+        fit = [row for row in group["items"] if earlier.get(row["id"]) is not False]
+        chosen = [row for row in fit if same[row["id"]] >= (2 if group["known"] else 1)][:group["wanted"]]
+        weaker = [row for row in fit if same[row["id"]] == 1][:max(0, LEAST_KNOWN - len(chosen))] if group["known"] else []
+        final += chosen + weaker
+        groups[group["name"]] = {"photos": len(group["items"]), "used": len(chosen) + len(weaker),
+                                 "usedWithOneSession": sum(same[row["id"]] == 1 for row in chosen + weaker), "doubtedByPerson": len(group["items"]) - len(fit)}
+    source = {row["id"]: row["label"] for row in rows}
+    kinds = {name: {key: value for key, value in source.items() if (value != UNKNOWN) == known} for name, known in (("Vegetables", True), ("Other", False))}
+    return final, {"perGroup": groups, "answersChanged": 0, "usedAndSeenByAPersonWhoseControlsFailed": sum(row["id"] in earlier for row in final),
+                   **{f"{who}WithSource{name}": compared({key: answers[key] for key in part}, part) for who, answers in (("first", one), ("second", two)) for name, part in kinds.items()},
+                   "firstWithSecond": compared(one, two)}
 
 
 def merge_photos(rows, ai, found, earlier=None):
@@ -376,7 +424,7 @@ def malay_report(data, answers):
 def main(argv=None, run=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("ask", "page", "merge", "malay"):
+    for name in ("ask", "page", "merge", "malay", "merge-ai"):
         command = commands.add_parser(name)
         if name != "malay":
             command.add_argument("study", choices=("matching", "vision", "malay") if name == "ask" else ("matching", "vision"))
@@ -384,10 +432,14 @@ def main(argv=None, run=None):
         command.add_argument("--data", type=Path, required=True)
         if name == "ask":
             command.add_argument("--claude", type=Path)
+            command.add_argument("--second", action="store_true", help="the second blind session of amendment 3; only after its approvals")
         else:
             command.add_argument("--ai", type=Path, required=True)
         if name in ("page", "merge"):
             command.add_argument("--first", type=Path, required=name == "merge")
+        if name == "merge-ai":
+            command.add_argument("--second-ai", type=Path, required=True)
+        if name in ("page", "merge", "merge-ai"):
             command.add_argument("--earlier", type=Path, help="earlier photo answers of a person whose page did not pass the control photos")
         if name == "page":
             command.add_argument("--person", required=True)
@@ -396,7 +448,8 @@ def main(argv=None, run=None):
     args = parser.parse_args(argv)
     try:
         if args.command == "ask":
-            record = ask(args.study, args.data, args.out, run or (lambda parts: session(args.claude, parts)))
+            model = SECOND_MODEL if args.second else MODEL
+            record = ask(args.study, args.data, args.out, run or (lambda parts: session(args.claude, parts, model)), model)
             shown = Counter("a class" if value not in (None, ASK, UNSURE, UNKNOWN, SEVERAL) else str(value) for value in record["answers"].values()) if args.study != "malay" else {}
             print(render({"answers": len(record["answers"]["messages"]) if args.study == "malay" else len(record["answers"]), "kinds": dict(shown),
                           "models": record["models"], "sha256": sha(args.out / "answers.json")}), end="")
@@ -407,6 +460,19 @@ def main(argv=None, run=None):
             print(f"{len(malay_rows(args.data))} sentences, {len(differ)} need a reference; {len(food_words(args.data))} food words, {len(words)} need one")
             return 0
         rows, ai = read_cases(args.data, args.study), read_ai(args.ai, args.study, args.data)
+        if args.command == "merge-ai":
+            two = read_ai(args.second_ai, args.study, args.data)
+            if load(args.ai)["model"] != MODEL or load(args.second_ai)["model"] != SECOND_MODEL:
+                raise Refused("Two sessions with the two agreed models are needed")
+            earlier = checks.by_group(checks.read_photos(args.earlier, rows), rows)[0] if args.earlier else None
+            final, record = names_by_ai(rows, blind.possible_answers("matching"), ai, two) if args.study == "matching" else photos_by_ai(rows, ai, two, earlier)
+            args.out.mkdir(parents=True)
+            write_new(args.out / "record.json", {"amendment": "docs/evaluation/phase6/AI-ONLY-AMENDMENT.md", "aiAnswersSha256": [sha(args.ai), sha(args.second_ai)], **record, "cases": len(final)})
+            write_new(args.out / "cases.json", final)
+            if args.study == "vision":
+                checks.copy_photos(args.data, args.out, final)
+            print(render({**record, "cases": len(final)}), end="")
+            return 0
         if args.study == "matching":
             vocabulary = blind.possible_answers("matching")
             people = checks.names_to_check(rows, vocabulary)

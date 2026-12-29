@@ -56,6 +56,8 @@ Claude ran in separate sessions without tools, project files, source answers or 
 
 **Human answers so far.** Omar Elnamla's 1,064 photo answers missed 5 of 89 controls (5.6%, limit 5%) and do not count as the human check. Claude agrees with 948 of them (89.1%). The 54 usable photos that they doubt go to a person as well. A names file that an AI tool had filled in was refused and not used. Omar Elnamla has read some of it and cannot check names.
 
+**Proposed, not in force:** [Amendment 3](../evaluation/phase6/AI-ONLY-AMENDMENT.md) replaces the human checks with a second AI session. Moayed asked for it on condition that Dr. Sim approves this specific change.
+
 **Known risk.** Omar Elnamla's answers doubt 15 of the 165 photos in the random sample. The limit allows 8. If the next person agrees with these doubts, a person must check all 833 usable photos. The rule is not changed.
 
 **Receipt of Moayed's files, 29 December, on Omar Elnamla's laptop:**

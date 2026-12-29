@@ -108,6 +108,32 @@ def test_a_session_sees_no_source_answer_and_no_batch_is_asked_twice(tmp_path, m
     assert tool.main(command, claude) == 1  # other settings cannot continue the same answers
 
 
+def test_without_people_a_source_answer_stays_or_the_case_is_left_out(tmp_path, monkeypatch):
+    one = {**TRUE, "g0": "tofu", "g1": "tofu", "v": "?"}
+    final, record = tool.names_by_ai(NAMES, VOCABULARY, one, {**TRUE, "g0": "tofu", "v": None})
+    labels = {row["id"]: row["label"] for row in final}
+    assert labels["g1"] == "garlic" and not {"g0", "m", "v"} & labels.keys() and record["answersChanged"] == 0  # both say tofu: left out, not changed
+
+    ids = {kind: [row["id"] for row in group["items"]] for group in tool.plain_groups(PHOTOS) for kind in [group["name"]]}
+    first = {row["id"]: row["label"] for row in PHOTOS}
+    second = {**first, **dict.fromkeys(ids["garlic"][:40], tool.UNSURE), **dict.fromkeys(ids["food"][:3], "garlic")}
+    second[ids["carrot"][1]] = "unknown"
+    doubt = {ids["carrot"][0]: False, ids["garlic"][0]: False, ids["tools"][0]: False}
+    photos, record = tool.photos_by_ai(PHOTOS, {**first, ids["food"][0]: "garlic"}, second, doubt)
+    used = {row["id"] for row in photos}
+    assert record["perGroup"]["garlic"] == {"photos": 90, "used": 60, "usedWithOneSession": 10, "doubtedByPerson": 1}
+    assert record["perGroup"]["carrot"]["used"] == 66 and ids["carrot"][1] not in used and not used & doubt.keys()
+    assert ids["food"][0] not in used and {ids["food"][1], ids["food"][2]} <= used
+
+    (tmp_path / "cases.json").write_text(json.dumps(NAMES), encoding="utf-8")
+    monkeypatch.setattr(tool.blind, "possible_answers", lambda study: VOCABULARY)
+    for name, model in (("a", tool.MODEL), ("b", tool.MODEL)):
+        (tmp_path / f"{name}.json").write_text(json.dumps({"study": "matching", "answeredBy": "AI", "model": model, "answers": TRUE,
+                                                            "cases": tool.digest([row["id"] for row in tool.cases_of("matching", tmp_path)])}), encoding="utf-8")
+    command = ["merge-ai", "matching", "--data", str(tmp_path), "--ai", str(tmp_path / "a.json"), "--second-ai", str(tmp_path / "b.json"), "--out", str(tmp_path / "out")]
+    assert tool.main(command) == 1 and not (tmp_path / "out").exists()  # the same model twice is no second opinion
+
+
 def test_a_malay_sentence_with_another_reading_needs_a_reference(tmp_path):
     foods = {"garlic": {"en": "garlic", "ms": "bawang putih"}, "tofu": {"en": "tofu", "ms": "tauhu"}}
     (tmp_path / "foods.json").write_text(json.dumps(foods), encoding="utf-8")

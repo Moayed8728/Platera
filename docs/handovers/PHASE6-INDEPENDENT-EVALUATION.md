@@ -2,24 +2,58 @@
 
 For Moayed Mohamed (lead). 28 December 2026, Omar Elnamla, branch `feature/admin-phase6-independent-evaluation`, based on `main` `84b5097`. Refs #43. Prepared with AI assistance (Claude Code). **This is not a human approval of anything.**
 
-**Status on 30 December 2026, after PR #161: every Phase 6 model decision is still BLOCKED.** All three tests are frozen and accepted by Omar Elnamla. They wait only for Moayed's yes to the three checksums. No protected test was opened, so there is no independent result for any Phase 6 candidate. Nothing is accepted or rejected, and all neural models stay off. All models and files have arrived; what is missing are labels, a language check and acceptances by people ([list](#what-is-still-missing)). The security and reliability work is done.
+**Status on 30 December 2026: all three tests were run once. No Phase 6 candidate passed, so every one is REJECTED on AI-checked answers and stays off.** Both owners had accepted the three checksums before, and Moayed had authorised one run of each. The tests may not be repeated for these versions. The security and reliability work is done.
 
 ## Decisions per candidate
 
-"Development" numbers come from Moayed's own practice data. They are not a test result and count for no decision.
+**The test answers come from public sources and were checked by two AI models of the same maker. Nobody checked them by hand.** The request sentences were written with AI, and no Malay speaker confirmed the Malay part. "Practice" numbers come from [Moayed's report](../evaluation/phase6/COGNITIVE-REPORT.md) and count for no decision.
 
-| Candidate | Development, from [Moayed's report](../evaluation/phase6/COGNITIVE-REPORT.md) | Independent result | Decision |
-|---|---|---|---|
-| E5 similarity (`embedding`) | 182 of 308 names (59.09%); 46 of 111 unsupported names accepted | None | **BLOCKED** |
-| ANN on E5 (`ann-20261229-risk2-v1`) | 283 of 308 names (91.88%); 0 of 111 unsupported names accepted | None | **BLOCKED** |
-| DNN on E5 (`dnn-20261228-risk2-v1`) | 292 of 308 names (94.81%); 2 of 111 unsupported names accepted | None | **BLOCKED** |
-| Own CNN (`custom-improved`) | 66.9% of known photos answered. **The rule asks for 70%** | None | **BLOCKED** |
-| MobileNetV3 (`mobilenetv3`) | 99.58% of known photos; 99.92% answered | None | **BLOCKED** |
-| EfficientNet-B0 (`efficientnet-b0`) | 99.66% of known photos; 98.66% answered | None | **BLOCKED** |
-| Request parser (`en-ms-grammar-v6-final1`) | Corrected meat/egg ambiguity, 13 new development regressions passed. V5 retained for provenance | None | **BLOCKED pending independent acceptance** |
-| Phase 5 ANN, DNN and CNN | – | ANN 26 of 43 names, DNN 25 of 43, best simple method 28 of 43. CNN accepted 19 of 200 unknown photos | **REJECTED** in Phase 5. Not tested again |
+### Names: 405 new names
 
-**Recommended for activation: no model.** Matching stays on the simple methods, the camera stays off, and the live request parser stays as it is: written rules, no neural model.
+| Method | Practice | Names right (at least 80%) | F1 | Without an ingredient, but got one (at most 5%) | Better than `rapidfuzz` | Decision |
+|---|---|---|---:|---|---|---|
+| ANN on E5, [`ann-20261229-risk2-v1`](../evaluation/phase6/ann-20261229-risk2-v1-acceptance.md) | 91.9% | 207 (51.1%) | 48.7% | 43 of 154 (27.9%) | No, p = 0.48 | **REJECTED** |
+| DNN on E5, [`dnn-20261228-risk2-v1`](../evaluation/phase6/dnn-20261228-risk2-v1-acceptance.md) | 94.8% | 205 (50.6%) | 47.3% | 38 of 154 (24.7%) | No, p = 0.63 | **REJECTED** |
+| E5 similarity, [`embedding`](../evaluation/phase6/embedding-acceptance.md) | 59.1% | 160 (39.5%) | 5.9% | 1 of 154 (0.6%) | No, clearly worse | **REJECTED** |
+| Simple: RapidFuzz | | 200 (49.4%) | 42.3% | 32 of 154 (20.8%) | | Comparison |
+| Simple: logistic regression | | 196 (48.4%) | 47.5% | 57 of 154 (37.0%) | | Comparison |
+| Simple: alias | | 188 (46.4%) | 29.8% | 9 of 154 (5.8%) | | Comparison |
+| Simple: exact | | 154 (38.0%) | 0% | 0 of 154 | | Comparison |
+
+### Photos: 396 vegetables and 440 other things, all new
+
+| Method | Practice, best guess | Best guess right | Got an answer (at least 70%) | Right among answers (at least 95%) | Other things accepted (at most 5%) | Better than the Phase 5 CNN | Decision |
+|---|---|---|---|---|---|---|---|
+| Own CNN, [`custom-improved`](../evaluation/phase6/custom-improved-acceptance.md) | 98.1% | 133 (33.6%) | 166 (41.9%) | 64 of 166 (38.6%) | 124 (28.2%) | No, p = 0.46 | **REJECTED** |
+| MobileNetV3, [`mobilenetv3`](../evaluation/phase6/mobilenetv3-acceptance.md) | 99.6% | 278 (70.2%) | 316 (79.8%) | 249 of 316 (78.8%) | 280 (63.6%) | Yes, p < 0.0001 | **REJECTED** |
+| EfficientNet-B0, [`efficientnet-b0`](../evaluation/phase6/efficientnet-b0-acceptance.md) | 99.7% | 271 (68.4%) | 224 (56.6%) | 186 of 224 (83.0%) | 133 (30.2%) | Yes, p < 0.0001 | **REJECTED** |
+| Simple: Phase 5 CNN with its gate | | 125 (31.6%) | 83 (21.0%) | 30 of 83 (36.1%) | 40 (9.1%) | | Comparison |
+| Simple: colour and texture | | 120 (30.3%) | 95 (24.0%) | 41 of 95 (43.2%) | 43 (9.8%) | | Comparison |
+
+### Requests: 239 new sentences
+
+| Parser | Facts right (at least 80%) | Unsafe readings (none) | Whole requests right | Better than the Phase 5 parser | Decision |
+|---|---|---|---|---|---|
+| [`en-ms-grammar-v6-final1`](../evaluation/phase6/en-ms-grammar-v6-final1-acceptance.md) | 551 of 606 (90.9%) | **4** | 99 (41.4%): English 73 of 153, Malay 14 of 50, mixed 12 of 36 | Yes, p = 0.0002 | **REJECTED** |
+| Phase 5 parser | 452 of 606 (74.6%) | 8 | 79 (33.1%) | | Comparison |
+
+**One flaw in this rule, found after scoring.** Its text speaks of a lost allergy, diet or exclusion, but the frozen code also counts other unsafe readings. None of the 4 cases lost an allergy, diet or exclusion, and all 4 come from one sentence pattern. The accepted code decides, and nothing was changed afterwards.
+
+### Recommended for activation: none
+
+| Use | Recommendation |
+|---|---|
+| Ingredient matching, also by meaning (E5) | No model. Matching stays on the simple methods. ANN and DNN are not clearly better than RapidFuzz |
+| Camera | No model. It stays off, and the customer picks the ingredient. The two pretrained models are far better than the own CNN, but name too many wrong things |
+| Requests | V6 is not recommended. The live parser stays V5. **V5 was not part of this test**, so the result does not say that it is better |
+
+### Why the practice results did not hold
+
+The ANN, the DNN and the photo models had 92% to 99.7% right on practice data and were much weaker on names and photos from other sources. Most likely the practice data was too similar to the training data to show how they work in real use; this test does not prove the cause. All names and photos reached the models unchanged, so the drop is not a fault of the test run.
+
+The decisions on names and photos are firm. For example, at least 117 of 405 test answers would have to be wrong before the ANN or DNN reached 80%, and at least 102 of 440 before a photo model met the limit for other things. The decision on requests is not firm: it rests on one sentence pattern.
+
+Full numbers with intervals, languages, kinds and times: [names](../evaluation/phase6/matching-results.json), [photos](../evaluation/phase6/vision-results.json), [requests](../evaluation/phase6/requests-results.json). The Phase 5 ANN, DNN and CNN stay rejected. Do not compare Phase 5 and Phase 6 scores as an improvement; the tests differ.
 
 ## What each test measures
 
@@ -33,13 +67,15 @@ For Moayed Mohamed (lead). 28 December 2026, Omar Elnamla, branch `feature/admin
 
 ## What is still missing
 
-| Test | Ready | Missing |
-|---|---|---|
-| Requests | **Frozen:** 239 sentences (153 English, 50 Malay, 36 mixed), both parsers. Checksum `d1b60c90ccaac28e2480d393a1c78c450f781d4ae43c4b693eac604f7bb76c0b` | Moayed's acceptance |
-| Names | **Frozen:** 405 names, all seven methods. Checksum `64cb90d9fbf7ddc825ee0312ee38af477fef4ad99418c945906b768776e43491` | Moayed's acceptance |
-| Photos | **Frozen:** 836 photos (396 vegetables, 440 others), all five methods. Checksum `23000d02fa9e279a6d602dce7045857407eece2428f7b25c921a734daffae76e` | Moayed's acceptance |
+| Who | What |
+|---|---|
+| Moayed | A written decision that the camera and the neural matching stay off for the release, and that V5 stays the live parser |
+| Moayed and Omar Elnamla | The lecturer's messages about pretrained models and AI-checked answers, kept as proof. The project only has the owners' word |
+| A person other than Omar Elnamla | A review of this evaluation |
 
-Omar Elnamla accepted all three checksums on 30 December, before any test was opened.
+A better model needs a new version, new test material that nobody on the model side has seen, and new acceptances. That is not part of Phase 6. The failed names, photos and sentences stay private, because they would become practice data.
+
+The checksums of the three tests are in [protocol.json](../evaluation/phase6/protocol.json) with both acceptances: requests `d1b60c90…`, names `64cb90d9…`, photos `23000d02…`.
 
 ## AI-assisted answers
 
@@ -58,11 +94,11 @@ Claude ran in separate sessions without tools, project files, source answers or 
 | Names | 405 of 473. 38 database names had no session on their side and 7 vague names had fewer than two, so they were left out with their variants. No answer was changed. One typo and one package name were added by a generator with a fixed seed, because each group was one short |
 | Photos | 836 of 1,324. All 396 vegetable photos have both sessions on their side; most of the rest show plants, dishes or something else. Fourteen mixed-ingredients photos were added in the same way, because three were missing. No photo looks like one of 6,538 earlier photos |
 
-**Malay check, AI-assisted, never a human one.** Of the six open sentences, three used another English word for the same food, as Malay dictionaries show. One was read correctly, and asking back there is the project's own rule, also in English. One is right but slightly unusual. One pattern was unclear, so its four sentences were left out. The words stay private, because the test is still closed. No Malay speaker confirmed the sentences.
+**Malay check, AI-assisted, never a human one.** Of the six open sentences, three used another English word for the same food, as Malay dictionaries show. One was read correctly, and asking back there is the project's own rule, also in English. One is right but slightly unusual. One pattern was unclear, so its four sentences were left out. The words stay private. No Malay speaker confirmed the sentences.
 
 **Human answers.** Omar Elnamla's 1,064 photo answers missed 5 of 89 controls (5.6%, limit 5%), so they do not count as a human check. They were still respected: every photo they doubt was left out, and 777 of the 836 photos were seen there without doubt. A names file that an AI tool had filled in was refused and not used.
 
-**What this means.** Nobody can say how many test answers are wrong. Two models of one maker can share a mistake. Every decision will be written as "on AI-checked answers", and [phase6_firmness.py](../../scripts/phase6_firmness.py) will say how many wrong answers would change it.
+**What this means.** Nobody can say how many test answers are wrong. Two models of one maker can share a mistake. Every decision is therefore written as "on AI-checked answers", and each acceptance record says how many wrong answers would change it, counted with [phase6_firmness.py](../../scripts/phase6_firmness.py).
 
 ## Approvals that only people can give
 
@@ -78,7 +114,8 @@ and the v4 bundle transfer. Historical V5 and earlier pending items remain trace
 |---|---|
 | Lecturer permission | **Confirmed by Moayed on 29 December 2026** for E5, MobileNetV3 and EfficientNet, including E5-based ANN/DNN use. Records the lead confirmation, with no invented lecturer correspondence. Independent acceptance is still required. |
 | Moayed | **Done on 30 December:** his own review of the conversation storage, approved with its documented limits ([his words](PHASE6-V16-TECHNICAL-REVIEW.md#moayeds-personal-decision-30-december-2026-approved)). Memory stays off until the release checks are done |
-| Moayed and Omar Elnamla | The final checksum of each test. Moayed already authorises the name and photo runs once labels, data and checksums are final |
+| Moayed and Omar Elnamla | **Done on 30 December:** both accepted the final checksum of each test before it was opened, and Moayed authorised one run of each |
+| Moayed | **Open:** a written decision before any model is switched on |
 | Both | Done on 29 December: the stricter contract sentence about unclear messages, and [Amendment 1](../evaluation/phase6/LABEL-AMENDMENT.md) |
 
 ## Administration and security

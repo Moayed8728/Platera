@@ -8,7 +8,7 @@ available for provenance. See the [final packet](../../handovers/PHASE6-FINAL-EV
 for exact hashes, reconstruction and the lead's academic approval confirmation.
 Final private-data freeze and both resulting checksum acceptances remain required.
 
-Refs [QA-001 #43](https://github.com/Moayed8728/Platera/issues/43). Evaluation owner: Omar Elnamla. Written with AI assistance (Claude Code). **Status, 29 December 2026: Omar Elnamla and Moayed Mohamed accept all rules. Every test is still closed**. The scoring code is frozen since 29 December; what each test still waits for is in the [report](../../handovers/PHASE6-INDEPENDENT-EVALUATION.md#what-is-still-missing).
+Refs [QA-001 #43](https://github.com/Moayed8728/Platera/issues/43). Evaluation owner: Omar Elnamla. Written with AI assistance (Claude Code). **Status, 29 December 2026: Omar Elnamla and Moayed Mohamed accept all rules. Every test was still closed then.** On 30 December 2026 each test was run once. The scoring code is frozen since 29 December; what each test still waits for is in the [report](../../handovers/PHASE6-INDEPENDENT-EVALUATION.md#what-is-still-missing).
 
 The values are in [protocol.json](protocol.json) and the tool is [phase6_evaluation.py](../../../scripts/phase6_evaluation.py). See what still blocks each test with:
 
@@ -74,4 +74,4 @@ Phase 5 and Phase 6 numbers must not be put side by side as "improvement". Phase
 
 ## Acceptance record per model
 
-One file per candidate, `docs/evaluation/phase6/<name>-acceptance.md`, after scoring: candidate identity and artifact checksums; data and protocol checksums; results; comparison with the simple methods; each rule met or missed; limits; recommendation (`KEEP_OFF` or `MAY_BE_CONSIDERED`); links to the personal confirmations of Omar Elnamla and the decision of Moayed Mohamed. No file exists yet, because no test was opened.
+One file per candidate, `docs/evaluation/phase6/<name>-acceptance.md`, after scoring: candidate identity and artifact checksums; data and protocol checksums; results; comparison with the simple methods; each rule met or missed; limits; recommendation (`KEEP_OFF` or `MAY_BE_CONSIDERED`); links to the personal confirmations of Omar Elnamla and the decision of Moayed Mohamed. Written on 30 December 2026 for all seven candidates.

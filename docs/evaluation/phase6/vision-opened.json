@@ -1,0 +1,8 @@
+{
+ "protocol": "PHASE6-draft-1",
+ "study": "vision",
+ "opened": true,
+ "studySha256": "23000d02fa9e279a6d602dce7045857407eece2428f7b25c921a734daffae76e",
+ "dataSha256": "fd5f6caf0c70bcebbe2287ec66600090593f614e3f1c2b520e5724dd36f21ea2",
+ "cases": 836
+}

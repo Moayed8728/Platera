@@ -377,8 +377,8 @@
      "text": "Better than the best simple method on the same known photos (exact McNemar test, p < 0.05)"
     }
    ],
-   "dataSha256": null,
-   "labelRecord": null,
+   "dataSha256": "fd5f6caf0c70bcebbe2287ec66600090593f614e3f1c2b520e5724dd36f21ea2",
+   "labelRecord": "AI-checked answers, Amendment 3 (AI-ONLY-AMENDMENT.md), 30 December 2026. No valid human check exists. 836 of 1,324 photos: 396 vegetable photos on which the source and two blind AI sessions of the same maker agree, and 440 other photos on which the source and at least one session agree. No answer was changed by AI. Omar Elnamla had judged 777 of them and doubted none, but missed 5 of 89 control photos (limit 5%), so this does not count as a human check. Photos that Omar Elnamla doubted were left out. 14 mixed-ingredients photos were added in the same way to reach the minimum size.",
    "candidates": [
     {
      "name": "colour-texture",

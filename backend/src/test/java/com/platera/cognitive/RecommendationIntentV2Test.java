@@ -11,6 +11,15 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
 class RecommendationIntentV2Test {
+    @ParameterizedTest
+    @ValueSource(strings = {"chicken egg", "chicken stock", "chicken seasoning", "chicken sausage"})
+    void genericMeatCannotResolveToOtherChickenProducts(String name) {
+        var items = List.of(new CognitiveSnapshot.Ingredient(CHICKEN, name, List.of()), KNOWN.get(1));
+        assertTrue(RecommendationIntentV2.parse("RM30 chicken and broccoli for two", items).isEmpty());
+        assertTrue(RecommendationIntentV2.parse("RM30 ayam and broccoli for two", items).isEmpty());
+        var aliased = List.of(new CognitiveSnapshot.Ingredient(CHICKEN, name, List.of("chicken", "ayam")), KNOWN.get(1));
+        assertTrue(RecommendationIntentV2.parse("RM30 for two with chicken", aliased).isEmpty());
+    }
     private static final UUID CHICKEN = new UUID(0, 1), BROCCOLI = new UUID(0, 2), CAULIFLOWER = new UUID(0, 3);
     private static final List<CognitiveSnapshot.Ingredient> KNOWN = List.of(
             new CognitiveSnapshot.Ingredient(CHICKEN, "chicken breast", List.of()),

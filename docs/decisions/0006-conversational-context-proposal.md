@@ -69,6 +69,12 @@ is created by this branch.
 
 ## Approval and migration dependency
 
+29 December final rule decision from the project lead. Unresolved safety questions
+block recommendations until explicitly resolved or safely dismissed. A later
+clear scalar correction cannot remove them. Dismissal requires its own confirmation
+and leaves confirmed restrictions intact. This supersedes the earlier “next clear
+message” wording. No additional approval of the same lead decision is requested.
+
 29 December implementation update, recorded with Codex assistance. The project
 lead explicitly reports all three owners approved the main design and authorizes
 implementation. Qaid's decision and Flutter DTOs are merged in PR #146 (`703c0e5`).

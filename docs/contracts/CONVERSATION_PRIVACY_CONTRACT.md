@@ -47,7 +47,10 @@ Moayed chose exact allergy codes and up to three conversations. The first versio
 - When a message mentions an allergy, a diet or something to leave out, and it is not confirmed yet, Java sets `openRestrictions` on the conversation at once. This needs no confirmation, because it only makes the search stricter.
 - While it is set, `POST /recommendations` with this conversation answers `409 RESTRICTION_OPEN`. The app shows the open question.
 - It stays set when the proposal expires or another message replaces it.
-- A message that was not read or not understood may contain a restriction. Until another message is understood, all three kinds count as open.
+- A message that was not read or not understood may contain a restriction. Recommendations remain blocked until its open safety questions are explicitly resolved or safely dismissed. A later clear budget or servings message cannot clear them. Safe dismissal requires the separate confirmation and preserves every confirmed allergy, diet and exclusion.
+
+  Approved by project lead Moayed in the current assignment on 29 December 2026.
+  This records his express decision, without manufacturing Elnamla's signature.
 - A restriction in an answer that came too late still counts, although the answer itself is refused.
 - Only two things clear it: confirming a restriction of that kind, or a separate yes to "Search without this restriction". When there is no proposal to confirm, the confirmation carries `dropOpenRestriction: true` instead of `proposalId`, always with `acceptSafetyChange: true`.
 - With a confirmed allergy or diet, one-meal matching refuses, as it does today, and offers the planner.

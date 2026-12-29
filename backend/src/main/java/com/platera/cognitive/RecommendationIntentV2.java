@@ -14,6 +14,8 @@ import java.util.regex.Pattern;
 
 /** Independently checked, bounded multi-clause grammar. No conversational storage. */
 final class RecommendationIntentV2 {
+    private static final Set<String> CHICKEN_MEAT = Set.of("chicken", "chicken meat", "chicken breast",
+            "chicken thigh", "chicken drumstick", "chicken wing", "chicken leg");
     private static final String N = "(?:[1-9][0-9]{0,2}|one|two|three|four|five|six|seven|eight|nine|ten)";
     private static final List<String> WORDS = List.of("one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten");
     private static final Pattern BUDGET = Pattern.compile("(?i)\\b(?:budget +|under +|maximum +)?(?:rm|myr) *(?<n>(?:0|[1-9][0-9]{0,9})(?:\\.[0-9]{1,2})?)(?![0-9]|[.,][0-9])");
@@ -120,11 +122,13 @@ final class RecommendationIntentV2 {
         if (barePreference) clean = clean.replaceFirst("^for +", "");
         for (var name : clean.split(" +and +| *, *", -1)) {
             var term = name.strip();
-            var matches = ingredients.stream().filter(i -> i.name().equalsIgnoreCase(name.strip())
-                    || i.aliases().stream().anyMatch(a -> a.equalsIgnoreCase(name.strip()))).map(CognitiveSnapshot.Ingredient::id).distinct().toList();
+            boolean genericMeat = Set.of("chicken", "ayam").contains(term);
+            var matches = ingredients.stream().filter(i -> (!genericMeat || CHICKEN_MEAT.contains(i.name().toLowerCase(Locale.ROOT)))
+                    && (i.name().equalsIgnoreCase(name.strip())
+                    || i.aliases().stream().anyMatch(a -> a.equalsIgnoreCase(name.strip())))).map(CognitiveSnapshot.Ingredient::id).distinct().toList();
             if (barePreference && Set.of("chicken", "ayam").contains(term)) {
-                matches = ingredients.stream().filter(i -> i.name().equalsIgnoreCase("chicken")
-                        || i.name().toLowerCase(Locale.ROOT).startsWith("chicken ")).map(CognitiveSnapshot.Ingredient::id).distinct().toList();
+                matches = ingredients.stream().filter(i -> CHICKEN_MEAT.contains(i.name().toLowerCase(Locale.ROOT)))
+                        .map(CognitiveSnapshot.Ingredient::id).distinct().toList();
             }
             if (matches.size() != 1 || !result.add(matches.getFirst())) throw new IllegalArgumentException("Unknown/ambiguous ingredient clause");
         }

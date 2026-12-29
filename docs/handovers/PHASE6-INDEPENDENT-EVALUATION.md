@@ -49,6 +49,14 @@ For Moayed Mohamed (lead). 28 December 2026, Omar Elnamla, branch `feature/admin
 
 ## Approvals that only people can give
 
+Current lead update, 29 December 2026. Moayed expressly confirms Dr. Sim approved
+pretrained E5, MobileNetV3 and EfficientNet. The lecturer-permission item below is
+satisfied by that confirmation for these architectures and E5-based ANN/DNN
+candidates. No correspondence or signature is fabricated. Independent evaluation
+and activation remain required. The corrected final request candidate is separately
+versioned `en-ms-grammar-v6-final1`; the final-evaluation handover records its freeze
+and the v4 bundle transfer. Historical V5 and earlier pending items remain traceable.
+
 | Who | Approval |
 |---|---|
 | Lecturer, asked by Moayed | Use of pretrained models: E5 and the ANN and DNN built on it, MobileNetV3, EfficientNet-B0. Not needed for the simple methods without E5, the team's own CNN and the request parser. A "no" means that these models are reported as development work only |

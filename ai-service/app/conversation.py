@@ -79,6 +79,13 @@ def propose_context(request: ContextRequest) -> ContextProposal:
                     'dietary_requirements': 'DIET', 'excluded_ingredients': 'EXCLUSION'}
     mentioned = {item.field for item in parsed.evidence + parsed.unresolved_mentions}
     opened = {restrictions[field] for field in mentioned if field in restrictions}
+    for pattern, kind in ((r'\b(?:skip|taknak|without|exclude)\b', 'EXCLUSION'),
+                          (r'\b(?:react to|allerg\w*|alah|alergi)\b', 'ALLERGY'),
+                          (r'\b(?:halal|vegan|vegetarian|diet)\b', 'DIET')):
+        if re.search(pattern, request.text, re.I):
+            opened.add(kind)
+    if re.search(r'\bpantang\b', request.text, re.I):
+        opened.update(('ALLERGY', 'DIET'))
     if allergy_clause:
         opened.add('ALLERGY')
     errors = [f'{item.field}.{item.reason}' for item in parsed.clarifications
@@ -119,6 +126,10 @@ def propose_context(request: ContextRequest) -> ContextProposal:
     if set(updated['requiredIngredientIds']) & set(updated['excludedIngredientIds']):
         errors.append('ingredients.CONFLICT')
     if errors or parsed.outcome == 'INVALID_INPUT' and explicit_codes is None:
+        # An unparsed remainder may contain another safety statement. A cue for
+        # one kind cannot establish absence of the other kinds.
+        if any(code.startswith(('text.', 'ingredients.')) for code in errors):
+            opened.update(('ALLERGY', 'DIET', 'EXCLUSION'))
         return ContextProposal(outcome='NEEDS_CLARIFICATION', facts=request.facts,
             changes=[], openRestrictions=sorted(opened), clarifications=sorted(set(errors or ['text.INVALID'])))
     facts = ContextFacts.model_validate(updated)
@@ -131,6 +142,8 @@ def propose_context(request: ContextRequest) -> ContextProposal:
         if before != value:
             relaxes = field in {'allergies', 'dietaryRestrictions', 'excludedIngredientIds'} and bool(set(before) - set(value))
             changes.append(ContextChange(field=field, before=before, after=value, relaxesRestriction=relaxes))
-    outcome = 'PROPOSED' if changes else 'NEEDS_CLARIFICATION'
+    recognized = bool(mentioned or explicit_codes is not None)
+    outcome = 'PROPOSED' if changes else 'UNCHANGED' if recognized else 'NEEDS_CLARIFICATION'
     return ContextProposal(outcome=outcome, facts=facts, changes=changes,
-        openRestrictions=sorted(opened), clarifications=[] if changes else ['text.UNKNOWN'])
+        openRestrictions=[] if outcome == 'UNCHANGED' else sorted(opened),
+        clarifications=[] if changes or recognized else ['text.UNKNOWN'])

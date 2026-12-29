@@ -79,6 +79,22 @@ def test_boolean_servings_rejected():
         ContextFacts(servings=True)
 
 
+@pytest.mark.parametrize('text', ['RM20', 'allergic to milk'])
+def test_repeated_confirmed_fact_is_unchanged_without_reopening_restrictions(text):
+    facts = ContextFacts(budget='20.00', allergies={'milk'}, allergyStatement='REPORTED')
+    answer = propose(text, facts)
+    assert answer.outcome == 'UNCHANGED'
+    assert not answer.changes and not answer.clarifications and not answer.openRestrictions
+
+
+@pytest.mark.parametrize('text,kind', [('skip peanuts', 'EXCLUSION'), ('taknak udang', 'EXCLUSION'),
+                                    ('i react to nuts', 'ALLERGY'), ('pantang telur', 'ALLERGY')])
+def test_unrecognized_restriction_wording_names_the_open_question(text, kind):
+    answer = propose(text)
+    assert answer.outcome == 'NEEDS_CLARIFICATION'
+    assert kind in answer.openRestrictions
+
+
 def test_private_context_endpoint_requires_token_and_returns_no_transcript(monkeypatch):
     from fastapi.testclient import TestClient
     from app.main import create_app

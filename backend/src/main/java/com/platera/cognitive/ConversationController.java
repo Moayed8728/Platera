@@ -58,6 +58,7 @@ class ConversationController {
                             @RequestHeader("Idempotency-Key") UUID key, HttpServletRequest request) {
         var owner = CognitiveRequest.customer(actor);
         var input = CognitiveRequest.body(request, Create.class);
+        validText(input.text());
         int version = CognitiveRequest.version(input.consentVersion(), 0);
         var storage = store();
         var replay = storage.replayCreate(owner, key);
@@ -76,6 +77,7 @@ class ConversationController {
                           HttpServletRequest request) {
         var owner = CognitiveRequest.customer(actor);
         var input = CognitiveRequest.body(request, Message.class);
+        validText(input.text());
         var storage = store();
         limited(owner);
         var before = storage.beginTurn(owner, id, CognitiveRequest.version(input.expectedRevision(), 0));
@@ -97,6 +99,12 @@ class ConversationController {
     private void limited(UUID owner) {
         if (!limits.allow(owner, RequestLimits.Kind.RECOMMENDATION)) {
             throw new CognitiveRequest.Problem(HttpStatus.TOO_MANY_REQUESTS, "RECOMMENDATION_RATE_LIMIT");
+        }
+    }
+    private static void validText(String text) {
+        if (text == null || text.isBlank() || text.codePointCount(0, text.length()) > 500
+                || text.codePoints().anyMatch(c -> Character.isISOControl(c) && c != '\n' && c != '\r' && c != '\t')) {
+            throw CognitiveRequest.invalid();
         }
     }
     private static ResponseEntity<?> ok(Object value) {

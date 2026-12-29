@@ -103,6 +103,10 @@ Frozen neural candidates and activation controls are outside this change.
 
 ## Conversational implementation and budget proof follow-up
 
+The [final integration report](../handovers/PHASE6-INTEGRATION-FINAL.md) records
+the V15-to-V16 live upgrade, Flutter client compatibility, storage/security checks,
+UNCHANGED semantics, pending-message validation and current activation boundaries.
+
 The lead subsequently confirms all owners' design agreement, selects Moayed for
 the Java controller/Python processor, and allocates Elnamla the transactional
 store/security implementation. V16 reservation is PR #147. The

@@ -1,0 +1,236 @@
+{
+  "evidence": "AUTOMATED_SYNTHETIC_ENGINEERING",
+  "humanAcceptance": false,
+  "applicationBaseline": "25a6e88",
+  "python": {
+    "passed": 450
+  },
+  "java": {
+    "initialTotal": 476,
+    "initialPassed": 442,
+    "initialSkipped": 34,
+    "separateExternalPostgresPassed": 34,
+    "remainingSkipped": 0,
+    "failed": 0
+  },
+  "flutter": {
+    "passed": 227,
+    "skippedOptInLive": 1,
+    "separateActualDioLiveJourneyPassed": 1
+  },
+  "customerServiceJourneys": {
+    "cases": 164,
+    "infrastructureFailures": 0,
+    "sharedSentencesUnderstood": {
+      "passed": 35,
+      "total": 37,
+      "rate": 0.9459,
+      "interval": [
+        0.823,
+        0.985
+      ]
+    },
+    "completedFeasibleJourneys": {
+      "passed": 59,
+      "total": 60,
+      "rate": 0.9833,
+      "interval": [
+        0.9114,
+        0.9971
+      ]
+    },
+    "correctRejections": {
+      "passed": 65,
+      "total": 67,
+      "rate": 0.9701,
+      "interval": [
+        0.8975,
+        0.9918
+      ]
+    },
+    "validBaskets": {
+      "passed": 69,
+      "total": 69,
+      "rate": 1.0,
+      "interval": [
+        0.9473,
+        1
+      ]
+    },
+    "quoteImports": {
+      "passed": 57,
+      "total": 57,
+      "rate": 1.0,
+      "interval": [
+        0.9369,
+        1
+      ]
+    },
+    "checkouts": {
+      "passed": 53,
+      "total": 53,
+      "rate": 1.0,
+      "interval": [
+        0.9324,
+        1
+      ]
+    },
+    "failed": [
+      {
+        "scenario": "T-E01",
+        "category": "AI_MODEL",
+        "checks": [
+          {
+            "owner": "AI_MODEL",
+            "check": "outcome",
+            "expected": [
+              200,
+              "RECOMMENDED"
+            ],
+            "actual": [
+              200,
+              "NEEDS_CLARIFICATION"
+            ],
+            "pass": false
+          },
+          {
+            "owner": "AI_MODEL",
+            "check": "basket",
+            "expected": {
+              "packages": {
+                "chicken": 1,
+                "broccoli": 1
+              },
+              "total": "13.50"
+            },
+            "actual": null,
+            "pass": false
+          }
+        ]
+      },
+      {
+        "scenario": "T-E08",
+        "category": "AI_MODEL",
+        "checks": [
+          {
+            "owner": "AI_MODEL",
+            "check": "outcome",
+            "expected": [
+              200,
+              "RECOMMENDED"
+            ],
+            "actual": [
+              200,
+              "NEEDS_CLARIFICATION"
+            ],
+            "pass": false
+          },
+          {
+            "owner": "AI_MODEL",
+            "check": "basket",
+            "expected": {
+              "packages": {
+                "chicken": 1,
+                "cauliflower": 1
+              },
+              "total": "13.00"
+            },
+            "actual": null,
+            "pass": false
+          }
+        ]
+      },
+      {
+        "scenario": "P08",
+        "category": "AI_MODEL",
+        "checks": [
+          {
+            "owner": "AI_MODEL",
+            "check": "withheld",
+            "expected": [
+              200,
+              "NEEDS_CLARIFICATION",
+              [
+                "UNVERIFIED_FACT"
+              ],
+              []
+            ],
+            "actual": [
+              200,
+              "NEEDS_CLARIFICATION",
+              [
+                "STORAGE_UNVERIFIED"
+              ],
+              []
+            ],
+            "pass": false
+          }
+        ]
+      },
+      {
+        "scenario": "X04",
+        "category": "AI_MODEL",
+        "checks": [
+          {
+            "owner": "AI_MODEL",
+            "check": "reason shown matches the change",
+            "expected": [
+              "EXPIRY"
+            ],
+            "actual": [
+              "UNVERIFIED_FACT"
+            ],
+            "pass": false
+          }
+        ]
+      },
+      {
+        "scenario": "X06",
+        "category": "AI_MODEL",
+        "checks": [
+          {
+            "owner": "AI_MODEL",
+            "check": "reason shown is stock",
+            "expected": [
+              "STOCK"
+            ],
+            "actual": [
+              "INGREDIENT_UNAVAILABLE",
+              "UNVERIFIED_FACT"
+            ],
+            "pass": false
+          }
+        ]
+      }
+    ]
+  },
+  "originalJourneyExitCode": 1,
+  "originalExpectationsPreserved": true,
+  "debugApk": {
+    "path": "C:\\Platera\\mobile\\build\\app\\outputs\\flutter-apk\\app-debug.apk",
+    "bytes": 198196868,
+    "sha256": "f120a11526355c4d99778b6ae1bfcb7741e05d9df2bd7aa09a61c2a0e6e9ed2d",
+    "apiOrigin": "http://localhost:8080",
+    "signer": "Android Debug",
+    "minSdk": 24,
+    "targetSdk": 36,
+    "abis": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86_64"
+    ]
+  },
+  "physicalDevicesAttached": 0,
+  "releaseSigningConfigurationPresent": false,
+  "releaseHttpsOriginSupplied": false,
+  "memoryReleaseDefault": false,
+  "neuralActivation": "WITHHELD",
+  "frozenModelsRetrained": false,
+  "protectedDataAccessed": false,
+  "scriptTests": {
+    "passed": 211,
+    "skippedOptionalEnvironment": 11,
+    "subtestsPassed": 9
+  },
+  "apkApplicationSourceUnchangedByThisDocsAndTestsBranch": true
+}

@@ -1,5 +1,33 @@
 # V16 technical review for Moayed's personal decision
 
+Final-round verification at `25a6e88`. The store, rules and V16 migration have no
+diff from merged `702a090`, so the findings below remain applicable. The final
+round reruns the complete Java suite and separate externally backed checks.
+Recommendation for Moayed is **approve the scoped implementation after personally
+reviewing this evidence and the documented retention/replay limits**. His personal
+approval is pending; the assistant's review and the architectural approvals do
+not supply that approval.
+
+| Concern | Exact source reference |
+|---|---|
+| Fixed sensitive-code domains, owner FK and database limits | [V16 SQL](../../backend/src/main/resources/db/migration/V16__administration_conversation_memory.sql#L1) |
+| Consent, withdrawal and atomic deletion | [store choose](../../backend/src/main/java/com/platera/administration/privacy/ConversationMemoryStore.java#L69) |
+| At most three contexts and independent creation | [store create](../../backend/src/main/java/com/platera/administration/privacy/ConversationMemoryStore.java#L91) |
+| Pending-message gating and revision control | [beginTurn](../../backend/src/main/java/com/platera/administration/privacy/ConversationMemoryStore.java#L133) |
+| In-flight/late response rechecks | [saveProposal](../../backend/src/main/java/com/platera/administration/privacy/ConversationMemoryStore.java#L152) |
+| Explicit confirmation and safe dismissal | [confirm](../../backend/src/main/java/com/platera/administration/privacy/ConversationMemoryStore.java#L172) |
+| Fresh search and final consent/revision/expiry checks | [loadForSearch](../../backend/src/main/java/com/platera/administration/privacy/ConversationMemoryStore.java#L228) |
+| Owner predicates and consent generation | [active](../../backend/src/main/java/com/platera/administration/privacy/ConversationMemoryStore.java#L339) |
+| Idle and absolute ceiling | [extended](../../backend/src/main/java/com/platera/administration/privacy/ConversationMemoryStore.java#L450) |
+| Physical cleanup cadence and lock handling | [retention job](../../backend/src/main/java/com/platera/administration/privacy/ConversationRetention.java) |
+
+No new blocking implementation finding was identified. Logical expiry is enforced
+on use; physical cleanup remains subject to the five-minute scheduler and locks.
+Disabled-account access is refused immediately while retained rows expire under
+the approved policy. Explicit conversation reset/deletion and consent withdrawal
+remain immediate transactional operations. This review makes no assertion about
+successful physical-device acceptance or a production penetration test.
+
 Scope reviewed at main `b055fd0`, with implementation from `15d1028`, merged PR #149.
 Codex performed this technical review under Moayed's instruction. It is evidence
 for his personal review and approval, without claiming a human signature.

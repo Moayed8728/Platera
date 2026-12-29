@@ -42,18 +42,50 @@ def lexical_features(text, aliases):
             float(text in aliases), float(any(f" {name} " in f" {text} " for name in aliases))]
 
 
-def matrix(rows, catalog, encoder):
+def encode_mentions(encoder, texts):
+    return np.concatenate([encoder.encode_transient(texts[i:i + 64]) for i in range(0, len(texts), 64)])
+
+
+def prototype_bank(rows, catalog, encoder, variants_per_item=6):
+    """Create source-balanced domain anchors from train rows only."""
+    if any(row["split"] != "train" for row in rows):
+        raise ValueError("Prototype fitting accepts training rows only")
+    positive = [row for row in rows if row["label"] not in (None, ASK)]
+    vectors = encode_mentions(encoder, [row["text"] for row in positive])
+    by_item = {item["id"]: {} for item in catalog}
+    for row, vector in zip(positive, vectors, strict=True):
+        by_item[row["label"]].setdefault(row["group"], []).append(vector)
+    bank = []
+    for item in catalog:
+        groups = by_item[item["id"]]
+        anchors = [np.mean(groups[key], axis=0) for key in sorted(groups)]
+        if anchors:
+            center = np.mean(anchors, axis=0)
+            separated = sorted(anchors, key=lambda v: float(v @ center))
+            indices = np.linspace(0, len(separated) - 1, min(variants_per_item, len(separated)), dtype=int)
+            anchors = [center, *(separated[i] for i in indices)]
+        else:
+            anchors = [encoder.encode([item["name"]])[0]]
+        values = np.asarray(anchors, dtype=np.float32)
+        bank.append(values / np.maximum(np.linalg.norm(values, axis=1, keepdims=True), 1e-8))
+    return bank
+
+
+def matrix(rows, catalog, encoder, prototypes=None):
     aliases = [[normalize(item["name"]), *(normalize(alias) for alias in item["aliases"])] for item in catalog]
     candidate_texts = [alias for group in aliases for alias in group]
     candidate_vectors = encoder.encode(candidate_texts)
     mentions = [row["text"] for row in rows]
-    vectors = np.concatenate([encoder.encode_transient(mentions[i:i + 64])
-                              for i in range(0, len(mentions), 64)])
+    vectors = encode_mentions(encoder, mentions)
     similarities = vectors @ candidate_vectors.T
     groups = np.cumsum([0] + list(map(len, aliases)))
+    domain = None
+    if prototypes is not None:
+        domain = [vectors @ np.asarray(group, dtype=np.float32).T for group in prototypes]
     result = [
         [lexical_features(normalize(text), names) +
-         [float(similarities[i, groups[j]:groups[j + 1]].max()), float(similarities[i, groups[j]])]
+         [float(similarities[i, groups[j]:groups[j + 1]].max()), float(similarities[i, groups[j]])] +
+         ([float(domain[j][i, 0]), float(domain[j][i].max())] if domain is not None else [])
          for j, names in enumerate(aliases)] for i, text in enumerate(mentions)
     ]
     return np.asarray(result, dtype=np.float32)
@@ -87,7 +119,7 @@ def metrics(found, expected, rows):
                            for lang in sorted({row["language"] for row in rows})}}
 
 
-def calibrate(scores, explicit_ask, truth):
+def calibrate(scores, explicit_ask, truth, prioritize_known=False):
     unknown = int((truth == NO_MATCH).sum())
     if not unknown or not (truth >= 0).any():
         raise ValueError("Calibration needs both matchable and unsupported names")
@@ -99,10 +131,14 @@ def calibrate(scores, explicit_ask, truth):
                 found = decide(scores, explicit_ask, threshold, margin, ask)
                 errors = int(((truth == NO_MATCH) & (found >= 0)).sum())
                 if errors <= int(.02 * unknown):
-                    settings.append((int((found == truth).sum()), -errors, threshold, margin, ask))
+                    correct = found == truth
+                    wrong_known = int(((truth >= 0) & (found >= 0) & ~correct).sum())
+                    objective = (int(((truth >= 0) & correct).sum()), -wrong_known,
+                                 int(((truth == ASK_INDEX) & correct).sum())) if prioritize_known else (int(correct.sum()),)
+                    settings.append((*objective, -errors, threshold, margin, ask))
     if not settings:
         raise ValueError("No threshold meets the predeclared calibration cap")
-    return max(settings)[2:]
+    return max(settings)[-3:]
 
 
 def fit(features, labels, selected, selection_labels, hidden):
@@ -164,6 +200,7 @@ def main():
     parser.add_argument("--e5", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--device", default="cpu", choices=("cpu", "cuda"))
+    parser.add_argument("--prototype-adaptation", action="store_true")
     args = parser.parse_args()
     torch.set_num_threads(4)
     dataset = json.loads(args.data.read_bytes())
@@ -175,11 +212,12 @@ def main():
     ids = {item["id"]: i for i, item in enumerate(catalog)}
     encoder = Encoder(args.out / "catalog-cache", args.device, model_directory=args.e5)
     parts = {}
+    bank = prototype_bank([row for row in dataset["rows"] if row["split"] == "train"], catalog, encoder) if args.prototype_adaptation else None
 
     def part(split):
         rows = [row for row in dataset["rows"] if row["split"] == split]
         truth = np.array([ASK_INDEX if row["label"] == ASK else ids.get(row["label"], NO_MATCH) for row in rows])
-        return rows, truth, np.array([ambiguity(row["text"], catalog) for row in rows]), matrix(rows, catalog, encoder)
+        return rows, truth, np.array([ambiguity(row["text"], catalog) for row in rows]), matrix(rows, catalog, encoder, bank)
 
     for split in ("train", "select", "calibrate"):
         parts[split] = part(split)
@@ -198,15 +236,23 @@ def main():
         receipts[name] = {"curve": curve, "parameters": sum(value.numel() for value in model.parameters())}
     for name in ("exact", "rapidfuzz", "e5", *models):
         values = method_scores(name, models, cx, mean, scale)
-        setting = settings[name] = calibrate(values, ca, cy)
+        setting = settings[name] = calibrate(values, ca, cy, args.prototype_adaptation)
         receipts.setdefault(name, {})["calibration"] = metrics(decide(values, ca, *setting), cy, calibration_rows)
+    if bank is not None:
+        write_json(args.out / "prototypes.json", [entry.tolist() for entry in bank])
     write_json(args.out / "configuration.json", {"seed": SEED, "datasetSha256": hash_file(args.data),
+               "trainOnlyPrototypes": bank is not None,
                "scale": scale.tolist(), "mean": mean.tolist(), "settings": settings, "encoder": encoder.provenance(),
                "comparison": "All methods predeclared; benchmark does not select a candidate", "activation": "WITHHELD"})
     rows, truth, explicit_ask, x = part("benchmark")
     for name, setting in settings.items():
         found = decide(method_scores(name, models, x, mean, scale), explicit_ask, *setting)
         receipts[name]["benchmark"] = metrics(found, truth, rows)
+        receipts[name]["byOrigin"] = {}
+        for origin in sorted({row["origin"] for row in rows}):
+            mask = np.array([row["origin"] == origin for row in rows])
+            receipts[name]["byOrigin"][origin] = metrics(found[mask], truth[mask],
+                                                          [row for row, include in zip(rows, mask) if include])
         print(name, receipts[name]["benchmark"], flush=True)
     write_json(args.out / "report.json", {"scope": dataset["scope"], "sizes": sizes, "methods": receipts,
                "artifactHashes": {path.name: hash_file(path) for path in args.out.glob("*.json")}})

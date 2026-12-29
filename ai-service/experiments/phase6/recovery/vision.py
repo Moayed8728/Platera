@@ -140,7 +140,7 @@ def collect(model, loader, device):
     return torch.cat(logits), torch.cat(vectors), torch.cat(targets)
 
 
-def fit(model, loaders, device, epochs):
+def fit(model, loaders, device, epochs, *, fine_tune=True):
     model.to(device)
     optimizer = torch.optim.AdamW([{"params": model.head.parameters(), "lr": .003},
                                    {"params": model.backbone.parameters(), "lr": .0003 if model.transfer else .002}],
@@ -148,7 +148,7 @@ def fit(model, loaders, device, epochs):
     amp = torch.amp.GradScaler("cuda", enabled=device == "cuda")
     best, state, curve = float("inf"), None, []
     for epoch in range(epochs):
-        if model.transfer and epoch == 2:
+        if model.transfer and fine_tune and epoch == 2:
             model.unfreeze_last()
         model.train()
         if model.transfer:
@@ -169,7 +169,7 @@ def fit(model, loaders, device, epochs):
         losses = torch.nn.functional.cross_entropy(logits, targets, reduction="none")
         loss = float(torch.stack([losses[targets == cls].mean() for cls in targets.unique()]).mean())
         curve.append({"epoch": epoch + 1, "trainLoss": total / n, "classBalancedSelectionLoss": loss,
-                      "backboneUpdated": not model.transfer or epoch >= 2})
+                      "backboneUpdated": not model.transfer or (fine_tune and epoch >= 2)})
         if loss < best:
             best = loss
             state = {key: value.cpu().clone() for key, value in model.state_dict().items()}

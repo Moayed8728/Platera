@@ -15,6 +15,7 @@ from app.snapshot import Ingredient
 from app.understanding_v5 import understand_request as v5
 from app.understanding_v6 import understand_request as v6
 from app.understanding_v7 import understand_request as v7
+from app.understanding_v7_2 import understand_request as v7_2
 from phase6_evaluation import paired, score_nlp
 from phase6_requests import EMPTY, FIELDS, cases
 
@@ -28,7 +29,7 @@ def main():
     foods = [Ingredient(id=UUID(int=index), name=name, aliases=[])
              for index, name in enumerate(sorted(value["foods"]), 1)]
     report, decisions = {}, {}
-    for name, method in (("v5", v5), ("v6", v6), ("v7", v7)):
+    for name, method in (("v5", v5), ("v6", v6), ("v7", v7), ("v7-dev2", v7_2)):
         predictions = {}
         for row in rows:
             start = time.perf_counter()

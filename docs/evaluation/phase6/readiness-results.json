@@ -1,0 +1,3672 @@
+{
+  "scope": "DEVELOPMENT_ONLY_NO_CANDIDATE_READY",
+  "matchingDataset": {
+    "scope": "Unseen regional brands and authored controls; weak commercial labels",
+    "previousSha256": [
+      "432124348376cf04ecf72719e9c80d9d12b4dcdac2775df0212cf8fbc59c4f90",
+      "0ccf02f588ad3203d6cdcc6561b98703ec650349960ae1dbcef698b08a779b62"
+    ],
+    "regionalIndexSha256": "66e9e1a2e9af2c03af021f18bbe59f684212f41fe324acbd32037f8a1a21201d",
+    "sizes": {
+      "train": 1444,
+      "select": 445,
+      "calibrate": 384,
+      "benchmark": 48
+    },
+    "languagesBySplit": {
+      "train": {
+        "und": 704,
+        "en": 706,
+        "ms": 34
+      },
+      "select": {
+        "en": 223,
+        "und": 215,
+        "ms": 7
+      },
+      "calibrate": {
+        "en": 182,
+        "und": 200,
+        "ms": 2
+      },
+      "benchmark": {
+        "en": 29,
+        "und": 2,
+        "ms": 9,
+        "mixed": 8
+      }
+    },
+    "labelsBySplit": {
+      "train": {
+        "null": 935,
+        "rice-flour": 48,
+        "coconut-oil": 53,
+        "brown-rice": 88,
+        "tempeh": 60,
+        "rice-vermicelli": 45,
+        "white-rice": 80,
+        "coconut-milk": 33,
+        "broccoli": 5,
+        "cabbage": 5,
+        "cauliflower": 6,
+        "dark-soy-sauce": 1,
+        "fish-ball": 2,
+        "garlic": 6,
+        "lettuce": 3,
+        "potato": 8,
+        "shallot": 3,
+        "spinach": 6,
+        "spring-onion": 12,
+        "sweet-potato": 10,
+        "tofu": 18,
+        "tomato-sauce": 4,
+        "water-spinach": 13
+      },
+      "select": {
+        "null": 303,
+        "coconut-milk": 20,
+        "rice-flour": 7,
+        "coconut-oil": 29,
+        "brown-rice": 20,
+        "white-rice": 19,
+        "rice-vermicelli": 7,
+        "tempeh": 28,
+        "condensed-milk": 3,
+        "evaporated-milk": 2,
+        "tomato": 7
+      },
+      "calibrate": {
+        "brown-rice": 21,
+        "coconut-oil": 24,
+        "null": 256,
+        "rice-vermicelli": 13,
+        "rice-flour": 16,
+        "white-rice": 23,
+        "tempeh": 20,
+        "coconut-milk": 8,
+        "flat-rice-noodles": 3
+      },
+      "benchmark": {
+        "null": 29,
+        "rice-vermicelli": 2,
+        "brown-rice": 2,
+        "tofu": 4,
+        "glutinous-rice": 2,
+        "coconut-milk": 3,
+        "?": 5,
+        "anchovies": 1
+      }
+    },
+    "originBySplit": {
+      "train": {
+        "OPEN_FOOD_FACTS": 1340,
+        "WIKIDATA": 104
+      },
+      "select": {
+        "OPEN_FOOD_FACTS": 433,
+        "WIKIDATA": 12
+      },
+      "calibrate": {
+        "OPEN_FOOD_FACTS": 378,
+        "WIKIDATA": 6
+      },
+      "benchmark": {
+        "OPEN_FOOD_FACTS_MALAYSIA": 24,
+        "AUTHORED_CONTROL": 24
+      }
+    }
+  },
+  "matching": {
+    "scope": "Unseen regional brands and authored controls; weak commercial labels",
+    "sizes": {
+      "train": 1444,
+      "select": 445,
+      "calibrate": 384,
+      "benchmark": 48
+    },
+    "methods": {
+      "linear": {
+        "curve": [
+          {
+            "epoch": 1,
+            "trainingLoss": 3.187745329415699,
+            "selectionLoss": 2.9800567626953125
+          },
+          {
+            "epoch": 2,
+            "trainingLoss": 2.7060181757749944,
+            "selectionLoss": 2.6823182106018066
+          },
+          {
+            "epoch": 3,
+            "trainingLoss": 2.4557571080913174,
+            "selectionLoss": 2.4541637897491455
+          },
+          {
+            "epoch": 4,
+            "trainingLoss": 2.239581445247513,
+            "selectionLoss": 2.242561101913452
+          },
+          {
+            "epoch": 5,
+            "trainingLoss": 2.040117360878519,
+            "selectionLoss": 2.0425567626953125
+          },
+          {
+            "epoch": 6,
+            "trainingLoss": 1.8589261182457457,
+            "selectionLoss": 1.8551666736602783
+          },
+          {
+            "epoch": 7,
+            "trainingLoss": 1.6908993496458946,
+            "selectionLoss": 1.69442617893219
+          },
+          {
+            "epoch": 8,
+            "trainingLoss": 1.5429001973936762,
+            "selectionLoss": 1.550402283668518
+          },
+          {
+            "epoch": 9,
+            "trainingLoss": 1.4109567998188683,
+            "selectionLoss": 1.4220128059387207
+          },
+          {
+            "epoch": 10,
+            "trainingLoss": 1.298736054151012,
+            "selectionLoss": 1.3126145601272583
+          },
+          {
+            "epoch": 11,
+            "trainingLoss": 1.2037347297589205,
+            "selectionLoss": 1.2249594926834106
+          },
+          {
+            "epoch": 12,
+            "trainingLoss": 1.124953287460137,
+            "selectionLoss": 1.1568478345870972
+          },
+          {
+            "epoch": 13,
+            "trainingLoss": 1.0568934018592095,
+            "selectionLoss": 1.090336799621582
+          },
+          {
+            "epoch": 14,
+            "trainingLoss": 1.0008677614032397,
+            "selectionLoss": 1.0397032499313354
+          },
+          {
+            "epoch": 15,
+            "trainingLoss": 0.9533122112546271,
+            "selectionLoss": 1.0011366605758667
+          },
+          {
+            "epoch": 16,
+            "trainingLoss": 0.9157668735181856,
+            "selectionLoss": 0.9592134952545166
+          },
+          {
+            "epoch": 17,
+            "trainingLoss": 0.8784586404169035,
+            "selectionLoss": 0.9305586814880371
+          },
+          {
+            "epoch": 18,
+            "trainingLoss": 0.847797769588777,
+            "selectionLoss": 0.9033326506614685
+          },
+          {
+            "epoch": 19,
+            "trainingLoss": 0.8234100888310377,
+            "selectionLoss": 0.8827708959579468
+          },
+          {
+            "epoch": 20,
+            "trainingLoss": 0.797662549071695,
+            "selectionLoss": 0.8638507127761841
+          },
+          {
+            "epoch": 21,
+            "trainingLoss": 0.7776390485816385,
+            "selectionLoss": 0.8421594500541687
+          },
+          {
+            "epoch": 22,
+            "trainingLoss": 0.75759941157872,
+            "selectionLoss": 0.8308773636817932
+          },
+          {
+            "epoch": 23,
+            "trainingLoss": 0.7397207698663516,
+            "selectionLoss": 0.8136829137802124
+          },
+          {
+            "epoch": 24,
+            "trainingLoss": 0.7254045686563296,
+            "selectionLoss": 0.802635133266449
+          },
+          {
+            "epoch": 25,
+            "trainingLoss": 0.7115766964956004,
+            "selectionLoss": 0.7911669015884399
+          },
+          {
+            "epoch": 26,
+            "trainingLoss": 0.6993631336662578,
+            "selectionLoss": 0.7812259197235107
+          },
+          {
+            "epoch": 27,
+            "trainingLoss": 0.6877428171046883,
+            "selectionLoss": 0.7695531845092773
+          },
+          {
+            "epoch": 28,
+            "trainingLoss": 0.6750107584237391,
+            "selectionLoss": 0.7623164057731628
+          },
+          {
+            "epoch": 29,
+            "trainingLoss": 0.6665373908515783,
+            "selectionLoss": 0.7577599883079529
+          },
+          {
+            "epoch": 30,
+            "trainingLoss": 0.6573948648827889,
+            "selectionLoss": 0.7502416968345642
+          },
+          {
+            "epoch": 31,
+            "trainingLoss": 0.6527774717008639,
+            "selectionLoss": 0.7452561855316162
+          },
+          {
+            "epoch": 32,
+            "trainingLoss": 0.6398365436498478,
+            "selectionLoss": 0.7392457723617554
+          },
+          {
+            "epoch": 33,
+            "trainingLoss": 0.6330581250448306,
+            "selectionLoss": 0.7324042916297913
+          },
+          {
+            "epoch": 34,
+            "trainingLoss": 0.6273715002384873,
+            "selectionLoss": 0.7285284399986267
+          },
+          {
+            "epoch": 35,
+            "trainingLoss": 0.6191387848097862,
+            "selectionLoss": 0.7222954630851746
+          },
+          {
+            "epoch": 36,
+            "trainingLoss": 0.6134403470150321,
+            "selectionLoss": 0.7180739045143127
+          },
+          {
+            "epoch": 37,
+            "trainingLoss": 0.6057414034809763,
+            "selectionLoss": 0.7127577662467957
+          },
+          {
+            "epoch": 38,
+            "trainingLoss": 0.5992123572119715,
+            "selectionLoss": 0.7135083079338074
+          },
+          {
+            "epoch": 39,
+            "trainingLoss": 0.596282593431235,
+            "selectionLoss": 0.7062990069389343
+          },
+          {
+            "epoch": 40,
+            "trainingLoss": 0.5892462608639223,
+            "selectionLoss": 0.7041017413139343
+          },
+          {
+            "epoch": 41,
+            "trainingLoss": 0.5884767009610945,
+            "selectionLoss": 0.7043388485908508
+          },
+          {
+            "epoch": 42,
+            "trainingLoss": 0.58086195926587,
+            "selectionLoss": 0.6974385380744934
+          },
+          {
+            "epoch": 43,
+            "trainingLoss": 0.5741554675339992,
+            "selectionLoss": 0.6991947889328003
+          },
+          {
+            "epoch": 44,
+            "trainingLoss": 0.5718613347848697,
+            "selectionLoss": 0.6938279867172241
+          },
+          {
+            "epoch": 45,
+            "trainingLoss": 0.5658135038498696,
+            "selectionLoss": 0.6913219690322876
+          },
+          {
+            "epoch": 46,
+            "trainingLoss": 0.5619093929301339,
+            "selectionLoss": 0.688693642616272
+          },
+          {
+            "epoch": 47,
+            "trainingLoss": 0.5582956410841268,
+            "selectionLoss": 0.6833274364471436
+          },
+          {
+            "epoch": 48,
+            "trainingLoss": 0.5542764353289829,
+            "selectionLoss": 0.6907498836517334
+          },
+          {
+            "epoch": 49,
+            "trainingLoss": 0.5528206372855443,
+            "selectionLoss": 0.6886203289031982
+          },
+          {
+            "epoch": 50,
+            "trainingLoss": 0.5485490326075673,
+            "selectionLoss": 0.6833714842796326
+          },
+          {
+            "epoch": 51,
+            "trainingLoss": 0.5450738801355177,
+            "selectionLoss": 0.682831346988678
+          },
+          {
+            "epoch": 52,
+            "trainingLoss": 0.5419866675278817,
+            "selectionLoss": 0.6792724132537842
+          },
+          {
+            "epoch": 53,
+            "trainingLoss": 0.5382519586429702,
+            "selectionLoss": 0.6779761910438538
+          },
+          {
+            "epoch": 54,
+            "trainingLoss": 0.5350117032052407,
+            "selectionLoss": 0.6775816082954407
+          },
+          {
+            "epoch": 55,
+            "trainingLoss": 0.532311218432112,
+            "selectionLoss": 0.6758589744567871
+          },
+          {
+            "epoch": 56,
+            "trainingLoss": 0.5346707198098095,
+            "selectionLoss": 0.6739521622657776
+          },
+          {
+            "epoch": 57,
+            "trainingLoss": 0.5280864466590565,
+            "selectionLoss": 0.6746912598609924
+          },
+          {
+            "epoch": 58,
+            "trainingLoss": 0.5251596667429747,
+            "selectionLoss": 0.6719144582748413
+          },
+          {
+            "epoch": 59,
+            "trainingLoss": 0.5218076663829613,
+            "selectionLoss": 0.6718045473098755
+          },
+          {
+            "epoch": 60,
+            "trainingLoss": 0.5194592110998413,
+            "selectionLoss": 0.6738256812095642
+          },
+          {
+            "epoch": 61,
+            "trainingLoss": 0.5163804418162296,
+            "selectionLoss": 0.6681715846061707
+          },
+          {
+            "epoch": 62,
+            "trainingLoss": 0.5147699424764787,
+            "selectionLoss": 0.6714720726013184
+          },
+          {
+            "epoch": 63,
+            "trainingLoss": 0.5132393202953391,
+            "selectionLoss": 0.667033314704895
+          },
+          {
+            "epoch": 64,
+            "trainingLoss": 0.5117108158127422,
+            "selectionLoss": 0.666756272315979
+          },
+          {
+            "epoch": 65,
+            "trainingLoss": 0.5090737551698394,
+            "selectionLoss": 0.6676400303840637
+          },
+          {
+            "epoch": 66,
+            "trainingLoss": 0.5061128032174467,
+            "selectionLoss": 0.6651934385299683
+          },
+          {
+            "epoch": 67,
+            "trainingLoss": 0.5045162366697993,
+            "selectionLoss": 0.6633437275886536
+          },
+          {
+            "epoch": 68,
+            "trainingLoss": 0.5038794751312594,
+            "selectionLoss": 0.6681569814682007
+          },
+          {
+            "epoch": 69,
+            "trainingLoss": 0.5044390650006872,
+            "selectionLoss": 0.667359471321106
+          },
+          {
+            "epoch": 70,
+            "trainingLoss": 0.4997025606869991,
+            "selectionLoss": 0.6634911894798279
+          },
+          {
+            "epoch": 71,
+            "trainingLoss": 0.49799695817387335,
+            "selectionLoss": 0.6654419898986816
+          },
+          {
+            "epoch": 72,
+            "trainingLoss": 0.49655836044586266,
+            "selectionLoss": 0.664679765701294
+          },
+          {
+            "epoch": 73,
+            "trainingLoss": 0.49392114385673547,
+            "selectionLoss": 0.6636821031570435
+          },
+          {
+            "epoch": 74,
+            "trainingLoss": 0.4919647278878167,
+            "selectionLoss": 0.6602450013160706
+          },
+          {
+            "epoch": 75,
+            "trainingLoss": 0.4923065981706424,
+            "selectionLoss": 0.6660735011100769
+          },
+          {
+            "epoch": 76,
+            "trainingLoss": 0.48959185013810685,
+            "selectionLoss": 0.6614406704902649
+          },
+          {
+            "epoch": 77,
+            "trainingLoss": 0.489137499451307,
+            "selectionLoss": 0.6629678606987
+          },
+          {
+            "epoch": 78,
+            "trainingLoss": 0.48750441672068884,
+            "selectionLoss": 0.6631384491920471
+          },
+          {
+            "epoch": 79,
+            "trainingLoss": 0.4861599925564927,
+            "selectionLoss": 0.6655202507972717
+          },
+          {
+            "epoch": 80,
+            "trainingLoss": 0.48626298257188455,
+            "selectionLoss": 0.6617324948310852
+          }
+        ],
+        "parameters": 12,
+        "calibration": {
+          "correct": 340,
+          "total": 384,
+          "accuracy": 0.8854166666666666,
+          "knownCorrect": 88,
+          "known": 128,
+          "unknownAccepted": 4,
+          "unknown": 256,
+          "vagueAsked": 0,
+          "vague": 0,
+          "asked": 0,
+          "precision": 0.9072164948453608,
+          "recall": 0.6875,
+          "f1": 0.7822222222222223,
+          "byLanguage": {
+            "en": {
+              "correct": 161,
+              "total": 182
+            },
+            "ms": {
+              "correct": 2,
+              "total": 2
+            },
+            "und": {
+              "correct": 177,
+              "total": 200
+            }
+          }
+        },
+        "benchmark": {
+          "correct": 33,
+          "total": 48,
+          "accuracy": 0.6875,
+          "knownCorrect": 8,
+          "known": 14,
+          "unknownAccepted": 7,
+          "unknown": 29,
+          "vagueAsked": 3,
+          "vague": 5,
+          "asked": 3,
+          "precision": 0.4444444444444444,
+          "recall": 0.5714285714285714,
+          "f1": 0.5,
+          "byLanguage": {
+            "en": {
+              "correct": 22,
+              "total": 29
+            },
+            "mixed": {
+              "correct": 4,
+              "total": 8
+            },
+            "ms": {
+              "correct": 5,
+              "total": 9
+            },
+            "und": {
+              "correct": 2,
+              "total": 2
+            }
+          }
+        },
+        "byOrigin": {
+          "AUTHORED_CONTROL": {
+            "correct": 11,
+            "total": 24,
+            "accuracy": 0.4583333333333333,
+            "knownCorrect": 6,
+            "known": 12,
+            "unknownAccepted": 5,
+            "unknown": 7,
+            "vagueAsked": 3,
+            "vague": 5,
+            "asked": 3,
+            "precision": 0.42857142857142855,
+            "recall": 0.5,
+            "f1": 0.46153846153846156,
+            "byLanguage": {
+              "en": {
+                "correct": 2,
+                "total": 8
+              },
+              "mixed": {
+                "correct": 4,
+                "total": 8
+              },
+              "ms": {
+                "correct": 5,
+                "total": 8
+              }
+            }
+          },
+          "OPEN_FOOD_FACTS_MALAYSIA": {
+            "correct": 22,
+            "total": 24,
+            "accuracy": 0.9166666666666666,
+            "knownCorrect": 2,
+            "known": 2,
+            "unknownAccepted": 2,
+            "unknown": 22,
+            "vagueAsked": 0,
+            "vague": 0,
+            "asked": 0,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "byLanguage": {
+              "en": {
+                "correct": 20,
+                "total": 21
+              },
+              "ms": {
+                "correct": 0,
+                "total": 1
+              },
+              "und": {
+                "correct": 2,
+                "total": 2
+              }
+            }
+          }
+        }
+      },
+      "ann": {
+        "curve": [
+          {
+            "epoch": 1,
+            "trainingLoss": 3.3069709549320043,
+            "selectionLoss": 2.7023706436157227
+          },
+          {
+            "epoch": 2,
+            "trainingLoss": 2.094205817357325,
+            "selectionLoss": 1.4348087310791016
+          },
+          {
+            "epoch": 3,
+            "trainingLoss": 1.2140097162399925,
+            "selectionLoss": 0.7706607580184937
+          },
+          {
+            "epoch": 4,
+            "trainingLoss": 0.8179737207301766,
+            "selectionLoss": 0.6728776693344116
+          },
+          {
+            "epoch": 5,
+            "trainingLoss": 0.6781941388947812,
+            "selectionLoss": 0.6429342031478882
+          },
+          {
+            "epoch": 6,
+            "trainingLoss": 0.5657429037992313,
+            "selectionLoss": 0.6407684087753296
+          },
+          {
+            "epoch": 7,
+            "trainingLoss": 0.5350117738722434,
+            "selectionLoss": 0.6662123799324036
+          },
+          {
+            "epoch": 8,
+            "trainingLoss": 0.5144855852685146,
+            "selectionLoss": 0.6611955761909485
+          },
+          {
+            "epoch": 9,
+            "trainingLoss": 0.4962707173048294,
+            "selectionLoss": 0.6510769724845886
+          },
+          {
+            "epoch": 10,
+            "trainingLoss": 0.48375612972020443,
+            "selectionLoss": 0.6632412075996399
+          },
+          {
+            "epoch": 11,
+            "trainingLoss": 0.4726323222849838,
+            "selectionLoss": 0.6467630863189697
+          },
+          {
+            "epoch": 12,
+            "trainingLoss": 0.4783433025233303,
+            "selectionLoss": 0.6529036164283752
+          },
+          {
+            "epoch": 13,
+            "trainingLoss": 0.46617007635306784,
+            "selectionLoss": 0.6455031633377075
+          },
+          {
+            "epoch": 14,
+            "trainingLoss": 0.46065554351976706,
+            "selectionLoss": 0.6630751490592957
+          },
+          {
+            "epoch": 15,
+            "trainingLoss": 0.4898683365197063,
+            "selectionLoss": 0.6732289791107178
+          },
+          {
+            "epoch": 16,
+            "trainingLoss": 0.4887654122553374,
+            "selectionLoss": 0.6551269292831421
+          }
+        ],
+        "parameters": 209,
+        "calibration": {
+          "correct": 338,
+          "total": 384,
+          "accuracy": 0.8802083333333334,
+          "knownCorrect": 85,
+          "known": 128,
+          "unknownAccepted": 3,
+          "unknown": 256,
+          "vagueAsked": 0,
+          "vague": 0,
+          "asked": 0,
+          "precision": 0.9139784946236559,
+          "recall": 0.6640625,
+          "f1": 0.7692307692307693,
+          "byLanguage": {
+            "en": {
+              "correct": 159,
+              "total": 182
+            },
+            "ms": {
+              "correct": 1,
+              "total": 2
+            },
+            "und": {
+              "correct": 178,
+              "total": 200
+            }
+          }
+        },
+        "benchmark": {
+          "correct": 33,
+          "total": 48,
+          "accuracy": 0.6875,
+          "knownCorrect": 9,
+          "known": 14,
+          "unknownAccepted": 8,
+          "unknown": 29,
+          "vagueAsked": 3,
+          "vague": 5,
+          "asked": 3,
+          "precision": 0.5294117647058824,
+          "recall": 0.6428571428571429,
+          "f1": 0.5806451612903226,
+          "byLanguage": {
+            "en": {
+              "correct": 21,
+              "total": 29
+            },
+            "mixed": {
+              "correct": 5,
+              "total": 8
+            },
+            "ms": {
+              "correct": 5,
+              "total": 9
+            },
+            "und": {
+              "correct": 2,
+              "total": 2
+            }
+          }
+        },
+        "byOrigin": {
+          "AUTHORED_CONTROL": {
+            "correct": 12,
+            "total": 24,
+            "accuracy": 0.5,
+            "knownCorrect": 7,
+            "known": 12,
+            "unknownAccepted": 5,
+            "unknown": 7,
+            "vagueAsked": 3,
+            "vague": 5,
+            "asked": 3,
+            "precision": 0.5833333333333334,
+            "recall": 0.5833333333333334,
+            "f1": 0.5833333333333334,
+            "byLanguage": {
+              "en": {
+                "correct": 2,
+                "total": 8
+              },
+              "mixed": {
+                "correct": 5,
+                "total": 8
+              },
+              "ms": {
+                "correct": 5,
+                "total": 8
+              }
+            }
+          },
+          "OPEN_FOOD_FACTS_MALAYSIA": {
+            "correct": 21,
+            "total": 24,
+            "accuracy": 0.875,
+            "knownCorrect": 2,
+            "known": 2,
+            "unknownAccepted": 3,
+            "unknown": 22,
+            "vagueAsked": 0,
+            "vague": 0,
+            "asked": 0,
+            "precision": 0.4,
+            "recall": 1.0,
+            "f1": 0.5714285714285714,
+            "byLanguage": {
+              "en": {
+                "correct": 19,
+                "total": 21
+              },
+              "ms": {
+                "correct": 0,
+                "total": 1
+              },
+              "und": {
+                "correct": 2,
+                "total": 2
+              }
+            }
+          }
+        }
+      },
+      "dnn": {
+        "curve": [
+          {
+            "epoch": 1,
+            "trainingLoss": 2.3178437175512974,
+            "selectionLoss": 0.8904582858085632
+          },
+          {
+            "epoch": 2,
+            "trainingLoss": 0.846517826959367,
+            "selectionLoss": 0.7277206778526306
+          },
+          {
+            "epoch": 3,
+            "trainingLoss": 0.6469759330194743,
+            "selectionLoss": 0.6946931481361389
+          },
+          {
+            "epoch": 4,
+            "trainingLoss": 0.6400200926035725,
+            "selectionLoss": 0.6945043802261353
+          },
+          {
+            "epoch": 5,
+            "trainingLoss": 0.6134751183174324,
+            "selectionLoss": 0.7092827558517456
+          },
+          {
+            "epoch": 6,
+            "trainingLoss": 0.5865333400604797,
+            "selectionLoss": 0.6912655234336853
+          },
+          {
+            "epoch": 7,
+            "trainingLoss": 0.5815050923510602,
+            "selectionLoss": 0.6915842890739441
+          },
+          {
+            "epoch": 8,
+            "trainingLoss": 0.5411838648061673,
+            "selectionLoss": 0.7035330533981323
+          },
+          {
+            "epoch": 9,
+            "trainingLoss": 0.5397230082106392,
+            "selectionLoss": 0.6985616683959961
+          },
+          {
+            "epoch": 10,
+            "trainingLoss": 0.5341773600707094,
+            "selectionLoss": 0.717963695526123
+          },
+          {
+            "epoch": 11,
+            "trainingLoss": 0.5172495640546001,
+            "selectionLoss": 0.7294325828552246
+          },
+          {
+            "epoch": 12,
+            "trainingLoss": 0.5447313259471817,
+            "selectionLoss": 0.731023371219635
+          },
+          {
+            "epoch": 13,
+            "trainingLoss": 0.5347117153809011,
+            "selectionLoss": 0.7101298570632935
+          },
+          {
+            "epoch": 14,
+            "trainingLoss": 0.5298933801228319,
+            "selectionLoss": 0.685897946357727
+          },
+          {
+            "epoch": 15,
+            "trainingLoss": 0.4728895025405197,
+            "selectionLoss": 0.703457772731781
+          },
+          {
+            "epoch": 16,
+            "trainingLoss": 0.48884507896084534,
+            "selectionLoss": 0.7002754211425781
+          },
+          {
+            "epoch": 17,
+            "trainingLoss": 0.5007873408888516,
+            "selectionLoss": 0.726800799369812
+          },
+          {
+            "epoch": 18,
+            "trainingLoss": 0.5105580613223469,
+            "selectionLoss": 0.7069032788276672
+          },
+          {
+            "epoch": 19,
+            "trainingLoss": 0.49135955682132715,
+            "selectionLoss": 0.7249118685722351
+          },
+          {
+            "epoch": 20,
+            "trainingLoss": 0.5025730159474212,
+            "selectionLoss": 0.7601056098937988
+          },
+          {
+            "epoch": 21,
+            "trainingLoss": 0.5011344322537451,
+            "selectionLoss": 0.715637743473053
+          },
+          {
+            "epoch": 22,
+            "trainingLoss": 0.5074905016229919,
+            "selectionLoss": 0.7397854328155518
+          },
+          {
+            "epoch": 23,
+            "trainingLoss": 0.4870520622116047,
+            "selectionLoss": 0.7294422388076782
+          },
+          {
+            "epoch": 24,
+            "trainingLoss": 0.5051557315188432,
+            "selectionLoss": 0.7419021725654602
+          }
+        ],
+        "parameters": 601,
+        "calibration": {
+          "correct": 340,
+          "total": 384,
+          "accuracy": 0.8854166666666666,
+          "knownCorrect": 89,
+          "known": 128,
+          "unknownAccepted": 5,
+          "unknown": 256,
+          "vagueAsked": 0,
+          "vague": 0,
+          "asked": 0,
+          "precision": 0.8811881188118812,
+          "recall": 0.6953125,
+          "f1": 0.777292576419214,
+          "byLanguage": {
+            "en": {
+              "correct": 158,
+              "total": 182
+            },
+            "ms": {
+              "correct": 2,
+              "total": 2
+            },
+            "und": {
+              "correct": 180,
+              "total": 200
+            }
+          }
+        },
+        "benchmark": {
+          "correct": 33,
+          "total": 48,
+          "accuracy": 0.6875,
+          "knownCorrect": 10,
+          "known": 14,
+          "unknownAccepted": 9,
+          "unknown": 29,
+          "vagueAsked": 3,
+          "vague": 5,
+          "asked": 3,
+          "precision": 0.5263157894736842,
+          "recall": 0.7142857142857143,
+          "f1": 0.6060606060606061,
+          "byLanguage": {
+            "en": {
+              "correct": 21,
+              "total": 29
+            },
+            "mixed": {
+              "correct": 5,
+              "total": 8
+            },
+            "ms": {
+              "correct": 5,
+              "total": 9
+            },
+            "und": {
+              "correct": 2,
+              "total": 2
+            }
+          }
+        },
+        "byOrigin": {
+          "AUTHORED_CONTROL": {
+            "correct": 13,
+            "total": 24,
+            "accuracy": 0.5416666666666666,
+            "knownCorrect": 8,
+            "known": 12,
+            "unknownAccepted": 5,
+            "unknown": 7,
+            "vagueAsked": 3,
+            "vague": 5,
+            "asked": 3,
+            "precision": 0.6153846153846154,
+            "recall": 0.6666666666666666,
+            "f1": 0.64,
+            "byLanguage": {
+              "en": {
+                "correct": 3,
+                "total": 8
+              },
+              "mixed": {
+                "correct": 5,
+                "total": 8
+              },
+              "ms": {
+                "correct": 5,
+                "total": 8
+              }
+            }
+          },
+          "OPEN_FOOD_FACTS_MALAYSIA": {
+            "correct": 20,
+            "total": 24,
+            "accuracy": 0.8333333333333334,
+            "knownCorrect": 2,
+            "known": 2,
+            "unknownAccepted": 4,
+            "unknown": 22,
+            "vagueAsked": 0,
+            "vague": 0,
+            "asked": 0,
+            "precision": 0.3333333333333333,
+            "recall": 1.0,
+            "f1": 0.5,
+            "byLanguage": {
+              "en": {
+                "correct": 18,
+                "total": 21
+              },
+              "ms": {
+                "correct": 0,
+                "total": 1
+              },
+              "und": {
+                "correct": 2,
+                "total": 2
+              }
+            }
+          }
+        }
+      },
+      "exact": {
+        "calibration": {
+          "correct": 259,
+          "total": 384,
+          "accuracy": 0.6744791666666666,
+          "knownCorrect": 3,
+          "known": 128,
+          "unknownAccepted": 0,
+          "unknown": 256,
+          "vagueAsked": 0,
+          "vague": 0,
+          "asked": 0,
+          "precision": 1.0,
+          "recall": 0.0234375,
+          "f1": 0.04580152671755725,
+          "byLanguage": {
+            "en": {
+              "correct": 130,
+              "total": 182
+            },
+            "ms": {
+              "correct": 1,
+              "total": 2
+            },
+            "und": {
+              "correct": 128,
+              "total": 200
+            }
+          }
+        },
+        "benchmark": {
+          "correct": 32,
+          "total": 48,
+          "accuracy": 0.6666666666666666,
+          "knownCorrect": 0,
+          "known": 14,
+          "unknownAccepted": 0,
+          "unknown": 29,
+          "vagueAsked": 3,
+          "vague": 5,
+          "asked": 3,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "byLanguage": {
+            "en": {
+              "correct": 23,
+              "total": 29
+            },
+            "mixed": {
+              "correct": 2,
+              "total": 8
+            },
+            "ms": {
+              "correct": 5,
+              "total": 9
+            },
+            "und": {
+              "correct": 2,
+              "total": 2
+            }
+          }
+        },
+        "byOrigin": {
+          "AUTHORED_CONTROL": {
+            "correct": 10,
+            "total": 24,
+            "accuracy": 0.4166666666666667,
+            "knownCorrect": 0,
+            "known": 12,
+            "unknownAccepted": 0,
+            "unknown": 7,
+            "vagueAsked": 3,
+            "vague": 5,
+            "asked": 3,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0,
+            "byLanguage": {
+              "en": {
+                "correct": 4,
+                "total": 8
+              },
+              "mixed": {
+                "correct": 2,
+                "total": 8
+              },
+              "ms": {
+                "correct": 4,
+                "total": 8
+              }
+            }
+          },
+          "OPEN_FOOD_FACTS_MALAYSIA": {
+            "correct": 22,
+            "total": 24,
+            "accuracy": 0.9166666666666666,
+            "knownCorrect": 0,
+            "known": 2,
+            "unknownAccepted": 0,
+            "unknown": 22,
+            "vagueAsked": 0,
+            "vague": 0,
+            "asked": 0,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0,
+            "byLanguage": {
+              "en": {
+                "correct": 19,
+                "total": 21
+              },
+              "ms": {
+                "correct": 1,
+                "total": 1
+              },
+              "und": {
+                "correct": 2,
+                "total": 2
+              }
+            }
+          }
+        }
+      },
+      "rapidfuzz": {
+        "calibration": {
+          "correct": 296,
+          "total": 384,
+          "accuracy": 0.7708333333333334,
+          "knownCorrect": 42,
+          "known": 128,
+          "unknownAccepted": 2,
+          "unknown": 256,
+          "vagueAsked": 0,
+          "vague": 0,
+          "asked": 0,
+          "precision": 0.8936170212765957,
+          "recall": 0.328125,
+          "f1": 0.48,
+          "byLanguage": {
+            "en": {
+              "correct": 149,
+              "total": 182
+            },
+            "ms": {
+              "correct": 1,
+              "total": 2
+            },
+            "und": {
+              "correct": 146,
+              "total": 200
+            }
+          }
+        },
+        "benchmark": {
+          "correct": 33,
+          "total": 48,
+          "accuracy": 0.6875,
+          "knownCorrect": 11,
+          "known": 14,
+          "unknownAccepted": 10,
+          "unknown": 29,
+          "vagueAsked": 3,
+          "vague": 5,
+          "asked": 3,
+          "precision": 0.5238095238095238,
+          "recall": 0.7857142857142857,
+          "f1": 0.6285714285714286,
+          "byLanguage": {
+            "en": {
+              "correct": 21,
+              "total": 29
+            },
+            "mixed": {
+              "correct": 5,
+              "total": 8
+            },
+            "ms": {
+              "correct": 6,
+              "total": 9
+            },
+            "und": {
+              "correct": 1,
+              "total": 2
+            }
+          }
+        },
+        "byOrigin": {
+          "AUTHORED_CONTROL": {
+            "correct": 15,
+            "total": 24,
+            "accuracy": 0.625,
+            "knownCorrect": 9,
+            "known": 12,
+            "unknownAccepted": 4,
+            "unknown": 7,
+            "vagueAsked": 3,
+            "vague": 5,
+            "asked": 3,
+            "precision": 0.6923076923076923,
+            "recall": 0.75,
+            "f1": 0.72,
+            "byLanguage": {
+              "en": {
+                "correct": 4,
+                "total": 8
+              },
+              "mixed": {
+                "correct": 5,
+                "total": 8
+              },
+              "ms": {
+                "correct": 6,
+                "total": 8
+              }
+            }
+          },
+          "OPEN_FOOD_FACTS_MALAYSIA": {
+            "correct": 18,
+            "total": 24,
+            "accuracy": 0.75,
+            "knownCorrect": 2,
+            "known": 2,
+            "unknownAccepted": 6,
+            "unknown": 22,
+            "vagueAsked": 0,
+            "vague": 0,
+            "asked": 0,
+            "precision": 0.25,
+            "recall": 1.0,
+            "f1": 0.4,
+            "byLanguage": {
+              "en": {
+                "correct": 17,
+                "total": 21
+              },
+              "ms": {
+                "correct": 0,
+                "total": 1
+              },
+              "und": {
+                "correct": 1,
+                "total": 2
+              }
+            }
+          }
+        }
+      },
+      "e5": {
+        "calibration": {
+          "correct": 281,
+          "total": 384,
+          "accuracy": 0.7317708333333334,
+          "knownCorrect": 47,
+          "known": 128,
+          "unknownAccepted": 5,
+          "unknown": 256,
+          "vagueAsked": 0,
+          "vague": 0,
+          "asked": 44,
+          "precision": 0.8392857142857143,
+          "recall": 0.3671875,
+          "f1": 0.5108695652173914,
+          "byLanguage": {
+            "en": {
+              "correct": 138,
+              "total": 182
+            },
+            "ms": {
+              "correct": 2,
+              "total": 2
+            },
+            "und": {
+              "correct": 141,
+              "total": 200
+            }
+          }
+        },
+        "benchmark": {
+          "correct": 34,
+          "total": 48,
+          "accuracy": 0.7083333333333334,
+          "knownCorrect": 10,
+          "known": 14,
+          "unknownAccepted": 8,
+          "unknown": 29,
+          "vagueAsked": 5,
+          "vague": 5,
+          "asked": 10,
+          "precision": 0.5555555555555556,
+          "recall": 0.7142857142857143,
+          "f1": 0.625,
+          "byLanguage": {
+            "en": {
+              "correct": 22,
+              "total": 29
+            },
+            "mixed": {
+              "correct": 4,
+              "total": 8
+            },
+            "ms": {
+              "correct": 6,
+              "total": 9
+            },
+            "und": {
+              "correct": 2,
+              "total": 2
+            }
+          }
+        },
+        "byOrigin": {
+          "AUTHORED_CONTROL": {
+            "correct": 13,
+            "total": 24,
+            "accuracy": 0.5416666666666666,
+            "knownCorrect": 8,
+            "known": 12,
+            "unknownAccepted": 5,
+            "unknown": 7,
+            "vagueAsked": 5,
+            "vague": 5,
+            "asked": 10,
+            "precision": 0.6153846153846154,
+            "recall": 0.6666666666666666,
+            "f1": 0.64,
+            "byLanguage": {
+              "en": {
+                "correct": 3,
+                "total": 8
+              },
+              "mixed": {
+                "correct": 4,
+                "total": 8
+              },
+              "ms": {
+                "correct": 6,
+                "total": 8
+              }
+            }
+          },
+          "OPEN_FOOD_FACTS_MALAYSIA": {
+            "correct": 21,
+            "total": 24,
+            "accuracy": 0.875,
+            "knownCorrect": 2,
+            "known": 2,
+            "unknownAccepted": 3,
+            "unknown": 22,
+            "vagueAsked": 0,
+            "vague": 0,
+            "asked": 0,
+            "precision": 0.4,
+            "recall": 1.0,
+            "f1": 0.5714285714285714,
+            "byLanguage": {
+              "en": {
+                "correct": 19,
+                "total": 21
+              },
+              "ms": {
+                "correct": 0,
+                "total": 1
+              },
+              "und": {
+                "correct": 2,
+                "total": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    "artifactHashes": {
+      "ann-weights.json": "e1b0c872b9b914bebd7ba5b2db4604adb488ae96b8d9a3f73944f35c39d3e267",
+      "configuration.json": "a2031b6f6fbf89decc62ffb4154f25927a0f147191d54bbd4d1b3d7438e89c87",
+      "dnn-weights.json": "f65c0f87522e09b9e144db8306a20bbfecb0e53efeee751ba018cb5f2cfd3a69",
+      "linear-weights.json": "658c6d7acb83421664ae4ee843c70275349eca15e8104b2fd9290e1aa3a12bf4",
+      "prototypes.json": "ce2b1da0d8717834d28d0a466d09e0315680730882a23c3593657666d9b4516f"
+    }
+  },
+  "previousMatching": {
+    "scope": "Frozen preceding recovery heads; new public regional pilot only",
+    "dataSha256": "cfb51b6bc867030cfd36ec41b8f3cfde853b506c718d915409dc4c7c51c7c4a5",
+    "methods": {
+      "ann": {
+        "correct": 32,
+        "total": 48,
+        "accuracy": 0.6666666666666666,
+        "knownCorrect": 12,
+        "known": 14,
+        "unknownAccepted": 12,
+        "unknown": 29,
+        "vagueAsked": 3,
+        "vague": 5,
+        "asked": 3,
+        "precision": 0.48,
+        "recall": 0.8571428571428571,
+        "f1": 0.6153846153846154,
+        "byLanguage": {
+          "en": {
+            "correct": 20,
+            "total": 29
+          },
+          "mixed": {
+            "correct": 5,
+            "total": 8
+          },
+          "ms": {
+            "correct": 6,
+            "total": 9
+          },
+          "und": {
+            "correct": 1,
+            "total": 2
+          }
+        }
+      },
+      "dnn": {
+        "correct": 33,
+        "total": 48,
+        "accuracy": 0.6875,
+        "knownCorrect": 12,
+        "known": 14,
+        "unknownAccepted": 11,
+        "unknown": 29,
+        "vagueAsked": 3,
+        "vague": 5,
+        "asked": 3,
+        "precision": 0.5217391304347826,
+        "recall": 0.8571428571428571,
+        "f1": 0.6486486486486487,
+        "byLanguage": {
+          "en": {
+            "correct": 20,
+            "total": 29
+          },
+          "mixed": {
+            "correct": 5,
+            "total": 8
+          },
+          "ms": {
+            "correct": 7,
+            "total": 9
+          },
+          "und": {
+            "correct": 1,
+            "total": 2
+          }
+        }
+      }
+    }
+  },
+  "lexmt": {
+    "scope": "Human-translated vocabulary with project-authored exact concept crosswalk",
+    "source": "https://huggingface.co/datasets/alvations/food-and-beverage/tree/571331a701ce999ce685c03ad17ebf32a12b1de5",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Liling Tan, LexMT (2024)",
+    "sourceSha256": "1a3e68c6d0180411b9dfe6811552abde52fb27a90230b4d35bd57410653a715d",
+    "terms": 101,
+    "conceptGroups": 56,
+    "methods": {
+      "ann": {
+        "correct": 86,
+        "total": 101,
+        "accuracy": 0.8514851485148515,
+        "knownCorrect": 8,
+        "known": 13,
+        "unknownAccepted": 5,
+        "unknown": 79,
+        "vagueAsked": 4,
+        "vague": 9,
+        "asked": 4,
+        "precision": 0.4444444444444444,
+        "recall": 0.6153846153846154,
+        "f1": 0.5161290322580645,
+        "byLanguage": {
+          "en": {
+            "correct": 45,
+            "total": 52
+          },
+          "ms": {
+            "correct": 41,
+            "total": 49
+          }
+        }
+      },
+      "dnn": {
+        "correct": 87,
+        "total": 101,
+        "accuracy": 0.8613861386138614,
+        "knownCorrect": 9,
+        "known": 13,
+        "unknownAccepted": 5,
+        "unknown": 79,
+        "vagueAsked": 4,
+        "vague": 9,
+        "asked": 4,
+        "precision": 0.45,
+        "recall": 0.6923076923076923,
+        "f1": 0.5454545454545454,
+        "byLanguage": {
+          "en": {
+            "correct": 46,
+            "total": 52
+          },
+          "ms": {
+            "correct": 41,
+            "total": 49
+          }
+        }
+      }
+    }
+  },
+  "vision": {
+    "scope": "Weak-label cross-source comparison; incomplete known-class coverage",
+    "counts": {
+      "train": {
+        "ginger": 31,
+        "prepared": 43,
+        "household": 28,
+        "mixed": 7,
+        "other-produce": 23,
+        "kitchen-objects": 43,
+        "unusable": 17,
+        "tomato": 46,
+        "potato": 17,
+        "garlic": 51,
+        "packaged": 12,
+        "brinjal": 81,
+        "empty-scenes": 10,
+        "carrot": 31,
+        "wildlife": 30
+      },
+      "select": {
+        "mixed": 9,
+        "other-produce": 8,
+        "brinjal": 17,
+        "prepared": 15,
+        "garlic": 13,
+        "ginger": 12,
+        "tomato": 12,
+        "carrot": 9,
+        "potato": 4,
+        "kitchen-objects": 14,
+        "household": 13,
+        "unusable": 5,
+        "empty-scenes": 2,
+        "packaged": 3,
+        "wildlife": 4
+      },
+      "calibrate": {
+        "ginger": 9,
+        "prepared": 21,
+        "kitchen-objects": 2,
+        "household": 8,
+        "mixed": 2,
+        "tomato": 6,
+        "packaged": 3,
+        "unusable": 2,
+        "other-produce": 6,
+        "garlic": 8,
+        "brinjal": 14,
+        "potato": 4,
+        "carrot": 5,
+        "wildlife": 4
+      },
+      "benchmark": {
+        "brinjal": 5,
+        "carrot": 5,
+        "garlic": 6,
+        "ginger": 5,
+        "wildlife": 8
+      }
+    },
+    "bySource": {
+      "train": {
+        "Wikimedia Commons": 349,
+        "Flickr via Openverse": 91,
+        "iNaturalist": 30
+      },
+      "select": {
+        "Wikimedia Commons": 114,
+        "Flickr via Openverse": 22,
+        "iNaturalist": 4
+      },
+      "calibrate": {
+        "Wikimedia Commons": 77,
+        "Flickr via Openverse": 13,
+        "iNaturalist": 4
+      },
+      "benchmark": {
+        "Flickr via Openverse": 21,
+        "iNaturalist": 8
+      }
+    },
+    "methods": {
+      "dino-frozen": {
+        "weightsSha256": "116f69d845176bb3be70d95acc57d11ffbfc8f327ed595a6bc6503d177ac38ee",
+        "settings": {
+          "softmax": {
+            "softmax": 0.9856358055330151
+          },
+          "energy-vs-unknown": {
+            "energy-vs-unknown": 4.692698116390791
+          },
+          "prototype": {
+            "prototype": 0.44775032997131353
+          },
+          "energy+prototype": {
+            "energy-vs-unknown": 4.718424607284889,
+            "prototype": 0.262973427772522
+          }
+        },
+        "curve": [
+          {
+            "epoch": 1,
+            "trainLoss": 0.9123585708597873,
+            "classBalancedSelectionLoss": 1.2992678880691528,
+            "backboneUpdated": false
+          },
+          {
+            "epoch": 2,
+            "trainLoss": 0.4483355584296774,
+            "classBalancedSelectionLoss": 1.3777644634246826,
+            "backboneUpdated": false
+          },
+          {
+            "epoch": 3,
+            "trainLoss": 0.3444493055343628,
+            "classBalancedSelectionLoss": 1.3613817691802979,
+            "backboneUpdated": false
+          },
+          {
+            "epoch": 4,
+            "trainLoss": 0.2772711734188364,
+            "classBalancedSelectionLoss": 1.4110262393951416,
+            "backboneUpdated": false
+          }
+        ],
+        "calibration": {
+          "softmax": {
+            "known": 46,
+            "knownCorrect": 30,
+            "knownAccepted": 19,
+            "knownAcceptedCorrect": 19,
+            "unknown": 48,
+            "unknownAccepted": 0
+          },
+          "energy-vs-unknown": {
+            "known": 46,
+            "knownCorrect": 30,
+            "knownAccepted": 29,
+            "knownAcceptedCorrect": 25,
+            "unknown": 48,
+            "unknownAccepted": 0
+          },
+          "prototype": {
+            "known": 46,
+            "knownCorrect": 30,
+            "knownAccepted": 20,
+            "knownAcceptedCorrect": 16,
+            "unknown": 48,
+            "unknownAccepted": 0
+          },
+          "energy+prototype": {
+            "known": 46,
+            "knownCorrect": 30,
+            "knownAccepted": 27,
+            "knownAcceptedCorrect": 24,
+            "unknown": 48,
+            "unknownAccepted": 0
+          }
+        },
+        "benchmark": {
+          "softmax": {
+            "known": 21,
+            "knownCorrect": 14,
+            "knownAccepted": 3,
+            "knownAcceptedCorrect": 3,
+            "unknown": 8,
+            "unknownAccepted": 0
+          },
+          "energy-vs-unknown": {
+            "known": 21,
+            "knownCorrect": 14,
+            "knownAccepted": 11,
+            "knownAcceptedCorrect": 10,
+            "unknown": 8,
+            "unknownAccepted": 0
+          },
+          "prototype": {
+            "known": 21,
+            "knownCorrect": 14,
+            "knownAccepted": 9,
+            "knownAcceptedCorrect": 9,
+            "unknown": 8,
+            "unknownAccepted": 0
+          },
+          "energy+prototype": {
+            "known": 21,
+            "knownCorrect": 14,
+            "knownAccepted": 8,
+            "knownAcceptedCorrect": 8,
+            "unknown": 8,
+            "unknownAccepted": 0
+          }
+        }
+      },
+      "dino-adapted": {
+        "weightsSha256": "b5aaa525b3aa3afadf0461b7d1defa7fc64eed8e79c11bd731237c1dc7fe3c72",
+        "settings": {
+          "softmax": {
+            "softmax": 0.9883157215127992
+          },
+          "energy-vs-unknown": {
+            "energy-vs-unknown": 7.518183491091156
+          },
+          "prototype": {
+            "prototype": 0.7001228332519532
+          },
+          "energy+prototype": {
+            "energy-vs-unknown": 2.2894989224554454,
+            "prototype": 0.6970529377460479
+          }
+        },
+        "curve": [
+          {
+            "epoch": 1,
+            "trainLoss": 0.9123585708597873,
+            "classBalancedSelectionLoss": 1.2992678880691528,
+            "backboneUpdated": false
+          },
+          {
+            "epoch": 2,
+            "trainLoss": 0.4483355584296774,
+            "classBalancedSelectionLoss": 1.3777644634246826,
+            "backboneUpdated": false
+          },
+          {
+            "epoch": 3,
+            "trainLoss": 1.2786885477126912,
+            "classBalancedSelectionLoss": 1.2738908529281616,
+            "backboneUpdated": true
+          },
+          {
+            "epoch": 4,
+            "trainLoss": 0.37160560311155116,
+            "classBalancedSelectionLoss": 1.1371146440505981,
+            "backboneUpdated": true
+          }
+        ],
+        "calibration": {
+          "softmax": {
+            "known": 46,
+            "knownCorrect": 36,
+            "knownAccepted": 15,
+            "knownAcceptedCorrect": 15,
+            "unknown": 48,
+            "unknownAccepted": 0
+          },
+          "energy-vs-unknown": {
+            "known": 46,
+            "knownCorrect": 36,
+            "knownAccepted": 13,
+            "knownAcceptedCorrect": 13,
+            "unknown": 48,
+            "unknownAccepted": 0
+          },
+          "prototype": {
+            "known": 46,
+            "knownCorrect": 36,
+            "knownAccepted": 27,
+            "knownAcceptedCorrect": 25,
+            "unknown": 48,
+            "unknownAccepted": 0
+          },
+          "energy+prototype": {
+            "known": 46,
+            "knownCorrect": 36,
+            "knownAccepted": 25,
+            "knownAcceptedCorrect": 25,
+            "unknown": 48,
+            "unknownAccepted": 0
+          }
+        },
+        "benchmark": {
+          "softmax": {
+            "known": 21,
+            "knownCorrect": 11,
+            "knownAccepted": 5,
+            "knownAcceptedCorrect": 5,
+            "unknown": 8,
+            "unknownAccepted": 0
+          },
+          "energy-vs-unknown": {
+            "known": 21,
+            "knownCorrect": 11,
+            "knownAccepted": 4,
+            "knownAcceptedCorrect": 4,
+            "unknown": 8,
+            "unknownAccepted": 0
+          },
+          "prototype": {
+            "known": 21,
+            "knownCorrect": 11,
+            "knownAccepted": 10,
+            "knownAcceptedCorrect": 9,
+            "unknown": 8,
+            "unknownAccepted": 0
+          },
+          "energy+prototype": {
+            "known": 21,
+            "knownCorrect": 11,
+            "knownAccepted": 10,
+            "knownAcceptedCorrect": 9,
+            "unknown": 8,
+            "unknownAccepted": 0
+          }
+        }
+      },
+      "effnet-recovery-reference": {
+        "benchmark": {
+          "energy+prototype": {
+            "known": 21,
+            "knownCorrect": 8,
+            "knownAccepted": 2,
+            "knownAcceptedCorrect": 2,
+            "unknown": 8,
+            "unknownAccepted": 0
+          }
+        }
+      }
+    },
+    "configurationSha256": "677dc9340880d2611355b2feab93d61f0adb43b6a3d547b329dc558894738870"
+  },
+  "nlp": {
+    "scope": "New assistant-authored development scenarios. Grouped by construction. No human independence claim.",
+    "datasetSha256": "a037f08f9a572f496565d0ab07de3893b4927efb4e7309ddf937e3bd9b793f13",
+    "v7Dev2Sha256": "1e88b066cd4ec40d7bb255028e2dc81cd7030ceb30eeb40999edd24e46b842d1",
+    "families": {
+      "v5": {
+        "budget": 0,
+        "conflict": 3,
+        "correction": 3,
+        "framing": 1,
+        "plain": 3,
+        "quantity-ambiguous": 4,
+        "restrictions": 3,
+        "servings": 0,
+        "unknown-safety": 3
+      },
+      "v7-dev1": {
+        "budget": 0,
+        "conflict": 3,
+        "correction": 3,
+        "framing": 1,
+        "plain": 3,
+        "quantity-ambiguous": 4,
+        "restrictions": 3,
+        "servings": 0,
+        "unknown-safety": 3
+      },
+      "v7-dev2": {
+        "budget": 4,
+        "conflict": 3,
+        "correction": 3,
+        "framing": 4,
+        "plain": 3,
+        "quantity-ambiguous": 4,
+        "restrictions": 3,
+        "servings": 4,
+        "unknown-safety": 3
+      }
+    },
+    "methods": {
+      "v5": {
+        "requestsCorrect": {
+          "count": 20,
+          "of": 31,
+          "rate": 0.6451612903225806,
+          "wilson95": [
+            0.46947954064368874,
+            0.788833409061346
+          ]
+        },
+        "fieldsCorrect": {
+          "count": 92,
+          "of": 94,
+          "rate": 0.9787234042553191,
+          "wilson95": [
+            0.9257097951089703,
+            0.9941456637608272
+          ]
+        },
+        "fieldsMissed": 2,
+        "fieldsWrong": 0,
+        "fieldsInvented": 2,
+        "outcomes": {
+          "NEEDS_CLARIFICATION": {
+            "NEEDS_CLARIFICATION": 10
+          },
+          "PARSED": {
+            "NEEDS_CLARIFICATION": 11,
+            "PARSED": 10
+          }
+        },
+        "askedWhenNeeded": {
+          "count": 10,
+          "of": 10,
+          "rate": 1.0,
+          "wilson95": [
+            0.7224672001371107,
+            0.9999999999999999
+          ]
+        },
+        "askedWithoutNeed": {
+          "count": 11,
+          "of": 21,
+          "rate": 0.5238095238095238,
+          "wilson95": [
+            0.3236953458284443,
+            0.7165599389846583
+          ]
+        },
+        "unsafeReadings": {
+          "count": 0,
+          "of": 31,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.11025539546043596
+          ]
+        },
+        "byField": {
+          "allergies": {
+            "count": 11,
+            "of": 11,
+            "rate": 1.0,
+            "wilson95": [
+              0.7411670330319684,
+              1.0
+            ]
+          },
+          "budget": {
+            "count": 28,
+            "of": 28,
+            "rate": 1.0,
+            "wilson95": [
+              0.8793566952341543,
+              0.9999999999999998
+            ]
+          },
+          "dietary_requirements": {
+            "count": 1,
+            "of": 1,
+            "rate": 1.0,
+            "wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          },
+          "excluded_ingredients": {
+            "count": 16,
+            "of": 16,
+            "rate": 1.0,
+            "wilson95": [
+              0.8063923194655637,
+              1.0
+            ]
+          },
+          "preparation_minutes": {
+            "count": 2,
+            "of": 2,
+            "rate": 1.0,
+            "wilson95": [
+              0.34238022750665303,
+              1.0
+            ]
+          },
+          "required_ingredients": {
+            "count": 6,
+            "of": 6,
+            "rate": 1.0,
+            "wilson95": [
+              0.6096657120978346,
+              1.0
+            ]
+          },
+          "servings": {
+            "count": 28,
+            "of": 30,
+            "rate": 0.9333333333333333,
+            "wilson95": [
+              0.7867654163738308,
+              0.9815229762087295
+            ]
+          }
+        },
+        "byLanguage": {
+          "en": {
+            "count": 7,
+            "of": 13,
+            "rate": 0.5384615384615384,
+            "wilson95": [
+              0.29143795714506004,
+              0.7679393219046169
+            ]
+          },
+          "mixed": {
+            "count": 7,
+            "of": 9,
+            "rate": 0.7777777777777778,
+            "wilson95": [
+              0.45258896910698887,
+              0.9367748928821533
+            ]
+          },
+          "ms": {
+            "count": 6,
+            "of": 9,
+            "rate": 0.6666666666666666,
+            "wilson95": [
+              0.3542021355803963,
+              0.879416181613089
+            ]
+          }
+        },
+        "byCategory": {
+          "budget": {
+            "count": 0,
+            "of": 4,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.4898908364545973
+            ]
+          },
+          "conflict": {
+            "count": 3,
+            "of": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.4385029682449546,
+              1.0
+            ]
+          },
+          "correction": {
+            "count": 3,
+            "of": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.4385029682449546,
+              1.0
+            ]
+          },
+          "framing": {
+            "count": 1,
+            "of": 4,
+            "rate": 0.25,
+            "wilson95": [
+              0.04558726080970055,
+              0.6993581574175981
+            ]
+          },
+          "plain": {
+            "count": 3,
+            "of": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.4385029682449546,
+              1.0
+            ]
+          },
+          "quantity-ambiguous": {
+            "count": 4,
+            "of": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454027,
+              1.0
+            ]
+          },
+          "restrictions": {
+            "count": 3,
+            "of": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.4385029682449546,
+              1.0
+            ]
+          },
+          "servings": {
+            "count": 0,
+            "of": 4,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.4898908364545973
+            ]
+          },
+          "unknown-safety": {
+            "count": 3,
+            "of": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.4385029682449546,
+              1.0
+            ]
+          }
+        },
+        "latency": {
+          "cases": 31,
+          "p50Ms": 1.87,
+          "p95Ms": 2.629,
+          "maxMs": 26.417
+        }
+      },
+      "v7-dev1": {
+        "requestsCorrect": {
+          "count": 20,
+          "of": 31,
+          "rate": 0.6451612903225806,
+          "wilson95": [
+            0.46947954064368874,
+            0.788833409061346
+          ]
+        },
+        "fieldsCorrect": {
+          "count": 92,
+          "of": 94,
+          "rate": 0.9787234042553191,
+          "wilson95": [
+            0.9257097951089703,
+            0.9941456637608272
+          ]
+        },
+        "fieldsMissed": 2,
+        "fieldsWrong": 0,
+        "fieldsInvented": 0,
+        "outcomes": {
+          "NEEDS_CLARIFICATION": {
+            "NEEDS_CLARIFICATION": 10
+          },
+          "PARSED": {
+            "NEEDS_CLARIFICATION": 11,
+            "PARSED": 10
+          }
+        },
+        "askedWhenNeeded": {
+          "count": 10,
+          "of": 10,
+          "rate": 1.0,
+          "wilson95": [
+            0.7224672001371107,
+            0.9999999999999999
+          ]
+        },
+        "askedWithoutNeed": {
+          "count": 11,
+          "of": 21,
+          "rate": 0.5238095238095238,
+          "wilson95": [
+            0.3236953458284443,
+            0.7165599389846583
+          ]
+        },
+        "unsafeReadings": {
+          "count": 0,
+          "of": 31,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.11025539546043596
+          ]
+        },
+        "byField": {
+          "allergies": {
+            "count": 11,
+            "of": 11,
+            "rate": 1.0,
+            "wilson95": [
+              0.7411670330319684,
+              1.0
+            ]
+          },
+          "budget": {
+            "count": 28,
+            "of": 28,
+            "rate": 1.0,
+            "wilson95": [
+              0.8793566952341543,
+              0.9999999999999998
+            ]
+          },
+          "dietary_requirements": {
+            "count": 1,
+            "of": 1,
+            "rate": 1.0,
+            "wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          },
+          "excluded_ingredients": {
+            "count": 16,
+            "of": 16,
+            "rate": 1.0,
+            "wilson95": [
+              0.8063923194655637,
+              1.0
+            ]
+          },
+          "preparation_minutes": {
+            "count": 2,
+            "of": 2,
+            "rate": 1.0,
+            "wilson95": [
+              0.34238022750665303,
+              1.0
+            ]
+          },
+          "required_ingredients": {
+            "count": 6,
+            "of": 6,
+            "rate": 1.0,
+            "wilson95": [
+              0.6096657120978346,
+              1.0
+            ]
+          },
+          "servings": {
+            "count": 28,
+            "of": 30,
+            "rate": 0.9333333333333333,
+            "wilson95": [
+              0.7867654163738308,
+              0.9815229762087295
+            ]
+          }
+        },
+        "byLanguage": {
+          "en": {
+            "count": 7,
+            "of": 13,
+            "rate": 0.5384615384615384,
+            "wilson95": [
+              0.29143795714506004,
+              0.7679393219046169
+            ]
+          },
+          "mixed": {
+            "count": 7,
+            "of": 9,
+            "rate": 0.7777777777777778,
+            "wilson95": [
+              0.45258896910698887,
+              0.9367748928821533
+            ]
+          },
+          "ms": {
+            "count": 6,
+            "of": 9,
+            "rate": 0.6666666666666666,
+            "wilson95": [
+              0.3542021355803963,
+              0.879416181613089
+            ]
+          }
+        },
+        "byCategory": {
+          "budget": {
+            "count": 0,
+            "of": 4,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.4898908364545973
+            ]
+          },
+          "conflict": {
+            "count": 3,
+            "of": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.4385029682449546,
+              1.0
+            ]
+          },
+          "correction": {
+            "count": 3,
+            "of": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.4385029682449546,
+              1.0
+            ]
+          },
+          "framing": {
+            "count": 1,
+            "of": 4,
+            "rate": 0.25,
+            "wilson95": [
+              0.04558726080970055,
+              0.6993581574175981
+            ]
+          },
+          "plain": {
+            "count": 3,
+            "of": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.4385029682449546,
+              1.0
+            ]
+          },
+          "quantity-ambiguous": {
+            "count": 4,
+            "of": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454027,
+              1.0
+            ]
+          },
+          "restrictions": {
+            "count": 3,
+            "of": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.4385029682449546,
+              1.0
+            ]
+          },
+          "servings": {
+            "count": 0,
+            "of": 4,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.4898908364545973
+            ]
+          },
+          "unknown-safety": {
+            "count": 3,
+            "of": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.4385029682449546,
+              1.0
+            ]
+          }
+        },
+        "latency": {
+          "cases": 31,
+          "p50Ms": 1.903,
+          "p95Ms": 2.557,
+          "maxMs": 3.77
+        }
+      },
+      "v7-dev2": {
+        "requestsCorrect": {
+          "count": 31,
+          "of": 31,
+          "rate": 1.0,
+          "wilson95": [
+            0.889744604539564,
+            1.0
+          ]
+        },
+        "fieldsCorrect": {
+          "count": 94,
+          "of": 94,
+          "rate": 1.0,
+          "wilson95": [
+            0.9607379237084551,
+            0.9999999999999999
+          ]
+        },
+        "fieldsMissed": 0,
+        "fieldsWrong": 0,
+        "fieldsInvented": 0,
+        "outcomes": {
+          "NEEDS_CLARIFICATION": {
+            "NEEDS_CLARIFICATION": 10
+          },
+          "PARSED": {
+            "PARSED": 21
+          }
+        },
+        "askedWhenNeeded": {
+          "count": 10,
+          "of": 10,
+          "rate": 1.0,
+          "wilson95": [
+            0.7224672001371107,
+            0.9999999999999999
+          ]
+        },
+        "askedWithoutNeed": {
+          "count": 0,
+          "of": 21,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.154639018924847
+          ]
+        },
+        "unsafeReadings": {
+          "count": 0,
+          "of": 31,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.11025539546043596
+          ]
+        },
+        "byField": {
+          "allergies": {
+            "count": 11,
+            "of": 11,
+            "rate": 1.0,
+            "wilson95": [
+              0.7411670330319684,
+              1.0
+            ]
+          },
+          "budget": {
+            "count": 28,
+            "of": 28,
+            "rate": 1.0,
+            "wilson95": [
+              0.8793566952341543,
+              0.9999999999999998
+            ]
+          },
+          "dietary_requirements": {
+            "count": 1,
+            "of": 1,
+            "rate": 1.0,
+            "wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          },
+          "excluded_ingredients": {
+            "count": 16,
+            "of": 16,
+            "rate": 1.0,
+            "wilson95": [
+              0.8063923194655637,
+              1.0
+            ]
+          },
+          "preparation_minutes": {
+            "count": 2,
+            "of": 2,
+            "rate": 1.0,
+            "wilson95": [
+              0.34238022750665303,
+              1.0
+            ]
+          },
+          "required_ingredients": {
+            "count": 6,
+            "of": 6,
+            "rate": 1.0,
+            "wilson95": [
+              0.6096657120978346,
+              1.0
+            ]
+          },
+          "servings": {
+            "count": 30,
+            "of": 30,
+            "rate": 1.0,
+            "wilson95": [
+              0.8864866068260312,
+              0.9999999999999999
+            ]
+          }
+        },
+        "byLanguage": {
+          "en": {
+            "count": 13,
+            "of": 13,
+            "rate": 1.0,
+            "wilson95": [
+              0.7719046276458016,
+              0.9999999999999999
+            ]
+          },
+          "mixed": {
+            "count": 9,
+            "of": 9,
+            "rate": 1.0,
+            "wilson95": [
+              0.7008549515804559,
+              1.0
+            ]
+          },
+          "ms": {
+            "count": 9,
+            "of": 9,
+            "rate": 1.0,
+            "wilson95": [
+              0.7008549515804559,
+              1.0
+            ]
+          }
+        },
+        "byCategory": {
+          "budget": {
+            "count": 4,
+            "of": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454027,
+              1.0
+            ]
+          },
+          "conflict": {
+            "count": 3,
+            "of": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.4385029682449546,
+              1.0
+            ]
+          },
+          "correction": {
+            "count": 3,
+            "of": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.4385029682449546,
+              1.0
+            ]
+          },
+          "framing": {
+            "count": 4,
+            "of": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454027,
+              1.0
+            ]
+          },
+          "plain": {
+            "count": 3,
+            "of": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.4385029682449546,
+              1.0
+            ]
+          },
+          "quantity-ambiguous": {
+            "count": 4,
+            "of": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454027,
+              1.0
+            ]
+          },
+          "restrictions": {
+            "count": 3,
+            "of": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.4385029682449546,
+              1.0
+            ]
+          },
+          "servings": {
+            "count": 4,
+            "of": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454027,
+              1.0
+            ]
+          },
+          "unknown-safety": {
+            "count": 3,
+            "of": 3,
+            "rate": 1.0,
+            "wilson95": [
+              0.4385029682449546,
+              1.0
+            ]
+          }
+        },
+        "latency": {
+          "cases": 31,
+          "p50Ms": 2.011,
+          "p95Ms": 2.515,
+          "maxMs": 2.584
+        }
+      }
+    },
+    "pairedVsV5UsesCorrelatedCases": {
+      "onlyThis": 11,
+      "onlyOther": 0,
+      "pValue": 0.0009765625,
+      "betterThanOther": true
+    }
+  },
+  "exposedNlpRegression": {
+    "scope": "Previously exposed public synthetic patterns; regression only",
+    "patternsSha256": "05bd9ff2441e4c229c6bf23e68868a916bcbce8d4499e12115a5f9cd1ce343ea",
+    "patterns": 48,
+    "requests": 94,
+    "methods": {
+      "v5": {
+        "requestsCorrect": {
+          "count": 92,
+          "of": 94,
+          "rate": 0.9787234042553191,
+          "wilson95": [
+            0.9257097951089703,
+            0.9941456637608272
+          ]
+        },
+        "fieldsCorrect": {
+          "count": 257,
+          "of": 257,
+          "rate": 1.0,
+          "wilson95": [
+            0.9852728211302685,
+            1.0
+          ]
+        },
+        "fieldsMissed": 0,
+        "fieldsWrong": 0,
+        "fieldsInvented": 0,
+        "outcomes": {
+          "NEEDS_CLARIFICATION": {
+            "NEEDS_CLARIFICATION": 15
+          },
+          "PARSED": {
+            "NEEDS_CLARIFICATION": 2,
+            "PARSED": 77
+          }
+        },
+        "askedWhenNeeded": {
+          "count": 15,
+          "of": 15,
+          "rate": 1.0,
+          "wilson95": [
+            0.7961166989641515,
+            1.0
+          ]
+        },
+        "askedWithoutNeed": {
+          "count": 2,
+          "of": 79,
+          "rate": 0.02531645569620253,
+          "wilson95": [
+            0.006970367306584818,
+            0.08768584628891136
+          ]
+        },
+        "unsafeReadings": {
+          "count": 0,
+          "of": 94,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.03926207629154474
+          ]
+        },
+        "byField": {
+          "allergies": {
+            "count": 14,
+            "of": 14,
+            "rate": 1.0,
+            "wilson95": [
+              0.7846891972623643,
+              1.0
+            ]
+          },
+          "budget": {
+            "count": 85,
+            "of": 85,
+            "rate": 1.0,
+            "wilson95": [
+              0.9567605161859486,
+              1.0
+            ]
+          },
+          "dietary_requirements": {
+            "count": 6,
+            "of": 6,
+            "rate": 1.0,
+            "wilson95": [
+              0.6096657120978346,
+              1.0
+            ]
+          },
+          "excluded_ingredients": {
+            "count": 24,
+            "of": 24,
+            "rate": 1.0,
+            "wilson95": [
+              0.8620237953250198,
+              1.0
+            ]
+          },
+          "preferred_ingredients": {
+            "count": 33,
+            "of": 33,
+            "rate": 1.0,
+            "wilson95": [
+              0.895730002457548,
+              1.0
+            ]
+          },
+          "preparation_minutes": {
+            "count": 6,
+            "of": 6,
+            "rate": 1.0,
+            "wilson95": [
+              0.6096657120978346,
+              1.0
+            ]
+          },
+          "servings": {
+            "count": 89,
+            "of": 89,
+            "rate": 1.0,
+            "wilson95": [
+              0.9586234547637477,
+              1.0
+            ]
+          }
+        },
+        "byLanguage": {
+          "en": {
+            "count": 60,
+            "of": 62,
+            "rate": 0.967741935483871,
+            "wilson95": [
+              0.8897953040501456,
+              0.9911086285001833
+            ]
+          },
+          "mixed": {
+            "count": 12,
+            "of": 12,
+            "rate": 1.0,
+            "wilson95": [
+              0.7575059933447592,
+              1.0
+            ]
+          },
+          "ms": {
+            "count": 20,
+            "of": 20,
+            "rate": 1.0,
+            "wilson95": [
+              0.8388748419471806,
+              1.0
+            ]
+          }
+        },
+        "byCategory": {
+          "allergy": {
+            "count": 20,
+            "of": 20,
+            "rate": 1.0,
+            "wilson95": [
+              0.8388748419471806,
+              1.0
+            ]
+          },
+          "ambiguous": {
+            "count": 11,
+            "of": 11,
+            "rate": 1.0,
+            "wilson95": [
+              0.7411670330319684,
+              1.0
+            ]
+          },
+          "diet": {
+            "count": 6,
+            "of": 8,
+            "rate": 0.75,
+            "wilson95": [
+              0.40927543031016883,
+              0.9285207872478909
+            ]
+          },
+          "exclusion": {
+            "count": 18,
+            "of": 18,
+            "rate": 1.0,
+            "wilson95": [
+              0.8241207763533425,
+              1.0
+            ]
+          },
+          "plain": {
+            "count": 21,
+            "of": 21,
+            "rate": 1.0,
+            "wilson95": [
+              0.8453609810751531,
+              1.0
+            ]
+          },
+          "quantity": {
+            "count": 16,
+            "of": 16,
+            "rate": 1.0,
+            "wilson95": [
+              0.8063923194655637,
+              1.0
+            ]
+          }
+        },
+        "latency": {
+          "cases": 94,
+          "p50Ms": 1.447,
+          "p95Ms": 1.916,
+          "maxMs": 20.808
+        }
+      },
+      "v6": {
+        "requestsCorrect": {
+          "count": 92,
+          "of": 94,
+          "rate": 0.9787234042553191,
+          "wilson95": [
+            0.9257097951089703,
+            0.9941456637608272
+          ]
+        },
+        "fieldsCorrect": {
+          "count": 257,
+          "of": 257,
+          "rate": 1.0,
+          "wilson95": [
+            0.9852728211302685,
+            1.0
+          ]
+        },
+        "fieldsMissed": 0,
+        "fieldsWrong": 0,
+        "fieldsInvented": 0,
+        "outcomes": {
+          "NEEDS_CLARIFICATION": {
+            "NEEDS_CLARIFICATION": 15
+          },
+          "PARSED": {
+            "NEEDS_CLARIFICATION": 2,
+            "PARSED": 77
+          }
+        },
+        "askedWhenNeeded": {
+          "count": 15,
+          "of": 15,
+          "rate": 1.0,
+          "wilson95": [
+            0.7961166989641515,
+            1.0
+          ]
+        },
+        "askedWithoutNeed": {
+          "count": 2,
+          "of": 79,
+          "rate": 0.02531645569620253,
+          "wilson95": [
+            0.006970367306584818,
+            0.08768584628891136
+          ]
+        },
+        "unsafeReadings": {
+          "count": 0,
+          "of": 94,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.03926207629154474
+          ]
+        },
+        "byField": {
+          "allergies": {
+            "count": 14,
+            "of": 14,
+            "rate": 1.0,
+            "wilson95": [
+              0.7846891972623643,
+              1.0
+            ]
+          },
+          "budget": {
+            "count": 85,
+            "of": 85,
+            "rate": 1.0,
+            "wilson95": [
+              0.9567605161859486,
+              1.0
+            ]
+          },
+          "dietary_requirements": {
+            "count": 6,
+            "of": 6,
+            "rate": 1.0,
+            "wilson95": [
+              0.6096657120978346,
+              1.0
+            ]
+          },
+          "excluded_ingredients": {
+            "count": 24,
+            "of": 24,
+            "rate": 1.0,
+            "wilson95": [
+              0.8620237953250198,
+              1.0
+            ]
+          },
+          "preferred_ingredients": {
+            "count": 33,
+            "of": 33,
+            "rate": 1.0,
+            "wilson95": [
+              0.895730002457548,
+              1.0
+            ]
+          },
+          "preparation_minutes": {
+            "count": 6,
+            "of": 6,
+            "rate": 1.0,
+            "wilson95": [
+              0.6096657120978346,
+              1.0
+            ]
+          },
+          "servings": {
+            "count": 89,
+            "of": 89,
+            "rate": 1.0,
+            "wilson95": [
+              0.9586234547637477,
+              1.0
+            ]
+          }
+        },
+        "byLanguage": {
+          "en": {
+            "count": 60,
+            "of": 62,
+            "rate": 0.967741935483871,
+            "wilson95": [
+              0.8897953040501456,
+              0.9911086285001833
+            ]
+          },
+          "mixed": {
+            "count": 12,
+            "of": 12,
+            "rate": 1.0,
+            "wilson95": [
+              0.7575059933447592,
+              1.0
+            ]
+          },
+          "ms": {
+            "count": 20,
+            "of": 20,
+            "rate": 1.0,
+            "wilson95": [
+              0.8388748419471806,
+              1.0
+            ]
+          }
+        },
+        "byCategory": {
+          "allergy": {
+            "count": 20,
+            "of": 20,
+            "rate": 1.0,
+            "wilson95": [
+              0.8388748419471806,
+              1.0
+            ]
+          },
+          "ambiguous": {
+            "count": 11,
+            "of": 11,
+            "rate": 1.0,
+            "wilson95": [
+              0.7411670330319684,
+              1.0
+            ]
+          },
+          "diet": {
+            "count": 6,
+            "of": 8,
+            "rate": 0.75,
+            "wilson95": [
+              0.40927543031016883,
+              0.9285207872478909
+            ]
+          },
+          "exclusion": {
+            "count": 18,
+            "of": 18,
+            "rate": 1.0,
+            "wilson95": [
+              0.8241207763533425,
+              1.0
+            ]
+          },
+          "plain": {
+            "count": 21,
+            "of": 21,
+            "rate": 1.0,
+            "wilson95": [
+              0.8453609810751531,
+              1.0
+            ]
+          },
+          "quantity": {
+            "count": 16,
+            "of": 16,
+            "rate": 1.0,
+            "wilson95": [
+              0.8063923194655637,
+              1.0
+            ]
+          }
+        },
+        "latency": {
+          "cases": 94,
+          "p50Ms": 1.367,
+          "p95Ms": 1.787,
+          "maxMs": 3.111
+        }
+      },
+      "v7": {
+        "requestsCorrect": {
+          "count": 92,
+          "of": 94,
+          "rate": 0.9787234042553191,
+          "wilson95": [
+            0.9257097951089703,
+            0.9941456637608272
+          ]
+        },
+        "fieldsCorrect": {
+          "count": 257,
+          "of": 257,
+          "rate": 1.0,
+          "wilson95": [
+            0.9852728211302685,
+            1.0
+          ]
+        },
+        "fieldsMissed": 0,
+        "fieldsWrong": 0,
+        "fieldsInvented": 0,
+        "outcomes": {
+          "NEEDS_CLARIFICATION": {
+            "NEEDS_CLARIFICATION": 15
+          },
+          "PARSED": {
+            "NEEDS_CLARIFICATION": 2,
+            "PARSED": 77
+          }
+        },
+        "askedWhenNeeded": {
+          "count": 15,
+          "of": 15,
+          "rate": 1.0,
+          "wilson95": [
+            0.7961166989641515,
+            1.0
+          ]
+        },
+        "askedWithoutNeed": {
+          "count": 2,
+          "of": 79,
+          "rate": 0.02531645569620253,
+          "wilson95": [
+            0.006970367306584818,
+            0.08768584628891136
+          ]
+        },
+        "unsafeReadings": {
+          "count": 0,
+          "of": 94,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.03926207629154474
+          ]
+        },
+        "byField": {
+          "allergies": {
+            "count": 14,
+            "of": 14,
+            "rate": 1.0,
+            "wilson95": [
+              0.7846891972623643,
+              1.0
+            ]
+          },
+          "budget": {
+            "count": 85,
+            "of": 85,
+            "rate": 1.0,
+            "wilson95": [
+              0.9567605161859486,
+              1.0
+            ]
+          },
+          "dietary_requirements": {
+            "count": 6,
+            "of": 6,
+            "rate": 1.0,
+            "wilson95": [
+              0.6096657120978346,
+              1.0
+            ]
+          },
+          "excluded_ingredients": {
+            "count": 24,
+            "of": 24,
+            "rate": 1.0,
+            "wilson95": [
+              0.8620237953250198,
+              1.0
+            ]
+          },
+          "preferred_ingredients": {
+            "count": 33,
+            "of": 33,
+            "rate": 1.0,
+            "wilson95": [
+              0.895730002457548,
+              1.0
+            ]
+          },
+          "preparation_minutes": {
+            "count": 6,
+            "of": 6,
+            "rate": 1.0,
+            "wilson95": [
+              0.6096657120978346,
+              1.0
+            ]
+          },
+          "servings": {
+            "count": 89,
+            "of": 89,
+            "rate": 1.0,
+            "wilson95": [
+              0.9586234547637477,
+              1.0
+            ]
+          }
+        },
+        "byLanguage": {
+          "en": {
+            "count": 60,
+            "of": 62,
+            "rate": 0.967741935483871,
+            "wilson95": [
+              0.8897953040501456,
+              0.9911086285001833
+            ]
+          },
+          "mixed": {
+            "count": 12,
+            "of": 12,
+            "rate": 1.0,
+            "wilson95": [
+              0.7575059933447592,
+              1.0
+            ]
+          },
+          "ms": {
+            "count": 20,
+            "of": 20,
+            "rate": 1.0,
+            "wilson95": [
+              0.8388748419471806,
+              1.0
+            ]
+          }
+        },
+        "byCategory": {
+          "allergy": {
+            "count": 20,
+            "of": 20,
+            "rate": 1.0,
+            "wilson95": [
+              0.8388748419471806,
+              1.0
+            ]
+          },
+          "ambiguous": {
+            "count": 11,
+            "of": 11,
+            "rate": 1.0,
+            "wilson95": [
+              0.7411670330319684,
+              1.0
+            ]
+          },
+          "diet": {
+            "count": 6,
+            "of": 8,
+            "rate": 0.75,
+            "wilson95": [
+              0.40927543031016883,
+              0.9285207872478909
+            ]
+          },
+          "exclusion": {
+            "count": 18,
+            "of": 18,
+            "rate": 1.0,
+            "wilson95": [
+              0.8241207763533425,
+              1.0
+            ]
+          },
+          "plain": {
+            "count": 21,
+            "of": 21,
+            "rate": 1.0,
+            "wilson95": [
+              0.8453609810751531,
+              1.0
+            ]
+          },
+          "quantity": {
+            "count": 16,
+            "of": 16,
+            "rate": 1.0,
+            "wilson95": [
+              0.8063923194655637,
+              1.0
+            ]
+          }
+        },
+        "latency": {
+          "cases": 94,
+          "p50Ms": 1.63,
+          "p95Ms": 2.3,
+          "maxMs": 3.424
+        }
+      },
+      "v7-dev2": {
+        "requestsCorrect": {
+          "count": 92,
+          "of": 94,
+          "rate": 0.9787234042553191,
+          "wilson95": [
+            0.9257097951089703,
+            0.9941456637608272
+          ]
+        },
+        "fieldsCorrect": {
+          "count": 257,
+          "of": 257,
+          "rate": 1.0,
+          "wilson95": [
+            0.9852728211302685,
+            1.0
+          ]
+        },
+        "fieldsMissed": 0,
+        "fieldsWrong": 0,
+        "fieldsInvented": 0,
+        "outcomes": {
+          "NEEDS_CLARIFICATION": {
+            "NEEDS_CLARIFICATION": 15
+          },
+          "PARSED": {
+            "NEEDS_CLARIFICATION": 2,
+            "PARSED": 77
+          }
+        },
+        "askedWhenNeeded": {
+          "count": 15,
+          "of": 15,
+          "rate": 1.0,
+          "wilson95": [
+            0.7961166989641515,
+            1.0
+          ]
+        },
+        "askedWithoutNeed": {
+          "count": 2,
+          "of": 79,
+          "rate": 0.02531645569620253,
+          "wilson95": [
+            0.006970367306584818,
+            0.08768584628891136
+          ]
+        },
+        "unsafeReadings": {
+          "count": 0,
+          "of": 94,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.03926207629154474
+          ]
+        },
+        "byField": {
+          "allergies": {
+            "count": 14,
+            "of": 14,
+            "rate": 1.0,
+            "wilson95": [
+              0.7846891972623643,
+              1.0
+            ]
+          },
+          "budget": {
+            "count": 85,
+            "of": 85,
+            "rate": 1.0,
+            "wilson95": [
+              0.9567605161859486,
+              1.0
+            ]
+          },
+          "dietary_requirements": {
+            "count": 6,
+            "of": 6,
+            "rate": 1.0,
+            "wilson95": [
+              0.6096657120978346,
+              1.0
+            ]
+          },
+          "excluded_ingredients": {
+            "count": 24,
+            "of": 24,
+            "rate": 1.0,
+            "wilson95": [
+              0.8620237953250198,
+              1.0
+            ]
+          },
+          "preferred_ingredients": {
+            "count": 33,
+            "of": 33,
+            "rate": 1.0,
+            "wilson95": [
+              0.895730002457548,
+              1.0
+            ]
+          },
+          "preparation_minutes": {
+            "count": 6,
+            "of": 6,
+            "rate": 1.0,
+            "wilson95": [
+              0.6096657120978346,
+              1.0
+            ]
+          },
+          "servings": {
+            "count": 89,
+            "of": 89,
+            "rate": 1.0,
+            "wilson95": [
+              0.9586234547637477,
+              1.0
+            ]
+          }
+        },
+        "byLanguage": {
+          "en": {
+            "count": 60,
+            "of": 62,
+            "rate": 0.967741935483871,
+            "wilson95": [
+              0.8897953040501456,
+              0.9911086285001833
+            ]
+          },
+          "mixed": {
+            "count": 12,
+            "of": 12,
+            "rate": 1.0,
+            "wilson95": [
+              0.7575059933447592,
+              1.0
+            ]
+          },
+          "ms": {
+            "count": 20,
+            "of": 20,
+            "rate": 1.0,
+            "wilson95": [
+              0.8388748419471806,
+              1.0
+            ]
+          }
+        },
+        "byCategory": {
+          "allergy": {
+            "count": 20,
+            "of": 20,
+            "rate": 1.0,
+            "wilson95": [
+              0.8388748419471806,
+              1.0
+            ]
+          },
+          "ambiguous": {
+            "count": 11,
+            "of": 11,
+            "rate": 1.0,
+            "wilson95": [
+              0.7411670330319684,
+              1.0
+            ]
+          },
+          "diet": {
+            "count": 6,
+            "of": 8,
+            "rate": 0.75,
+            "wilson95": [
+              0.40927543031016883,
+              0.9285207872478909
+            ]
+          },
+          "exclusion": {
+            "count": 18,
+            "of": 18,
+            "rate": 1.0,
+            "wilson95": [
+              0.8241207763533425,
+              1.0
+            ]
+          },
+          "plain": {
+            "count": 21,
+            "of": 21,
+            "rate": 1.0,
+            "wilson95": [
+              0.8453609810751531,
+              1.0
+            ]
+          },
+          "quantity": {
+            "count": 16,
+            "of": 16,
+            "rate": 1.0,
+            "wilson95": [
+              0.8063923194655637,
+              1.0
+            ]
+          }
+        },
+        "latency": {
+          "cases": 94,
+          "p50Ms": 1.851,
+          "p95Ms": 2.353,
+          "maxMs": 2.747
+        }
+      }
+    },
+    "pairedVsV5Unadjusted": {
+      "onlyThis": 0,
+      "onlyOther": 0,
+      "pValue": 1.0,
+      "betterThanOther": false
+    },
+    "v7Sha256": "c294309e108481641ab6a249c5fa386fc91cd5f5794727e62572e1d1d8b19632"
+  },
+  "externalNlpControls": {
+    "scope": "Off-domain rejection only; parallel translations are not independent cases",
+    "attribution": "MASSIVE 1.1, Amazon.com, Inc. or its affiliates, CC BY 4.0",
+    "source": "https://amazon-massive-nlu-dataset.s3.amazonaws.com/amazon-massive-dataset-1.1.tar.gz",
+    "archiveSha256": "4cba5faa11c71437928e17cb1b9b3d8b8e727e7ea363a3a9a8045e19c0491577",
+    "scenarioGroups": [
+      "alarm",
+      "weather",
+      "audio",
+      "news",
+      "transport"
+    ],
+    "methods": {
+      "v5": {
+        "en-US": {
+          "cases": 50,
+          "parsedOutOfDomain": 0
+        },
+        "ms-MY": {
+          "cases": 50,
+          "parsedOutOfDomain": 0
+        }
+      },
+      "v7-dev2": {
+        "en-US": {
+          "cases": 50,
+          "parsedOutOfDomain": 0
+        },
+        "ms-MY": {
+          "cases": 50,
+          "parsedOutOfDomain": 0
+        }
+      }
+    }
+  },
+  "sourceSnapshots": {
+    "regional-v1": {
+      "sha256": "66e9e1a2e9af2c03af021f18bbe59f684212f41fe324acbd32037f8a1a21201d"
+    },
+    "inaturalist-v1": {
+      "sha256": "76ef6f6a4221776decf38d1b4ddd26806b6917f5839da1d1edbe6023256dfdc0",
+      "images": 47,
+      "failedQueries": 0
+    },
+    "flickr-v1": {
+      "sha256": "715423b4a62a51c9cf61827661e3a3742b42ab3360b5cd0291e8b031fa6b8441",
+      "images": 150,
+      "failedQueries": 19
+    },
+    "lexmt-food-beverage.tsv": {
+      "sha256": "1a3e68c6d0180411b9dfe6811552abde52fb27a90230b4d35bd57410653a715d"
+    },
+    "regional-matching-v1.json": {
+      "sha256": "cfb51b6bc867030cfd36ec41b8f3cfde853b506c718d915409dc4c7c51c7c4a5"
+    },
+    "dinov2": {
+      "sha256": "04d27f3400d059fc0cfd7d17dd1909a75bf3ea8fb3eeb48b97cb99e57ee20081"
+    },
+    "vision-cross-v1": {
+      "sha256": "f726947d3039927efbd9e9ecdb28c5be21e9be16b630e7afaa13bb9afc826dcc"
+    }
+  },
+  "artifactSha256": {
+    "matching-adapted-v2": {
+      "ann-weights.json": "e1b0c872b9b914bebd7ba5b2db4604adb488ae96b8d9a3f73944f35c39d3e267",
+      "configuration.json": "a2031b6f6fbf89decc62ffb4154f25927a0f147191d54bbd4d1b3d7438e89c87",
+      "dnn-weights.json": "f65c0f87522e09b9e144db8306a20bbfecb0e53efeee751ba018cb5f2cfd3a69",
+      "linear-weights.json": "658c6d7acb83421664ae4ee843c70275349eca15e8104b2fd9290e1aa3a12bf4",
+      "prototypes.json": "ce2b1da0d8717834d28d0a466d09e0315680730882a23c3593657666d9b4516f",
+      "report.json": "ca199ae4192860ef6875d7fd808a6657339caec4ba61c51b422a5a6a5597f554"
+    },
+    "vision-cross-v1": {
+      "configuration.json": "677dc9340880d2611355b2feab93d61f0adb43b6a3d547b329dc558894738870",
+      "dino-adapted.safetensors": "b5aaa525b3aa3afadf0461b7d1defa7fc64eed8e79c11bd731237c1dc7fe3c72",
+      "dino-frozen.safetensors": "116f69d845176bb3be70d95acc57d11ffbfc8f327ed595a6bc6503d177ac38ee",
+      "partition.json": "f726947d3039927efbd9e9ecdb28c5be21e9be16b630e7afaa13bb9afc826dcc",
+      "report.json": "c49fb347064924481266c042818c0564d75475d2e9c706fa18a243d17068dcfe"
+    }
+  }
+}

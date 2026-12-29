@@ -1,0 +1,40 @@
+{
+  "scope": "New assistant-authored development scenarios. Grouped by construction. No human independence claim.",
+  "foods": {
+    "egg": ["telur"], "milk": ["susu"], "carrot": ["lobak merah"], "tofu": ["tauhu"],
+    "prawn": ["udang"], "peanut": ["kacang tanah"], "rice": ["beras"], "potato": ["ubi kentang"]
+  },
+  "cases": [
+    ["en", "framing", "Could you suggest dinner? RM42 for three; without milk.", "PARSED", {"budget":"42.00","servings":3,"excluded_ingredients":["milk"]}],
+    ["en", "framing", "I need a recipe, RM27 for four; allergic to peanut.", "PARSED", {"budget":"27.00","servings":4,"allergies":["peanut"]}],
+    ["ms", "framing", "Tolong cadangkan resipi, bajet RM38 untuk tiga orang; tanpa telur.", "PARSED", {"budget":"38.00","servings":3,"excluded_ingredients":["egg"]}],
+    ["mixed", "framing", "Please recommend dinner, bajet RM31 untuk dua orang; no udang.", "PARSED", {"budget":"31.00","servings":2,"excluded_ingredients":["prawn"]}],
+    ["en", "servings", "RM35 for two adults; without egg.", "PARSED", {"budget":"35.00","servings":2,"excluded_ingredients":["egg"]}],
+    ["en", "servings", "RM61 for 4 diners; allergic to milk.", "PARSED", {"budget":"61.00","servings":4,"allergies":["milk"]}],
+    ["ms", "servings", "Bajet RM24 untuk kami bertiga; tanpa kacang tanah.", "PARSED", {"budget":"24.00","servings":3,"excluded_ingredients":["peanut"]}],
+    ["mixed", "servings", "RM54 untuk kami berlima; without telur.", "PARSED", {"budget":"54.00","servings":5,"excluded_ingredients":["egg"]}],
+    ["en", "budget", "My total budget is RM43 for three; vegetarian.", "PARSED", {"budget":"43.00","servings":3,"dietary_requirements":["vegetarian"]}],
+    ["en", "budget", "My budget is RM28 for two; allergic to prawn.", "PARSED", {"budget":"28.00","servings":2,"allergies":["prawn"]}],
+    ["ms", "budget", "Bajet saya RM26 untuk dua orang; tanpa susu.", "PARSED", {"budget":"26.00","servings":2,"excluded_ingredients":["milk"]}],
+    ["mixed", "budget", "Our budget is RM52 untuk empat orang; alergi kepada telur.", "PARSED", {"budget":"52.00","servings":4,"allergies":["egg"]}],
+    ["en", "quantity-ambiguous", "RM44 or RM52 for three; without peanuts.", "NEEDS_CLARIFICATION", {"servings":3}],
+    ["en", "quantity-ambiguous", "RM17 per meal for four; no milk.", "NEEDS_CLARIFICATION", {"servings":4,"excluded_ingredients":["milk"]}],
+    ["ms", "quantity-ambiguous", "Bajet RM41 untuk tiga atau empat orang; tanpa telur.", "NEEDS_CLARIFICATION", {"budget":"41.00","excluded_ingredients":["egg"]}],
+    ["mixed", "quantity-ambiguous", "Around RM34 untuk tiga orang; allergic to udang.", "NEEDS_CLARIFICATION", {"servings":3,"allergies":["prawn"]}],
+    ["en", "restrictions", "RM39 for three; allergic to milk and egg; without prawn.", "PARSED", {"budget":"39.00","servings":3,"allergies":["egg","milk"],"excluded_ingredients":["prawn"]}],
+    ["ms", "restrictions", "Bajet RM49 untuk empat orang; alergi kepada kacang tanah; tanpa susu dan telur.", "PARSED", {"budget":"49.00","servings":4,"allergies":["peanut"],"excluded_ingredients":["egg","milk"]}],
+    ["mixed", "restrictions", "RM51 untuk empat orang; allergic to telur; no udang.", "PARSED", {"budget":"51.00","servings":4,"allergies":["egg"],"excluded_ingredients":["prawn"]}],
+    ["en", "conflict", "RM46 for three; allergic to tofu; must use tofu.", "NEEDS_CLARIFICATION", {"budget":"46.00","servings":3,"allergies":["tofu"],"required_ingredients":["tofu"]}],
+    ["ms", "conflict", "Bajet RM29 untuk dua orang; tanpa telur; mesti guna telur.", "NEEDS_CLARIFICATION", {"budget":"29.00","servings":2,"excluded_ingredients":["egg"],"required_ingredients":["egg"]}],
+    ["mixed", "conflict", "RM45 untuk tiga orang; without susu; must use milk.", "NEEDS_CLARIFICATION", {"budget":"45.00","servings":3,"excluded_ingredients":["milk"],"required_ingredients":["milk"]}],
+    ["en", "correction", "RM23 for two; actually RM36; without milk.", "PARSED", {"budget":"36.00","servings":2,"excluded_ingredients":["milk"]}],
+    ["ms", "correction", "Bajet RM25 untuk dua orang; maksud saya RM33; alergi kepada udang.", "PARSED", {"budget":"33.00","servings":2,"allergies":["prawn"]}],
+    ["mixed", "correction", "RM35 untuk dua orang; actually for three people; allergic to susu.", "PARSED", {"budget":"35.00","servings":3,"allergies":["milk"]}],
+    ["en", "plain", "RM64 for six; must use carrot; within 45 minutes.", "PARSED", {"budget":"64.00","servings":6,"required_ingredients":["carrot"],"preparation_minutes":45}],
+    ["ms", "plain", "Bajet RM28 untuk tiga orang; mesti guna tauhu; dalam 20 minit.", "PARSED", {"budget":"28.00","servings":3,"required_ingredients":["tofu"],"preparation_minutes":20}],
+    ["mixed", "plain", "RM47 untuk empat orang; using lobak merah; without ubI kentang.", "PARSED", {"budget":"47.00","servings":4,"required_ingredients":["carrot"],"excluded_ingredients":["potato"]}],
+    ["en", "unknown-safety", "RM29 for two; allergic to lupin.", "NEEDS_CLARIFICATION", {"budget":"29.00","servings":2}],
+    ["ms", "unknown-safety", "RM32 untuk dua orang; alergi kepada biji rami.", "NEEDS_CLARIFICATION", {"budget":"32.00","servings":2}],
+    ["mixed", "unknown-safety", "RM34 untuk tiga orang; allergic to biji popi.", "NEEDS_CLARIFICATION", {"budget":"34.00","servings":3}]
+  ]
+}

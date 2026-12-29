@@ -1,5 +1,9 @@
 # Phase 6 Cognitive engineering study guide
 
+The [real-world readiness follow-up](../evaluation/phase6/REAL-WORLD-READINESS.md)
+adds a loopback browser lab, prototype-adapted matching, a cross-source DINOv2
+comparison, new V7 framing rules and human-localized off-domain controls.
+
 The [recovery experiment record](../evaluation/phase6/RECOVERY-PILOTS.md) follows
 the independent failures. It documents public data acquisition, a four-way
 split, listwise matching, explicit clarification, partial transfer fine-tuning,

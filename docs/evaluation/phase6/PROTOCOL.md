@@ -1,6 +1,6 @@
 # Phase 6 model tests: protocol
 
-Refs [QA-001 #43](https://github.com/Moayed8728/Platera/issues/43). Evaluation owner: Omar Elnamla. Written with AI assistance (Claude Code). **Status: draft. Nobody has accepted it, and every test is closed.**
+Refs [QA-001 #43](https://github.com/Moayed8728/Platera/issues/43). Evaluation owner: Omar Elnamla. Written with AI assistance (Claude Code). **Status, 29 December 2026: Omar Elnamla and Moayed Mohamed accept all rules. Every test is still closed**, because the data and models are not frozen.
 
 The values are in [protocol.json](protocol.json) and the tool is [phase6_evaluation.py](../../../scripts/phase6_evaluation.py). See what still blocks each test with:
 
@@ -23,17 +23,17 @@ The Phase 5 tests are finished. Their rules, data, results and scripts stay as t
 | Rule | | Status |
 |---|---|---|
 | M1 | At least 80% of names answered correctly | Agreed (proposal, section 2.1) |
-| M2 | At most 5% of names without a matching ingredient are given one | **Proposed** |
-| M3 | Better than the best simple method on the same names | **Proposed** |
+| M2 | At most 5% of names without a matching ingredient are given one | Accepted 29 December |
+| M3 | Better than the best simple method on the same names | Accepted 29 December |
 | V1 | At most 5% of unknown photos are named as a vegetable | Agreed (Phase 5: 10 of 200) |
-| V2 | At least 70% of known photos get an answer | **Proposed** |
-| V3 | At least 95% of the answers on known photos are right | **Proposed** |
-| V4 | Better than the best simple method on the same known photos | **Proposed** |
+| V2 | At least 70% of known photos get an answer | Accepted 29 December |
+| V3 | At least 95% of the answers on known photos are right | Accepted 29 December |
+| V4 | Better than the best simple method on the same known photos | Accepted 29 December |
 | N1 | At least 80% of the stated facts are extracted correctly | Agreed (proposal, section 2.1) |
-| N2 | No request is treated as understood while an allergy, diet or exclusion was lost or reversed | **Proposed** |
-| N3 | Better than the released parser on the same requests | **Proposed** |
+| N2 | No request is treated as understood while an allergy, diet or exclusion was lost or reversed | Accepted 29 December |
+| N3 | Better than the released parser on the same requests | Accepted 29 December |
 
-Omar Elnamla and Moayed Mohamed accept, change or remove each proposed rule **before** a test is opened. The agreed limits are the ones the Phase 5 models missed; they are not lowered. "Better" means an exact McNemar test on the same cases with p < 0.05.
+Omar Elnamla accepted the seven new rules personally. Moayed Mohamed accepted them in the team chat, passed on by Omar Elnamla. **No test had been opened, so nobody had seen a result.** The agreed limits are the ones the Phase 5 models missed; they are not lowered. "Better" means an exact McNemar test on the same cases with p < 0.05.
 
 Meeting every rule means only that a model may be considered. It stays off until the project lead decides otherwise in writing. Missing one rule keeps it off.
 
@@ -43,8 +43,8 @@ Meeting every rule means only that a model may be considered. It stays off until
 
 1. Moayed declares each candidate: name, commit, artifact checksums, settings, training data, pretrained source and licence. A candidate is frozen before its test opens.
 2. Omar Elnamla freezes the test data: `freeze` prints the checksum and what is still missing. `leaks` compares the cases with Moayed's development files.
-3. Two people label the names and photos alone, on [blind pages](../../../scripts/phase6_labels.py) that show no proposed answer. Neither may develop the models. Each file needs a statement of how the person worked; without it the tool refuses the file. A third person settles the differences. Generated requests need no labels, because the answer follows from the sentence pattern.
-4. Both accept the checksum that `gate` prints. Moayed authorises the run.
+3. Two people label the names and photos alone, on [blind pages](../../../scripts/phase6_labels.py) that show no proposed answer. Neither may develop the models. Each file needs a statement of how the person worked; without it the tool refuses the file. A third person settles the differences. Generated requests need no labels, because the answer follows from the sentence pattern. A Malay speaker who develops no model checks the Malay and mixed patterns before the data is frozen.
+4. Both accept the checksum that `gate` prints. Moayed authorises the run. **For the request test he has said yes in the team chat (29 December); he still has to declare the parser final.**
 5. `open` writes the inputs without answers and records that the test was used. This happens once, even if something fails afterwards.
 6. Omar Elnamla runs each frozen candidate and saves one line per case: `{"id": ..., "answer": ..., "ms": ...}`, for photos also `"forced"`. A missing answer refuses the whole file, so failures cannot be left out.
 7. `score` writes counts, rates with 95% intervals, comparisons and the decision per rule. It contains no name, photo or request.

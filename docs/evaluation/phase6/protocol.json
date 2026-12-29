@@ -1,6 +1,6 @@
 {
  "protocol": "PHASE6-draft-1",
- "status": "DRAFT. Rules marked PROPOSED are suggestions of the evaluation owner's assistant. The evaluation owner and the project lead decide them before any test is opened.",
+ "status": "The rules are decided. Each test stays closed until its data, models and scoring code are frozen and both people accept the final checksum that the gate prints.",
  "activation": "Meeting every rule only means that a model may be considered. It stays off until the project lead decides otherwise in writing. Failing one rule keeps it off.",
  "studies": {
   "matching": {
@@ -101,14 +101,14 @@
      "at": "most",
      "value": 0.05,
      "text": "At most 5% of names without a matching ingredient are given one",
-     "status": "PROPOSED",
-     "source": null
+     "status": "ACCEPTED",
+     "source": "Accepted before any test was opened: Omar Elnamla on 29 December 2026, and Moayed Mohamed in the team chat, passed on by Omar Elnamla the same day"
     },
     {
      "id": "M3",
      "metric": "betterThanBestSimpleMethod",
-     "status": "PROPOSED",
-     "source": null,
+     "status": "ACCEPTED",
+     "source": "Accepted before any test was opened: Omar Elnamla on 29 December 2026, and Moayed Mohamed in the team chat, passed on by Omar Elnamla the same day",
      "text": "Better than the best simple method on the same names (exact McNemar test, p < 0.05)"
     }
    ],
@@ -179,8 +179,8 @@
      "at": "least",
      "value": 0.7,
      "text": "At least 70% of known photos get an answer",
-     "status": "PROPOSED",
-     "source": null
+     "status": "ACCEPTED",
+     "source": "Accepted before any test was opened: Omar Elnamla on 29 December 2026, and Moayed Mohamed in the team chat, passed on by Omar Elnamla the same day"
     },
     {
      "id": "V3",
@@ -188,14 +188,14 @@
      "at": "least",
      "value": 0.95,
      "text": "At least 95% of the answers on known photos are right",
-     "status": "PROPOSED",
-     "source": null
+     "status": "ACCEPTED",
+     "source": "Accepted before any test was opened: Omar Elnamla on 29 December 2026, and Moayed Mohamed in the team chat, passed on by Omar Elnamla the same day"
     },
     {
      "id": "V4",
      "metric": "betterThanBestSimpleMethod",
-     "status": "PROPOSED",
-     "source": null,
+     "status": "ACCEPTED",
+     "source": "Accepted before any test was opened: Omar Elnamla on 29 December 2026, and Moayed Mohamed in the team chat, passed on by Omar Elnamla the same day",
      "text": "Better than the best simple method on the same known photos (exact McNemar test, p < 0.05)"
     }
    ],
@@ -240,14 +240,14 @@
      "at": "most",
      "value": 0.0,
      "text": "No request is treated as understood while an allergy, diet or exclusion was lost or reversed",
-     "status": "PROPOSED",
-     "source": null
+     "status": "ACCEPTED",
+     "source": "Accepted before any test was opened: Omar Elnamla on 29 December 2026, and Moayed Mohamed in the team chat, passed on by Omar Elnamla the same day"
     },
     {
      "id": "N3",
      "metric": "betterThanBestSimpleMethod",
-     "status": "PROPOSED",
-     "source": null,
+     "status": "ACCEPTED",
+     "source": "Accepted before any test was opened: Omar Elnamla on 29 December 2026, and Moayed Mohamed in the team chat, passed on by Omar Elnamla the same day",
      "text": "Better than the released parser on the same requests (exact McNemar test, p < 0.05)"
     }
    ],

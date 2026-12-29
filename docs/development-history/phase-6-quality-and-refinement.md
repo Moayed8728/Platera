@@ -153,3 +153,17 @@ protected test had been opened when this was written.
 Later the same day Moayed asked to go on without any human check, and Omar Elnamla confirmed that the lecturer approved this
 specific change. [Amendment 3](../evaluation/phase6/AI-ONLY-AMENDMENT.md) replaced the human sample with a second blind AI session.
 An AI never changes a source answer; disputed cases were left out. All three tests were then frozen.
+
+## 30 December: results of the final model tests
+
+Both owners accepted the three checksums, Moayed authorised one run of each, and all three tests were run once on new material.
+**No candidate passed.** On AI-checked answers, the ANN had 51% and the DNN 51% of 405 names right (rule: 80%), and neither was
+clearly better than RapidFuzz (49%). The best photo model named 70% of the vegetables correctly, but every candidate called at least
+28% of the other photos a vegetable (rule: at most 5%). The V6 parser read 91% of the facts right, but had 4 unsafe readings
+(rule: none).
+
+**Lesson:** the ANN, the DNN and the photo models had 92% to 99.7% on practice data. Most likely that data was too similar to the
+training data to show how a model works on new sources. Next time, a part of the practice data should come from a source that the training never saw.
+
+All neural models stay off. See the [report](../handovers/PHASE6-INDEPENDENT-EVALUATION.md#decisions-per-candidate) and one
+acceptance record per candidate in [docs/evaluation/phase6](../evaluation/phase6/).

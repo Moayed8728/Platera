@@ -1,12 +1,13 @@
 """Phase 6 answers with less manual work (amendment 1 of docs/evaluation/phase6/LABEL-AMENDMENT.md).
 
-    python scripts/phase6_checks.py page  <matching|vision> --data <private folder> --person <name> --out <new>.html [--after first.json]
-    python scripts/phase6_checks.py merge <matching|vision> --data <private folder> --first A.json --second B.json --out <new folder>
+    python scripts/phase6_checks.py page  <matching|vision> --data <private folder> --person <name> --out <new>.html [--after first.json] [--lookup]
+    python scripts/phase6_checks.py merge <matching|vision> --data <private folder> --first A.json --second B.json --out <new folder> [--lookup]
 
 The first person checks every case that needs a person. The second person gets their page `--after` that: every case where
 the first person and the source differ or the source is not a person, a fixed random fifth of the rest, and nothing that
 shows which is which. Neither may develop a model or use AI. `merge` counts votes, applies the quality limits that were
-fixed in advance, and prints counts only. Everything stays in a private folder outside Git.
+fixed in advance, and prints counts only. `--lookup` follows amendment 2: a person may look a food up without AI, and "I don't
+know" is no vote. Everything stays in a private folder outside Git.
 """
 import argparse
 import html
@@ -27,6 +28,9 @@ LIMIT = {"matching": 0.10, "vision": 0.05}  # most that may differ in the random
 CONTROLS_MISSED = 0.05
 STATEMENT = {"judgedMyself": "I judged every photo myself, by what I see. No AI and no other person chose for me.",
              "doNotDevelopModels": "I do not develop the models that will be tested."}
+DONT_KNOW = "DON'T KNOW"
+LOOKED_UP = ("lookedUpAsAllowed", "I looked foods up only in dictionaries, recipes, shops or pictures. No AI answer or summary, no translation app, "
+             "no online encyclopedia or food database.")
 
 
 def order(rows, salt):
@@ -66,14 +70,14 @@ def merge_names(rows, vocabulary, first, second):
         raise Refused("An answer file does not cover exactly its names")
     final, left_out, repeated, differ = {}, [], 0, 0
     for row in people:
-        key, votes = row["id"], [first[row["id"]]]
+        key, votes = row["id"], [first[row["id"]]] if first[row["id"]] != DONT_KNOW else []
         if row["origin"] != "WRITTEN_BY_ASSISTANT":  # an assistant's proposal is not a vote
             votes.append(row["label"])
         if key in needed:
-            votes.append(second[key])
+            votes += [second[key]] if second[key] != DONT_KNOW else []
             if row["origin"] != "WRITTEN_BY_ASSISTANT" and first[key] == row["label"]:
                 repeated, differ = repeated + 1, differ + (second[key] != first[key])
-        answer, count = Counter(votes).most_common(1)[0]
+        answer, count = Counter(votes).most_common(1)[0] if votes else (None, 0)
         if count >= 2:
             final[key] = answer
         else:
@@ -86,6 +90,7 @@ def merge_names(rows, vocabulary, first, second):
         if answer != "LEFT OUT":
             result.append({**row, "label": answer})
     return result, {"checkedByFirst": len(first), "checkedBySecond": len(second), "answersFromOriginalName": sum(r["origin"] == "MACHINE_MADE" for r in result),
+                    "notKnown": [sum(value == DONT_KNOW for value in answers.values()) for answers in (first, second)],
                     "noMajority": len(left_out), "leftOut": len(rows) - len(result), "repeated": repeated, "repeatedDifferent": differ,
                     "changedFromSource": sum(a["label"] != b["label"] for a in rows for b in result if a["id"] == b["id"])}
 
@@ -211,9 +216,33 @@ def require_statement(path, found, wanted):
         raise Refused(f"{path.name}: the statement lacks {', '.join(missing)}")
 
 
-def read_names(path, people):
-    labels = blind.read_labels(path, "matching", people)
-    return labels["labels"] if isinstance(labels, dict) and "labels" in labels else labels
+def names_page(people, person, lookup):
+    """The blind page. With look-up it gets an "I don't know" button, one more statement and its own saved progress."""
+    text = blind.page("matching", people, person)
+    if not lookup:
+        return text
+    changes = {
+        "Work alone and without AI.": "Work alone and without AI. If you do not know a food, look it up in a dictionary, a recipe, a shop or pictures. "
+                                      "Do not use AI answers or summaries, translation apps, online encyclopedias or food databases. Never guess.",
+        "key='platera-phase6-'": "DK=" + json.dumps(DONT_KNOW) + ",key='platera-phase6-lookup-'",
+        '<button id="none">': '<button id="dk">I looked, but I still don\'t know</button><button id="none">',
+        "$('ask').className=L==='?'?": "const k=s.notes[M[i].id]===DK;$('dk').className=k?'on':'';$('ask').className=L==='?'&&!k?",
+        "function choose(v){": "function choose(v,dk){const n=M[i].id;if(dk)s.notes[n]=DK;else if(s.notes[n]===DK)delete s.notes[n];",
+        "$('ask').onclick=": "$('dk').onclick=()=>choose('?',true);$('ask').onclick=",
+        "<label>Date you finished": f'<label><input type="checkbox" data-s="{LOOKED_UP[0]}"> {html.escape(LOOKED_UP[1])}</label><label>Date you finished'}
+    for old, new in changes.items():
+        if text.count(old) != 1:
+            raise Refused(f"The blind page has changed near {old}")
+        text = text.replace(old, new)
+    return text
+
+
+def read_names(path, people, lookup=False):
+    found = blind.read_labels(path, "matching", people)
+    if not lookup:
+        return found["labels"]
+    require_statement(path, found, (LOOKED_UP[0],))
+    return {key: DONT_KNOW if value == blind.ASK and found["notes"].get(key) == DONT_KNOW else value for key, value in found["labels"].items()}
 
 
 def quality(study, record):
@@ -234,6 +263,7 @@ def main(argv=None):
         command.add_argument("study", choices=("matching", "vision"))
         command.add_argument("--data", type=Path, required=True)
         command.add_argument("--out", type=Path, required=True)
+        command.add_argument("--lookup", action="store_true", help="amendment 2; only after both owners accepted it")
         if name == "page":
             command.add_argument("--person", required=True)
             command.add_argument("--after", type=Path)
@@ -246,11 +276,11 @@ def main(argv=None):
         names = args.study == "matching"
         people = names_to_check(rows, vocabulary) if names else None
         earlier = args.after if args.command == "page" else args.first
-        first = None if earlier is None else read_names(earlier, people) if names else read_photos(earlier, rows)
+        first = None if earlier is None else read_names(earlier, people, args.lookup) if names else read_photos(earlier, rows)
         if args.command == "page":
             if names:
                 shown = people if first is None else second_names(people, first)
-                text = blind.page("matching", shown, args.person)
+                text = names_page(shown, args.person, args.lookup)
                 print(f"{len(shown)} names for {args.person}")
             else:
                 kept = None if first is None else {key for key, value in by_group(first, rows)[0].items() if value}
@@ -261,12 +291,12 @@ def main(argv=None):
         if load(args.first)["person"].strip().casefold() == load(args.second)["person"].strip().casefold():
             raise Refused("Two different people are needed")
         if names:
-            final, record = merge_names(rows, vocabulary, first, read_names(args.second, second_names(people, first)))
+            final, record = merge_names(rows, vocabulary, first, read_names(args.second, second_names(people, first), args.lookup))
         else:
             kept = {key for key, value in by_group(first, rows)[0].items() if value}
             final, record = merge_photos(rows, first, read_photos(args.second, rows, kept))
         problems = quality(args.study, record)
-        record = {"amendment": "docs/evaluation/phase6/LABEL-AMENDMENT.md", "people": [load(path)["person"] for path in (args.first, args.second)],
+        record = {"amendment": "docs/evaluation/phase6/LABEL-AMENDMENT.md", "lookup": args.lookup, "people": [load(path)["person"] for path in (args.first, args.second)],
                   "statements": [load(path)["statement"] for path in (args.first, args.second)], **record, "cases": len(final), "problems": problems}
         args.out.mkdir(parents=True)
         write_new(args.out / "record.json", record)

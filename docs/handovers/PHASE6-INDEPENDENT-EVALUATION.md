@@ -36,10 +36,12 @@ For Moayed Mohamed (lead). 28 December 2026, Omar Elnamla, branch `feature/admin
 | Test | Ready | Missing |
 |---|---|---|
 | Requests | 243 sentences, final parser V6 and the Phase 5 parser, scoring code | 1. A Malay speaker checks 23 sentences. 2. Both accept the final checksum |
-| Names | 471 names, all seven methods, scoring code | 1. Omar Elnamla's answers. 2. The second person's part. 3. Both accept the final checksum |
-| Photos | 1,310 photos (760 needed, some will be left out), all five methods, scoring code | The same three steps as for names |
+| Names | 471 names, all seven methods, scoring code | 1. The first person's answers. 2. The second person's part. 3. Both accept the final checksum |
+| Photos | 1,310 photos (760 needed, some will be left out), all five methods, scoring code | 1. **A new first person:** Omar Elnamla missed 5 of 89 control photos on 30 December (5.6%, limit 5%). 2. The second person's part. 3. Both accept the final checksum |
 
 **Less manual work, asked for by Moayed:** [Amendment 1](../evaluation/phase6/LABEL-AMENDMENT.md) is accepted by both and keeps every pass rule. Omar Elnamla checks 308 names and about 1,100 photos, 12 at a time, and the second person repeats about 75 to 120 names and 190 photos. A third person is no longer needed. The pages and the merging were tried with simulated clicks.
+
+**30 December:** the team does not know many of the foods and has no Malay speaker. [Amendment 2](../evaluation/phase6/LOOKUP-AMENDMENT.md) proposes looking foods up without AI, and an English-only request test if no Malay speaker is found by 10 January. Both owners still have to decide. A names file filled in by an AI tool was refused and not used.
 
 **No second person and no Malay speaker has been found yet.** One person can do both if they speak good Malay and develop no model or parser.
 

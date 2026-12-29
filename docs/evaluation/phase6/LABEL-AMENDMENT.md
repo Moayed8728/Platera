@@ -2,7 +2,7 @@
 
 For Moayed Mohamed and Omar Elnamla, who both decide. 29 December 2026. Refs #43. Asked for by Moayed, prepared for Omar Elnamla with AI assistance (Claude Code).
 
-**Status: accepted by Omar Elnamla, waiting for Moayed. It counts only when both accept it, before any test is opened. Until then, step 3 of the [protocol](PROTOCOL.md#order-of-work) stands. No test has been opened.**
+**Status: accepted by Omar Elnamla and explicitly approved by Moayed in the final engineering assignment on 29 December 2026, before any protected test opened. Amendment 1 now governs step 3 of the [protocol](PROTOCOL.md#order-of-work). No human labels or test results are supplied by this approval.**
 
 **It changes only who checks which answers.** The models, the acceptance rules M1 to N3, the minimum sizes and the scoring code stay the same. No AI and no tested model gives or checks an answer.
 
@@ -62,4 +62,4 @@ The Malay check cannot be replaced: an AI assistant wrote the sentence patterns,
 | Person | Decision |
 |---|---|
 | Omar Elnamla | **Accepted, 29 December 2026** |
-| Moayed Mohamed | Pending |
+| Moayed Mohamed | **Accepted, 29 December 2026**, explicitly stated in the final engineering assignment. |

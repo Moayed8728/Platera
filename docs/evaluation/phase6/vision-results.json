@@ -1,0 +1,1480 @@
+{
+ "protocol": "PHASE6-draft-1",
+ "study": "vision",
+ "studySha256": "23000d02fa9e279a6d602dce7045857407eece2428f7b25c921a734daffae76e",
+ "dataSha256": "fd5f6caf0c70bcebbe2287ec66600090593f614e3f1c2b520e5724dd36f21ea2",
+ "predictionSha256": {
+  "colour-texture": "d84913d26630ad61dfff09d123aec2664db8d85f1237e98fa9c058c8b1b9e4ba",
+  "phase5-cnn-gate-v3": "fad4bdd2de6d9157cb787ab9f96509bae1d98d263ae9a85e543902a7b3b81c9f",
+  "custom-improved": "34774f34d28872468eb61e7d51e500513f8681cca6f3115c4bc7ad32cc74e999",
+  "mobilenetv3": "48538277508d88dc0f8335ade50de77c311faa00cf26bb20c74de8bead3c53d0",
+  "efficientnet-b0": "986fad81c55ee736b4c0256ebe4ffdd4aec292332c176876b1d07fbec98cda02"
+ },
+ "activation": "None. Only a separate written decision by the project lead switches a model on.",
+ "methods": {
+  "colour-texture": {
+   "knownAccuracy": {
+    "count": 120,
+    "of": 396,
+    "rate": 0.30303030303030304,
+    "wilson95": [
+     0.25983716379959726,
+     0.3500081972589792
+    ]
+   },
+   "macroF1": 0.29014537630242687,
+   "perClass": {
+    "brinjal": {
+     "precision": 0.6857142857142857,
+     "recall": 0.36363636363636365,
+     "f1": 0.4752475247524753,
+     "photos": 66,
+     "accepted": {
+      "count": 11,
+      "of": 66,
+      "rate": 0.16666666666666666,
+      "wilson95": [
+       0.09569583347617375,
+       0.27430587119952043
+      ]
+     }
+    },
+    "carrot": {
+     "precision": 0.2222222222222222,
+     "recall": 0.12121212121212122,
+     "f1": 0.1568627450980392,
+     "photos": 66,
+     "accepted": {
+      "count": 25,
+      "of": 66,
+      "rate": 0.3787878787878788,
+      "wilson95": [
+       0.2714944699373794,
+       0.499415240853782
+      ]
+     }
+    },
+    "garlic": {
+     "precision": 0.23076923076923078,
+     "recall": 0.09090909090909091,
+     "f1": 0.13043478260869568,
+     "photos": 66,
+     "accepted": {
+      "count": 7,
+      "of": 66,
+      "rate": 0.10606060606060606,
+      "wilson95": [
+       0.05233347255479488,
+       0.20312308751648012
+      ]
+     }
+    },
+    "ginger": {
+     "precision": 0.2777777777777778,
+     "recall": 0.5303030303030303,
+     "f1": 0.3645833333333333,
+     "photos": 66,
+     "accepted": {
+      "count": 15,
+      "of": 66,
+      "rate": 0.22727272727272727,
+      "wilson95": [
+       0.14285229563373036,
+       0.34169455364638307
+      ]
+     }
+    },
+    "potato": {
+     "precision": 0.15294117647058825,
+     "recall": 0.19696969696969696,
+     "f1": 0.17218543046357615,
+     "photos": 66,
+     "accepted": {
+      "count": 13,
+      "of": 66,
+      "rate": 0.19696969696969696,
+      "wilson95": [
+       0.11888639703610927,
+       0.3083878799417945
+      ]
+     }
+    },
+    "tomato": {
+     "precision": 0.38636363636363635,
+     "recall": 0.5151515151515151,
+     "f1": 0.44155844155844154,
+     "photos": 66,
+     "accepted": {
+      "count": 24,
+      "of": 66,
+      "rate": 0.36363636363636365,
+      "wilson95": [
+       0.25806983094770897,
+       0.48420359369234767
+      ]
+     }
+    }
+   },
+   "confusion": {
+    "brinjal": {
+     "brinjal": 24,
+     "carrot": 6,
+     "garlic": 7,
+     "ginger": 12,
+     "potato": 11,
+     "tomato": 6
+    },
+    "carrot": {
+     "brinjal": 1,
+     "carrot": 8,
+     "garlic": 3,
+     "ginger": 16,
+     "potato": 4,
+     "tomato": 34
+    },
+    "garlic": {
+     "brinjal": 4,
+     "carrot": 3,
+     "garlic": 6,
+     "ginger": 22,
+     "potato": 27,
+     "tomato": 4
+    },
+    "ginger": {
+     "brinjal": 2,
+     "garlic": 4,
+     "ginger": 35,
+     "potato": 22,
+     "tomato": 3
+    },
+    "potato": {
+     "brinjal": 2,
+     "carrot": 5,
+     "garlic": 3,
+     "ginger": 36,
+     "potato": 13,
+     "tomato": 7
+    },
+    "tomato": {
+     "brinjal": 2,
+     "carrot": 14,
+     "garlic": 3,
+     "ginger": 5,
+     "potato": 8,
+     "tomato": 34
+    }
+   },
+   "knownCoverage": {
+    "count": 95,
+    "of": 396,
+    "rate": 0.2398989898989899,
+    "wilson95": [
+     0.20046772330852924,
+     0.28432807398677035
+    ]
+   },
+   "acceptedCorrect": {
+    "count": 41,
+    "of": 95,
+    "rate": 0.43157894736842106,
+    "wilson95": [
+     0.3365583329880693,
+     0.5319179101278586
+    ]
+   },
+   "unknownAccepted": {
+    "count": 43,
+    "of": 440,
+    "rate": 0.09772727272727273,
+    "wilson95": [
+     0.07336486555898146,
+     0.12905304073442062
+    ]
+   },
+   "unknownAcceptedAs": {
+    "ginger": 13,
+    "tomato": 13,
+    "potato": 9,
+    "carrot": 4,
+    "garlic": 3,
+    "brinjal": 1
+   },
+   "unknownByCategory": {
+    "empty-surfaces": {
+     "count": 4,
+     "of": 55,
+     "rate": 0.07272727272727272,
+     "wilson95": [
+      0.02864406023304053,
+      0.17259940072156052
+     ]
+    },
+    "kitchen-objects": {
+     "count": 2,
+     "of": 55,
+     "rate": 0.03636363636363636,
+     "wilson95": [
+      0.01002954128933356,
+      0.12323463974651017
+     ]
+    },
+    "mixed-ingredients": {
+     "count": 5,
+     "of": 55,
+     "rate": 0.09090909090909091,
+     "wilson95": [
+      0.03945815507418035,
+      0.1957749458397994
+     ]
+    },
+    "other-objects": {
+     "count": 2,
+     "of": 55,
+     "rate": 0.03636363636363636,
+     "wilson95": [
+      0.01002954128933356,
+      0.12323463974651017
+     ]
+    },
+    "other-produce": {
+     "count": 7,
+     "of": 55,
+     "rate": 0.12727272727272726,
+     "wilson95": [
+      0.06304210427364634,
+      0.24017027655909076
+     ]
+    },
+    "packaged-food": {
+     "count": 10,
+     "of": 55,
+     "rate": 0.18181818181818182,
+     "wilson95": [
+      0.10187670434449676,
+      0.3033045963663764
+     ]
+    },
+    "prepared-food": {
+     "count": 5,
+     "of": 55,
+     "rate": 0.09090909090909091,
+     "wilson95": [
+      0.03945815507418035,
+      0.1957749458397994
+     ]
+    },
+    "unusable-photos": {
+     "count": 8,
+     "of": 55,
+     "rate": 0.14545454545454545,
+     "wilson95": [
+      0.07559289147759303,
+      0.26160912931452274
+     ]
+    }
+   },
+   "latency": {
+    "cases": 836,
+    "p50Ms": 24.391,
+    "p95Ms": 42.697,
+    "maxMs": 89.291
+   }
+  },
+  "phase5-cnn-gate-v3": {
+   "knownAccuracy": {
+    "count": 125,
+    "of": 396,
+    "rate": 0.31565656565656564,
+    "wilson95": [
+     0.27183690225959006,
+     0.3630183715516417
+    ]
+   },
+   "macroF1": 0.29588356628562196,
+   "perClass": {
+    "brinjal": {
+     "precision": 0.6904761904761905,
+     "recall": 0.4393939393939394,
+     "f1": 0.537037037037037,
+     "photos": 66,
+     "accepted": {
+      "count": 4,
+      "of": 66,
+      "rate": 0.06060606060606061,
+      "wilson95": [
+       0.023818614832318334,
+       0.14572908678564217
+      ]
+     }
+    },
+    "carrot": {
+     "precision": 0.2625,
+     "recall": 0.3181818181818182,
+     "f1": 0.2876712328767123,
+     "photos": 66,
+     "accepted": {
+      "count": 17,
+      "of": 66,
+      "rate": 0.25757575757575757,
+      "wilson95": [
+       0.1674884361182427,
+       0.3743309854640803
+      ]
+     }
+    },
+    "garlic": {
+     "precision": 0.2972972972972973,
+     "recall": 0.3333333333333333,
+     "f1": 0.3142857142857143,
+     "photos": 66,
+     "accepted": {
+      "count": 15,
+      "of": 66,
+      "rate": 0.22727272727272727,
+      "wilson95": [
+       0.14285229563373036,
+       0.34169455364638307
+      ]
+     }
+    },
+    "ginger": {
+     "precision": 0.3,
+     "recall": 0.6363636363636364,
+     "f1": 0.4077669902912621,
+     "photos": 66,
+     "accepted": {
+      "count": 16,
+      "of": 66,
+      "rate": 0.24242424242424243,
+      "wilson95": [
+       0.15509184941772042,
+       0.35809128601349777
+      ]
+     }
+    },
+    "potato": {
+     "precision": 0.13793103448275862,
+     "recall": 0.06060606060606061,
+     "f1": 0.08421052631578949,
+     "photos": 66,
+     "accepted": {
+      "count": 21,
+      "of": 66,
+      "rate": 0.3181818181818182,
+      "wilson95": [
+       0.2184900673062997,
+       0.4378744988804425
+      ]
+     }
+    },
+    "tomato": {
+     "precision": 0.22580645161290322,
+     "recall": 0.10606060606060606,
+     "f1": 0.1443298969072165,
+     "photos": 66,
+     "accepted": {
+      "count": 10,
+      "of": 66,
+      "rate": 0.15151515151515152,
+      "wilson95": [
+       0.08443636982671272,
+       0.25692904869787664
+      ]
+     }
+    }
+   },
+   "confusion": {
+    "brinjal": {
+     "brinjal": 29,
+     "carrot": 3,
+     "garlic": 18,
+     "ginger": 9,
+     "potato": 6,
+     "tomato": 1
+    },
+    "carrot": {
+     "brinjal": 1,
+     "carrot": 21,
+     "garlic": 4,
+     "ginger": 19,
+     "potato": 2,
+     "tomato": 19
+    },
+    "garlic": {
+     "brinjal": 5,
+     "carrot": 5,
+     "garlic": 22,
+     "ginger": 23,
+     "potato": 10,
+     "tomato": 1
+    },
+    "ginger": {
+     "brinjal": 1,
+     "carrot": 2,
+     "garlic": 16,
+     "ginger": 42,
+     "potato": 5
+    },
+    "potato": {
+     "brinjal": 4,
+     "carrot": 9,
+     "garlic": 8,
+     "ginger": 38,
+     "potato": 4,
+     "tomato": 3
+    },
+    "tomato": {
+     "brinjal": 2,
+     "carrot": 40,
+     "garlic": 6,
+     "ginger": 9,
+     "potato": 2,
+     "tomato": 7
+    }
+   },
+   "knownCoverage": {
+    "count": 83,
+    "of": 396,
+    "rate": 0.20959595959595959,
+    "wilson95": [
+     0.17239340258681085,
+     0.2523786041021159
+    ]
+   },
+   "acceptedCorrect": {
+    "count": 30,
+    "of": 83,
+    "rate": 0.3614457831325301,
+    "wilson95": [
+     0.2663463435710892,
+     0.4688032000646386
+    ]
+   },
+   "unknownAccepted": {
+    "count": 40,
+    "of": 440,
+    "rate": 0.09090909090909091,
+    "wilson95": [
+     0.06747149894740866,
+     0.12142806677469513
+    ]
+   },
+   "unknownAcceptedAs": {
+    "ginger": 17,
+    "carrot": 12,
+    "potato": 5,
+    "garlic": 4,
+    "tomato": 1,
+    "brinjal": 1
+   },
+   "unknownByCategory": {
+    "empty-surfaces": {
+     "count": 4,
+     "of": 55,
+     "rate": 0.07272727272727272,
+     "wilson95": [
+      0.02864406023304053,
+      0.17259940072156052
+     ]
+    },
+    "kitchen-objects": {
+     "count": 3,
+     "of": 55,
+     "rate": 0.05454545454545454,
+     "wilson95": [
+      0.01872321555468448,
+      0.14853060544053792
+     ]
+    },
+    "mixed-ingredients": {
+     "count": 6,
+     "of": 55,
+     "rate": 0.10909090909090909,
+     "wilson95": [
+      0.05096725000782336,
+      0.21825549086553508
+     ]
+    },
+    "other-objects": {
+     "count": 2,
+     "of": 55,
+     "rate": 0.03636363636363636,
+     "wilson95": [
+      0.01002954128933356,
+      0.12323463974651017
+     ]
+    },
+    "other-produce": {
+     "count": 6,
+     "of": 55,
+     "rate": 0.10909090909090909,
+     "wilson95": [
+      0.05096725000782336,
+      0.21825549086553508
+     ]
+    },
+    "packaged-food": {
+     "count": 9,
+     "of": 55,
+     "rate": 0.16363636363636364,
+     "wilson95": [
+      0.08855420336092283,
+      0.2826374573905716
+     ]
+    },
+    "prepared-food": {
+     "count": 7,
+     "of": 55,
+     "rate": 0.12727272727272726,
+     "wilson95": [
+      0.06304210427364634,
+      0.24017027655909076
+     ]
+    },
+    "unusable-photos": {
+     "count": 3,
+     "of": 55,
+     "rate": 0.05454545454545454,
+     "wilson95": [
+      0.01872321555468448,
+      0.14853060544053792
+     ]
+    }
+   },
+   "latency": {
+    "cases": 836,
+    "p50Ms": 27.177,
+    "p95Ms": 45.517,
+    "maxMs": 114.919
+   }
+  },
+  "custom-improved": {
+   "knownAccuracy": {
+    "count": 133,
+    "of": 396,
+    "rate": 0.33585858585858586,
+    "wilson95": [
+     0.29111599579861147,
+     0.3837551384168689
+    ]
+   },
+   "macroF1": 0.30174390748249913,
+   "perClass": {
+    "brinjal": {
+     "precision": 0.75,
+     "recall": 0.2727272727272727,
+     "f1": 0.39999999999999997,
+     "photos": 66,
+     "accepted": {
+      "count": 10,
+      "of": 66,
+      "rate": 0.15151515151515152,
+      "wilson95": [
+       0.08443636982671272,
+       0.25692904869787664
+      ]
+     }
+    },
+    "carrot": {
+     "precision": 0.36666666666666664,
+     "recall": 0.16666666666666666,
+     "f1": 0.22916666666666663,
+     "photos": 66,
+     "accepted": {
+      "count": 34,
+      "of": 66,
+      "rate": 0.5151515151515151,
+      "wilson95": [
+       0.39710591285717234,
+       0.6315303732939324
+      ]
+     }
+    },
+    "garlic": {
+     "precision": 0.3333333333333333,
+     "recall": 0.25757575757575757,
+     "f1": 0.2905982905982906,
+     "photos": 66,
+     "accepted": {
+      "count": 25,
+      "of": 66,
+      "rate": 0.3787878787878788,
+      "wilson95": [
+       0.2714944699373794,
+       0.499415240853782
+      ]
+     }
+    },
+    "ginger": {
+     "precision": 0.26344086021505375,
+     "recall": 0.7424242424242424,
+     "f1": 0.38888888888888884,
+     "photos": 66,
+     "accepted": {
+      "count": 37,
+      "of": 66,
+      "rate": 0.5606060606060606,
+      "wilson95": [
+       0.4408263537999137,
+       0.6737187908045056
+      ]
+     }
+    },
+    "potato": {
+     "precision": 0.0625,
+     "recall": 0.015151515151515152,
+     "f1": 0.024390243902439025,
+     "photos": 66,
+     "accepted": {
+      "count": 34,
+      "of": 66,
+      "rate": 0.5151515151515151,
+      "wilson95": [
+       0.39710591285717234,
+       0.6315303732939324
+      ]
+     }
+    },
+    "tomato": {
+     "precision": 0.4157303370786517,
+     "recall": 0.5606060606060606,
+     "f1": 0.4774193548387097,
+     "photos": 66,
+     "accepted": {
+      "count": 26,
+      "of": 66,
+      "rate": 0.3939393939393939,
+      "wilson95": [
+       0.28503000494619546,
+       0.5145159919960708
+      ]
+     }
+    }
+   },
+   "confusion": {
+    "brinjal": {
+     "brinjal": 18,
+     "carrot": 1,
+     "garlic": 6,
+     "ginger": 13,
+     "potato": 4,
+     "tomato": 24
+    },
+    "carrot": {
+     "carrot": 11,
+     "garlic": 6,
+     "ginger": 30,
+     "potato": 1,
+     "tomato": 18
+    },
+    "garlic": {
+     "brinjal": 1,
+     "carrot": 1,
+     "garlic": 17,
+     "ginger": 34,
+     "potato": 9,
+     "tomato": 4
+    },
+    "ginger": {
+     "garlic": 13,
+     "ginger": 49,
+     "potato": 1,
+     "tomato": 3
+    },
+    "potato": {
+     "brinjal": 3,
+     "carrot": 4,
+     "garlic": 6,
+     "ginger": 49,
+     "potato": 1,
+     "tomato": 3
+    },
+    "tomato": {
+     "brinjal": 2,
+     "carrot": 13,
+     "garlic": 3,
+     "ginger": 11,
+     "tomato": 37
+    }
+   },
+   "knownCoverage": {
+    "count": 166,
+    "of": 396,
+    "rate": 0.41919191919191917,
+    "wilson95": [
+     0.37159752023551373,
+     0.4683390381474919
+    ]
+   },
+   "acceptedCorrect": {
+    "count": 64,
+    "of": 166,
+    "rate": 0.3855421686746988,
+    "wilson95": [
+     0.31488568401025574,
+     0.46137624718218906
+    ]
+   },
+   "unknownAccepted": {
+    "count": 124,
+    "of": 440,
+    "rate": 0.2818181818181818,
+    "wilson95": [
+     0.2418100791733377,
+     0.3256030225451177
+    ]
+   },
+   "unknownAcceptedAs": {
+    "ginger": 79,
+    "garlic": 20,
+    "carrot": 10,
+    "tomato": 8,
+    "potato": 6,
+    "brinjal": 1
+   },
+   "unknownByCategory": {
+    "empty-surfaces": {
+     "count": 18,
+     "of": 55,
+     "rate": 0.32727272727272727,
+     "wilson95": [
+      0.21813065595168937,
+      0.45896776443421317
+     ]
+    },
+    "kitchen-objects": {
+     "count": 9,
+     "of": 55,
+     "rate": 0.16363636363636364,
+     "wilson95": [
+      0.08855420336092283,
+      0.2826374573905716
+     ]
+    },
+    "mixed-ingredients": {
+     "count": 19,
+     "of": 55,
+     "rate": 0.34545454545454546,
+     "wilson95": [
+      0.23362709542089732,
+      0.47746096492438395
+     ]
+    },
+    "other-objects": {
+     "count": 13,
+     "of": 55,
+     "rate": 0.23636363636363636,
+     "wilson95": [
+      0.14366655869733186,
+      0.3634836618916773
+     ]
+    },
+    "other-produce": {
+     "count": 12,
+     "of": 55,
+     "rate": 0.21818181818181817,
+     "wilson95": [
+      0.12946024041123025,
+      0.34370034021840024
+     ]
+    },
+    "packaged-food": {
+     "count": 25,
+     "of": 55,
+     "rate": 0.45454545454545453,
+     "wilson95": [
+      0.33025280252016564,
+      0.5847730975813876
+     ]
+    },
+    "prepared-food": {
+     "count": 21,
+     "of": 55,
+     "rate": 0.38181818181818183,
+     "wilson95": [
+      0.265159542588938,
+      0.5139077976751008
+     ]
+    },
+    "unusable-photos": {
+     "count": 7,
+     "of": 55,
+     "rate": 0.12727272727272726,
+     "wilson95": [
+      0.06304210427364634,
+      0.24017027655909076
+     ]
+    }
+   },
+   "latency": {
+    "cases": 836,
+    "p50Ms": 50.128,
+    "p95Ms": 329.51,
+    "maxMs": 29300.424
+   }
+  },
+  "mobilenetv3": {
+   "knownAccuracy": {
+    "count": 278,
+    "of": 396,
+    "rate": 0.702020202020202,
+    "wilson95": [
+     0.6552069293223629,
+     0.7449516747201227
+    ]
+   },
+   "macroF1": 0.7007913005945875,
+   "perClass": {
+    "brinjal": {
+     "precision": 0.75,
+     "recall": 0.8181818181818182,
+     "f1": 0.7826086956521738,
+     "photos": 66,
+     "accepted": {
+      "count": 58,
+      "of": 66,
+      "rate": 0.8787878787878788,
+      "wilson95": [
+       0.7786256097735968,
+       0.9372815440040234
+      ]
+     }
+    },
+    "carrot": {
+     "precision": 0.7272727272727273,
+     "recall": 0.6060606060606061,
+     "f1": 0.6611570247933883,
+     "photos": 66,
+     "accepted": {
+      "count": 48,
+      "of": 66,
+      "rate": 0.7272727272727273,
+      "wilson95": [
+       0.6095777422224589,
+       0.8199665500441133
+      ]
+     }
+    },
+    "garlic": {
+     "precision": 0.6721311475409836,
+     "recall": 0.6212121212121212,
+     "f1": 0.6456692913385826,
+     "photos": 66,
+     "accepted": {
+      "count": 45,
+      "of": 66,
+      "rate": 0.6818181818181818,
+      "wilson95": [
+       0.5621255011195574,
+       0.7815099326937003
+      ]
+     }
+    },
+    "ginger": {
+     "precision": 0.6666666666666666,
+     "recall": 0.7878787878787878,
+     "f1": 0.7222222222222221,
+     "photos": 66,
+     "accepted": {
+      "count": 62,
+      "of": 66,
+      "rate": 0.9393939393939394,
+      "wilson95": [
+       0.8542709132143579,
+       0.9761813851676816
+      ]
+     }
+    },
+    "potato": {
+     "precision": 0.6285714285714286,
+     "recall": 0.6666666666666666,
+     "f1": 0.6470588235294118,
+     "photos": 66,
+     "accepted": {
+      "count": 51,
+      "of": 66,
+      "rate": 0.7727272727272727,
+      "wilson95": [
+       0.6583054463536169,
+       0.8571477043662696
+      ]
+     }
+    },
+    "tomato": {
+     "precision": 0.7833333333333333,
+     "recall": 0.7121212121212122,
+     "f1": 0.746031746031746,
+     "photos": 66,
+     "accepted": {
+      "count": 52,
+      "of": 66,
+      "rate": 0.7878787878787878,
+      "wilson95": [
+       0.6748692879502294,
+       0.8692201489207618
+      ]
+     }
+    }
+   },
+   "confusion": {
+    "brinjal": {
+     "brinjal": 54,
+     "garlic": 2,
+     "ginger": 1,
+     "potato": 7,
+     "tomato": 2
+    },
+    "carrot": {
+     "carrot": 40,
+     "garlic": 5,
+     "ginger": 11,
+     "potato": 3,
+     "tomato": 7
+    },
+    "garlic": {
+     "brinjal": 3,
+     "carrot": 9,
+     "garlic": 41,
+     "ginger": 6,
+     "potato": 5,
+     "tomato": 2
+    },
+    "ginger": {
+     "brinjal": 1,
+     "garlic": 4,
+     "ginger": 52,
+     "potato": 9
+    },
+    "potato": {
+     "brinjal": 1,
+     "carrot": 5,
+     "garlic": 7,
+     "ginger": 7,
+     "potato": 44,
+     "tomato": 2
+    },
+    "tomato": {
+     "brinjal": 13,
+     "carrot": 1,
+     "garlic": 2,
+     "ginger": 1,
+     "potato": 2,
+     "tomato": 47
+    }
+   },
+   "knownCoverage": {
+    "count": 316,
+    "of": 396,
+    "rate": 0.797979797979798,
+    "wilson95": [
+     0.7556581974345901,
+     0.8345757435280764
+    ]
+   },
+   "acceptedCorrect": {
+    "count": 249,
+    "of": 316,
+    "rate": 0.7879746835443038,
+    "wilson95": [
+     0.7395875118165357,
+     0.8294444100333166
+    ]
+   },
+   "unknownAccepted": {
+    "count": 280,
+    "of": 440,
+    "rate": 0.6363636363636364,
+    "wilson95": [
+     0.5904150173794406,
+     0.6799517940465248
+    ]
+   },
+   "unknownAcceptedAs": {
+    "garlic": 65,
+    "carrot": 64,
+    "potato": 53,
+    "ginger": 48,
+    "brinjal": 47,
+    "tomato": 3
+   },
+   "unknownByCategory": {
+    "empty-surfaces": {
+     "count": 36,
+     "of": 55,
+     "rate": 0.6545454545454545,
+     "wilson95": [
+      0.5225390350756162,
+      0.7663729045791027
+     ]
+    },
+    "kitchen-objects": {
+     "count": 36,
+     "of": 55,
+     "rate": 0.6545454545454545,
+     "wilson95": [
+      0.5225390350756162,
+      0.7663729045791027
+     ]
+    },
+    "mixed-ingredients": {
+     "count": 34,
+     "of": 55,
+     "rate": 0.6181818181818182,
+     "wilson95": [
+      0.4860922023248993,
+      0.7348404574110621
+     ]
+    },
+    "other-objects": {
+     "count": 36,
+     "of": 55,
+     "rate": 0.6545454545454545,
+     "wilson95": [
+      0.5225390350756162,
+      0.7663729045791027
+     ]
+    },
+    "other-produce": {
+     "count": 32,
+     "of": 55,
+     "rate": 0.5818181818181818,
+     "wilson95": [
+      0.45033103735230756,
+      0.7026223424648965
+     ]
+    },
+    "packaged-food": {
+     "count": 40,
+     "of": 55,
+     "rate": 0.7272727272727273,
+     "wilson95": [
+      0.5976780188832919,
+      0.8271924806089416
+     ]
+    },
+    "prepared-food": {
+     "count": 30,
+     "of": 55,
+     "rate": 0.5454545454545454,
+     "wilson95": [
+      0.41522690241861226,
+      0.6697471974798342
+     ]
+    },
+    "unusable-photos": {
+     "count": 36,
+     "of": 55,
+     "rate": 0.6545454545454545,
+     "wilson95": [
+      0.5225390350756162,
+      0.7663729045791027
+     ]
+    }
+   },
+   "latency": {
+    "cases": 836,
+    "p50Ms": 34.399,
+    "p95Ms": 57.28,
+    "maxMs": 216.533
+   }
+  },
+  "efficientnet-b0": {
+   "knownAccuracy": {
+    "count": 271,
+    "of": 396,
+    "rate": 0.6843434343434344,
+    "wilson95": [
+     0.6369816284483584,
+     0.72816309774041
+    ]
+   },
+   "macroF1": 0.687924651965826,
+   "perClass": {
+    "brinjal": {
+     "precision": 0.4943820224719101,
+     "recall": 0.6666666666666666,
+     "f1": 0.567741935483871,
+     "photos": 66,
+     "accepted": {
+      "count": 39,
+      "of": 66,
+      "rate": 0.5909090909090909,
+      "wilson95": [
+       0.4704918970000326,
+       0.7013258199065963
+      ]
+     }
+    },
+    "carrot": {
+     "precision": 0.6296296296296297,
+     "recall": 0.7727272727272727,
+     "f1": 0.6938775510204083,
+     "photos": 66,
+     "accepted": {
+      "count": 45,
+      "of": 66,
+      "rate": 0.6818181818181818,
+      "wilson95": [
+       0.5621255011195574,
+       0.7815099326937003
+      ]
+     }
+    },
+    "garlic": {
+     "precision": 0.8113207547169812,
+     "recall": 0.6515151515151515,
+     "f1": 0.7226890756302522,
+     "photos": 66,
+     "accepted": {
+      "count": 37,
+      "of": 66,
+      "rate": 0.5606060606060606,
+      "wilson95": [
+       0.4408263537999137,
+       0.6737187908045056
+      ]
+     }
+    },
+    "ginger": {
+     "precision": 0.7777777777777778,
+     "recall": 0.7424242424242424,
+     "f1": 0.7596899224806201,
+     "photos": 66,
+     "accepted": {
+      "count": 37,
+      "of": 66,
+      "rate": 0.5606060606060606,
+      "wilson95": [
+       0.4408263537999137,
+       0.6737187908045056
+      ]
+     }
+    },
+    "potato": {
+     "precision": 0.746031746031746,
+     "recall": 0.7121212121212122,
+     "f1": 0.7286821705426357,
+     "photos": 66,
+     "accepted": {
+      "count": 39,
+      "of": 66,
+      "rate": 0.5909090909090909,
+      "wilson95": [
+       0.4704918970000326,
+       0.7013258199065963
+      ]
+     }
+    },
+    "tomato": {
+     "precision": 0.7872340425531915,
+     "recall": 0.5606060606060606,
+     "f1": 0.6548672566371682,
+     "photos": 66,
+     "accepted": {
+      "count": 27,
+      "of": 66,
+      "rate": 0.4090909090909091,
+      "wilson95": [
+       0.2986741800934037,
+       0.5295081029999674
+      ]
+     }
+    }
+   },
+   "confusion": {
+    "brinjal": {
+     "brinjal": 44,
+     "carrot": 16,
+     "garlic": 1,
+     "ginger": 1,
+     "potato": 2,
+     "tomato": 2
+    },
+    "carrot": {
+     "brinjal": 6,
+     "carrot": 51,
+     "garlic": 1,
+     "ginger": 2,
+     "tomato": 6
+    },
+    "garlic": {
+     "brinjal": 4,
+     "carrot": 7,
+     "garlic": 43,
+     "ginger": 4,
+     "potato": 7,
+     "tomato": 1
+    },
+    "ginger": {
+     "brinjal": 3,
+     "carrot": 3,
+     "garlic": 4,
+     "ginger": 49,
+     "potato": 7
+    },
+    "potato": {
+     "brinjal": 4,
+     "carrot": 3,
+     "garlic": 4,
+     "ginger": 7,
+     "potato": 47,
+     "tomato": 1
+    },
+    "tomato": {
+     "brinjal": 28,
+     "carrot": 1,
+     "tomato": 37
+    }
+   },
+   "knownCoverage": {
+    "count": 224,
+    "of": 396,
+    "rate": 0.5656565656565656,
+    "wilson95": [
+     0.5164372356329171,
+     0.6136143106808908
+    ]
+   },
+   "acceptedCorrect": {
+    "count": 186,
+    "of": 224,
+    "rate": 0.8303571428571429,
+    "wilson95": [
+     0.7757359925244344,
+     0.873838500046176
+    ]
+   },
+   "unknownAccepted": {
+    "count": 133,
+    "of": 440,
+    "rate": 0.30227272727272725,
+    "wilson95": [
+     0.26122535071812003,
+     0.34674277271423015
+    ]
+   },
+   "unknownAcceptedAs": {
+    "brinjal": 40,
+    "ginger": 32,
+    "carrot": 26,
+    "potato": 17,
+    "garlic": 13,
+    "tomato": 5
+   },
+   "unknownByCategory": {
+    "empty-surfaces": {
+     "count": 18,
+     "of": 55,
+     "rate": 0.32727272727272727,
+     "wilson95": [
+      0.21813065595168937,
+      0.45896776443421317
+     ]
+    },
+    "kitchen-objects": {
+     "count": 18,
+     "of": 55,
+     "rate": 0.32727272727272727,
+     "wilson95": [
+      0.21813065595168937,
+      0.45896776443421317
+     ]
+    },
+    "mixed-ingredients": {
+     "count": 18,
+     "of": 55,
+     "rate": 0.32727272727272727,
+     "wilson95": [
+      0.21813065595168937,
+      0.45896776443421317
+     ]
+    },
+    "other-objects": {
+     "count": 23,
+     "of": 55,
+     "rate": 0.41818181818181815,
+     "wilson95": [
+      0.2973776575351035,
+      0.5496689626476924
+     ]
+    },
+    "other-produce": {
+     "count": 11,
+     "of": 55,
+     "rate": 0.2,
+     "wilson95": [
+      0.11552214909761245,
+      0.32364879157263937
+     ]
+    },
+    "packaged-food": {
+     "count": 17,
+     "of": 55,
+     "rate": 0.3090909090909091,
+     "wilson95": [
+      0.20282287885116462,
+      0.44028590157535924
+     ]
+    },
+    "prepared-food": {
+     "count": 13,
+     "of": 55,
+     "rate": 0.23636363636363636,
+     "wilson95": [
+      0.14366655869733186,
+      0.3634836618916773
+     ]
+    },
+    "unusable-photos": {
+     "count": 15,
+     "of": 55,
+     "rate": 0.2727272727272727,
+     "wilson95": [
+      0.17280751939105832,
+      0.40232198111670814
+     ]
+    }
+   },
+   "latency": {
+    "cases": 836,
+    "p50Ms": 55.236,
+    "p95Ms": 83.495,
+    "maxMs": 277.164
+   }
+  }
+ },
+ "decisions": {
+  "custom-improved": {
+   "rules": [
+    {
+     "rule": "V1",
+     "text": "At most 5% of unknown photos are named as a vegetable",
+     "measured": 0.2818181818181818,
+     "met": false
+    },
+    {
+     "rule": "V2",
+     "text": "At least 70% of known photos get an answer",
+     "measured": 0.41919191919191917,
+     "met": false
+    },
+    {
+     "rule": "V3",
+     "text": "At least 95% of the answers on known photos are right",
+     "measured": 0.3855421686746988,
+     "met": false
+    },
+    {
+     "rule": "V4",
+     "text": "Better than the best simple method on the same known photos (exact McNemar test, p < 0.05)",
+     "measured": {
+      "phase5-cnn-gate-v3": {
+       "onlyThis": 48,
+       "onlyOther": 40,
+       "pValue": 0.45574127943791326,
+       "betterThanOther": false
+      }
+     },
+     "met": false
+    }
+   ],
+   "recommendation": "KEEP_OFF",
+   "againstBestSimpleMethod": {
+    "phase5-cnn-gate-v3": {
+     "onlyThis": 48,
+     "onlyOther": 40,
+     "pValue": 0.45574127943791326,
+     "betterThanOther": false
+    }
+   }
+  },
+  "mobilenetv3": {
+   "rules": [
+    {
+     "rule": "V1",
+     "text": "At most 5% of unknown photos are named as a vegetable",
+     "measured": 0.6363636363636364,
+     "met": false
+    },
+    {
+     "rule": "V2",
+     "text": "At least 70% of known photos get an answer",
+     "measured": 0.797979797979798,
+     "met": true
+    },
+    {
+     "rule": "V3",
+     "text": "At least 95% of the answers on known photos are right",
+     "measured": 0.7879746835443038,
+     "met": false
+    },
+    {
+     "rule": "V4",
+     "text": "Better than the best simple method on the same known photos (exact McNemar test, p < 0.05)",
+     "measured": {
+      "phase5-cnn-gate-v3": {
+       "onlyThis": 171,
+       "onlyOther": 18,
+       "pValue": 1.8240209950594614e-32,
+       "betterThanOther": true
+      }
+     },
+     "met": true
+    }
+   ],
+   "recommendation": "KEEP_OFF",
+   "againstBestSimpleMethod": {
+    "phase5-cnn-gate-v3": {
+     "onlyThis": 171,
+     "onlyOther": 18,
+     "pValue": 1.8240209950594614e-32,
+     "betterThanOther": true
+    }
+   }
+  },
+  "efficientnet-b0": {
+   "rules": [
+    {
+     "rule": "V1",
+     "text": "At most 5% of unknown photos are named as a vegetable",
+     "measured": 0.30227272727272725,
+     "met": false
+    },
+    {
+     "rule": "V2",
+     "text": "At least 70% of known photos get an answer",
+     "measured": 0.5656565656565656,
+     "met": false
+    },
+    {
+     "rule": "V3",
+     "text": "At least 95% of the answers on known photos are right",
+     "measured": 0.8303571428571429,
+     "met": false
+    },
+    {
+     "rule": "V4",
+     "text": "Better than the best simple method on the same known photos (exact McNemar test, p < 0.05)",
+     "measured": {
+      "phase5-cnn-gate-v3": {
+       "onlyThis": 176,
+       "onlyOther": 30,
+       "pValue": 2.4939699689719926e-26,
+       "betterThanOther": true
+      }
+     },
+     "met": true
+    }
+   ],
+   "recommendation": "KEEP_OFF",
+   "againstBestSimpleMethod": {
+    "phase5-cnn-gate-v3": {
+     "onlyThis": 176,
+     "onlyOther": 30,
+     "pValue": 2.4939699689719926e-26,
+     "betterThanOther": true
+    }
+   }
+  }
+ }
+}

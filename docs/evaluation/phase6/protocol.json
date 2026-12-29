@@ -114,7 +114,174 @@
    ],
    "dataSha256": null,
    "labelRecord": null,
-   "candidates": [],
+   "candidates": [
+    {
+     "name": "exact",
+     "study": "matching",
+     "role": "BASELINE",
+     "commit": "bc5ea981ef82f1ad5199c34573d5541425bfbc1c",
+     "artifactSha256": {
+      "catalog.json": "82f5930a96f30a2ac9253f65cd3707ed848e63126dc35b589246ff698483230e",
+      "matching/report.json": "fe8d826a922e54278006c9e5a663434419ac0f518c20bdee4c27672e1789cb5c"
+     },
+     "settings": {
+      "threshold": 0.999,
+      "minimumMargin": 0.1,
+      "vocabulary": "48 canonical ids in catalog.json",
+      "rejectedAnswer": null
+     },
+     "trainingData": "matching-development-v1; all 1535 mentions disclosed; conservative calibration changes no weights",
+     "pretrained": "NONE",
+     "device": "cpu"
+    },
+    {
+     "name": "alias",
+     "study": "matching",
+     "role": "BASELINE",
+     "commit": "bc5ea981ef82f1ad5199c34573d5541425bfbc1c",
+     "artifactSha256": {
+      "catalog.json": "82f5930a96f30a2ac9253f65cd3707ed848e63126dc35b589246ff698483230e",
+      "matching/report.json": "fe8d826a922e54278006c9e5a663434419ac0f518c20bdee4c27672e1789cb5c"
+     },
+     "settings": {
+      "threshold": 0.1,
+      "minimumMargin": 0,
+      "vocabulary": "48 canonical ids in catalog.json",
+      "rejectedAnswer": null
+     },
+     "trainingData": "matching-development-v1; all 1535 mentions disclosed; conservative calibration changes no weights",
+     "pretrained": "NONE",
+     "device": "cpu"
+    },
+    {
+     "name": "rapidfuzz",
+     "study": "matching",
+     "role": "BASELINE",
+     "commit": "bc5ea981ef82f1ad5199c34573d5541425bfbc1c",
+     "artifactSha256": {
+      "catalog.json": "82f5930a96f30a2ac9253f65cd3707ed848e63126dc35b589246ff698483230e",
+      "matching/report.json": "fe8d826a922e54278006c9e5a663434419ac0f518c20bdee4c27672e1789cb5c"
+     },
+     "settings": {
+      "threshold": 0.75,
+      "minimumMargin": 0.025,
+      "vocabulary": "48 canonical ids in catalog.json",
+      "rejectedAnswer": null
+     },
+     "trainingData": "matching-development-v1; all 1535 mentions disclosed; conservative calibration changes no weights",
+     "pretrained": "NONE",
+     "device": "cpu"
+    },
+    {
+     "name": "logistic",
+     "study": "matching",
+     "role": "BASELINE",
+     "commit": "bc5ea981ef82f1ad5199c34573d5541425bfbc1c",
+     "artifactSha256": {
+      "catalog.json": "82f5930a96f30a2ac9253f65cd3707ed848e63126dc35b589246ff698483230e",
+      "matching/report.json": "fe8d826a922e54278006c9e5a663434419ac0f518c20bdee4c27672e1789cb5c",
+      "matching/logistic.json": "5cb390385e5c05410d12f8eb91bb84646396028882a40b852f8b54b03f0ef7ba",
+      "pretrained/e5/model.safetensors": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477"
+     },
+     "settings": {
+      "threshold": 0.975,
+      "minimumMargin": 0,
+      "vocabulary": "48 canonical ids in catalog.json",
+      "rejectedAnswer": null
+     },
+     "trainingData": "matching-development-v1; all 1535 mentions disclosed; conservative calibration changes no weights",
+     "pretrained": {
+      "source": {
+       "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+       "license": "MIT (publisher card)",
+       "weightsSha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477"
+      }
+     },
+     "device": "cpu"
+    },
+    {
+     "name": "embedding",
+     "study": "matching",
+     "role": "CANDIDATE",
+     "commit": "bc5ea981ef82f1ad5199c34573d5541425bfbc1c",
+     "artifactSha256": {
+      "catalog.json": "82f5930a96f30a2ac9253f65cd3707ed848e63126dc35b589246ff698483230e",
+      "matching/report.json": "fe8d826a922e54278006c9e5a663434419ac0f518c20bdee4c27672e1789cb5c",
+      "pretrained/e5/model.safetensors": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477"
+     },
+     "settings": {
+      "threshold": 0.9,
+      "minimumMargin": 0,
+      "vocabulary": "48 canonical ids in catalog.json",
+      "rejectedAnswer": null
+     },
+     "trainingData": "matching-development-v1; all 1535 mentions disclosed; conservative calibration changes no weights",
+     "pretrained": {
+      "source": {
+       "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+       "license": "MIT (publisher card)",
+       "weightsSha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477"
+      }
+     },
+     "device": "cpu"
+    },
+    {
+     "name": "ann-20261229-risk2-v1",
+     "study": "matching",
+     "role": "CANDIDATE",
+     "commit": "bc5ea981ef82f1ad5199c34573d5541425bfbc1c",
+     "artifactSha256": {
+      "catalog.json": "82f5930a96f30a2ac9253f65cd3707ed848e63126dc35b589246ff698483230e",
+      "matching/report.json": "fe8d826a922e54278006c9e5a663434419ac0f518c20bdee4c27672e1789cb5c",
+      "calibration/ann-20261229-risk2-v1.json": "9be87eee2ab4d788ba1eb0e20aac5d1763867d3edd3a0a26d38205758ac0156a",
+      "calibration/report.json": "db1f4c8412fb875fff35e1b7409824902305ec6b5fd9c22fb3049197fcd23ed6",
+      "pretrained/e5/model.safetensors": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477"
+     },
+     "settings": {
+      "threshold": 0.9999656656944622,
+      "minimumMargin": 0,
+      "vocabulary": "48 canonical ids in catalog.json",
+      "rejectedAnswer": null
+     },
+     "trainingData": "matching-development-v1; all 1535 mentions disclosed; conservative calibration changes no weights",
+     "pretrained": {
+      "source": {
+       "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+       "license": "MIT (publisher card)",
+       "weightsSha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477"
+      }
+     },
+     "device": "cpu"
+    },
+    {
+     "name": "dnn-20261228-risk2-v1",
+     "study": "matching",
+     "role": "CANDIDATE",
+     "commit": "bc5ea981ef82f1ad5199c34573d5541425bfbc1c",
+     "artifactSha256": {
+      "catalog.json": "82f5930a96f30a2ac9253f65cd3707ed848e63126dc35b589246ff698483230e",
+      "matching/report.json": "fe8d826a922e54278006c9e5a663434419ac0f518c20bdee4c27672e1789cb5c",
+      "calibration/dnn-20261228-risk2-v1.json": "3d42a2159dfeca52bfdad1480b083b15e018bb9b1ca2f4fa7c7320b4672f1c3c",
+      "calibration/report.json": "db1f4c8412fb875fff35e1b7409824902305ec6b5fd9c22fb3049197fcd23ed6",
+      "pretrained/e5/model.safetensors": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477"
+     },
+     "settings": {
+      "threshold": 0.9979144595176457,
+      "minimumMargin": 0,
+      "vocabulary": "48 canonical ids in catalog.json",
+      "rejectedAnswer": null
+     },
+     "trainingData": "matching-development-v1; all 1535 mentions disclosed; conservative calibration changes no weights",
+     "pretrained": {
+      "source": {
+       "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+       "license": "MIT (publisher card)",
+       "weightsSha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477"
+      }
+     },
+     "device": "cpu"
+    }
+   ],
    "scorerSha256": {
     "scripts/phase6_evaluation.py": "10e45b79430dcd46cf8a89233a3d5a1d5c89dbdeeef3bf27345ae48ba38ea2fb",
     "scripts/verify_model_evidence.py": "6c80d431df8456e87d90f3f9e2748ea11a3bd14e09de25defd90635dc8ad7dfe",
@@ -212,7 +379,133 @@
    ],
    "dataSha256": null,
    "labelRecord": null,
-   "candidates": [],
+   "candidates": [
+    {
+     "name": "colour-texture",
+     "study": "vision",
+     "role": "BASELINE",
+     "commit": "bc5ea981ef82f1ad5199c34573d5541425bfbc1c",
+     "artifactSha256": {
+      "classical/head.json": "1cd5f1d4ef2a828536d1be4aa9f5566b359f63bea90caf4802fb3bec9eb01541"
+     },
+     "settings": {
+      "cap": 0.02,
+      "threshold": 0.9993603753017681,
+      "unknownAccepted": 12,
+      "unknownTotal": 619,
+      "knownAccepted": 234,
+      "knownTotal": 1190,
+      "correctWhenAccepted": 233
+     },
+     "trainingData": "Original known TRAIN/VALIDATION + declared development unknown pool; hashes in vision-development-hashes.json. Original phase5 gate unchanged.",
+     "pretrained": "NONE",
+     "device": "cpu"
+    },
+    {
+     "name": "phase5-cnn-gate-v3",
+     "study": "vision",
+     "role": "BASELINE",
+     "commit": "bc5ea981ef82f1ad5199c34573d5541425bfbc1c",
+     "artifactSha256": {
+      "ai-service/models/cnn-mendeley-known-v1/cnn.pt": "c2d015984337da42145242ddb37272932061d943c4cf43cdeed17765d1c3d219",
+      "ai-service/models/cnn-ood-gate-v3/gate.json": "3052c2fee9ccd9a9889f03a2993d1f8330c404af5776c7455a5ac0b672ba57fc"
+     },
+     "settings": {
+      "gate": "cog-006-ood-gate-v3",
+      "unchanged": true
+     },
+     "trainingData": "Original known TRAIN/VALIDATION + declared development unknown pool; hashes in vision-development-hashes.json. Original phase5 gate unchanged.",
+     "pretrained": "NONE",
+     "device": "cpu"
+    },
+    {
+     "name": "custom-improved",
+     "study": "vision",
+     "role": "CANDIDATE",
+     "commit": "bc5ea981ef82f1ad5199c34573d5541425bfbc1c",
+     "artifactSha256": {
+      "vision/custom-improved-head.json": "0edae96ce3b36794ac46b3b24241e1eee6de501a702d440f80875cd0fbdf1b1f",
+      "vision/custom-improved.pt": "a99eb2bc7ea0192ec6d29140ce424ca7f0b338755b417d6aa4da61668cbfe7da"
+     },
+     "settings": {
+      "method": "max-softmax",
+      "cap": 0.02,
+      "threshold": 0.9899643659591675,
+      "unknownAccepted": 12,
+      "unknownTotal": 619,
+      "knownAccepted": 796,
+      "knownTotal": 1190,
+      "knownCoverage": 0.66890756302521,
+      "correctWhenAccepted": 792,
+      "temperature": 0.75
+     },
+     "trainingData": "Original known TRAIN/VALIDATION + declared development unknown pool; hashes in vision-development-hashes.json. Original phase5 gate unchanged.",
+     "pretrained": "NONE",
+     "device": "cpu"
+    },
+    {
+     "name": "mobilenetv3",
+     "study": "vision",
+     "role": "CANDIDATE",
+     "commit": "bc5ea981ef82f1ad5199c34573d5541425bfbc1c",
+     "artifactSha256": {
+      "vision/mobilenetv3-head.json": "15aca285670c3544b605c7ef397a84de5b3b24808b6783f3938b4227ffb715ed",
+      "pretrained/mobilenetv3/model.safetensors": "46d2c063b18125884c48937afa4c49e18128869e52e8db96df48bf0a4d7ff697"
+     },
+     "settings": {
+      "method": "max-softmax",
+      "cap": 0.02,
+      "threshold": 0.6737838387489319,
+      "unknownAccepted": 12,
+      "unknownTotal": 619,
+      "knownAccepted": 1189,
+      "knownTotal": 1190,
+      "knownCoverage": 0.9991596638655462,
+      "correctWhenAccepted": 1184,
+      "temperature": 0.75
+     },
+     "trainingData": "Original known TRAIN/VALIDATION + declared development unknown pool; hashes in vision-development-hashes.json. Original phase5 gate unchanged.",
+     "pretrained": {
+      "timm/mobilenetv3_small_100.lamb_in1k": {
+       "revision": "76b303ec28c466e9df37f4745dfb7aef20ab87ae",
+       "license": "Apache-2.0 (publisher card)",
+       "weightsSha256": "46d2c063b18125884c48937afa4c49e18128869e52e8db96df48bf0a4d7ff697"
+      }
+     },
+     "device": "cpu"
+    },
+    {
+     "name": "efficientnet-b0",
+     "study": "vision",
+     "role": "CANDIDATE",
+     "commit": "bc5ea981ef82f1ad5199c34573d5541425bfbc1c",
+     "artifactSha256": {
+      "vision/efficientnet-b0-head.json": "cea68622a50e9c23ac87ab78399cddfc27c9abe183afdb551be41a71a16b0d56",
+      "pretrained/efficientnet-b0/model.safetensors": "d569899762ea9b1384ee07f4af64805cf8caa1c55f9253ebb1080dc40e87a2cd"
+     },
+     "settings": {
+      "method": "max-softmax",
+      "cap": 0.02,
+      "threshold": 0.9890578985214233,
+      "unknownAccepted": 12,
+      "unknownTotal": 619,
+      "knownAccepted": 1174,
+      "knownTotal": 1190,
+      "knownCoverage": 0.9865546218487395,
+      "correctWhenAccepted": 1174,
+      "temperature": 0.5
+     },
+     "trainingData": "Original known TRAIN/VALIDATION + declared development unknown pool; hashes in vision-development-hashes.json. Original phase5 gate unchanged.",
+     "pretrained": {
+      "timm/efficientnet_b0.ra_in1k": {
+       "revision": "1b5383e5f79cc0f7fc067e372f8f26a5fa73f26a",
+       "license": "Apache-2.0 (publisher card)",
+       "weightsSha256": "d569899762ea9b1384ee07f4af64805cf8caa1c55f9253ebb1080dc40e87a2cd"
+      }
+     },
+     "device": "cpu"
+    }
+   ],
    "scorerSha256": {
     "scripts/phase6_evaluation.py": "10e45b79430dcd46cf8a89233a3d5a1d5c89dbdeeef3bf27345ae48ba38ea2fb",
     "scripts/verify_model_evidence.py": "6c80d431df8456e87d90f3f9e2748ea11a3bd14e09de25defd90635dc8ad7dfe",
@@ -298,24 +591,29 @@
      "device": "cpu"
     },
     {
-     "name": "en-ms-grammar-v5-dev1",
+     "name": "en-ms-grammar-v6-final1",
      "study": "nlp",
      "role": "CANDIDATE",
-     "commit": "1aaf05a5c2d2e7ef62f8f02e67ef5af9e625350a",
+     "commit": "11a29828e3c5982004a986bdffc7f4b865c6e4c4",
      "artifactSha256": {
-      "ai-service/app/parser_selection.py": "556ce90172a42ff17656b62d27087277aa2cc3412d37939a0ec1cad8d1274b31",
+      "ai-service/app/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
       "ai-service/app/understanding.py": "e7832e7f52145a253b772dc65573ab60a0d2c9285ba5986894ac1a5c34a4e267",
       "ai-service/app/understanding_v3.py": "d3bac457f9305bd6d128364b8dfa0804031b314545d2bf8e2c3186564182326c",
-      "ai-service/app/understanding_v4.py": "d592937116c576872d9d65a738cc6ebd652f48dd0261c69a64a092ad33eb1311",
-      "ai-service/app/understanding_v5.py": "4231a7bae497b00780d56416c630bb637ca17736262a1ad1283ba1ab4e48af45",
+      "ai-service/app/understanding_v6.py": "2938bf186cd9a5f3ee54eb49afb0f09c82200b1fe89a054828ae24c9dded813f",
       "ai-service/app/request_language.py": "6d496381966f83832be97bc98602da6c1285307322e9835f699b83dd19c659a8",
-      "ai-service/app/snapshot.py": "65173b2819e2ff780c72c05adc4f95c313495383de21b08d0b81ec6c89eea7f4"
+      "ai-service/app/snapshot.py": "65173b2819e2ff780c72c05adc4f95c313495383de21b08d0b81ec6c89eea7f4",
+      "ai-service/pyproject.toml": "80a275e40baf6c4649b7184f7cd41e0bdfa76a74a5d047dfb5f8f8b997d32b5d",
+      "ai-service/uv.lock": "53f2b82e9fa0459413bb48af6d5fc4557d6207216f02c0a2d7898af10aedf244",
+      "scripts/phase6_request_run_v6.py": "0b97fc407afbf0484c39b031a668059fc2ad9f9f72e391476ca103a204ab65d1",
+      "docs/evaluation/phase6/request-patterns-development.json": "05bd9ff2441e4c229c6bf23e68868a916bcbce8d4499e12115a5f9cd1ce343ea"
      },
      "settings": {
       "vocabulary": "docs/evaluation/phase6/request-patterns-development.json",
-      "runner": "scripts/phase6_request_run.py"
+      "runner": "scripts/phase6_request_run_v6.py",
+      "python": "3.12",
+      "device": "cpu"
      },
-     "trainingData": "None: written rules, developed on the public requests in docs/evaluation/phase6",
+     "trainingData": "Written rules corrected using disclosed synthetic chicken-meat/egg/stock regressions only",
      "pretrained": "NONE",
      "device": "cpu"
     }
@@ -331,7 +629,9 @@
     "ai-service/app/understanding_v4.py": "d592937116c576872d9d65a738cc6ebd652f48dd0261c69a64a092ad33eb1311",
     "ai-service/app/understanding_v5.py": "4231a7bae497b00780d56416c630bb637ca17736262a1ad1283ba1ab4e48af45",
     "ai-service/app/request_language.py": "6d496381966f83832be97bc98602da6c1285307322e9835f699b83dd19c659a8",
-    "ai-service/app/snapshot.py": "65173b2819e2ff780c72c05adc4f95c313495383de21b08d0b81ec6c89eea7f4"
+    "ai-service/app/snapshot.py": "65173b2819e2ff780c72c05adc4f95c313495383de21b08d0b81ec6c89eea7f4",
+    "scripts/phase6_request_run_v6.py": "0b97fc407afbf0484c39b031a668059fc2ad9f9f72e391476ca103a204ab65d1",
+    "ai-service/app/understanding_v6.py": "2938bf186cd9a5f3ee54eb49afb0f09c82200b1fe89a054828ae24c9dded813f"
    },
    "receiptFile": "docs/evaluation/phase6/nlp-opened.json"
   }

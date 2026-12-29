@@ -199,8 +199,10 @@ weights. Every proposal still requires authoritative validation; photos never
 certify freshness, allergens, quantity or purchase eligibility. Original failed
 ANN/DNN/CNN stay off. No broad production-readiness claim is made.
 
-**Academic pretrained approval is UNCONFIRMED**, following the lead's latest
-instruction; isolated experiments are authorized. Fresh independent data,
+**Academic approval update, 29 December 2026.** Moayed confirms Dr. Sim approved
+pretrained E5, MobileNetV3 and EfficientNet in PLATERA. This records the lead's
+confirmation, without claiming a lecturer letter or signature is in the repository.
+Fresh independent data,
 blind human photo/name labeling, protocol decisions, actual independent scoring,
 and the lead's written activation decision remain external requirements. Historical
 Phase 5 declaration limitations are not erased by this development work.

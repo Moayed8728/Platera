@@ -16,7 +16,7 @@ For Moayed Mohamed (lead). 28 December 2026, Omar Elnamla, branch `feature/admin
 | Own CNN (`custom-improved`) | 66.9% of known photos answered. **The rule asks for 70%** | None | **BLOCKED** |
 | MobileNetV3 (`mobilenetv3`) | 99.58% of known photos; 99.92% answered | None | **BLOCKED** |
 | EfficientNet-B0 (`efficientnet-b0`) | 99.66% of known photos; 98.66% answered | None | **BLOCKED** |
-| Request parser (`en-ms-grammar-v5-dev1`) | Everything right on practice sentences that shaped it, so this shows little | None | **BLOCKED** |
+| Request parser (`en-ms-grammar-v6-final1`) | Corrected meat/egg ambiguity, 13 new development regressions passed. V5 retained for provenance | None | **BLOCKED pending independent acceptance** |
 | Phase 5 ANN, DNN and CNN | – | ANN 26 of 43 names, DNN 25 of 43, best simple method 28 of 43. CNN accepted 19 of 200 unknown photos | **REJECTED** in Phase 5. Not tested again |
 
 **Recommended for activation: no model.** Matching stays on the simple methods, the camera stays off, and the live request parser stays as it is: written rules, no neural model.
@@ -35,7 +35,7 @@ For Moayed Mohamed (lead). 28 December 2026, Omar Elnamla, branch `feature/admin
 
 | Test | Ready | Missing |
 |---|---|---|
-| Requests | 243 sentences (200 needed), old and new parser, scoring code, all with checksums | 1. A Malay speaker checks 23 sentences. 2. Moayed answers [finding 8](PHASE6-FIX-REVIEW.md) ("chicken" can mean chicken egg) and says that the parser is final. 3. Both accept the final checksum |
+| Requests | 243 sentences, frozen scoring source, corrected final V6 candidate and separate runner with checksums | 1. A qualified independent Malay speaker checks 23 sentences. 2. Elnamla freezes the final private data against the revised V6 configuration. 3. Both accept the final checksum and authorize that exact run. |
 | Names | 471 names (400 needed), scoring code | 1. Labels by Omar Elnamla and a second person, alone and without AI. 2. A third person settles the differences. 3. Moayed's trained files. 4. Both acceptances and Moayed's authorisation |
 | Photos | Scoring code; photos are being collected | The rest of the photos, then the same four steps as for names |
 
@@ -49,9 +49,17 @@ For Moayed Mohamed (lead). 28 December 2026, Omar Elnamla, branch `feature/admin
 
 ## Approvals that only people can give
 
+Current lead update, 29 December 2026. Moayed expressly confirms Dr. Sim approved
+pretrained E5, MobileNetV3 and EfficientNet. The lecturer-permission item below is
+satisfied by that confirmation for these architectures and E5-based ANN/DNN
+candidates. No correspondence or signature is fabricated. Independent evaluation
+and activation remain required. The corrected final request candidate is separately
+versioned `en-ms-grammar-v6-final1`; the final-evaluation handover records its freeze
+and the v4 bundle transfer. Historical V5 and earlier pending items remain traceable.
+
 | Who | Approval |
 |---|---|
-| Lecturer, asked by Moayed | Use of pretrained models: E5 and the ANN and DNN built on it, MobileNetV3, EfficientNet-B0. Not needed for the simple methods without E5, the team's own CNN and the request parser. A "no" means that these models are reported as development work only |
+| Lecturer permission | **Confirmed by Moayed on 29 December 2026** for E5, MobileNetV3 and EfficientNet, including E5-based ANN/DNN use. Records the lead confirmation, with no invented lecturer correspondence. Independent acceptance is still required. |
 | Moayed | Final parser; authorisation of the name and photo tests; his own review of the conversation storage |
 | Moayed and Omar Elnamla | The final checksum of each test; the contract sentence about unclear messages |
 

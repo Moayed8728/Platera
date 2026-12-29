@@ -30,7 +30,7 @@
 
 ## What it means
 
-The method almost never gives an answer: it proposed 8 matches for 405 names, 7 of them right. That keeps it under the limit for unsupported names, but it finds hardly any ingredient. Most of its 160 right answers are names where "no ingredient" is right. It is clearly worse than the simple method `rapidfuzz` (p = 0.0001).
+The method almost never gives an answer: it proposed 8 matches for 405 names, 7 of them right. That keeps it under the limit for unsupported names, but it finds hardly any ingredient. Most of its 160 right answers are names where "no ingredient" is right. It has fewer names right than the simple method `rapidfuzz` (160 against 200, p = 0.0001 per name). Counted by group of related names, as a check afterwards, there is no difference (32 to 32), because the test has many names without an ingredient.
 
 **Check of the test itself:** all 405 names reached the model unchanged, and every ingredient that is a right answer is in its catalogue. The 20 vague names can only be right when a method asks back, which none of the seven can do. Without them the model still has 160 of 385 right (41.6%), so they do not change the decision.
 
@@ -49,7 +49,7 @@ The method almost never gives an answer: it proposed 8 matches for 405 names, 7 
 | `matching/report.json` | `fe8d826a922e54278006c9e5a663434419ac0f518c20bdee4c27672e1789cb5c` |
 | `pretrained/e5/model.safetensors` | `1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477` |
 
-Full numbers: [matching-results.json](matching-results.json). Rules: [protocol](PROTOCOL.md) and [protocol.json](protocol.json). Method and limits of the answers: [Amendment 3](AI-ONLY-AMENDMENT.md).
+Full numbers: [matching-results.json](matching-results.json). Rules: [protocol](PROTOCOL.md) and [protocol.json](protocol.json). Method and limits of the answers: [Amendment 3](AI-ONLY-AMENDMENT.md). Causes: [failure analysis](FAILURE-ANALYSIS.md).
 
 ## Confirmations
 

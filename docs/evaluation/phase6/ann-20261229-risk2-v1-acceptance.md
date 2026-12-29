@@ -53,7 +53,7 @@ The decision is firm: at least 117 test answers would have to be wrong, all in t
 | `calibration/report.json` | `db1f4c8412fb875fff35e1b7409824902305ec6b5fd9c22fb3049197fcd23ed6` |
 | `pretrained/e5/model.safetensors` | `1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477` |
 
-Full numbers: [matching-results.json](matching-results.json). Rules: [protocol](PROTOCOL.md) and [protocol.json](protocol.json). Method and limits of the answers: [Amendment 3](AI-ONLY-AMENDMENT.md).
+Full numbers: [matching-results.json](matching-results.json). Rules: [protocol](PROTOCOL.md) and [protocol.json](protocol.json). Method and limits of the answers: [Amendment 3](AI-ONLY-AMENDMENT.md). Causes: [failure analysis](FAILURE-ANALYSIS.md).
 
 ## Confirmations
 

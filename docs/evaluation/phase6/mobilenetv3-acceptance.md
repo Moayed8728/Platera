@@ -54,7 +54,7 @@ Every one of the 836 photos reached the model unchanged (checksums compared). Th
 | `vision/mobilenetv3-head.json` | `15aca285670c3544b605c7ef397a84de5b3b24808b6783f3938b4227ffb715ed` |
 | `pretrained/mobilenetv3/model.safetensors` | `46d2c063b18125884c48937afa4c49e18128869e52e8db96df48bf0a4d7ff697` |
 
-Full numbers: [vision-results.json](vision-results.json). Rules: [protocol](PROTOCOL.md) and [protocol.json](protocol.json). Method and limits of the answers: [Amendment 3](AI-ONLY-AMENDMENT.md).
+Full numbers: [vision-results.json](vision-results.json). Rules: [protocol](PROTOCOL.md) and [protocol.json](protocol.json). Method and limits of the answers: [Amendment 3](AI-ONLY-AMENDMENT.md). Causes: [failure analysis](FAILURE-ANALYSIS.md).
 
 ## Confirmations
 

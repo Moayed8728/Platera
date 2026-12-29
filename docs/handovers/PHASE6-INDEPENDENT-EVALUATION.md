@@ -14,7 +14,7 @@ For Moayed Mohamed (lead). 28 December 2026, Omar Elnamla, branch `feature/admin
 |---|---|---|---:|---|---|---|
 | ANN on E5, [`ann-20261229-risk2-v1`](../evaluation/phase6/ann-20261229-risk2-v1-acceptance.md) | 91.9% | 207 (51.1%) | 48.7% | 43 of 154 (27.9%) | No, p = 0.48 | **REJECTED** |
 | DNN on E5, [`dnn-20261228-risk2-v1`](../evaluation/phase6/dnn-20261228-risk2-v1-acceptance.md) | 94.8% | 205 (50.6%) | 47.3% | 38 of 154 (24.7%) | No, p = 0.63 | **REJECTED** |
-| E5 similarity, [`embedding`](../evaluation/phase6/embedding-acceptance.md) | 59.1% | 160 (39.5%) | 5.9% | 1 of 154 (0.6%) | No, clearly worse | **REJECTED** |
+| E5 similarity, [`embedding`](../evaluation/phase6/embedding-acceptance.md) | 59.1% | 160 (39.5%) | 5.9% | 1 of 154 (0.6%) | No, it has fewer right | **REJECTED** |
 | Simple: RapidFuzz | | 200 (49.4%) | 42.3% | 32 of 154 (20.8%) | | Comparison |
 | Simple: logistic regression | | 196 (48.4%) | 47.5% | 57 of 154 (37.0%) | | Comparison |
 | Simple: alias | | 188 (46.4%) | 29.8% | 9 of 154 (5.8%) | | Comparison |
@@ -39,6 +39,8 @@ For Moayed Mohamed (lead). 28 December 2026, Omar Elnamla, branch `feature/admin
 
 **One flaw in this rule, found after scoring.** Its text speaks of a lost allergy, diet or exclusion, but the frozen code also counts other unsafe readings. None of the 4 cases lost an allergy, diet or exclusion, and all 4 come from one sentence pattern. The accepted code decides, and nothing was changed afterwards.
 
+**The comparison with the Phase 5 parser is weaker than its p-value.** The 239 sentences come from 61 patterns. Counted by pattern, as a check afterwards, V6 is ahead 6 to 1 (p = 0.125), which could be chance. By the frozen rule, N3 is still met.
+
 ### Recommended for activation: none
 
 | Use | Recommendation |
@@ -49,7 +51,9 @@ For Moayed Mohamed (lead). 28 December 2026, Omar Elnamla, branch `feature/admin
 
 ### Why the practice results did not hold
 
-The ANN, the DNN and the photo models had 92% to 99.7% right on practice data and were much weaker on names and photos from other sources. Most likely the practice data was too similar to the training data to show how they work in real use; this test does not prove the cause. All names and photos reached the models unchanged, so the drop is not a fault of the test run.
+**Details are in the [failure analysis](../evaluation/phase6/FAILURE-ANALYSIS.md)**, which Moayed asked for: no evidence of a pipeline fault, a large difference between practice and test material, and models that do not carry over.
+
+The ANN, the DNN and the photo models had 92% to 99.7% right on practice data and were much weaker on names and photos from other sources. Most likely the practice data was too easy and too similar to the training data to show how they work in real use; this test does not prove the cause. All names and photos reached the models unchanged, so the drop is not a fault of the test run.
 
 The decisions on names and photos are firm. For example, at least 117 of 405 test answers would have to be wrong before the ANN or DNN reached 80%, and at least 102 of 440 before a photo model met the limit for other things. The decision on requests is not firm: it rests on one sentence pattern.
 

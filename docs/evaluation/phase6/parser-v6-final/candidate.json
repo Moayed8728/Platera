@@ -1,0 +1,31 @@
+{
+  "name": "en-ms-grammar-v6-final1",
+  "study": "nlp",
+  "role": "CANDIDATE",
+  "commit": "11a29828e3c5982004a986bdffc7f4b865c6e4c4",
+  "artifactSha256": {
+    "ai-service/app/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "ai-service/app/understanding.py": "e7832e7f52145a253b772dc65573ab60a0d2c9285ba5986894ac1a5c34a4e267",
+    "ai-service/app/understanding_v3.py": "d3bac457f9305bd6d128364b8dfa0804031b314545d2bf8e2c3186564182326c",
+    "ai-service/app/understanding_v6.py": "2938bf186cd9a5f3ee54eb49afb0f09c82200b1fe89a054828ae24c9dded813f",
+    "ai-service/app/request_language.py": "6d496381966f83832be97bc98602da6c1285307322e9835f699b83dd19c659a8",
+    "ai-service/app/snapshot.py": "65173b2819e2ff780c72c05adc4f95c313495383de21b08d0b81ec6c89eea7f4",
+    "ai-service/pyproject.toml": "80a275e40baf6c4649b7184f7cd41e0bdfa76a74a5d047dfb5f8f8b997d32b5d",
+    "ai-service/uv.lock": "53f2b82e9fa0459413bb48af6d5fc4557d6207216f02c0a2d7898af10aedf244",
+    "scripts/phase6_request_run_v6.py": "0b97fc407afbf0484c39b031a668059fc2ad9f9f72e391476ca103a204ab65d1",
+    "docs/evaluation/phase6/request-patterns-development.json": "05bd9ff2441e4c229c6bf23e68868a916bcbce8d4499e12115a5f9cd1ce343ea"
+  },
+  "settings": {
+    "vocabulary": "docs/evaluation/phase6/request-patterns-development.json",
+    "runner": "scripts/phase6_request_run_v6.py",
+    "python": "3.12",
+    "device": "cpu"
+  },
+  "trainingData": "Written rules corrected using disclosed synthetic chicken-meat/egg/stock regressions only",
+  "pretrained": "NONE",
+  "device": "cpu",
+  "status": "FINAL_FOR_INDEPENDENT_EVALUATION_ONLY",
+  "activation": "WITHHELD; live V5 pin unchanged; no protected evaluation performed",
+  "supersedes": "en-ms-grammar-v5-dev1 for the next independent request evaluation",
+  "requiredNextStep": "Evaluation owner adopts this candidate/runner and refreshes the protocol freeze before both checksum acceptances"
+}

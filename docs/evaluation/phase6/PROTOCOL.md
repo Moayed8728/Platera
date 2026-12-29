@@ -1,5 +1,13 @@
 # Phase 6 model tests: protocol
 
+29 December corrected-candidate update, before any protected test was opened.
+The NLP candidate is now `en-ms-grammar-v6-final1`, source commit `11a2982`, with
+the separately frozen `scripts/phase6_request_run_v6.py` runner. The baseline,
+criteria and scoring algorithms are unchanged. Existing V5 source/runner remain
+available for provenance. See the [final packet](../../handovers/PHASE6-FINAL-EVALUATION-PACKET.md)
+for exact hashes, reconstruction and the lead's academic approval confirmation.
+Final private-data freeze and both resulting checksum acceptances remain required.
+
 Refs [QA-001 #43](https://github.com/Moayed8728/Platera/issues/43). Evaluation owner: Omar Elnamla. Written with AI assistance (Claude Code). **Status, 29 December 2026: Omar Elnamla and Moayed Mohamed accept all rules. Every test is still closed**. The scoring code is frozen since 29 December; what each test still waits for is in the [report](../../handovers/PHASE6-INDEPENDENT-EVALUATION.md#what-is-still-missing).
 
 The values are in [protocol.json](protocol.json) and the tool is [phase6_evaluation.py](../../../scripts/phase6_evaluation.py). See what still blocks each test with:

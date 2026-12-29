@@ -86,6 +86,41 @@ class ConversationJourneyIntegrationTest extends PostgresIntegrationTest {
         assertThat(search(id, 409).<String>read("$.code")).isEqualTo("RESTRICTION_OPEN");
     }
 
+    /** No wording tells these apart from a restriction, so a clear message about something else must not reopen it. */
+    @ParameterizedTest
+    @ValueSource(strings = {"prawns give me hives", "never peanuts", "elak udang", "hello there"})
+    void aLaterClearMessageDoesNotForgetTheUnclearOne(String message) throws Exception {
+        var id = confirmed("RM20 for 2 people");
+        say(id, message);
+        confirm(id, say(id, "RM30"));
+        assertThat(search(id, 409).<String>read("$.code")).isEqualTo("RESTRICTION_OPEN");
+        // Only the customer's separate yes opens the search again.
+        send(confirmation(id), drop(id, false), 400);
+        search(id, 409);
+        send(confirmation(id), drop(id, true), 200);
+        assertThat(read(id).<String>read("$.facts.budget")).isEqualTo("30.00");
+        search(id, 200);
+    }
+
+    @Test
+    void answeringOneKindLeavesTheOthersOpenAfterAnUnclearMessage() throws Exception {
+        var id = confirmed("RM20 for 2 people");
+        say(id, "hello there");
+        confirm(id, say(id, "allergic to milk"));
+        assertThat(read(id).<List<String>>read("$.openRestrictions")).containsExactlyInAnyOrder("DIET", "EXCLUSION");
+    }
+
+    @Test
+    void repeatingAKnownFactKeepsTheSearchOpen() throws Exception {
+        var id = confirmed("RM20 for 2 people");
+        assertThat(say(id, "RM20").<String>read("$.outcome")).isEqualTo("UNCHANGED");
+        search(id, 200);
+        // It does not settle an open question either.
+        say(id, "allergic to kiwi");
+        say(id, "RM20");
+        search(id, 409);
+    }
+
     private String confirmed(String text) throws Exception {
         var turn = send(post(CONVERSATIONS).header("Idempotency-Key", UUID.randomUUID()),
                 Map.of("text", text, "consentVersion", 1), 201);
@@ -109,6 +144,10 @@ class ConversationJourneyIntegrationTest extends PostgresIntegrationTest {
     private static Map<String, Object> body(DocumentContext turn, boolean accepted) {
         return Map.of("proposalId", turn.read("$.proposal.id"), "expectedRevision", turn.read("$.conversation.revision"),
                 "acceptSafetyChange", accepted);
+    }
+
+    private Map<String, Object> drop(String id, boolean accepted) throws Exception {
+        return Map.of("dropOpenRestriction", true, "expectedRevision", revision(id), "acceptSafetyChange", accepted);
     }
 
     private DocumentContext search(String id, int expected) throws Exception {

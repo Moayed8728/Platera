@@ -19,7 +19,7 @@ For Moayed Mohamed, who reviews this storage, and Omar Qaid, who checks it with 
 ## Behaviour that the reviewers should know
 
 1. **The revision grows with every message**, not only when facts change. An answer to an older message then no longer fits. After a lost answer, the app may send its message again with the revision it knows.
-2. **A message that was not read or not understood closes the search**, because it may contain an allergy. The conversation then shows all three kinds as open. The next message that is understood opens the search again, or the customer uses "Search without this restriction".
+2. **A message that was not read or not understood closes the search**, because it may contain an allergy. The conversation then shows all three kinds as open. Since PR #151 it stays closed until the customer names a restriction of each open kind or uses "Search without this restriction" ([why](#second-check-after-pr-151)). If Python did not answer at all, the next message that is understood still opens the search.
 3. **A late answer is refused, but an allergy in it still counts.** It can only make the conversation stricter.
 4. Java decides itself whether a change removes a restriction. Python's flag is ignored. "No allergies" after an unanswered allergy also needs the extra yes. Without that yes, the answer is `409 RESTRICTION_OPEN`.
 5. Confirming "allergic to milk" also closes an older open allergy question, for example about kiwi, because the open question only has a kind and no name. This follows the contract: a new exact answer settles the question.
@@ -64,11 +64,29 @@ The planner itself is fine: in 1,500 small and 180 large invented kitchens, no r
 
 **For Omar Qaid:** after an unread message the app says "You mentioned an allergy, a diet and something to leave out". When all three are open, "PLATERA could not read your last message" is truer.
 
+## Second check, after PR #151
+
+Checked on `main` `dc7a0dc`, 29 December 2026.
+
+| # | Now |
+|---|---|
+| 9 | Fixed. In 1,881 sentences with a restriction, every unclear one now closes the search, and no confirmed restriction was lost |
+| 10 | Fixed. "RM20" twice is `UNCHANGED`, and does not settle an open question |
+| 11 | Fixed. The text is checked before `beginTurn` |
+| 12 | Kept on purpose: one allergy, diet or excluded food cannot be taken back by message. The project lead decides whether this is enough for the release |
+| 13 | Fixed: `MINIMUM_UNPROVEN` has its own text |
+| 14 | **New, Omar Qaid, small.** After "hello there" and then "allergic to milk", two kinds stay open, and the app says "You mentioned a diet and something to leave out". The customer did not. Suggested: "PLATERA could not read one of your messages" whenever a kind was not named by the customer |
+
+**One difference from the contract, and we advise keeping it.** The [privacy contract](../contracts/CONVERSATION_PRIVACY_CONTRACT.md) says that an unclear message closes the search "until another message is understood". Since PR #151 it stays closed until the customer settles it. That is stricter and safer. Under the old rule, 196 of 660 sentences with a restriction, such as "prawns give me hives", would be forgotten after a later "RM30". The price: after a greeting or a typo, the customer must tap "Search without this restriction" once. The contract sentence should be changed to match. Omar Elnamla and Moayed decide; it is not changed yet.
+
+Tests for this: `ConversationJourneyIntegrationTest` now has 18 cases against the real Python service. All 65 conversation tests passed, as did the 437 Python tests and the 104 Flutter tests in `test/features/cognitive`. Not tested: the app against a live server, and a real phone.
+
 ## Still open
 
 | Who | Action |
 |---|---|
-| Moayed | Review the storage and its security. Answer findings 9 to 13 |
-| Omar Qaid | Live test with the switch on; the text for an unread message |
+| Moayed | Record a human review of the storage and its security. The review in [his report](PHASE6-INTEGRATION-FINAL.md) is described there as AI-assisted technical evidence |
+| Omar Elnamla and Moayed | Decide the contract sentence about an unclear message |
+| Omar Qaid | Live test with the switch on; the text in finding 14 |
 | Omar Elnamla | Confirm this review. The [privacy contract](../contracts/CONVERSATION_PRIVACY_CONTRACT.md) is approved since 29 December |
 | Moayed | Decide in writing whether the switch is turned on for the release |

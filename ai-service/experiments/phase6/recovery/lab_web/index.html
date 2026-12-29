@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="platera-lab" content="__LAB_TOKEN__">
+  <title>PLATERA Development Lab</title>
+  <link rel="stylesheet" href="/lab.css">
+  <script defer src="/lab.js"></script>
+</head>
+<body>
+  <header><strong>PLATERA</strong><span>Development only</span></header>
+  <main>
+    <h1>Model evaluation</h1>
+    <p class="intro">Compare experimental predictions with your own answers. Session results stay in this tab until you export them.</p>
+    <div class="workspace">
+      <section class="panel">
+        <h2>Test input</h2>
+        <form id="evaluation">
+          <label>Task <select id="kind">
+            <option value="matching">Ingredient name</option>
+            <option value="photo">Ingredient photograph</option>
+            <option value="request">Meal request</option>
+          </select></label>
+          <label>Candidate <select id="candidate" required></select></label>
+          <p id="version" class="muted"></p>
+          <label id="text-label"><span id="text-title">Input</span>
+            <textarea id="input" rows="3" maxlength="500"></textarea>
+          </label>
+          <div id="photo-controls" hidden>
+            <label>Photo <input id="upload" type="file" accept="image/jpeg,image/png" capture="environment"></label>
+            <div class="actions">
+              <button type="button" id="camera" class="secondary">Start camera</button>
+              <button type="button" id="capture" class="secondary" hidden>Take photo</button>
+              <button type="button" id="stop-camera" class="secondary" hidden>Stop camera</button>
+            </div>
+            <video id="video" autoplay playsinline muted hidden></video>
+            <img id="preview" alt="Selected development photo" hidden>
+          </div>
+          <label>Expected outcome <select id="expected"></select></label>
+          <label id="expected-ingredient-label" hidden>Expected ingredient <select id="expected-ingredient"></select></label>
+          <label id="expected-fields-label" hidden>Expected fields (optional JSON)
+            <textarea id="expected-fields" rows="3" placeholder='{"budget":"25.00","servings":2}'></textarea>
+          </label>
+          <button type="submit" id="run">Run evaluation</button>
+          <p id="status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+      <section class="panel">
+        <h2>Prediction</h2>
+        <div id="summary" class="empty">Run a test to see the model decision, expected answer, scores and latency.</div>
+        <pre id="detail" hidden></pre>
+      </section>
+    </div>
+    <section class="panel history">
+      <div class="toolbar"><h2>Session results</h2><div class="actions">
+        <button type="button" class="secondary" id="export" disabled>Export JSON</button>
+        <button type="button" class="secondary" id="reset" disabled>Clear session</button>
+      </div></div>
+      <div class="table-wrap"><table><thead><tr>
+        <th scope="col">Candidate</th><th scope="col">Runs</th><th scope="col">Compared correct</th>
+        <th scope="col">Abstained</th><th scope="col">Unsupported accepted</th><th scope="col">Mean latency</th>
+      </tr></thead><tbody id="statistics"></tbody></table></div>
+      <ol id="history"></ol>
+    </section>
+  </main>
+</body>
+</html>

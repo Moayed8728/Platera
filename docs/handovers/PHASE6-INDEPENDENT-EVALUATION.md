@@ -41,7 +41,7 @@ For Moayed Mohamed (lead). 28 December 2026, Omar Elnamla, branch `feature/admin
 
 **Less manual work, asked for by Moayed:** [Amendment 1](../evaluation/phase6/LABEL-AMENDMENT.md) is accepted by both and keeps every pass rule. Omar Elnamla checks 308 names and about 1,100 photos, 12 at a time, and the second person repeats about 75 to 120 names and 190 photos. A third person is no longer needed. The pages and the merging were tried with simulated clicks.
 
-**30 December:** the team does not know many of the foods and has no Malay speaker. [Amendment 2](../evaluation/phase6/LOOKUP-AMENDMENT.md) proposes looking foods up without AI, and an English-only request test if no Malay speaker is found by 10 January. Both owners still have to decide. A names file filled in by an AI tool was refused and not used.
+**30 December:** the team does not know many of the foods and has no Malay speaker. Moayed asked for AI-assisted labels. [Amendment 2](../evaluation/phase6/AI-LABEL-AMENDMENT.md) proposes that Claude checks the source answers blind, that people decide where it disagrees and check a random sample, and that the report discloses it. The Malay check stays. Both owners still have to accept the text. A names file filled in by an AI tool was refused and not used.
 
 **No second person and no Malay speaker has been found yet.** One person can do both if they speak good Malay and develop no model or parser.
 

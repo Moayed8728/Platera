@@ -168,11 +168,10 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
     final sure = await showConfirmationDialog(
       context,
       title: 'Search without this restriction?',
-      message: open.openRestrictions.length == 3
-          ? 'PLATERA could not fully read your message. Search without '
-                'resolving it? Confirmed restrictions will still apply.'
-          : 'You mentioned ${_openText(open.openRestrictions)}, and PLATERA '
-                'won\'t take it into account. Meals may contain it.',
+      message:
+          'Search without settling the open questions about '
+          '${_openText(open.openRestrictions)}? Meals may contain something '
+          'in the unresolved request. Confirmed restrictions will still apply.',
       confirmLabel: 'Search without it',
       cancelLabel: 'Go back',
       destructive: true,
@@ -526,7 +525,8 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
           icon: Icons.warning_amber,
           title: 'One thing to settle first',
           message:
-              '${open.openRestrictions.length == 3 ? 'PLATERA could not fully understand your last message.' : 'You mentioned ${_openText(open.openRestrictions)}.'} '
+              'There are unresolved safety questions about '
+              '${_openText(open.openRestrictions)} in this conversation. '
               '${proposal == null ? 'Say it again exactly, like "allergic to peanuts" or "without carrots".' : 'Accept the change above to keep it.'} '
               'PLATERA won\'t search until this is settled.',
         ),

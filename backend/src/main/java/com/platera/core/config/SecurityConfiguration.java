@@ -42,7 +42,7 @@ public class SecurityConfiguration {
     private static final String[] CUSTOMER_COGNITIVE = {
             "/api/v1/recommendations/**", "/api/v1/ingredients/*/substitutions", "/api/v1/ingredient-recognitions/**",
             "/api/v1/pantry/**", "/api/v1/meal-plan-snapshots", "/api/v1/meal-plans/**",
-            "/api/v1/cognitive-preferences"
+            "/api/v1/cognitive-preferences", "/api/v1/conversation-memory", "/api/v1/conversations/**"
     };
 
     @Bean
@@ -122,7 +122,7 @@ public class SecurityConfiguration {
         replayable.setAllowedMethods(List.of("GET", "POST", "OPTIONS"));
         replayable.setAllowedHeaders(List.of("Authorization", "Content-Type", "Idempotency-Key"));
         for (var path : List.of("/api/v1/pantry", "/api/v1/pantry/*/consumptions", "/api/v1/meal-plans/*/confirm",
-                "/api/v1/recommendations/*/feedback")) {
+                "/api/v1/recommendations/*/feedback", "/api/v1/conversations", "/api/v1/conversations/*/confirmations")) {
             source.registerCorsConfiguration(path, replayable);
         }
         // The first matching pattern wins, so this POST-only path goes before /api/v1/pantry/*.
@@ -132,7 +132,8 @@ public class SecurityConfiguration {
         source.registerCorsConfiguration("/api/v1/merchant/stores/*/listings/*/storage-evidence", replaceable);
         var erasable = new CorsConfiguration(business);
         erasable.setAllowedMethods(List.of("GET", "PATCH", "DELETE", "OPTIONS"));
-        for (var path : List.of("/api/v1/pantry/*", "/api/v1/meal-plans/*", "/api/v1/cognitive-preferences")) {
+        for (var path : List.of("/api/v1/pantry/*", "/api/v1/meal-plans/*", "/api/v1/cognitive-preferences",
+                "/api/v1/conversations/*")) {
             source.registerCorsConfiguration(path, erasable);
         }
         source.registerCorsConfiguration("/api/v1/**", business);

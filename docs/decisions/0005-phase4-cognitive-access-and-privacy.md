@@ -84,9 +84,11 @@ Merchants and administrators are refused. There is no administrator access to a 
 | Feedback events | 30 days | Turning off, or reset |
 | Learned preferences | Until turned off or reset | — |
 | Pantry entry | 90 days after its last confirmation, with notice | The customer |
+| Conversation, including allergy and diet codes | 30 minutes without use, 2 hours at most; deleted every 5 minutes | The customer, or turning memory off |
+| Key of a conversation request, without content | 2 hours | — |
 | Replay receipts, including `pantry_create_capability` | 24 hours | Deleting the plan or the pantry entry they describe |
 
-`CognitiveRetention` deletes expired rows every hour. **Not deleted yet:** pantry entries after 90 days, until the customer notice exists.
+`CognitiveRetention` deletes expired rows every hour, and `ConversationRetention` those of conversations every 5 minutes. **Not deleted yet:** pantry entries after 90 days, until the customer notice exists.
 
 ## Open decisions
 

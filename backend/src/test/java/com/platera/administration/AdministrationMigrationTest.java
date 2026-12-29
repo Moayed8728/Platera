@@ -69,6 +69,31 @@ class AdministrationMigrationTest {
         }
     }
 
+    /** Nobody is switched on by the upgrade, and saved Personalization consent does not count as this consent. */
+    @Test
+    void conversationMemoryStartsOffForExistingCustomers() throws Exception {
+        try (var server = EmbeddedPostgres.builder().start()) {
+            var database = server.getPostgresDatabase();
+            migrate(database, "15");
+            var jdbc = new JdbcTemplate(database);
+            var customer = UUID.randomUUID();
+            jdbc.update("INSERT INTO app_user (id, email, role) VALUES (?, 'old.customer@example.invalid', 'CUSTOMER')",
+                    customer);
+            jdbc.update("INSERT INTO adaptation_consent (owner_id, enabled, version) VALUES (?, true, 1)", customer);
+
+            assertThat(migrate(database, "16")).isEqualTo(1);
+            assertThat(migrate(database, "16")).isZero();
+
+            assertThat(jdbc.queryForObject("SELECT count(*) FROM conversation_memory_setting", Integer.class)).isZero();
+            assertThat(jdbc.queryForObject("SELECT enabled FROM adaptation_consent", Boolean.class)).isTrue();
+            // Without a setting there is no owner to attach a conversation to.
+            assertThatThrownBy(() -> jdbc.update("""
+                    INSERT INTO conversation (id, owner_id, place, consent_version, created_at, expires_at)
+                    VALUES (?, ?, 1, 1, now(), now() + interval '30 minutes')
+                    """, UUID.randomUUID(), customer)).isInstanceOf(DataIntegrityViolationException.class);
+        }
+    }
+
     private static int migrate(DataSource database, String version) {
         return Flyway.configure().dataSource(database).locations("classpath:db/migration").target(version).load()
                 .migrate().migrationsExecuted;

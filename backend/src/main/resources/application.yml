@@ -20,6 +20,8 @@ platera:
     url: ${COGNITIVE_SERVICE_URL:http://127.0.0.1:8000}
     token: ${COGNITIVE_SERVICE_TOKEN:}
     timeout: 2s
+    # Off until the storage and security review of docs/contracts/CONVERSATION_PRIVACY_CONTRACT.md is accepted.
+    conversation-memory-enabled: ${CONVERSATION_MEMORY_ENABLED:false}
   security:
     jwt:
       secret: ${PLATERA_JWT_SECRET:}

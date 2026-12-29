@@ -46,7 +46,9 @@ public abstract class PostgresIntegrationTest {
         registry.add("spring.datasource.username", () -> "postgres");
         registry.add("spring.datasource.password", () -> "");
         registry.add("platera.security.jwt.secret", () -> "test-only-jwt-secret-0123456789abcdef");
-        registry.add("platera.cognitive.token", () -> "test-only-cognitive-token-0123456789");
+        // The real one when Foundation runs the Python service next to the tests.
+        registry.add("platera.cognitive.token", () -> System.getenv()
+                .getOrDefault("PLATERA_TEST_COGNITIVE_TOKEN", "test-only-cognitive-token-0123456789"));
     }
 
     @Autowired

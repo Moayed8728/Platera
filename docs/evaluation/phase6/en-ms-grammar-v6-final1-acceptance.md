@@ -25,7 +25,7 @@
 
 ## What it means
 
-The parser reads single facts well and is clearly better than the Phase 5 parser. It still treated 4 of 239 requests as understood although a reading was unsafe, and the rule allows none. It also asks back in 136 of 184 requests that were clear enough, which is safe but tiring for a customer.
+The parser reads single facts well: 90.9% against 74.6% for the Phase 5 parser. By the frozen rule it is better on whole requests (N3). Counted by sentence pattern, as a check afterwards, the lead is only 6 to 1 (p = 0.125), because the 239 sentences come from 61 patterns; so N3 is less certain than its p-value suggests. It still treated 4 of 239 requests as understood although a reading was unsafe, and the rule allows none. It also asks back in 136 of 184 requests that were clear enough, which is safe but tiring for a customer.
 
 **A difference between the rule's text and its code, found after scoring.** The text of N2 speaks of a lost allergy, diet or exclusion. The frozen code also counts other readings that the test marks as unsafe. **None of the 4 cases lost an allergy, diet or exclusion**, and all 4 come from one sentence pattern. The code was frozen and accepted before the test, so it decides, and nothing was changed afterwards. If the owners judged by the text alone, N2 would have been met. That would be a new decision made after seeing the result, so this record does not make it. Because one pattern causes all 4, one wrong test pattern would be enough to change N2.
 
@@ -51,7 +51,7 @@ The failed cases are not described here or to the parser's developer, because th
 | `scripts/phase6_request_run_v6.py` | `0b97fc407afbf0484c39b031a668059fc2ad9f9f72e391476ca103a204ab65d1` |
 | `docs/evaluation/phase6/request-patterns-development.json` | `05bd9ff2441e4c229c6bf23e68868a916bcbce8d4499e12115a5f9cd1ce343ea` |
 
-Full numbers: [requests-results.json](requests-results.json). Rules: [protocol](PROTOCOL.md) and [protocol.json](protocol.json). Method and limits of the answers: [Amendment 3](AI-ONLY-AMENDMENT.md).
+Full numbers: [requests-results.json](requests-results.json). Rules: [protocol](PROTOCOL.md) and [protocol.json](protocol.json). Method and limits of the answers: [Amendment 3](AI-ONLY-AMENDMENT.md). Causes: [failure analysis](FAILURE-ANALYSIS.md).
 
 ## Confirmations
 

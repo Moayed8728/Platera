@@ -163,7 +163,9 @@ clearly better than RapidFuzz (49%). The best photo model named 70% of the veget
 (rule: none).
 
 **Lesson:** the ANN, the DNN and the photo models had 92% to 99.7% on practice data. Most likely that data was too similar to the
-training data to show how a model works on new sources. Next time, a part of the practice data should come from a source that the training never saw.
+training data to show how a model works on new sources. The [failure analysis](../evaluation/phase6/FAILURE-ANALYSIS.md) found
+no pipeline fault: 68% of the practice names contain the exact catalogue name against 22% of the test names, and all practice photos
+are 128 × 128 pixels from one dataset. Next time, a part of the practice data should come from a source that the training never saw.
 
 All neural models stay off. See the [report](../handovers/PHASE6-INDEPENDENT-EVALUATION.md#decisions-per-candidate) and one
 acceptance record per candidate in [docs/evaluation/phase6](../evaluation/phase6/).

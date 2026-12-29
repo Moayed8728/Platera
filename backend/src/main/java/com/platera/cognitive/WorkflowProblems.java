@@ -24,12 +24,13 @@ class WorkflowProblems {
     }
 
     @ExceptionHandler({PantryStore.Rejected.class, MealPlanStore.Rejected.class, PreferenceStore.Rejected.class,
-            PersonalizationConsent.Refused.class})
+            PersonalizationConsent.Refused.class, ConversationStorage.Rejected.class})
     ResponseEntity<ProblemDetail> rejected(RuntimeException failure) {
         var code = failure instanceof PersonalizationConsent.Refused refused
                 && refused.reason() == PersonalizationConsent.Reason.VERSION_CHANGED
                 ? "PREFERENCES_VERSION_CHANGED" : failure.getMessage();
-        var status = code.endsWith("_NOT_FOUND") ? HttpStatus.NOT_FOUND
+        var status = code.equals("CONVERSATION_UNAVAILABLE") ? HttpStatus.SERVICE_UNAVAILABLE
+                : code.endsWith("_NOT_FOUND") ? HttpStatus.NOT_FOUND
                 : INVALID.contains(code) ? HttpStatus.BAD_REQUEST : HttpStatus.CONFLICT;
         return problem(status, code);
     }

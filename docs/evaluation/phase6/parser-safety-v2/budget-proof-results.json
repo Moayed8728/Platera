@@ -1,0 +1,468 @@
+{
+  "evidence": "SYNTHETIC_DEVELOPMENT",
+  "baseline": "5d135e4",
+  "cases": [
+    {
+      "recipes": 3,
+      "case": 0,
+      "oracleMinimum": 900,
+      "budget": 1,
+      "baseline": {
+        "outcome": "INFEASIBLE",
+        "complete": true,
+        "minimum": 900,
+        "reasons": [
+          "BUDGET_EXCEEDED"
+        ],
+        "milliseconds": 414.69420003704727
+      },
+      "current": {
+        "outcome": "INFEASIBLE",
+        "complete": true,
+        "minimum": 900,
+        "reasons": [
+          "BUDGET_EXCEEDED"
+        ],
+        "milliseconds": 441.83339993469417
+      }
+    },
+    {
+      "recipes": 3,
+      "case": 1,
+      "oracleMinimum": 2000,
+      "budget": 1,
+      "baseline": {
+        "outcome": "INFEASIBLE",
+        "complete": true,
+        "minimum": 2000,
+        "reasons": [
+          "BUDGET_EXCEEDED"
+        ],
+        "milliseconds": 328.41299986466765
+      },
+      "current": {
+        "outcome": "INFEASIBLE",
+        "complete": true,
+        "minimum": 2000,
+        "reasons": [
+          "BUDGET_EXCEEDED"
+        ],
+        "milliseconds": 548.9622999448329
+      }
+    },
+    {
+      "recipes": 3,
+      "case": 2,
+      "oracleMinimum": 1000,
+      "budget": 1,
+      "baseline": {
+        "outcome": "INFEASIBLE",
+        "complete": true,
+        "minimum": 1000,
+        "reasons": [
+          "BUDGET_EXCEEDED"
+        ],
+        "milliseconds": 336.2565999850631
+      },
+      "current": {
+        "outcome": "INFEASIBLE",
+        "complete": true,
+        "minimum": 1000,
+        "reasons": [
+          "BUDGET_EXCEEDED"
+        ],
+        "milliseconds": 311.9147000834346
+      }
+    },
+    {
+      "recipes": 3,
+      "case": 3,
+      "oracleMinimum": 1900,
+      "budget": 1,
+      "baseline": {
+        "outcome": "INCOMPLETE",
+        "complete": false,
+        "minimum": null,
+        "reasons": [
+          "BUDGET_EXCEEDED",
+          "SEARCH_LIMIT"
+        ],
+        "milliseconds": 506.22920016758144
+      },
+      "current": {
+        "outcome": "INFEASIBLE",
+        "complete": true,
+        "minimum": null,
+        "reasons": [
+          "NO_VALIDATED_SCHEDULE",
+          "MINIMUM_UNPROVEN"
+        ],
+        "milliseconds": 506.76770019344985
+      }
+    },
+    {
+      "recipes": 3,
+      "case": 4,
+      "oracleMinimum": 2800,
+      "budget": 1,
+      "baseline": {
+        "outcome": "INCOMPLETE",
+        "complete": false,
+        "minimum": null,
+        "reasons": [
+          "BUDGET_EXCEEDED",
+          "SEARCH_LIMIT"
+        ],
+        "milliseconds": 530.2385999821126
+      },
+      "current": {
+        "outcome": "INFEASIBLE",
+        "complete": true,
+        "minimum": null,
+        "reasons": [
+          "NO_VALIDATED_SCHEDULE",
+          "MINIMUM_UNPROVEN"
+        ],
+        "milliseconds": 479.4071998912841
+      }
+    },
+    {
+      "recipes": 3,
+      "case": 5,
+      "oracleMinimum": 1200,
+      "budget": 1,
+      "baseline": {
+        "outcome": "INCOMPLETE",
+        "complete": false,
+        "minimum": null,
+        "reasons": [
+          "BUDGET_EXCEEDED",
+          "SEARCH_LIMIT"
+        ],
+        "milliseconds": 530.625400133431
+      },
+      "current": {
+        "outcome": "INFEASIBLE",
+        "complete": true,
+        "minimum": null,
+        "reasons": [
+          "NO_VALIDATED_SCHEDULE",
+          "MINIMUM_UNPROVEN"
+        ],
+        "milliseconds": 518.3427999727428
+      }
+    },
+    {
+      "recipes": 5,
+      "case": 0,
+      "oracleMinimum": 2000,
+      "budget": 1,
+      "baseline": {
+        "outcome": "INCOMPLETE",
+        "complete": false,
+        "minimum": null,
+        "reasons": [
+          "BUDGET_EXCEEDED",
+          "SEARCH_LIMIT"
+        ],
+        "milliseconds": 547.1846000291407
+      },
+      "current": {
+        "outcome": "INFEASIBLE",
+        "complete": true,
+        "minimum": null,
+        "reasons": [
+          "NO_VALIDATED_SCHEDULE",
+          "MINIMUM_UNPROVEN"
+        ],
+        "milliseconds": 597.6457998622209
+      }
+    },
+    {
+      "recipes": 5,
+      "case": 1,
+      "oracleMinimum": 1700,
+      "budget": 1,
+      "baseline": {
+        "outcome": "INCOMPLETE",
+        "complete": false,
+        "minimum": null,
+        "reasons": [
+          "BUDGET_EXCEEDED",
+          "SEARCH_LIMIT"
+        ],
+        "milliseconds": 559.0145001187921
+      },
+      "current": {
+        "outcome": "INFEASIBLE",
+        "complete": true,
+        "minimum": null,
+        "reasons": [
+          "NO_VALIDATED_SCHEDULE",
+          "MINIMUM_UNPROVEN"
+        ],
+        "milliseconds": 562.8496999852359
+      }
+    },
+    {
+      "recipes": 5,
+      "case": 2,
+      "oracleMinimum": 1700,
+      "budget": 1,
+      "baseline": {
+        "outcome": "INCOMPLETE",
+        "complete": false,
+        "minimum": null,
+        "reasons": [
+          "BUDGET_EXCEEDED",
+          "SEARCH_LIMIT"
+        ],
+        "milliseconds": 558.1321998033673
+      },
+      "current": {
+        "outcome": "INFEASIBLE",
+        "complete": true,
+        "minimum": null,
+        "reasons": [
+          "NO_VALIDATED_SCHEDULE",
+          "MINIMUM_UNPROVEN"
+        ],
+        "milliseconds": 538.9435000251979
+      }
+    },
+    {
+      "recipes": 5,
+      "case": 3,
+      "oracleMinimum": 2400,
+      "budget": 1,
+      "baseline": {
+        "outcome": "INCOMPLETE",
+        "complete": false,
+        "minimum": null,
+        "reasons": [
+          "BUDGET_EXCEEDED",
+          "SEARCH_LIMIT"
+        ],
+        "milliseconds": 591.5143999736756
+      },
+      "current": {
+        "outcome": "INFEASIBLE",
+        "complete": true,
+        "minimum": null,
+        "reasons": [
+          "NO_VALIDATED_SCHEDULE",
+          "MINIMUM_UNPROVEN"
+        ],
+        "milliseconds": 600.6823999341577
+      }
+    },
+    {
+      "recipes": 5,
+      "case": 4,
+      "oracleMinimum": 2900,
+      "budget": 1,
+      "baseline": {
+        "outcome": "INCOMPLETE",
+        "complete": false,
+        "minimum": null,
+        "reasons": [
+          "BUDGET_EXCEEDED",
+          "SEARCH_LIMIT"
+        ],
+        "milliseconds": 675.7269999943674
+      },
+      "current": {
+        "outcome": "INFEASIBLE",
+        "complete": true,
+        "minimum": null,
+        "reasons": [
+          "NO_VALIDATED_SCHEDULE",
+          "MINIMUM_UNPROVEN"
+        ],
+        "milliseconds": 638.1774998735636
+      }
+    },
+    {
+      "recipes": 5,
+      "case": 5,
+      "oracleMinimum": 1600,
+      "budget": 1,
+      "baseline": {
+        "outcome": "INCOMPLETE",
+        "complete": false,
+        "minimum": null,
+        "reasons": [
+          "BUDGET_EXCEEDED",
+          "SEARCH_LIMIT"
+        ],
+        "milliseconds": 531.2790998723358
+      },
+      "current": {
+        "outcome": "INFEASIBLE",
+        "complete": true,
+        "minimum": null,
+        "reasons": [
+          "NO_VALIDATED_SCHEDULE",
+          "MINIMUM_UNPROVEN"
+        ],
+        "milliseconds": 535.2328999433666
+      }
+    },
+    {
+      "recipes": 8,
+      "case": 0,
+      "oracleMinimum": 1600,
+      "budget": 1,
+      "baseline": {
+        "outcome": "INCOMPLETE",
+        "complete": false,
+        "minimum": null,
+        "reasons": [
+          "BUDGET_EXCEEDED",
+          "SEARCH_LIMIT"
+        ],
+        "milliseconds": 761.5928999148309
+      },
+      "current": {
+        "outcome": "INFEASIBLE",
+        "complete": true,
+        "minimum": null,
+        "reasons": [
+          "NO_VALIDATED_SCHEDULE",
+          "MINIMUM_UNPROVEN"
+        ],
+        "milliseconds": 687.6759000588208
+      }
+    },
+    {
+      "recipes": 8,
+      "case": 1,
+      "oracleMinimum": 1300,
+      "budget": 1,
+      "baseline": {
+        "outcome": "INCOMPLETE",
+        "complete": false,
+        "minimum": null,
+        "reasons": [
+          "BUDGET_EXCEEDED",
+          "SEARCH_LIMIT"
+        ],
+        "milliseconds": 689.524499932304
+      },
+      "current": {
+        "outcome": "INFEASIBLE",
+        "complete": true,
+        "minimum": null,
+        "reasons": [
+          "NO_VALIDATED_SCHEDULE",
+          "MINIMUM_UNPROVEN"
+        ],
+        "milliseconds": 668.3357001747936
+      }
+    },
+    {
+      "recipes": 8,
+      "case": 2,
+      "oracleMinimum": 800,
+      "budget": 1,
+      "baseline": {
+        "outcome": "INCOMPLETE",
+        "complete": false,
+        "minimum": null,
+        "reasons": [
+          "BUDGET_EXCEEDED",
+          "SEARCH_LIMIT"
+        ],
+        "milliseconds": 587.8686998039484
+      },
+      "current": {
+        "outcome": "INFEASIBLE",
+        "complete": true,
+        "minimum": null,
+        "reasons": [
+          "NO_VALIDATED_SCHEDULE",
+          "MINIMUM_UNPROVEN"
+        ],
+        "milliseconds": 600.7092001382262
+      }
+    },
+    {
+      "recipes": 8,
+      "case": 3,
+      "oracleMinimum": 1100,
+      "budget": 1,
+      "baseline": {
+        "outcome": "INCOMPLETE",
+        "complete": false,
+        "minimum": null,
+        "reasons": [
+          "BUDGET_EXCEEDED",
+          "SEARCH_LIMIT"
+        ],
+        "milliseconds": 672.8862000163645
+      },
+      "current": {
+        "outcome": "INFEASIBLE",
+        "complete": true,
+        "minimum": null,
+        "reasons": [
+          "NO_VALIDATED_SCHEDULE",
+          "MINIMUM_UNPROVEN"
+        ],
+        "milliseconds": 817.1413999516517
+      }
+    },
+    {
+      "recipes": 8,
+      "case": 4,
+      "oracleMinimum": 2100,
+      "budget": 1,
+      "baseline": {
+        "outcome": "INCOMPLETE",
+        "complete": false,
+        "minimum": null,
+        "reasons": [
+          "BUDGET_EXCEEDED",
+          "SEARCH_LIMIT"
+        ],
+        "milliseconds": 837.9426000174135
+      },
+      "current": {
+        "outcome": "INFEASIBLE",
+        "complete": true,
+        "minimum": null,
+        "reasons": [
+          "NO_VALIDATED_SCHEDULE",
+          "MINIMUM_UNPROVEN"
+        ],
+        "milliseconds": 609.5208001788706
+      }
+    },
+    {
+      "recipes": 8,
+      "case": 5,
+      "oracleMinimum": 2000,
+      "budget": 1,
+      "baseline": {
+        "outcome": "INCOMPLETE",
+        "complete": false,
+        "minimum": null,
+        "reasons": [
+          "BUDGET_EXCEEDED",
+          "SEARCH_LIMIT"
+        ],
+        "milliseconds": 640.7735999673605
+      },
+      "current": {
+        "outcome": "INFEASIBLE",
+        "complete": true,
+        "minimum": null,
+        "reasons": [
+          "NO_VALIDATED_SCHEDULE",
+          "MINIMUM_UNPROVEN"
+        ],
+        "milliseconds": 667.3737000674009
+      }
+    }
+  ]
+}

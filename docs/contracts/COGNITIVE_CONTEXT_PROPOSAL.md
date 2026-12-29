@@ -1,6 +1,6 @@
 # Conversational context contract — review packet
 
-**Revised lead design recorded, Qaid/Elnamla review pending, no routes or migration.** See
+**Architecture agreed by owner report; gated implementation in progress.** See
 [ADR 0006](../decisions/0006-conversational-context-proposal.md). Refs #43.
 Qaid reviews the customer contract, Elnamla reviews privacy/ownership, and Moayed
 coordinates the final architecture and migration reservation. AI assistance: Codex.
@@ -55,8 +55,9 @@ The lead selected normalized allergy codes, separate explicit consent, 30-minute
 idle expiry, two-hour absolute expiry and at most three contexts on 29 December
 2026. This decision preserves hard restrictions and independent Java safety
 validation, with immediate reset/deletion and safe failure on ambiguous context.
-Qaid and Elnamla must approve the revised design. Remaining review choices include
+The project lead now confirms all three owners approved the design. ADR 0006 records that attribution. Earlier review choices included
 404 versus 410 for expired contexts, confirmation/replay DTOs, disablement,
-backup retention, rate limits and controller/store allocation. No migration is
-allocated. See the revised customer contract for the decision packet. Fixtures
+backup retention, rate limits and controller/store allocation. V16 is reserved in PR #147, awaiting merge before SQL. See the revised customer contract for the decision packet. Fixtures
 remain proposed outcomes, without executed memory acceptance evidence.
+
+Current implementation is documented in [the Cognitive handover](../handovers/PHASE6-CONVERSATION-COGNITIVE.md). The approved expired-context response is 404. The runtime remains off pending Administration storage/security and independent integration review.

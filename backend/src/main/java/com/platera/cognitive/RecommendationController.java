@@ -40,6 +40,8 @@ public class RecommendationController {
     private final PantryStore pantry;
     private final PreferenceStore preferences;
     private final java.time.Clock clock;
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private ConversationSearch conversationSearch;
 
     RecommendationController(PublicRecommendations recommendations, RecommendationQuotes quotes, RequestLimits limits,
                                     PantryStore pantry, PreferenceStore preferences, java.time.Clock clock) {
@@ -70,7 +72,20 @@ public class RecommendationController {
             byte[] content = request.getInputStream().readNBytes(BODY_LIMIT + 1);
             if (content.length > BODY_LIMIT) throw new InvalidRequest();
             var node = JSON.readTree(content);
-            if (node == null || !node.isObject() || !node.path("text").isString()) throw new InvalidRequest();
+            if (node == null || !node.isObject()) throw new InvalidRequest();
+            if (node.path("contractVersion").isInt() && node.path("contractVersion").asInt() == 3) {
+                if (!Set.of("contractVersion", "conversationId", "expectedRevision", "confirmedInputs")
+                        .containsAll(node.propertyNames()) || !node.path("conversationId").isString()
+                        || !node.path("expectedRevision").isInt() || node.path("expectedRevision").asInt() < 0) {
+                    throw new InvalidRequest();
+                }
+                var base = versionedRequest(null, node.get("confirmedInputs"));
+                try {
+                    return new Request(null, true, base.hasSubstitutions(), base.pantry(),
+                            UUID.fromString(node.path("conversationId").asString()), node.path("expectedRevision").asInt());
+                } catch (IllegalArgumentException invalid) { throw new InvalidRequest(); }
+            }
+            if (!node.path("text").isString()) throw new InvalidRequest();
             String text = node.path("text").asString();
             if (text.isBlank() || text.codePointCount(0, text.length()) > 500) throw new InvalidRequest();
             var version = node.get("contractVersion");
@@ -133,11 +148,25 @@ public class RecommendationController {
     }
 
     private QuoteResponse evaluate(UUID owner, Request input) {
+        var context = input.conversationId() == null ? null : resolve(owner, input);
+        var text = context == null ? input.text() : context.text();
+        if (context != null && text == null) {
+            context.stillCurrent().getAsBoolean();
+            return versioned(owner, preferences.get(owner).consent().version(),
+                    recommendations.evaluate("context requires clarification", true, java.util.Map.of(), List.of(), () -> true));
+        }
         var state = preferences.get(owner);
         boolean admissible = !input.hasSubstitutions() && covers(owner, input.pantry());
-        var assessment = recommendations.evaluate(input.text(), !admissible, state.weights(), input.pantry(),
-                () -> covers(owner, input.pantry()) && preferences.get(owner).consent().version() == state.consent().version());
+        var assessment = recommendations.evaluate(text, !admissible, state.weights(), input.pantry(),
+                () -> (context == null || context.stillCurrent().getAsBoolean())
+                        && covers(owner, input.pantry()) && preferences.get(owner).consent().version() == state.consent().version());
+        if (context != null) context.stillCurrent().getAsBoolean();
         return versioned(owner, state.consent().version(), assessment);
+    }
+
+    private ConversationSearch.Resolved resolve(UUID owner, Request input) {
+        if (conversationSearch == null) throw new CognitiveRequest.Problem(HttpStatus.SERVICE_UNAVAILABLE, "CONVERSATION_UNAVAILABLE");
+        return conversationSearch.resolve(owner, input.conversationId(), input.expectedRevision());
     }
 
     private boolean covers(UUID owner, List<RecommendationClient.PantryAmount> amounts) {
@@ -183,7 +212,11 @@ public class RecommendationController {
     }
 
     private record Request(String text, boolean v2, boolean hasSubstitutions,
-                           List<RecommendationClient.PantryAmount> pantry) {}
+                           List<RecommendationClient.PantryAmount> pantry, UUID conversationId, Integer expectedRevision) {
+        Request(String text, boolean v2, boolean hasSubstitutions, List<RecommendationClient.PantryAmount> pantry) {
+            this(text, v2, hasSubstitutions, pantry, null, null);
+        }
+    }
     record LegacyCandidate(UUID recipeId, UUID storeId, List<BasketReceiver.Selection> items,
                            String total, String explanation) {}
     record LegacyResponse(RecommendationClient.Outcome outcome, List<LegacyCandidate> results) {}

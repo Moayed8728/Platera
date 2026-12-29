@@ -343,6 +343,10 @@ def plan_meals(graph, request, lots, offer_storage, consents=(), *, original=Non
     if required_recipe and not minimums and not problems:
         problems.add("SUBSTITUTION_UNSUPPORTED")
     if not complete:
+        # Affordable search above was exhaustive. A capped price explanation
+        # cannot invalidate that proof, but cannot establish an exact minimum.
+        if not unknown:
+            return PlanResult("INFEASIBLE", reasons=("NO_VALIDATED_SCHEDULE", "MINIMUM_UNPROVEN"))
         return PlanResult("INCOMPLETE", complete=False, reasons=tuple(sorted(problems | {"SEARCH_LIMIT"})))
     unresolved = {"ALLERGEN_UNVERIFIED", "DIET_UNVERIFIED", "STORAGE_UNVERIFIED"}
     if problems & unresolved or (unknown and not problems):

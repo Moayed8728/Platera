@@ -11,6 +11,7 @@ from starlette.concurrency import run_in_threadpool
 
 from app.recommendation import LegacyResult, RecommendationResult, RecommendationSnapshot
 from app.adaptation import PreferenceState
+from app.conversation import ContextRequest, ContextProposal, propose_context
 from app.plan_api import PlanRequest, PlanResponse, propose
 from app.snapshot import Receipt, Snapshot, WireModel
 from app.workflow import FeedbackCommand, recommend as recommend_workflow, run_workflow
@@ -135,5 +136,14 @@ def create_app() -> FastAPI:
             return LearningResult(weights=dict(outcome.weights))
         except ValueError:
             raise HTTPException(status_code=422, detail="Invalid feedback inputs") from None
+
+    @app.post('/internal/v1/conversations/propose', response_model=ContextProposal,
+              responses={401: {'model': Error}, 422: {'model': Error}},
+              dependencies=[Depends(require_service_token)])
+    def context_proposal(request: ContextRequest) -> ContextProposal:
+        try:
+            return propose_context(request)
+        except ValueError:
+            raise HTTPException(status_code=422, detail='Invalid context snapshot') from None
 
     return app

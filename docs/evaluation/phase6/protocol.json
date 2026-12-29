@@ -646,11 +646,11 @@
    },
    "projectLead": {
     "name": "Moayed Mohamed",
-    "acceptedOn": null,
-    "acceptedSha256": null,
-    "record": null
+    "acceptedOn": "2026-12-30",
+    "acceptedSha256": "64cb90d9fbf7ddc825ee0312ee38af477fef4ad99418c945906b768776e43491",
+    "record": "Moayed Mohamed, written message with this checksum, team chat, passed on by Omar Elnamla: accepts Amendment 3 and authorises one run"
    },
-   "runAuthorization": "Moayed Mohamed, 29 December 2026, team chat, passed on by Omar Elnamla: authorised once labelling, adjudication, the final dataset freeze and the checksum approvals are complete"
+   "runAuthorization": "Moayed Mohamed, 30 December 2026, written message with the three checksums, team chat, passed on by Omar Elnamla: one run of each test"
   },
   "vision": {
    "evaluationOwner": {
@@ -661,11 +661,11 @@
    },
    "projectLead": {
     "name": "Moayed Mohamed",
-    "acceptedOn": null,
-    "acceptedSha256": null,
-    "record": null
+    "acceptedOn": "2026-12-30",
+    "acceptedSha256": "23000d02fa9e279a6d602dce7045857407eece2428f7b25c921a734daffae76e",
+    "record": "Moayed Mohamed, written message with this checksum, team chat, passed on by Omar Elnamla: accepts Amendment 3 and authorises one run"
    },
-   "runAuthorization": "Moayed Mohamed, 29 December 2026, team chat, passed on by Omar Elnamla: authorised once labelling, adjudication, the final dataset freeze and the checksum approvals are complete"
+   "runAuthorization": "Moayed Mohamed, 30 December 2026, written message with the three checksums, team chat, passed on by Omar Elnamla: one run of each test"
   },
   "nlp": {
    "evaluationOwner": {
@@ -676,11 +676,11 @@
    },
    "projectLead": {
     "name": "Moayed Mohamed",
-    "acceptedOn": null,
-    "acceptedSha256": null,
-    "record": null
+    "acceptedOn": "2026-12-30",
+    "acceptedSha256": "d1b60c90ccaac28e2480d393a1c78c450f781d4ae43c4b693eac604f7bb76c0b",
+    "record": "Moayed Mohamed, written message with this checksum, team chat, passed on by Omar Elnamla: accepts Amendment 3 and authorises one run"
    },
-   "runAuthorization": "Moayed Mohamed, 29 December 2026, team chat, passed on by Omar Elnamla: the request test may run once; on 30 December: only after the checksum approvals"
+   "runAuthorization": "Moayed Mohamed, 30 December 2026, written message with the three checksums, team chat, passed on by Omar Elnamla: one run of each test"
   }
  }
 }

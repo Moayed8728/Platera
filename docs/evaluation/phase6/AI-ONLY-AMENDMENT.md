@@ -56,5 +56,5 @@ For Moayed Mohamed and Omar Elnamla, who both decide, and for Dr. Sim, whose app
 | Person | Decision |
 |---|---|
 | Dr. Sim (lecturer) | **Approved this specific change**, without any human check of names and photos, as confirmed by Omar Elnamla on 30 December 2026. No letter or message from the lecturer is on file |
-| Moayed Mohamed | **Decided on 30 December 2026** to go on without human labelling or sample checks, on condition that Dr. Sim approves this specific change; the condition is met. The checksum of each test, which names this amendment, is Moayed's acceptance of the details |
+| Moayed Mohamed | **Decided on 30 December 2026** to go on without human labelling or sample checks, on condition that Dr. Sim approves this specific change; the condition is met. On the same day Moayed accepted this amendment and the three checksums in writing |
 | Omar Elnamla | **Accepted personally, 30 December 2026**, on the same condition |

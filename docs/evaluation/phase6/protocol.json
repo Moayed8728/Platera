@@ -112,8 +112,8 @@
      "text": "Better than the best simple method on the same names (exact McNemar test, p < 0.05)"
     }
    ],
-   "dataSha256": null,
-   "labelRecord": null,
+   "dataSha256": "8fe6aa8906c27f845d64226d35c1a172aa72d439c542b7d3c0d6cfcbaa5e58a1",
+   "labelRecord": "AI-checked answers, Amendment 3 (AI-ONLY-AMENDMENT.md), 30 December 2026. Nobody checked them by hand. 405 of 473 names: a database answer stays only if at least one of two blind AI sessions of the same maker agrees (224 names with both, 19 with one); 38 database names and 7 vague names written by AI were left out, with their variants. No answer was changed by AI. One machine-made typo and one package name were added with a fixed seed to reach the minimum sizes.",
    "candidates": [
     {
      "name": "exact",

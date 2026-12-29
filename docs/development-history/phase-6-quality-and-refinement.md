@@ -71,7 +71,7 @@ Release signing, [debounce](CONCEPTS.md#debounce), [invariant testing](CONCEPTS.
 
 - 471 names collected privately; people have not labelled them.
 - 243 closed test sentences for the request parser. A Malay speaker still has to check 23 of them.
-- Photos only partly collected.
+- 1,310 photos collected; people have not labelled them.
 - 48 request patterns in English, Malay and mixed language for development. No Malay speaker has checked them.
 - Moayed submitted five neural candidates and a request parser ([list and decisions](../handovers/PHASE6-INDEPENDENT-EVALUATION.md#decisions-per-candidate)).
 - The scoring code was frozen on 29 December, before any test was opened.

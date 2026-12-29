@@ -2,7 +2,7 @@
 
 For Moayed Mohamed (lead). 28 December 2026, Omar Elnamla, branch `feature/admin-phase6-independent-evaluation`, based on `main` `84b5097`. Refs #43. Prepared with AI assistance (Claude Code). **This is not a human approval of anything.**
 
-**Status on 29 December 2026, after PR #153: every Phase 6 model decision is BLOCKED.** No protected test was opened, so there is no independent result for any Phase 6 candidate. Nothing is accepted or rejected, and all neural models stay off. What is missing are labels, declarations and files from people ([list](#what-is-still-missing)). The security and reliability work is done.
+**Status on 29 December 2026, after PR #155: every Phase 6 model decision is BLOCKED.** No protected test was opened, so there is no independent result for any Phase 6 candidate. Nothing is accepted or rejected, and all neural models stay off. All models and files have arrived; what is missing are labels, a language check and acceptances by people ([list](#what-is-still-missing)). The security and reliability work is done.
 
 ## Decisions per candidate
 
@@ -35,11 +35,18 @@ For Moayed Mohamed (lead). 28 December 2026, Omar Elnamla, branch `feature/admin
 
 | Test | Ready | Missing |
 |---|---|---|
-| Requests | 243 sentences, frozen scoring source, corrected final V6 candidate and separate runner with checksums | 1. A qualified independent Malay speaker checks 23 sentences. 2. Elnamla freezes the final private data against the revised V6 configuration. 3. Both accept the final checksum and authorize that exact run. |
-| Names | 471 names (400 needed), scoring code | 1. Labels by Omar Elnamla and a second person, alone and without AI. 2. A third person settles the differences. 3. Moayed's trained files. 4. Both acceptances and Moayed's authorisation |
-| Photos | Scoring code; photos are being collected | The rest of the photos, then the same four steps as for names |
+| Requests | 243 sentences, final parser V6 and the Phase 5 parser, scoring code | 1. A Malay speaker checks 23 sentences. 2. Both accept the final checksum |
+| Names | 471 names, all seven methods, scoring code | 1. Labels by Omar Elnamla and a second person, alone and without AI. 2. A third person settles the differences. 3. Both acceptances and Moayed's authorisation |
+| Photos | 1,310 photos (760 needed, some will be left out), all five methods, scoring code | The same three steps as for names |
 
-**The model files are much less than 544 MB.** Most of that is three public pretrained files, which can be downloaded and compared with their checksums. From the bundle `candidate-bundle-v4`, Moayed only needs to send everything **except** the `pretrained` folder.
+**Receipt of Moayed's files, 29 December, on Omar Elnamla's laptop:**
+
+- The bundle has the checksum `026139a2…bf` and the parser archive `aee0cd87…5a`, as he declared. The three public pretrained models were downloaded again, and all 69 files match the frozen list. The parser files are the same as on `main`.
+- In the locked environment, all seven name methods gave exactly his published development numbers on his 308 practice names, for example DNN 292 and ANN 283 right. The five photo methods ran on 12 of his training photos. This shows that the right models run here. **It is not a test result.**
+- V6 gives the same answers as V5 on 189 public practice sentences.
+- No test sentence or name appears, exactly or nearly, in his published files, tests or bundle. The photos were compared with 6,538 earlier photos, and look-alikes were removed.
+- **V6 is not the live parser.** The app still runs V5. If V6 passes, Moayed has to switch the live version and the tests that name it.
+- The methods must run one after another: three at once needed more memory than the laptop has.
 
 **Changed today, before any test was opened:**
 
@@ -60,8 +67,9 @@ and the v4 bundle transfer. Historical V5 and earlier pending items remain trace
 | Who | Approval |
 |---|---|
 | Lecturer permission | **Confirmed by Moayed on 29 December 2026** for E5, MobileNetV3 and EfficientNet, including E5-based ANN/DNN use. Records the lead confirmation, with no invented lecturer correspondence. Independent acceptance is still required. |
-| Moayed | Final parser; authorisation of the name and photo tests; his own review of the conversation storage |
-| Moayed and Omar Elnamla | The final checksum of each test; the contract sentence about unclear messages |
+| Moayed | Authorisation of the name and photo tests; his own review of the conversation storage ([technical evidence](PHASE6-V16-TECHNICAL-REVIEW.md) is ready for him) |
+| Moayed and Omar Elnamla | The final checksum of each test |
+| Omar Elnamla | The contract sentence about unclear messages, which Moayed approved on 29 December |
 
 ## Administration and security
 
@@ -72,7 +80,7 @@ and the v4 bundle transfer. Historical V5 and earlier pending items remain trace
 | PR #153, new text for open safety questions | Checked on `519b320`: 22 tests and the analysis pass, all four GitHub jobs pass, no safety rule changed. It fixes finding 14. It was merged before a review was recorded on GitHub |
 | **Still open** | Moayed's own storage review; no limit on registrations, which a public deployment needs at the gateway; the [Phase 5 records](#phase-5-evidence-that-is-still-missing) |
 
-Merged: PRs #132, #139, #143, #149, #150 and #152 (Omar Elnamla), #138, #141, #147, #148, #151 and #153 (Moayed).
+Merged: PRs #132, #139, #143, #149, #150, #152 and #154 (Omar Elnamla), #138, #141, #147, #148, #151, #153 and #155 (Moayed).
 
 # First part, 28 December 2026
 

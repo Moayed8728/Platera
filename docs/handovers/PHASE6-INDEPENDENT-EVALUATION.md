@@ -4,6 +4,18 @@ For Moayed Mohamed (lead). 28 December 2026, Omar Elnamla, branch `feature/admin
 
 **Result: the security and reliability work is done, and the model tests are prepared but closed.** No Phase 6 model was submitted, so no model was tested and no model result exists. The ANN, DNN and CNN of Phase 5 stay off.
 
+**Update, 29 December 2026.** Still **no result for the ANN, DNN, E5, CNN, EfficientNet or request parser**, so nothing is accepted or rejected in Phase 6. Development numbers are not a test. All neural models stay off. What each test waits for:
+
+| Test | Ready | Missing |
+|---|---|---|
+| Requests | Test sentences, tool, scoring. **No labels needed, so this can be first** | Yes or no to rules N2 and N3; a Malay speaker's check; the final parser declared as frozen |
+| Matching (ANN, DNN, E5) | 476 names, tool, scoring | Yes or no to M2 and M3; labels by two people; Moayed's model files (544 MB) |
+| Photos (CNN, MobileNet, EfficientNet) | Tool, scoring, about 290 of 1,032 photos | Yes or no to V2, V3 and V4; the other photos, because the source is overloaded; labels by two people; the model files |
+
+After that, each test also needs both acceptances and Moayed's written authorisation. It then runs once.
+
+**Academic approval still missing:** the lecturer's permission to use pretrained models. It concerns E5, the ANN and DNN built on it, MobileNet and EfficientNet. Moayed's reports call it unconfirmed. The exact and alias methods, RapidFuzz, the team's own CNN and the request parser do not need it. Moayed, as project lead, should ask the lecturer; a "no" means that these models are reported as development work only.
+
 ## Status of the assignment
 
 | Part | State |

@@ -1,0 +1,8 @@
+{
+ "protocol": "PHASE6-draft-1",
+ "study": "matching",
+ "opened": true,
+ "studySha256": "64cb90d9fbf7ddc825ee0312ee38af477fef4ad99418c945906b768776e43491",
+ "dataSha256": "8fe6aa8906c27f845d64226d35c1a172aa72d439c542b7d3c0d6cfcbaa5e58a1",
+ "cases": 405
+}

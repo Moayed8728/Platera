@@ -1,5 +1,10 @@
 # Phase 6 Cognitive engineering study guide
 
+The [recovery experiment record](../evaluation/phase6/RECOVERY-PILOTS.md) follows
+the independent failures. It documents public data acquisition, a four-way
+split, listwise matching, explicit clarification, partial transfer fine-tuning,
+open-set rejection and V7 quantity scope. The pilots do not complete Phase 6.
+
 28 December 2026. This explains Moayed's Phase 6 development delivery and its
 limitations. Read alongside the [measured report](../evaluation/phase6/COGNITIVE-REPORT.md),
 [phase history](phase-6-quality-and-refinement.md) and

@@ -156,7 +156,16 @@ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.st
 
 
 def photo_page(rows, person, second=None):
-    sheet = sheet_of(rows, person, second)
+    return page_of(sheet_of(rows, person, second))
+
+
+def copy_photos(data, out, rows):
+    (out / "images").mkdir()
+    for row in rows:
+        shutil.copy2(data / row["file"], out / row["file"])
+
+
+def page_of(sheet):
     sheet["sheetSha256"] = digest(sheet["groups"])
     checks = "".join(f'<label><input type="checkbox" data-s="{key}"> {html.escape(line)}</label>' for key, line in STATEMENT.items())
     return PAGE.replace("__CHECKS__", checks).replace("__SHEET__", json.dumps(sheet, ensure_ascii=False).replace("<", "\\u003c"))
@@ -305,9 +314,7 @@ def main(argv=None):
             return 1
         write_new(args.out / "cases.json", final)
         if not names:
-            (args.out / "images").mkdir()
-            for row in final:
-                shutil.copy2(args.data / row["file"], args.out / row["file"])
+            copy_photos(args.data, args.out, final)
         return 0
     except (Refused, FileExistsError, FileNotFoundError) as problem:
         print(f"ERROR {problem}", file=sys.stderr)

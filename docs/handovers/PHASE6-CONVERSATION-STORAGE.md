@@ -70,5 +70,5 @@ The planner itself is fine: in 1,500 small and 180 large invented kitchens, no r
 |---|---|
 | Moayed | Review the storage and its security. Answer findings 9 to 13 |
 | Omar Qaid | Live test with the switch on; the text for an unread message |
-| Omar Elnamla | Confirm the [privacy contract](../contracts/CONVERSATION_PRIVACY_CONTRACT.md) and this review |
+| Omar Elnamla | Confirm this review. The [privacy contract](../contracts/CONVERSATION_PRIVACY_CONTRACT.md) is approved since 29 December |
 | Moayed | Decide in writing whether the switch is turned on for the release |

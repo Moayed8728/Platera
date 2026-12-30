@@ -12,6 +12,7 @@ from zipfile import ZipFile
 from rapidfuzz import fuzz
 
 from matching import normalize
+from semantic_multilingual import multilingual_rows
 from splits import counts, hash_file, validate, write_json
 
 
@@ -130,7 +131,7 @@ def indexed_filter(rows, audit):
     return [row for row in kept if not row.get("labelConflict")]
 
 
-def build(regional, sr, foundation, out):
+def build(regional, sr, foundation, out, wordnet=None):
     older = json.loads(regional.read_bytes())
     if older.get("scope") != "Unseen regional brands and authored controls; weak commercial labels":
         raise ValueError("Expected the existing public regional development receipt")
@@ -145,14 +146,18 @@ def build(regional, sr, foundation, out):
     fresh = [*usda_rows(sr, "sr_legacy_food", "USDA_SR_LEGACY", ids, audit),
              *usda_rows(foundation, "foundation_food", "USDA_FOUNDATION", ids, audit)]
     assert not fit_groups.intersection(row["group"] for row in fresh)
-    rows = indexed_filter([*earlier, *(row for row in fresh if row["identity"] not in retired), *authored_rows()], audit)
+    expansion = list(multilingual_rows(wordnet)) if wordnet else []
+    if any(row["label"] not in ids | {None, "?"} for row in expansion):
+        raise ValueError("Multilingual crosswalk falls outside the catalogue")
+    rows = indexed_filter([*earlier, *(row for row in fresh if row["identity"] not in retired), *authored_rows(),
+                           *(row for row in expansion if row["identity"] not in retired)], audit)
     sizes = validate(rows)
     if not all(sizes.values()):
         raise ValueError(f"Empty development partition: {sizes}")
     write_json(out, {"scope": SCOPE, "catalog": catalog, "rows": rows, "sizes": sizes, "audit": audit,
                      "labelCounts": counts(rows, "label"), "languageCounts": counts(rows, "language"),
                      "origins": counts(rows, "origin"),
-                     "inputSha256": {item.name: hash_file(item) for item in (regional, sr, foundation)}})
+                     "inputSha256": {item.name: hash_file(item) for item in (regional, sr, foundation, wordnet) if item}})
     print(f"{sizes}; audit {dict(audit)}")
 
 
@@ -160,5 +165,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for option in ("regional", "sr", "foundation", "out"):
         parser.add_argument("--" + option, type=Path, required=True)
+    parser.add_argument("--wordnet", type=Path)
     args = parser.parse_args()
-    build(args.regional, args.sr, args.foundation, args.out)
+    build(args.regional, args.sr, args.foundation, args.out, args.wordnet)

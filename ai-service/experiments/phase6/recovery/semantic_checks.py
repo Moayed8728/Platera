@@ -1,6 +1,7 @@
 """Bounded synthetic tests. These neither load E5 nor open protected data."""
 
 from collections import Counter
+from dataclasses import replace
 import os
 from pathlib import Path
 import tempfile
@@ -11,13 +12,51 @@ import unittest
 import numpy as np
 import torch
 
-from resource_guard import ResourceStop, csv_cpu_temperature
+from resource_guard import GIB, ResourceStop, Sample, csv_cpu_temperature, safety
 from semantic_data import authored_rows, indexed_filter, usda_label
 from semantic_ranker import Ranker, calibrate, decide, features, negatives, ranking_loss
 from semantic_train import compare, fit_one
+from semantic_multilingual import multilingual_rows
+from semantic_hybrid import alternatives, check
 
 
 class RecoveryChecks(unittest.TestCase):
+    def test_hybrid_distinguishes_product_role_and_explicit_ingredient_alternatives(self):
+        catalog = [{"id": "garlic", "name": "garlic", "aliases": ["bawang putih"]},
+                   {"id": "breast", "name": "chicken breast", "aliases": ["dada ayam"]},
+                   {"id": "thigh", "name": "chicken thigh", "aliases": ["paha ayam"]},
+                   {"id": "stock", "name": "chicken stock", "aliases": ["stok ayam"]}]
+        phrases = alternatives(catalog)
+        self.assertEqual(check("garlic scented shampoo", phrases), "NO_MATCH")
+        self.assertIsNone(check("garlic for chips", phrases))
+        self.assertEqual(check("dada ayam atau paha ayam", phrases), "ASK")
+        self.assertEqual(check("stok ayam cecair atau kiub", phrases), "ASK")
+        self.assertIsNone(check("dada ayam untuk goreng", phrases))
+
+    def test_acpi_fallback_preserves_missing_package_and_stops_on_platform_throttling(self):
+        sample = Sample(None, 10., 10*GIB, 51, 0, 0, 4096, (),
+                        ({"name": "zone", "celsius": 49., "passiveLimit": 100, "throttleReasons": 0},))
+        self.assertIsNone(sample.cpu_c)
+        self.assertEqual(safety(sample, platform_mode=True, gpu_work=True, entering=True), (False, False))
+        throttled = replace(sample, platform_zones=({"name": "zone", "celsius": 61.,
+                                                    "passiveLimit": 95, "throttleReasons": 1},))
+        self.assertTrue(safety(throttled, platform_mode=True, gpu_work=True, entering=False)[0])
+        occupied = replace(sample, other_compute=(88312,))
+        self.assertTrue(safety(occupied, platform_mode=True, gpu_work=True, entering=True)[0])
+
+    def test_wordnet_culinary_crosswalk_excludes_unmapped_senses_and_groups_variants(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/"terms.tab"
+            path.write_text("07714990-n\tzsm:lemma\tbrokoli\n07714990-n\tzsm:lemma\tbrokoli salah\n"
+                            "13385216-n\tzsm:lemma\tkubis\n", encoding="utf-8")
+            rows = list(multilingual_rows(path))
+        terms = [row for row in rows if row["origin"] == "WORDNET_BAHASA"]
+        self.assertEqual([row["text"] for row in terms], ["brokoli"])
+        groups = {}
+        for row in rows:
+            self.assertEqual(groups.setdefault(row["group"], row["split"]), row["split"])
+        self.assertTrue(any(row["split"] == "benchmark" and row["language"] == "mixed" for row in rows))
+
     def test_source_labels_do_not_infer_a_match_from_a_product_mention(self):
         self.assertEqual(usda_label("Garlic, raw"), "garlic")
         self.assertEqual(usda_label("Garlic bread, frozen"), "NO_MATCH")

@@ -1,5 +1,7 @@
 # Phase 6 semantic matching recovery
 
+The initial sensor preflight and lexical comparison are historical. The [monitored neural-head study](SEMANTIC-RECOVERY-RESULTS.md) records the fallback, expanded data, and new candidates.
+
 Refs #43. This isolated development branch records the design, corpus, measured lexical references, and training preflight. No new neural checkpoint, protected matching result, or model activation is claimed. AI assistance was used for implementation, source-rule design, authored controls, and analysis. Vision evidence and all prior matching artifacts are retained.
 
 ## What failed previously

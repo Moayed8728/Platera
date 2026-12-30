@@ -22,6 +22,7 @@ from splits import SPLITS, hash_file, validate, write_json
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from encoder import Encoder, MODEL, REVISION, WEIGHTS_SHA256
+from semantic_encoder import LocalEncoder, encoder_spec
 
 
 def atomic_checkpoint(path, state):
@@ -37,16 +38,18 @@ def compatible_manifest(path):
     return data
 
 
-def cached_features(rows, catalog, args, guard):
+def cached_features(rows, catalog, args, guard, spec):
     normal = [normalize(r["text"]) for r in rows]
     aliases = [normalize(name) for item in catalog for name in (item["name"], *item["aliases"])]
-    path = args.out / "features-v1.npz"
-    if path.exists():
-        with np.load(path, allow_pickle=False) as ready:
+    feature_path = args.out / "features-v1.npz"
+    if feature_path.exists():
+        with np.load(feature_path, allow_pickle=False) as ready:
             return tuple(ready[key] for key in ("pair", "context")), {
                 key: ready[key] for key in ("dense", "sparse", "rapidfuzz", "aliases")}
-    cache = args.data.parent / f"embeddings-{REVISION[:8]}-{args.device}-{'amp' if args.device == 'cuda' else 'fp32'}"
-    encoder = Encoder(cache, device=args.device, batch_size=min(args.batch, 16), model_directory=args.e5)
+    cache = args.data.parent / f"embeddings-{spec['revision'][:8]}-{args.device}-{'amp' if args.device == 'cuda' else 'fp32'}"
+    cache.mkdir(exist_ok=True)
+    encoder = (Encoder(cache, device=args.device, batch_size=min(args.batch, 16), model_directory=args.e5)
+               if spec["model"] == MODEL else LocalEncoder(args.e5, spec, args.device, min(args.batch, 16)))
     chunks = []
     inputs = normal + aliases
     cursor = 0
@@ -55,34 +58,48 @@ def cached_features(rows, catalog, args, guard):
         guard.check()
         batch = inputs[cursor:cursor + size]
         embeddings = [cache / (encoder.key(text) + ".npy") for text in batch]
-        pending = {text: path for text, path in zip(batch, embeddings, strict=True) if not path.exists()}
+        pending, cached = {}, {}
+        for text, entry in zip(batch, embeddings, strict=True):
+            vector = None
+            if entry.exists():
+                try:
+                    vector = np.load(entry, allow_pickle=False)
+                except (ValueError, OSError):
+                    pass
+            if isinstance(vector, np.ndarray) and vector.shape == (spec["dimension"],) and np.isfinite(vector).all():
+                cached[text] = vector
+            else:
+                if isinstance(vector, np.lib.npyio.NpzFile):
+                    vector.close()
+                pending[text] = entry
         try:
             encoder.batch_size = size
             if pending:
                 with torch.autocast("cuda", enabled=args.device == "cuda", dtype=torch.float16):
                     result = encoder.encode_transient(list(pending))
-                for path, vector in zip(pending.values(), result, strict=True):
-                    part = path.with_suffix(".part")
+                for (text, entry), vector in zip(pending.items(), result, strict=True):
+                    part = entry.with_suffix(".part")
                     with part.open("wb") as stream:
                         np.save(stream, vector, allow_pickle=False)
-                    os.replace(part, path)
+                    os.replace(part, entry)
+                    cached[text] = vector
         except torch.cuda.OutOfMemoryError:
             if size == 1:
                 raise ResourceStop("CUDA ran out of memory at batch size 1; cache and checkpoints are preserved") from None
             size = max(1, size // 2)
             torch.cuda.empty_cache()
             continue
-        chunks.append(np.stack([np.load(path, allow_pickle=False) for path in embeddings]))
+        chunks.append(np.stack([cached[text] for text in batch]))
         cursor += len(batch)
     values = np.concatenate(chunks)
-    if (values.shape != (len(inputs), 384) or not np.isfinite(values).all()
+    if (values.shape != (len(inputs), spec["dimension"]) or not np.isfinite(values).all()
             or not np.allclose(np.linalg.norm(values, axis=1), 1., atol=1e-4)):
         raise ValueError("The local E5 cache contains an invalid embedding")
     pair, context, retrieval = features([r["text"] for r in rows], catalog, values[:len(rows)], values[len(rows):])
-    part = path.with_suffix(".part")
+    part = feature_path.with_suffix(".part")
     with part.open("wb") as stream:
         np.savez_compressed(stream, pair=pair, context=context, **retrieval)
-    os.replace(part, path)
+    os.replace(part, feature_path)
     return (pair, context), retrieval
 
 
@@ -242,14 +259,16 @@ def compare(data, params, probs, retrieval, selections):
 
 
 def main(args):
-    torch.set_num_threads(4)
+    torch.set_num_threads(2 if args.platform_thermal else 4)
     data = compatible_manifest(args.data)
+    spec = encoder_spec(args.e5, args.encoder_receipt)
     args.out.mkdir(parents=True, exist_ok=True)
     state = args.out / "run-configuration.json"
     config = {"datasetSha256": hash_file(args.data), "architectures": args.architectures,
               **{key: getattr(args, key) for key in ("seed", "device", "batch", "accumulate", "epochs", "patience")},
-              "encoder": {"model": MODEL, "revision": REVISION, "weightsSha256": WEIGHTS_SHA256,
-                          "pooling": "L2-normalized masked mean", "prefixes": "query for symmetric similarity"}}
+              "thermalMode": "ACPI_PLATFORM" if args.platform_thermal else "CPU_PACKAGE",
+              "encoder": spec | {"weightsSha256": spec["files"]["model.safetensors"],
+                                 "pooling": "L2-normalized masked mean", "prefixes": "query for symmetric similarity"}}
     if state.exists():
         if json.loads(state.read_bytes()) != config:
             raise ValueError("Use a new run directory for changed model, data, seed or optimization settings")
@@ -258,8 +277,8 @@ def main(args):
     else:
         write_json(state, config)
     indices = {s: np.array([i for i, row in enumerate(data["rows"]) if row["split"] == s]) for s in SPLITS}
-    with Guard(args.out / "resource.jsonl", args.cpu_log, args.cpu_column, args.device == "cuda") as guard:
-        arrays, retrieval = cached_features(data["rows"], data["catalog"], args, guard)
+    with Guard(args.out / "resource.jsonl", args.cpu_log, args.cpu_column, args.device == "cuda", args.platform_thermal) as guard:
+        arrays, retrieval = cached_features(data["rows"], data["catalog"], args, guard, spec)
         target = label_indices(data["rows"], data["catalog"])
         train, val = indices["train"], indices["select"]
         train_retrieval = {key: values[train] for key, values in retrieval.items()}
@@ -285,9 +304,13 @@ def main(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("data", "e5", "out", "cpu-log"):
+    for name in ("data", "e5", "out"):
         parser.add_argument(f"--{name}", required=True, type=Path)
-    parser.add_argument("--cpu-column", required=True)
+    thermal = parser.add_mutually_exclusive_group(required=True)
+    thermal.add_argument("--cpu-log", type=Path)
+    thermal.add_argument("--platform-thermal", action="store_true")
+    parser.add_argument("--cpu-column")
+    parser.add_argument("--encoder-receipt", type=Path)
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     parser.add_argument("--architectures", nargs="+", choices=tuple(WIDTHS), default=list(WIDTHS))
     parser.add_argument("--seed", type=int, default=60117)
@@ -296,6 +319,10 @@ if __name__ == "__main__":
     parser.add_argument("--epochs", type=int, default=80)
     parser.add_argument("--patience", type=int, default=10)
     args = parser.parse_args()
+    if args.cpu_log and not args.cpu_column:
+        parser.error("Select the exact verified CPU package-temperature column")
+    if args.platform_thermal and args.batch > 16:
+        parser.error("Keep the fallback microbatch at 16 or fewer samples")
     if not 1 <= args.batch <= 32 or min(args.accumulate, args.epochs, args.patience) < 1:
         parser.error("Use positive training settings and a batch size of 1–32")
     try:

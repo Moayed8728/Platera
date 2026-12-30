@@ -13,6 +13,8 @@ from multiclass_corpus import (HashIndex, SOURCES, assign_groups, decode, finger
 from multiclass_dataset1_review import seal_review
 from multiclass_evaluate import (application_acceptance, paired_result, protected_manifest, read_reviewed_test,
                                  summary, threshold_search)
+from multiclass_external_acquire import group_for
+from multiclass_external_audit import against_previous, cohort, within_external
 
 
 class CorpusTests(unittest.TestCase):
@@ -78,6 +80,32 @@ class CorpusTests(unittest.TestCase):
 
 
 class CameraTests(unittest.TestCase):
+    def test_external_cohorts_keep_unsupported_and_unfamiliar_distinct(self):
+        taxonomy = {"carrot", "banana"}
+        self.assertEqual(cohort({"source": "A", "label": "carrot"}, taxonomy), "supported")
+        self.assertEqual(cohort({"source": "B", "label": "banana"}, taxonomy), "trained-unsupported-produce")
+        self.assertEqual(cohort({"source": "A", "label": "papaya"}, taxonomy), "unseen-produce")
+        self.assertEqual(cohort({"source": "C", "rawLabel": "food"}, taxonomy), "unfamiliar-food")
+        self.assertEqual(cohort({"source": "C", "rawLabel": "non-food"}, taxonomy), "non-food")
+
+    def test_external_audit_excludes_exact_and_quarantines_visual_overlap(self):
+        a = {"sha256": "equal", "pixel": "pixel-1", "dhash": 120, "mirror": 120, "colour": [1, 2, 3],
+             "source": "A", "width": 70, "height": 70, "label": "carrot", "category": "supported", "id": "1"}
+        b = a | {"sha256": "other", "pixel": "pixel-2", "id": "2", "source": "B"}
+        c = a | {"sha256": "unique", "pixel": "pixel-3", "dhash": (1 << 64) - 1, "mirror": (1 << 64) - 1, "id": "3"}
+        against_previous((a, b, c), [{"sha256": "equal", "dhash": 120, "origins": ["previous"]}])
+        within_external((a, b, c))
+        self.assertEqual(a["disposition"], "confirmed-prior-byte")
+        self.assertEqual(b["disposition"], "quarantine-prior-perceptual")
+        self.assertNotIn("disposition", c)
+
+    def test_grouped_c_sampling_skips_training_and_keeps_augmentation_family(self):
+        self.assertIsNone(group_for("food_data/train/food_images/8_aug_1.jpg"))
+        self.assertEqual(group_for("food_data/test/food_images/8_aug_1.jpg"),
+                         group_for("food_data/test/food_images/8_aug_4.jpg"))
+        self.assertNotEqual(group_for("food_data/test/food_images/8_aug_1.jpg"),
+                            group_for("food_data/test/negative_non_food/8_aug_1.jpg"))
+
     def test_expanded_taxonomy_does_not_mutate_application_support(self):
         classes = ["apple", "eggplant", "potato"]
         choices = np.array([0, 1, 2])

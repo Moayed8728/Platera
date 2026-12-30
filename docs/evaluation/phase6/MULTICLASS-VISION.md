@@ -2,6 +2,8 @@
 
 Refs #25 and #43. AI assistance prepared the offline pipeline, tests and evidence under Moayed’s direction. No independent judgment or activation approval is represented here.
 
+[Completed measurements and frozen checksums](multiclass-v2/RESULTS.md)
+
 ## Development corpus and provenance
 
 | Local source | Development scope | Provenance and reuse |
@@ -15,6 +17,21 @@ The import allowlist names three fixed roots and their development subfolders. I
 The taxonomy maps Brinjal to Eggplant, Raddish to Radish, Chilli Peper to Chilli Pepper, and Jalepeno to Jalapeño. Corn and sweet corn, Capsicum and paprika, chilli pepper and jalapeño, and squash and pumpkin keep their source distinctions. Corn and sweet corn have particularly difficult label disagreement. Connected groups with conflicting labels are quarantined without guessing which label is correct. An authorized label reviewer can revisit those groups under a separately versioned corpus.
 
 SHA-256 compares source bytes, a second digest compares decoded EXIF-oriented RGB pixels, and a 64-bit difference hash with a distance of three checks near copies and horizontal mirroring. The RGB mean-colour check reduces accidental visual matches. Camera timestamps and recognizable augmentation suffixes link additional related images. The pipeline retains distinct views together and collapses pixel-identical copies. Crop changes, rotations, different angles and missing capture identifiers can still hide related images. The grouping is not proof of specimen- or session-level independence.
+
+## Measured corpus
+
+| Source | Listed images | Training | Validation | Calibration | Retained classes |
+|---|---:|---:|---:|---:|---:|
+| Mendeley V1 | 8,310 | 5,915 | 426 | 426 | 8 |
+| Local six-class set | 4,581 | 2,831 | 712 | 310 | 6 |
+| Kaggle 50-class set | 58,736 | 47,309 | 3,406 | 3,402 | 50 |
+| **Unified** | **71,627** | **56,055** | **4,544** | **4,138** | **51** |
+
+The retained 64,737 images occupy 49,589 intact groups. Every development split includes all 51 labels. The largest group holds 605 views. The final shares are 86.59% training, 7.02% validation and 6.39% calibration. The 6,890 exclusions comprise 4,982 pixel-identical copies, 439 rows in conflicting-label groups, 1,466 historical filename, exact or visual guard matches, and three multiframe files disguised by a JPG suffix. Three single-frame GIFs were retained. Counts associated with exact, perceptual and capture links can overlap. Corn and sweet corn account for 331 conflicting rows, leaving only four sweet-corn images across all three splits.
+
+Median retained dimensions are 128×128 for Mendeley, 200×200 for the local six-class set and 274×250 for the Kaggle set. The respective largest widths are 128, 4,624 and 7,360 pixels. The fixed input preprocessing standardizes size while preserving the subject’s aspect ratio. Size variation alone does not establish photographic diversity or independence.
+
+The development manifest SHA-256 is `4d275e432efb35b6e61adb22de7df2bdb7d852430846b2ca0fbe978856252c28`. The normalized local pixel cache SHA-256 is `fcae813c7335774eaf324cc1a1d7b23aa727fe314230c55857502bf28455fcd5`. There is no additional final test partition.
 
 ## Training and measurements
 
@@ -41,6 +58,7 @@ $mcTrain = "$mcArtifacts/training-v2"
 & $mcPython "$mcCode/multiclass_evaluate.py" calibrate --corpus $mcCorpus --candidate "$mcTrain/<candidate>"
 & $mcPython "$mcCode/multiclass_report.py" source-probe --corpus $mcCorpus --features "$mcTrain/features-dino-04d27f3400d0/frozen-features.npz" --out "$mcArtifacts/source-probe-v2.json"
 & $mcPython "$mcCode/multiclass_report.py" compare-baseline --corpus $mcCorpus --candidate "$mcTrain/<candidate>" --datasets 'C:/PLATERA-Datasets' --out "$mcArtifacts/baseline-comparison.json"
+& $mcPython "$mcCode/multiclass_report.py" profile --corpus $mcCorpus --training $mcTrain --out "$mcArtifacts/timing-v2.json"
 & $mcPython "$mcCode/multiclass_report.py" report --corpus $mcCorpus --training $mcTrain --source-probe "$mcArtifacts/source-probe-v2.json" --out "$mcArtifacts/evidence-v2"
 & $mcPython "$mcCode/multiclass_checks.py"
 ```

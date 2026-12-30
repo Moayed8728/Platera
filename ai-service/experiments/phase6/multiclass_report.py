@@ -4,6 +4,7 @@ import argparse
 import csv
 from pathlib import Path
 import sys
+from time import perf_counter
 
 import numpy as np
 import torch
@@ -11,7 +12,7 @@ from torch import nn
 
 from multiclass_corpus import SOURCES, SUPPORTED, checked_path, hash_bytes, hash_file, label, read_json, write_json
 from multiclass_evaluate import application_acceptance, model_from, scores, summary
-from multiclass_train import balanced_loss_weights, collect, evaluate, fit_epoch
+from multiclass_train import balanced_loss_weights, collect, evaluate, fit_epoch, pixels_to_tensor
 
 
 def source_probe(args):
@@ -129,6 +130,54 @@ def compare_baseline(args):
                           "candidate": report["candidate"], "candidateWeightsSha256": report["weightsSha256"],
                           "baselineGateSha256": hash_file(baseline_path / "gate.json"), "results": result})
     print(f"{report['candidate']} vs archived CNN v3 on {len(rows)} authorized development images", flush=True)
+
+
+def profile(args):
+    """Single-image inference timing after training, isolated from other GPU jobs."""
+    material = args.corpus / "manifest.json"
+    audit = read_json(args.corpus / "audit.json")
+    if hash_file(material) != audit["manifestSha256"] or hash_file(args.corpus / "images.npy") != audit["pixelsSha256"]:
+        raise ValueError("Timing input corpus digest changed")
+    index = next(r["index"] for r in read_json(material)["rows"] if r["split"] == "validation")
+    pixels = np.load(args.corpus / "images.npy", mmap_mode="r")[[index]]
+    torch.set_num_threads(4)
+    results = {}
+    for report_path in sorted(args.training.glob("*/report.json")):
+        record = read_json(report_path)
+        if record["manifestSha256"] != audit["manifestSha256"]:
+            raise ValueError("Timing candidates must share the same corpus")
+        weights = report_path.with_name("checkpoint.safetensors")
+        if hash_file(weights) != record["weightsSha256"]:
+            raise ValueError("Timing checkpoint digest changed")
+        timings = {}
+        for device in map(torch.device, args.devices):
+            use_amp = device.type == "cuda"
+            model = model_from(weights, record, device)
+            sync = torch.cuda.synchronize if use_amp else lambda: None
+            with torch.inference_mode(), torch.autocast(device.type, enabled=use_amp):
+                sample = pixels_to_tensor(pixels, device, model.size)
+                for _ in range(12):
+                    model(sample)
+                for name, include_preprocess in (("modelOnlyMs", False), ("cachedRgbToLogitsMs", True)):
+                    observed = []
+                    for _ in range(60):
+                        sync()
+                        start = perf_counter()
+                        x = pixels_to_tensor(pixels, device, model.size) if include_preprocess else sample
+                        model(x)
+                        sync()
+                        observed.append(1000 * (perf_counter() - start))
+                    timings[str(device)] = timings.get(str(device), {}) | {
+                        name: {"p50": float(np.percentile(observed, 50)), "p95": float(np.percentile(observed, 95)),
+                               "precision": "FP16 autocast" if use_amp else "FP32", "n": len(observed)}}
+            del model
+        results[record["candidate"]] = timings
+        print(record["candidate"], timings, flush=True)
+    if not results:
+        raise ValueError("No timing candidates available")
+    write_json(args.out, {"corpusSha256": audit["manifestSha256"], "torch": torch.__version__,
+                          "cudaGpu": torch.cuda.get_device_name() if "cuda" in args.devices else None,
+                          "cpuThreads": 4, "batchSize": 1, "candidates": results})
 
 
 def report(args):
@@ -281,11 +330,15 @@ def main():
     comparison.add_argument("--candidate", type=Path, required=True)
     comparison.add_argument("--datasets", type=Path, required=True)
     comparison.set_defaults(function=compare_baseline)
+    profiling = commands.add_parser("profile")
+    profiling.add_argument("--training", type=Path, required=True)
+    profiling.add_argument("--devices", choices=("cpu", "cuda"), nargs="+", default=("cpu", "cuda"))
+    profiling.set_defaults(function=profile)
     reports = commands.add_parser("report")
     reports.add_argument("--training", type=Path, required=True)
     reports.add_argument("--source-probe", type=Path)
     reports.set_defaults(function=report)
-    for command in (probe, comparison, reports):
+    for command in (probe, comparison, profiling, reports):
         command.add_argument("--corpus", type=Path, required=True)
         command.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()

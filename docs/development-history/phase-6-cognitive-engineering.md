@@ -188,3 +188,7 @@ one-time opening, then aggregate-only results. Academic pretrained approval is
 currently **unconfirmed**. Neither automated tests nor an AI-generated report
 substitutes for those decisions. Phase 5's failed models and unresolved provenance
 limitations remain part of the historical record.
+
+## External vision evaluation handoff
+
+The external proposal contains 3,320 images. Its leakage screen covers the local reference index, with the archived Phase 5 perceptual fingerprints and earlier 836-photo Phase 6 membership evidence outstanding. The current 39 ginger photos fall 21 short of the existing protocol minimum. Moayed reports Elnamla delegated the remaining work to him. The protocol still assigns independent execution to Elnamla and requires both owners to accept the final checksum. The lead's report does not record either exact-checksum acceptance. External inference remains unopened. [External review and evidence](../evaluation/phase6/EXTERNAL-VISION-REVIEW.md)

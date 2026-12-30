@@ -34,7 +34,8 @@ class CorpusTests(unittest.TestCase):
             self.assertEqual(result["rows"][0]["sha256"], hash_bytes(b"test"))
 
     def test_external_review_requires_exact_approval_and_both_historic_evidence_records(self):
-        specs = [(name, "supported") for name in SUPPORTED] + [(group, group) for group in COHORTS[1:]]
+        specs = ([(name, "supported") for name in sorted(SUPPORTED) for _ in range(60)]
+                 + [(group, group) for group in COHORTS[1:] for _ in range(100)])
         rows = [{"id": str(i), "sha256": str(i), "source": "fixture", "label": name, "category": group}
                 for i, (name, group) in enumerate(specs)]
         proposal = {"status": "REVIEW_REQUIRED", "scope": PROPOSAL_SCOPE, "counts": {"fixture": len(rows)},
@@ -45,11 +46,20 @@ class CorpusTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "both historical"):
             checked_approval(proposal, approval, "fixture")
         approval["historicalOverlapEvidence"] = dict.fromkeys(HISTORICAL_CHECKS, "synthetic test")
+        with self.assertRaisesRegex(ValueError, "lead authorization"):
+            checked_approval(proposal, approval, "fixture")
+        approval["projectLeadAuthorization"] = {"name": "Moayed Mohamed", "approvedProposalSha256": "fixture",
+                                                "authorizationRecord": "synthetic test"}
+        with self.assertRaisesRegex(ValueError, "Independent review"):
+            checked_approval(proposal, approval | {"reviewer": "Moayed Mohamed"}, "fixture")
         with self.assertRaisesRegex(ValueError, "exact external proposal"):
             checked_approval(proposal, approval, "other")
         self.assertEqual(checked_approval(proposal, approval, "fixture"), rows)
         proposal.update(rows=rows[1:], counts={"fixture": len(rows)-1})
-        with self.assertRaisesRegex(ValueError, "every supported ingredient"):
+        with self.assertRaisesRegex(ValueError, "Phase 6 photo minimum"):
+            checked_approval(proposal, approval, "fixture")
+        proposal.update(rows=rows[:-1], counts={"fixture": len(rows)-1})
+        with self.assertRaisesRegex(ValueError, "Phase 6 photo minimum"):
             checked_approval(proposal, approval, "fixture")
 
     def test_external_metrics_distinguish_rejection_cohorts_and_photos_the_model_never_accepted(self):

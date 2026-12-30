@@ -12,7 +12,7 @@ import numpy as np
 import torch
 
 from multiclass_corpus import SUPPORTED, decode, hash_bytes, hash_file, label, model_pixels, read_json, write_json
-from multiclass_dataset1_review import baseline_models
+from multiclass_dataset1_review import ROOT, baseline_models
 from multiclass_evaluate import application_acceptance, model_from, paired_result, scores
 from multiclass_external_audit import FROZEN_RECEIPTS, PROPOSAL_SCOPE
 from multiclass_train import evaluate, pixels_to_tensor
@@ -23,9 +23,13 @@ HISTORICAL_CHECKS = ("phase5UnknownPerceptual", "earlierPhase6Independent836")
 
 
 def checked_approval(proposal, approval, digest):
+    lead = approval.get("projectLeadAuthorization") or {}
     review_ok = (
         approval.get("reviewer") == "Omar Elnamla"
         and approval.get("approvedProposalSha256") == digest
+        and lead.get("name") == "Moayed Mohamed"
+        and lead.get("approvedProposalSha256") == digest
+        and bool(str(lead.get("authorizationRecord") or "").strip())
         and all(approval.get(field) is True for field in ("labelsReviewed", "exclusionsReviewed", "provenanceReviewed",
                                                          "methodologyApproved", "oneRunAuthorized"))
         and bool(str(approval.get("approvalRecord") or "").strip())
@@ -33,15 +37,17 @@ def checked_approval(proposal, approval, digest):
     )
     if (not review_ok or proposal.get("status") != "REVIEW_REQUIRED"
             or proposal.get("scope") != PROPOSAL_SCOPE):
-        raise ValueError("An actual independent approval of this exact external proposal and both historical checks is required")
+        raise ValueError("Independent review, lead authorization of the exact external proposal and both historical checks are required")
     rows = proposal["rows"]
     if (len({row["id"] for row in rows}) != len(rows) or len({row["sha256"] for row in rows}) != len(rows)
             or Counter(row["source"] for row in rows) != proposal["counts"]
             or {row["category"] for row in rows} != set(COHORTS)):
         raise ValueError("The reviewed roster must have unique images, correct source counts and all evaluation cohorts")
-    supported_labels = {row["label"] for row in rows if row["category"] == "supported"}
-    if supported_labels != set(SUPPORTED):
-        raise ValueError("The final six-class evaluation requires evidence for every supported ingredient")
+    photo_quotas = read_json(ROOT / "docs/evaluation/phase6/protocol.json")["studies"]["vision"]["quotas"]
+    label_quotas = {label(name): minimum for name, minimum in photo_quotas["label"].items()}
+    counts = Counter(row["label"] if row["category"] == "supported" else "unknown" for row in rows)
+    if counts.keys() - {"unknown"} != set(SUPPORTED) or any(counts[name] < minimum for name, minimum in label_quotas.items()):
+        raise ValueError("The roster must meet the Phase 6 photo minimum for every supported ingredient and unknown photos")
     receipts = proposal["candidateReceipts"]
     if {k: v["receiptSha256"] for k, v in receipts.items()} != FROZEN_RECEIPTS:
         raise ValueError("The proposal does not identify both frozen candidate receipts")
@@ -57,7 +63,8 @@ def seal(args):
     write_json(args.out, proposal | {
         "status": "READY",
         "review": {"approvedProposalSha256": digest, "approvalSha256": hash_file(args.approval),
-                   "reviewer": approval["reviewer"], "approvalRecord": approval["approvalRecord"]},
+                   "reviewer": approval["reviewer"], "approvalRecord": approval["approvalRecord"],
+                   "projectLeadAuthorization": approval["projectLeadAuthorization"]},
     })
     print(f"Sealed external manifest SHA-256 {hash_file(args.out)}", flush=True)
 

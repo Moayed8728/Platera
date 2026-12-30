@@ -4,6 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import patch
 from zipfile import ZipFile
 
 import numpy as np
@@ -17,6 +18,7 @@ from multiclass_evaluate import (application_acceptance, paired_result, protecte
 from multiclass_external_acquire import group_for
 from multiclass_external_audit import FROZEN_RECEIPTS, PROPOSAL_SCOPE, against_previous, cohort, within_external
 from multiclass_external_coverage import extract_test
+from multiclass_external_developer import PURPOSE, released_proposal
 from multiclass_external_score import COHORTS, HISTORICAL_CHECKS, checked_approval, summarize, thresholds, truth_for
 
 
@@ -77,6 +79,29 @@ class CorpusTests(unittest.TestCase):
         self.assertEqual(measures["falseAcceptanceByCohort"]["unseen-produce"]["rate"], 1)
         self.assertEqual(measures["falseAcceptanceByCohort"]["unfamiliar-food"]["rate"], 0)
         self.assertEqual(list(thresholds(measures).values()), [False, False, True, None])
+
+    def test_developer_study_requires_its_release_and_rejects_an_independent_ready_manifest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "fixture.json"
+            specs = [(name, "supported") for name in SUPPORTED] + [(group, group) for group in COHORTS[1:]]
+            rows = [{"id": str(i), "sha256": str(i), "source": "fixture", "category": group, "label": name}
+                    for i, (name, group) in enumerate(specs)]
+            counts = {"fixture": len(rows)}
+            proposal = {"status": "REVIEW_REQUIRED", "scope": PROPOSAL_SCOPE, "counts": counts, "rows": rows}
+            write_json(path, proposal)
+            digest = hash_file(path)
+            authorization = {"projectLead": "Moayed Mohamed", "purpose": PURPOSE, "manifestSha256": digest,
+                             "independentAcceptanceEligible": False, "authorizationSource": "synthetic fixture"}
+            with patch("multiclass_external_developer.PROPOSAL_SHA", digest), patch(
+                    "multiclass_external_developer.EXPECTED_COUNTS", counts):
+                self.assertEqual(released_proposal(path, authorization, digest), proposal)
+                with self.assertRaisesRegex(ValueError, "developer-run authorization"):
+                    released_proposal(path, authorization | {"independentAcceptanceEligible": True}, digest)
+            write_json(path, proposal | {"status": "READY"})
+            digest = hash_file(path)
+            with patch("multiclass_external_developer.PROPOSAL_SHA", digest):
+                with self.assertRaisesRegex(ValueError, "provisional roster"):
+                    released_proposal(path, authorization | {"manifestSha256": digest}, digest)
 
     def test_aliases_keep_distinct_label_families(self):
         self.assertEqual(label("Brinjal"), "eggplant")

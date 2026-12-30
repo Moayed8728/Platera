@@ -116,6 +116,9 @@ def operational_csv(external, path):
                 rates = {name: metrics[name] for name in ("sixClassRecognition", "acceptedSupportedAccuracy",
                                                           "supportedCoverage", "unsupportedCombinedFalseAcceptance")}
                 rates.update(metrics["falseAcceptanceByCohort"])
+                rates.update({f"supported-{ingredient}-{kind}": value
+                              for ingredient, detail in metrics.get("supportedByIngredient", {}).items()
+                              for kind, value in detail.items()})
                 for name, row in rates.items():
                     bounds = row["wilson95"] or (None, None)
                     writer.writerow([key, scope, name, row["count"], row["of"], row["rate"], *bounds])
@@ -123,8 +126,61 @@ def operational_csv(external, path):
                     writer.writerow([key, scope, f"latency-{percentile}-ms", None, metrics["images"], value, None, None])
 
 
+def extra_csv(external, runs, historical, out):
+    for key, model in external["candidates"].items():
+        with (out / f"confusion-{key}.csv").open("x", encoding="utf-8", newline="") as target:
+            writer = csv.writer(target)
+            writer.writerow(["reference / predicted", *external["classes"]])
+            matrix = model["results"]["combined"]["multiclass"]["confusion"]
+            writer.writerows([name, *row] for name, row in zip(external["classes"], matrix, strict=True))
+    with (out / "classification.csv").open("x", encoding="utf-8", newline="") as target:
+        writer = csv.writer(target)
+        metrics = ("count", "accuracy", "loss", "macroPrecision", "macroRecall", "macroF1")
+        writer.writerow(("candidate", "scope", *metrics, "accuracy_lower95", "accuracy_upper95"))
+        for (key, *_), (_, _, run, _), dataset1 in zip(CANDIDATES, runs, historical, strict=True):
+            results = {"development-validation": run["metrics"]["validation"], "protected-dataset-1": dataset1}
+            results.update({f"external-{scope}": row["multiclass"]
+                            for scope, row in external["candidates"][key]["results"].items()})
+            for scope, values in results.items():
+                if values is not None:
+                    interval = values.get("accuracyInterval", {}).get("wilson95") or (None, None)
+                    writer.writerow([key, scope, *(values[metric] for metric in metrics), *interval])
+    with (out / "paired-comparisons.csv").open("x", encoding="utf-8", newline="") as target:
+        writer = csv.writer(target)
+        keys = ("n", "baselineKnownCorrect", "wins", "losses", "twoSidedMcNemarExactP", "significantImprovement")
+        writer.writerow(("candidate", "comparison", "scope", *keys))
+        for key, model in external["candidates"].items():
+            for scope, row in model["results"].items():
+                for baseline, values in row["pairedBaselines"].items():
+                    writer.writerow([key, baseline, scope, *(values[field] for field in keys)])
+        for scope, comparisons in external.get("headToHeadByScope", {}).items():
+            for kind, values in comparisons.items():
+                if isinstance(values, dict):
+                    writer.writerow(["dino-adapted", f"efficientnet-b0/{kind}", scope, *(values[field] for field in keys)])
+    with (out / "training-history.csv").open("x", encoding="utf-8", newline="") as target:
+        writer = csv.writer(target)
+        keys = ("epoch", "stage", "trainAccuracy", "validationAccuracy", "trainLoss", "validationLoss")
+        writer.writerow(("candidate", *keys, "selectedCheckpoint"))
+        for (_, _, run, _) in runs:
+            writer.writerows([run["candidate"], *(row[key] for key in keys), row["epoch"] == run["bestEpoch"]]
+                             for row in run["history"])
+    if "baselineCorrectDecisions" in external:
+        with (out / "baseline-decisions.csv").open("x", encoding="utf-8", newline="") as target:
+            writer = csv.writer(target)
+            writer.writerow(("baseline", "scope", "correct", "images", "rate", "lower95", "upper95"))
+            for name, outcomes in external["baselineCorrectDecisions"].items():
+                for scope, result in outcomes.items():
+                    bounds = result["wilson95"] or (None, None)
+                    writer.writerow([name, scope, result["count"], result["of"], result["rate"], *bounds])
+    with (out / "numerical-thresholds.csv").open("x", encoding="utf-8", newline="") as target:
+        writer = csv.writer(target)
+        writer.writerow(("candidate", "criterion", "meets_numeric_threshold"))
+        for key, model in external["candidates"].items():
+            writer.writerows((key, criterion, result) for criterion, result in model["numericCriteria"].items())
+
+
 def operational_page(combined, pdf):
-    figure = page("Acceptance measurements", "Combined and per-source observations are available in operational.csv")
+    figure = page("Operating measurements", "Combined and per-source observations are available in operational.csv")
     lines = []
     for (_, name, _, _), row in zip(CANDIDATES, combined, strict=True):
         lines.append(name)
@@ -154,6 +210,9 @@ def report(args):
     dataset1 = read_json(args.dataset1)
     audit = read_json(args.audit_summary)
     inputs = read_json(args.provenance)
+    developer = external.get("purpose") == "DEVELOPER_LED_EXTERNAL"
+    if developer and (external.get("independentAcceptanceEligible") is not False or not inputs.get("recommendation")):
+        raise ValueError("Developer evidence needs its independent eligibility status and measured recommendation")
     receipt_map = {k: v["receiptSha256"] for k, v in external["candidateReceipts"].items()}
     if (receipt_map != FROZEN_RECEIPTS or audit["proposalSha256"] != external["proposalSha256"]
             or {k: v["receiptSha256"] for k, v in dataset1["candidates"].items()} != FROZEN_RECEIPTS):
@@ -168,15 +227,19 @@ def report(args):
     args.out.mkdir(parents=True, exist_ok=False)
     table_csv(external, args.out / "per-class.csv")
     operational_csv(external, args.out / "operational.csv")
+    extra_csv(external, runs, historical, args.out)
     write_json(args.out / "evaluation-metrics.json", external | {"auditSummarySha256": hash_file(args.audit_summary),
                                                                "dataset1AggregateSha256": hash_file(args.dataset1)})
     plt.rcParams.update({"font.family": "DejaVu Sans", "pdf.fonttype": 42, "axes.spines.top": False,
                          "axes.spines.right": False, "axes.labelcolor": "#304d61"})
-    with PdfPages(args.out / "PLATERA-EXTERNAL-VISION.pdf",
-                  metadata={"Title": "PLATERA | Independent external vision evaluation"}) as pdf:
-        figure = page("Independent evaluation", f"Reviewed external proposal  {external['proposalSha256']}")
+    title = "Developer-led external evaluation" if developer else "Independent external evaluation"
+    filename = "PLATERA-DEVELOPER-EXTERNAL-VISION.pdf" if developer else "PLATERA-EXTERNAL-VISION.pdf"
+    with PdfPages(args.out / filename, metadata={"Title": f"PLATERA | {title}"}) as pdf:
+        figure = page(title, f"External roster SHA-256  {external['proposalSha256']}")
+        status = ("Formal independent acceptance remains pending. This roster is ineligible for independent reuse."
+                  if developer else "Both candidates remain disabled. Numeric acceptance is subject to independent review.")
         text = [f"{sum(external['counts'].values()):,} photos on the same roster for both candidates.",
-                "Both candidates remain disabled. Numeric acceptance is subject to independent review.",
+                status,
                 *[f"{name}  ·  Accuracy {value['multiclass']['accuracy']:.2%}  ·  Loss {value['multiclass']['loss']:.4f}"
                   for (_, name, _, _), value in zip(CANDIDATES, combined, strict=True)]]
         for key, name, _, _ in CANDIDATES:
@@ -186,11 +249,19 @@ def report(args):
             text.append(f"{name}  ·  " + "   ".join(verdicts))
         passing = [name for key, name, _, _ in CANDIDATES if all(
             value is True for value in external["candidates"][key]["numericCriteria"].values())]
-        text.append("Deployment recommendation: no candidate cleared all numerical gates." if not passing else
-                    "Advance to independent acceptance review: " + ", ".join(passing) + ".")
+        if developer:
+            text.append(inputs["recommendation"])
+        else:
+            text.append("Deployment recommendation: no candidate cleared all numerical gates." if not passing else
+                        "Advance to independent acceptance review: " + ", ".join(passing) + ".")
+        comparison_labels = {
+            "acceptedSupportedDecisions": "Correct accepted decisions on supported photos",
+            "forcedTrainedClassDecisions": "Forced recognition on trained classes",
+            "unsupportedRejections": "Rejection of unsupported photos",
+        }
         for scope, paired in external["headToHead"].items():
-            if isinstance(paired, dict):
-                text.append(f"{scope} · paired wins {paired['wins']}, losses {paired['losses']}, "
+            if scope in comparison_labels:
+                text.append(f"{comparison_labels[scope]} · DINOv2-S wins {paired['wins']}, losses {paired['losses']}, "
                             f"exact two-sided p={paired['twoSidedMcNemarExactP']:.4g}")
         text.extend(inputs["limitations"])
         figure.text(.065, .77, "\n\n".join("\n".join(wrap(line, 109)) for line in text), va="top", fontsize=10)
@@ -199,7 +270,8 @@ def report(args):
         history(runs, combined, "Loss", pdf, args.out)
         history(runs, combined, "Accuracy", pdf, args.out)
         operational_page(combined, pdf)
-        figure = page("Trained-class performance", "Development validation, protected Dataset 1 and independent external test")
+        study = "developer-led external test" if developer else "independent external test"
+        figure = page("Trained-class performance", f"Development validation, protected Dataset 1 and {study}")
         labels = ("Validation", "Dataset 1", "External")
         for index, (metric, label) in enumerate((("accuracy", "Accuracy"), ("loss", "Cross-entropy"))):
             values = [[dev[metric], old[metric], new["multiclass"][metric]]
@@ -224,6 +296,15 @@ def report(args):
                 [[row[i]["rate"] for i in labels_present] for row in rates], True,
                 [[row[i]["wilson95"] for i in labels_present] for row in rates])
         save(figure, pdf, args.out, "rejection-and-coverage")
+        if developer:
+            figure = page("Recognition by supported ingredient", "Forced 51-class prediction · labels and denominators from the released roster")
+            names = list(combined[0]["supportedByIngredient"])
+            detail = [[row["supportedByIngredient"][name]["recognition"] for name in names] for row in combined]
+            grouped(figure, (.10, .20, .82, .55), [f"{name.title()}\n{row['of']} photos"
+                                                    for name, row in zip(names, detail[0], strict=True)],
+                    [[row["rate"] for row in candidate] for candidate in detail], True,
+                    [[row["wilson95"] for row in candidate] for candidate in detail])
+            save(figure, pdf, args.out, "supported-ingredient-recognition")
         for (key, name, _, _), row in zip(CANDIDATES, combined, strict=True):
             closed = row["multiclass"]
             class_evidence(closed | {"taxonomy": external["classes"]}, pdf, args.out, key, name)

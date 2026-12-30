@@ -1,6 +1,8 @@
 # Phase 6 external vision review
 
-Refs #43. This is the preparation record for a new one-time independent evaluation of frozen DINOv2-S Adapted and EfficientNet-B0. The approved Dataset 1 run and the historical comparisons remain separate evidence. AI assistance produced the acquisition and audit tooling and drafted the reviewer instructions. No model ran on the external sources during preparation.
+Refs #43. This records preparation for a one-time independent evaluation of frozen DINOv2-S Adapted and EfficientNet-B0. The approved Dataset 1 run and the historical comparisons remain separate evidence. No model ran on these sources during preparation.
+
+**Roster disposition.** Moayed subsequently released the exact 3,320-image provisional proposal below for a [developer-led external evaluation](EXTERNAL-VISION-DEVELOPER.md). Every scored image and derivative is ineligible for future independent acceptance. The archived proposal, original protocol and independent scorer remain unchanged. A future independent evaluation needs a fresh roster screened against this exposure as well as the earlier archives. The independent workflow below is retained for reference and must not be applied to this roster.
 
 ## Sources and provisional coverage
 

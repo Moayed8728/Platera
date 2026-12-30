@@ -4,20 +4,70 @@ import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
+from zipfile import ZipFile
 
 import numpy as np
 from PIL import Image
 
-from multiclass_corpus import (HashIndex, SOURCES, assign_groups, decode, fingerprint, hash_bytes, hash_file, label,
+from multiclass_corpus import (HashIndex, SOURCES, SUPPORTED, assign_groups, decode, fingerprint, hash_bytes, hash_file, label,
                                read_json, source_inventory, write_json)
 from multiclass_dataset1_review import seal_review
 from multiclass_evaluate import (application_acceptance, paired_result, protected_manifest, read_reviewed_test,
                                  summary, threshold_search)
 from multiclass_external_acquire import group_for
-from multiclass_external_audit import against_previous, cohort, within_external
+from multiclass_external_audit import FROZEN_RECEIPTS, PROPOSAL_SCOPE, against_previous, cohort, within_external
+from multiclass_external_coverage import extract_test
+from multiclass_external_score import COHORTS, HISTORICAL_CHECKS, checked_approval, summarize, thresholds, truth_for
 
 
 class CorpusTests(unittest.TestCase):
+    def test_coverage_extraction_keeps_only_the_publisher_test_images(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            archive = root / "images.zip"
+            with ZipFile(archive, "w") as file:
+                file.writestr("fixture/meta.json", '{"labels":["ginger"],"split":{"test":1}}')
+                file.writestr("fixture/data/test/ginger/only.png", b"test")
+                file.writestr("fixture/data/train/ginger/never.png", b"train")
+            result = extract_test(archive, root / "test", "fixture", "ginger", "E")
+            self.assertEqual([p.name for p in (root / "test").iterdir()], ["only.png"])
+            self.assertEqual(result["rows"][0]["sha256"], hash_bytes(b"test"))
+
+    def test_external_review_requires_exact_approval_and_both_historic_evidence_records(self):
+        specs = [(name, "supported") for name in SUPPORTED] + [(group, group) for group in COHORTS[1:]]
+        rows = [{"id": str(i), "sha256": str(i), "source": "fixture", "label": name, "category": group}
+                for i, (name, group) in enumerate(specs)]
+        proposal = {"status": "REVIEW_REQUIRED", "scope": PROPOSAL_SCOPE, "counts": {"fixture": len(rows)},
+                    "rows": rows, "candidateReceipts": {k: {"receiptSha256": v} for k, v in FROZEN_RECEIPTS.items()}}
+        approval = dict.fromkeys(("labelsReviewed", "exclusionsReviewed", "provenanceReviewed",
+                                  "methodologyApproved", "oneRunAuthorized"), True)
+        approval.update(reviewer="Omar Elnamla", approvedProposalSha256="fixture", approvalRecord="synthetic test")
+        with self.assertRaisesRegex(ValueError, "both historical"):
+            checked_approval(proposal, approval, "fixture")
+        approval["historicalOverlapEvidence"] = dict.fromkeys(HISTORICAL_CHECKS, "synthetic test")
+        with self.assertRaisesRegex(ValueError, "exact external proposal"):
+            checked_approval(proposal, approval, "other")
+        self.assertEqual(checked_approval(proposal, approval, "fixture"), rows)
+        proposal.update(rows=rows[1:], counts={"fixture": len(rows)-1})
+        with self.assertRaisesRegex(ValueError, "every supported ingredient"):
+            checked_approval(proposal, approval, "fixture")
+
+    def test_external_metrics_distinguish_rejection_cohorts_and_photos_the_model_never_accepted(self):
+        classes = ["tomato", "potato", "cabbage"]
+        labels = ["tomato", "potato", "cabbage", "rainbow-pear", "dinner", "shoe"]
+        groups = np.array(["supported", *COHORTS])
+        rows = [{"id": name, "label": name, "category": group} for name, group in zip(labels, groups, strict=True)]
+        targets = truth_for(rows, classes)
+        logits = np.array([[5., 0., 0.], [0., 5., 0.], [0., 0., 5.], [0., 5., 0.], [0., 5., 0.], [5., 0., 0.]])
+        accepted = np.array([True, False, False, True, False, False])
+        measures = summarize(np.ones(6, dtype=bool), (logits, logits.argmax(axis=1), accepted, np.ones(6)),
+                             groups, np.repeat("fixture", 6), targets, classes, {})
+        self.assertEqual(measures["sixClassRecognition"]["rate"], 1)
+        self.assertEqual(measures["supportedCoverage"]["rate"], .5)
+        self.assertEqual(measures["falseAcceptanceByCohort"]["unseen-produce"]["rate"], 1)
+        self.assertEqual(measures["falseAcceptanceByCohort"]["unfamiliar-food"]["rate"], 0)
+        self.assertEqual(list(thresholds(measures).values()), [False, False, True, None])
+
     def test_aliases_keep_distinct_label_families(self):
         self.assertEqual(label("Brinjal"), "eggplant")
         self.assertEqual(label("Chilli Peper"), label("chilli"))

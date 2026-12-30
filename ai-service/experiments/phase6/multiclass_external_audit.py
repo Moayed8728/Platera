@@ -58,6 +58,32 @@ def matches(index, row):
     return index.matches(row["dhash"]) | index.matches(row["mirror"])
 
 
+def generated_references():
+    import numpy as np
+
+    from multiclass_evaluate import synthetic_controls
+    from vision_data import procedural_unknowns
+
+    arrays = [*synthetic_controls(260731, 384),
+              *(np.moveaxis(row, 0, 2) for split in ("train", "validation") for row in procedural_unknowns(split))]
+    return [fingerprint(Image.fromarray(row)) for row in arrays]
+
+
+def screen_generated(rows):
+    controls = generated_references()
+    pixels = {control["pixel"] for control in controls}
+    index = HashIndex()
+    for i, control in enumerate(controls):
+        index.add(control["dhash"], i)
+    matched = []
+    for row in rows:
+        if "disposition" not in row and (row["pixel"] in pixels
+                or any(near(row, controls[i]) for i in matches(index, row))):
+            row["disposition"] = "quarantine-prior-procedural-control"
+            matched.append(row["id"])
+    return {"previousGeneratedControls": len(controls), "matchedIds": matched}
+
+
 def against_previous(rows, previous):
     exact = defaultdict(set)
     pixels = defaultdict(set)
@@ -188,6 +214,7 @@ def audit(args):
     thumb.mkdir(parents=True, exist_ok=False)
     filesystem = args.acquisition
     inventories = [filesystem / f"{s.lower()}-inventory.json" for s in ("A", "B", "C")]
+    inventories.extend(args.additional_inventory)
     items = []
     for path in inventories:
         items.extend(read_json(path)["rows"])
@@ -209,6 +236,7 @@ def audit(args):
         rows = list(pool.map(prepare, ((i,item,set(taxonomy),thumb) for i,item in enumerate(items, 1))))
     reference = read_json(args.references)
     against_previous(rows, reference["rows"])
+    procedural = screen_generated(rows)
     within_external(rows)
     proposed, reserves = select(rows)
     counts = defaultdict(Counter)
@@ -229,6 +257,12 @@ def audit(args):
         | {"reviewerDecision":"","reviewerLabel":"","reviewerCategory":"","reason":""}
         for row in [*proposed, *reserves]
     ])
+    csv_write(root / "independent-overlap-worklist.csv", [
+        {k: row.get(k, "") for k in ("id", "source", "label", "disposition", "priorOrigins",
+                                    "priorReferenceSha256", "relatedExternalIds")}
+        | {"reviewerDecision": "", "evidence": "", "reason": ""}
+        for row in rows if "perceptual" in row["disposition"] or row["disposition"] == "quarantine-external-label-conflict"
+    ])
     proposal_rows = [{k:row[k] for k in keys if k in row and k not in ("disposition", "detail")} for row in proposed]
     path = root / "external-review-manifest.json"
     write_json(path, {"status":"REVIEW_REQUIRED", "scope":PROPOSAL_SCOPE, "classes":taxonomy,
@@ -239,17 +273,22 @@ def audit(args):
     gallery(root, rows)
     summary = {
         "status": "REVIEW_REQUIRED", "proposalSha256": hash_file(path),
-        "bySource": {source: Counter(r["disposition"] for r in rows if r["source"] == source) for source in ("A","B","C")},
+        "bySource": {source: Counter(r["disposition"] for r in rows if r["source"] == source)
+                     for source in sorted({r["source"] for r in rows})},
         "proposedCohorts": groups, "supportedCounts": Counter(r["label"] for r in proposed if r["category"]=="supported"),
         "referenceCoverage":reference["coverage"], "separateReserves":Counter(r["category"] for r in reserves),
     }
     write_json(root / "audit-summary.json", summary)
+    write_json(root / "procedural-reference-screen.json", procedural | {
+        "proposalSha256": summary["proposalSha256"], "proposedRowsChecked": len(proposed),
+    })
     print(f"{len(proposed):,} proposed rows. Manifest {summary['proposalSha256']}", flush=True)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--acquisition", type=Path, required=True)
+    parser.add_argument("--additional-inventory", type=Path, action="append", default=[])
     parser.add_argument("--references", type=Path, required=True)
     parser.add_argument("--frozen", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)

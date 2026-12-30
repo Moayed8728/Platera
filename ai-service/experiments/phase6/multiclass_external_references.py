@@ -109,15 +109,45 @@ def build(args):
     print(f"{len(indexed):,} unique previous image digests", flush=True)
 
 
+def export_private(args):
+    root = args.export_folder.resolve(strict=True)
+    paths = sorted(checked_path(path, root) for path in root.rglob("*")
+                   if path.is_file() and not path.is_symlink() and path.suffix.casefold() in EXTENSIONS)
+    if args.expected_count != len(paths):
+        raise ValueError(f"Expected {args.expected_count} archived images, found {len(paths)}")
+    with ThreadPoolExecutor(max_workers=args.workers) as pool:
+        results = list(pool.map(fingerprint_file, ((p, None) for p in paths)))
+    if any(error for _, error in results):
+        raise ValueError("One or more archived images cannot be fingerprinted")
+    rows = sorted((row for row, _ in results), key=lambda row: row["sha256"])
+    receipt_digest = None
+    if args.match_members:
+        expected = read_json(args.match_members)["members"]
+        if sorted(row["sha256"] for row in expected) != [row["sha256"] for row in rows]:
+            raise ValueError("The archived cohort does not match the frozen member receipt")
+        receipt_digest = hash_file(args.match_members)
+    write_json(args.out, {"rows": rows, "count": len(rows), "memberReceiptSha256": receipt_digest})
+    print(f"Exported {len(rows)} archived fingerprints without filenames, photos, or predictions", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", type=Path, required=True)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--config", type=Path)
+    mode.add_argument("--export-folder", type=Path)
+    parser.add_argument("--expected-count", type=int)
+    parser.add_argument("--match-members", type=Path)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--workers", type=int, default=8)
     args = parser.parse_args()
     if args.out.exists():
         parser.error("Preserve prior reference indexes")
-    build(args)
+    if args.export_folder:
+        if not args.expected_count or args.expected_count < 1:
+            parser.error("Provide the archived cohort's exact expected image count")
+        export_private(args)
+    else:
+        build(args)
 
 
 if __name__ == "__main__":

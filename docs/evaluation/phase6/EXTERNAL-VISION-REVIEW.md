@@ -9,7 +9,11 @@ Refs #43. This is the preparation record for a new one-time independent evaluati
 | A, original Vegetable Image Dataset test folder | 3,000 | 2,753 | 51 prior perceptual matches and 196 members of uncertain external image groups |
 | B, Nattakarn Hugging Face test split | 623 | 0 | 619 exact earlier byte matches, two prior perceptual matches and two image-integrity exclusions |
 | C, Kaggle Food or Not test subset | 586 | 400 | One prior perceptual match and 185 eligible reserves. Fourteen selected members were unavailable without an unrestricted download. |
-| **Total** | **4,209** | **3,153** | The proposal remains subject to independent label and leakage review. |
+| D, supplied Images.cv garlic ZIP | 143 | 128 | 15 prior perceptual matches quarantined. |
+| E, Images.cv ginger test ZIP | 46 | 39 | Seven exact byte matches excluded. |
+| **Total** | **4,398** | **3,320** | The proposal remains subject to independent label and leakage review. |
+
+The original 3,153 A/C shortlist is unchanged. The revised, provisional proposal SHA-256 is `d0ce490d053fc48ccad4b067a1aa9d3abd5575274964968ebfe4152bfae68fe3`. Review can begin against this roster. The final checksum can only be confirmed after the remaining archived-cohort checks and independent label decisions.
 
 Dataset A's local folder matches the publisher's 15 named classes and 200 test images per class. The publisher lists CC BY-SA 4.0 and credits farm and market photography. Cite M Israk Ahmed, Shahriyar Mahmud Mamun and Asif Uz Zaman Asif, *DCNN-based vegetable image classification using transfer learning*, ICCCSP 2021, DOI 10.1109/ICCCSP52374.2021.9465499. Original publisher file-by-file hashes were unavailable. [Publisher listing](https://www.kaggle.com/datasets/misrakahmed/vegetable-image-dataset)
 
@@ -17,21 +21,25 @@ Dataset B was downloaded as the 291,760,607-byte test-only Parquet at revision `
 
 Dataset C's publisher lists MIT, version 1, and states that the photos are augmented and derived from another dataset. The source collection and image-level rights are undisclosed. The test-only public index contained 10,000 files and 500 filename-declared source groups per label. The acquisition ranks these groups with SHA-256 using seed `platera-phase6-external-v1`. It ranks members within each group with the same seed, requests one version from each of the first 300 food and 300 non-food groups, and aborts an individual request if the returned type or range could be an archive. The 586 successful member transfers total 94,340,421 bytes. No full archive or training image was downloaded. The first 200 eligible per cohort enter the provisional roster, with reserves in rank order. Group identities are inferred from filenames. They do not establish the provenance of original photographs. [Publisher listing](https://www.kaggle.com/datasets/sciencelabwork/food-or-not-dataset)
 
-Dataset A contributes 757 supported photos, 1,270 trained-but-unsupported produce photos and 726 provisionally unseen produce photos. The supported counts are carrot 187, eggplant 187, potato 185 and tomato 198. Garlic and ginger have zero proposed examples. The earlier 60-per-supported-class coverage target therefore still has shortfalls of 60 garlic and 60 ginger images. This roster cannot establish performance across all six supported ingredients. C's 200 food and 200 non-food labels remain provisional until independent semantic review. In particular, confirm that the food cohort does not contain a standalone ingredient from the 51 trained classes. Keep Nattakarn images and C's uncertain-provenance material in the private evaluation environment.
+The supplied garlic archive SHA-256 is `7dc92b4e06658d5a18fa75fd732e3264a7c952e2132f62aca259f28c7ccff7bd`. Its metadata lists 932 images, 32-pixel RGB output and no augmentation. Only the 143 original test members under `images.cv_wxqtljuxg2l8zqh2ptgkvv/data/test/garlic` were extracted. Images.cv lists a 932-image garlic class from a CC0-listed Fruit and Vegetable Image Recognition source. The ZIP provides no image-level licence or original-photo linkage. [Provider source listing](https://images.cv/data-sources/fruit-and-vegetable-image-recognition)
+
+For ginger, `imagescv==0.1.2` was installed into an isolated tools directory and the documented `imagescv.info("ginger")` preflight reported that an API key is required before `imagescv.load("ginger")` can run. The official web downloader provided the 327-image ginger package with its 70/15/15 setting, no resize, RGB and no augmentation. Publisher metadata reports 232 train, 49 validation and 46 test. Only test files were extracted. The downloaded archive SHA-256 is `e80c412376b6ed24838b7113dc4310d9432e9b0d1e0c9c4b863d8d1d919cc717`. The card credits CC0 and an open-source image collection whose licence is unspecified. Image-level rights remain unverified. Both coverage archives, their extracted test photos and reviewer derivatives stay private. [Ginger card](https://images.cv/dataset/ginger-image-classification-dataset) · [SDK instructions](https://images.cv/python-library)
+
+The proposed supported counts are carrot 187, eggplant 187, garlic 128, ginger 39, potato 185 and tomato 198. Ginger is 21 below the earlier planning target of 60 photos per supported class. The proposal also contains 1,270 trained-but-unsupported produce, 726 provisionally unseen produce, 200 unfamiliar-food and 200 non-food photos. C's labels remain provisional until independent semantic review. Confirm that the food cohort does not contain a standalone ingredient from the 51 trained classes.
 
 ## Leakage and label review
 
 The audit checks source-byte SHA-256 and EXIF-oriented RGB pixel digests. A 64-bit dHash distance of at most three, including reflections, flags possible near duplicates. If stored mean colour is available, each RGB mean must be within 18 levels. Confirmed historical exact overlaps are excluded. Historical perceptual matches, linked external image groups and unresolved label conflicts are quarantined. Exact external duplicates with agreement retain at most one representative. Perceptual similarity can miss large edits, changes of viewpoint and related photographs from the same capture series.
 
-The private reference index contains 78,156 unique prior source digests. It covers the multiclass development partitions, historical Mendeley fingerprints, visual development pilots and both previous protected test-folder inputs. Phase 5 unknown-photo records supply exact digests only. The previous 836-photo Phase 6 independent run supplies an aggregate receipt locally. Elnamla must supply or privately compare the per-image fingerprints for that run and the missing Phase 5 perceptual fingerprints before declaring the overlap check complete. The private coverage table distinguishes which checks are supported for each reference cohort. Source independence from the original pretrained corpora cannot be verified here.
+The private reference index contains 78,156 unique prior source digests. It covers the multiclass development partitions, historical Mendeley fingerprints, visual development pilots and both previous protected test-folder inputs. Both Phase 5 unknown-photo manifests supply 200 exact digests each. The previous 836-photo Phase 6 independent run supplies an aggregate data receipt only. For every historical cohort Elnamla can export the per-image fingerprints below or compare them privately and record the procedure, coverage, proposal SHA-256 and decisions. The private coverage table distinguishes which checks are supported for each reference cohort. Source independence from the original pretrained corpora cannot be verified here.
 
-An additional fingerprint comparison reconstructed 576 deterministic images from earlier generated development and calibration controls. None matched a proposed row by decoded pixels or the same visual-screen rule.
+An additional fingerprint comparison reconstructed 576 deterministic images from earlier generated development and calibration controls. None matched any of the 3,320 revised proposed rows. The screening receipt is saved beside the new review manifest.
 
 The private label worksheet preserves each source string, canonical taxonomy label, proposed cohort and reviewer decision. Confirm broad labels such as bean before counting them as an unseen class. Check the C candidates individually and replace unsuitable or mislabeled examples with the next approved reserve from the same cohort. Record every change and its reason. Produce a new immutable proposal and checksum whenever rows, labels or cohorts change. Keep the original proposed file and its `REVIEW_REQUIRED` disposition.
 
 ## Approval and scoring plan
 
-Omar Elnamla verifies the labels, full reference matching, exclusions, cohort denominators, source independence and methodology and records independent approval against the exact final manifest SHA-256. General approval of preparation or the earlier Dataset 1 manifest does not authorize this run. Approval must name both frozen candidate receipts and the full evaluation scope. Keep row-level data and the review evidence out of Git.
+Omar Elnamla verifies the labels, full reference matching, exclusions, cohort denominators, source independence and methodology and records independent approval against the exact final manifest SHA-256. The project lead confirmed general approval to proceed with preparation. Approval must name both frozen candidates and authorize one run on the final roster. Keep row-level data and the review evidence out of Git.
 
 Measure closed-set cross-entropy and accuracy only for trained labels. Report macro precision, macro recall, macro F1 over represented labels, per-class support and scores and full 51-label confusion matrices. For the supported cohort, report forced recognition over all 51 outputs, accepted accuracy and coverage. Report false acceptance separately for trained unsupported produce, unseen produce, genuinely unfamiliar food and non-food, plus their combined unsupported denominator. Use 95% Wilson intervals for binomial rates, recording denominators and unrepresented groups. Latency is single-image p50 and p95 at frozen precision. Report by source, cohort and appropriate combined scope.
 
@@ -51,8 +59,48 @@ $extLocalTest = '<authorized local Vegetable Images/test folder>'
 & $extPython "$extCode/multiclass_external_acquire.py" a --source $extLocalTest --out $extPrivate
 & $extPython "$extCode/multiclass_external_acquire.py" b --out $extPrivate
 & $extPython "$extCode/multiclass_external_acquire.py" c --out $extPrivate --sample 300
+& $extPython "$extCode/multiclass_external_coverage.py" garlic-zip --archive '<supplied garlic ZIP>' --out "$extPrivate/coverage-extension"
+& $extPython "$extCode/multiclass_external_coverage.py" ginger-zip --archive '<official ginger ZIP>' --out "$extPrivate/coverage-extension"
 & $extPython "$extCode/multiclass_external_references.py" --config "$extPrivate/prior-reference-config.json" --out "$extPrivate/prior-reference-fingerprints.json"
-& $extPython "$extCode/multiclass_external_audit.py" --acquisition $extPrivate --references "$extPrivate/prior-reference-fingerprints.json" --frozen artifacts/phase6-multiclass/frozen-v1 --out "$extPrivate/audit-v1"
+& $extPython "$extCode/multiclass_external_audit.py" --acquisition $extPrivate --additional-inventory "$extPrivate/coverage-extension/d-inventory.json" --additional-inventory "$extPrivate/coverage-extension/e-inventory.json" --references "$extPrivate/prior-reference-fingerprints.json" --frozen artifacts/phase6-multiclass/frozen-v1 --out "$extPrivate/audit-v3-coverage"
 ```
 
 The prior-reference configuration identifies exactly which authorised local folders and metadata were read. Use a fresh audit output path when including new fingerprint evidence or changing the proposal. Do not overwrite an approved roster or a completed evaluation receipt.
+
+### Private historical overlap handoff
+
+For each archived Phase 5 unknown cohort, export only fingerprints from the exact 200-image folder. Run the command once with each matched pair of folder and member receipt. If only one cohort can be recovered, record the other as outstanding. For Phase 6, use the exact earlier 836-image scored roster, identified by the data receipt `fd5f6caf0c70bcebbe2287ec66600090593f614e3f1c2b520e5724dd36f21ea2`. Confirm membership against the reviewer’s archived inputs before the export. The 836 count alone does not establish membership.
+
+```powershell
+& $extPython "$extCode/multiclass_external_references.py" --export-folder '<archived Phase 5 v1 photos>' --expected-count 200 --match-members docs/evaluation/images/ood-v1.json --out '<private Phase 5 v1 fingerprints.json>'
+& $extPython "$extCode/multiclass_external_references.py" --export-folder '<archived Phase 5 v3 photos>' --expected-count 200 --match-members docs/evaluation/images/ood-v3.json --out '<private Phase 5 v3 fingerprints.json>'
+& $extPython "$extCode/multiclass_external_references.py" --export-folder '<verified earlier Phase 6 scored photos>' --expected-count 836 --out '<private Phase 6 fingerprints.json>'
+```
+
+Add exports to a new reference configuration as `manifests` entries with their cohort `name`, private `path`, `keys: ["rows"]` and `expectedSha256`. Remove the aggregate-only marker after its full cohort is indexed. Rebuild in a new output directory, inspect the quarantine and the label worklist, and replace any unsuitable C samples using the ranked reserves. Ensure the ginger class's small denominator is identified in the final review. Use the final file hash in the authorization after all decisions are applied.
+
+Suggested one-line authorization for Elnamla after final review:
+
+> I, Omar Elnamla, approve external manifest SHA-256 `<final SHA-256>` for one evaluation of frozen DINOv2-S Adapted and EfficientNet-B0. I reviewed the labels, provenance, exclusions, Phase 5 and earlier 836-photo overlap checks, and scoring methodology. My review evidence is recorded at `<private reference>`.
+
+### Authorized scoring and evidence export
+
+Transcribe the genuine approval into a private JSON file with `reviewer`, `approvedProposalSha256`, `approvalRecord`, and true values for `labelsReviewed`, `exclusionsReviewed`, `provenanceReviewed`, `methodologyApproved` and `oneRunAuthorized`. Set `historicalOverlapEvidence.phase5UnknownPerceptual` and `historicalOverlapEvidence.earlierPhase6Independent836` to the corresponding actual evidence identifiers. The scoring command records a one-time marker beside the approved proposal and refuses a second run from the same location. Keep that marker with the approved file even if scoring is interrupted. Independent review controls any decision about an interruption.
+
+```powershell
+$extProposal = '<final external-review-manifest.json>'
+$extApproval = '<private authorization.json>'
+$extReady = "$extPrivate/external-ready.json"
+$extFrozen = 'artifacts/phase6-multiclass/frozen-v1'
+$extResults = "$extPrivate/external-scoring"
+& $extPython "$extCode/multiclass_external_score.py" seal-independent-review --proposal $extProposal --approval $extApproval --out $extReady
+$extDigest = (Get-FileHash $extReady -Algorithm SHA256).Hash.ToLowerInvariant()
+& $extPython "$extCode/multiclass_external_score.py" evaluate-once --authorized --proposal $extProposal --approval $extApproval --manifest $extReady --manifest-sha256 $extDigest --frozen $extFrozen --baseline-bundle artifacts/phase6/candidate-bundle-v4 --out $extResults
+& $extPython "$extCode/multiclass_external_report.py" --results "$extResults/external-aggregate.json" --dataset1 artifacts/phase6-multiclass/dataset1-final-results-v1/dataset1-aggregate.json --audit-summary '<final audit-summary.json>' --provenance '<private reviewed reporting notes.json>' --frozen $extFrozen --out "$extPrivate/external-evidence"
+```
+
+Reporting notes contain `limitations` and `provenanceAndAudit` arrays of strings drawn from the approved review. Exported charts and the PDF read completed evidence without opening the evaluation images or loading a model. The external candidates remain disabled throughout.
+
+### Verification at handoff
+
+The expanded offline fixture suite passed all 17 checks and the Python service suite passed all 469 tests. The two independently produced coverage audits agreed on all 3,320 proposal rows and on the proposal checksum. The PDF, PNG and CSV renderer passed a disposable synthetic-results smoke test with the existing frozen training histories. No external candidate inference, final metrics or final acceptance decision were produced.

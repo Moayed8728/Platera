@@ -1,0 +1,579 @@
+{
+  "biggestGroup": 605,
+  "classes": [
+    "apple",
+    "avocado",
+    "banana",
+    "beetroot",
+    "blackberry",
+    "blueberry",
+    "broccoli",
+    "cabbage",
+    "capsicum",
+    "carrot",
+    "cauliflower",
+    "chilli-pepper",
+    "corn",
+    "cucumber",
+    "dates",
+    "dragon-fruit",
+    "eggplant",
+    "fig",
+    "garlic",
+    "ginger",
+    "grapes",
+    "guava",
+    "jalapeno",
+    "kiwi",
+    "lemon",
+    "lettuce",
+    "mango",
+    "mushroom",
+    "okra",
+    "olive",
+    "onion",
+    "orange",
+    "paprika",
+    "peanuts",
+    "pear",
+    "peas",
+    "pineapple",
+    "pomegranate",
+    "potato",
+    "pumpkin",
+    "radish",
+    "rambutan",
+    "soybean",
+    "spinach",
+    "squash",
+    "strawberry",
+    "sweet-corn",
+    "sweet-potato",
+    "tomato",
+    "turnip",
+    "watermelon"
+  ],
+  "conflicts": {
+    "apple|guava": 2,
+    "apple|pomegranate": 3,
+    "broccoli|cauliflower": 6,
+    "capsicum|paprika": 2,
+    "carrot|mango|orange|pineapple|watermelon": 19,
+    "chilli-pepper|garlic": 6,
+    "chilli-pepper|jalapeno": 6,
+    "corn|sweet-corn": 331,
+    "cucumber|lemon": 2,
+    "dragon-fruit|pomegranate": 4,
+    "eggplant|jalapeno": 5,
+    "garlic|onion": 2,
+    "ginger|mango": 2,
+    "ginger|orange": 2,
+    "guava|lemon": 4,
+    "guava|watermelon": 3,
+    "kiwi|soybean": 3,
+    "mango|spinach": 4,
+    "peanuts|pineapple": 2,
+    "peanuts|watermelon": 5,
+    "potato|sweet-potato": 24,
+    "tomato|watermelon": 2
+  },
+  "countBySplit": {
+    "calibration": 4138,
+    "train": 56055,
+    "validation": 4544
+  },
+  "exclusions": {
+    "archive50": {
+      "conflicting-group": 433,
+      "historical-similarity-guard": 5,
+      "identical-copy": 4178,
+      "unreadable": 3
+    },
+    "final_dataset": {
+      "historical-similarity-guard": 1,
+      "identical-copy": 727
+    },
+    "mendeley": {
+      "conflicting-group": 6,
+      "historical-content-guard": 17,
+      "historical-filename-guard": 1434,
+      "historical-similarity-guard": 9,
+      "identical-copy": 77
+    }
+  },
+  "groupLinks": {
+    "capture": 4379,
+    "exact": 5102,
+    "perceptual": 11700,
+    "pixel": 5106
+  },
+  "groups": 49589,
+  "historicalTestImagesOpened": 0,
+  "manifestSha256": "4d275e432efb35b6e61adb22de7df2bdb7d852430846b2ca0fbe978856252c28",
+  "partitionCounts": {
+    "apple": {
+      "archive50/calibration": 87,
+      "archive50/train": 1218,
+      "archive50/validation": 87
+    },
+    "avocado": {
+      "archive50/calibration": 83,
+      "archive50/train": 1155,
+      "archive50/validation": 83
+    },
+    "banana": {
+      "archive50/calibration": 153,
+      "archive50/train": 2136,
+      "archive50/validation": 153
+    },
+    "beetroot": {
+      "archive50/calibration": 13,
+      "archive50/train": 183,
+      "archive50/validation": 14
+    },
+    "blackberry": {
+      "archive50/calibration": 71,
+      "archive50/train": 987,
+      "archive50/validation": 71
+    },
+    "blueberry": {
+      "archive50/calibration": 56,
+      "archive50/train": 777,
+      "archive50/validation": 56
+    },
+    "broccoli": {
+      "archive50/calibration": 110,
+      "archive50/train": 1538,
+      "archive50/validation": 110
+    },
+    "cabbage": {
+      "archive50/calibration": 15,
+      "archive50/train": 184,
+      "archive50/validation": 15
+    },
+    "capsicum": {
+      "archive50/calibration": 68,
+      "archive50/train": 939,
+      "archive50/validation": 68,
+      "final_dataset/calibration": 30,
+      "final_dataset/train": 416,
+      "final_dataset/validation": 162
+    },
+    "carrot": {
+      "archive50/calibration": 69,
+      "archive50/train": 954,
+      "archive50/validation": 69,
+      "final_dataset/calibration": 58,
+      "final_dataset/train": 659,
+      "final_dataset/validation": 183,
+      "mendeley/calibration": 49,
+      "mendeley/train": 679,
+      "mendeley/validation": 49
+    },
+    "cauliflower": {
+      "archive50/calibration": 87,
+      "archive50/train": 1219,
+      "archive50/validation": 88
+    },
+    "chilli-pepper": {
+      "archive50/calibration": 21,
+      "archive50/train": 286,
+      "archive50/validation": 21,
+      "mendeley/calibration": 63,
+      "mendeley/train": 882,
+      "mendeley/validation": 63
+    },
+    "corn": {
+      "archive50/calibration": 81,
+      "archive50/train": 1121,
+      "archive50/validation": 81
+    },
+    "cucumber": {
+      "archive50/calibration": 101,
+      "archive50/train": 1413,
+      "archive50/validation": 101,
+      "final_dataset/calibration": 7,
+      "final_dataset/train": 288,
+      "final_dataset/validation": 7
+    },
+    "dates": {
+      "archive50/calibration": 26,
+      "archive50/train": 361,
+      "archive50/validation": 26
+    },
+    "dragon-fruit": {
+      "archive50/calibration": 71,
+      "archive50/train": 984,
+      "archive50/validation": 71
+    },
+    "eggplant": {
+      "archive50/calibration": 58,
+      "archive50/train": 808,
+      "archive50/validation": 58,
+      "mendeley/calibration": 51,
+      "mendeley/train": 710,
+      "mendeley/validation": 51
+    },
+    "fig": {
+      "archive50/calibration": 64,
+      "archive50/train": 884,
+      "archive50/validation": 64
+    },
+    "garlic": {
+      "archive50/calibration": 38,
+      "archive50/train": 529,
+      "archive50/validation": 38,
+      "mendeley/calibration": 53,
+      "mendeley/train": 735,
+      "mendeley/validation": 53
+    },
+    "ginger": {
+      "archive50/calibration": 60,
+      "archive50/train": 839,
+      "archive50/validation": 60,
+      "mendeley/calibration": 50,
+      "mendeley/train": 690,
+      "mendeley/validation": 50
+    },
+    "grapes": {
+      "archive50/calibration": 124,
+      "archive50/train": 1725,
+      "archive50/validation": 124
+    },
+    "guava": {
+      "archive50/calibration": 64,
+      "archive50/train": 893,
+      "archive50/validation": 64
+    },
+    "jalapeno": {
+      "archive50/calibration": 9,
+      "archive50/train": 120,
+      "archive50/validation": 9
+    },
+    "kiwi": {
+      "archive50/calibration": 103,
+      "archive50/train": 1439,
+      "archive50/validation": 103
+    },
+    "lemon": {
+      "archive50/calibration": 106,
+      "archive50/train": 1484,
+      "archive50/validation": 106
+    },
+    "lettuce": {
+      "archive50/calibration": 15,
+      "archive50/train": 206,
+      "archive50/validation": 15
+    },
+    "mango": {
+      "archive50/calibration": 96,
+      "archive50/train": 1345,
+      "archive50/validation": 97
+    },
+    "mushroom": {
+      "archive50/calibration": 19,
+      "archive50/train": 264,
+      "archive50/validation": 19
+    },
+    "okra": {
+      "archive50/calibration": 18,
+      "archive50/train": 252,
+      "archive50/validation": 18
+    },
+    "olive": {
+      "archive50/calibration": 65,
+      "archive50/train": 902,
+      "archive50/validation": 65
+    },
+    "onion": {
+      "archive50/calibration": 84,
+      "archive50/train": 1165,
+      "archive50/validation": 84,
+      "mendeley/calibration": 64,
+      "mendeley/train": 887,
+      "mendeley/validation": 64
+    },
+    "orange": {
+      "archive50/calibration": 197,
+      "archive50/train": 2747,
+      "archive50/validation": 197
+    },
+    "paprika": {
+      "archive50/calibration": 5,
+      "archive50/train": 65,
+      "archive50/validation": 5
+    },
+    "peanuts": {
+      "archive50/calibration": 43,
+      "archive50/train": 592,
+      "archive50/validation": 43
+    },
+    "pear": {
+      "archive50/calibration": 78,
+      "archive50/train": 1089,
+      "archive50/validation": 78
+    },
+    "peas": {
+      "archive50/calibration": 118,
+      "archive50/train": 1641,
+      "archive50/validation": 118
+    },
+    "pineapple": {
+      "archive50/calibration": 132,
+      "archive50/train": 1836,
+      "archive50/validation": 132
+    },
+    "pomegranate": {
+      "archive50/calibration": 101,
+      "archive50/train": 1404,
+      "archive50/validation": 101
+    },
+    "potato": {
+      "archive50/calibration": 34,
+      "archive50/train": 465,
+      "archive50/validation": 34,
+      "final_dataset/calibration": 22,
+      "final_dataset/train": 302,
+      "final_dataset/validation": 98,
+      "mendeley/calibration": 48,
+      "mendeley/train": 671,
+      "mendeley/validation": 48
+    },
+    "pumpkin": {
+      "archive50/calibration": 20,
+      "archive50/train": 267,
+      "archive50/validation": 20
+    },
+    "radish": {
+      "archive50/calibration": 71,
+      "archive50/train": 983,
+      "archive50/validation": 71,
+      "final_dataset/calibration": 12,
+      "final_dataset/train": 259,
+      "final_dataset/validation": 13
+    },
+    "rambutan": {
+      "archive50/calibration": 64,
+      "archive50/train": 885,
+      "archive50/validation": 64
+    },
+    "soybean": {
+      "archive50/calibration": 60,
+      "archive50/train": 840,
+      "archive50/validation": 60
+    },
+    "spinach": {
+      "archive50/calibration": 61,
+      "archive50/train": 855,
+      "archive50/validation": 61
+    },
+    "squash": {
+      "final_dataset/calibration": 181,
+      "final_dataset/train": 907,
+      "final_dataset/validation": 249
+    },
+    "strawberry": {
+      "archive50/calibration": 114,
+      "archive50/train": 1588,
+      "archive50/validation": 114
+    },
+    "sweet-corn": {
+      "archive50/calibration": 1,
+      "archive50/train": 2,
+      "archive50/validation": 1
+    },
+    "sweet-potato": {
+      "archive50/calibration": 87,
+      "archive50/train": 1216,
+      "archive50/validation": 87
+    },
+    "tomato": {
+      "archive50/calibration": 64,
+      "archive50/train": 892,
+      "archive50/validation": 64,
+      "mendeley/calibration": 48,
+      "mendeley/train": 661,
+      "mendeley/validation": 48
+    },
+    "turnip": {
+      "archive50/calibration": 15,
+      "archive50/train": 205,
+      "archive50/validation": 16
+    },
+    "watermelon": {
+      "archive50/calibration": 102,
+      "archive50/train": 1427,
+      "archive50/validation": 102
+    }
+  },
+  "pixelsSha256": "fcae813c7335774eaf324cc1a1d7b23aa727fe314230c55857502bf28455fcd5",
+  "protectedTestDirectoriesEnumerated": 0,
+  "rawCounts": {
+    "apple": {
+      "archive50": 1409
+    },
+    "avocado": {
+      "archive50": 1321
+    },
+    "banana": {
+      "archive50": 2462
+    },
+    "beetroot": {
+      "archive50": 283
+    },
+    "blackberry": {
+      "archive50": 1129
+    },
+    "blueberry": {
+      "archive50": 898
+    },
+    "broccoli": {
+      "archive50": 1860
+    },
+    "cabbage": {
+      "archive50": 244
+    },
+    "capsicum": {
+      "archive50": 1105,
+      "final_dataset": 707
+    },
+    "carrot": {
+      "archive50": 1116,
+      "final_dataset": 1050,
+      "mendeley": 1018
+    },
+    "cauliflower": {
+      "archive50": 1656
+    },
+    "chilli-pepper": {
+      "archive50": 586,
+      "mendeley": 1021
+    },
+    "corn": {
+      "archive50": 1429
+    },
+    "cucumber": {
+      "archive50": 1676,
+      "final_dataset": 352
+    },
+    "dates": {
+      "archive50": 499
+    },
+    "dragon-fruit": {
+      "archive50": 1395
+    },
+    "eggplant": {
+      "archive50": 950,
+      "mendeley": 1016
+    },
+    "fig": {
+      "archive50": 1012
+    },
+    "garlic": {
+      "archive50": 630,
+      "mendeley": 1174
+    },
+    "ginger": {
+      "archive50": 989,
+      "mendeley": 1031
+    },
+    "grapes": {
+      "archive50": 2185
+    },
+    "guava": {
+      "archive50": 1024
+    },
+    "jalapeno": {
+      "archive50": 156
+    },
+    "kiwi": {
+      "archive50": 1709
+    },
+    "lemon": {
+      "archive50": 1721
+    },
+    "lettuce": {
+      "archive50": 305
+    },
+    "mango": {
+      "archive50": 1815
+    },
+    "mushroom": {
+      "archive50": 500
+    },
+    "okra": {
+      "archive50": 528
+    },
+    "olive": {
+      "archive50": 1032
+    },
+    "onion": {
+      "archive50": 1398,
+      "mendeley": 1031
+    },
+    "orange": {
+      "archive50": 3172
+    },
+    "paprika": {
+      "archive50": 93
+    },
+    "peanuts": {
+      "archive50": 682
+    },
+    "pear": {
+      "archive50": 1271
+    },
+    "peas": {
+      "archive50": 1898
+    },
+    "pineapple": {
+      "archive50": 2124
+    },
+    "pomegranate": {
+      "archive50": 2727
+    },
+    "potato": {
+      "archive50": 555,
+      "final_dataset": 532,
+      "mendeley": 1002
+    },
+    "pumpkin": {
+      "archive50": 307
+    },
+    "radish": {
+      "archive50": 1137,
+      "final_dataset": 362
+    },
+    "rambutan": {
+      "archive50": 1013
+    },
+    "soybean": {
+      "archive50": 986
+    },
+    "spinach": {
+      "archive50": 1054
+    },
+    "squash": {
+      "final_dataset": 1578
+    },
+    "strawberry": {
+      "archive50": 1934
+    },
+    "sweet-corn": {
+      "archive50": 207
+    },
+    "sweet-potato": {
+      "archive50": 1572
+    },
+    "tomato": {
+      "archive50": 1033,
+      "mendeley": 1017
+    },
+    "turnip": {
+      "archive50": 289
+    },
+    "watermelon": {
+      "archive50": 1660
+    }
+  }
+}

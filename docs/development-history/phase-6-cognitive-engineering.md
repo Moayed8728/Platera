@@ -188,3 +188,9 @@ one-time opening, then aggregate-only results. Academic pretrained approval is
 currently **unconfirmed**. Neither automated tests nor an AI-generated report
 substitutes for those decisions. Phase 5's failed models and unresolved provenance
 limitations remain part of the historical record.
+
+## External vision evaluation handoff
+
+The external proposal contains 3,320 images. Its leakage screen covers the local reference index, with the archived Phase 5 perceptual fingerprints and earlier 836-photo Phase 6 membership evidence outstanding. The current 39 ginger photos fall 21 short of the existing protocol minimum. Moayed reports Elnamla delegated the remaining work to him. The protocol still assigns independent execution to Elnamla and requires both owners to accept the final checksum. The lead's report does not record either exact-checksum acceptance. At that handoff no external inference had run. [External review and evidence](../evaluation/phase6/EXTERNAL-VISION-REVIEW.md)
+
+Moayed subsequently authorized a separate developer-led run on that provisional roster. Frozen DINOv2-S Adapted achieved 83.18% external trained-class accuracy and 73.16% supported coverage, compared with 72.56% and 57.79% for EfficientNet-B0. DINOv2-S met all four thresholds numerically on the combined roster. Both had higher false acceptance on the unfamiliar-food subset than their pooled numbers indicate. The scored roster is permanently ineligible for independent reuse. No protected external run was opened. Both candidates remain disabled. [Developer results and limitations](../evaluation/phase6/EXTERNAL-VISION-DEVELOPER.md)

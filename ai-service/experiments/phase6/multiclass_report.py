@@ -3,13 +3,15 @@
 import argparse
 import csv
 from pathlib import Path
+import sys
 
 import numpy as np
 import torch
 from torch import nn
 
-from multiclass_corpus import SOURCES, hash_file, read_json, write_json
-from multiclass_train import balanced_loss_weights, evaluate, fit_epoch
+from multiclass_corpus import SOURCES, SUPPORTED, checked_path, hash_bytes, hash_file, label, read_json, write_json
+from multiclass_evaluate import application_acceptance, model_from, scores, summary
+from multiclass_train import balanced_loss_weights, collect, evaluate, fit_epoch
 
 
 def source_probe(args):
@@ -60,6 +62,73 @@ def source_probe(args):
     write_json(args.out, {"method": "Frozen DINO head, fixed 8 epochs. Score the same shared-label validation rows.",
                           "manifestSha256": hash_file(args.corpus / "manifest.json"),
                           "featureCacheSha256": hash_file(args.features), "sources": control})
+
+
+def compare_baseline(args):
+    root = Path(__file__).resolve().parents[3]
+    sys.path.insert(0, str(root / "ai-service/training"))
+    from cnn import decode
+    from ood_gate_v3_review import load_photo_calibrated_gate
+    from scipy.stats import binomtest
+
+    corpus = read_json(args.corpus / "manifest.json")
+    report = read_json(args.candidate / "report.json")
+    config = read_json(args.candidate / "calibration.json")
+    weights = args.candidate / "checkpoint.safetensors"
+    if (hash_file(args.corpus / "manifest.json") != report["manifestSha256"]
+            or hash_file(weights) != report["weightsSha256"]
+            or config["weightsSha256"] != report["weightsSha256"]):
+        raise ValueError("Development controls require the measured model and corpus")
+    # The historical baseline already used Mendeley. Restrict this comparison
+    # to validation groups from the two newly supplied development datasets.
+    rows = [r for r in corpus["rows"] if r["split"] == "validation" and r["label"] in SUPPORTED
+            and "mendeley" not in r["groupSources"]]
+    targets = np.array([report["classes"].index(r["label"]) for r in rows])
+    device = torch.device(config["inferenceDeviceType"])
+    model = model_from(weights, report, device)
+    pixels = np.load(args.corpus / "images.npy", mmap_mode="r")
+    outputs, features = collect(model, pixels, np.array([r["index"] for r in rows]), 32, device)
+    predicted, signals = scores(outputs, features, config["temperature"], np.asarray(config["prototypes"]))
+    accepted = application_acceptance(predicted, signals[config["score"]], report["classes"], config["threshold"])
+    baseline_path = root / "ai-service/models/cnn-ood-gate-v3"
+    baseline = load_photo_calibrated_gate(baseline_path)
+    baseline_labels = []
+    dataset_root = args.datasets.resolve(strict=True)
+    torch.set_num_threads(4)
+    with torch.inference_mode():
+        for row in rows:
+            data = checked_path(dataset_root / row["file"], dataset_root).read_bytes()
+            if hash_bytes(data) != row["sha256"]:
+                raise ValueError("Development bytes changed")
+            try:
+                value = decode(data).unsqueeze(0)
+            except ValueError:
+                baseline_labels.append((-1, False))
+                continue
+            signal, indices, confidence = baseline.features(value)
+            best = label(baseline.model.classes[int(indices[0])])
+            gate = baseline.scores(signal)[0] > baseline.parameters["threshold"]
+            baseline_labels.append((report["classes"].index(best),
+                                    bool(gate and confidence[0] >= baseline.parameters["confidenceFloor"])))
+    old, old_accepted = map(np.array, zip(*baseline_labels, strict=True))
+    result = {}
+    for source in ("archive50", "final_dataset", "combined"):
+        take = np.array([source == "combined" or r["source"] == source for r in rows])
+        if not take.any():
+            continue
+        newer, good = summary(targets[take], predicted[take], accepted[take], report["classes"])
+        prior, peer = summary(targets[take], old[take], old_accepted[take], report["classes"])
+        wins, losses = int((good & ~peer).sum()), int((peer & ~good).sum())
+        result[source] = {"count": int(take.sum()), "candidate": newer, "historicalCnnV3": prior,
+                          "candidateForcedAccuracy": float(np.mean(predicted[take] == targets[take])),
+                          "historicalForcedAccuracy": float(np.mean(old[take] == targets[take])),
+                          "historicalUnsupportedImageFormat": int((old[take] < 0).sum()),
+                          "discordantWins": wins, "discordantLosses": losses,
+                          "descriptivePairedExactP": float(binomtest(wins, wins + losses).pvalue) if wins + losses else 1.}
+    write_json(args.out, {"scope": "Development validation only, not independent acceptance",
+                          "candidate": report["candidate"], "candidateWeightsSha256": report["weightsSha256"],
+                          "baselineGateSha256": hash_file(baseline_path / "gate.json"), "results": result})
+    print(f"{report['candidate']} vs archived CNN v3 on {len(rows)} authorized development images", flush=True)
 
 
 def report(args):
@@ -208,11 +277,15 @@ def main():
     probe = commands.add_parser("source-probe")
     probe.add_argument("--features", type=Path, required=True)
     probe.set_defaults(function=source_probe)
+    comparison = commands.add_parser("compare-baseline")
+    comparison.add_argument("--candidate", type=Path, required=True)
+    comparison.add_argument("--datasets", type=Path, required=True)
+    comparison.set_defaults(function=compare_baseline)
     reports = commands.add_parser("report")
     reports.add_argument("--training", type=Path, required=True)
     reports.add_argument("--source-probe", type=Path)
     reports.set_defaults(function=report)
-    for command in (probe, reports):
+    for command in (probe, comparison, reports):
         command.add_argument("--corpus", type=Path, required=True)
         command.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()

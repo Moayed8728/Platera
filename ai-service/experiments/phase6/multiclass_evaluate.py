@@ -358,9 +358,13 @@ def score_protected(args):
                     or any(type(flag) is not bool for flag in baseline["applicationCorrect"])):
                 raise ValueError("Approved paired baseline must agree with the audited test manifest")
             peer = np.array(baseline["applicationCorrect"], dtype=bool)[part]
-            wins, losses = int((correct & ~peer).sum()), int((peer & ~correct).sum())
-            result["pairedBaseline"] = {"wins": wins, "losses": losses, "twoSidedMcNemarExactP":
-                                        float(binomtest(wins, wins + losses).pvalue) if wins + losses else 1.}
+            known = np.isin(targets[part], [i for i, name in enumerate(classes) if name in SUPPORTED])
+            wins = int((known & correct & ~peer).sum())
+            losses = int((known & peer & ~correct).sum())
+            p_value = float(binomtest(wins, wins + losses).pvalue) if wins + losses else 1.
+            result["pairedBaseline"] = {"scope": "same supported known photos", "n": int(known.sum()),
+                                        "wins": wins, "losses": losses, "twoSidedMcNemarExactP": p_value,
+                                        "significantImprovement": wins > losses and p_value < .05}
         results[source] = result
     write_json(args.out, {"activation": "WITHHELD", "candidate": config["candidate"],
                           "testManifestSha256": args.test_manifest_sha256, "results": results})

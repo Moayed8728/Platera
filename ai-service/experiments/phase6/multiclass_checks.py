@@ -3,11 +3,14 @@
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
+from PIL import Image
 
-from multiclass_corpus import HashIndex, assign_groups, label, source_inventory, SOURCES
-from multiclass_evaluate import application_acceptance, summary, threshold_search
+from multiclass_corpus import (HashIndex, SOURCES, assign_groups, decode, fingerprint, hash_bytes, label,
+                               read_json, source_inventory, write_json)
+from multiclass_evaluate import application_acceptance, protected_manifest, summary, threshold_search
 
 
 class CorpusTests(unittest.TestCase):
@@ -46,6 +49,30 @@ class CorpusTests(unittest.TestCase):
             results = list(source_inventory(root))
             self.assertEqual(len(results), 6)
             self.assertNotIn("protected", {r["originalPartition"] for _, r in results})
+
+    def test_synthetic_preflight_flags_a_known_development_copy(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            rng = np.random.default_rng(12)
+            first, second = root / "fixture-one", root / "fixture-two"
+            for folder in (first, second):
+                (folder / "Carrot").mkdir(parents=True)
+                image = Image.fromarray(rng.integers(0, 256, (30, 30, 3), dtype=np.uint8))
+                image.save(folder / "Carrot/current.png")
+            overlapping = first / "Carrot/copied.png"
+            Image.fromarray(rng.integers(0, 256, (30, 30, 3), dtype=np.uint8)).save(overlapping)
+            data = overlapping.read_bytes()
+            manifest = root / "manifest.json"
+            write_json(manifest, {"rows": [fingerprint(decode(data)) | {"sha256": hash_bytes(data)}]})
+            write_json(root / "quarantine.json", [])
+            output = root / "review.json"
+            protected_manifest(SimpleNamespace(
+                dataset_1=first, dataset_2=second, development_manifest=manifest, out=output
+            ))
+            evidence = read_json(output)
+            self.assertEqual(evidence["status"], "REVIEW_REQUIRED")
+            self.assertEqual(evidence["developmentOverlap"], {"dataset-1": 1})
+            self.assertEqual(evidence["counts"], {"dataset-1": 1, "dataset-2": 1})
 
 
 class CameraTests(unittest.TestCase):

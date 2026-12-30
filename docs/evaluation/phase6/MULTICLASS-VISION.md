@@ -37,10 +37,12 @@ $mcArtifacts = 'artifacts/phase6-multiclass'
 $mcCorpus = "$mcArtifacts/corpus-v2"
 $mcTrain = "$mcArtifacts/training-v2"
 & $mcPython "$mcCode/multiclass_corpus.py" --datasets 'C:/PLATERA-Datasets' --historical-memberships 'C:/Platera-review/mendeley-v1-split-proposal/memberships.json' --historical-audit 'C:/Platera-review/mendeley-v1/audit-rows.json' --historical-quarantine 'C:/Platera-review/mendeley-v1-split-proposal/quarantine.json' --out $mcCorpus
-& $mcPython "$mcCode/multiclass_train.py" --corpus $mcCorpus --out $mcTrain --dino 'artifacts/phase6-readiness/dinov2/model.safetensors' --efficientnet-b0 'artifacts/phase6/candidate-bundle-v4/pretrained/efficientnet-b0/model.safetensors' --mobilenetv3 'artifacts/phase6/candidate-bundle-v4/pretrained/mobilenetv3/model.safetensors' --epochs 9 --head-epochs 18 --finetune-epochs 3 --batch 96 --patience 4
+& $mcPython "$mcCode/multiclass_train.py" --corpus $mcCorpus --out $mcTrain --models dino-frozen dino-adapted efficientnet-b0 mobilenetv3 custom-cnn custom-improved --dino 'artifacts/phase6-readiness/dinov2/model.safetensors' --efficientnet-b0 'artifacts/phase6/candidate-bundle-v4/pretrained/efficientnet-b0/model.safetensors' --mobilenetv3 'artifacts/phase6/candidate-bundle-v4/pretrained/mobilenetv3/model.safetensors' --epochs 9 --head-epochs 18 --finetune-epochs 3 --batch 96 --patience 4
 & $mcPython "$mcCode/multiclass_evaluate.py" calibrate --corpus $mcCorpus --candidate "$mcTrain/<candidate>"
 & $mcPython "$mcCode/multiclass_report.py" source-probe --corpus $mcCorpus --features "$mcTrain/features-dino-04d27f3400d0/frozen-features.npz" --out "$mcArtifacts/source-probe-v2.json"
+& $mcPython "$mcCode/multiclass_report.py" compare-baseline --corpus $mcCorpus --candidate "$mcTrain/<candidate>" --datasets 'C:/PLATERA-Datasets' --out "$mcArtifacts/baseline-comparison.json"
 & $mcPython "$mcCode/multiclass_report.py" report --corpus $mcCorpus --training $mcTrain --source-probe "$mcArtifacts/source-probe-v2.json" --out "$mcArtifacts/evidence-v2"
+& $mcPython "$mcCode/multiclass_checks.py"
 ```
 
 Commands that create new evidence require fresh output locations. Install or rebuild the experimental environment from its lock with `uv sync --directory ai-service/experiments/phase6 --locked --extra vision` if needed. For existing production-adapter regression checks, use the main AI service environment. The first corpus pass omitted the GIF format. The final importer includes single-frame GIFs and rejects multiframe images. The final run can reuse frozen embeddings for unchanged input hashes from the first pass, since the retained images use the same preprocessing and backbone.

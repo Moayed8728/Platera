@@ -8,9 +8,11 @@ from types import SimpleNamespace
 import numpy as np
 from PIL import Image
 
-from multiclass_corpus import (HashIndex, SOURCES, assign_groups, decode, fingerprint, hash_bytes, label,
+from multiclass_corpus import (HashIndex, SOURCES, assign_groups, decode, fingerprint, hash_bytes, hash_file, label,
                                read_json, source_inventory, write_json)
-from multiclass_evaluate import application_acceptance, protected_manifest, summary, threshold_search
+from multiclass_dataset1_review import seal_review
+from multiclass_evaluate import (application_acceptance, paired_result, protected_manifest, read_reviewed_test,
+                                 summary, threshold_search)
 
 
 class CorpusTests(unittest.TestCase):
@@ -107,6 +109,38 @@ class CameraTests(unittest.TestCase):
         rank, _ = threshold_search(np.array([1, -1]), np.array([1, 1]),
                                    np.array([.9, .99]), ["apple", "eggplant"])
         self.assertFalse(rank[0])
+
+    def test_single_dataset_requires_review_for_exact_proposal(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            folder = Path(temporary)
+            proposal, approval, approved = (folder / name for name in ("proposal.json", "approval.json", "ready.json"))
+            write_json(proposal, {"status": "REVIEW_REQUIRED", "developmentManifestSha256": "synthetic-corpus",
+                                  "counts": {"dataset-1": 1},
+                                  "rows": [{"source": "dataset-1", "file": "carrot/synthetic.png", "sha256": "fixture"}]})
+            with self.assertRaisesRegex(ValueError, "leakage-cleared"):
+                read_reviewed_test(proposal, hash_file(proposal), "synthetic-corpus", dataset1_only=True)
+            unreviewed = folder / "unreviewed.json"
+            write_json(unreviewed, read_json(proposal) | {"status": "READY"})
+            with self.assertRaisesRegex(ValueError, "recorded review"):
+                read_reviewed_test(unreviewed, hash_file(unreviewed), "synthetic-corpus", dataset1_only=True)
+            write_json(approval, {"reviewer": "Omar Elnamla", "approvedProposalSha256": "wrong",
+                                  "approvalRecord": "synthetic fixture only"})
+            with self.assertRaisesRegex(ValueError, "proposal checksum"):
+                seal_review(SimpleNamespace(proposal=proposal, approval=approval, out=approved))
+            write_json(approval, {"reviewer": "Omar Elnamla", "approvedProposalSha256": hash_file(proposal),
+                                  "approvalRecord": "synthetic fixture only"})
+            seal_review(SimpleNamespace(proposal=proposal, approval=approval, out=approved))
+            result = read_reviewed_test(approved, hash_file(approved), "synthetic-corpus", dataset1_only=True)
+            self.assertEqual(result["counts"], {"dataset-1": 1})
+            self.assertEqual(read_json(proposal)["status"], "REVIEW_REQUIRED")
+
+    def test_baseline_pair_comparison_excludes_unsupported_photos(self):
+        candidate = np.array([True, False, False, True])
+        comparator = np.array([False, True, True, False])
+        known = np.array([True, False, True, False])
+        result = paired_result(candidate, comparator, known)
+        self.assertEqual((result["wins"], result["losses"], result["n"]), (1, 1, 2))
+        self.assertFalse(result["significantImprovement"])
 
 
 if __name__ == "__main__":

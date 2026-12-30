@@ -293,6 +293,39 @@ def protected_manifest(args):
                       "manifestSha256": hash_file(args.out)}))
 
 
+def read_reviewed_test(path, digest, corpus_digest, *, dataset1_only=False):
+    data = read_json(path)
+    if (hash_file(path) != digest or data.get("status") != "READY"
+            or data.get("developmentManifestSha256") != corpus_digest):
+        raise ValueError("A reviewed, leakage-cleared manifest for this corpus is required")
+    if dataset1_only:
+        review = data.get("review", {})
+        counts = Counter(r["source"] for r in data["rows"])
+        if (set(counts) != {"dataset-1"} or counts != data.get("counts")
+                or review.get("reviewer") != "Omar Elnamla" or not review.get("approvalRecord")
+                or not review.get("approvedProposalSha256")):
+            raise ValueError("Dataset 1 scoring requires Omar Elnamla's recorded review and a Dataset 1-only manifest")
+    return data
+
+
+def read_paired_baseline(path, digest, count):
+    baseline = read_json(path)
+    if (baseline["testManifestSha256"] != digest or len(baseline["applicationCorrect"]) != count
+            or any(type(flag) is not bool for flag in baseline["applicationCorrect"])):
+        raise ValueError("Approved paired baseline must agree with the audited test manifest")
+    return baseline.get("method", "baseline"), np.array(baseline["applicationCorrect"], dtype=bool)
+
+
+def paired_result(correct, peer, known):
+    wins = int((known & correct & ~peer).sum())
+    losses = int((known & peer & ~correct).sum())
+    p_value = float(binomtest(wins, wins + losses).pvalue) if wins + losses else 1.
+    return {"scope": "same supported known photos", "n": int(known.sum()),
+            "baselineKnownCorrect": int((known & peer).sum()),
+            "wins": wins, "losses": losses, "twoSidedMcNemarExactP": p_value,
+            "significantImprovement": wins > losses and p_value < .05}
+
+
 def score_protected(args):
     receipt = read_json(args.bundle / "receipt.json")
     if hash_file(args.bundle / "receipt.json") != args.receipt_sha256:
@@ -306,17 +339,25 @@ def score_protected(args):
     if (config["inferenceDeviceType"] != device.type
             or any(version(key) != expected for key, expected in config["runtime"].items())):
         raise ValueError("Protected scoring must use the frozen package versions and inference precision")
-    data = read_json(args.test_manifest)
-    if (hash_file(args.test_manifest) != args.test_manifest_sha256 or data["status"] != "READY"
-            or data["developmentManifestSha256"] != receipt["corpusSha256"]):
-        raise ValueError("A reviewed, leakage-cleared manifest for this corpus is required")
-    folders = {"dataset-1": args.dataset_1.resolve(strict=True), "dataset-2": args.dataset_2.resolve(strict=True)}
+    dataset1_only = args.dataset_2 is None
+    data = read_reviewed_test(args.test_manifest, args.test_manifest_sha256, receipt["corpusSha256"],
+                              dataset1_only=dataset1_only)
+    folders = {"dataset-1": args.dataset_1.resolve(strict=True)}
+    if not dataset1_only:
+        folders["dataset-2"] = args.dataset_2.resolve(strict=True)
     classes = report["classes"]
     mapping = {name: i for i, name in enumerate(classes)}
     targets, logits, features, timings = [], [], [], []
     source_ids = []
-    model = model_from(args.bundle / "checkpoint.safetensors", report, device)
     rows = data["rows"]
+    baseline_paths = ([args.baseline_predictions] if args.baseline_predictions else []) + list(
+        getattr(args, "additional_baselines", ()))
+    baselines = dict(read_paired_baseline(path, args.test_manifest_sha256, len(rows)) for path in baseline_paths)
+    if len(baseline_paths) != len(baselines):
+        raise ValueError("Paired baseline methods must be distinct")
+    if dataset1_only and set(baselines) != {"phase5-cnn-gate-v3", "colour-texture"}:
+        raise ValueError("This benchmark requires the two approved Phase 6 paired baselines")
+    model = model_from(args.bundle / "checkpoint.safetensors", report, device)
     with torch.inference_mode():
         sync = torch.cuda.synchronize if device.type == "cuda" else lambda: None
         # End-to-end timing includes decoding and preprocessing, without disk I/O.
@@ -340,9 +381,12 @@ def score_protected(args):
     predicted, confidence = scores(logits, features, config["temperature"], np.asarray(config["prototypes"]))
     accepted = application_acceptance(predicted, confidence[config["score"]], classes, config["threshold"])
     results = {}
-    for source in (*folders, "combined"):
+    scopes = tuple(folders) if dataset1_only else (*folders, "combined")
+    supported = [i for i, name in enumerate(classes) if name in SUPPORTED]
+    for source in scopes:
         part = np.ones(len(rows), dtype=bool) if source == "combined" else source_ids == source
         closed = part & (targets >= 0)
+        supported_rows = part & np.isin(targets, supported)
         operational, correct = summary(targets[part], predicted[part], accepted[part], classes)
         duration = timings[part]
         result = {
@@ -350,23 +394,23 @@ def score_protected(args):
             "application": operational, "unseenLabels": Counter(row["label"] for row, keep, t in zip(rows, part, targets)
                                                                 if keep and t < 0),
             "p50Ms": float(np.percentile(duration, 50)), "p95Ms": float(np.percentile(duration, 95)),
+            "sixClassForcedRecognition": rate((supported_rows & (targets == predicted)).sum(), supported_rows.sum()),
         }
-        if args.baseline_predictions:
-            baseline = read_json(args.baseline_predictions)
-            if (baseline["testManifestSha256"] != args.test_manifest_sha256
-                    or len(baseline["applicationCorrect"]) != len(rows)
-                    or any(type(flag) is not bool for flag in baseline["applicationCorrect"])):
-                raise ValueError("Approved paired baseline must agree with the audited test manifest")
-            peer = np.array(baseline["applicationCorrect"], dtype=bool)[part]
-            known = np.isin(targets[part], [i for i, name in enumerate(classes) if name in SUPPORTED])
-            wins = int((known & correct & ~peer).sum())
-            losses = int((known & peer & ~correct).sum())
-            p_value = float(binomtest(wins, wins + losses).pvalue) if wins + losses else 1.
-            result["pairedBaseline"] = {"scope": "same supported known photos", "n": int(known.sum()),
-                                        "wins": wins, "losses": losses, "twoSidedMcNemarExactP": p_value,
-                                        "significantImprovement": wins > losses and p_value < .05}
+        if baselines:
+            comparisons = {name: paired_result(correct, peer[part], supported_rows[part])
+                           for name, peer in baselines.items()}
+            if len(comparisons) == 1:
+                result["pairedBaseline"] = next(iter(comparisons.values()))
+            else:
+                highest = max(value["baselineKnownCorrect"] for value in comparisons.values())
+                best = [name for name, value in comparisons.items() if value["baselineKnownCorrect"] == highest]
+                result["pairedBaselines"] = comparisons
+                result["bestSimpleMethods"] = best
+                result["significantImprovementOverBestSimple"] = all(comparisons[name]["significantImprovement"]
+                                                                      for name in best)
         results[source] = result
     write_json(args.out, {"activation": "WITHHELD", "candidate": config["candidate"],
+                          "candidateWeightsSha256": report["weightsSha256"],
                           "testManifestSha256": args.test_manifest_sha256, "results": results})
 
 
@@ -391,17 +435,19 @@ def main():
     score.add_argument("--test-manifest", type=Path, required=True)
     score.add_argument("--test-manifest-sha256", required=True)
     score.add_argument("--baseline-predictions", type=Path)
+    score.add_argument("--additional-baseline", dest="additional_baselines", action="append", type=Path, default=[])
     score.add_argument("--device", default="cuda")
     score.set_defaults(function=score_protected)
     for command in (audit, score):
         command.add_argument("--authorized", action="store_true", required=True)
         command.add_argument("--dataset-1", type=Path, required=True)
-        command.add_argument("--dataset-2", type=Path, required=True)
+        command.add_argument("--dataset-2", type=Path, required=command is audit)
         command.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     if hasattr(args, "out") and args.out.exists():
         parser.error("Use a new output path to preserve the existing receipt")
-    if args.command in {"audit-protected", "score-protected"} and args.dataset_1.resolve() == args.dataset_2.resolve():
+    if (args.command in {"audit-protected", "score-protected"} and args.dataset_2
+            and args.dataset_1.resolve() == args.dataset_2.resolve()):
         parser.error("Supply two distinct protected datasets")
     torch.set_num_threads(4)
     args.function(args)

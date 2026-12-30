@@ -67,6 +67,8 @@ Commands that create new evidence require fresh output locations. Install or reb
 
 ## Protected evaluation instructions for the independent evaluator
 
+The later [Dataset 1-only review and scoring procedure](DATASET1-PROTECTED-REVIEW.md) supersedes the two-dataset run for this recovery. The original recipe below remains part of the frozen evidence.
+
 Run only after Moayed authorizes access, confirms the frozen receipt checksum, assigns the approved baseline and provides the two sealed folders. Keep the leakage manifest, receipts and predictions in the reviewer’s private directory. The audit compares byte, pixel and near-image fingerprints against development inventory and flags collisions between the two test folders. If the preflight says `REVIEW_REQUIRED`, stop before scoring. Reconcile affected rows and document the reviewed manifest through the approved protocol. Do not edit a manifest to clear a collision without reviewer evidence.
 
 ```powershell

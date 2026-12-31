@@ -66,7 +66,9 @@ $code = 'ai-service/experiments/phase6/combined'
 & $py "$code/combined_report.py" --cache "$work/features" --study "$work/study" --evaluation "$work/evaluation" --archive-result "$work/archive-comparison/archive-comparison.json" --bm25-result "$work/evaluation/unclipped-bm25.json" --out "$work/report-final"
 & $py "$code/freeze_combined.py" --cache "$work/features" --study "$work/study" --ontology "$work/labels/ontology.json" --evaluation "$work/evaluation" --encoder $small --specification docs/evaluation/phase6/COMBINED-MATCHING-EVALUATOR.md --label-specification docs/evaluation/phase6/COMBINED-LABELING-SPEC.md --out "$work/reviewer-package"
 & $py "$work/reviewer-package/runtime/combined/review_combined.py" --bundle "$work/reviewer-package" --demo --device cpu
-& $py -m pytest "$code/test_combined.py" -q
+& $py -m pytest "$code/combined_checks.py" -q
 ```
+
+The experiment checks run explicitly in the training environment. Service CI uses the lean Cognitive dependency set.
 
 AI assistance was used for implementation, label rules, authored training examples, data analysis and reporting. No AI-generated label is recorded as a human judgment. This study contributes to #43 and does not close Phase 6.

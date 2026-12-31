@@ -1,0 +1,2 @@
+# Preserve the verified byte representation of the aggregate evidence.
+*.json -text whitespace=cr-at-eol

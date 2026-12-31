@@ -1,0 +1,153 @@
+{
+  "dispositions": {
+    "internal_duplicate_id_or_exact_title": 1001126,
+    "legacy_development_group": 1323265,
+    "legacy_holdout_group": 0,
+    "retained": 2308431,
+    "touches_both_legacy_corpora": 0
+  },
+  "file_sha256": {
+    "test": "3561fdf2b694ad2ba46c9dc5c348bd179b885e2d6172c9023bfdbf748fe9e48f",
+    "train": "60fb8661818749060b0ec159aec6f4c9cfeb7e778a3b25eff3cf691c67747b48",
+    "validation": "31272fc98b0e836a1cb19150a04ac932c530ae060d338b7fc4612b5ddea38c91"
+  },
+  "group_linkage": [
+    "same normalized numeric barcode or literal product ID",
+    "same normalized exact title",
+    "same quantity-folded word multiset"
+  ],
+  "group_quarantine": "Any direct match quarantines the whole transitive component",
+  "groups_per_split": {
+    "test": 448070,
+    "train": 1568247,
+    "validation": 224032
+  },
+  "largest_retained_group": 56,
+  "legacy_holdout": {
+    "authorization": "Aggregate receipt only",
+    "legacy_test_against_new_raw_candidates": {
+      "rows_with_direct_holdout_flags": 0
+    },
+    "legacy_test_row_metadata_indexed": 0
+  },
+  "limitations": [
+    "Unlabeled data and no independent assessment or model training.",
+    "Heuristic blocked title similarity is not an exhaustive semantic duplicate audit.",
+    "Brand changes, translation without shared keys, or reformulations can evade linkage.",
+    "Public-source data is not intrinsically blind. Protect test membership and the split seed.",
+    "The original legacy partitions remain unchanged.",
+    "Legacy test/new development and legacy test/new test row-level isolation is unverified."
+  ],
+  "release_processor_sha256": "6d5f4aebab18142ed1fc7be22b130951708d7f077dfe37740460d6ddc33c4e21",
+  "rows_with_metadata": {
+    "test": {
+      "brand": 309398,
+      "category": 183670,
+      "countries": 459840,
+      "generic_name": 17837,
+      "product_name": 461686,
+      "quantity": 155769
+    },
+    "train": {
+      "brand": 1082998,
+      "category": 640628,
+      "countries": 1609338,
+      "generic_name": 61712,
+      "product_name": 1615902,
+      "quantity": 545803
+    },
+    "validation": {
+      "brand": 154822,
+      "category": 91401,
+      "countries": 229931,
+      "generic_name": 8873,
+      "product_name": 230843,
+      "quantity": 77815
+    }
+  },
+  "scope": "UNLABELED_OPEN_FOOD_FACTS_CANDIDATES_NO_TRAINING",
+  "split_counts": {
+    "test": 461686,
+    "train": 1615902,
+    "validation": 230843
+  },
+  "split_percent": {
+    "test": 19.999991,
+    "train": 70.000013,
+    "validation": 9.999996
+  },
+  "split_target_counts": {
+    "test": 461686,
+    "train": 1615902,
+    "validation": 230843
+  },
+  "standalone_source": "Existing Open Food Facts TSV export. Source-derived rows held locally.",
+  "status": "PROVISIONAL_LEGACY_HOLDOUT_SCREEN_PENDING",
+  "upstream_development_audit": {
+    "direct_development_signals": {
+      "legacy-gtin": 194101,
+      "legacy-possible-near-title": 38632,
+      "legacy-quantity-title": 1012902,
+      "legacy-source-product": 180444,
+      "legacy-title": 1003010,
+      "legacy-word-order-family": 1070216
+    },
+    "legacy_development_archive_sha256": "d90d85de9a1306dfb46d6681c350c3a3723d1cbed032574694ceb5d949e5c7a3",
+    "legacy_development_rows_indexed": {
+      "train": 236840,
+      "validation": 33835
+    },
+    "legacy_index_sizes": {
+      "gtins": 257549,
+      "quantity_titles": 267227,
+      "source_products": 186997,
+      "titles": 269419,
+      "word_order_families": 262974
+    },
+    "legacy_input_csv_sha256": {
+      "test": "ce8bd2fa34ee52fc705535b226a8c2d03d4d682426f4e69c4fe97135845d215d",
+      "train": "ef342a98619c1847755a978cfb65b77e45584a608e9cbe68f251336844150b4b",
+      "validation": "73794c83ce17e7f215a87ef7fcc50ffa76a1126092fc97c89accf5611809d4e3"
+    },
+    "legacy_original_checks": [
+      "normalized product name",
+      "record ID",
+      "group ID",
+      "quantity-normalized title",
+      "source product ID",
+      "numeric barcode across Open Facts sources"
+    ],
+    "legacy_partition_counts": {
+      "test": 67668,
+      "train": 236840,
+      "validation": 33835
+    },
+    "near_oversized_block_skips": 40839,
+    "raw_source": {
+      "raw_physical_rows": 4988346,
+      "rows_with_direct_development_flags": 1170436,
+      "source_columns": 211,
+      "unusable_title": 355524,
+      "usable_rows": 4632822
+    },
+    "source_bytes": 1579634750,
+    "source_sha256": "33f77d185ceffefe262da22e4e1c53e991ae3a556a54f9eb2f556403c5609998",
+    "stage_sha256": "6da76aee5596e84b28bac7df1f7da0fb49250cd2abcd606141571d1e06a437f5"
+  },
+  "verification": {
+    "internal_disjoint_keys": [
+      "group",
+      "source product ID",
+      "normalized numeric barcode",
+      "normalized exact title",
+      "quantity-folded word multiset"
+    ],
+    "legacy_development_compared_before_assignment": true,
+    "legacy_original_train_validation_holdout": "Reused original aggregate split receipt",
+    "rows_reconciled_to_group_assignment": {
+      "test": 461686,
+      "train": 1615902,
+      "validation": 230843
+    }
+  }
+}

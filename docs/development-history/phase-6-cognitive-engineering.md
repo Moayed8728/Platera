@@ -204,3 +204,7 @@ The subsequent ACPI fallback completed two locally monitored encoder sweeps. Bot
 ## Six-source ingredient ontology
 
 The development labeling pass identified 405 training-observed ingredients and supported 338 concepts across nine culinary families. It preserved all 48 prior ingredient IDs and added 303 supported concepts. The supplied 236,840 training rows and 33,835 validation rows were labeled after a training-only ontology freeze. Quarantine preserved uncertain identities, forms and duplicates. Few observed Malay examples, zero positive mixed-language examples and sparse clarification labels remain the main limits for the next matching candidate. No protected examples were used or models trained. [Ontology results and matching architecture](../evaluation/phase6/SIX-SOURCE-ONTOLOGY.md)
+
+## Sanitized combined matching recovery
+
+The subsequent offline study used the specifically approved 452,312-row development release. It trained shallow and residual heads from fitting groups, calibrated on reserved groups and measured the frozen policies on 13,733 retained development labels. The ANN and DNN achieved 90.60% and 90.36% exact decision accuracy against 86.04% for the strongest simple hybrid in the main comparison. Exact supported recall stayed below 58% despite full recall at 12, and real Malay and mixed-language assessment remains sparse. Both experimental candidates were frozen, with independent clearance and assessment still pending. [Combined recovery evidence](../evaluation/phase6/COMBINED-SEMANTIC-RECOVERY.md)

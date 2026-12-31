@@ -1,0 +1,310 @@
+{
+  "train": {
+    "by_language": {
+      "arabic-script": {
+        "NO_MATCH": 24,
+        "QUARANTINE": 340
+      },
+      "az": {
+        "MATCH": 5,
+        "NO_MATCH": 364,
+        "QUARANTINE": 1772
+      },
+      "cyrillic-script": {
+        "NO_MATCH": 257,
+        "QUARANTINE": 1099
+      },
+      "de": {
+        "ASK": 1,
+        "MATCH": 41,
+        "NO_MATCH": 66,
+        "QUARANTINE": 268
+      },
+      "en": {
+        "ASK": 21,
+        "MATCH": 1625,
+        "NO_MATCH": 7314,
+        "QUARANTINE": 43466
+      },
+      "es": {
+        "MATCH": 226,
+        "NO_MATCH": 497,
+        "QUARANTINE": 1364
+      },
+      "fr": {
+        "ASK": 7,
+        "MATCH": 1658,
+        "NO_MATCH": 6713,
+        "QUARANTINE": 15860
+      },
+      "id": {
+        "MATCH": 1
+      },
+      "it": {
+        "MATCH": 17,
+        "NO_MATCH": 6,
+        "QUARANTINE": 87
+      },
+      "ja": {
+        "MATCH": 2,
+        "NO_MATCH": 3,
+        "QUARANTINE": 80
+      },
+      "ko": {
+        "NO_MATCH": 5,
+        "QUARANTINE": 46
+      },
+      "ms": {
+        "MATCH": 10,
+        "NO_MATCH": 80,
+        "QUARANTINE": 313
+      },
+      "ms-en": {
+        "NO_MATCH": 4,
+        "QUARANTINE": 4
+      },
+      "pt": {
+        "QUARANTINE": 3
+      },
+      "und": {
+        "ASK": 23,
+        "MATCH": 331,
+        "NO_MATCH": 34414,
+        "QUARANTINE": 118274
+      },
+      "zh-script": {
+        "MATCH": 1,
+        "NO_MATCH": 22,
+        "QUARANTINE": 126
+      }
+    },
+    "by_source": {
+      "Azerbaijani supermarket": {
+        "NO_MATCH": 1064,
+        "QUARANTINE": 8904
+      },
+      "Open Beauty Facts": {
+        "ASK": 5,
+        "MATCH": 20,
+        "NO_MATCH": 11807,
+        "QUARANTINE": 22680
+      },
+      "Open Food Facts": {
+        "ASK": 45,
+        "MATCH": 3841,
+        "NO_MATCH": 30875,
+        "QUARANTINE": 128861
+      },
+      "Open Pet Food Facts": {
+        "ASK": 1,
+        "MATCH": 6,
+        "NO_MATCH": 1974,
+        "QUARANTINE": 5576
+      },
+      "Open Products Facts": {
+        "ASK": 1,
+        "MATCH": 39,
+        "NO_MATCH": 3880,
+        "QUARANTINE": 16743
+      },
+      "PriceCatcher": {
+        "MATCH": 11,
+        "NO_MATCH": 169,
+        "QUARANTINE": 338
+      }
+    },
+    "decisions": {
+      "ASK": 52,
+      "MATCH": 3917,
+      "NO_MATCH": 49769,
+      "QUARANTINE": 183102
+    },
+    "overlap_flags": {
+      "duplicate-quantity-folded-title-within-partition": 2855,
+      "historical-barcode": 330,
+      "historical-title": 530
+    },
+    "reasons": {
+      "alias-collision": 1,
+      "alias-with-neutral-qualifiers": 816,
+      "animal-ingredient-versus-analogue-title": 61,
+      "bare-family-after-brand-trimming": 12,
+      "blank-or-unusable-title": 40,
+      "brand-trimming-may-hide-product-identity": 13,
+      "conflicting-title-identities": 43113,
+      "contradictory-nonfood-title-food-category": 2,
+      "development-overlap-review": 2855,
+      "explicit-nonfood-category": 10900,
+      "explicit-nonfood-product-role": 7395,
+      "explicit-outside-food-category": 19042,
+      "explicit-outside-food-product-role": 12432,
+      "ingredient-mention-may-be-secondary": 3354,
+      "ingredient-title-versus-prepared-product-category": 73,
+      "insufficient-training-product-support": 67,
+      "no-reliable-product-identity": 128720,
+      "nonfood-category-versus-bare-ingredient-title": 9,
+      "specific-category-without-title-support": 2917,
+      "title-and-specific-category": 2281,
+      "title-category-disagree": 855,
+      "underspecified-ingredient-family": 52,
+      "unregistered-or-conflicting-product-form": 1010,
+      "whole-title-alias": 694,
+      "whole-title-and-category": 126
+    },
+    "tiers": {
+      "review": 11229,
+      "source-taxonomy": 29942,
+      "title": 21389,
+      "title+category": 2407,
+      "unresolved": 171873
+    }
+  },
+  "validation": {
+    "by_language": {
+      "arabic-script": {
+        "NO_MATCH": 2,
+        "QUARANTINE": 42
+      },
+      "az": {
+        "MATCH": 1,
+        "NO_MATCH": 55,
+        "QUARANTINE": 252
+      },
+      "cyrillic-script": {
+        "NO_MATCH": 41,
+        "QUARANTINE": 154
+      },
+      "de": {
+        "MATCH": 2,
+        "NO_MATCH": 9,
+        "QUARANTINE": 42
+      },
+      "en": {
+        "ASK": 3,
+        "MATCH": 207,
+        "NO_MATCH": 1004,
+        "QUARANTINE": 6241
+      },
+      "es": {
+        "MATCH": 25,
+        "NO_MATCH": 75,
+        "QUARANTINE": 205
+      },
+      "fr": {
+        "ASK": 2,
+        "MATCH": 212,
+        "NO_MATCH": 901,
+        "QUARANTINE": 2346
+      },
+      "it": {
+        "MATCH": 1,
+        "NO_MATCH": 1,
+        "QUARANTINE": 21
+      },
+      "ja": {
+        "QUARANTINE": 10
+      },
+      "ko": {
+        "NO_MATCH": 1,
+        "QUARANTINE": 7
+      },
+      "ms": {
+        "MATCH": 2,
+        "NO_MATCH": 12,
+        "QUARANTINE": 33
+      },
+      "und": {
+        "ASK": 4,
+        "MATCH": 42,
+        "NO_MATCH": 4772,
+        "QUARANTINE": 17086
+      },
+      "zh-script": {
+        "MATCH": 1,
+        "NO_MATCH": 3,
+        "QUARANTINE": 18
+      }
+    },
+    "by_source": {
+      "Azerbaijani supermarket": {
+        "NO_MATCH": 137,
+        "QUARANTINE": 1287
+      },
+      "Open Beauty Facts": {
+        "ASK": 1,
+        "MATCH": 3,
+        "NO_MATCH": 1684,
+        "QUARANTINE": 3242
+      },
+      "Open Food Facts": {
+        "ASK": 8,
+        "MATCH": 477,
+        "NO_MATCH": 4230,
+        "QUARANTINE": 18660
+      },
+      "Open Pet Food Facts": {
+        "NO_MATCH": 294,
+        "QUARANTINE": 786
+      },
+      "Open Products Facts": {
+        "MATCH": 11,
+        "NO_MATCH": 503,
+        "QUARANTINE": 2438
+      },
+      "PriceCatcher": {
+        "MATCH": 2,
+        "NO_MATCH": 28,
+        "QUARANTINE": 44
+      }
+    },
+    "decisions": {
+      "ASK": 9,
+      "MATCH": 493,
+      "NO_MATCH": 6876,
+      "QUARANTINE": 26457
+    },
+    "overlap_flags": {
+      "duplicate-quantity-folded-title-within-partition": 252,
+      "historical-barcode": 53,
+      "historical-title": 62,
+      "near-title-across-partitions": 798,
+      "possible-historical-near-title": 21,
+      "possible-translated-branded-family": 4,
+      "train-normalized-title": 260,
+      "train-quantity-folded-title": 351
+    },
+    "reasons": {
+      "alias-with-neutral-qualifiers": 100,
+      "animal-ingredient-versus-analogue-title": 17,
+      "bare-family-after-brand-trimming": 3,
+      "blank-or-unusable-title": 4,
+      "brand-trimming-may-hide-product-identity": 3,
+      "conflicting-title-identities": 5943,
+      "contradictory-nonfood-title-food-category": 1,
+      "development-overlap-review": 1488,
+      "explicit-nonfood-category": 1562,
+      "explicit-nonfood-product-role": 1004,
+      "explicit-outside-food-category": 2566,
+      "explicit-outside-food-product-role": 1744,
+      "ingredient-mention-may-be-secondary": 499,
+      "ingredient-title-versus-prepared-product-category": 16,
+      "insufficient-training-product-support": 27,
+      "no-reliable-product-identity": 17762,
+      "nonfood-category-versus-bare-ingredient-title": 1,
+      "specific-category-without-title-support": 413,
+      "title-and-specific-category": 298,
+      "title-category-disagree": 133,
+      "underspecified-ingredient-family": 9,
+      "unregistered-or-conflicting-product-form": 147,
+      "whole-title-alias": 80,
+      "whole-title-and-category": 15
+    },
+    "tiers": {
+      "review": 2748,
+      "source-taxonomy": 4128,
+      "title": 2937,
+      "title+category": 313,
+      "unresolved": 23709
+    }
+  }
+}

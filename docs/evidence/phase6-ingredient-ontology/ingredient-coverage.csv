@@ -1,0 +1,827 @@
+canonical_id,canonical_name,status,split,positive,negative_related,ambiguous_related,quarantine_related
+broccoli,broccoli,supported,train,7,26,0,332
+broccoli,broccoli,supported,validation,0,5,0,39
+cabbage,cabbage,supported,train,3,0,0,40
+cabbage,cabbage,supported,validation,0,0,0,4
+red-cabbage,red cabbage,supported,train,2,1,0,32
+red-cabbage,red cabbage,supported,validation,0,0,0,4
+cauliflower,cauliflower,supported,train,7,4,0,80
+cauliflower,cauliflower,supported,validation,1,1,0,11
+brussels-sprout,Brussels sprouts,supported,train,3,0,0,29
+brussels-sprout,Brussels sprouts,supported,validation,1,0,0,4
+kale,kale,supported,train,3,22,0,287
+kale,kale,supported,validation,2,3,0,38
+bok-choy,bok choy,training-singleton,train,0,2,0,4
+bok-choy,bok choy,training-singleton,validation,0,0,0,0
+spinach,spinach,supported,train,8,116,0,548
+spinach,spinach,supported,validation,2,12,0,85
+water-spinach,water spinach,training-singleton,train,0,0,0,1
+water-spinach,water spinach,training-singleton,validation,0,0,0,0
+lettuce,lettuce,supported,train,19,3,0,55
+lettuce,lettuce,supported,validation,3,0,0,12
+iceberg-lettuce,iceberg lettuce,supported,train,2,0,0,6
+iceberg-lettuce,iceberg lettuce,supported,validation,1,0,0,3
+arugula,arugula,supported,train,6,15,0,44
+arugula,arugula,supported,validation,0,1,0,3
+endive,endive,supported,train,2,3,0,18
+endive,endive,supported,validation,0,1,0,3
+swiss-chard,Swiss chard,supported,train,2,1,0,6
+swiss-chard,Swiss chard,supported,validation,0,0,0,2
+carrot,carrot,supported,train,41,203,0,703
+carrot,carrot,supported,validation,4,36,0,85
+potato,potato,supported,train,57,853,0,996
+potato,potato,supported,validation,13,133,0,159
+sweet-potato,sweet potato,supported,train,6,50,0,225
+sweet-potato,sweet potato,supported,validation,3,8,0,37
+cassava,cassava,supported,train,3,3,0,19
+cassava,cassava,supported,validation,0,2,0,5
+yam,yam,supported,train,2,3,0,33
+yam,yam,supported,validation,0,0,0,6
+beetroot,beetroot,supported,train,8,24,0,168
+beetroot,beetroot,supported,validation,0,5,0,26
+radish,radish,supported,train,7,1,0,39
+radish,radish,supported,validation,1,0,0,2
+daikon,daikon,training-singleton,train,0,2,0,3
+daikon,daikon,training-singleton,validation,0,0,0,0
+turnip,turnip,training-singleton,train,0,0,0,25
+turnip,turnip,training-singleton,validation,0,0,0,2
+parsnip,parsnip,training-singleton,train,0,10,0,24
+parsnip,parsnip,training-singleton,validation,0,1,0,4
+garlic,garlic,supported,train,18,84,0,1511
+garlic,garlic,supported,validation,2,15,0,221
+garlic-powder,garlic powder,supported,train,3,0,0,5
+garlic-powder,garlic powder,supported,validation,0,0,0,0
+yellow-onion,yellow onion,supported,train,6,0,0,2
+yellow-onion,yellow onion,supported,validation,2,0,0,0
+white-onion,white onion,supported,train,2,0,0,4
+white-onion,white onion,supported,validation,0,0,0,0
+red-onion,red onion,supported,train,7,5,0,19
+red-onion,red onion,supported,validation,1,1,0,1
+shallot,shallot,supported,train,8,13,0,80
+shallot,shallot,supported,validation,2,0,0,18
+spring-onion,spring onion,training-singleton,train,0,2,0,26
+spring-onion,spring onion,training-singleton,validation,0,0,0,3
+leek,leek,supported,train,7,75,0,82
+leek,leek,supported,validation,0,6,0,11
+tomato,tomato,supported,train,71,334,0,1638
+tomato,tomato,supported,validation,4,40,0,254
+cherry-tomato,cherry tomato,supported,train,12,4,0,35
+cherry-tomato,cherry tomato,supported,validation,2,0,0,7
+canned-tomato,canned tomatoes,supported,train,10,0,0,14
+canned-tomato,canned tomatoes,supported,validation,2,0,0,5
+tomato-paste,tomato paste,supported,train,17,0,0,57
+tomato-paste,tomato paste,supported,validation,5,0,0,12
+tomato-puree,tomato puree,supported,train,12,1,0,34
+tomato-puree,tomato puree,supported,validation,0,0,0,6
+tomato-passata,tomato passata,supported,train,9,0,0,33
+tomato-passata,tomato passata,supported,validation,0,0,0,4
+sun-dried-tomato,sun-dried tomatoes,supported,train,14,9,0,102
+sun-dried-tomato,sun-dried tomatoes,supported,validation,2,2,0,14
+cucumber,cucumber,supported,train,7,48,0,216
+cucumber,cucumber,supported,validation,1,4,0,26
+eggplant,eggplant,supported,train,8,42,0,166
+eggplant,eggplant,supported,validation,1,3,0,21
+zucchini,zucchini,supported,train,7,53,0,154
+zucchini,zucchini,supported,validation,1,8,0,13
+pumpkin,pumpkin,supported,train,10,113,0,490
+pumpkin,pumpkin,supported,validation,1,13,0,71
+butternut-squash,butternut squash,supported,train,3,6,0,62
+butternut-squash,butternut squash,supported,validation,0,0,0,10
+bell-pepper,bell pepper,supported,train,22,41,0,227
+bell-pepper,bell pepper,supported,validation,2,4,0,34
+fresh-red-chili,fresh red chili,legacy-unobserved,train,0,0,0,1
+fresh-red-chili,fresh red chili,legacy-unobserved,validation,0,0,0,0
+jalapeno,jalapeno pepper,supported,train,8,38,0,548
+jalapeno,jalapeno pepper,supported,validation,1,7,0,68
+okra,okra,supported,train,4,4,0,39
+okra,okra,supported,validation,0,0,0,4
+bitter-melon,bitter melon,training-singleton,train,0,0,0,2
+bitter-melon,bitter melon,training-singleton,validation,0,0,0,0
+asparagus,asparagus,supported,train,25,19,0,138
+asparagus,asparagus,supported,validation,3,1,0,24
+celery,celery,supported,train,4,0,0,56
+celery,celery,supported,validation,0,0,0,5
+artichoke,artichoke,supported,train,13,8,0,210
+artichoke,artichoke,supported,validation,3,0,0,37
+green-bean,green beans,supported,train,45,21,0,209
+green-bean,green beans,supported,validation,6,5,0,31
+green-pea,green peas,supported,train,29,25,0,157
+green-pea,green peas,supported,validation,4,3,0,19
+sweet-corn,sweet corn,supported,train,6,0,0,124
+sweet-corn,sweet corn,supported,validation,0,1,0,20
+mung-bean-sprouts,mung bean sprouts,supported,train,4,1,0,7
+mung-bean-sprouts,mung bean sprouts,supported,validation,0,0,0,0
+bamboo-shoots,bamboo shoots,supported,train,2,0,0,14
+bamboo-shoots,bamboo shoots,supported,validation,3,0,0,3
+hearts-of-palm,hearts of palm,supported,train,11,0,0,29
+hearts-of-palm,hearts of palm,supported,validation,0,0,0,3
+button-mushroom,button mushroom,supported,train,5,7,0,69
+button-mushroom,button mushroom,supported,validation,2,0,0,12
+shiitake,shiitake mushroom,supported,train,2,2,0,20
+shiitake,shiitake mushroom,supported,validation,0,1,0,8
+oyster-mushroom,oyster mushroom,supported,train,3,1,0,16
+oyster-mushroom,oyster mushroom,supported,validation,0,0,0,3
+porcini,porcini mushroom,training-singleton,train,0,42,0,105
+porcini,porcini mushroom,training-singleton,validation,0,8,0,18
+apple,apple,supported,train,46,764,0,2723
+apple,apple,supported,validation,9,105,0,394
+pear,pear,supported,train,14,120,0,537
+pear,pear,supported,validation,4,21,0,88
+banana,banana,supported,train,19,173,0,874
+banana,banana,supported,validation,2,27,0,136
+mango,mango,supported,train,21,285,0,1026
+mango,mango,supported,validation,1,47,0,142
+pineapple,pineapple,supported,train,12,190,0,826
+pineapple,pineapple,supported,validation,3,31,0,130
+papaya,papaya,supported,train,2,25,0,74
+papaya,papaya,supported,validation,0,0,0,11
+avocado,avocado,supported,train,18,29,0,80
+avocado,avocado,supported,validation,1,8,0,15
+durian,durian,training-singleton,train,0,1,0,4
+durian,durian,training-singleton,validation,0,1,0,1
+dragon-fruit,dragon fruit,supported,train,2,2,0,14
+dragon-fruit,dragon fruit,supported,validation,0,2,0,0
+guava,guava,supported,train,4,46,0,139
+guava,guava,supported,validation,0,7,0,19
+passion-fruit,passion fruit,training-singleton,train,0,47,0,107
+passion-fruit,passion fruit,training-singleton,validation,0,7,0,14
+grated-coconut,grated coconut,supported,train,7,0,0,16
+grated-coconut,grated coconut,supported,validation,0,1,0,4
+lychee,lychee,supported,train,2,45,0,47
+lychee,lychee,supported,validation,0,5,0,10
+orange,orange fruit,supported,train,10,67,0,198
+orange,orange fruit,supported,validation,0,11,0,24
+mandarin,mandarin orange,supported,train,6,20,0,121
+mandarin,mandarin orange,supported,validation,0,2,0,24
+lemon,lemon,supported,train,17,726,0,1895
+lemon,lemon,supported,validation,2,99,0,244
+lime,lime fruit,supported,train,5,86,0,60
+lime,lime fruit,supported,validation,0,14,0,7
+calamansi,calamansi,training-singleton,train,0,0,0,8
+calamansi,calamansi,training-singleton,validation,0,0,0,1
+grapefruit,grapefruit,supported,train,3,117,0,197
+grapefruit,grapefruit,supported,validation,0,17,0,37
+pomelo,pomelo,training-singleton,train,0,6,0,8
+pomelo,pomelo,training-singleton,validation,0,1,0,2
+strawberry,strawberry,supported,train,35,659,0,1976
+strawberry,strawberry,supported,validation,6,71,0,283
+blueberry,blueberry,supported,train,9,64,0,822
+blueberry,blueberry,supported,validation,3,16,0,132
+raspberry,raspberry,supported,train,10,198,0,984
+raspberry,raspberry,supported,validation,4,17,0,121
+blackberry,blackberry,supported,train,7,30,0,165
+blackberry,blackberry,supported,validation,3,4,0,24
+cranberry,cranberry,supported,train,15,167,0,851
+cranberry,cranberry,supported,validation,0,20,0,136
+grape,grape,supported,train,13,46,0,521
+grape,grape,supported,validation,2,7,0,78
+peach,peach,supported,train,15,353,0,1091
+peach,peach,supported,validation,2,43,0,170
+nectarine,nectarine,supported,train,6,7,0,19
+nectarine,nectarine,supported,validation,0,0,0,2
+plum,plum,supported,train,6,12,0,198
+plum,plum,supported,validation,0,0,0,21
+apricot,apricot,supported,train,9,36,0,346
+apricot,apricot,supported,validation,3,6,0,54
+cherry,cherry fruit,supported,train,5,38,0,243
+cherry,cherry fruit,supported,validation,1,4,0,26
+watermelon,watermelon,supported,train,5,60,0,247
+watermelon,watermelon,supported,validation,2,6,0,34
+cantaloupe,cantaloupe,training-singleton,train,0,1,0,10
+cantaloupe,cantaloupe,training-singleton,validation,0,1,0,0
+kiwifruit,kiwifruit,supported,train,4,2,0,20
+kiwifruit,kiwifruit,supported,validation,1,0,0,4
+pomegranate,pomegranate,supported,train,2,123,0,355
+pomegranate,pomegranate,supported,validation,0,17,0,49
+fig,fig fruit,training-singleton,train,0,1,0,14
+fig,fig fruit,training-singleton,validation,0,0,0,1
+date-fruit,whole dates,supported,train,21,2,0,57
+date-fruit,whole dates,supported,validation,1,0,0,4
+raisins,raisins,supported,train,19,67,0,297
+raisins,raisins,supported,validation,3,14,0,37
+prunes,prunes,supported,train,2,18,0,143
+prunes,prunes,supported,validation,0,5,0,23
+dried-apricot,dried apricots,supported,train,3,0,0,17
+dried-apricot,dried apricots,supported,validation,0,0,0,3
+dried-cranberry,dried cranberries,supported,train,4,4,0,47
+dried-cranberry,dried cranberries,supported,validation,0,1,0,8
+ground-ginger,ground ginger,supported,train,2,0,0,2
+ground-ginger,ground ginger,supported,validation,0,0,0,1
+galangal,galangal,training-singleton,train,0,0,0,3
+galangal,galangal,training-singleton,validation,0,0,0,1
+lemongrass,lemongrass,supported,train,2,18,0,82
+lemongrass,lemongrass,supported,validation,0,2,0,13
+turmeric-root,fresh turmeric,training-singleton,train,0,0,0,4
+turmeric-root,fresh turmeric,training-singleton,validation,0,0,0,0
+turmeric-powder,ground turmeric,supported,train,4,0,0,6
+turmeric-powder,ground turmeric,supported,validation,0,0,0,1
+black-pepper,black pepper,supported,train,19,22,0,133
+black-pepper,black pepper,supported,validation,6,4,1,10
+white-pepper,white pepper,supported,train,3,0,0,8
+white-pepper,white pepper,supported,validation,0,0,1,2
+dried-chili,dried chili,legacy-unobserved,train,0,0,0,2
+dried-chili,dried chili,legacy-unobserved,validation,0,0,0,0
+paprika,paprika,supported,train,10,71,0,171
+paprika,paprika,supported,validation,0,3,0,24
+smoked-paprika,smoked paprika,supported,train,2,1,0,9
+smoked-paprika,smoked paprika,supported,validation,0,0,0,2
+cayenne,cayenne pepper,supported,train,5,1,0,23
+cayenne,cayenne pepper,supported,validation,0,0,0,1
+cumin,cumin,supported,train,9,4,0,66
+cumin,cumin,supported,validation,1,3,0,10
+coriander-seed,coriander seed,supported,train,7,0,0,0
+coriander-seed,coriander seed,supported,validation,0,0,0,0
+fennel-seed,fennel seed,supported,train,2,0,0,2
+fennel-seed,fennel seed,supported,validation,0,0,0,0
+mustard-seed,mustard seed,supported,train,2,0,0,7
+mustard-seed,mustard seed,supported,validation,0,0,0,1
+fenugreek,fenugreek seed,training-singleton,train,0,0,0,1
+fenugreek,fenugreek seed,training-singleton,validation,0,0,0,0
+caraway,caraway seed,supported,train,2,0,0,5
+caraway,caraway seed,supported,validation,0,0,0,1
+cinnamon,cinnamon,supported,train,6,124,0,825
+cinnamon,cinnamon,supported,validation,2,25,0,119
+clove-spice,cloves,supported,train,3,0,0,15
+clove-spice,cloves,supported,validation,1,0,0,0
+green-cardamom,green cardamom,training-singleton,train,0,0,0,2
+green-cardamom,green cardamom,training-singleton,validation,0,0,0,0
+star-anise,star anise,supported,train,2,2,0,5
+star-anise,star anise,supported,validation,0,0,0,1
+anise-seed,anise seed,supported,train,2,2,0,4
+anise-seed,anise seed,supported,validation,0,0,0,1
+nutmeg,nutmeg,supported,train,3,3,0,17
+nutmeg,nutmeg,supported,validation,1,1,0,0
+saffron,saffron,supported,train,2,12,0,54
+saffron,saffron,supported,validation,0,2,0,5
+sumac,sumac,training-singleton,train,0,0,0,4
+sumac,sumac,training-singleton,validation,0,0,0,0
+curry-powder,curry powder,training-singleton,train,0,0,0,25
+curry-powder,curry powder,training-singleton,validation,0,0,0,0
+garam-masala,garam masala,supported,train,2,0,0,5
+garam-masala,garam masala,supported,validation,0,0,0,2
+five-spice,five-spice powder,training-singleton,train,0,0,0,5
+five-spice,five-spice powder,training-singleton,validation,0,0,0,1
+cajun-seasoning,Cajun seasoning,supported,train,2,1,0,11
+cajun-seasoning,Cajun seasoning,supported,validation,0,0,0,1
+basil,basil,supported,train,8,119,0,549
+basil,basil,supported,validation,1,13,0,93
+oregano,oregano,supported,train,3,19,0,55
+oregano,oregano,supported,validation,0,2,0,11
+thyme,thyme,supported,train,5,39,0,101
+thyme,thyme,supported,validation,0,6,0,11
+rosemary,rosemary,supported,train,5,100,0,179
+rosemary,rosemary,supported,validation,0,18,0,29
+parsley,parsley,supported,train,9,60,0,153
+parsley,parsley,supported,validation,0,5,0,16
+cilantro,coriander leaves,supported,train,3,3,0,67
+cilantro,coriander leaves,supported,validation,0,0,0,7
+dill,dill,supported,train,4,33,0,322
+dill,dill,supported,validation,0,3,0,46
+mint,mint leaves,supported,train,3,24,0,54
+mint,mint leaves,supported,validation,0,5,0,12
+bay-leaf,bay leaves,supported,train,3,0,0,3
+bay-leaf,bay leaves,supported,validation,0,0,0,0
+makrut-lime-leaf,makrut lime leaves,training-singleton,train,0,0,0,1
+makrut-lime-leaf,makrut lime leaves,training-singleton,validation,0,0,0,0
+chive,chives,supported,train,10,47,0,111
+chive,chives,supported,validation,0,3,0,14
+tarragon,tarragon,training-singleton,train,0,26,0,43
+tarragon,tarragon,training-singleton,validation,0,2,0,6
+table-salt,table salt,supported,train,4,0,0,27
+table-salt,table salt,supported,validation,2,0,0,5
+sea-salt,sea salt,supported,train,11,172,0,719
+sea-salt,sea salt,supported,validation,3,33,0,93
+msg,monosodium glutamate,training-singleton,train,0,0,0,3
+msg,monosodium glutamate,training-singleton,validation,0,0,0,0
+white-rice,white rice,supported,train,8,7,4,82
+white-rice,white rice,supported,validation,0,0,0,11
+brown-rice,brown rice,supported,train,9,37,4,273
+brown-rice,brown rice,supported,validation,0,3,0,49
+basmati-rice,basmati rice,supported,train,39,45,4,138
+basmati-rice,basmati rice,supported,validation,5,4,0,32
+jasmine-rice,jasmine rice,supported,train,6,0,4,50
+jasmine-rice,jasmine rice,supported,validation,0,0,0,9
+glutinous-rice,glutinous rice,supported,train,4,2,4,21
+glutinous-rice,glutinous rice,supported,validation,0,0,0,5
+arborio-rice,Arborio rice,supported,train,4,0,4,19
+arborio-rice,Arborio rice,supported,validation,3,0,0,4
+black-rice,black rice,supported,train,3,2,4,20
+black-rice,black rice,supported,validation,0,0,0,2
+wild-rice,wild rice,supported,train,2,4,4,60
+wild-rice,wild rice,supported,validation,0,0,0,7
+quinoa,quinoa,training-singleton,train,0,96,0,533
+quinoa,quinoa,training-singleton,validation,0,19,0,94
+bulgur,bulgur wheat,supported,train,5,31,0,93
+bulgur,bulgur wheat,supported,validation,0,1,0,18
+rolled-oats,rolled oats,supported,train,6,14,0,68
+rolled-oats,rolled oats,supported,validation,0,2,0,15
+barley,pearl barley,supported,train,3,0,0,1
+barley,pearl barley,supported,validation,1,0,0,0
+millet,millet,supported,train,2,11,0,60
+millet,millet,supported,validation,1,0,0,3
+buckwheat,buckwheat groats,supported,train,3,4,0,73
+buckwheat,buckwheat groats,supported,validation,1,3,0,5
+rye-flour,rye flour,supported,train,5,0,1,10
+rye-flour,rye flour,supported,validation,0,0,1,1
+wheat-flour,wheat flour,supported,train,47,6,1,123
+wheat-flour,wheat flour,supported,validation,6,0,1,19
+whole-wheat-flour,whole wheat flour,supported,train,3,0,1,11
+whole-wheat-flour,whole wheat flour,supported,validation,0,0,1,2
+self-raising-flour,self-raising flour,supported,train,2,0,1,6
+self-raising-flour,self-raising flour,supported,validation,0,0,1,0
+bread-flour,bread flour,training-singleton,train,0,0,0,6
+bread-flour,bread flour,training-singleton,validation,0,0,0,0
+rice-flour,rice flour,supported,train,3,1,1,27
+rice-flour,rice flour,supported,validation,0,0,1,3
+glutinous-rice-flour,glutinous rice flour,supported,train,2,0,1,1
+glutinous-rice-flour,glutinous rice flour,supported,validation,0,0,1,0
+corn-flour,corn flour,supported,train,3,1,1,15
+corn-flour,corn flour,supported,validation,0,0,1,1
+cornstarch,cornstarch,supported,train,6,0,0,9
+cornstarch,cornstarch,supported,validation,0,0,0,5
+tapioca-starch,tapioca starch,training-singleton,train,0,1,0,5
+tapioca-starch,tapioca starch,training-singleton,validation,0,0,0,1
+potato-starch,potato starch,supported,train,3,0,0,3
+potato-starch,potato starch,supported,validation,0,0,0,1
+chickpea-flour,chickpea flour,supported,train,2,0,1,2
+chickpea-flour,chickpea flour,supported,validation,1,0,1,0
+semolina,durum wheat semolina,supported,train,5,2,1,78
+semolina,durum wheat semolina,supported,validation,0,0,1,10
+buckwheat-flour,buckwheat flour,supported,train,4,1,1,7
+buckwheat-flour,buckwheat flour,supported,validation,1,0,1,0
+almond-flour,almond flour,supported,train,2,2,1,11
+almond-flour,almond flour,supported,validation,0,0,1,1
+coconut-flour,coconut flour,supported,train,5,0,1,4
+coconut-flour,coconut flour,supported,validation,0,0,1,0
+spaghetti,spaghetti,supported,train,70,23,1,389
+spaghetti,spaghetti,supported,validation,14,1,0,55
+penne,penne pasta,supported,train,13,39,1,278
+penne,penne pasta,supported,validation,1,7,0,51
+fusilli,fusilli pasta,supported,train,7,27,1,119
+fusilli,fusilli pasta,supported,validation,0,3,0,17
+macaroni,macaroni,supported,train,3,18,1,748
+macaroni,macaroni,supported,validation,0,1,0,114
+linguine,linguine,supported,train,4,3,1,59
+linguine,linguine,supported,validation,0,0,0,10
+tagliatelle,tagliatelle,supported,train,11,3,1,43
+tagliatelle,tagliatelle,supported,validation,0,1,0,8
+lasagna-sheets,lasagna sheets,supported,train,2,0,1,5
+lasagna-sheets,lasagna sheets,supported,validation,1,0,0,0
+orzo,orzo pasta,training-singleton,train,0,1,0,9
+orzo,orzo pasta,training-singleton,validation,0,0,0,2
+udon,udon noodles,supported,train,3,0,1,26
+udon,udon noodles,supported,validation,0,0,0,6
+soba,soba noodles,supported,train,2,3,1,23
+soba,soba noodles,supported,validation,0,0,0,5
+rice-vermicelli,rice vermicelli,supported,train,3,1,1,30
+rice-vermicelli,rice vermicelli,supported,validation,2,0,0,2
+flat-rice-noodles,flat rice noodles,legacy-unobserved,train,0,0,0,6
+flat-rice-noodles,flat rice noodles,legacy-unobserved,validation,0,0,0,1
+yellow-noodles,yellow noodles,legacy-unobserved,train,0,0,0,0
+yellow-noodles,yellow noodles,legacy-unobserved,validation,0,0,0,0
+chicken-breast,chicken breast,supported,train,34,20,2,416
+chicken-breast,chicken breast,supported,validation,11,2,1,54
+chicken-thigh,chicken thigh,supported,train,4,2,2,17
+chicken-thigh,chicken thigh,supported,validation,0,0,1,1
+whole-chicken,whole chicken,training-singleton,train,0,0,0,5
+whole-chicken,whole chicken,training-singleton,validation,0,0,0,1
+chicken-wing,chicken wings,supported,train,7,1,2,35
+chicken-wing,chicken wings,supported,validation,1,1,1,8
+chicken-drumstick,chicken drumsticks,supported,train,3,1,2,20
+chicken-drumstick,chicken drumsticks,supported,validation,0,0,1,1
+chicken-liver,chicken liver,training-singleton,train,0,2,0,8
+chicken-liver,chicken liver,training-singleton,validation,0,0,0,2
+turkey-breast,turkey breast,supported,train,24,1,0,236
+turkey-breast,turkey breast,supported,validation,4,0,0,32
+beef-brisket,beef brisket,supported,train,2,1,0,14
+beef-brisket,beef brisket,supported,validation,0,0,0,0
+beef-mince,minced beef,supported,train,4,0,0,217
+beef-mince,minced beef,supported,validation,1,1,0,29
+beef-ribeye,beef ribeye,supported,train,2,0,0,14
+beef-ribeye,beef ribeye,supported,validation,0,0,0,1
+beef-sirloin,beef sirloin,training-singleton,train,0,0,0,18
+beef-sirloin,beef sirloin,training-singleton,validation,0,0,0,4
+beef-liver,beef liver,supported,train,2,2,0,5
+beef-liver,beef liver,supported,validation,0,0,0,0
+lamb-shoulder,lamb shoulder,legacy-unobserved,train,0,0,0,1
+lamb-shoulder,lamb shoulder,legacy-unobserved,validation,0,1,0,0
+lamb-leg,leg of lamb,training-singleton,train,0,0,0,5
+lamb-leg,leg of lamb,training-singleton,validation,0,0,0,3
+lamb-chops,lamb chops,supported,train,2,0,0,2
+lamb-chops,lamb chops,supported,validation,0,0,0,0
+ground-lamb,minced lamb,training-singleton,train,0,0,0,5
+ground-lamb,minced lamb,training-singleton,validation,0,0,0,0
+pork-belly,pork belly,supported,train,2,0,0,15
+pork-belly,pork belly,supported,validation,0,0,0,1
+pork-tenderloin,pork tenderloin,supported,train,4,4,0,23
+pork-tenderloin,pork tenderloin,supported,validation,0,0,0,2
+pork-mince,minced pork,training-singleton,train,0,0,0,10
+pork-mince,minced pork,training-singleton,validation,0,0,0,1
+bacon,bacon,supported,train,5,129,0,756
+bacon,bacon,supported,validation,3,17,0,110
+ham,cooked ham,supported,train,75,42,0,708
+ham,cooked ham,supported,validation,8,5,0,92
+prosciutto,prosciutto,supported,train,2,14,0,67
+prosciutto,prosciutto,supported,validation,2,5,0,4
+pancetta,pancetta,training-singleton,train,0,1,0,28
+pancetta,pancetta,training-singleton,validation,0,0,0,4
+chorizo,chorizo,supported,train,10,44,0,183
+chorizo,chorizo,supported,validation,3,6,0,29
+chicken-egg,chicken egg,training-singleton,train,0,2,0,19
+chicken-egg,chicken egg,training-singleton,validation,0,0,0,3
+duck-egg,duck egg,supported,train,2,0,11,4
+duck-egg,duck egg,supported,validation,0,0,1,0
+quail-egg,quail eggs,supported,train,7,0,11,11
+quail-egg,quail eggs,supported,validation,2,0,1,0
+salted-egg,salted egg,legacy-unobserved,train,0,0,0,3
+salted-egg,salted egg,legacy-unobserved,validation,0,0,0,0
+egg-whites,liquid egg whites,supported,train,7,0,11,15
+egg-whites,liquid egg whites,supported,validation,0,0,1,3
+prawn,prawn,supported,train,78,86,0,171
+prawn,prawn,supported,validation,9,10,0,34
+crab,crab meat,supported,train,2,0,0,58
+crab,crab meat,supported,validation,0,0,0,11
+lobster,lobster,supported,train,4,6,0,65
+lobster,lobster,supported,validation,2,3,0,11
+squid,squid,training-singleton,train,0,11,0,45
+squid,squid,training-singleton,validation,0,1,0,9
+octopus,octopus,training-singleton,train,0,2,0,31
+octopus,octopus,training-singleton,validation,0,0,0,2
+mussels,mussels,supported,train,29,4,0,54
+mussels,mussels,supported,validation,3,2,0,7
+clams,clams,supported,train,2,0,0,31
+clams,clams,supported,validation,0,0,0,5
+oysters,oysters,supported,train,7,1,0,28
+oysters,oysters,supported,validation,3,0,0,5
+scallops,scallops,training-singleton,train,0,9,0,52
+scallops,scallops,training-singleton,validation,0,0,0,7
+salmon,salmon,supported,train,54,226,0,720
+salmon,salmon,supported,validation,6,32,0,107
+smoked-salmon,smoked salmon,supported,train,73,25,0,146
+smoked-salmon,smoked salmon,supported,validation,10,2,0,16
+cod,cod,supported,train,23,47,0,185
+cod,cod,supported,validation,0,10,0,22
+hake,hake,training-singleton,train,0,91,0,127
+hake,hake,training-singleton,validation,0,14,0,24
+trout,trout,supported,train,10,13,0,94
+trout,trout,supported,validation,3,2,0,14
+tilapia,tilapia,supported,train,4,1,0,70
+tilapia,tilapia,supported,validation,0,1,0,10
+sea-bass,sea bass,training-singleton,train,0,2,0,5
+sea-bass,sea bass,training-singleton,validation,0,1,0,0
+mackerel,mackerel,supported,train,57,14,0,133
+mackerel,mackerel,supported,validation,10,0,0,29
+tuna,fresh tuna,training-singleton,train,0,0,0,9
+tuna,fresh tuna,training-singleton,validation,0,0,0,1
+canned-tuna,canned tuna,supported,train,8,0,0,108
+canned-tuna,canned tuna,supported,validation,2,0,0,16
+canned-sardines,canned sardines,supported,train,10,0,0,142
+canned-sardines,canned sardines,supported,validation,0,0,0,15
+canned-mackerel,canned mackerel,training-singleton,train,0,0,0,2
+canned-mackerel,canned mackerel,training-singleton,validation,0,0,0,0
+anchovies,dried anchovies,legacy-unobserved,train,0,1,0,1
+anchovies,dried anchovies,legacy-unobserved,validation,0,0,0,0
+dried-shrimp,dried shrimp,training-singleton,train,0,0,0,4
+dried-shrimp,dried shrimp,training-singleton,validation,0,0,0,2
+fish-ball,fish ball,legacy-unobserved,train,0,1,0,1
+fish-ball,fish ball,legacy-unobserved,validation,0,0,0,0
+surimi,surimi,supported,train,4,13,0,72
+surimi,surimi,supported,validation,1,4,0,6
+tofu,tofu,supported,train,57,27,0,183
+tofu,tofu,supported,validation,7,2,0,22
+silken-tofu,silken tofu,supported,train,2,0,0,9
+silken-tofu,silken tofu,supported,validation,0,0,0,1
+tempeh,tempeh,supported,train,6,0,0,10
+tempeh,tempeh,supported,validation,0,0,0,4
+seitan,seitan,supported,train,2,6,0,45
+seitan,seitan,supported,validation,0,0,0,3
+tvp,textured vegetable protein,training-singleton,train,0,0,0,1
+tvp,textured vegetable protein,training-singleton,validation,0,0,0,0
+chickpeas,dried chickpeas,supported,train,6,0,2,74
+chickpeas,dried chickpeas,supported,validation,0,0,0,5
+canned-chickpeas,canned chickpeas,supported,train,4,0,2,17
+canned-chickpeas,canned chickpeas,supported,validation,0,0,0,2
+red-lentil,red lentils,supported,train,10,13,2,44
+red-lentil,red lentils,supported,validation,0,4,0,5
+green-lentil,green lentils,supported,train,16,18,2,44
+green-lentil,green lentils,supported,validation,1,2,0,9
+black-lentil,black lentils,supported,train,2,1,2,4
+black-lentil,black lentils,supported,validation,0,0,0,2
+kidney-bean,dried red kidney beans,supported,train,4,0,2,27
+kidney-bean,dried red kidney beans,supported,validation,2,0,0,0
+black-bean,dried black beans,supported,train,2,0,2,0
+black-bean,dried black beans,supported,validation,0,0,0,1
+white-bean,dried white beans,supported,train,8,0,2,18
+white-bean,dried white beans,supported,validation,0,0,0,1
+pinto-bean,pinto beans,supported,train,4,0,2,54
+pinto-bean,pinto beans,supported,validation,1,0,0,6
+adzuki-bean,adzuki beans,supported,train,2,1,2,0
+adzuki-bean,adzuki beans,supported,validation,0,0,0,1
+mung-bean,mung beans,supported,train,3,1,2,13
+mung-bean,mung beans,supported,validation,0,0,0,1
+soybean,soybeans,training-singleton,train,0,2,0,30
+soybean,soybeans,training-singleton,validation,0,0,0,1
+edamame,edamame,supported,train,2,2,2,77
+edamame,edamame,supported,validation,0,2,0,10
+split-pea,split peas,training-singleton,train,0,4,0,28
+split-pea,split peas,training-singleton,validation,0,1,0,3
+fava-bean,fava beans,supported,train,3,0,2,11
+fava-bean,fava beans,supported,validation,0,0,0,2
+baked-beans,baked beans in sauce,supported,train,6,2,2,83
+baked-beans,baked beans in sauce,supported,validation,1,1,0,17
+peanut,peanuts,supported,train,25,104,0,890
+peanut,peanuts,supported,validation,3,11,0,124
+almond,almonds,supported,train,58,369,0,1662
+almond,almonds,supported,validation,11,44,0,243
+cashew,cashew nuts,supported,train,37,9,0,345
+cashew,cashew nuts,supported,validation,5,1,0,49
+walnut,walnuts,supported,train,17,28,0,256
+walnut,walnuts,supported,validation,2,2,0,35
+hazelnut,hazelnuts,supported,train,14,229,0,571
+hazelnut,hazelnuts,supported,validation,3,31,0,62
+pistachio,pistachios,supported,train,25,29,0,249
+pistachio,pistachios,supported,validation,3,1,0,39
+pecan,pecans,supported,train,17,33,0,158
+pecan,pecans,supported,validation,2,2,0,20
+brazil-nut,Brazil nuts,supported,train,7,1,0,15
+brazil-nut,Brazil nuts,supported,validation,0,2,0,4
+macadamia,macadamia nuts,supported,train,2,5,0,26
+macadamia,macadamia nuts,supported,validation,0,0,0,5
+pine-nut,pine nuts,supported,train,3,2,0,35
+pine-nut,pine nuts,supported,validation,1,0,0,4
+chestnut,chestnuts,supported,train,9,10,0,70
+chestnut,chestnuts,supported,validation,1,1,0,10
+sesame-seed,sesame seeds,supported,train,8,7,0,68
+sesame-seed,sesame seeds,supported,validation,0,1,0,6
+sunflower-seed,sunflower seeds,supported,train,11,4,0,91
+sunflower-seed,sunflower seeds,supported,validation,2,0,0,15
+pumpkin-seed,pumpkin seeds,supported,train,12,12,0,105
+pumpkin-seed,pumpkin seeds,supported,validation,0,4,0,10
+chia-seed,chia seeds,supported,train,7,6,0,26
+chia-seed,chia seeds,supported,validation,0,1,0,5
+flax-seed,flax seeds,supported,train,6,20,0,99
+flax-seed,flax seeds,supported,validation,0,3,0,16
+poppy-seed,poppy seeds,supported,train,2,4,0,11
+poppy-seed,poppy seeds,supported,validation,1,2,0,2
+hemp-seed,hemp seeds,supported,train,2,0,0,13
+hemp-seed,hemp seeds,supported,validation,0,0,0,2
+peanut-butter,peanut butter,supported,train,25,205,0,663
+peanut-butter,peanut butter,supported,validation,1,32,0,105
+tahini,tahini,supported,train,7,1,0,48
+tahini,tahini,supported,validation,0,0,0,6
+almond-butter,almond butter,supported,train,7,4,0,81
+almond-butter,almond butter,supported,validation,0,3,0,9
+hazelnut-paste,plain hazelnut paste,training-singleton,train,0,0,0,4
+hazelnut-paste,plain hazelnut paste,training-singleton,validation,0,0,0,2
+fresh-milk,fresh cow milk,supported,train,9,6,13,142
+fresh-milk,fresh cow milk,supported,validation,1,2,2,21
+uht-milk,UHT cow milk,supported,train,2,1,13,119
+uht-milk,UHT cow milk,supported,validation,0,0,2,17
+goat-milk,goat milk,supported,train,6,13,13,84
+goat-milk,goat milk,supported,validation,0,3,2,9
+condensed-milk,sweetened condensed milk,supported,train,2,1,13,18
+condensed-milk,sweetened condensed milk,supported,validation,3,0,2,3
+evaporated-milk,evaporated milk,supported,train,4,0,13,23
+evaporated-milk,evaporated milk,supported,validation,0,0,2,5
+buttermilk,buttermilk,supported,train,4,23,13,129
+buttermilk,buttermilk,supported,validation,0,4,2,15
+kefir,plain kefir,supported,train,6,5,13,117
+kefir,plain kefir,supported,validation,2,0,2,12
+plain-yogurt,plain yogurt,supported,train,37,0,0,154
+plain-yogurt,plain yogurt,supported,validation,6,0,0,20
+greek-yogurt,plain Greek yogurt,supported,train,6,6,0,351
+greek-yogurt,plain Greek yogurt,supported,validation,0,0,0,38
+heavy-cream,heavy cream,supported,train,10,1,0,34
+heavy-cream,heavy cream,supported,validation,0,0,0,6
+sour-cream,sour cream,supported,train,5,52,0,215
+sour-cream,sour cream,supported,validation,3,11,0,27
+creme-fraiche,creme fraiche,supported,train,5,52,0,146
+creme-fraiche,creme fraiche,supported,validation,0,6,0,21
+unsalted-butter,unsalted butter,supported,train,19,0,5,116
+unsalted-butter,unsalted butter,supported,validation,3,0,0,23
+salted-butter,salted butter,supported,train,16,66,5,193
+salted-butter,salted butter,supported,validation,2,6,0,26
+ghee,ghee,supported,train,4,0,0,17
+ghee,ghee,supported,validation,1,0,0,3
+cream-cheese,cream cheese,supported,train,9,19,8,415
+cream-cheese,cream cheese,supported,validation,2,4,2,57
+mozzarella,mozzarella,supported,train,11,114,8,448
+mozzarella,mozzarella,supported,validation,2,18,2,72
+cheddar,cheddar,supported,train,34,168,8,1260
+cheddar,cheddar,supported,validation,5,21,2,174
+parmesan,Parmesan cheese,supported,train,34,63,8,336
+parmesan,Parmesan cheese,supported,validation,3,10,2,51
+ricotta,ricotta,supported,train,3,41,8,143
+ricotta,ricotta,supported,validation,0,4,2,28
+mascarpone,mascarpone,supported,train,2,9,8,58
+mascarpone,mascarpone,supported,validation,1,2,2,6
+feta,feta,supported,train,5,17,8,217
+feta,feta,supported,validation,0,4,2,37
+halloumi,halloumi,supported,train,3,0,8,5
+halloumi,halloumi,supported,validation,0,0,2,2
+gouda,Gouda,supported,train,6,25,8,162
+gouda,Gouda,supported,validation,1,4,2,28
+edam,Edam cheese,supported,train,2,3,8,35
+edam,Edam cheese,supported,validation,0,0,2,9
+emmental,Emmental,supported,train,10,168,8,247
+emmental,Emmental,supported,validation,1,25,2,27
+gruyere,Gruyere,supported,train,3,9,8,70
+gruyere,Gruyere,supported,validation,0,3,2,7
+comte,Comte cheese,supported,train,3,36,8,82
+comte,Comte cheese,supported,validation,0,6,2,13
+brie,Brie,supported,train,21,4,8,98
+brie,Brie,supported,validation,1,0,2,11
+camembert,Camembert,supported,train,88,2,8,68
+camembert,Camembert,supported,validation,7,1,2,13
+roquefort,Roquefort,supported,train,2,6,8,37
+roquefort,Roquefort,supported,validation,1,0,2,6
+gorgonzola,Gorgonzola,supported,train,9,13,8,46
+gorgonzola,Gorgonzola,supported,validation,2,1,2,11
+blue-cheese,blue cheese,supported,train,19,49,8,237
+blue-cheese,blue cheese,supported,validation,3,7,2,31
+goat-cheese,goat cheese,supported,train,22,14,8,270
+goat-cheese,goat cheese,supported,validation,4,0,2,38
+cottage-cheese,cottage cheese,supported,train,5,0,8,206
+cottage-cheese,cottage cheese,supported,validation,0,0,2,33
+paneer,paneer cheese,training-singleton,train,0,1,0,18
+paneer,paneer cheese,training-singleton,validation,0,0,0,5
+fromage-blanc,fromage blanc,supported,train,13,14,8,150
+fromage-blanc,fromage blanc,supported,validation,3,1,2,19
+olive-oil,olive oil,supported,train,19,106,3,692
+olive-oil,olive oil,supported,validation,1,16,1,88
+extra-virgin-olive-oil,extra virgin olive oil,supported,train,69,12,3,389
+extra-virgin-olive-oil,extra virgin olive oil,supported,validation,7,1,1,41
+sunflower-oil,sunflower oil,supported,train,11,4,3,153
+sunflower-oil,sunflower oil,supported,validation,1,3,1,18
+rapeseed-oil,canola oil,supported,train,8,0,3,83
+rapeseed-oil,canola oil,supported,validation,1,0,1,14
+corn-oil,corn oil,supported,train,2,0,3,14
+corn-oil,corn oil,supported,validation,0,0,1,2
+sesame-oil,sesame oil,supported,train,13,0,3,39
+sesame-oil,sesame oil,supported,validation,2,0,1,12
+coconut-oil,coconut oil,supported,train,12,40,3,130
+coconut-oil,coconut oil,supported,validation,2,8,1,19
+palm-oil,palm oil,supported,train,3,1,3,19
+palm-oil,palm oil,supported,validation,2,0,1,3
+peanut-oil,peanut oil,supported,train,4,0,3,13
+peanut-oil,peanut oil,supported,validation,1,0,1,0
+avocado-oil,avocado oil,supported,train,4,14,3,34
+avocado-oil,avocado oil,supported,validation,0,1,1,2
+grapeseed-oil,grapeseed oil,supported,train,5,0,3,27
+grapeseed-oil,grapeseed oil,supported,validation,0,0,1,5
+walnut-oil,walnut oil,supported,train,9,2,3,19
+walnut-oil,walnut oil,supported,validation,0,0,1,2
+rice-bran-oil,rice bran oil,training-singleton,train,0,0,0,2
+rice-bran-oil,rice bran oil,training-singleton,validation,0,0,0,0
+margarine,margarine,supported,train,18,0,3,134
+margarine,margarine,supported,validation,4,0,1,18
+lard,lard,supported,train,5,3,3,35
+lard,lard,supported,validation,0,0,1,1
+coconut-milk,coconut milk,supported,train,13,39,0,175
+coconut-milk,coconut milk,supported,validation,0,5,0,31
+coconut-cream,coconut cream,supported,train,8,3,0,38
+coconut-cream,coconut cream,supported,validation,0,1,0,7
+coconut-milk-powder,coconut milk powder,training-singleton,train,0,0,0,4
+coconut-milk-powder,coconut milk powder,training-singleton,validation,0,0,0,0
+chicken-stock,chicken stock,supported,train,11,0,0,62
+chicken-stock,chicken stock,supported,validation,2,0,0,10
+beef-stock,beef stock,supported,train,4,1,0,21
+beef-stock,beef stock,supported,validation,0,0,0,2
+vegetable-stock,vegetable stock,supported,train,12,0,0,32
+vegetable-stock,vegetable stock,supported,validation,1,0,0,9
+vegetable-bouillon,vegetable bouillon cubes,supported,train,2,0,0,15
+vegetable-bouillon,vegetable bouillon cubes,supported,validation,0,0,0,4
+miso,miso paste,supported,train,7,12,0,114
+miso,miso paste,supported,validation,3,1,0,25
+gochujang,gochujang paste,training-singleton,train,0,0,0,5
+gochujang,gochujang paste,training-singleton,validation,0,0,0,2
+sambal-oelek,sambal oelek,training-singleton,train,0,0,0,4
+sambal-oelek,sambal oelek,training-singleton,validation,0,0,0,0
+tamarind-paste,tamarind paste,training-singleton,train,0,0,0,1
+tamarind-paste,tamarind paste,training-singleton,validation,0,0,0,1
+red-curry-paste,red curry paste,supported,train,3,0,0,3
+red-curry-paste,red curry paste,supported,validation,1,0,0,2
+green-curry-paste,green curry paste,supported,train,2,0,0,6
+green-curry-paste,green curry paste,supported,validation,1,0,0,1
+harissa,harissa paste,training-singleton,train,0,0,0,40
+harissa,harissa paste,training-singleton,validation,0,0,0,6
+chili-sauce,chili sauce,supported,train,15,4,0,322
+chili-sauce,chili sauce,supported,validation,1,1,0,39
+sweet-chili-sauce,sweet chili sauce,supported,train,2,0,0,13
+sweet-chili-sauce,sweet chili sauce,supported,validation,1,0,0,5
+tomato-sauce,tomato cooking sauce,supported,train,39,38,0,313
+tomato-sauce,tomato cooking sauce,supported,validation,3,4,0,50
+ketchup,tomato ketchup,supported,train,5,17,0,249
+ketchup,tomato ketchup,supported,validation,1,1,0,31
+marinara-sauce,marinara sauce,supported,train,7,0,0,68
+marinara-sauce,marinara sauce,supported,validation,0,0,0,11
+bolognese-sauce,Bolognese sauce,supported,train,15,2,0,30
+bolognese-sauce,Bolognese sauce,supported,validation,1,0,0,7
+basil-pesto,basil pesto,supported,train,7,5,0,41
+basil-pesto,basil pesto,supported,validation,1,0,0,8
+oyster-sauce,oyster sauce,supported,train,7,1,0,9
+oyster-sauce,oyster sauce,supported,validation,1,0,0,2
+fish-sauce,fish sauce,supported,train,3,23,0,20
+fish-sauce,fish sauce,supported,validation,0,1,0,6
+light-soy-sauce,light soy sauce,training-singleton,train,0,1,0,3
+light-soy-sauce,light soy sauce,training-singleton,validation,0,0,0,0
+dark-soy-sauce,dark soy sauce,supported,train,2,0,2,5
+dark-soy-sauce,dark soy sauce,supported,validation,0,0,0,0
+tamari,tamari soy sauce,supported,train,5,4,2,37
+tamari,tamari soy sauce,supported,validation,1,0,0,3
+sweet-soy-sauce,sweet soy sauce,supported,train,5,0,2,10
+sweet-soy-sauce,sweet soy sauce,supported,validation,0,0,0,2
+teriyaki,teriyaki sauce,supported,train,6,1,2,39
+teriyaki,teriyaki sauce,supported,validation,1,0,0,3
+hoisin,hoisin sauce,training-singleton,train,0,1,0,7
+hoisin,hoisin sauce,training-singleton,validation,0,0,0,1
+worcestershire,Worcestershire sauce,supported,train,6,1,0,11
+worcestershire,Worcestershire sauce,supported,validation,0,0,0,6
+barbecue-sauce,barbecue sauce,supported,train,23,18,0,331
+barbecue-sauce,barbecue sauce,supported,validation,3,2,0,41
+mayonnaise,mayonnaise,supported,train,62,27,0,234
+mayonnaise,mayonnaise,supported,validation,4,2,0,38
+dijon-mustard,Dijon mustard,supported,train,11,2,0,82
+dijon-mustard,Dijon mustard,supported,validation,1,0,0,9
+wholegrain-mustard,wholegrain mustard,training-singleton,train,0,6,0,26
+wholegrain-mustard,wholegrain mustard,training-singleton,validation,0,4,0,7
+yellow-mustard,yellow mustard,supported,train,4,0,0,17
+yellow-mustard,yellow mustard,supported,validation,2,0,0,2
+white-vinegar,white vinegar,supported,train,19,2,0,24
+white-vinegar,white vinegar,supported,validation,1,0,0,2
+rice-vinegar,rice vinegar,supported,train,4,0,0,22
+rice-vinegar,rice vinegar,supported,validation,2,0,0,3
+apple-cider-vinegar,apple cider vinegar,supported,train,6,12,0,40
+apple-cider-vinegar,apple cider vinegar,supported,validation,3,2,0,11
+balsamic-vinegar,balsamic vinegar,supported,train,26,6,0,158
+balsamic-vinegar,balsamic vinegar,supported,validation,0,1,0,30
+red-wine-vinegar,red wine vinegar,supported,train,6,0,0,28
+red-wine-vinegar,red wine vinegar,supported,validation,1,0,0,6
+white-wine-vinegar,white wine vinegar,supported,train,5,0,0,28
+white-wine-vinegar,white wine vinegar,supported,validation,0,0,0,2
+lemon-juice,lemon cooking juice,supported,train,2,8,0,22
+lemon-juice,lemon cooking juice,supported,validation,0,0,0,4
+lime-juice,lime cooking juice,supported,train,3,7,0,22
+lime-juice,lime cooking juice,supported,validation,1,0,0,3
+green-olive,green olives,supported,train,61,6,0,150
+green-olive,green olives,supported,validation,8,0,0,25
+black-olive,black olives,supported,train,43,10,0,90
+black-olive,black olives,supported,validation,3,3,0,17
+pickled-cucumber,pickled cucumber,supported,train,59,15,0,89
+pickled-cucumber,pickled cucumber,supported,validation,7,1,0,12
+capers,capers,supported,train,6,0,0,72
+capers,capers,supported,validation,1,0,0,9
+sauerkraut,sauerkraut,supported,train,4,0,0,45
+sauerkraut,sauerkraut,supported,validation,0,1,0,3
+kimchi,kimchi,training-singleton,train,0,2,0,37
+kimchi,kimchi,training-singleton,validation,0,0,0,6
+kombu,kombu seaweed,training-singleton,train,0,0,0,1
+kombu,kombu seaweed,training-singleton,validation,0,0,0,0
+white-sugar,granulated white sugar,supported,train,8,1,0,36
+white-sugar,granulated white sugar,supported,validation,0,0,0,3
+caster-sugar,caster sugar,training-singleton,train,0,0,0,2
+caster-sugar,caster sugar,training-singleton,validation,0,0,0,0
+brown-sugar,brown sugar,supported,train,8,5,0,165
+brown-sugar,brown sugar,supported,validation,0,3,0,27
+powdered-sugar,powdered sugar,supported,train,8,4,0,24
+powdered-sugar,powdered sugar,supported,validation,3,0,0,5
+palm-sugar,palm sugar,supported,train,4,0,0,6
+palm-sugar,palm sugar,supported,validation,1,0,0,1
+coconut-sugar,coconut sugar,supported,train,2,2,0,10
+coconut-sugar,coconut sugar,supported,validation,1,0,0,1
+honey,honey,supported,train,214,346,0,1800
+honey,honey,supported,validation,30,56,0,244
+maple-syrup,maple syrup,supported,train,18,9,0,71
+maple-syrup,maple syrup,supported,validation,2,1,0,7
+agave-syrup,agave syrup,supported,train,10,7,0,20
+agave-syrup,agave syrup,supported,validation,2,3,0,2
+molasses,molasses,supported,train,6,24,0,46
+molasses,molasses,supported,validation,0,1,0,7
+golden-syrup,golden syrup,training-singleton,train,0,0,0,8
+golden-syrup,golden syrup,training-singleton,validation,0,2,0,0
+cocoa-powder,unsweetened cocoa powder,supported,train,13,0,0,16
+cocoa-powder,unsweetened cocoa powder,supported,validation,0,1,0,3
+baking-chocolate,baking chocolate,training-singleton,train,0,0,0,6
+baking-chocolate,baking chocolate,training-singleton,validation,0,0,0,3
+chocolate-chips,chocolate baking chips,supported,train,3,154,0,147
+chocolate-chips,chocolate baking chips,supported,validation,0,19,0,29
+baking-powder,baking powder,supported,train,3,1,0,16
+baking-powder,baking powder,supported,validation,0,0,0,0
+baking-soda,baking soda,supported,train,5,7,0,13
+baking-soda,baking soda,supported,validation,0,0,0,1
+dry-yeast,dry baker yeast,supported,train,2,0,0,2
+dry-yeast,dry baker yeast,supported,validation,0,0,0,2
+fresh-yeast,fresh baker yeast,training-singleton,train,0,0,0,1
+fresh-yeast,fresh baker yeast,training-singleton,validation,0,0,0,0
+cream-of-tartar,cream of tartar,training-singleton,train,0,0,0,1
+cream-of-tartar,cream of tartar,training-singleton,validation,0,0,0,0
+pectin,pectin,training-singleton,train,0,0,0,5
+pectin,pectin,training-singleton,validation,0,0,0,2
+vanilla-extract,vanilla extract,training-singleton,train,0,2,0,4
+vanilla-extract,vanilla extract,training-singleton,validation,0,0,0,2
+vanilla-bean,vanilla bean,supported,train,4,32,0,60
+vanilla-bean,vanilla bean,supported,validation,0,5,0,16
+breadcrumbs,plain breadcrumbs,supported,train,10,1,0,77
+breadcrumbs,plain breadcrumbs,supported,validation,1,0,0,13
+panko,panko breadcrumbs,supported,train,2,0,0,50
+panko,panko breadcrumbs,supported,validation,0,0,0,5

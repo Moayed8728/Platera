@@ -1,0 +1,3 @@
+# Preserve the exact bytes cited in the generated SHA-256 receipts.
+*.csv -text whitespace=cr-at-eol
+*.json -text whitespace=cr-at-eol

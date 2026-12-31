@@ -1,0 +1,347 @@
+concept,canonical_name,fit_support,validation_support,ann_correct,dnn_correct
+broccoli,broccoli,14,3,2,2
+cabbage,cabbage,11,2,2,2
+cauliflower,cauliflower,39,9,7,7
+brussels-sprout,Brussels sprouts,16,4,4,4
+kale,kale,6,2,2,1
+spinach,spinach,11,2,2,2
+lettuce,lettuce,60,8,2,2
+iceberg-lettuce,iceberg lettuce,4,1,1,1
+arugula,arugula,9,0,0,0
+endive,endive,5,0,0,0
+swiss-chard,Swiss chard,4,0,0,0
+carrot,carrot,177,34,19,21
+potato,potato,62,12,2,4
+sweet-potato,sweet potato,30,5,3,4
+cassava,cassava,3,1,1,1
+beetroot,beetroot,6,0,0,0
+radish,radish,31,13,4,5
+garlic,garlic,75,20,3,3
+garlic-powder,garlic powder,8,1,1,1
+yellow-onion,yellow onion,28,7,6,6
+white-onion,white onion,3,1,1,1
+red-onion,red onion,12,1,1,1
+shallot,shallot,40,5,4,4
+leek,leek,33,5,5,5
+tomato,tomato,330,46,15,19
+cherry-tomato,cherry tomato,20,3,3,3
+canned-tomato,canned tomatoes,11,3,2,2
+tomato-paste,tomato paste,22,6,3,4
+tomato-puree,tomato puree,28,5,3,4
+tomato-passata,tomato passata,4,0,0,0
+sun-dried-tomato,sun-dried tomatoes,12,4,2,3
+cucumber,cucumber,28,6,4,4
+eggplant,eggplant,17,7,5,4
+zucchini,zucchini,9,0,0,0
+pumpkin,pumpkin,9,1,1,1
+butternut-squash,butternut squash,5,1,1,1
+bell-pepper,bell pepper,52,9,6,6
+jalapeno,jalapeno pepper,6,1,1,1
+okra,okra,13,3,1,2
+asparagus,asparagus,146,25,14,8
+celery,celery,5,0,0,0
+artichoke,artichoke,34,7,1,1
+green-bean,green beans,44,10,8,4
+green-pea,green peas,32,4,4,4
+sweet-corn,sweet corn,9,2,2,2
+hearts-of-palm,hearts of palm,11,1,1,1
+button-mushroom,button mushroom,12,3,3,3
+shiitake,shiitake mushroom,3,0,0,0
+oyster-mushroom,oyster mushroom,8,1,1,1
+apple,apple,283,67,19,24
+pear,pear,53,12,3,3
+banana,banana,141,18,9,11
+mango,mango,67,10,6,8
+pineapple,pineapple,52,10,8,7
+papaya,papaya,18,1,0,0
+avocado,avocado,105,17,7,8
+jackfruit,jackfruit,3,0,0,0
+guava,guava,7,0,0,0
+passion-fruit,passion fruit,4,0,0,0
+grated-coconut,grated coconut,15,1,1,1
+orange,orange fruit,20,6,3,3
+mandarin,mandarin orange,20,3,3,3
+lemon,lemon,33,8,4,4
+lime,lime fruit,11,0,0,0
+grapefruit,grapefruit,6,1,0,0
+pomelo,pomelo,3,1,0,0
+strawberry,strawberry,113,20,13,12
+blueberry,blueberry,49,13,12,12
+raspberry,raspberry,30,12,9,11
+blackberry,blackberry,18,5,5,5
+cranberry,cranberry,16,2,1,1
+grape,grape,50,13,1,1
+peach,peach,30,5,3,3
+nectarine,nectarine,19,3,2,1
+plum,plum,12,0,0,0
+apricot,apricot,21,6,3,3
+cherry,cherry fruit,23,4,1,1
+watermelon,watermelon,24,5,3,2
+kiwifruit,kiwifruit,20,2,1,0
+pomegranate,pomegranate,6,2,0,0
+date-fruit,whole dates,113,22,10,8
+raisins,raisins,16,3,3,3
+dried-apricot,dried apricots,8,0,0,0
+dried-cranberry,dried cranberries,4,0,0,0
+ground-ginger,ground ginger,3,0,0,0
+lemongrass,lemongrass,4,0,0,0
+turmeric-powder,ground turmeric,16,4,4,4
+black-pepper,black pepper,53,9,6,6
+white-pepper,white pepper,6,0,0,0
+chili-flakes,chili flakes,4,0,0,0
+paprika,paprika,49,10,8,6
+cayenne,cayenne pepper,4,0,0,0
+cumin,cumin,28,3,3,3
+coriander-seed,coriander seed,6,0,0,0
+fennel-seed,fennel seed,5,0,0,0
+mustard-seed,mustard seed,4,0,0,0
+fenugreek,fenugreek seed,4,0,0,0
+caraway,caraway seed,4,0,0,0
+cinnamon,cinnamon,35,8,5,5
+clove-spice,cloves,11,1,1,1
+green-cardamom,green cardamom,3,0,0,0
+anise-seed,anise seed,3,0,0,0
+nutmeg,nutmeg,5,1,1,1
+saffron,saffron,5,0,0,0
+sumac,sumac,3,0,0,0
+curry-powder,curry powder,10,5,4,5
+garam-masala,garam masala,10,0,0,0
+basil,basil,23,10,6,6
+oregano,oregano,16,1,1,1
+thyme,thyme,11,1,1,1
+rosemary,rosemary,11,1,1,1
+parsley,parsley,14,0,0,0
+cilantro,coriander leaves,5,3,2,2
+dill,dill,7,2,1,2
+mint,mint leaves,3,0,0,0
+bay-leaf,bay leaves,5,0,0,0
+chive,chives,25,3,3,3
+tarragon,tarragon,4,2,2,1
+table-salt,table salt,4,2,2,2
+sea-salt,sea salt,48,13,4,3
+white-rice,white rice,21,1,1,1
+brown-rice,brown rice,37,5,5,5
+basmati-rice,basmati rice,246,44,34,31
+jasmine-rice,jasmine rice,26,2,2,2
+glutinous-rice,glutinous rice,10,1,1,0
+arborio-rice,Arborio rice,24,8,4,3
+black-rice,black rice,6,1,0,1
+wild-rice,wild rice,4,1,1,1
+quinoa,quinoa,12,4,4,4
+bulgur,bulgur wheat,6,2,1,1
+rolled-oats,rolled oats,4,0,0,0
+barley,pearl barley,5,1,1,1
+buckwheat,buckwheat groats,6,3,3,3
+rye-flour,rye flour,30,3,2,2
+wheat-flour,wheat flour,162,34,29,31
+whole-wheat-flour,whole wheat flour,7,2,1,1
+bread-flour,bread flour,8,3,2,2
+rice-flour,rice flour,12,1,1,1
+corn-flour,corn flour,7,0,0,0
+cornstarch,cornstarch,9,0,0,0
+chickpea-flour,chickpea flour,5,3,3,3
+semolina,durum wheat semolina,6,3,2,1
+buckwheat-flour,buckwheat flour,13,4,4,4
+oat-flour,oat flour,5,2,2,2
+almond-flour,almond flour,3,1,0,0
+coconut-flour,coconut flour,4,0,0,0
+spaghetti,spaghetti,287,60,34,34
+penne,penne pasta,179,32,13,11
+fusilli,fusilli pasta,51,2,2,2
+macaroni,macaroni,11,2,2,2
+linguine,linguine,60,8,8,8
+tagliatelle,tagliatelle,56,9,8,8
+lasagna-sheets,lasagna sheets,4,0,0,0
+udon,udon noodles,31,6,5,4
+soba,soba noodles,14,4,2,2
+rice-vermicelli,rice vermicelli,42,6,4,4
+chicken-breast,chicken breast,223,53,43,41
+chicken-thigh,chicken thigh,29,10,7,7
+whole-chicken,whole chicken,7,0,0,0
+chicken-wing,chicken wings,79,10,8,8
+chicken-drumstick,chicken drumsticks,25,1,0,1
+turkey-breast,turkey breast,74,12,9,9
+duck-breast,duck breast,59,18,13,8
+beef-mince,minced beef,26,3,3,3
+beef-liver,beef liver,6,2,2,2
+lamb-leg,leg of lamb,5,1,1,1
+pork-belly,pork belly,3,0,0,0
+pork-tenderloin,pork tenderloin,6,1,1,1
+pork-mince,minced pork,4,1,1,1
+bacon,bacon,12,2,2,2
+ham,cooked ham,225,46,19,17
+prosciutto,prosciutto,5,2,2,2
+chorizo,chorizo,60,20,13,9
+chicken-egg,chicken egg,12,4,3,2
+duck-egg,duck egg,6,2,2,2
+quail-egg,quail eggs,18,2,2,2
+egg-whites,liquid egg whites,8,1,0,0
+prawn,prawn,296,39,27,24
+crab,crab meat,4,0,0,0
+lobster,lobster,8,4,2,1
+squid,squid,3,1,1,1
+mussels,mussels,123,20,7,6
+oysters,oysters,47,9,2,2
+salmon,salmon,364,72,23,18
+smoked-salmon,smoked salmon,358,68,19,32
+cod,cod,99,8,3,3
+pollock,pollock,4,0,0,0
+trout,trout,157,24,1,3
+tilapia,tilapia,12,1,1,1
+mackerel,mackerel,150,23,7,6
+canned-tuna,canned tuna,26,5,3,3
+canned-sardines,canned sardines,18,3,2,3
+tofu,tofu,168,25,7,9
+smoked-tofu,smoked tofu,3,0,0,0
+tempeh,tempeh,79,8,7,4
+seitan,seitan,4,1,1,1
+chickpeas,dried chickpeas,4,1,1,1
+canned-chickpeas,canned chickpeas,7,1,1,1
+red-lentil,red lentils,19,5,4,4
+green-lentil,green lentils,32,4,4,4
+brown-lentil,brown lentils,3,1,1,1
+kidney-bean,dried red kidney beans,4,2,2,2
+white-bean,dried white beans,11,1,1,1
+pinto-bean,pinto beans,18,3,3,3
+adzuki-bean,adzuki beans,3,1,1,1
+mung-bean,mung beans,4,2,1,1
+soybean,soybeans,4,0,0,0
+edamame,edamame,22,2,1,1
+split-pea,split peas,3,0,0,0
+fava-bean,fava beans,10,1,1,1
+baked-beans,baked beans in sauce,4,0,0,0
+peanut,peanuts,191,31,14,12
+almond,almonds,190,40,10,13
+cashew,cashew nuts,140,31,21,20
+walnut,walnuts,91,18,8,7
+hazelnut,hazelnuts,52,10,6,6
+pistachio,pistachios,59,14,7,7
+pecan,pecans,28,7,4,6
+brazil-nut,Brazil nuts,18,2,0,0
+macadamia,macadamia nuts,12,2,2,2
+pine-nut,pine nuts,22,3,2,2
+chestnut,chestnuts,25,2,1,1
+sesame-seed,sesame seeds,10,1,1,1
+sunflower-seed,sunflower seeds,81,12,11,10
+pumpkin-seed,pumpkin seeds,42,5,2,4
+chia-seed,chia seeds,10,0,0,0
+flax-seed,flax seeds,33,5,3,3
+poppy-seed,poppy seeds,6,0,0,0
+hemp-seed,hemp seeds,8,1,1,1
+peanut-butter,peanut butter,306,50,13,21
+tahini,tahini,17,1,0,0
+almond-butter,almond butter,69,18,7,10
+fresh-milk,fresh cow milk,29,3,0,1
+uht-milk,UHT cow milk,16,2,0,0
+goat-milk,goat milk,11,6,6,6
+evaporated-milk,evaporated milk,7,3,3,2
+buttermilk,buttermilk,34,4,2,1
+kefir,plain kefir,10,3,2,2
+plain-yogurt,plain yogurt,61,6,3,3
+greek-yogurt,plain Greek yogurt,14,1,1,1
+heavy-cream,heavy cream,15,2,2,2
+sour-cream,sour cream,27,7,4,3
+creme-fraiche,creme fraiche,34,6,4,5
+unsalted-butter,unsalted butter,50,5,3,3
+salted-butter,salted butter,63,7,4,5
+ghee,ghee,12,2,1,1
+cream-cheese,cream cheese,40,9,8,8
+mozzarella,mozzarella,32,10,8,7
+cheddar,cheddar,409,83,47,34
+parmesan,Parmesan cheese,138,15,13,13
+ricotta,ricotta,16,4,4,4
+mascarpone,mascarpone,3,1,1,1
+feta,feta,12,1,1,1
+halloumi,halloumi,3,1,1,1
+gouda,Gouda,20,2,1,1
+edam,Edam cheese,8,3,3,3
+emmental,Emmental,17,0,0,0
+comte,Comte cheese,10,1,0,0
+brie,Brie,134,16,9,6
+camembert,Camembert,204,33,20,21
+roquefort,Roquefort,4,1,1,1
+gorgonzola,Gorgonzola,44,6,5,4
+blue-cheese,blue cheese,33,4,1,2
+goat-cheese,goat cheese,17,5,5,5
+cottage-cheese,cottage cheese,61,9,9,9
+paneer,paneer cheese,21,3,3,2
+fromage-blanc,fromage blanc,6,2,2,2
+olive-oil,olive oil,211,33,27,28
+extra-virgin-olive-oil,extra virgin olive oil,200,28,19,26
+sunflower-oil,sunflower oil,89,9,9,9
+rapeseed-oil,canola oil,68,15,15,13
+corn-oil,corn oil,15,4,4,4
+sesame-oil,sesame oil,53,13,11,11
+coconut-oil,coconut oil,134,18,12,13
+palm-oil,palm oil,9,2,2,2
+peanut-oil,peanut oil,4,2,2,2
+avocado-oil,avocado oil,31,3,2,2
+grapeseed-oil,grapeseed oil,11,2,2,2
+walnut-oil,walnut oil,28,5,5,4
+margarine,margarine,76,21,12,12
+lard,lard,5,2,2,2
+coconut-milk,coconut milk,12,0,0,0
+coconut-cream,coconut cream,4,0,0,0
+chicken-stock,chicken stock,12,2,2,2
+beef-stock,beef stock,5,0,0,0
+vegetable-stock,vegetable stock,11,1,1,1
+miso,miso paste,7,3,2,2
+red-curry-paste,red curry paste,5,0,0,0
+green-curry-paste,green curry paste,3,1,0,0
+harissa,harissa paste,4,1,1,1
+chili-sauce,chili sauce,160,24,13,15
+sriracha,sriracha sauce,15,6,5,4
+tomato-sauce,tomato cooking sauce,139,21,16,15
+ketchup,tomato ketchup,8,2,2,2
+marinara-sauce,marinara sauce,4,0,0,0
+bolognese-sauce,Bolognese sauce,11,0,0,0
+basil-pesto,basil pesto,50,13,8,8
+oyster-sauce,oyster sauce,25,3,3,3
+fish-sauce,fish sauce,3,0,0,0
+light-soy-sauce,light soy sauce,3,0,0,0
+tamari,tamari soy sauce,4,1,1,1
+teriyaki,teriyaki sauce,33,2,2,2
+hoisin,hoisin sauce,9,0,0,0
+worcestershire,Worcestershire sauce,12,1,1,1
+barbecue-sauce,barbecue sauce,144,27,23,23
+mayonnaise,mayonnaise,438,61,43,38
+dijon-mustard,Dijon mustard,36,8,3,4
+yellow-mustard,yellow mustard,11,4,4,4
+white-vinegar,white vinegar,24,2,2,2
+rice-vinegar,rice vinegar,16,1,1,1
+apple-cider-vinegar,apple cider vinegar,50,9,7,8
+balsamic-vinegar,balsamic vinegar,140,25,12,13
+red-wine-vinegar,red wine vinegar,22,2,2,2
+white-wine-vinegar,white wine vinegar,11,4,3,4
+lemon-juice,lemon cooking juice,3,0,0,0
+lime-juice,lime cooking juice,3,0,0,0
+green-olive,green olives,43,6,3,3
+black-olive,black olives,36,4,2,2
+pickled-cucumber,pickled cucumber,49,8,6,3
+capers,capers,8,2,0,0
+sauerkraut,sauerkraut,5,0,0,0
+kimchi,kimchi,3,1,1,1
+white-sugar,granulated white sugar,14,3,2,2
+brown-sugar,brown sugar,19,4,3,3
+powdered-sugar,powdered sugar,15,7,5,5
+palm-sugar,palm sugar,3,1,1,1
+coconut-sugar,coconut sugar,6,1,1,1
+honey,honey,552,102,39,37
+maple-syrup,maple syrup,31,4,3,3
+agave-syrup,agave syrup,12,3,3,3
+molasses,molasses,7,0,0,0
+cocoa-powder,unsweetened cocoa powder,16,1,1,1
+chocolate-chips,chocolate baking chips,3,0,0,0
+baking-powder,baking powder,6,3,2,2
+baking-soda,baking soda,3,0,0,0
+vanilla-extract,vanilla extract,3,1,1,1
+vanilla-bean,vanilla bean,8,0,0,0
+breadcrumbs,plain breadcrumbs,8,1,1,0
+virgin-olive-oil,virgin olive oil,25,3,1,1
+chipolata,chipolata sausage,160,26,16,13
+grana-padano,grana padano,103,19,14,15
+saint-nectaire,saint nectaire,19,4,3,0
+cantal,cantal cheese,34,5,2,3
+scamorza,scamorza,27,4,1,1
+salsa-verde,salsa verde,3,0,0,0
+red-pesto,red pesto,43,5,2,2

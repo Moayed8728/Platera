@@ -1,0 +1,75 @@
+{
+  "artifact_sha256": {
+    "LABELING-SPEC.md": "06f6b1f35d40db3f123964d28dde500492ea7bca9529ed3e967edba19cecac02",
+    "aliases.csv": "62f257b482cc4bd994e3b1a90fb44eb7660f22690860687f25409ede62660f76",
+    "aliases.json": "bb2ebff270fe8ee4e5a7be59c9faee1e44a41da3dc642ac72b93de3015f5bccc",
+    "distribution.json": "e3d4a4f6fe3e622161e45184243f3f0e061bd2c14a6a40146c3f4d24c4b0efd1",
+    "frozen-concept-rules.psv": "f0711f6c006356dcb32b405d25b1709db057bd8f01a3fd526032542f825fec0f",
+    "frozen-labeler.py": "cef6e5d52540f33ce745500422eac11d2ee9402d7cae6257e38588fd93ad0e5a",
+    "ingredient-coverage.csv": "eabf6c6c8254935d1c4268c57e793416670c5b7b23ddd86d7723e51c5841dbcb",
+    "legacy-48-catalog.json": "c34ed8f5ac3316cd487287ec04c8f615f8e28fb2d0ccd5d8a105c64152123963",
+    "ontology.csv": "df67656346c450fc792437d01e3ce4cc339de7c38a00a234ff1ab2b2f43a521e",
+    "ontology.json": "1c4c52f1875d6b7160946d0ab9d3b9372ae4cf05ffd1907c58aab625ea039666",
+    "train-labeled.csv": "ae4cbc2253fc784e87318cfccf7ae8240e6b854dfbf430a45116af5bba9ecca9",
+    "train-quarantine.csv": "8c0f50bbfd76e66669a6c5b98ccfc7a6e5042e51ad59bb2a79ee73277c81d7d0",
+    "training-review-worklist.csv": "95323454845a7b157d17b85d87ff7fd3727ad89fc9f9879b5505c67f08ed03e8",
+    "validation-labeled.csv": "cd21ddda172dd0e79d80ad4c50ca2325aa6bd402fb82727236ce45062ffcf6ae",
+    "validation-quarantine.csv": "9720dfb8df5b71ce62583eb31f3c3fcda61c3ae8f49421d822fb9eca74941b65"
+  },
+  "audit_limits": {
+    "oversized-block-skips": 2831
+  },
+  "dataset_policy": {
+    "catalog": "0adc3bd6d0a0255c43bd0eeb8444667de5edda8e95fb8347e0b4f985e3fd220d",
+    "expected_input_sha256": {
+      "train": "ef342a98619c1847755a978cfb65b77e45584a608e9cbe68f251336844150b4b",
+      "validation": "73794c83ce17e7f215a87ef7fcc50ffa76a1126092fc97c89accf5611809d4e3"
+    },
+    "policy": {
+      "audit.py": "3e6ad9125628b6159d9bc320c3956451bd0269bc43b19b03c4c0ce920d726c35",
+      "label_development.py": "ddf2e393b5cc212033e5c5efd0cc91eff5a22aacb3a86adbfeb3b23770edbbf4",
+      "rules.py": "cef6e5d52540f33ce745500422eac11d2ee9402d7cae6257e38588fd93ad0e5a"
+    },
+    "prior_development": {
+      "dataset.json": "716a9461ac9a551137cabd466f4242dd3e354442b1f72289539becefb3efe519",
+      "matching-data-v1.json": "432124348376cf04ecf72719e9c80d9d12b4dcdac2775df0212cf8fbc59c4f90",
+      "matching-data-v2.json": "0ccf02f588ad3203d6cdcc6561b98703ec650349960ae1dbcef698b08a779b62",
+      "regional-matching-v1.json": "cfb51b6bc867030cfd36ec41b8f3cfde853b506c718d915409dc4c7c51c7c4a5",
+      "semantic-data-v3.json": "0adc3bd6d0a0255c43bd0eeb8444667de5edda8e95fb8347e0b4f985e3fd220d"
+    },
+    "rules": "f0711f6c006356dcb32b405d25b1709db057bd8f01a3fd526032542f825fec0f"
+  },
+  "discovery_status_counts": {
+    "legacy-unobserved": 8,
+    "supported": 338,
+    "training-singleton": 67
+  },
+  "independent_label_confirmation": false,
+  "input_sha256": {
+    "train": "ef342a98619c1847755a978cfb65b77e45584a608e9cbe68f251336844150b4b",
+    "validation": "73794c83ce17e7f215a87ef7fcc50ffa76a1126092fc97c89accf5611809d4e3"
+  },
+  "legacy_ids_preserved": 48,
+  "ontology_frozen_before_validation_sha256": "1c4c52f1875d6b7160946d0ab9d3b9372ae4cf05ffd1907c58aab625ea039666",
+  "prior_development": {
+    "dataset.json": 1535,
+    "matching-data-v1.json": 1317,
+    "matching-data-v2.json": 2411,
+    "regional-matching-v1.json": 2321,
+    "semantic-data-v3.json": 2695
+  },
+  "prior_development_unique_barcodes": 2125,
+  "prior_development_unique_title_keys": 4560,
+  "readiness": "DEVELOPMENT_WEAK_LABELS_PENDING_REVIEW",
+  "scope": "TRAINING_AND_VALIDATION_DEVELOPMENT_ONLY",
+  "sources_and_terms": {
+    "Azerbaijani supermarket": "Exact dataset publisher and redistribution terms unverified",
+    "Open Beauty Facts": "Open Facts source; snapshot terms verification pending",
+    "Open Food Facts": "ODbL source; derivative terms review",
+    "Open Pet Food Facts": "Open Facts source; snapshot terms verification pending",
+    "Open Products Facts": "Open Facts source; snapshot terms verification pending",
+    "PriceCatcher": "Publisher catalogue CC BY 4.0; snapshot attribution required"
+  },
+  "training_performed": false,
+  "version": "platera-ingredient-labels-v1.1"
+}

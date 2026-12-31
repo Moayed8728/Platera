@@ -1,0 +1,42 @@
+# Culinary identity proposals screened against sanitized training evidence.
+virgin-olive-oil|virgin olive oil|oils/plant/olive|virgin-olive-oils|fr=huile d olive vierge;es=aceite de oliva virgen;ms=minyak zaitun dara
+white-ham|white ham|proteins/meat/cured|white-hams|fr=jambon blanc;es=jamon cocido
+chipolata|chipolata sausage|proteins/meat/sausage|chipolatas|fr=chipolata~chipolatas;en=chipolatas
+grana-padano|grana padano|dairy/cheeses/hard|grana-padano~grana-padano-cheeses|it=grana padano
+pecorino-romano|pecorino romano|dairy/cheeses/hard|pecorino-romano|it=pecorino romano
+saint-nectaire|saint nectaire|dairy/cheeses/pressed|saint-nectaire|fr=saint nectaire
+tomme-de-savoie|tomme de savoie|dairy/cheeses/pressed|tomme-de-savoie|fr=tomme de savoie
+bleu-d-auvergne|bleu d auvergne|dairy/cheeses/blue|bleu-d-auvergne|fr=bleu d auvergne
+taleggio|taleggio|dairy/cheeses/washed|taleggio|it=taleggio
+cantal|cantal cheese|dairy/cheeses/pressed|cantals~cantal|fr=cantal~cantal entre deux
+abondance|abondance cheese|dairy/cheeses/pressed|abondance-cheeses|fr=fromage abondance
+scamorza|scamorza|dairy/cheeses/stretched|scamorza|it=scamorza
+fromage-frais|fromage frais|dairy/cheeses/fresh|fromages-frais|fr=fromage frais
+sheep-milk-yogurt|plain sheep milk yogurt|dairy/yogurt/sheep|sheep-milk-yogurts|en=sheep yoghurt;fr=yaourt nature au lait de brebis
+goat-milk-yogurt|plain goat milk yogurt|dairy/yogurt/goat|goat-milk-yogurts|en=goat yoghurt;fr=yaourt nature au lait de chevre
+sherry-vinegar|sherry vinegar|seasoning/vinegar/wine|sherry-vinegars|es=vinagre de jerez;fr=vinaigre de xeres
+verjuice|verjuice|seasoning/acids/grape|verjuices|fr=verjus;en=verjus
+salsa-verde|salsa verde|seasoning/sauces/herb|salsa-verde|en=green salsa;es=salsa verde
+red-pesto|red pesto|seasoning/sauces/herb|red-pestos|it=pesto rosso;fr=pesto rouge;en=pesto rosso
+whole-olive|whole mixed olives|preserved/vegetables/brined|mixed-olives|fr=melange d olives;en=mixed olives
+anchovy-paste|anchovy paste|seasoning/paste/fish|anchovy-pastes|fr=pate d anchois;it=pasta d acciughe
+salmon-roe|salmon roe|proteins/seafood/roe|salmon-roes|fr=oeufs de saumon;ja=いくら;en=salmon eggs
+mullet-roe|dried mullet roe|proteins/seafood/roe|bottargas|it=bottarga di muggine;fr=poutargue
+crab-stick|surimi crab stick|proteins/seafood/processed|surimi~crab-sticks|en=crab sticks~surimi;fr=batonnets de surimi;ms=jejari ketam
+canned-cockle|canned cockles|preserved/seafood/canned|canned-cockles|fr=coques en conserve;es=berberechos al natural
+bonito-flake|dried bonito flakes|proteins/seafood/dried|bonito-flakes|en=bonito flakes;ja=かつお節
+yuzu-juice|yuzu juice|seasoning/acids/citrus|yuzu-juices|fr=jus de yuzu;ja=ゆず果汁
+chicory-root-powder|chicory root powder|seasoning/powder/root|chicory-root-powders|fr=poudre de racine de chicoree
+konjac-noodle|konjac noodles|grains/pasta/konjac|shirataki-noodles~konjac-noodles|en=shirataki noodles;fr=nouilles de konjac;ja=しらたき
+buckwheat-pasta|buckwheat pasta|grains/pasta/buckwheat|buckwheat-pastas|fr=pates au sarrasin
+cream-of-tartar|cream of tartar|baking/leavening/acid|cream-of-tartar|ms=krim tartar;fr=creme de tartre
+date-syrup|date syrup|baking/sweeteners/fruit|date-syrups|fr=sirop de dattes;ms=sirap kurma
+gula-melaka|palm sugar gula melaka|baking/sweeteners/palm|palm-sugars|ms=gula melaka~gula kabung;en=gula melaka;id=gula aren
+sambal-oelek|sambal oelek|seasoning/paste/chili|sambal-oelek|id=sambal ulek;ms=sambal oelek
+calamansi|calamansi|produce/fruits/citrus|calamansis|ms=limau kasturi;id=jeruk kesturi;en=calamondin
+galangal-powder|ground galangal|seasoning/spices/ground|galangal-powders|ms=serbuk lengkuas;id=bubuk lengkuas;en=galangal powder
+shrimp-paste-powder|shrimp paste powder|seasoning/powder/seafood|shrimp-paste-powders|ms=serbuk belacan;id=terasi bubuk
+black-glutinous-rice|black glutinous rice|grains/rice/glutinous|black-glutinous-rices|ms=beras pulut hitam;id=beras ketan hitam
+roasted-rice-powder|roasted rice powder|grains/flour/rice|roasted-rice-powders|en=toasted rice powder;th=ข้าวคั่ว
+mung-bean-starch|mung bean starch|grains/starch/legume|mung-bean-starches|ms=tepung kacang hijau;id=tepung hunkwe
+bean-curd-skin|dried bean curd skin|proteins/plant/soy|dried-bean-curd-skins|en=bean curd skin~dried yuba;ms=kulit tauhu kering;id=kembang tahu

@@ -1,0 +1,12 @@
+{
+  "artifact_sha256": {
+    "PLATERA-ingredient-ontology.pdf": "12c3be0e528d090970ce1ff76719d5e51dd2f59d992eb18e181e495933b2022f",
+    "architecture.png": "88fb25fb966a4022dbb38c2db51e81f4e6b437e1a8c691583ff911a98ed74acb",
+    "concept-coverage.png": "5258e1b4ec91edb1e377e5a814d0370f3d07fa1ca9e37add58ce119ee5614033",
+    "dataset-summary.png": "7af604a0eb9fa8a65f7ef2cd241f8c1131f4ceb8e9a7e1a5948e071cf167147f",
+    "integrity-and-audit.png": "6985e06e3827087ea9c935c2f18bac045c40dc3c3053fbd6801592ce5bf92874",
+    "source-and-language.png": "589e47be425943efe0adb86f706376cbcdd0c7df8d6c25d3d8d591d9a69963b0"
+  },
+  "dataset_manifest_sha256": "d94c3617c121ef481d2fb50a386cc474257aa137fabd1f5da636c7544f71d033",
+  "report_script_sha256": "8e33d83acc43b2b16ea5f81c1567ccb19dab4eb3b0081b0a4a441e752bacdb7f"
+}

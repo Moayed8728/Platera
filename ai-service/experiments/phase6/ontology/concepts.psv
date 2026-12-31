@@ -1,0 +1,470 @@
+# id|canonical name|hierarchy|exact source tags (without en:)|language=aliases separated by ~
+broccoli|broccoli|produce/vegetables/brassicas|broccolis|ms=brokoli;fr=brocoli~brocolis;az=brokoli
+cabbage|cabbage|produce/vegetables/brassicas|cabbages|ms=kubis bulat~kubis panjang;fr=chou vert;de=weisskohl
+red-cabbage|red cabbage|produce/vegetables/brassicas|red-cabbages|ms=kubis merah;fr=chou rouge;de=rotkohl
+cauliflower|cauliflower|produce/vegetables/brassicas|cauliflowers|ms=kubis bunga~bunga kubis;fr=chou fleur;de=blumenkohl
+brussels-sprout|Brussels sprouts|produce/vegetables/brassicas|brussels-sprouts|fr=choux de bruxelles;de=rosenkohl
+kale|kale|produce/vegetables/brassicas|kale|fr=chou kale;de=grunkohl
+bok-choy|bok choy|produce/vegetables/brassicas|pak-choi~bok-choy|en=pak choi~pak choy;ms=sawi senduk;zh=小白菜~青江菜
+spinach|spinach|produce/vegetables/leafy|spinaches|ms=bayam;fr=epinards;es=espinacas;de=spinat;az=ispanaq
+water-spinach|water spinach|produce/vegetables/leafy|water-spinach|ms=kangkong~kangkung;en=water morning glory
+lettuce|lettuce|produce/vegetables/leafy|lettuces|ms=daun salad~selada;fr=laitue;es=lechuga
+iceberg-lettuce|iceberg lettuce|produce/vegetables/leafy|iceberg-lettuces|fr=laitue iceberg;de=eisbergsalat
+romaine-lettuce|romaine lettuce|produce/vegetables/leafy|romaine-lettuces|fr=laitue romaine
+arugula|arugula|produce/vegetables/leafy|arugula~rocket-leaves|en=rocket leaves;fr=roquette;it=rucola
+endive|endive|produce/vegetables/leafy|endives|fr=endives
+swiss-chard|Swiss chard|produce/vegetables/leafy|chards|fr=blettes~bettes
+carrot|carrot|produce/vegetables/roots|carrots|en=carrots;ms=lobak merah;fr=carotte~carottes;es=zanahoria~zanahorias;de=karotten
+potato|potato|produce/vegetables/tubers|potatoes|en=potatoes;ms=ubi kentang~kentang;fr=pomme de terre~pommes de terre;es=patata~patatas;de=kartoffeln;az=kartof
+sweet-potato|sweet potato|produce/vegetables/tubers|sweet-potatoes|en=sweet potatoes;ms=ubi keledek~keledek;fr=patate douce~patates douces;es=batata
+cassava|cassava|produce/vegetables/tubers|cassavas|ms=ubi kayu;fr=manioc;pt=mandioca
+taro|taro root|produce/vegetables/tubers|taros|ms=ubi keladi;en=taro;zh=芋頭~芋头
+yam|yam|produce/vegetables/tubers|yams|en=yams;fr=igname
+beetroot|beetroot|produce/vegetables/roots|beetroots|en=red beet~beets;fr=betteraves~betterave;de=rote bete;az=cugundur
+radish|radish|produce/vegetables/roots|radishes|en=radishes;fr=radis;az=turp
+daikon|daikon|produce/vegetables/roots|daikons|en=white radish;ms=lobak putih;zh=白萝卜~白蘿蔔
+turnip|turnip|produce/vegetables/roots|turnips|en=turnips;fr=navet~navets;es=nabo
+parsnip|parsnip|produce/vegetables/roots|parsnips|en=parsnips;fr=panais
+celeriac|celeriac|produce/vegetables/roots|celeriacs|en=celery root;fr=celeri rave;de=knollensellerie
+garlic|garlic|produce/vegetables/alliums|garlic|en=garlic cloves~garlic bulb;ms=bawang putih;fr=ail;es=ajo;de=knoblauch;az=sarimsaq
+garlic-powder|garlic powder|seasoning/spices/ground|garlic-powders|ms=serbuk bawang putih;fr=ail en poudre;es=ajo en polvo
+yellow-onion|yellow onion|produce/vegetables/alliums|yellow-onions|en=yellow onions;fr=oignon jaune~oignons jaunes
+white-onion|white onion|produce/vegetables/alliums|white-onions|en=white onions;fr=oignon blanc~oignons blancs
+red-onion|red onion|produce/vegetables/alliums|red-onions|en=red onions;ms=bawang besar merah;fr=oignon rouge~oignons rouges;es=cebolla roja
+shallot|shallot|produce/vegetables/alliums|shallots|en=shallots;ms=bawang merah kecil;fr=echalote~echalotes;es=chalotas
+spring-onion|spring onion|produce/vegetables/alliums|spring-onions|en=scallion~scallions~spring onions;ms=daun bawang;fr=oignon nouveau
+leek|leek|produce/vegetables/alliums|leeks|en=leeks;fr=poireau~poireaux;es=puerro
+tomato|tomato|produce/vegetables/fruiting|tomatoes|en=tomatoes~fresh tomatoes;ms=tomato segar;fr=tomates~tomate;es=tomates;de=tomaten;az=pomidor
+cherry-tomato|cherry tomato|produce/vegetables/fruiting|cherry-tomatoes|en=cherry tomatoes;fr=tomates cerises;es=tomate cherry
+canned-tomato|canned tomatoes|preserved/vegetables/canned|canned-tomatoes~peeled-tomatoes|en=tinned tomatoes~canned whole tomatoes~canned diced tomatoes;fr=tomates pelees~tomates en conserve;ms=tomato dalam tin
+tomato-paste|tomato paste|preserved/vegetables/puree|tomato-pastes~tomato-concentrates|fr=concentre de tomates~concentre de tomate;es=pasta de tomate;az=tomat pastasi
+tomato-puree|tomato puree|preserved/vegetables/puree|tomato-purees|fr=puree de tomates;es=pure de tomate
+tomato-passata|tomato passata|preserved/vegetables/puree|tomato-passata|en=passata;it=passata di pomodoro;fr=coulis de tomates
+sun-dried-tomato|sun-dried tomatoes|preserved/vegetables/dried|dried-tomatoes~sun-dried-tomatoes|en=sundried tomatoes;fr=tomates sechees;it=pomodori secchi
+cucumber|cucumber|produce/vegetables/fruiting|cucumbers|en=cucumbers;ms=timun;fr=concombre~concombres;es=pepino;az=xiyar
+eggplant|eggplant|produce/vegetables/fruiting|eggplants~aubergines|en=aubergine~aubergines~eggplants~brinjal;ms=terung;fr=aubergine;es=berenjena;az=badimcan
+zucchini|zucchini|produce/vegetables/fruiting|courgettes~zucchinis|en=courgette~courgettes;fr=courgettes;es=calabacin;it=zucchine
+pumpkin|pumpkin|produce/vegetables/fruiting|pumpkins|en=pumpkins;ms=labu kuning;fr=potiron~citrouille;es=calabaza;az=balqabaq
+butternut-squash|butternut squash|produce/vegetables/fruiting|butternut-squashes|fr=courge butternut
+bell-pepper|bell pepper|produce/vegetables/fruiting|sweet-peppers~bell-peppers|en=bell peppers~capsicum;fr=poivron~poivrons;es=pimiento dulce
+fresh-red-chili|fresh red chili|produce/vegetables/fruiting||en=fresh red chilli~fresh red chilies;ms=cili merah segar~cili merah hidup
+jalapeno|jalapeno pepper|produce/vegetables/fruiting|jalapeno-peppers|en=jalapenos~jalapeno;es=chiles jalapenos
+okra|okra|produce/vegetables/fruiting|okras|en=lady fingers;ms=bendi;fr=gombo~gombos;az=bamiye
+bitter-melon|bitter melon|produce/vegetables/fruiting|bitter-melons|en=bitter gourd;ms=peria
+asparagus|asparagus|produce/vegetables/stems|asparagus|fr=asperges;es=esparragos;de=spargel
+celery|celery|produce/vegetables/stems|celeries|en=celery stalks;ms=batang saderi;fr=celeri branche;es=apio
+fennel-bulb|fennel bulb|produce/vegetables/stems|fennel-bulbs|fr=bulbe de fenouil
+artichoke|artichoke|produce/vegetables/stems|artichokes|en=artichokes;fr=artichauts;es=alcachofas
+green-bean|green beans|produce/vegetables/pods|green-beans~fresh-green-beans~frozen-green-beans|en=string beans;ms=kacang buncis;fr=haricots verts;es=judias verdes
+green-pea|green peas|produce/vegetables/pods|peas~frozen-peas|en=garden peas;ms=kacang pis hijau;fr=petits pois;es=guisantes
+sweet-corn|sweet corn|produce/vegetables/kernels|sweet-corns|en=sweetcorn;ms=jagung manis;fr=mais doux;es=maiz dulce
+canned-corn|canned sweet corn|preserved/vegetables/canned|canned-corn~canned-sweet-corn|en=tinned sweetcorn;fr=mais doux en conserve
+canned-green-beans|canned green beans|preserved/vegetables/canned|canned-green-beans|fr=haricots verts en conserve
+canned-peas|canned green peas|preserved/vegetables/canned|canned-peas|fr=petits pois en conserve
+canned-artichoke|canned artichoke hearts|preserved/vegetables/canned|canned-artichokes|fr=coeurs d artichauts en conserve
+mung-bean-sprouts|mung bean sprouts|produce/vegetables/sprouts|mung-bean-sprouts|en=bean sprouts;ms=taugeh~tauge;fr=pousses de haricot mungo
+bamboo-shoots|bamboo shoots|produce/vegetables/stems|bamboo-shoots|ms=rebung;fr=pousses de bambou;zh=竹笋~竹筍
+hearts-of-palm|hearts of palm|preserved/vegetables/canned|canned-hearts-of-palm~hearts-of-palm|fr=coeurs de palmier;pt=palmito
+button-mushroom|button mushroom|produce/fungi/mushrooms|champignon-mushrooms~whole-champignon-mushrooms|en=white button mushrooms~button mushrooms;fr=champignons de paris;ms=cendawan butang
+canned-mushrooms|canned button mushrooms|preserved/fungi/canned|canned-champignon-mushrooms|fr=champignons de paris en conserve
+shiitake|shiitake mushroom|produce/fungi/mushrooms|shiitakes|en=shiitake~shiitake mushrooms;ms=cendawan shiitake
+oyster-mushroom|oyster mushroom|produce/fungi/mushrooms|oyster-mushrooms|en=oyster mushrooms;ms=cendawan tiram;fr=pleurotes
+enoki|enoki mushroom|produce/fungi/mushrooms|enoki-mushrooms|en=enoki;ms=cendawan enoki
+porcini|porcini mushroom|produce/fungi/mushrooms|porcini-mushrooms|en=porcini;fr=cepes;it=funghi porcini
+wood-ear|wood ear mushroom|produce/fungi/mushrooms|wood-ear-mushrooms|en=black fungus;ms=cendawan telinga kera
+apple|apple|produce/fruits/pome|apples|en=apples;ms=buah epal~epal;fr=pomme~pommes;es=manzana;de=apfel;az=alma
+pear|pear|produce/fruits/pome|pears|en=pears;ms=buah pir;fr=poire~poires;es=pera;az=armud
+quince|quince|produce/fruits/pome|quinces|fr=coing;az=heyva
+banana|banana|produce/fruits/tropical|bananas|en=bananas;ms=pisang;fr=banane~bananes;es=platano~banano;az=banan
+plantain|plantain|produce/fruits/tropical|plantains|en=cooking banana;fr=banane plantain;es=platano macho
+mango|mango|produce/fruits/tropical|mangoes~mangos|en=mangoes;ms=mangga;fr=mangue~mangues;es=mangos
+pineapple|pineapple|produce/fruits/tropical|pineapples|en=pineapples;ms=nenas~nanas;fr=ananas;es=pina;az=ananas
+papaya|papaya|produce/fruits/tropical|papayas|ms=betik;fr=papaye
+avocado|avocado|produce/fruits/tropical|avocados|en=avocados;ms=buah avokado;fr=avocat~avocats;es=aguacate
+jackfruit|jackfruit|produce/fruits/tropical|jackfruits|ms=nangka;fr=jacquier
+durian|durian|produce/fruits/tropical|durians|ms=buah durian
+rambutan|rambutan|produce/fruits/tropical|rambutans|ms=buah rambutan
+dragon-fruit|dragon fruit|produce/fruits/tropical|dragon-fruits|en=pitaya;ms=buah naga
+guava|guava|produce/fruits/tropical|guavas|ms=jambu batu;fr=goyave;es=guayaba
+passion-fruit|passion fruit|produce/fruits/tropical|passion-fruits|ms=buah markisa;fr=fruit de la passion;es=maracuya
+whole-coconut|coconut flesh|produce/fruits/tropical|coconuts|ms=isi kelapa;fr=noix de coco entiere
+grated-coconut|grated coconut|preserved/fruits/dried|grated-coconut|en=desiccated coconut~shredded coconut;ms=kelapa parut;fr=noix de coco rapee
+lychee|lychee|produce/fruits/tropical|lychees|en=litchi;ms=laici;fr=litchis
+orange|orange fruit|produce/fruits/citrus|oranges|en=oranges;ms=buah oren;fr=oranges;es=naranja;az=portagal
+mandarin|mandarin orange|produce/fruits/citrus|mandarins~clementines|en=clementines~mandarins;ms=limau mandarin;fr=clementines~mandarines;az=mandarin
+lemon|lemon|produce/fruits/citrus|lemons|en=lemons;ms=buah lemon;fr=citron~citrons;es=limon;az=limon
+lime|lime fruit|produce/fruits/citrus|limes|en=limes;ms=limau nipis;fr=citron vert~citrons verts;es=lima acida
+calamansi|calamansi|produce/fruits/citrus|calamansis|ms=limau kasturi;en=calamondin
+grapefruit|grapefruit|produce/fruits/citrus|grapefruits|fr=pamplemousse;es=toronja
+pomelo|pomelo|produce/fruits/citrus|pomelos|ms=limau bali;fr=pomelo
+strawberry|strawberry|produce/fruits/berries|strawberries|en=strawberries;ms=buah strawberi;fr=fraise~fraises;es=fresa
+blueberry|blueberry|produce/fruits/berries|blueberries|en=blueberries;fr=myrtilles;es=arandanos azules
+raspberry|raspberry|produce/fruits/berries|raspberries|en=raspberries;fr=framboises;es=frambuesas
+blackberry|blackberry|produce/fruits/berries|blackberries|en=blackberries;fr=mures;es=moras
+cranberry|cranberry|produce/fruits/berries|cranberries|en=cranberries;fr=canneberges
+grape|grape|produce/fruits/berries|grapes|en=grapes;ms=buah anggur;fr=raisins frais;es=uvas;az=uzum
+peach|peach|produce/fruits/stone|peaches|en=peaches;fr=peche~peches;es=melocoton;az=saftali
+nectarine|nectarine|produce/fruits/stone|nectarines|en=nectarines
+plum|plum|produce/fruits/stone|plums|en=plums;fr=prunes;es=ciruelas;az=gavali
+apricot|apricot|produce/fruits/stone|apricots|en=apricots;fr=abricots;es=albaricoques;az=erik
+cherry|cherry fruit|produce/fruits/stone|cherries|en=cherries;fr=cerises;es=cerezas;az=gilas
+watermelon|watermelon|produce/fruits/melons|watermelons|ms=tembikai;fr=pasteque;es=sandia;az=qarpiz
+cantaloupe|cantaloupe|produce/fruits/melons|cantaloupes|en=rockmelon;fr=melon cantaloup
+kiwifruit|kiwifruit|produce/fruits/other|kiwifruits|en=kiwi fruit;fr=kiwis;ms=buah kiwi
+pomegranate|pomegranate|produce/fruits/other|pomegranates|ms=buah delima;fr=grenade;es=granada
+fig|fig fruit|produce/fruits/other|figs|en=fresh figs;fr=figues fraiches;az=encir
+date-fruit|whole dates|preserved/fruits/dried|dates|en=pitted dates~dried dates;ms=buah kurma;fr=dattes;az=xurma
+raisins|raisins|preserved/fruits/dried|raisins|en=sultanas~dried grapes;ms=kismis;fr=raisins secs;az=kismis
+prunes|prunes|preserved/fruits/dried|prunes|en=dried plums;fr=pruneaux
+dried-apricot|dried apricots|preserved/fruits/dried|dried-apricots|fr=abricots secs
+dried-cranberry|dried cranberries|preserved/fruits/dried|dried-cranberries|fr=canneberges sechees
+canned-peaches|canned peaches|preserved/fruits/canned|canned-peaches|en=tinned peaches;fr=peches en conserve
+canned-pineapple|canned pineapple|preserved/fruits/canned|canned-pineapples|en=tinned pineapple;fr=ananas en conserve
+ginger|fresh ginger|seasoning/aromatics/roots|ginger~gingers|en=ginger root~raw ginger;ms=halia segar~halia;fr=gingembre frais;es=jengibre fresco;az=zencefil
+ground-ginger|ground ginger|seasoning/spices/ground|ground-ginger~ginger-powders|en=ginger powder;ms=serbuk halia;fr=gingembre moulu~gingembre en poudre;es=jengibre molido
+galangal|galangal|seasoning/aromatics/roots|galangals|ms=lengkuas;fr=galanga
+lemongrass|lemongrass|seasoning/aromatics/stems|lemongrasses|en=lemon grass;ms=serai;fr=citronnelle
+turmeric-root|fresh turmeric|seasoning/aromatics/roots||en=turmeric root;ms=kunyit hidup;fr=curcuma frais
+turmeric-powder|ground turmeric|seasoning/spices/ground|turmeric-powders~turmeric|en=turmeric powder;ms=serbuk kunyit;fr=curcuma moulu~curcuma en poudre;es=curcuma molida
+black-pepper|black pepper|seasoning/spices/pepper|black-peppers|en=ground black pepper~black peppercorns;ms=lada hitam;fr=poivre noir;es=pimienta negra;az=qara istiot
+white-pepper|white pepper|seasoning/spices/pepper|white-peppers|en=ground white pepper;ms=lada putih;fr=poivre blanc
+dried-chili|dried chili|seasoning/spices/chili|dried-chili-peppers|en=dried chilli~dried chillies~dried chili peppers;ms=cili kering;fr=piments seches
+chili-flakes|chili flakes|seasoning/spices/chili|chili-flakes|en=crushed red pepper~chilli flakes;ms=empingan cili;az=pul biber
+paprika|paprika|seasoning/spices/chili|paprika|en=sweet paprika~paprika powder;ms=serbuk paprika;fr=paprika doux
+smoked-paprika|smoked paprika|seasoning/spices/chili|smoked-paprika|fr=paprika fume;es=pimenton ahumado
+cayenne|cayenne pepper|seasoning/spices/chili|cayenne-peppers|fr=piment de cayenne
+cumin|cumin|seasoning/spices/seeds|cumin|en=cumin seeds~ground cumin;ms=jintan putih;fr=cumin moulu~graines de cumin;az=zira
+coriander-seed|coriander seed|seasoning/spices/seeds|coriander-seeds|en=coriander seeds~ground coriander;ms=biji ketumbar~serbuk ketumbar;fr=graines de coriandre
+fennel-seed|fennel seed|seasoning/spices/seeds|fennel-seeds|en=fennel seeds;ms=jintan manis;fr=graines de fenouil
+mustard-seed|mustard seed|seasoning/spices/seeds|mustard-seeds|en=mustard seeds;ms=biji sawi;fr=graines de moutarde
+fenugreek|fenugreek seed|seasoning/spices/seeds|fenugreek-seeds|en=fenugreek seeds;ms=halba~biji halba;fr=graines de fenugrec
+caraway|caraway seed|seasoning/spices/seeds|caraway-seeds|en=caraway seeds;fr=graines de carvi
+cinnamon|cinnamon|seasoning/spices/bark|cinnamon|en=ground cinnamon~cinnamon sticks;ms=kayu manis~serbuk kayu manis;fr=cannelle;es=canela;az=darcin
+clove-spice|cloves|seasoning/spices/whole|cloves|en=whole cloves~ground cloves;ms=bunga cengkih;fr=clous de girofle;az=mixek
+green-cardamom|green cardamom|seasoning/spices/whole|green-cardamoms|en=cardamom pods;ms=buah pelaga;fr=cardamome verte
+star-anise|star anise|seasoning/spices/whole|star-anises|ms=bunga lawang;fr=anis etoile~badiane;zh=八角
+anise-seed|anise seed|seasoning/spices/seeds|anise-seeds|en=aniseed;fr=anis vert
+nutmeg|nutmeg|seasoning/spices/whole|nutmegs|en=ground nutmeg;ms=buah pala;fr=noix de muscade;es=nuez moscada
+allspice|allspice|seasoning/spices/whole|allspices|en=pimento berries;fr=piment de la jamaique
+saffron|saffron|seasoning/spices/whole|saffrons|en=saffron threads;fr=safran;az=zeferan
+sumac|sumac|seasoning/spices/ground|sumacs|fr=sumac moulu;az=sumaq
+curry-powder|curry powder|seasoning/blends/dry|curry-powders|ms=serbuk kari;fr=curry en poudre;az=karri tozu
+garam-masala|garam masala|seasoning/blends/dry|garam-masala|ms=rempah garam masala
+five-spice|five-spice powder|seasoning/blends/dry|five-spice-powders|en=chinese five spice;ms=serbuk lima rempah;zh=五香粉
+cajun-seasoning|Cajun seasoning|seasoning/blends/dry|cajun-seasonings|fr=melange cajun
+basil|basil|seasoning/herbs/leaves|basils|en=basil leaves;fr=basilic;es=albahaca;az=reyhan
+oregano|oregano|seasoning/herbs/leaves|oreganos|fr=origan;es=oregano
+thyme|thyme|seasoning/herbs/leaves|thymes|fr=thym;es=tomillo;az=keklikotu
+rosemary|rosemary|seasoning/herbs/leaves|rosemaries|fr=romarin;es=romero
+parsley|parsley|seasoning/herbs/leaves|parsleys|en=parsley leaves;ms=daun pasli;fr=persil;es=perejil;az=ceferi
+cilantro|coriander leaves|seasoning/herbs/leaves|coriander-leaves|en=cilantro~fresh coriander;ms=daun ketumbar;fr=coriandre fraiche;es=cilantro;az=kesnis
+dill|dill|seasoning/herbs/leaves|dills|en=dill weed;fr=aneth;es=eneldo;az=suyud
+mint|mint leaves|seasoning/herbs/leaves|mints|en=fresh mint;ms=daun pudina;fr=menthe fraiche;es=hierbabuena;az=nane
+bay-leaf|bay leaves|seasoning/herbs/leaves|bay-leaves|en=bay leaf;fr=feuilles de laurier;az=defne yarpaqi
+curry-leaf|curry leaves|seasoning/herbs/leaves|curry-leaves|en=curry leaf;ms=daun kari
+makrut-lime-leaf|makrut lime leaves|seasoning/herbs/leaves||en=kaffir lime leaves;ms=daun limau purut
+pandan-leaf|pandan leaves|seasoning/herbs/leaves|pandan-leaves|en=pandan leaf;ms=daun pandan
+chive|chives|seasoning/herbs/leaves|chives|ms=daun kucai;fr=ciboulette
+sage|sage leaves|seasoning/herbs/leaves|sages|fr=feuilles de sauge;es=hojas de salvia
+tarragon|tarragon|seasoning/herbs/leaves|tarragons|fr=estragon;az=terxun
+table-salt|table salt|seasoning/minerals/salt|table-salts|en=iodized salt~iodised salt;ms=garam halus~garam meja;fr=sel de table;az=xorek duzu
+sea-salt|sea salt|seasoning/minerals/salt|sea-salts|ms=garam laut;fr=sel marin~sel de mer;es=sal marina
+msg|monosodium glutamate|seasoning/minerals/umami|monosodium-glutamate|en=msg;ms=mononatrium glutamat;fr=glutamate monosodique
+white-rice|white rice|grains/rice/white|white-rices|ms=beras putih;fr=riz blanc;es=arroz blanco
+brown-rice|brown rice|grains/rice/wholegrain|brown-rices|ms=beras perang;fr=riz complet~riz brun;es=arroz integral
+basmati-rice|basmati rice|grains/rice/aromatic|basmati-rices|en=basmati;ms=beras basmati;fr=riz basmati;es=arroz basmati;az=basmati duyu
+jasmine-rice|jasmine rice|grains/rice/aromatic|jasmine-rice~jasmine-rices|en=thai jasmine rice;ms=beras wangi melati;fr=riz jasmin;es=arroz jazmin
+glutinous-rice|glutinous rice|grains/rice/sticky|glutinous-rices|en=sticky rice~sweet rice;ms=beras pulut;fr=riz gluant
+arborio-rice|Arborio rice|grains/rice/risotto|arborio-rices|en=arborio;fr=riz arborio;it=riso arborio
+black-rice|black rice|grains/rice/wholegrain|black-rices|ms=beras hitam;fr=riz noir
+wild-rice|wild rice|grains/rice/other|wild-rices|fr=riz sauvage;es=arroz salvaje
+quinoa|quinoa|grains/pseudocereals/whole|quinoas|ms=biji quinoa;fr=graines de quinoa
+bulgur|bulgur wheat|grains/wheat/cracked|bulgurs|en=bulgur;fr=boulgour;az=bulqur
+couscous|plain couscous|grains/wheat/couscous|couscous-grains|en=couscous grains;fr=semoule de couscous
+rolled-oats|rolled oats|grains/oats/rolled|rolled-oats~oat-flakes|en=oat flakes~porridge oats;ms=oat gulung;fr=flocons d avoine;de=haferflocken
+steel-cut-oats|steel-cut oats|grains/oats/cut|steel-cut-oats|en=irish oats
+barley|pearl barley|grains/barley/pearled|pearled-barleys|en=pearled barley;ms=barli mutiara;fr=orge perle;az=arpa yarmasi
+millet|millet|grains/millet/whole|millets|fr=graines de millet;az=dari
+buckwheat|buckwheat groats|grains/pseudocereals/whole|buckwheat-groats|en=buckwheat~kasha;fr=sarrasin en grains;az=qarabasaq~qrecka
+rye-flour|rye flour|grains/flour/rye|rye-flours|fr=farine de seigle;de=roggenmehl
+wheat-flour|wheat flour|grains/flour/wheat|wheat-flours~cereal-wheat-flours|en=plain flour~white flour~all purpose flour;ms=tepung gandum;fr=farine de ble~farine de froment;es=harina de trigo;de=weizenmehl;az=bugda unu
+whole-wheat-flour|whole wheat flour|grains/flour/wheat|whole-wheat-flours|en=wholemeal flour;ms=tepung gandum penuh;fr=farine complete de ble
+self-raising-flour|self-raising flour|grains/flour/wheat|self-raising-flours|en=self rising flour;ms=tepung naik sendiri
+bread-flour|bread flour|grains/flour/wheat|bread-flours|en=strong bread flour;ms=tepung roti
+rice-flour|rice flour|grains/flour/rice|rice-flours|ms=tepung beras;fr=farine de riz;es=harina de arroz
+glutinous-rice-flour|glutinous rice flour|grains/flour/rice|glutinous-rice-flours|ms=tepung pulut;fr=farine de riz gluant
+corn-flour|corn flour|grains/flour/corn|maize-flours~corn-flours|en=maize flour;fr=farine de mais;es=harina de maiz
+cornstarch|cornstarch|grains/starch/corn|corn-starches|en=corn starch;ms=tepung jagung~kanji jagung;fr=fecule de mais~amidon de mais;es=almidon de maiz;az=qaridali nisastasi
+tapioca-starch|tapioca starch|grains/starch/cassava|tapioca-starches|en=tapioca flour~cassava starch;ms=tepung ubi kayu;fr=fecule de manioc
+potato-starch|potato starch|grains/starch/potato|potato-starches|ms=kanji kentang;fr=fecule de pomme de terre;de=kartoffelstarke
+chickpea-flour|chickpea flour|grains/flour/legume|chickpea-flours|en=gram flour~besan;ms=tepung kacang kuda;fr=farine de pois chiches
+semolina|durum wheat semolina|grains/flour/wheat|durum-wheat-semolinas|en=durum semolina;ms=tepung suji;fr=semoule de ble dur;it=semola di grano duro
+buckwheat-flour|buckwheat flour|grains/flour/pseudocereal|buckwheat-flours|fr=farine de sarrasin
+oat-flour|oat flour|grains/flour/oat|oat-flours|fr=farine d avoine
+almond-flour|almond flour|grains/flour/nut|almond-flours|en=ground almonds;fr=poudre d amandes~farine d amande
+coconut-flour|coconut flour|grains/flour/fruit|coconut-flours|fr=farine de coco
+spaghetti|spaghetti|grains/pasta/wheat|spaghetti|fr=spaghettis;az=spagetti
+penne|penne pasta|grains/pasta/wheat|penne|en=penne;it=penne rigate
+fusilli|fusilli pasta|grains/pasta/wheat|fusilli|en=fusilli
+macaroni|macaroni|grains/pasta/wheat|macaroni|en=macaroni pasta;fr=macaronis;az=makaron
+linguine|linguine|grains/pasta/wheat|linguine|en=linguine pasta
+tagliatelle|tagliatelle|grains/pasta/wheat|tagliatelle|en=tagliatelle pasta
+lasagna-sheets|lasagna sheets|grains/pasta/wheat|lasagna-sheets|en=lasagne sheets;fr=feuilles de lasagne
+orzo|orzo pasta|grains/pasta/wheat|orzo|en=risoni
+udon|udon noodles|grains/pasta/wheat|udon|en=udon;ja=うどん
+soba|soba noodles|grains/pasta/buckwheat|soba|en=soba;ja=そば
+glass-noodles|mung bean glass noodles|grains/pasta/legume|cellophane-noodles|en=cellophane noodles~mung bean noodles;ms=suun~bihun kaca
+rice-vermicelli|rice vermicelli|grains/pasta/rice|rice-vermicelli|ms=bihun;fr=vermicelles de riz;zh=米粉
+flat-rice-noodles|flat rice noodles|grains/pasta/rice|flat-rice-noodles|en=wide rice noodles;ms=kuetiau~kuey teow;zh=河粉
+yellow-noodles|yellow noodles|grains/pasta/wheat|yellow-noodles|ms=mi kuning~mee kuning
+chicken-breast|chicken breast|proteins/poultry/chicken|chicken-breasts|en=chicken breasts~chicken breast fillet;ms=dada ayam;fr=blanc de poulet~filet de poulet;es=pechuga de pollo;az=toyuq filesi
+chicken-thigh|chicken thigh|proteins/poultry/chicken|chicken-thighs|en=chicken thighs;ms=paha ayam~peha ayam;fr=haut de cuisse de poulet;es=contramuslo de pollo
+whole-chicken|whole chicken|proteins/poultry/chicken|whole-chickens|ms=ayam seekor~ayam bulat;fr=poulet entier;es=pollo entero
+chicken-wing|chicken wings|proteins/poultry/chicken|chicken-wings|en=chicken wing;ms=sayap ayam;fr=ailes de poulet;es=alitas de pollo;az=toyuq qanadi
+chicken-drumstick|chicken drumsticks|proteins/poultry/chicken|chicken-drumsticks|en=chicken drumstick;fr=pilons de poulet
+chicken-liver|chicken liver|proteins/poultry/offal|chicken-livers|en=chicken livers;ms=hati ayam;fr=foies de poulet;az=toyuq qara ciyeri
+turkey-breast|turkey breast|proteins/poultry/turkey|turkey-breasts|fr=blanc de dinde~filet de dinde;es=pechuga de pavo
+whole-turkey|whole turkey|proteins/poultry/turkey|whole-turkeys|fr=dinde entiere
+duck-breast|duck breast|proteins/poultry/duck|duck-breasts|fr=magret de canard~filet de canard
+beef-brisket|beef brisket|proteins/meat/beef|beef-briskets|en=brisket of beef;ms=brisket lembu;fr=poitrine de boeuf
+beef-mince|minced beef|proteins/meat/beef|ground-beef-preparations~ground-beef-steaks~fresh-ground-beef-steaks|en=ground beef~beef mince~mince beef;ms=daging lembu cincang~daging lembu kisar;fr=boeuf hache~viande bovine hachee;es=carne picada de vacuno;az=dana qiymesi
+beef-tenderloin|beef tenderloin|proteins/meat/beef|beef-tenderloins|en=filet mignon of beef;fr=filet de boeuf;es=solomillo de ternera
+beef-ribeye|beef ribeye|proteins/meat/beef|beef-ribeyes|en=rib eye steak~ribeye steak;fr=entrecote de boeuf
+beef-sirloin|beef sirloin|proteins/meat/beef|beef-sirloins|en=sirloin steak;fr=faux filet de boeuf
+beef-shank|beef shank|proteins/meat/beef|beef-shanks|en=beef shin;fr=jarret de boeuf
+beef-liver|beef liver|proteins/meat/offal|beef-livers|ms=hati lembu;fr=foie de boeuf
+lamb-shoulder|lamb shoulder|proteins/meat/lamb|lamb-shoulders|ms=bahu kambing;fr=epaule d agneau;es=paletilla de cordero
+lamb-leg|leg of lamb|proteins/meat/lamb|lamb-legs|en=lamb leg;fr=gigot d agneau;es=pierna de cordero
+lamb-chops|lamb chops|proteins/meat/lamb|lamb-chops|fr=cotelettes d agneau;es=chuletas de cordero
+ground-lamb|minced lamb|proteins/meat/lamb|ground-lamb|en=ground lamb~lamb mince;fr=agneau hache
+pork-belly|pork belly|proteins/meat/pork|pork-bellies|fr=poitrine de porc;es=panceta fresca
+pork-loin|pork loin|proteins/meat/pork|pork-loins|en=pork loin roast;fr=longe de porc;es=lomo de cerdo
+pork-tenderloin|pork tenderloin|proteins/meat/pork|pork-tenderloins|fr=filet mignon de porc;es=solomillo de cerdo
+pork-mince|minced pork|proteins/meat/pork|ground-pork|en=ground pork~pork mince;fr=porc hache
+bacon|bacon|proteins/meat/cured|bacons|en=streaky bacon~smoked bacon;fr=lard fume
+ham|cooked ham|proteins/meat/cured|cooked-hams~white-hams|en=ham~sliced cooked ham;fr=jambon cuit~jambon blanc;es=jamon cocido
+prosciutto|prosciutto|proteins/meat/cured|prosciuttos|en=prosciutto crudo;fr=jambon de parme;it=prosciutto di parma
+pancetta|pancetta|proteins/meat/cured|pancettas|it=pancetta tesa
+chorizo|chorizo|proteins/meat/sausage|chorizos|en=chorizo sausage;es=chorizo
+chicken-egg|chicken egg|proteins/eggs/chicken|hen-eggs~chicken-eggs|en=chicken eggs~hen eggs;ms=telur ayam;fr=oeufs de poule;es=huevos de gallina;az=toyuq yumurtasi
+duck-egg|duck egg|proteins/eggs/duck|duck-eggs|en=duck eggs;ms=telur itik;fr=oeufs de cane
+quail-egg|quail eggs|proteins/eggs/quail|quail-eggs|en=quail egg;ms=telur puyuh;fr=oeufs de caille;az=bildircin yumurtasi
+salted-egg|salted egg|proteins/eggs/preserved|salted-eggs|en=salted duck egg~salted eggs;ms=telur masin;zh=咸鸭蛋~鹹鴨蛋
+egg-whites|liquid egg whites|proteins/eggs/components|egg-whites|en=egg whites;ms=putih telur;fr=blancs d oeufs
+prawn|prawn|proteins/seafood/crustaceans|prawns~shrimps|en=prawns~raw shrimp;ms=udang~udang putih;fr=crevettes~crevettes crues;es=gambas;az=krevet
+crab|crab meat|proteins/seafood/crustaceans|crab-meats|en=crabmeat;ms=isi ketam;fr=chair de crabe
+lobster|lobster|proteins/seafood/crustaceans|lobsters|ms=udang kara;fr=homard;es=bogavante
+squid|squid|proteins/seafood/molluscs|squids|en=calamari tubes;ms=sotong;fr=calamar~calamars;es=calamar;az=kalmar
+octopus|octopus|proteins/seafood/molluscs|octopuses|ms=sotong kurita;fr=poulpe;es=pulpo
+mussels|mussels|proteins/seafood/molluscs|mussels|ms=kupang;fr=moules;es=mejillones
+clams|clams|proteins/seafood/molluscs|clams|fr=palourdes;es=almejas
+oysters|oysters|proteins/seafood/molluscs|oysters|ms=tiram;fr=huitres;es=ostras
+scallops|scallops|proteins/seafood/molluscs|scallops|fr=noix de saint jacques;es=vieiras
+salmon|salmon|proteins/seafood/fish|salmons~salmon-fillets|en=salmon fillet~raw salmon;ms=ikan salmon;fr=saumon~filet de saumon;es=salmon;az=qizil baliq
+smoked-salmon|smoked salmon|proteins/seafood/smoked|smoked-salmons|ms=salmon salai;fr=saumon fume;es=salmon ahumado
+cod|cod|proteins/seafood/fish|cods~cod-fillets|en=cod fillets;fr=cabillaud~filet de cabillaud;es=bacalao fresco
+haddock|haddock|proteins/seafood/fish|haddocks|fr=aiglefin
+hake|hake|proteins/seafood/fish|hakes|fr=merlu~colin;es=merluza
+pollock|pollock|proteins/seafood/fish|pollocks|fr=lieu noir;es=abadejo;az=mintay
+trout|trout|proteins/seafood/fish|trouts|fr=truite;es=trucha;az=alabaliq
+tilapia|tilapia|proteins/seafood/fish|tilapias|ms=ikan tilapia
+sea-bass|sea bass|proteins/seafood/fish|sea-basses|en=seabass;ms=ikan siakap;fr=bar de mer
+sea-bream|sea bream|proteins/seafood/fish|sea-breams|fr=dorade~daurade;es=dorada
+mackerel|mackerel|proteins/seafood/fish|mackerels|ms=ikan kembung;fr=maquereau~maquereaux;es=caballa;az=skumbriya
+tuna|fresh tuna|proteins/seafood/fish|fresh-tunas|en=tuna steak;fr=thon frais;es=atun fresco
+canned-tuna|canned tuna|proteins/seafood/canned|canned-tunas~tunas-in-oil~tunas-in-water|en=tinned tuna~tuna in brine~tuna in olive oil;ms=tuna dalam tin;fr=thon en conserve~thon au naturel~thon a l huile;es=atun en lata~atun en aceite;az=ton baliqi konservi
+canned-sardines|canned sardines|proteins/seafood/canned|canned-sardines~sardines-in-oil~sardines-in-olive-oil~sardines-in-tomato-sauce|en=tinned sardines~sardines in oil~sardines in tomato sauce;ms=sardin dalam tin;fr=sardines a l huile~sardines en conserve;es=sardinas en lata
+canned-mackerel|canned mackerel|proteins/seafood/canned|canned-mackerels|fr=maquereaux en conserve
+canned-salmon|canned salmon|proteins/seafood/canned|canned-salmons|fr=saumon en conserve
+canned-anchovies|canned anchovy fillets|proteins/seafood/canned|canned-anchovies|en=anchovies in oil;fr=anchois a l huile~filets d anchois;es=anchoas en aceite
+anchovies|dried anchovies|proteins/seafood/dried|dried-anchovies|ms=ikan bilis kering~ikan bilis
+dried-shrimp|dried shrimp|proteins/seafood/dried|dried-shrimps|ms=udang kering;fr=crevettes sechees
+fish-ball|fish ball|proteins/seafood/prepared-ingredient|fish-balls|en=fish balls;ms=bebola ikan;zh=鱼丸~魚丸
+surimi|surimi|proteins/seafood/prepared-ingredient|surimis|en=surimi sticks~crab sticks;fr=batonnets de surimi
+tofu|tofu|proteins/plant/soy|tofu|en=firm tofu~bean curd;ms=tauhu~tahu~taukua;fr=tofu ferme;zh=豆腐
+silken-tofu|silken tofu|proteins/plant/soy|silken-tofu|ms=tauhu sutera;fr=tofu soyeux
+smoked-tofu|smoked tofu|proteins/plant/soy|smoked-tofu|fr=tofu fume
+tempeh|tempeh|proteins/plant/soy|tempeh|ms=tempe;fr=tempeh nature
+seitan|seitan|proteins/plant/wheat|seitans|fr=seitan nature
+tvp|textured vegetable protein|proteins/plant/soy|textured-soy-proteins|en=textured soy protein~soya chunks;ms=protein soya bertekstur;fr=proteines de soja texturees
+chickpeas|dried chickpeas|proteins/legumes/dry|dried-chickpeas|en=chickpeas~garbanzo beans;ms=kacang kuda;fr=pois chiches secs;es=garbanzos secos;az=noxud
+canned-chickpeas|canned chickpeas|proteins/legumes/canned|canned-chickpeas|en=tinned chickpeas;fr=pois chiches en conserve;es=garbanzos cocidos
+red-lentil|red lentils|proteins/legumes/dry|red-lentils|en=red lentil;ms=kacang dal merah;fr=lentilles corail~lentilles rouges;az=qirmizi mer cimek~qirmizi mercimek
+green-lentil|green lentils|proteins/legumes/dry|green-lentils|en=green lentil;fr=lentilles vertes;az=yasil mercimek
+brown-lentil|brown lentils|proteins/legumes/dry|brown-lentils|fr=lentilles brunes
+black-lentil|black lentils|proteins/legumes/dry|black-lentils|en=beluga lentils;fr=lentilles beluga
+kidney-bean|dried red kidney beans|proteins/legumes/dry|red-kidney-beans|en=red kidney beans;ms=kacang merah;fr=haricots rouges secs;az=qirmizi lobya
+canned-kidney-bean|canned red kidney beans|proteins/legumes/canned|canned-red-kidney-beans~canned-red-common-beans|en=tinned kidney beans;fr=haricots rouges en conserve
+black-bean|dried black beans|proteins/legumes/dry|black-beans|en=black turtle beans;ms=kacang hitam;fr=haricots noirs secs
+canned-black-bean|canned black beans|proteins/legumes/canned|canned-black-beans|fr=haricots noirs en conserve
+white-bean|dried white beans|proteins/legumes/dry|white-common-beans~cannellini-beans|en=cannellini beans~white beans;ms=kacang putih;fr=haricots blancs secs;az=ag lobya
+canned-white-bean|canned white beans|proteins/legumes/canned|canned-white-common-beans|fr=haricots blancs en conserve
+pinto-bean|pinto beans|proteins/legumes/dry|pinto-beans|fr=haricots pinto
+adzuki-bean|adzuki beans|proteins/legumes/dry|adzuki-beans|en=azuki beans;fr=haricots azuki
+mung-bean|mung beans|proteins/legumes/dry|mung-beans|ms=kacang hijau;fr=haricots mungo;az=mas lobya
+soybean|soybeans|proteins/legumes/dry|soybeans|en=soya beans~soy beans;ms=kacang soya;fr=graines de soja
+edamame|edamame|proteins/legumes/green|edamame|ms=kacang soya muda
+split-pea|split peas|proteins/legumes/dry|split-peas|ms=kacang dal;fr=pois casses
+fava-bean|fava beans|proteins/legumes/dry|fava-beans~broad-beans|en=broad beans;fr=feves seches
+baked-beans|baked beans in sauce|proteins/legumes/canned|baked-beans|en=baked beans~beans in tomato sauce;ms=kacang panggang dalam sos tomato
+peanut|peanuts|nuts-seeds/legume/whole|peanuts|en=peanut~groundnuts;ms=kacang tanah;fr=cacahuetes~arachides;es=cacahuetes;az=yer findigi
+almond|almonds|nuts-seeds/tree/whole|almonds|en=almond~blanched almonds;ms=kacang badam;fr=amandes;es=almendras;az=badam
+cashew|cashew nuts|nuts-seeds/tree/whole|cashew-nuts|en=cashews;ms=kacang gajus;fr=noix de cajou;es=anacardos
+walnut|walnuts|nuts-seeds/tree/whole|walnuts|en=walnut;ms=kacang walnut;fr=cerneaux de noix;es=nueces;az=qoz
+hazelnut|hazelnuts|nuts-seeds/tree/whole|hazelnuts|en=hazelnut;fr=noisettes;es=avellanas;az=findiq
+pistachio|pistachios|nuts-seeds/tree/whole|pistachios|en=pistachio;ms=kacang pistachio;fr=pistaches;az=puste
+pecan|pecans|nuts-seeds/tree/whole|pecan-nuts|en=pecan nuts;fr=noix de pecan
+brazil-nut|Brazil nuts|nuts-seeds/tree/whole|brazil-nuts|fr=noix du bresil
+macadamia|macadamia nuts|nuts-seeds/tree/whole|macadamia-nuts|fr=noix de macadamia
+pine-nut|pine nuts|nuts-seeds/tree/whole|pine-nuts|fr=pignons de pin;it=pinoli
+chestnut|chestnuts|nuts-seeds/tree/whole|chestnuts|fr=chataignes;az=sabalid
+sesame-seed|sesame seeds|nuts-seeds/seed/whole|sesame-seeds|en=sesame seed;ms=bijan~biji bijan;fr=graines de sesame;az=kunjut
+sunflower-seed|sunflower seeds|nuts-seeds/seed/whole|sunflower-seeds|ms=biji bunga matahari;fr=graines de tournesol
+pumpkin-seed|pumpkin seeds|nuts-seeds/seed/whole|pumpkin-seeds|en=pepitas;ms=biji labu;fr=graines de courge
+chia-seed|chia seeds|nuts-seeds/seed/whole|chia-seeds|ms=biji chia;fr=graines de chia
+flax-seed|flax seeds|nuts-seeds/seed/whole|flax-seeds|en=linseeds~flaxseed;fr=graines de lin;az=ketan toxumu
+poppy-seed|poppy seeds|nuts-seeds/seed/whole|poppy-seeds|fr=graines de pavot
+hemp-seed|hemp seeds|nuts-seeds/seed/whole|hemp-seeds|fr=graines de chanvre
+peanut-butter|peanut butter|nuts-seeds/pastes/whole|peanut-butters|ms=mentega kacang tanah;fr=beurre de cacahuete~pate d arachide;es=mantequilla de cacahuete
+tahini|tahini|nuts-seeds/pastes/whole|tahinis|en=sesame paste;ms=pes bijan;fr=puree de sesame~tahin;az=tahin
+almond-butter|almond butter|nuts-seeds/pastes/whole|almond-butters|fr=puree d amande~beurre d amande
+hazelnut-paste|plain hazelnut paste|nuts-seeds/pastes/whole|hazelnut-purees|fr=puree de noisettes
+fresh-milk|fresh cow milk|dairy/milk/fresh|pasteurized-milks~fresh-milks|en=fresh milk~pasteurized milk~pasteurised milk;ms=susu segar~susu lembu segar;fr=lait frais~lait pasteurise;es=leche fresca;az=teze sud
+uht-milk|UHT cow milk|dairy/milk/shelf-stable|uht-milks|en=uht milk~long life milk;ms=susu uht;fr=lait uht;es=leche uht
+goat-milk|goat milk|dairy/milk/other|goat-milks|ms=susu kambing;fr=lait de chevre;es=leche de cabra;az=keci sudu
+milk-powder|cow milk powder|dairy/milk/powder|milk-powders|en=milk powder~dried milk;ms=susu tepung~tepung susu;fr=lait en poudre;es=leche en polvo;az=sud tozu
+condensed-milk|sweetened condensed milk|dairy/milk/concentrated|sweetened-condensed-milks|en=sweetened condensed milk;ms=susu pekat manis;fr=lait concentre sucre;es=leche condensada azucarada
+evaporated-milk|evaporated milk|dairy/milk/concentrated|evaporated-milks|en=unsweetened evaporated milk;ms=susu cair sejat~susu sejat;fr=lait concentre non sucre;es=leche evaporada
+buttermilk|buttermilk|dairy/milk/cultured|buttermilks|fr=babeurre;de=buttermilch
+kefir|plain kefir|dairy/milk/cultured|kefirs|en=milk kefir;fr=kefir de lait;az=kefir
+plain-yogurt|plain yogurt|dairy/yogurt/plain|plain-yogurts~plain-stirred-yogurts|en=plain yoghurt~unsweetened yogurt;ms=yogurt asli~yogurt kosong;fr=yaourt nature~yaourts nature;es=yogur natural;az=qatig sade
+greek-yogurt|plain Greek yogurt|dairy/yogurt/plain|plain-greek-yogurts|en=plain greek yoghurt~greek yogurt;ms=yogurt greek asli;fr=yaourt grec nature;es=yogur griego natural
+heavy-cream|heavy cream|dairy/cream/cooking|heavy-creams~whipping-creams|en=whipping cream~double cream;ms=krim putar;fr=creme a fouetter~creme liquide entiere;es=nata para montar
+sour-cream|sour cream|dairy/cream/cultured|sour-creams|ms=krim masam;fr=creme sure;es=crema agria;az=smetan
+creme-fraiche|creme fraiche|dairy/cream/cultured|cremes-fraiches|fr=creme fraiche epaisse
+unsalted-butter|unsalted butter|dairy/fats/butter|unsalted-butters~sweet-cream-butters|ms=mentega tanpa garam;fr=beurre doux~beurre non sale;es=mantequilla sin sal
+salted-butter|salted butter|dairy/fats/butter|salted-butters~half-salted-butter|ms=mentega masin;fr=beurre sale~beurre demi sel;es=mantequilla con sal
+ghee|ghee|dairy/fats/clarified|ghees|en=clarified butter;ms=minyak sapi;fr=beurre clarifie;az=eritmis kərə yagi
+cream-cheese|cream cheese|dairy/cheeses/fresh|cream-cheeses|ms=keju krim;fr=fromage a la creme
+mozzarella|mozzarella|dairy/cheeses/stretched|mozzarellas|en=mozzarella cheese;ms=keju mozzarella;fr=mozzarella de bufflonne
+cheddar|cheddar|dairy/cheeses/pressed|cheddar-cheese~cheddars|en=cheddar cheese;ms=keju cheddar;fr=fromage cheddar
+parmesan|Parmesan cheese|dairy/cheeses/hard|parmesans~parmigiano-reggiano|en=parmesan~parmigiano reggiano;ms=keju parmesan;fr=parmesan rape
+pecorino|pecorino cheese|dairy/cheeses/hard|pecorinos|it=pecorino romano
+ricotta|ricotta|dairy/cheeses/fresh|ricottas|en=ricotta cheese;ms=keju ricotta
+mascarpone|mascarpone|dairy/cheeses/fresh|mascarpones|en=mascarpone cheese
+feta|feta|dairy/cheeses/brined|fetas|en=feta cheese;ms=keju feta
+halloumi|halloumi|dairy/cheeses/brined|halloumis|en=halloumi cheese
+gouda|Gouda|dairy/cheeses/pressed|goudas|en=gouda cheese
+edam|Edam cheese|dairy/cheeses/pressed|edams|en=edam;fr=fromage edam
+emmental|Emmental|dairy/cheeses/pressed|emmentals|en=emmental cheese~emmentaler
+gruyere|Gruyere|dairy/cheeses/pressed|gruyeres|en=gruyere cheese
+comte|Comte cheese|dairy/cheeses/pressed|comtes|fr=comte
+brie|Brie|dairy/cheeses/soft-rind|bries|en=brie cheese
+camembert|Camembert|dairy/cheeses/soft-rind|camemberts|en=camembert cheese
+roquefort|Roquefort|dairy/cheeses/blue|roqueforts|en=roquefort cheese
+gorgonzola|Gorgonzola|dairy/cheeses/blue|gorgonzolas|en=gorgonzola cheese
+blue-cheese|blue cheese|dairy/cheeses/blue|blue-veined-cheeses|fr=fromage bleu~bleu
+goat-cheese|goat cheese|dairy/cheeses/goat|goat-cheese|en=chevre cheese;fr=fromage de chevre
+cottage-cheese|cottage cheese|dairy/cheeses/fresh|cottage-cheeses|fr=fromage cottage;az=kesmik
+paneer|paneer cheese|dairy/cheeses/fresh|paneer|en=paneer;ms=keju paneer
+fromage-blanc|fromage blanc|dairy/cheeses/fresh|fromages-blancs|fr=fromage blanc nature
+olive-oil|olive oil|oils/vegetable/fruit|olive-oils|ms=minyak zaitun;fr=huile d olive;es=aceite de oliva;az=zeytun yagi
+extra-virgin-olive-oil|extra virgin olive oil|oils/vegetable/fruit|extra-virgin-olive-oils|ms=minyak zaitun dara tambahan;fr=huile d olive vierge extra~huile d olive extra vierge;es=aceite de oliva virgen extra;az=extra virgin zeytun yagi
+sunflower-oil|sunflower oil|oils/vegetable/seed|sunflower-oils|ms=minyak bunga matahari;fr=huile de tournesol;es=aceite de girasol;az=gunebaxan yagi
+rapeseed-oil|canola oil|oils/vegetable/seed|rapeseed-oils~canola-oils|en=rapeseed oil;ms=minyak kanola;fr=huile de colza;de=rapsol
+corn-oil|corn oil|oils/vegetable/seed|corn-oils|ms=minyak jagung;fr=huile de mais;es=aceite de maiz;az=qaridali yagi
+sesame-oil|sesame oil|oils/vegetable/seed|sesame-oils|ms=minyak bijan;fr=huile de sesame;es=aceite de sesamo;az=kunjut yagi
+coconut-oil|coconut oil|oils/vegetable/tropical|coconut-oils|ms=minyak kelapa;fr=huile de coco;es=aceite de coco
+palm-oil|palm oil|oils/vegetable/tropical|palm-oils|ms=minyak sawit;fr=huile de palme
+peanut-oil|peanut oil|oils/vegetable/legume|peanut-oils|en=groundnut oil;ms=minyak kacang tanah;fr=huile d arachide
+avocado-oil|avocado oil|oils/vegetable/fruit|avocado-oils|fr=huile d avocat
+grapeseed-oil|grapeseed oil|oils/vegetable/seed|grape-seed-oils|en=grape seed oil;fr=huile de pepins de raisin
+walnut-oil|walnut oil|oils/vegetable/nut|walnut-oils|fr=huile de noix
+rice-bran-oil|rice bran oil|oils/vegetable/seed|rice-bran-oils|ms=minyak dedak padi
+vegetable-oil-blend|blended vegetable oil|oils/vegetable/blend|mixed-vegetable-oils|en=mixed vegetable oils;ms=minyak sayuran campuran;fr=melange d huiles vegetales
+margarine|margarine|oils/fats/spread|margarines|ms=marjerin;fr=margarine;az=marqarin
+lard|lard|oils/fats/animal|lards|fr=saindoux;es=manteca de cerdo
+coconut-milk|coconut milk|preserved/cooking-bases/coconut|coconut-milks|ms=santan kelapa~santan;fr=lait de coco;es=leche de coco;az=kokos sudu
+coconut-cream|coconut cream|preserved/cooking-bases/coconut|coconut-creams|ms=krim kelapa;fr=creme de coco;es=crema de coco
+coconut-milk-powder|coconut milk powder|preserved/cooking-bases/coconut|coconut-milk-powders|ms=serbuk santan;fr=lait de coco en poudre
+soy-milk|plain soy milk|preserved/cooking-bases/plant-milk|plain-soy-milks|en=unsweetened soy milk;ms=susu soya tanpa gula;fr=lait de soja nature
+oat-milk|plain oat milk|preserved/cooking-bases/plant-milk|plain-oat-milks|en=unsweetened oat milk;fr=boisson avoine nature
+chicken-stock|chicken stock|preserved/cooking-bases/broth|chicken-stocks~chicken-broths|en=chicken broth;ms=stok ayam~kaldu ayam;fr=bouillon de poulet;es=caldo de pollo
+chicken-bouillon|chicken bouillon cubes|preserved/cooking-bases/bouillon|chicken-stock-cubes~dehydrated-chicken-bouillons|en=chicken stock cubes~chicken bouillon cube;ms=kiub pati ayam;fr=cubes de bouillon de volaille
+beef-stock|beef stock|preserved/cooking-bases/broth|beef-stocks~beef-broths|en=beef broth;ms=stok lembu;fr=bouillon de boeuf
+vegetable-stock|vegetable stock|preserved/cooking-bases/broth|vegetable-broths|en=vegetable broth;ms=stok sayur;fr=bouillon de legumes
+vegetable-bouillon|vegetable bouillon cubes|preserved/cooking-bases/bouillon|vegetable-stock-cubes~dehydrated-vegetable-bouillons|en=vegetable stock cubes;fr=cubes de bouillon de legumes
+miso|miso paste|seasoning/pastes/fermented|misos|en=miso;ms=pes miso;fr=pate miso;ja=味噌
+gochujang|gochujang paste|seasoning/pastes/fermented|gochujang|en=gochujang;ko=고추장
+doenjang|doenjang paste|seasoning/pastes/fermented|doenjang|en=doenjang;ko=된장
+belacan|belacan shrimp paste|seasoning/pastes/fermented||en=fermented shrimp paste;ms=belacan
+sambal-oelek|sambal oelek|seasoning/pastes/chili||en=sambal ulek;ms=sambal ulek
+tamarind-paste|tamarind paste|seasoning/pastes/fruit|tamarind-pastes|ms=pes asam jawa~asam jawa tanpa biji;fr=pate de tamarin
+red-curry-paste|red curry paste|seasoning/pastes/curry|red-curry-pastes|ms=pes kari merah;fr=pate de curry rouge
+green-curry-paste|green curry paste|seasoning/pastes/curry|green-curry-pastes|ms=pes kari hijau;fr=pate de curry vert
+harissa|harissa paste|seasoning/pastes/chili|harissas|en=harissa;fr=pate de harissa
+chili-sauce|chili sauce|seasoning/sauces/chili|hot-sauces~pimented-sauces~chili-sauces|en=chilli sauce~hot sauce;ms=sos cili;fr=sauce pimentee;es=salsa picante
+sriracha|sriracha sauce|seasoning/sauces/chili|sriracha-sauces|en=sriracha;ms=sos sriracha
+sweet-chili-sauce|sweet chili sauce|seasoning/sauces/chili|sweet-chili-sauces|en=sweet chilli sauce;ms=sos cili manis;fr=sauce piment doux
+tomato-sauce|tomato cooking sauce|seasoning/sauces/tomato|tomato-sauces|en=tomato sauce~plain tomato sauce;ms=sos tomato;fr=sauce tomate;es=salsa de tomate
+ketchup|tomato ketchup|seasoning/sauces/tomato|ketchups|en=ketchup;ms=sos tomato ketchup;fr=ketchup de tomates;az=ketcup
+marinara-sauce|marinara sauce|seasoning/sauces/tomato|marinara-sauces|en=marinara pasta sauce;fr=sauce marinara
+bolognese-sauce|Bolognese sauce|seasoning/sauces/pasta|bolognese-sauce|fr=sauce bolognaise;it=ragu alla bolognese
+basil-pesto|basil pesto|seasoning/sauces/pasta|green-pestos|en=green pesto;fr=pesto vert~pesto au basilic;it=pesto alla genovese
+oyster-sauce|oyster sauce|seasoning/sauces/seafood|oyster-sauces|ms=sos tiram;fr=sauce d huitre;zh=蚝油~蠔油
+fish-sauce|fish sauce|seasoning/sauces/seafood|fish-sauces|ms=sos ikan;fr=sauce de poisson~nuoc mam;vi=nuoc mam
+light-soy-sauce|light soy sauce|seasoning/sauces/soy|light-soy-sauces|ms=kicap cair~kicap masin cair;fr=sauce soja claire;zh=生抽
+dark-soy-sauce|dark soy sauce|seasoning/sauces/soy|dark-soy-sauces|ms=kicap pekat~kicap gelap;fr=sauce soja foncee;zh=老抽
+tamari|tamari soy sauce|seasoning/sauces/soy|tamari-sauces|en=tamari;fr=sauce tamari
+sweet-soy-sauce|sweet soy sauce|seasoning/sauces/soy|sweet-soy-sauces|ms=kicap manis;id=kecap manis;fr=sauce soja sucree
+teriyaki|teriyaki sauce|seasoning/sauces/soy|teriyaki-sauces|fr=sauce teriyaki
+hoisin|hoisin sauce|seasoning/sauces/soy|hoisin-sauces|fr=sauce hoisin
+worcestershire|Worcestershire sauce|seasoning/sauces/fermented|worcestershire-sauces|en=worcester sauce
+barbecue-sauce|barbecue sauce|seasoning/sauces/barbecue|barbecue-sauces|en=bbq sauce;ms=sos barbeku;fr=sauce barbecue
+mayonnaise|mayonnaise|seasoning/sauces/emulsion|mayonnaises|ms=mayonis;fr=mayonnaise;az=mayonez
+dijon-mustard|Dijon mustard|seasoning/sauces/mustard|dijon-mustards|fr=moutarde de dijon
+wholegrain-mustard|wholegrain mustard|seasoning/sauces/mustard|wholegrain-mustards|fr=moutarde a l ancienne
+yellow-mustard|yellow mustard|seasoning/sauces/mustard|yellow-mustards|ms=mustard kuning;fr=moutarde jaune
+white-vinegar|white vinegar|seasoning/vinegars/distilled|white-vinegars~alcohol-vinegars|en=distilled white vinegar;ms=cuka putih;fr=vinaigre blanc~vinaigre d alcool;az=ag sirke
+rice-vinegar|rice vinegar|seasoning/vinegars/rice|rice-vinegars|ms=cuka beras;fr=vinaigre de riz;zh=米醋
+apple-cider-vinegar|apple cider vinegar|seasoning/vinegars/fruit|cider-vinegars~apple-cider-vinegars|ms=cuka epal;fr=vinaigre de cidre;es=vinagre de manzana;az=alma sirkesi
+balsamic-vinegar|balsamic vinegar|seasoning/vinegars/grape|balsamic-vinegars|ms=cuka balsamik;fr=vinaigre balsamique;it=aceto balsamico
+red-wine-vinegar|red wine vinegar|seasoning/vinegars/grape|red-wine-vinegars|fr=vinaigre de vin rouge
+white-wine-vinegar|white wine vinegar|seasoning/vinegars/grape|white-wine-vinegars|fr=vinaigre de vin blanc
+lemon-juice|lemon cooking juice|seasoning/acid/juice|lemon-juices|en=pure lemon juice~lemon juice;ms=jus lemon tulen;fr=pur jus de citron
+lime-juice|lime cooking juice|seasoning/acid/juice|lime-juices|en=pure lime juice~lime juice;ms=jus limau nipis;fr=jus de citron vert
+green-olive|green olives|preserved/vegetables/brined|green-olives|ms=zaitun hijau;fr=olives vertes;es=aceitunas verdes;az=yasil zeytun
+black-olive|black olives|preserved/vegetables/brined|black-olives|ms=zaitun hitam;fr=olives noires;es=aceitunas negras;az=qara zeytun
+pickled-cucumber|pickled cucumber|preserved/vegetables/brined|pickled-cucumbers~gherkins|en=gherkins;ms=jeruk timun;fr=cornichons;es=pepinillos
+capers|capers|preserved/vegetables/brined|capers|fr=capres;es=alcaparras
+sauerkraut|sauerkraut|preserved/vegetables/fermented|sauerkrauts|fr=choucroute crue;de=sauerkraut
+kimchi|kimchi|preserved/vegetables/fermented|kimchis|en=cabbage kimchi;ko=김치~배추김치
+nori|nori seaweed sheets|preserved/vegetables/seaweed|nori|en=nori sheets;ms=rumpai laut nori;ja=焼き海苔
+kombu|kombu seaweed|preserved/vegetables/seaweed|kombu|en=dried kombu;ja=昆布
+wakame|wakame seaweed|preserved/vegetables/seaweed|wakame|en=dried wakame;ja=わかめ
+white-sugar|granulated white sugar|baking/sweeteners/sugar|white-sugars|en=granulated sugar~white sugar;ms=gula putih~gula pasir;fr=sucre blanc~sucre en poudre;es=azucar blanco;az=seker tozu
+caster-sugar|caster sugar|baking/sweeteners/sugar|caster-sugars|en=superfine sugar;ms=gula kastor
+brown-sugar|brown sugar|baking/sweeteners/sugar|brown-sugars|ms=gula perang;fr=sucre brun~cassonade;es=azucar moreno
+powdered-sugar|powdered sugar|baking/sweeteners/sugar|powdered-sugars|en=icing sugar~confectioners sugar;ms=gula aising;fr=sucre glace;az=seker kirsemi
+palm-sugar|palm sugar|baking/sweeteners/sugar|palm-sugars|ms=gula melaka~gula kabung;id=gula aren
+coconut-sugar|coconut sugar|baking/sweeteners/sugar|coconut-sugars|ms=gula kelapa;fr=sucre de coco
+honey|honey|baking/sweeteners/syrup|honeys|en=pure honey;ms=madu;fr=miel;es=miel;az=bal
+maple-syrup|maple syrup|baking/sweeteners/syrup|maple-syrups|en=pure maple syrup;fr=sirop d erable;es=jarabe de arce
+agave-syrup|agave syrup|baking/sweeteners/syrup|agave-syrups|fr=sirop d agave
+molasses|molasses|baking/sweeteners/syrup|molasses|en=blackstrap molasses;fr=melasse;az=pekmez
+golden-syrup|golden syrup|baking/sweeteners/syrup|golden-syrups|en=light treacle
+cocoa-powder|unsweetened cocoa powder|baking/chocolate/powder|unsweetened-cocoa-powders~cocoa-powders|en=cocoa powder~baking cocoa;ms=serbuk koko tanpa gula;fr=cacao non sucre~cacao en poudre;es=cacao en polvo;az=kakao tozu
+baking-chocolate|baking chocolate|baking/chocolate/solid|baking-chocolates|en=unsweetened baking chocolate;fr=chocolat patissier~chocolat a patisser
+chocolate-chips|chocolate baking chips|baking/chocolate/solid|chocolate-chips|en=chocolate chips;ms=cip coklat;fr=pepites de chocolat
+baking-powder|baking powder|baking/leaveners/chemical|baking-powders|ms=serbuk penaik;fr=levure chimique;es=polvo de hornear;az=qabartma tozu
+baking-soda|baking soda|baking/leaveners/chemical|baking-sodas|en=bicarbonate of soda;ms=soda bikarbonat;fr=bicarbonate alimentaire~bicarbonate de soude;es=bicarbonato sodico
+dry-yeast|dry baker yeast|baking/leaveners/yeast|dried-baker-s-yeasts|en=instant yeast~active dry yeast~dry yeast;ms=yis kering~yis segera;fr=levure boulangere seche;es=levadura seca;az=quru maya
+fresh-yeast|fresh baker yeast|baking/leaveners/yeast|fresh-baker-s-yeasts|en=fresh yeast~cake yeast;fr=levure boulangere fraiche
+cream-of-tartar|cream of tartar|baking/leaveners/chemical|cream-of-tartar|ms=krim tartar;fr=creme de tartre
+gelatin|plain gelatin|baking/gelling/animal|gelatins|en=gelatin powder~gelatine sheets;ms=serbuk gelatin;fr=gelatine alimentaire~feuilles de gelatine;az=jelatin
+agar|agar powder|baking/gelling/plant|agar-agars|en=agar agar powder;ms=serbuk agar agar;fr=agar agar en poudre
+pectin|pectin|baking/gelling/plant|pectins|en=fruit pectin;ms=pektin;fr=pectine
+vanilla-extract|vanilla extract|baking/aromatics/extract|vanilla-extracts|ms=ekstrak vanila;fr=extrait de vanille;es=extracto de vainilla
+vanilla-bean|vanilla bean|baking/aromatics/whole|vanilla-pods|en=vanilla pod~vanilla beans;ms=biji vanila;fr=gousses de vanille
+breadcrumbs|plain breadcrumbs|baking/coatings/bread|breadcrumbs|en=bread crumbs~plain breadcrumbs;ms=serbuk roti;fr=chapelure
+panko|panko breadcrumbs|baking/coatings/bread|panko|en=panko;ms=serbuk roti panko

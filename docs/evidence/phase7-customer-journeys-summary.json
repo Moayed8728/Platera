@@ -1,0 +1,677 @@
+{
+ "format": "platera-customer-journeys-v1",
+ "evidence": "SYNTHETIC_DEVELOPMENT",
+ "meaning": "Scripted by a developer with synthetic data. Not a user study and not a protected test.",
+ "environment": {
+  "commit": "174fe1dd7b3dcdc34f7b47446f948a9f8c64e87a",
+  "uncommittedChanges": false,
+  "started": "2027-01-02T19:00:02Z",
+  "seconds": 96.8,
+  "platform": "Linux-7.3.6-17-omarchy-x86_64-with-glibc2.44",
+  "cpu": "Intel(R) Core(TM) i7-6600U CPU @ 2.60GHz",
+  "python": "3.12.16",
+  "clients": 1
+ },
+ "summary": {
+  "cases": 164,
+  "infrastructureFailures": 0,
+  "sharedSentencesUnderstood": {
+   "passed": 35,
+   "total": 37,
+   "rate": 0.9459,
+   "interval": [
+    0.823,
+    0.985
+   ]
+  },
+  "completedFeasibleJourneys": {
+   "passed": 60,
+   "total": 60,
+   "rate": 1.0,
+   "interval": [
+    0.9398,
+    1
+   ]
+  },
+  "correctRejections": {
+   "passed": 66,
+   "total": 67,
+   "rate": 0.9851,
+   "interval": [
+    0.9202,
+    0.9974
+   ]
+  },
+  "groups": {
+   "basket": {
+    "feasible": {
+     "passed": 7,
+     "total": 7,
+     "rate": 1.0,
+     "interval": [
+      0.6457,
+      1
+     ]
+    },
+    "invalid": {
+     "passed": 27,
+     "total": 27,
+     "rate": 1.0,
+     "interval": [
+      0.8754,
+      1
+     ]
+    }
+   },
+   "basket-random": {
+    "feasible": {
+     "passed": 27,
+     "total": 27,
+     "rate": 1.0,
+     "interval": [
+      0.8754,
+      1
+     ]
+    },
+    "invalid": {
+     "passed": 13,
+     "total": 13,
+     "rate": 1.0,
+     "interval": [
+      0.7719,
+      1
+     ]
+    }
+   },
+   "journey": {
+    "feasible": {
+     "passed": 6,
+     "total": 6,
+     "rate": 1.0,
+     "interval": [
+      0.6097,
+      1
+     ]
+    },
+    "invalid": {
+     "passed": 15,
+     "total": 15,
+     "rate": 1.0,
+     "interval": [
+      0.7961,
+      1
+     ]
+    }
+   },
+   "pantry-plan": {
+    "feasible": {
+     "passed": 6,
+     "total": 6,
+     "rate": 1.0,
+     "interval": [
+      0.6097,
+      1
+     ]
+    },
+    "invalid": {
+     "passed": 4,
+     "total": 5,
+     "rate": 0.8,
+     "interval": [
+      0.3755,
+      0.9638
+     ]
+    }
+   },
+   "repair": {
+    "feasible": {
+     "passed": 8,
+     "total": 8,
+     "rate": 1.0,
+     "interval": [
+      0.6756,
+      1
+     ]
+    },
+    "invalid": {
+     "passed": 3,
+     "total": 3,
+     "rate": 1.0,
+     "interval": [
+      0.4385,
+      1
+     ]
+    }
+   },
+   "what-if": {
+    "feasible": {
+     "passed": 5,
+     "total": 5,
+     "rate": 1.0,
+     "interval": [
+      0.5655,
+      1
+     ]
+    },
+    "invalid": {
+     "passed": 2,
+     "total": 2,
+     "rate": 1.0,
+     "interval": [
+      0.3424,
+      1
+     ]
+    }
+   },
+   "camera-personal": {
+    "feasible": {
+     "passed": 1,
+     "total": 1,
+     "rate": 1.0,
+     "interval": [
+      0.2065,
+      1
+     ]
+    },
+    "invalid": {
+     "passed": 2,
+     "total": 2,
+     "rate": 1.0,
+     "interval": [
+      0.3424,
+      1
+     ]
+    }
+   }
+  },
+  "validBaskets": {
+   "passed": 69,
+   "total": 69,
+   "rate": 1.0,
+   "interval": [
+    0.9473,
+    1
+   ]
+  },
+  "quoteImports": {
+   "passed": 57,
+   "total": 57,
+   "rate": 1.0,
+   "interval": [
+    0.9369,
+    1
+   ]
+  },
+  "checkouts": {
+   "passed": 53,
+   "total": 53,
+   "rate": 1.0,
+   "interval": [
+    0.9324,
+    1
+   ]
+  },
+  "planBasketsBought": {
+   "plan": {
+    "passed": 3,
+    "total": 3,
+    "rate": 1.0,
+    "interval": [
+     0.4385,
+     1
+    ]
+   },
+   "repair": {
+    "passed": 5,
+    "total": 5,
+    "rate": 1.0,
+    "interval": [
+     0.5655,
+     1
+    ]
+   },
+   "what-if": {
+    "passed": 5,
+    "total": 5,
+    "rate": 1.0,
+    "interval": [
+     0.5655,
+     1
+    ]
+   }
+  },
+  "failureCategories": {
+   "AI_MODEL": 3,
+   "MARKETPLACE": 0,
+   "MERCHANT_METADATA": 0,
+   "INFRASTRUCTURE": 0
+  },
+  "metadataLimitedRejections": [
+   "P08",
+   "P09"
+  ],
+  "failed": [
+   {
+    "scenario": "T-E01",
+    "category": "AI_MODEL",
+    "checks": [
+     {
+      "owner": "AI_MODEL",
+      "check": "outcome",
+      "expected": [
+       200,
+       "RECOMMENDED"
+      ],
+      "actual": [
+       200,
+       "NEEDS_CLARIFICATION"
+      ],
+      "pass": false
+     },
+     {
+      "owner": "AI_MODEL",
+      "check": "basket",
+      "expected": {
+       "packages": {
+        "chicken": 1,
+        "broccoli": 1
+       },
+       "total": "13.50"
+      },
+      "actual": null,
+      "pass": false
+     }
+    ]
+   },
+   {
+    "scenario": "T-E08",
+    "category": "AI_MODEL",
+    "checks": [
+     {
+      "owner": "AI_MODEL",
+      "check": "outcome",
+      "expected": [
+       200,
+       "RECOMMENDED"
+      ],
+      "actual": [
+       200,
+       "NEEDS_CLARIFICATION"
+      ],
+      "pass": false
+     },
+     {
+      "owner": "AI_MODEL",
+      "check": "basket",
+      "expected": {
+       "packages": {
+        "chicken": 1,
+        "cauliflower": 1
+       },
+       "total": "13.00"
+      },
+      "actual": null,
+      "pass": false
+     }
+    ]
+   },
+   {
+    "scenario": "P08",
+    "category": "AI_MODEL",
+    "checks": [
+     {
+      "owner": "AI_MODEL",
+      "check": "withheld",
+      "expected": [
+       200,
+       "NEEDS_CLARIFICATION",
+       [
+        "UNVERIFIED_FACT"
+       ],
+       []
+      ],
+      "actual": [
+       200,
+       "NEEDS_CLARIFICATION",
+       [
+        "STORAGE_UNVERIFIED"
+       ],
+       []
+      ],
+      "pass": false
+     }
+    ]
+   }
+  ],
+  "searchComparison": {
+   "exhaustive": {
+    "cases": 40,
+    "solvable": 27,
+    "foundWhenSolvable": {
+     "passed": 27,
+     "total": 27,
+     "rate": 1.0,
+     "interval": [
+      0.8754,
+      1
+     ]
+    },
+    "optimalWhenSolvable": {
+     "passed": 27,
+     "total": 27,
+     "rate": 1.0,
+     "interval": [
+      0.8754,
+      1
+     ]
+    },
+    "basketWhenImpossible": 0,
+    "purchasable": {
+     "passed": 27,
+     "total": 27,
+     "rate": 1.0,
+     "interval": [
+      0.8754,
+      1
+     ]
+    },
+    "largestGapCents": 0,
+    "incomplete": 0,
+    "statesMedian": 17,
+    "ms": {
+     "calls": 40,
+     "p50": 1.874,
+     "p95": 6.02,
+     "max": 7.582
+    }
+   },
+   "greedy": {
+    "cases": 40,
+    "solvable": 27,
+    "foundWhenSolvable": {
+     "passed": 26,
+     "total": 27,
+     "rate": 0.963,
+     "interval": [
+      0.8172,
+      0.9934
+     ]
+    },
+    "optimalWhenSolvable": {
+     "passed": 18,
+     "total": 27,
+     "rate": 0.6667,
+     "interval": [
+      0.4782,
+      0.8136
+     ]
+    },
+    "basketWhenImpossible": 0,
+    "purchasable": {
+     "passed": 26,
+     "total": 26,
+     "rate": 1.0,
+     "interval": [
+      0.8713,
+      1
+     ]
+    },
+    "largestGapCents": 390,
+    "incomplete": 0,
+    "statesMedian": 6,
+    "ms": {
+     "calls": 40,
+     "p50": 0.729,
+     "p95": 1.63,
+     "max": 3.825
+    }
+   },
+   "astar": {
+    "cases": 40,
+    "solvable": 27,
+    "foundWhenSolvable": {
+     "passed": 27,
+     "total": 27,
+     "rate": 1.0,
+     "interval": [
+      0.8754,
+      1
+     ]
+    },
+    "optimalWhenSolvable": {
+     "passed": 27,
+     "total": 27,
+     "rate": 1.0,
+     "interval": [
+      0.8754,
+      1
+     ]
+    },
+    "basketWhenImpossible": 0,
+    "purchasable": {
+     "passed": 27,
+     "total": 27,
+     "rate": 1.0,
+     "interval": [
+      0.8754,
+      1
+     ]
+    },
+    "largestGapCents": 0,
+    "incomplete": 0,
+    "statesMedian": 9,
+    "ms": {
+     "calls": 40,
+     "p50": 1.791,
+     "p95": 4.196,
+     "max": 5.858
+    }
+   },
+   "branch_and_bound": {
+    "cases": 40,
+    "solvable": 27,
+    "foundWhenSolvable": {
+     "passed": 27,
+     "total": 27,
+     "rate": 1.0,
+     "interval": [
+      0.8754,
+      1
+     ]
+    },
+    "optimalWhenSolvable": {
+     "passed": 27,
+     "total": 27,
+     "rate": 1.0,
+     "interval": [
+      0.8754,
+      1
+     ]
+    },
+    "basketWhenImpossible": 0,
+    "purchasable": {
+     "passed": 27,
+     "total": 27,
+     "rate": 1.0,
+     "interval": [
+      0.8754,
+      1
+     ]
+    },
+    "largestGapCents": 0,
+    "incomplete": 0,
+    "statesMedian": 17,
+    "ms": {
+     "calls": 40,
+     "p50": 2.092,
+     "p95": 4.659,
+     "max": 5.483
+    }
+   }
+  },
+  "feasibleJourneyMs": {
+   "calls": 60,
+   "p50": 108.3,
+   "p95": 267.8,
+   "max": 335.5
+  },
+  "callMs": {
+   "cancel": {
+    "calls": 2,
+    "p50": 14.9,
+    "p95": 26.0,
+    "max": 26.0
+   },
+   "cart-items": {
+    "calls": 16,
+    "p50": 9.4,
+    "p95": 31.4,
+    "max": 31.4
+   },
+   "cart-read": {
+    "calls": 88,
+    "p50": 7.8,
+    "p95": 16.1,
+    "max": 30.7
+   },
+   "checkout": {
+    "calls": 65,
+    "p50": 18.5,
+    "p95": 43.5,
+    "max": 130.0
+   },
+   "checkout-intent": {
+    "calls": 60,
+    "p50": 11.1,
+    "p95": 30.3,
+    "max": 74.0
+   },
+   "feedback": {
+    "calls": 4,
+    "p50": 15.7,
+    "p95": 29.5,
+    "max": 29.5
+   },
+   "order": {
+    "calls": 3,
+    "p50": 5.5,
+    "p95": 7.9,
+    "max": 7.9
+   },
+   "orders": {
+    "calls": 11,
+    "p50": 8.2,
+    "p95": 29.0,
+    "max": 29.0
+   },
+   "pantry": {
+    "calls": 3,
+    "p50": 6.7,
+    "p95": 8.8,
+    "max": 8.8
+   },
+   "pantry-add": {
+    "calls": 7,
+    "p50": 9.2,
+    "p95": 19.1,
+    "max": 19.1
+   },
+   "pantry-capability": {
+    "calls": 7,
+    "p50": 6.6,
+    "p95": 9.9,
+    "max": 9.9
+   },
+   "pantry-use": {
+    "calls": 5,
+    "p50": 8.9,
+    "p95": 13.8,
+    "max": 13.8
+   },
+   "plan": {
+    "calls": 26,
+    "p50": 25.1,
+    "p95": 56.5,
+    "max": 89.4
+   },
+   "plan-alternatives": {
+    "calls": 9,
+    "p50": 25.2,
+    "p95": 32.8,
+    "max": 32.8
+   },
+   "plan-confirm": {
+    "calls": 22,
+    "p50": 19.9,
+    "p95": 31.9,
+    "max": 46.8
+   },
+   "plan-delete": {
+    "calls": 2,
+    "p50": 7.6,
+    "p95": 15.1,
+    "max": 15.1
+   },
+   "plan-list": {
+    "calls": 1,
+    "p50": 12.5,
+    "p95": 12.5,
+    "max": 12.5
+   },
+   "plan-read": {
+    "calls": 24,
+    "p50": 7.0,
+    "p95": 13.6,
+    "max": 17.9
+   },
+   "plan-repair": {
+    "calls": 10,
+    "p50": 27.1,
+    "p95": 54.0,
+    "max": 54.0
+   },
+   "plan-revalidate": {
+    "calls": 1,
+    "p50": 16.5,
+    "p95": 16.5,
+    "max": 16.5
+   },
+   "plan-snapshot": {
+    "calls": 46,
+    "p50": 6.9,
+    "p95": 10.6,
+    "max": 18.4
+   },
+   "preferences": {
+    "calls": 14,
+    "p50": 6.0,
+    "p95": 16.1,
+    "max": 16.1
+   },
+   "quote-import": {
+    "calls": 73,
+    "p50": 12.2,
+    "p95": 21.7,
+    "max": 74.0
+   },
+   "recognition": {
+    "calls": 1,
+    "p50": 4.2,
+    "p95": 4.2,
+    "max": 4.2
+   },
+   "recommend": {
+    "calls": 103,
+    "p50": 30.9,
+    "p95": 73.5,
+    "max": 2044.7
+   },
+   "substitutions": {
+    "calls": 1,
+    "p50": 9.5,
+    "p95": 9.5,
+    "max": 9.5
+   }
+  }
+ }
+}

@@ -22,6 +22,10 @@ The Meals tab is the assistant. Its screens live in `mobile/lib/features/cogniti
 
 Start-up errors, home loading, tablet layouts, package sizes and assistant wording were refined without changing Java or the contracts. See the [handover](../handovers/MKT-PHASE6-REFINEMENT.md) and [Android builds](../ANDROID_RELEASE.md).
 
+## Phase 7 delivery
+
+The final [audit, subsystem description, demo and report material](../phase7/customer/README.md) are kept together. The audit fixed a repaired meal plan that could not reach the cart.
+
 ## V3 delivery boundary
 
 V3 customer cognitive UI belongs to Omar Qaid, including the existing `features/cognitive/` files: meal request, camera permission/capture, ingredient confirmation, pantry, single/multi-day results, evidence, substitution, repair, what-if, basket and consent/reset/feedback. Moayed owns inference and Java cognitive APIs. Reuse the [shared design/navigation specification](../UI_UX_DESIGN_SYSTEM.md) and reviewed fixtures; do not duplicate backend reasoning. Qaid coordinates shared Flutter infrastructure and assigned search benchmarking; no stock writer.

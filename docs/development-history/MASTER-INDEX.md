@@ -20,7 +20,7 @@ A study guide to how PLATERA was built: what was done, why, what worked and what
 | [4 Live AI](phase-4-live-ai-integration.md) | 26–27 Dec | Merged; reported accepted, not signed off in Git | Assistant, pantry, plans, repair and learning for customers |
 | [5 Scientific evaluation](phase-5-scientific-evaluation.md) | 27–28 Dec | Tests finished, human records missing | All three neural models failed and stay off |
 | [6 Quality](phase-6-quality-and-refinement.md) | from 28 Dec | **In progress** | Security, reliability, better screens, new test rules |
-| 7 Release | planned 17–21 Jan 2027 | Not started | Report, demo and release (#44, [roadmap](../ROADMAP.md)). Its record is created when work starts |
+| [7 Release](phase-7-release.md) | from 3 Jan 2027 | **In progress** | Report, demo and release (#44, [roadmap](../ROADMAP.md)). Customer part recorded first |
 
 Later phases are added as new rows; there is no fixed number.
 

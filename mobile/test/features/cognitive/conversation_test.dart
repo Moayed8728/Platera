@@ -423,6 +423,18 @@ void main() {
     expect(find.text('Conversations', skipOffstage: false), findsNothing);
   });
 
+  testWidgets('a narrow phone keeps "Conversations" on one line', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(320, 720);
+    addTearDown(tester.view.reset);
+    await openAt(tester, '/customer/meals', cognitive: TestConversations());
+    double height(String title) =>
+        tester.getSize(find.text(title, skipOffstage: false)).height;
+    expect(height('Conversations'), height('Pantry'));
+  });
+
   for (final (width, scale) in [(320.0, 2.0), (1000.0, 1.0)]) {
     testWidgets('fits $width px at ${scale}x text', (tester) async {
       tester.view.devicePixelRatio = 1;

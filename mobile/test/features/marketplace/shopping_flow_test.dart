@@ -251,6 +251,11 @@ void main() {
     expect(find.text('Stock changed'), findsOneWidget);
     expect(find.text('No longer available'), findsOneWidget);
     expect(find.text('Only 2 left'), findsOneWidget);
+    // The total shown before updating is the one updating gives.
+    await tapOn(tester, find.text('Total after updating'));
+    expect(find.text('RM 11.00'), findsOneWidget);
+    await tester.drag(find.text('Total after updating'), const Offset(0, 1500));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Update cart'));
     await tester.pumpAndSettle();
     expect((await server.cart()).items.single.packages, 2);
@@ -258,6 +263,27 @@ void main() {
     expect(find.text('RM 11.00'), findsOneWidget);
     await tapOn(tester, find.text('Remove'));
     expect(find.text('Your cart is empty'), findsOneWidget);
+  });
+
+  testWidgets('a changed price shows the new total before updating', (
+    tester,
+  ) async {
+    final server = await cartWith([
+      const CartItem(listingId: chicken, packages: 2),
+    ]);
+    final old = (await server.cart()).total;
+    server.catalog.prices[chicken] = '9.80';
+    await openAt(tester, server, '/customer/cart');
+    expect(find.text('Prices changed'), findsOneWidget);
+    expect(find.textContaining('Your cart total was RM $old'), findsOneWidget);
+    expect(find.text('RM $old'), findsNothing);
+    expect(find.text('Total after updating'), findsOneWidget);
+    expect(find.text('RM 19.60'), findsOneWidget);
+    await tester.tap(find.text('Update cart'));
+    await tester.pumpAndSettle();
+    expect(find.text('Total after updating'), findsNothing);
+    expect(find.text('RM 19.60'), findsOneWidget);
+    expect((await server.cart()).total, '19.60');
   });
 
   testWidgets('another store asks before the cart is replaced', (tester) async {

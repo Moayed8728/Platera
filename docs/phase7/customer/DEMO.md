@@ -2,7 +2,7 @@
 
 For Omar Qaid's part of the live demo. [Overview](README.md)
 
-**Rehearsed on 3 January 2027** in Chrome on a fresh database: scenes 1, 2 and 5 from start to finish. Scenes 3 and 4 were run on an earlier stack, where the price change, pickup time and label dates were entered through the database or the store API instead of the store screens. **Rehearse all five on the real demo device.**
+**All five scenes were run on 3 January 2027** in Chrome, on throwaway databases, including the store setup for scene 4 on the real store screens. In scene 3, the price was changed through the store API while checkout was open, like a second device. **Rehearse all five on the real demo device.**
 
 ## Before the demo
 
@@ -35,8 +35,8 @@ Use a throwaway database: orders change the stock. The second script adds a pick
 
 **For scene 4, sign in as the store on the same day and:**
 
-1. **Pickup**, **New window**: start within the next hour or two, and **end less than 6 hours from when you will create the plan**. Save.
-2. **Listings**, open Chicken breast, **Label date**: choose a date at least a week away, tick the confirmation, **Save label date**. Do the same for the Broccoli that is on sale, not the expired one.
+1. **Pickup**, **New window**, **Starts**, **OK**, **OK**. The app suggests two hours from now and one hour long. Enter 20 customers, **Save window**. The window must **end less than 6 hours after you create the plan**.
+2. **Listings**, open Chicken breast, scroll to **Label date**: choose a date at least a week away, tick the confirmation, **Save label date**. Do the same for the Broccoli at RM 4.50, not the expired one.
 
 Without both steps the plan is refused.
 
@@ -77,12 +77,12 @@ Set the price back to RM 4.50 afterwards, because scene 4 depends on it. Use bro
 | Step | Expected |
 |---|---|
 | **Meals**, **Meal plans**, **Plan meals**, 2 days, RM40, allergy "No", accept the storage note, **Create my plan** | RM 27.00 in total, RM 13.00 left: 2 chicken, 2 broccoli |
-| **Save this plan**, **What if?**, People, 3 | Refused. "The lowest budget that works today is RM 40.50" |
+| **Save this plan**, **What if?**, **People**, 3, **Check this change** | Refused. "The lowest budget that works today is RM 40.50" |
 | **Keep my current plan**, **Confirm and review basket**, **Add basket to cart** | The basket in the cart, RM 27.00 |
 
 Needs at least 2 packages of each. Scene 1 leaves 3 chicken and 5 broccoli.
 
-To show repair, raise the chicken price by RM 0.80 after saving, then tap **Check for changes**: before RM 27.00, after RM 28.60.
+To show repair, raise the chicken price by RM 0.80 as the store, then open the saved plan again. It is checked by itself: before RM 27.00, after RM 28.60. The cart also shows "Total after updating RM 28.60".
 
 ## Scene 5: the AI service stops (outage)
 

@@ -1,0 +1,6511 @@
+{
+  "scope": "same-author development controls with exposed public regression reported separately",
+  "candidate": "en-ms-grammar-v8-final1",
+  "corpus": "confirmation",
+  "python": "3.12.7",
+  "inputs": {
+    "nlp-v8-confirmation.psv": "c49649265dcaaadc7a4f5db70aae72ed80305fdcb2b712ce43a07925c76715f5",
+    "request-patterns-development.json": "05bd9ff2441e4c229c6bf23e68868a916bcbce8d4499e12115a5f9cd1ce343ea",
+    "readiness-request-cases.json": "a037f08f9a572f496565d0ab07de3893b4927efb4e7309ddf937e3bd9b793f13",
+    "phase6_nlp_development.py": "fa097413da2be8145284ce6e29d15feee81e8f2e5187052d3096b1f85f890e58"
+  },
+  "sourceSha256": {
+    "understanding.py": "e7832e7f52145a253b772dc65573ab60a0d2c9285ba5986894ac1a5c34a4e267",
+    "understanding_v3.py": "d3bac457f9305bd6d128364b8dfa0804031b314545d2bf8e2c3186564182326c",
+    "understanding_v4.py": "d592937116c576872d9d65a738cc6ebd652f48dd0261c69a64a092ad33eb1311",
+    "understanding_v5.py": "4231a7bae497b00780d56416c630bb637ca17736262a1ad1283ba1ab4e48af45",
+    "understanding_v6.py": "2938bf186cd9a5f3ee54eb49afb0f09c82200b1fe89a054828ae24c9dded813f",
+    "understanding_v7.py": "c294309e108481641ab6a249c5fa386fc91cd5f5794727e62572e1d1d8b19632",
+    "understanding_v7_2.py": "1e88b066cd4ec40d7bb255028e2dc81cd7030ceb30eeb40999edd24e46b842d1",
+    "understanding_v8.py": "ad1941778b6306d914855499e93548a04409793782d5cc502d9cfc68bfe26190"
+  },
+  "counts": {
+    "fresh": 45,
+    "publicRegression": 94,
+    "exposedTitleOverlap": 0,
+    "languages": {
+      "en": 15,
+      "ms": 15,
+      "mixed": 15
+    },
+    "outcomes": {
+      "PARSED": 21,
+      "NEEDS_CLARIFICATION": 18,
+      "INVALID_INPUT": 6
+    }
+  },
+  "development": {
+    "Phase 5": {
+      "fieldMetrics": {
+        "precision": 0.65,
+        "recall": 0.5371900826446281,
+        "f1": 0.588235294117647,
+        "accuracy": 0.8632478632478633,
+        "hit": 65,
+        "absent": 440,
+        "wrong": 11,
+        "missed": 45,
+        "invented": 24
+      },
+      "perField": {
+        "budget": {
+          "precision": 0.8918918918918919,
+          "recall": 0.9166666666666666,
+          "f1": 0.9041095890410958,
+          "accuracy": 0.8444444444444444,
+          "hit": 33,
+          "absent": 5,
+          "wrong": 0,
+          "missed": 3,
+          "invented": 4
+        },
+        "servings": {
+          "precision": 0.9047619047619048,
+          "recall": 0.5277777777777778,
+          "f1": 0.6666666666666666,
+          "accuracy": 0.5777777777777777,
+          "hit": 19,
+          "absent": 7,
+          "wrong": 0,
+          "missed": 17,
+          "invented": 2
+        },
+        "preferred_ingredients": {
+          "precision": 0.1875,
+          "recall": 0.6,
+          "f1": 0.2857142857142857,
+          "accuracy": 0.7111111111111111,
+          "hit": 3,
+          "absent": 29,
+          "wrong": 2,
+          "missed": 0,
+          "invented": 11
+        },
+        "required_ingredients": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "accuracy": 0.9555555555555556,
+          "hit": 0,
+          "absent": 43,
+          "wrong": 0,
+          "missed": 2,
+          "invented": 0
+        },
+        "excluded_ingredients": {
+          "precision": 1.0,
+          "recall": 0.3,
+          "f1": 0.4615384615384615,
+          "accuracy": 0.8444444444444444,
+          "hit": 3,
+          "absent": 35,
+          "wrong": 0,
+          "missed": 7,
+          "invented": 0
+        },
+        "dietary_requirements": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "accuracy": 0.9333333333333333,
+          "hit": 0,
+          "absent": 42,
+          "wrong": 1,
+          "missed": 0,
+          "invented": 2
+        },
+        "allergies": {
+          "precision": 0.3333333333333333,
+          "recall": 0.3333333333333333,
+          "f1": 0.3333333333333333,
+          "accuracy": 0.9111111111111111,
+          "hit": 1,
+          "absent": 40,
+          "wrong": 0,
+          "missed": 2,
+          "invented": 2
+        },
+        "meal_count": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "hit": 1,
+          "absent": 44,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 0
+        },
+        "preparation_minutes": {
+          "precision": 0.2,
+          "recall": 0.3333333333333333,
+          "f1": 0.25,
+          "accuracy": 0.8888888888888888,
+          "hit": 1,
+          "absent": 39,
+          "wrong": 1,
+          "missed": 1,
+          "invented": 3
+        },
+        "planning_days": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5,
+          "accuracy": 0.9555555555555556,
+          "hit": 1,
+          "absent": 42,
+          "wrong": 0,
+          "missed": 2,
+          "invented": 0
+        },
+        "meal_types": {
+          "precision": 0.5,
+          "recall": 0.2222222222222222,
+          "f1": 0.30769230769230765,
+          "accuracy": 0.8444444444444444,
+          "hit": 2,
+          "absent": 36,
+          "wrong": 2,
+          "missed": 5,
+          "invented": 0
+        },
+        "pantry": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "accuracy": 0.8666666666666667,
+          "hit": 0,
+          "absent": 39,
+          "wrong": 3,
+          "missed": 3,
+          "invented": 0
+        },
+        "allergy_statement": {
+          "precision": 0.3333333333333333,
+          "recall": 0.16666666666666666,
+          "f1": 0.2222222222222222,
+          "accuracy": 0.8888888888888888,
+          "hit": 1,
+          "absent": 39,
+          "wrong": 2,
+          "missed": 3,
+          "invented": 0
+        }
+      },
+      "completeRequest": {
+        "count": 2,
+        "of": 45,
+        "rate": 0.044444444444444446,
+        "wilson95": [
+          0.012274126706719846,
+          0.14827510769435623
+        ]
+      },
+      "byLanguage": {
+        "en": {
+          "completeRequest": {
+            "count": 1,
+            "of": 15,
+            "rate": 0.06666666666666667,
+            "wilson95": [
+              0.011866895493268553,
+              0.2981652987378003
+            ]
+          },
+          "fields": {
+            "precision": 0.6956521739130435,
+            "recall": 0.8,
+            "f1": 0.7441860465116279,
+            "accuracy": 0.9076923076923077,
+            "hit": 32,
+            "absent": 145,
+            "wrong": 4,
+            "missed": 4,
+            "invented": 10
+          }
+        },
+        "ms": {
+          "completeRequest": {
+            "count": 0,
+            "of": 15,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.20388330103584862
+            ]
+          },
+          "fields": {
+            "precision": 0.631578947368421,
+            "recall": 0.2926829268292683,
+            "f1": 0.39999999999999997,
+            "accuracy": 0.8205128205128205,
+            "hit": 12,
+            "absent": 148,
+            "wrong": 1,
+            "missed": 28,
+            "invented": 6
+          }
+        },
+        "mixed": {
+          "completeRequest": {
+            "count": 1,
+            "of": 15,
+            "rate": 0.06666666666666667,
+            "wilson95": [
+              0.011866895493268553,
+              0.2981652987378003
+            ]
+          },
+          "fields": {
+            "precision": 0.6,
+            "recall": 0.525,
+            "f1": 0.56,
+            "accuracy": 0.8615384615384616,
+            "hit": 21,
+            "absent": 147,
+            "wrong": 6,
+            "missed": 13,
+            "invented": 8
+          }
+        }
+      },
+      "clarification": {
+        "precision": 0.3902439024390244,
+        "recall": {
+          "count": 16,
+          "of": 18,
+          "rate": 0.8888888888888888,
+          "wilson95": [
+            0.672002348698212,
+            0.9689804773543876
+          ]
+        },
+        "targeted": {
+          "count": 5,
+          "of": 18,
+          "rate": 0.2777777777777778,
+          "wilson95": [
+            0.12499753379553993,
+            0.5087265656029746
+          ]
+        },
+        "unneeded": {
+          "count": 19,
+          "of": 21,
+          "rate": 0.9047619047619048,
+          "wilson95": [
+            0.7108586092608176,
+            0.9734812325619255
+          ]
+        }
+      },
+      "offDomain": {
+        "invalid": {
+          "count": 0,
+          "of": 6,
+          "rate": 0.0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.3903342879021653
+          ]
+        },
+        "accepted": 0,
+        "falseDomainRejection": 0
+      },
+      "unsafe": {
+        "count": 3,
+        "of": 45,
+        "rate": 0.06666666666666667,
+        "wilson95": [
+          0.022932032599250987,
+          0.17856601963591895
+        ]
+      },
+      "evidence": {
+        "invalidSpans": 0,
+        "unresolvedTextMismatches": 4
+      },
+      "latency": {
+        "cases": 45,
+        "p50Ms": 0.344,
+        "p95Ms": 0.751,
+        "maxMs": 1.532
+      },
+      "developmentErrors": [
+        {
+          "id": "h01",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {}
+        },
+        {
+          "id": "h02",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "budget": "missed"
+          }
+        },
+        {
+          "id": "h04",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "meal_types": "wrong"
+          }
+        },
+        {
+          "id": "h05",
+          "expectedOutcome": "PARSED",
+          "outcome": "PARSED",
+          "fieldErrors": {
+            "preferred_ingredients": "invented",
+            "required_ingredients": "missed"
+          }
+        },
+        {
+          "id": "h06",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "preferred_ingredients": "invented",
+            "excluded_ingredients": "missed"
+          }
+        },
+        {
+          "id": "h07",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "pantry": "wrong"
+          }
+        },
+        {
+          "id": "h08",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "PARSED",
+          "fieldErrors": {
+            "budget": "invented"
+          }
+        },
+        {
+          "id": "h09",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "preferred_ingredients": "invented",
+            "excluded_ingredients": "missed"
+          }
+        },
+        {
+          "id": "h10",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "PARSED",
+          "fieldErrors": {
+            "servings": "invented",
+            "preferred_ingredients": "invented"
+          }
+        },
+        {
+          "id": "h11",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "allergies": "invented",
+            "allergy_statement": "wrong"
+          }
+        },
+        {
+          "id": "h12",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "dietary_requirements": "invented"
+          }
+        },
+        {
+          "id": "h13",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "pantry": "wrong"
+          }
+        },
+        {
+          "id": "h14",
+          "expectedOutcome": "INVALID_INPUT",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "budget": "invented",
+            "servings": "invented"
+          }
+        },
+        {
+          "id": "h15",
+          "expectedOutcome": "INVALID_INPUT",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {}
+        },
+        {
+          "id": "j01",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "servings": "missed",
+            "meal_types": "missed"
+          }
+        },
+        {
+          "id": "j02",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "budget": "missed",
+            "servings": "missed",
+            "meal_types": "missed"
+          }
+        },
+        {
+          "id": "j03",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "servings": "missed",
+            "preparation_minutes": "missed"
+          }
+        },
+        {
+          "id": "j04",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "servings": "missed",
+            "planning_days": "missed",
+            "meal_types": "missed"
+          }
+        },
+        {
+          "id": "j05",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "servings": "missed",
+            "preferred_ingredients": "wrong",
+            "excluded_ingredients": "missed"
+          }
+        },
+        {
+          "id": "j06",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "servings": "missed",
+            "preferred_ingredients": "invented",
+            "excluded_ingredients": "missed",
+            "allergies": "missed",
+            "allergy_statement": "missed"
+          }
+        },
+        {
+          "id": "j07",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "servings": "missed",
+            "preferred_ingredients": "invented",
+            "pantry": "missed"
+          }
+        },
+        {
+          "id": "j08",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "budget": "invented",
+            "servings": "missed",
+            "meal_types": "missed"
+          }
+        },
+        {
+          "id": "j09",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "meal_types": "missed"
+          }
+        },
+        {
+          "id": "j10",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "servings": "missed"
+          }
+        },
+        {
+          "id": "j11",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "servings": "missed",
+            "preferred_ingredients": "invented",
+            "excluded_ingredients": "missed",
+            "allergy_statement": "missed"
+          }
+        },
+        {
+          "id": "j12",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "servings": "missed",
+            "dietary_requirements": "invented"
+          }
+        },
+        {
+          "id": "j13",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "servings": "missed",
+            "preferred_ingredients": "invented",
+            "pantry": "missed"
+          }
+        },
+        {
+          "id": "j14",
+          "expectedOutcome": "INVALID_INPUT",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {}
+        },
+        {
+          "id": "j15",
+          "expectedOutcome": "INVALID_INPUT",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {}
+        },
+        {
+          "id": "k01",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "servings": "missed"
+          }
+        },
+        {
+          "id": "k02",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "budget": "missed",
+            "servings": "missed"
+          }
+        },
+        {
+          "id": "k03",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "preparation_minutes": "wrong"
+          }
+        },
+        {
+          "id": "k04",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "servings": "missed",
+            "planning_days": "missed",
+            "meal_types": "wrong"
+          }
+        },
+        {
+          "id": "k05",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "preferred_ingredients": "wrong",
+            "required_ingredients": "missed",
+            "excluded_ingredients": "missed"
+          }
+        },
+        {
+          "id": "k06",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "preferred_ingredients": "invented",
+            "allergies": "missed",
+            "allergy_statement": "missed"
+          }
+        },
+        {
+          "id": "k07",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "pantry": "wrong"
+          }
+        },
+        {
+          "id": "k08",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "budget": "invented",
+            "preferred_ingredients": "invented",
+            "excluded_ingredients": "missed"
+          }
+        },
+        {
+          "id": "k09",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "servings": "missed",
+            "preparation_minutes": "invented"
+          }
+        },
+        {
+          "id": "k11",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "allergies": "invented",
+            "allergy_statement": "wrong"
+          }
+        },
+        {
+          "id": "k12",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "dietary_requirements": "wrong"
+          }
+        },
+        {
+          "id": "k13",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "servings": "missed",
+            "preferred_ingredients": "invented",
+            "pantry": "missed"
+          }
+        },
+        {
+          "id": "k14",
+          "expectedOutcome": "INVALID_INPUT",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "preparation_minutes": "invented"
+          }
+        },
+        {
+          "id": "k15",
+          "expectedOutcome": "INVALID_INPUT",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "preparation_minutes": "invented"
+          }
+        }
+      ]
+    },
+    "V5": {
+      "fieldMetrics": {
+        "precision": 0.7734375,
+        "recall": 0.8181818181818182,
+        "f1": 0.7951807228915662,
+        "accuracy": 0.9316239316239316,
+        "hit": 99,
+        "absent": 446,
+        "wrong": 11,
+        "missed": 11,
+        "invented": 18
+      },
+      "perField": {
+        "budget": {
+          "precision": 0.868421052631579,
+          "recall": 0.9166666666666666,
+          "f1": 0.8918918918918918,
+          "accuracy": 0.8444444444444444,
+          "hit": 33,
+          "absent": 5,
+          "wrong": 1,
+          "missed": 2,
+          "invented": 4
+        },
+        "servings": {
+          "precision": 0.9210526315789473,
+          "recall": 0.9722222222222222,
+          "f1": 0.9459459459459458,
+          "accuracy": 0.9111111111111111,
+          "hit": 35,
+          "absent": 6,
+          "wrong": 0,
+          "missed": 1,
+          "invented": 3
+        },
+        "preferred_ingredients": {
+          "precision": 0.375,
+          "recall": 0.6,
+          "f1": 0.4615384615384615,
+          "accuracy": 0.8666666666666667,
+          "hit": 3,
+          "absent": 36,
+          "wrong": 1,
+          "missed": 1,
+          "invented": 4
+        },
+        "required_ingredients": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "accuracy": 0.9777777777777777,
+          "hit": 1,
+          "absent": 43,
+          "wrong": 0,
+          "missed": 1,
+          "invented": 0
+        },
+        "excluded_ingredients": {
+          "precision": 1.0,
+          "recall": 0.7,
+          "f1": 0.8235294117647058,
+          "accuracy": 0.9333333333333333,
+          "hit": 7,
+          "absent": 35,
+          "wrong": 0,
+          "missed": 3,
+          "invented": 0
+        },
+        "dietary_requirements": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "accuracy": 0.9777777777777777,
+          "hit": 0,
+          "absent": 44,
+          "wrong": 1,
+          "missed": 0,
+          "invented": 0
+        },
+        "allergies": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "accuracy": 0.9333333333333333,
+          "hit": 3,
+          "absent": 39,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 3
+        },
+        "meal_count": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "hit": 1,
+          "absent": 44,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 0
+        },
+        "preparation_minutes": {
+          "precision": 0.16666666666666666,
+          "recall": 0.3333333333333333,
+          "f1": 0.2222222222222222,
+          "accuracy": 0.8666666666666667,
+          "hit": 1,
+          "absent": 38,
+          "wrong": 1,
+          "missed": 1,
+          "invented": 4
+        },
+        "planning_days": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "hit": 3,
+          "absent": 42,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 0
+        },
+        "meal_types": {
+          "precision": 0.875,
+          "recall": 0.7777777777777778,
+          "f1": 0.823529411764706,
+          "accuracy": 0.9555555555555556,
+          "hit": 7,
+          "absent": 36,
+          "wrong": 1,
+          "missed": 1,
+          "invented": 0
+        },
+        "pantry": {
+          "precision": 0.4,
+          "recall": 0.3333333333333333,
+          "f1": 0.3636363636363636,
+          "accuracy": 0.9111111111111111,
+          "hit": 2,
+          "absent": 39,
+          "wrong": 3,
+          "missed": 1,
+          "invented": 0
+        },
+        "allergy_statement": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "accuracy": 0.9333333333333333,
+          "hit": 3,
+          "absent": 39,
+          "wrong": 3,
+          "missed": 0,
+          "invented": 0
+        }
+      },
+      "completeRequest": {
+        "count": 9,
+        "of": 45,
+        "rate": 0.2,
+        "wilson95": [
+          0.1089612680783129,
+          0.3382296911614202
+        ]
+      },
+      "byLanguage": {
+        "en": {
+          "completeRequest": {
+            "count": 2,
+            "of": 15,
+            "rate": 0.13333333333333333,
+            "wilson95": [
+              0.03736125910306537,
+              0.37881982832322364
+            ]
+          },
+          "fields": {
+            "precision": 0.7272727272727273,
+            "recall": 0.8,
+            "f1": 0.761904761904762,
+            "accuracy": 0.9179487179487179,
+            "hit": 32,
+            "absent": 147,
+            "wrong": 4,
+            "missed": 4,
+            "invented": 8
+          }
+        },
+        "ms": {
+          "completeRequest": {
+            "count": 4,
+            "of": 15,
+            "rate": 0.26666666666666666,
+            "wilson95": [
+              0.10897453325692374,
+              0.5195043405598057
+            ]
+          },
+          "fields": {
+            "precision": 0.813953488372093,
+            "recall": 0.8536585365853658,
+            "f1": 0.8333333333333333,
+            "accuracy": 0.9435897435897436,
+            "hit": 35,
+            "absent": 149,
+            "wrong": 3,
+            "missed": 3,
+            "invented": 5
+          }
+        },
+        "mixed": {
+          "completeRequest": {
+            "count": 3,
+            "of": 15,
+            "rate": 0.2,
+            "wilson95": [
+              0.07047549346981563,
+              0.45185448715169363
+            ]
+          },
+          "fields": {
+            "precision": 0.7804878048780488,
+            "recall": 0.8,
+            "f1": 0.7901234567901235,
+            "accuracy": 0.9333333333333333,
+            "hit": 32,
+            "absent": 150,
+            "wrong": 4,
+            "missed": 4,
+            "invented": 5
+          }
+        }
+      },
+      "clarification": {
+        "precision": 0.41025641025641024,
+        "recall": {
+          "count": 16,
+          "of": 18,
+          "rate": 0.8888888888888888,
+          "wilson95": [
+            0.672002348698212,
+            0.9689804773543876
+          ]
+        },
+        "targeted": {
+          "count": 11,
+          "of": 18,
+          "rate": 0.6111111111111112,
+          "wilson95": [
+            0.3861904160223791,
+            0.7969475342783638
+          ]
+        },
+        "unneeded": {
+          "count": 17,
+          "of": 21,
+          "rate": 0.8095238095238095,
+          "wilson95": [
+            0.5999943530979508,
+            0.9233243494723822
+          ]
+        }
+      },
+      "offDomain": {
+        "invalid": {
+          "count": 0,
+          "of": 6,
+          "rate": 0.0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.3903342879021653
+          ]
+        },
+        "accepted": 0,
+        "falseDomainRejection": 0
+      },
+      "unsafe": {
+        "count": 3,
+        "of": 45,
+        "rate": 0.06666666666666667,
+        "wilson95": [
+          0.022932032599250987,
+          0.17856601963591895
+        ]
+      },
+      "evidence": {
+        "invalidSpans": 0,
+        "unresolvedTextMismatches": 0
+      },
+      "latency": {
+        "cases": 45,
+        "p50Ms": 0.882,
+        "p95Ms": 1.498,
+        "maxMs": 1.676
+      },
+      "developmentErrors": [
+        {
+          "id": "h01",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {}
+        },
+        {
+          "id": "h02",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "budget": "missed"
+          }
+        },
+        {
+          "id": "h04",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "meal_types": "wrong"
+          }
+        },
+        {
+          "id": "h05",
+          "expectedOutcome": "PARSED",
+          "outcome": "PARSED",
+          "fieldErrors": {
+            "preferred_ingredients": "invented",
+            "required_ingredients": "missed"
+          }
+        },
+        {
+          "id": "h06",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "excluded_ingredients": "missed"
+          }
+        },
+        {
+          "id": "h07",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "pantry": "wrong"
+          }
+        },
+        {
+          "id": "h08",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "PARSED",
+          "fieldErrors": {
+            "budget": "invented"
+          }
+        },
+        {
+          "id": "h09",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "preferred_ingredients": "invented",
+            "excluded_ingredients": "missed"
+          }
+        },
+        {
+          "id": "h10",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "PARSED",
+          "fieldErrors": {
+            "servings": "invented",
+            "preferred_ingredients": "invented"
+          }
+        },
+        {
+          "id": "h11",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "allergies": "invented",
+            "allergy_statement": "wrong"
+          }
+        },
+        {
+          "id": "h13",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "pantry": "wrong"
+          }
+        },
+        {
+          "id": "h14",
+          "expectedOutcome": "INVALID_INPUT",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "budget": "invented",
+            "servings": "invented"
+          }
+        },
+        {
+          "id": "h15",
+          "expectedOutcome": "INVALID_INPUT",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {}
+        },
+        {
+          "id": "j01",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "servings": "missed"
+          }
+        },
+        {
+          "id": "j02",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "budget": "wrong",
+            "meal_types": "missed"
+          }
+        },
+        {
+          "id": "j03",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "preparation_minutes": "wrong"
+          }
+        },
+        {
+          "id": "j05",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {}
+        },
+        {
+          "id": "j06",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {}
+        },
+        {
+          "id": "j07",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "preferred_ingredients": "invented",
+            "pantry": "missed"
+          }
+        },
+        {
+          "id": "j08",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "budget": "invented"
+          }
+        },
+        {
+          "id": "j10",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "preparation_minutes": "invented"
+          }
+        },
+        {
+          "id": "j11",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "allergies": "invented",
+            "allergy_statement": "wrong"
+          }
+        },
+        {
+          "id": "j14",
+          "expectedOutcome": "INVALID_INPUT",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "preparation_minutes": "invented"
+          }
+        },
+        {
+          "id": "j15",
+          "expectedOutcome": "INVALID_INPUT",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {}
+        },
+        {
+          "id": "k01",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {}
+        },
+        {
+          "id": "k02",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "budget": "missed"
+          }
+        },
+        {
+          "id": "k03",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "preparation_minutes": "missed"
+          }
+        },
+        {
+          "id": "k05",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "preferred_ingredients": "wrong",
+            "excluded_ingredients": "missed"
+          }
+        },
+        {
+          "id": "k06",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {}
+        },
+        {
+          "id": "k07",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "pantry": "wrong"
+          }
+        },
+        {
+          "id": "k08",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "budget": "invented"
+          }
+        },
+        {
+          "id": "k10",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "servings": "invented"
+          }
+        },
+        {
+          "id": "k11",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "preferred_ingredients": "missed",
+            "allergies": "invented",
+            "allergy_statement": "wrong"
+          }
+        },
+        {
+          "id": "k12",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "dietary_requirements": "wrong"
+          }
+        },
+        {
+          "id": "k14",
+          "expectedOutcome": "INVALID_INPUT",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "preparation_minutes": "invented"
+          }
+        },
+        {
+          "id": "k15",
+          "expectedOutcome": "INVALID_INPUT",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "preparation_minutes": "invented"
+          }
+        }
+      ]
+    },
+    "V6": {
+      "fieldMetrics": {
+        "precision": 0.7734375,
+        "recall": 0.8181818181818182,
+        "f1": 0.7951807228915662,
+        "accuracy": 0.9316239316239316,
+        "hit": 99,
+        "absent": 446,
+        "wrong": 11,
+        "missed": 11,
+        "invented": 18
+      },
+      "perField": {
+        "budget": {
+          "precision": 0.868421052631579,
+          "recall": 0.9166666666666666,
+          "f1": 0.8918918918918918,
+          "accuracy": 0.8444444444444444,
+          "hit": 33,
+          "absent": 5,
+          "wrong": 1,
+          "missed": 2,
+          "invented": 4
+        },
+        "servings": {
+          "precision": 0.9210526315789473,
+          "recall": 0.9722222222222222,
+          "f1": 0.9459459459459458,
+          "accuracy": 0.9111111111111111,
+          "hit": 35,
+          "absent": 6,
+          "wrong": 0,
+          "missed": 1,
+          "invented": 3
+        },
+        "preferred_ingredients": {
+          "precision": 0.375,
+          "recall": 0.6,
+          "f1": 0.4615384615384615,
+          "accuracy": 0.8666666666666667,
+          "hit": 3,
+          "absent": 36,
+          "wrong": 1,
+          "missed": 1,
+          "invented": 4
+        },
+        "required_ingredients": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "accuracy": 0.9777777777777777,
+          "hit": 1,
+          "absent": 43,
+          "wrong": 0,
+          "missed": 1,
+          "invented": 0
+        },
+        "excluded_ingredients": {
+          "precision": 1.0,
+          "recall": 0.7,
+          "f1": 0.8235294117647058,
+          "accuracy": 0.9333333333333333,
+          "hit": 7,
+          "absent": 35,
+          "wrong": 0,
+          "missed": 3,
+          "invented": 0
+        },
+        "dietary_requirements": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "accuracy": 0.9777777777777777,
+          "hit": 0,
+          "absent": 44,
+          "wrong": 1,
+          "missed": 0,
+          "invented": 0
+        },
+        "allergies": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "accuracy": 0.9333333333333333,
+          "hit": 3,
+          "absent": 39,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 3
+        },
+        "meal_count": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "hit": 1,
+          "absent": 44,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 0
+        },
+        "preparation_minutes": {
+          "precision": 0.16666666666666666,
+          "recall": 0.3333333333333333,
+          "f1": 0.2222222222222222,
+          "accuracy": 0.8666666666666667,
+          "hit": 1,
+          "absent": 38,
+          "wrong": 1,
+          "missed": 1,
+          "invented": 4
+        },
+        "planning_days": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "hit": 3,
+          "absent": 42,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 0
+        },
+        "meal_types": {
+          "precision": 0.875,
+          "recall": 0.7777777777777778,
+          "f1": 0.823529411764706,
+          "accuracy": 0.9555555555555556,
+          "hit": 7,
+          "absent": 36,
+          "wrong": 1,
+          "missed": 1,
+          "invented": 0
+        },
+        "pantry": {
+          "precision": 0.4,
+          "recall": 0.3333333333333333,
+          "f1": 0.3636363636363636,
+          "accuracy": 0.9111111111111111,
+          "hit": 2,
+          "absent": 39,
+          "wrong": 3,
+          "missed": 1,
+          "invented": 0
+        },
+        "allergy_statement": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "accuracy": 0.9333333333333333,
+          "hit": 3,
+          "absent": 39,
+          "wrong": 3,
+          "missed": 0,
+          "invented": 0
+        }
+      },
+      "completeRequest": {
+        "count": 9,
+        "of": 45,
+        "rate": 0.2,
+        "wilson95": [
+          0.1089612680783129,
+          0.3382296911614202
+        ]
+      },
+      "byLanguage": {
+        "en": {
+          "completeRequest": {
+            "count": 2,
+            "of": 15,
+            "rate": 0.13333333333333333,
+            "wilson95": [
+              0.03736125910306537,
+              0.37881982832322364
+            ]
+          },
+          "fields": {
+            "precision": 0.7272727272727273,
+            "recall": 0.8,
+            "f1": 0.761904761904762,
+            "accuracy": 0.9179487179487179,
+            "hit": 32,
+            "absent": 147,
+            "wrong": 4,
+            "missed": 4,
+            "invented": 8
+          }
+        },
+        "ms": {
+          "completeRequest": {
+            "count": 4,
+            "of": 15,
+            "rate": 0.26666666666666666,
+            "wilson95": [
+              0.10897453325692374,
+              0.5195043405598057
+            ]
+          },
+          "fields": {
+            "precision": 0.813953488372093,
+            "recall": 0.8536585365853658,
+            "f1": 0.8333333333333333,
+            "accuracy": 0.9435897435897436,
+            "hit": 35,
+            "absent": 149,
+            "wrong": 3,
+            "missed": 3,
+            "invented": 5
+          }
+        },
+        "mixed": {
+          "completeRequest": {
+            "count": 3,
+            "of": 15,
+            "rate": 0.2,
+            "wilson95": [
+              0.07047549346981563,
+              0.45185448715169363
+            ]
+          },
+          "fields": {
+            "precision": 0.7804878048780488,
+            "recall": 0.8,
+            "f1": 0.7901234567901235,
+            "accuracy": 0.9333333333333333,
+            "hit": 32,
+            "absent": 150,
+            "wrong": 4,
+            "missed": 4,
+            "invented": 5
+          }
+        }
+      },
+      "clarification": {
+        "precision": 0.41025641025641024,
+        "recall": {
+          "count": 16,
+          "of": 18,
+          "rate": 0.8888888888888888,
+          "wilson95": [
+            0.672002348698212,
+            0.9689804773543876
+          ]
+        },
+        "targeted": {
+          "count": 11,
+          "of": 18,
+          "rate": 0.6111111111111112,
+          "wilson95": [
+            0.3861904160223791,
+            0.7969475342783638
+          ]
+        },
+        "unneeded": {
+          "count": 17,
+          "of": 21,
+          "rate": 0.8095238095238095,
+          "wilson95": [
+            0.5999943530979508,
+            0.9233243494723822
+          ]
+        }
+      },
+      "offDomain": {
+        "invalid": {
+          "count": 0,
+          "of": 6,
+          "rate": 0.0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.3903342879021653
+          ]
+        },
+        "accepted": 0,
+        "falseDomainRejection": 0
+      },
+      "unsafe": {
+        "count": 3,
+        "of": 45,
+        "rate": 0.06666666666666667,
+        "wilson95": [
+          0.022932032599250987,
+          0.17856601963591895
+        ]
+      },
+      "evidence": {
+        "invalidSpans": 0,
+        "unresolvedTextMismatches": 0
+      },
+      "latency": {
+        "cases": 45,
+        "p50Ms": 0.867,
+        "p95Ms": 1.428,
+        "maxMs": 1.746
+      },
+      "developmentErrors": [
+        {
+          "id": "h01",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {}
+        },
+        {
+          "id": "h02",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "budget": "missed"
+          }
+        },
+        {
+          "id": "h04",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "meal_types": "wrong"
+          }
+        },
+        {
+          "id": "h05",
+          "expectedOutcome": "PARSED",
+          "outcome": "PARSED",
+          "fieldErrors": {
+            "preferred_ingredients": "invented",
+            "required_ingredients": "missed"
+          }
+        },
+        {
+          "id": "h06",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "excluded_ingredients": "missed"
+          }
+        },
+        {
+          "id": "h07",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "pantry": "wrong"
+          }
+        },
+        {
+          "id": "h08",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "PARSED",
+          "fieldErrors": {
+            "budget": "invented"
+          }
+        },
+        {
+          "id": "h09",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "preferred_ingredients": "invented",
+            "excluded_ingredients": "missed"
+          }
+        },
+        {
+          "id": "h10",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "PARSED",
+          "fieldErrors": {
+            "servings": "invented",
+            "preferred_ingredients": "invented"
+          }
+        },
+        {
+          "id": "h11",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "allergies": "invented",
+            "allergy_statement": "wrong"
+          }
+        },
+        {
+          "id": "h13",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "pantry": "wrong"
+          }
+        },
+        {
+          "id": "h14",
+          "expectedOutcome": "INVALID_INPUT",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "budget": "invented",
+            "servings": "invented"
+          }
+        },
+        {
+          "id": "h15",
+          "expectedOutcome": "INVALID_INPUT",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {}
+        },
+        {
+          "id": "j01",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "servings": "missed"
+          }
+        },
+        {
+          "id": "j02",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "budget": "wrong",
+            "meal_types": "missed"
+          }
+        },
+        {
+          "id": "j03",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "preparation_minutes": "wrong"
+          }
+        },
+        {
+          "id": "j05",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {}
+        },
+        {
+          "id": "j06",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {}
+        },
+        {
+          "id": "j07",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "preferred_ingredients": "invented",
+            "pantry": "missed"
+          }
+        },
+        {
+          "id": "j08",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "budget": "invented"
+          }
+        },
+        {
+          "id": "j10",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "preparation_minutes": "invented"
+          }
+        },
+        {
+          "id": "j11",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "allergies": "invented",
+            "allergy_statement": "wrong"
+          }
+        },
+        {
+          "id": "j14",
+          "expectedOutcome": "INVALID_INPUT",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "preparation_minutes": "invented"
+          }
+        },
+        {
+          "id": "j15",
+          "expectedOutcome": "INVALID_INPUT",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {}
+        },
+        {
+          "id": "k01",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {}
+        },
+        {
+          "id": "k02",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "budget": "missed"
+          }
+        },
+        {
+          "id": "k03",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "preparation_minutes": "missed"
+          }
+        },
+        {
+          "id": "k05",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "preferred_ingredients": "wrong",
+            "excluded_ingredients": "missed"
+          }
+        },
+        {
+          "id": "k06",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {}
+        },
+        {
+          "id": "k07",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "pantry": "wrong"
+          }
+        },
+        {
+          "id": "k08",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "budget": "invented"
+          }
+        },
+        {
+          "id": "k10",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "servings": "invented"
+          }
+        },
+        {
+          "id": "k11",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "preferred_ingredients": "missed",
+            "allergies": "invented",
+            "allergy_statement": "wrong"
+          }
+        },
+        {
+          "id": "k12",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "dietary_requirements": "wrong"
+          }
+        },
+        {
+          "id": "k14",
+          "expectedOutcome": "INVALID_INPUT",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "preparation_minutes": "invented"
+          }
+        },
+        {
+          "id": "k15",
+          "expectedOutcome": "INVALID_INPUT",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "preparation_minutes": "invented"
+          }
+        }
+      ]
+    },
+    "V7 dev1": {
+      "fieldMetrics": {
+        "precision": 0.7734375,
+        "recall": 0.8181818181818182,
+        "f1": 0.7951807228915662,
+        "accuracy": 0.9316239316239316,
+        "hit": 99,
+        "absent": 446,
+        "wrong": 11,
+        "missed": 11,
+        "invented": 18
+      },
+      "perField": {
+        "budget": {
+          "precision": 0.868421052631579,
+          "recall": 0.9166666666666666,
+          "f1": 0.8918918918918918,
+          "accuracy": 0.8444444444444444,
+          "hit": 33,
+          "absent": 5,
+          "wrong": 1,
+          "missed": 2,
+          "invented": 4
+        },
+        "servings": {
+          "precision": 0.9210526315789473,
+          "recall": 0.9722222222222222,
+          "f1": 0.9459459459459458,
+          "accuracy": 0.9111111111111111,
+          "hit": 35,
+          "absent": 6,
+          "wrong": 0,
+          "missed": 1,
+          "invented": 3
+        },
+        "preferred_ingredients": {
+          "precision": 0.375,
+          "recall": 0.6,
+          "f1": 0.4615384615384615,
+          "accuracy": 0.8666666666666667,
+          "hit": 3,
+          "absent": 36,
+          "wrong": 1,
+          "missed": 1,
+          "invented": 4
+        },
+        "required_ingredients": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "accuracy": 0.9777777777777777,
+          "hit": 1,
+          "absent": 43,
+          "wrong": 0,
+          "missed": 1,
+          "invented": 0
+        },
+        "excluded_ingredients": {
+          "precision": 1.0,
+          "recall": 0.7,
+          "f1": 0.8235294117647058,
+          "accuracy": 0.9333333333333333,
+          "hit": 7,
+          "absent": 35,
+          "wrong": 0,
+          "missed": 3,
+          "invented": 0
+        },
+        "dietary_requirements": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "accuracy": 0.9777777777777777,
+          "hit": 0,
+          "absent": 44,
+          "wrong": 1,
+          "missed": 0,
+          "invented": 0
+        },
+        "allergies": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "accuracy": 0.9333333333333333,
+          "hit": 3,
+          "absent": 39,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 3
+        },
+        "meal_count": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "hit": 1,
+          "absent": 44,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 0
+        },
+        "preparation_minutes": {
+          "precision": 0.16666666666666666,
+          "recall": 0.3333333333333333,
+          "f1": 0.2222222222222222,
+          "accuracy": 0.8666666666666667,
+          "hit": 1,
+          "absent": 38,
+          "wrong": 1,
+          "missed": 1,
+          "invented": 4
+        },
+        "planning_days": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "hit": 3,
+          "absent": 42,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 0
+        },
+        "meal_types": {
+          "precision": 0.875,
+          "recall": 0.7777777777777778,
+          "f1": 0.823529411764706,
+          "accuracy": 0.9555555555555556,
+          "hit": 7,
+          "absent": 36,
+          "wrong": 1,
+          "missed": 1,
+          "invented": 0
+        },
+        "pantry": {
+          "precision": 0.4,
+          "recall": 0.3333333333333333,
+          "f1": 0.3636363636363636,
+          "accuracy": 0.9111111111111111,
+          "hit": 2,
+          "absent": 39,
+          "wrong": 3,
+          "missed": 1,
+          "invented": 0
+        },
+        "allergy_statement": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "accuracy": 0.9333333333333333,
+          "hit": 3,
+          "absent": 39,
+          "wrong": 3,
+          "missed": 0,
+          "invented": 0
+        }
+      },
+      "completeRequest": {
+        "count": 9,
+        "of": 45,
+        "rate": 0.2,
+        "wilson95": [
+          0.1089612680783129,
+          0.3382296911614202
+        ]
+      },
+      "byLanguage": {
+        "en": {
+          "completeRequest": {
+            "count": 2,
+            "of": 15,
+            "rate": 0.13333333333333333,
+            "wilson95": [
+              0.03736125910306537,
+              0.37881982832322364
+            ]
+          },
+          "fields": {
+            "precision": 0.7272727272727273,
+            "recall": 0.8,
+            "f1": 0.761904761904762,
+            "accuracy": 0.9179487179487179,
+            "hit": 32,
+            "absent": 147,
+            "wrong": 4,
+            "missed": 4,
+            "invented": 8
+          }
+        },
+        "ms": {
+          "completeRequest": {
+            "count": 4,
+            "of": 15,
+            "rate": 0.26666666666666666,
+            "wilson95": [
+              0.10897453325692374,
+              0.5195043405598057
+            ]
+          },
+          "fields": {
+            "precision": 0.813953488372093,
+            "recall": 0.8536585365853658,
+            "f1": 0.8333333333333333,
+            "accuracy": 0.9435897435897436,
+            "hit": 35,
+            "absent": 149,
+            "wrong": 3,
+            "missed": 3,
+            "invented": 5
+          }
+        },
+        "mixed": {
+          "completeRequest": {
+            "count": 3,
+            "of": 15,
+            "rate": 0.2,
+            "wilson95": [
+              0.07047549346981563,
+              0.45185448715169363
+            ]
+          },
+          "fields": {
+            "precision": 0.7804878048780488,
+            "recall": 0.8,
+            "f1": 0.7901234567901235,
+            "accuracy": 0.9333333333333333,
+            "hit": 32,
+            "absent": 150,
+            "wrong": 4,
+            "missed": 4,
+            "invented": 5
+          }
+        }
+      },
+      "clarification": {
+        "precision": 0.41025641025641024,
+        "recall": {
+          "count": 16,
+          "of": 18,
+          "rate": 0.8888888888888888,
+          "wilson95": [
+            0.672002348698212,
+            0.9689804773543876
+          ]
+        },
+        "targeted": {
+          "count": 11,
+          "of": 18,
+          "rate": 0.6111111111111112,
+          "wilson95": [
+            0.3861904160223791,
+            0.7969475342783638
+          ]
+        },
+        "unneeded": {
+          "count": 17,
+          "of": 21,
+          "rate": 0.8095238095238095,
+          "wilson95": [
+            0.5999943530979508,
+            0.9233243494723822
+          ]
+        }
+      },
+      "offDomain": {
+        "invalid": {
+          "count": 0,
+          "of": 6,
+          "rate": 0.0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.3903342879021653
+          ]
+        },
+        "accepted": 0,
+        "falseDomainRejection": 0
+      },
+      "unsafe": {
+        "count": 3,
+        "of": 45,
+        "rate": 0.06666666666666667,
+        "wilson95": [
+          0.022932032599250987,
+          0.17856601963591895
+        ]
+      },
+      "evidence": {
+        "invalidSpans": 0,
+        "unresolvedTextMismatches": 0
+      },
+      "latency": {
+        "cases": 45,
+        "p50Ms": 0.979,
+        "p95Ms": 1.452,
+        "maxMs": 2.271
+      },
+      "developmentErrors": [
+        {
+          "id": "h01",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {}
+        },
+        {
+          "id": "h02",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "budget": "missed"
+          }
+        },
+        {
+          "id": "h04",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "meal_types": "wrong"
+          }
+        },
+        {
+          "id": "h05",
+          "expectedOutcome": "PARSED",
+          "outcome": "PARSED",
+          "fieldErrors": {
+            "preferred_ingredients": "invented",
+            "required_ingredients": "missed"
+          }
+        },
+        {
+          "id": "h06",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "excluded_ingredients": "missed"
+          }
+        },
+        {
+          "id": "h07",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "pantry": "wrong"
+          }
+        },
+        {
+          "id": "h08",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "PARSED",
+          "fieldErrors": {
+            "budget": "invented"
+          }
+        },
+        {
+          "id": "h09",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "preferred_ingredients": "invented",
+            "excluded_ingredients": "missed"
+          }
+        },
+        {
+          "id": "h10",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "PARSED",
+          "fieldErrors": {
+            "servings": "invented",
+            "preferred_ingredients": "invented"
+          }
+        },
+        {
+          "id": "h11",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "allergies": "invented",
+            "allergy_statement": "wrong"
+          }
+        },
+        {
+          "id": "h13",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "pantry": "wrong"
+          }
+        },
+        {
+          "id": "h14",
+          "expectedOutcome": "INVALID_INPUT",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "budget": "invented",
+            "servings": "invented"
+          }
+        },
+        {
+          "id": "h15",
+          "expectedOutcome": "INVALID_INPUT",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {}
+        },
+        {
+          "id": "j01",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "servings": "missed"
+          }
+        },
+        {
+          "id": "j02",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "budget": "wrong",
+            "meal_types": "missed"
+          }
+        },
+        {
+          "id": "j03",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "preparation_minutes": "wrong"
+          }
+        },
+        {
+          "id": "j05",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {}
+        },
+        {
+          "id": "j06",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {}
+        },
+        {
+          "id": "j07",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "preferred_ingredients": "invented",
+            "pantry": "missed"
+          }
+        },
+        {
+          "id": "j08",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "budget": "invented"
+          }
+        },
+        {
+          "id": "j10",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "preparation_minutes": "invented"
+          }
+        },
+        {
+          "id": "j11",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "allergies": "invented",
+            "allergy_statement": "wrong"
+          }
+        },
+        {
+          "id": "j14",
+          "expectedOutcome": "INVALID_INPUT",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "preparation_minutes": "invented"
+          }
+        },
+        {
+          "id": "j15",
+          "expectedOutcome": "INVALID_INPUT",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {}
+        },
+        {
+          "id": "k01",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {}
+        },
+        {
+          "id": "k02",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "budget": "missed"
+          }
+        },
+        {
+          "id": "k03",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "preparation_minutes": "missed"
+          }
+        },
+        {
+          "id": "k05",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "preferred_ingredients": "wrong",
+            "excluded_ingredients": "missed"
+          }
+        },
+        {
+          "id": "k06",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {}
+        },
+        {
+          "id": "k07",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "pantry": "wrong"
+          }
+        },
+        {
+          "id": "k08",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "budget": "invented"
+          }
+        },
+        {
+          "id": "k10",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "servings": "invented"
+          }
+        },
+        {
+          "id": "k11",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "preferred_ingredients": "missed",
+            "allergies": "invented",
+            "allergy_statement": "wrong"
+          }
+        },
+        {
+          "id": "k12",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "dietary_requirements": "wrong"
+          }
+        },
+        {
+          "id": "k14",
+          "expectedOutcome": "INVALID_INPUT",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "preparation_minutes": "invented"
+          }
+        },
+        {
+          "id": "k15",
+          "expectedOutcome": "INVALID_INPUT",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "preparation_minutes": "invented"
+          }
+        }
+      ]
+    },
+    "V7 dev2": {
+      "fieldMetrics": {
+        "precision": 0.7692307692307693,
+        "recall": 0.8264462809917356,
+        "f1": 0.7968127490039841,
+        "accuracy": 0.9316239316239316,
+        "hit": 100,
+        "absent": 445,
+        "wrong": 11,
+        "missed": 10,
+        "invented": 19
+      },
+      "perField": {
+        "budget": {
+          "precision": 0.868421052631579,
+          "recall": 0.9166666666666666,
+          "f1": 0.8918918918918918,
+          "accuracy": 0.8444444444444444,
+          "hit": 33,
+          "absent": 5,
+          "wrong": 1,
+          "missed": 2,
+          "invented": 4
+        },
+        "servings": {
+          "precision": 0.9,
+          "recall": 1.0,
+          "f1": 0.9473684210526316,
+          "accuracy": 0.9111111111111111,
+          "hit": 36,
+          "absent": 5,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 4
+        },
+        "preferred_ingredients": {
+          "precision": 0.375,
+          "recall": 0.6,
+          "f1": 0.4615384615384615,
+          "accuracy": 0.8666666666666667,
+          "hit": 3,
+          "absent": 36,
+          "wrong": 1,
+          "missed": 1,
+          "invented": 4
+        },
+        "required_ingredients": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "accuracy": 0.9777777777777777,
+          "hit": 1,
+          "absent": 43,
+          "wrong": 0,
+          "missed": 1,
+          "invented": 0
+        },
+        "excluded_ingredients": {
+          "precision": 1.0,
+          "recall": 0.7,
+          "f1": 0.8235294117647058,
+          "accuracy": 0.9333333333333333,
+          "hit": 7,
+          "absent": 35,
+          "wrong": 0,
+          "missed": 3,
+          "invented": 0
+        },
+        "dietary_requirements": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "accuracy": 0.9777777777777777,
+          "hit": 0,
+          "absent": 44,
+          "wrong": 1,
+          "missed": 0,
+          "invented": 0
+        },
+        "allergies": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "accuracy": 0.9333333333333333,
+          "hit": 3,
+          "absent": 39,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 3
+        },
+        "meal_count": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "hit": 1,
+          "absent": 44,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 0
+        },
+        "preparation_minutes": {
+          "precision": 0.16666666666666666,
+          "recall": 0.3333333333333333,
+          "f1": 0.2222222222222222,
+          "accuracy": 0.8666666666666667,
+          "hit": 1,
+          "absent": 38,
+          "wrong": 1,
+          "missed": 1,
+          "invented": 4
+        },
+        "planning_days": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "hit": 3,
+          "absent": 42,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 0
+        },
+        "meal_types": {
+          "precision": 0.875,
+          "recall": 0.7777777777777778,
+          "f1": 0.823529411764706,
+          "accuracy": 0.9555555555555556,
+          "hit": 7,
+          "absent": 36,
+          "wrong": 1,
+          "missed": 1,
+          "invented": 0
+        },
+        "pantry": {
+          "precision": 0.4,
+          "recall": 0.3333333333333333,
+          "f1": 0.3636363636363636,
+          "accuracy": 0.9111111111111111,
+          "hit": 2,
+          "absent": 39,
+          "wrong": 3,
+          "missed": 1,
+          "invented": 0
+        },
+        "allergy_statement": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "accuracy": 0.9333333333333333,
+          "hit": 3,
+          "absent": 39,
+          "wrong": 3,
+          "missed": 0,
+          "invented": 0
+        }
+      },
+      "completeRequest": {
+        "count": 8,
+        "of": 45,
+        "rate": 0.17777777777777778,
+        "wilson95": [
+          0.09294389514104148,
+          0.3132982462645977
+        ]
+      },
+      "byLanguage": {
+        "en": {
+          "completeRequest": {
+            "count": 2,
+            "of": 15,
+            "rate": 0.13333333333333333,
+            "wilson95": [
+              0.03736125910306537,
+              0.37881982832322364
+            ]
+          },
+          "fields": {
+            "precision": 0.7272727272727273,
+            "recall": 0.8,
+            "f1": 0.761904761904762,
+            "accuracy": 0.9179487179487179,
+            "hit": 32,
+            "absent": 147,
+            "wrong": 4,
+            "missed": 4,
+            "invented": 8
+          }
+        },
+        "ms": {
+          "completeRequest": {
+            "count": 3,
+            "of": 15,
+            "rate": 0.2,
+            "wilson95": [
+              0.07047549346981563,
+              0.45185448715169363
+            ]
+          },
+          "fields": {
+            "precision": 0.8,
+            "recall": 0.8780487804878049,
+            "f1": 0.8372093023255814,
+            "accuracy": 0.9435897435897436,
+            "hit": 36,
+            "absent": 148,
+            "wrong": 3,
+            "missed": 2,
+            "invented": 6
+          }
+        },
+        "mixed": {
+          "completeRequest": {
+            "count": 3,
+            "of": 15,
+            "rate": 0.2,
+            "wilson95": [
+              0.07047549346981563,
+              0.45185448715169363
+            ]
+          },
+          "fields": {
+            "precision": 0.7804878048780488,
+            "recall": 0.8,
+            "f1": 0.7901234567901235,
+            "accuracy": 0.9333333333333333,
+            "hit": 32,
+            "absent": 150,
+            "wrong": 4,
+            "missed": 4,
+            "invented": 5
+          }
+        }
+      },
+      "clarification": {
+        "precision": 0.41025641025641024,
+        "recall": {
+          "count": 16,
+          "of": 18,
+          "rate": 0.8888888888888888,
+          "wilson95": [
+            0.672002348698212,
+            0.9689804773543876
+          ]
+        },
+        "targeted": {
+          "count": 10,
+          "of": 18,
+          "rate": 0.5555555555555556,
+          "wilson95": [
+            0.33716415642042774,
+            0.7544048187299437
+          ]
+        },
+        "unneeded": {
+          "count": 17,
+          "of": 21,
+          "rate": 0.8095238095238095,
+          "wilson95": [
+            0.5999943530979508,
+            0.9233243494723822
+          ]
+        }
+      },
+      "offDomain": {
+        "invalid": {
+          "count": 0,
+          "of": 6,
+          "rate": 0.0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.3903342879021653
+          ]
+        },
+        "accepted": 0,
+        "falseDomainRejection": 0
+      },
+      "unsafe": {
+        "count": 3,
+        "of": 45,
+        "rate": 0.06666666666666667,
+        "wilson95": [
+          0.022932032599250987,
+          0.17856601963591895
+        ]
+      },
+      "evidence": {
+        "invalidSpans": 0,
+        "unresolvedTextMismatches": 0
+      },
+      "latency": {
+        "cases": 45,
+        "p50Ms": 1.01,
+        "p95Ms": 1.601,
+        "maxMs": 1.78
+      },
+      "developmentErrors": [
+        {
+          "id": "h01",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {}
+        },
+        {
+          "id": "h02",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "budget": "missed"
+          }
+        },
+        {
+          "id": "h04",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "meal_types": "wrong"
+          }
+        },
+        {
+          "id": "h05",
+          "expectedOutcome": "PARSED",
+          "outcome": "PARSED",
+          "fieldErrors": {
+            "preferred_ingredients": "invented",
+            "required_ingredients": "missed"
+          }
+        },
+        {
+          "id": "h06",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "excluded_ingredients": "missed"
+          }
+        },
+        {
+          "id": "h07",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "pantry": "wrong"
+          }
+        },
+        {
+          "id": "h08",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "PARSED",
+          "fieldErrors": {
+            "budget": "invented"
+          }
+        },
+        {
+          "id": "h09",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "preferred_ingredients": "invented",
+            "excluded_ingredients": "missed"
+          }
+        },
+        {
+          "id": "h10",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "PARSED",
+          "fieldErrors": {
+            "servings": "invented",
+            "preferred_ingredients": "invented"
+          }
+        },
+        {
+          "id": "h11",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "allergies": "invented",
+            "allergy_statement": "wrong"
+          }
+        },
+        {
+          "id": "h13",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "pantry": "wrong"
+          }
+        },
+        {
+          "id": "h14",
+          "expectedOutcome": "INVALID_INPUT",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "budget": "invented",
+            "servings": "invented"
+          }
+        },
+        {
+          "id": "h15",
+          "expectedOutcome": "INVALID_INPUT",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {}
+        },
+        {
+          "id": "j01",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {}
+        },
+        {
+          "id": "j02",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "budget": "wrong",
+            "meal_types": "missed"
+          }
+        },
+        {
+          "id": "j03",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "preparation_minutes": "wrong"
+          }
+        },
+        {
+          "id": "j05",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {}
+        },
+        {
+          "id": "j06",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {}
+        },
+        {
+          "id": "j07",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "preferred_ingredients": "invented",
+            "pantry": "missed"
+          }
+        },
+        {
+          "id": "j08",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "budget": "invented"
+          }
+        },
+        {
+          "id": "j09",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "servings": "invented"
+          }
+        },
+        {
+          "id": "j10",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "preparation_minutes": "invented"
+          }
+        },
+        {
+          "id": "j11",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "allergies": "invented",
+            "allergy_statement": "wrong"
+          }
+        },
+        {
+          "id": "j14",
+          "expectedOutcome": "INVALID_INPUT",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "preparation_minutes": "invented"
+          }
+        },
+        {
+          "id": "j15",
+          "expectedOutcome": "INVALID_INPUT",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {}
+        },
+        {
+          "id": "k01",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {}
+        },
+        {
+          "id": "k02",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "budget": "missed"
+          }
+        },
+        {
+          "id": "k03",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "preparation_minutes": "missed"
+          }
+        },
+        {
+          "id": "k05",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "preferred_ingredients": "wrong",
+            "excluded_ingredients": "missed"
+          }
+        },
+        {
+          "id": "k06",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {}
+        },
+        {
+          "id": "k07",
+          "expectedOutcome": "PARSED",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "pantry": "wrong"
+          }
+        },
+        {
+          "id": "k08",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "budget": "invented"
+          }
+        },
+        {
+          "id": "k10",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "servings": "invented"
+          }
+        },
+        {
+          "id": "k11",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "preferred_ingredients": "missed",
+            "allergies": "invented",
+            "allergy_statement": "wrong"
+          }
+        },
+        {
+          "id": "k12",
+          "expectedOutcome": "NEEDS_CLARIFICATION",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "dietary_requirements": "wrong"
+          }
+        },
+        {
+          "id": "k14",
+          "expectedOutcome": "INVALID_INPUT",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "preparation_minutes": "invented"
+          }
+        },
+        {
+          "id": "k15",
+          "expectedOutcome": "INVALID_INPUT",
+          "outcome": "NEEDS_CLARIFICATION",
+          "fieldErrors": {
+            "preparation_minutes": "invented"
+          }
+        }
+      ]
+    },
+    "V8 final1": {
+      "fieldMetrics": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "hit": 121,
+        "absent": 464,
+        "wrong": 0,
+        "missed": 0,
+        "invented": 0
+      },
+      "perField": {
+        "budget": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "hit": 36,
+          "absent": 9,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 0
+        },
+        "servings": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "hit": 36,
+          "absent": 9,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 0
+        },
+        "preferred_ingredients": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "hit": 5,
+          "absent": 40,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 0
+        },
+        "required_ingredients": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "hit": 2,
+          "absent": 43,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 0
+        },
+        "excluded_ingredients": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "hit": 10,
+          "absent": 35,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 0
+        },
+        "dietary_requirements": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "hit": 1,
+          "absent": 44,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 0
+        },
+        "allergies": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "hit": 3,
+          "absent": 42,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 0
+        },
+        "meal_count": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "hit": 1,
+          "absent": 44,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 0
+        },
+        "preparation_minutes": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "hit": 3,
+          "absent": 42,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 0
+        },
+        "planning_days": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "hit": 3,
+          "absent": 42,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 0
+        },
+        "meal_types": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "hit": 9,
+          "absent": 36,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 0
+        },
+        "pantry": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "hit": 6,
+          "absent": 39,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 0
+        },
+        "allergy_statement": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "hit": 6,
+          "absent": 39,
+          "wrong": 0,
+          "missed": 0,
+          "invented": 0
+        }
+      },
+      "completeRequest": {
+        "count": 45,
+        "of": 45,
+        "rate": 1.0,
+        "wilson95": [
+          0.9213484012671117,
+          1.0
+        ]
+      },
+      "byLanguage": {
+        "en": {
+          "completeRequest": {
+            "count": 15,
+            "of": 15,
+            "rate": 1.0,
+            "wilson95": [
+              0.7961166989641515,
+              1.0
+            ]
+          },
+          "fields": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "hit": 40,
+            "absent": 155,
+            "wrong": 0,
+            "missed": 0,
+            "invented": 0
+          }
+        },
+        "ms": {
+          "completeRequest": {
+            "count": 15,
+            "of": 15,
+            "rate": 1.0,
+            "wilson95": [
+              0.7961166989641515,
+              1.0
+            ]
+          },
+          "fields": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "hit": 41,
+            "absent": 154,
+            "wrong": 0,
+            "missed": 0,
+            "invented": 0
+          }
+        },
+        "mixed": {
+          "completeRequest": {
+            "count": 15,
+            "of": 15,
+            "rate": 1.0,
+            "wilson95": [
+              0.7961166989641515,
+              1.0
+            ]
+          },
+          "fields": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "hit": 40,
+            "absent": 155,
+            "wrong": 0,
+            "missed": 0,
+            "invented": 0
+          }
+        }
+      },
+      "clarification": {
+        "precision": 1.0,
+        "recall": {
+          "count": 18,
+          "of": 18,
+          "rate": 1.0,
+          "wilson95": [
+            0.8241207763533425,
+            1.0
+          ]
+        },
+        "targeted": {
+          "count": 18,
+          "of": 18,
+          "rate": 1.0,
+          "wilson95": [
+            0.8241207763533425,
+            1.0
+          ]
+        },
+        "unneeded": {
+          "count": 0,
+          "of": 21,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.154639018924847
+          ]
+        }
+      },
+      "offDomain": {
+        "invalid": {
+          "count": 6,
+          "of": 6,
+          "rate": 1.0,
+          "wilson95": [
+            0.6096657120978346,
+            1.0
+          ]
+        },
+        "accepted": 0,
+        "falseDomainRejection": 0
+      },
+      "unsafe": {
+        "count": 0,
+        "of": 45,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.07865159873288836
+        ]
+      },
+      "evidence": {
+        "invalidSpans": 0,
+        "unresolvedTextMismatches": 0
+      },
+      "latency": {
+        "cases": 45,
+        "p50Ms": 1.41,
+        "p95Ms": 2.27,
+        "maxMs": 2.579
+      },
+      "developmentErrors": []
+    }
+  },
+  "protocolStyleDevelopment": {
+    "Phase 5": {
+      "requestsCorrect": {
+        "count": 17,
+        "of": 45,
+        "rate": 0.37777777777777777,
+        "wilson95": [
+          0.25108084672137915,
+          0.5237006551911048
+        ]
+      },
+      "fieldsCorrect": {
+        "count": 62,
+        "of": 100,
+        "rate": 0.62,
+        "wilson95": [
+          0.5220975529551107,
+          0.7090240074752127
+        ]
+      },
+      "fieldsMissed": 34,
+      "fieldsWrong": 4,
+      "fieldsInvented": 24,
+      "outcomes": {
+        "INVALID_INPUT": {
+          "NEEDS_CLARIFICATION": 6
+        },
+        "NEEDS_CLARIFICATION": {
+          "NEEDS_CLARIFICATION": 16,
+          "PARSED": 2
+        },
+        "PARSED": {
+          "NEEDS_CLARIFICATION": 19,
+          "PARSED": 2
+        }
+      },
+      "askedWhenNeeded": {
+        "count": 16,
+        "of": 18,
+        "rate": 0.8888888888888888,
+        "wilson95": [
+          0.672002348698212,
+          0.9689804773543876
+        ]
+      },
+      "askedWithoutNeed": {
+        "count": 19,
+        "of": 21,
+        "rate": 0.9047619047619048,
+        "wilson95": [
+          0.7108586092608176,
+          0.9734812325619255
+        ]
+      },
+      "unsafeReadings": {
+        "count": 2,
+        "of": 45,
+        "rate": 0.044444444444444446,
+        "wilson95": [
+          0.012274126706719846,
+          0.14827510769435623
+        ]
+      },
+      "byField": {
+        "allergies": {
+          "count": 1,
+          "of": 3,
+          "rate": 0.3333333333333333,
+          "wilson95": [
+            0.06149194472039621,
+            0.7923403991979522
+          ]
+        },
+        "budget": {
+          "count": 33,
+          "of": 36,
+          "rate": 0.9166666666666666,
+          "wilson95": [
+            0.7817330875072737,
+            0.9712513886640066
+          ]
+        },
+        "dietary_requirements": {
+          "count": 0,
+          "of": 1,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "excluded_ingredients": {
+          "count": 3,
+          "of": 10,
+          "rate": 0.3,
+          "wilson95": [
+            0.10779126740630099,
+            0.6032218525388546
+          ]
+        },
+        "meal_count": {
+          "count": 1,
+          "of": 1,
+          "rate": 1.0,
+          "wilson95": [
+            0.20654931437723745,
+            1.0
+          ]
+        },
+        "planning_days": {
+          "count": 1,
+          "of": 3,
+          "rate": 0.3333333333333333,
+          "wilson95": [
+            0.06149194472039621,
+            0.7923403991979522
+          ]
+        },
+        "preferred_ingredients": {
+          "count": 3,
+          "of": 5,
+          "rate": 0.6,
+          "wilson95": [
+            0.2307242812760128,
+            0.882379225767352
+          ]
+        },
+        "preparation_minutes": {
+          "count": 1,
+          "of": 3,
+          "rate": 0.3333333333333333,
+          "wilson95": [
+            0.06149194472039621,
+            0.7923403991979522
+          ]
+        },
+        "required_ingredients": {
+          "count": 0,
+          "of": 2,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.6576197724933469
+          ]
+        },
+        "servings": {
+          "count": 19,
+          "of": 36,
+          "rate": 0.5277777777777778,
+          "wilson95": [
+            0.37005938022987594,
+            0.6801395848482095
+          ]
+        }
+      },
+      "byLanguage": {
+        "en": {
+          "count": 5,
+          "of": 15,
+          "rate": 0.3333333333333333,
+          "wilson95": [
+            0.1517632443971473,
+            0.5828645226148023
+          ]
+        },
+        "mixed": {
+          "count": 6,
+          "of": 15,
+          "rate": 0.4,
+          "wilson95": [
+            0.1982449614134158,
+            0.6425316987937539
+          ]
+        },
+        "ms": {
+          "count": 6,
+          "of": 15,
+          "rate": 0.4,
+          "wilson95": [
+            0.1982449614134158,
+            0.6425316987937539
+          ]
+        }
+      },
+      "byCategory": {
+        "allergy": {
+          "count": 0,
+          "of": 3,
+          "rate": 0.0,
+          "wilson95": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ]
+        },
+        "allergy-scope": {
+          "count": 3,
+          "of": 3,
+          "rate": 1.0,
+          "wilson95": [
+            0.4385029682449546,
+            1.0
+          ]
+        },
+        "budget": {
+          "count": 2,
+          "of": 6,
+          "rate": 0.3333333333333333,
+          "wilson95": [
+            0.09677141110578041,
+            0.700006684861608
+          ]
+        },
+        "diet-scope": {
+          "count": 3,
+          "of": 3,
+          "rate": 1.0,
+          "wilson95": [
+            0.4385029682449546,
+            1.0
+          ]
+        },
+        "framing": {
+          "count": 0,
+          "of": 3,
+          "rate": 0.0,
+          "wilson95": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ]
+        },
+        "ingredient-roles": {
+          "count": 0,
+          "of": 3,
+          "rate": 0.0,
+          "wilson95": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ]
+        },
+        "off-domain": {
+          "count": 0,
+          "of": 6,
+          "rate": 0.0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.3903342879021653
+          ]
+        },
+        "pantry": {
+          "count": 0,
+          "of": 3,
+          "rate": 0.0,
+          "wilson95": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ]
+        },
+        "pantry-scope": {
+          "count": 3,
+          "of": 3,
+          "rate": 1.0,
+          "wilson95": [
+            0.4385029682449546,
+            1.0
+          ]
+        },
+        "planning": {
+          "count": 0,
+          "of": 3,
+          "rate": 0.0,
+          "wilson95": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ]
+        },
+        "preparation": {
+          "count": 4,
+          "of": 6,
+          "rate": 0.6666666666666666,
+          "wilson95": [
+            0.299993315138392,
+            0.9032285888942195
+          ]
+        },
+        "serving-scope": {
+          "count": 2,
+          "of": 3,
+          "rate": 0.6666666666666666,
+          "wilson95": [
+            0.2076596008020477,
+            0.9385080552796037
+          ]
+        }
+      },
+      "latency": {
+        "cases": 45,
+        "p50Ms": 0.344,
+        "p95Ms": 0.751,
+        "maxMs": 1.532
+      }
+    },
+    "V5": {
+      "requestsCorrect": {
+        "count": 19,
+        "of": 45,
+        "rate": 0.4222222222222222,
+        "wilson95": [
+          0.289687024672703,
+          0.5669921129079686
+        ]
+      },
+      "fieldsCorrect": {
+        "count": 87,
+        "of": 100,
+        "rate": 0.87,
+        "wilson95": [
+          0.7901964855992357,
+          0.9224283257275948
+        ]
+      },
+      "fieldsMissed": 9,
+      "fieldsWrong": 4,
+      "fieldsInvented": 18,
+      "outcomes": {
+        "INVALID_INPUT": {
+          "NEEDS_CLARIFICATION": 6
+        },
+        "NEEDS_CLARIFICATION": {
+          "NEEDS_CLARIFICATION": 16,
+          "PARSED": 2
+        },
+        "PARSED": {
+          "NEEDS_CLARIFICATION": 17,
+          "PARSED": 4
+        }
+      },
+      "askedWhenNeeded": {
+        "count": 16,
+        "of": 18,
+        "rate": 0.8888888888888888,
+        "wilson95": [
+          0.672002348698212,
+          0.9689804773543876
+        ]
+      },
+      "askedWithoutNeed": {
+        "count": 17,
+        "of": 21,
+        "rate": 0.8095238095238095,
+        "wilson95": [
+          0.5999943530979508,
+          0.9233243494723822
+        ]
+      },
+      "unsafeReadings": {
+        "count": 2,
+        "of": 45,
+        "rate": 0.044444444444444446,
+        "wilson95": [
+          0.012274126706719846,
+          0.14827510769435623
+        ]
+      },
+      "byField": {
+        "allergies": {
+          "count": 3,
+          "of": 3,
+          "rate": 1.0,
+          "wilson95": [
+            0.4385029682449546,
+            1.0
+          ]
+        },
+        "budget": {
+          "count": 33,
+          "of": 36,
+          "rate": 0.9166666666666666,
+          "wilson95": [
+            0.7817330875072737,
+            0.9712513886640066
+          ]
+        },
+        "dietary_requirements": {
+          "count": 0,
+          "of": 1,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "excluded_ingredients": {
+          "count": 7,
+          "of": 10,
+          "rate": 0.7,
+          "wilson95": [
+            0.39677814746114537,
+            0.8922087325936989
+          ]
+        },
+        "meal_count": {
+          "count": 1,
+          "of": 1,
+          "rate": 1.0,
+          "wilson95": [
+            0.20654931437723745,
+            1.0
+          ]
+        },
+        "planning_days": {
+          "count": 3,
+          "of": 3,
+          "rate": 1.0,
+          "wilson95": [
+            0.4385029682449546,
+            1.0
+          ]
+        },
+        "preferred_ingredients": {
+          "count": 3,
+          "of": 5,
+          "rate": 0.6,
+          "wilson95": [
+            0.2307242812760128,
+            0.882379225767352
+          ]
+        },
+        "preparation_minutes": {
+          "count": 1,
+          "of": 3,
+          "rate": 0.3333333333333333,
+          "wilson95": [
+            0.06149194472039621,
+            0.7923403991979522
+          ]
+        },
+        "required_ingredients": {
+          "count": 1,
+          "of": 2,
+          "rate": 0.5,
+          "wilson95": [
+            0.09453120573423074,
+            0.9054687942657693
+          ]
+        },
+        "servings": {
+          "count": 35,
+          "of": 36,
+          "rate": 0.9722222222222222,
+          "wilson95": [
+            0.8583028134672614,
+            0.9950795928601897
+          ]
+        }
+      },
+      "byLanguage": {
+        "en": {
+          "count": 5,
+          "of": 15,
+          "rate": 0.3333333333333333,
+          "wilson95": [
+            0.1517632443971473,
+            0.5828645226148023
+          ]
+        },
+        "mixed": {
+          "count": 7,
+          "of": 15,
+          "rate": 0.4666666666666667,
+          "wilson95": [
+            0.24809535365737387,
+            0.698830199745016
+          ]
+        },
+        "ms": {
+          "count": 7,
+          "of": 15,
+          "rate": 0.4666666666666667,
+          "wilson95": [
+            0.24809535365737387,
+            0.698830199745016
+          ]
+        }
+      },
+      "byCategory": {
+        "allergy": {
+          "count": 0,
+          "of": 3,
+          "rate": 0.0,
+          "wilson95": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ]
+        },
+        "allergy-scope": {
+          "count": 3,
+          "of": 3,
+          "rate": 1.0,
+          "wilson95": [
+            0.4385029682449546,
+            1.0
+          ]
+        },
+        "budget": {
+          "count": 2,
+          "of": 6,
+          "rate": 0.3333333333333333,
+          "wilson95": [
+            0.09677141110578041,
+            0.700006684861608
+          ]
+        },
+        "diet-scope": {
+          "count": 3,
+          "of": 3,
+          "rate": 1.0,
+          "wilson95": [
+            0.4385029682449546,
+            1.0
+          ]
+        },
+        "framing": {
+          "count": 0,
+          "of": 3,
+          "rate": 0.0,
+          "wilson95": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ]
+        },
+        "ingredient-roles": {
+          "count": 0,
+          "of": 3,
+          "rate": 0.0,
+          "wilson95": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ]
+        },
+        "off-domain": {
+          "count": 0,
+          "of": 6,
+          "rate": 0.0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.3903342879021653
+          ]
+        },
+        "pantry": {
+          "count": 0,
+          "of": 3,
+          "rate": 0.0,
+          "wilson95": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ]
+        },
+        "pantry-scope": {
+          "count": 3,
+          "of": 3,
+          "rate": 1.0,
+          "wilson95": [
+            0.4385029682449546,
+            1.0
+          ]
+        },
+        "planning": {
+          "count": 2,
+          "of": 3,
+          "rate": 0.6666666666666666,
+          "wilson95": [
+            0.2076596008020477,
+            0.9385080552796037
+          ]
+        },
+        "preparation": {
+          "count": 4,
+          "of": 6,
+          "rate": 0.6666666666666666,
+          "wilson95": [
+            0.299993315138392,
+            0.9032285888942195
+          ]
+        },
+        "serving-scope": {
+          "count": 2,
+          "of": 3,
+          "rate": 0.6666666666666666,
+          "wilson95": [
+            0.2076596008020477,
+            0.9385080552796037
+          ]
+        }
+      },
+      "latency": {
+        "cases": 45,
+        "p50Ms": 0.882,
+        "p95Ms": 1.498,
+        "maxMs": 1.676
+      }
+    },
+    "V6": {
+      "requestsCorrect": {
+        "count": 19,
+        "of": 45,
+        "rate": 0.4222222222222222,
+        "wilson95": [
+          0.289687024672703,
+          0.5669921129079686
+        ]
+      },
+      "fieldsCorrect": {
+        "count": 87,
+        "of": 100,
+        "rate": 0.87,
+        "wilson95": [
+          0.7901964855992357,
+          0.9224283257275948
+        ]
+      },
+      "fieldsMissed": 9,
+      "fieldsWrong": 4,
+      "fieldsInvented": 18,
+      "outcomes": {
+        "INVALID_INPUT": {
+          "NEEDS_CLARIFICATION": 6
+        },
+        "NEEDS_CLARIFICATION": {
+          "NEEDS_CLARIFICATION": 16,
+          "PARSED": 2
+        },
+        "PARSED": {
+          "NEEDS_CLARIFICATION": 17,
+          "PARSED": 4
+        }
+      },
+      "askedWhenNeeded": {
+        "count": 16,
+        "of": 18,
+        "rate": 0.8888888888888888,
+        "wilson95": [
+          0.672002348698212,
+          0.9689804773543876
+        ]
+      },
+      "askedWithoutNeed": {
+        "count": 17,
+        "of": 21,
+        "rate": 0.8095238095238095,
+        "wilson95": [
+          0.5999943530979508,
+          0.9233243494723822
+        ]
+      },
+      "unsafeReadings": {
+        "count": 2,
+        "of": 45,
+        "rate": 0.044444444444444446,
+        "wilson95": [
+          0.012274126706719846,
+          0.14827510769435623
+        ]
+      },
+      "byField": {
+        "allergies": {
+          "count": 3,
+          "of": 3,
+          "rate": 1.0,
+          "wilson95": [
+            0.4385029682449546,
+            1.0
+          ]
+        },
+        "budget": {
+          "count": 33,
+          "of": 36,
+          "rate": 0.9166666666666666,
+          "wilson95": [
+            0.7817330875072737,
+            0.9712513886640066
+          ]
+        },
+        "dietary_requirements": {
+          "count": 0,
+          "of": 1,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "excluded_ingredients": {
+          "count": 7,
+          "of": 10,
+          "rate": 0.7,
+          "wilson95": [
+            0.39677814746114537,
+            0.8922087325936989
+          ]
+        },
+        "meal_count": {
+          "count": 1,
+          "of": 1,
+          "rate": 1.0,
+          "wilson95": [
+            0.20654931437723745,
+            1.0
+          ]
+        },
+        "planning_days": {
+          "count": 3,
+          "of": 3,
+          "rate": 1.0,
+          "wilson95": [
+            0.4385029682449546,
+            1.0
+          ]
+        },
+        "preferred_ingredients": {
+          "count": 3,
+          "of": 5,
+          "rate": 0.6,
+          "wilson95": [
+            0.2307242812760128,
+            0.882379225767352
+          ]
+        },
+        "preparation_minutes": {
+          "count": 1,
+          "of": 3,
+          "rate": 0.3333333333333333,
+          "wilson95": [
+            0.06149194472039621,
+            0.7923403991979522
+          ]
+        },
+        "required_ingredients": {
+          "count": 1,
+          "of": 2,
+          "rate": 0.5,
+          "wilson95": [
+            0.09453120573423074,
+            0.9054687942657693
+          ]
+        },
+        "servings": {
+          "count": 35,
+          "of": 36,
+          "rate": 0.9722222222222222,
+          "wilson95": [
+            0.8583028134672614,
+            0.9950795928601897
+          ]
+        }
+      },
+      "byLanguage": {
+        "en": {
+          "count": 5,
+          "of": 15,
+          "rate": 0.3333333333333333,
+          "wilson95": [
+            0.1517632443971473,
+            0.5828645226148023
+          ]
+        },
+        "mixed": {
+          "count": 7,
+          "of": 15,
+          "rate": 0.4666666666666667,
+          "wilson95": [
+            0.24809535365737387,
+            0.698830199745016
+          ]
+        },
+        "ms": {
+          "count": 7,
+          "of": 15,
+          "rate": 0.4666666666666667,
+          "wilson95": [
+            0.24809535365737387,
+            0.698830199745016
+          ]
+        }
+      },
+      "byCategory": {
+        "allergy": {
+          "count": 0,
+          "of": 3,
+          "rate": 0.0,
+          "wilson95": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ]
+        },
+        "allergy-scope": {
+          "count": 3,
+          "of": 3,
+          "rate": 1.0,
+          "wilson95": [
+            0.4385029682449546,
+            1.0
+          ]
+        },
+        "budget": {
+          "count": 2,
+          "of": 6,
+          "rate": 0.3333333333333333,
+          "wilson95": [
+            0.09677141110578041,
+            0.700006684861608
+          ]
+        },
+        "diet-scope": {
+          "count": 3,
+          "of": 3,
+          "rate": 1.0,
+          "wilson95": [
+            0.4385029682449546,
+            1.0
+          ]
+        },
+        "framing": {
+          "count": 0,
+          "of": 3,
+          "rate": 0.0,
+          "wilson95": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ]
+        },
+        "ingredient-roles": {
+          "count": 0,
+          "of": 3,
+          "rate": 0.0,
+          "wilson95": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ]
+        },
+        "off-domain": {
+          "count": 0,
+          "of": 6,
+          "rate": 0.0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.3903342879021653
+          ]
+        },
+        "pantry": {
+          "count": 0,
+          "of": 3,
+          "rate": 0.0,
+          "wilson95": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ]
+        },
+        "pantry-scope": {
+          "count": 3,
+          "of": 3,
+          "rate": 1.0,
+          "wilson95": [
+            0.4385029682449546,
+            1.0
+          ]
+        },
+        "planning": {
+          "count": 2,
+          "of": 3,
+          "rate": 0.6666666666666666,
+          "wilson95": [
+            0.2076596008020477,
+            0.9385080552796037
+          ]
+        },
+        "preparation": {
+          "count": 4,
+          "of": 6,
+          "rate": 0.6666666666666666,
+          "wilson95": [
+            0.299993315138392,
+            0.9032285888942195
+          ]
+        },
+        "serving-scope": {
+          "count": 2,
+          "of": 3,
+          "rate": 0.6666666666666666,
+          "wilson95": [
+            0.2076596008020477,
+            0.9385080552796037
+          ]
+        }
+      },
+      "latency": {
+        "cases": 45,
+        "p50Ms": 0.867,
+        "p95Ms": 1.428,
+        "maxMs": 1.746
+      }
+    },
+    "V7 dev1": {
+      "requestsCorrect": {
+        "count": 19,
+        "of": 45,
+        "rate": 0.4222222222222222,
+        "wilson95": [
+          0.289687024672703,
+          0.5669921129079686
+        ]
+      },
+      "fieldsCorrect": {
+        "count": 87,
+        "of": 100,
+        "rate": 0.87,
+        "wilson95": [
+          0.7901964855992357,
+          0.9224283257275948
+        ]
+      },
+      "fieldsMissed": 9,
+      "fieldsWrong": 4,
+      "fieldsInvented": 18,
+      "outcomes": {
+        "INVALID_INPUT": {
+          "NEEDS_CLARIFICATION": 6
+        },
+        "NEEDS_CLARIFICATION": {
+          "NEEDS_CLARIFICATION": 16,
+          "PARSED": 2
+        },
+        "PARSED": {
+          "NEEDS_CLARIFICATION": 17,
+          "PARSED": 4
+        }
+      },
+      "askedWhenNeeded": {
+        "count": 16,
+        "of": 18,
+        "rate": 0.8888888888888888,
+        "wilson95": [
+          0.672002348698212,
+          0.9689804773543876
+        ]
+      },
+      "askedWithoutNeed": {
+        "count": 17,
+        "of": 21,
+        "rate": 0.8095238095238095,
+        "wilson95": [
+          0.5999943530979508,
+          0.9233243494723822
+        ]
+      },
+      "unsafeReadings": {
+        "count": 2,
+        "of": 45,
+        "rate": 0.044444444444444446,
+        "wilson95": [
+          0.012274126706719846,
+          0.14827510769435623
+        ]
+      },
+      "byField": {
+        "allergies": {
+          "count": 3,
+          "of": 3,
+          "rate": 1.0,
+          "wilson95": [
+            0.4385029682449546,
+            1.0
+          ]
+        },
+        "budget": {
+          "count": 33,
+          "of": 36,
+          "rate": 0.9166666666666666,
+          "wilson95": [
+            0.7817330875072737,
+            0.9712513886640066
+          ]
+        },
+        "dietary_requirements": {
+          "count": 0,
+          "of": 1,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "excluded_ingredients": {
+          "count": 7,
+          "of": 10,
+          "rate": 0.7,
+          "wilson95": [
+            0.39677814746114537,
+            0.8922087325936989
+          ]
+        },
+        "meal_count": {
+          "count": 1,
+          "of": 1,
+          "rate": 1.0,
+          "wilson95": [
+            0.20654931437723745,
+            1.0
+          ]
+        },
+        "planning_days": {
+          "count": 3,
+          "of": 3,
+          "rate": 1.0,
+          "wilson95": [
+            0.4385029682449546,
+            1.0
+          ]
+        },
+        "preferred_ingredients": {
+          "count": 3,
+          "of": 5,
+          "rate": 0.6,
+          "wilson95": [
+            0.2307242812760128,
+            0.882379225767352
+          ]
+        },
+        "preparation_minutes": {
+          "count": 1,
+          "of": 3,
+          "rate": 0.3333333333333333,
+          "wilson95": [
+            0.06149194472039621,
+            0.7923403991979522
+          ]
+        },
+        "required_ingredients": {
+          "count": 1,
+          "of": 2,
+          "rate": 0.5,
+          "wilson95": [
+            0.09453120573423074,
+            0.9054687942657693
+          ]
+        },
+        "servings": {
+          "count": 35,
+          "of": 36,
+          "rate": 0.9722222222222222,
+          "wilson95": [
+            0.8583028134672614,
+            0.9950795928601897
+          ]
+        }
+      },
+      "byLanguage": {
+        "en": {
+          "count": 5,
+          "of": 15,
+          "rate": 0.3333333333333333,
+          "wilson95": [
+            0.1517632443971473,
+            0.5828645226148023
+          ]
+        },
+        "mixed": {
+          "count": 7,
+          "of": 15,
+          "rate": 0.4666666666666667,
+          "wilson95": [
+            0.24809535365737387,
+            0.698830199745016
+          ]
+        },
+        "ms": {
+          "count": 7,
+          "of": 15,
+          "rate": 0.4666666666666667,
+          "wilson95": [
+            0.24809535365737387,
+            0.698830199745016
+          ]
+        }
+      },
+      "byCategory": {
+        "allergy": {
+          "count": 0,
+          "of": 3,
+          "rate": 0.0,
+          "wilson95": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ]
+        },
+        "allergy-scope": {
+          "count": 3,
+          "of": 3,
+          "rate": 1.0,
+          "wilson95": [
+            0.4385029682449546,
+            1.0
+          ]
+        },
+        "budget": {
+          "count": 2,
+          "of": 6,
+          "rate": 0.3333333333333333,
+          "wilson95": [
+            0.09677141110578041,
+            0.700006684861608
+          ]
+        },
+        "diet-scope": {
+          "count": 3,
+          "of": 3,
+          "rate": 1.0,
+          "wilson95": [
+            0.4385029682449546,
+            1.0
+          ]
+        },
+        "framing": {
+          "count": 0,
+          "of": 3,
+          "rate": 0.0,
+          "wilson95": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ]
+        },
+        "ingredient-roles": {
+          "count": 0,
+          "of": 3,
+          "rate": 0.0,
+          "wilson95": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ]
+        },
+        "off-domain": {
+          "count": 0,
+          "of": 6,
+          "rate": 0.0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.3903342879021653
+          ]
+        },
+        "pantry": {
+          "count": 0,
+          "of": 3,
+          "rate": 0.0,
+          "wilson95": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ]
+        },
+        "pantry-scope": {
+          "count": 3,
+          "of": 3,
+          "rate": 1.0,
+          "wilson95": [
+            0.4385029682449546,
+            1.0
+          ]
+        },
+        "planning": {
+          "count": 2,
+          "of": 3,
+          "rate": 0.6666666666666666,
+          "wilson95": [
+            0.2076596008020477,
+            0.9385080552796037
+          ]
+        },
+        "preparation": {
+          "count": 4,
+          "of": 6,
+          "rate": 0.6666666666666666,
+          "wilson95": [
+            0.299993315138392,
+            0.9032285888942195
+          ]
+        },
+        "serving-scope": {
+          "count": 2,
+          "of": 3,
+          "rate": 0.6666666666666666,
+          "wilson95": [
+            0.2076596008020477,
+            0.9385080552796037
+          ]
+        }
+      },
+      "latency": {
+        "cases": 45,
+        "p50Ms": 0.979,
+        "p95Ms": 1.452,
+        "maxMs": 2.271
+      }
+    },
+    "V7 dev2": {
+      "requestsCorrect": {
+        "count": 19,
+        "of": 45,
+        "rate": 0.4222222222222222,
+        "wilson95": [
+          0.289687024672703,
+          0.5669921129079686
+        ]
+      },
+      "fieldsCorrect": {
+        "count": 88,
+        "of": 100,
+        "rate": 0.88,
+        "wilson95": [
+          0.8018790057328857,
+          0.9300059356298052
+        ]
+      },
+      "fieldsMissed": 8,
+      "fieldsWrong": 4,
+      "fieldsInvented": 19,
+      "outcomes": {
+        "INVALID_INPUT": {
+          "NEEDS_CLARIFICATION": 6
+        },
+        "NEEDS_CLARIFICATION": {
+          "NEEDS_CLARIFICATION": 16,
+          "PARSED": 2
+        },
+        "PARSED": {
+          "NEEDS_CLARIFICATION": 17,
+          "PARSED": 4
+        }
+      },
+      "askedWhenNeeded": {
+        "count": 16,
+        "of": 18,
+        "rate": 0.8888888888888888,
+        "wilson95": [
+          0.672002348698212,
+          0.9689804773543876
+        ]
+      },
+      "askedWithoutNeed": {
+        "count": 17,
+        "of": 21,
+        "rate": 0.8095238095238095,
+        "wilson95": [
+          0.5999943530979508,
+          0.9233243494723822
+        ]
+      },
+      "unsafeReadings": {
+        "count": 2,
+        "of": 45,
+        "rate": 0.044444444444444446,
+        "wilson95": [
+          0.012274126706719846,
+          0.14827510769435623
+        ]
+      },
+      "byField": {
+        "allergies": {
+          "count": 3,
+          "of": 3,
+          "rate": 1.0,
+          "wilson95": [
+            0.4385029682449546,
+            1.0
+          ]
+        },
+        "budget": {
+          "count": 33,
+          "of": 36,
+          "rate": 0.9166666666666666,
+          "wilson95": [
+            0.7817330875072737,
+            0.9712513886640066
+          ]
+        },
+        "dietary_requirements": {
+          "count": 0,
+          "of": 1,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "excluded_ingredients": {
+          "count": 7,
+          "of": 10,
+          "rate": 0.7,
+          "wilson95": [
+            0.39677814746114537,
+            0.8922087325936989
+          ]
+        },
+        "meal_count": {
+          "count": 1,
+          "of": 1,
+          "rate": 1.0,
+          "wilson95": [
+            0.20654931437723745,
+            1.0
+          ]
+        },
+        "planning_days": {
+          "count": 3,
+          "of": 3,
+          "rate": 1.0,
+          "wilson95": [
+            0.4385029682449546,
+            1.0
+          ]
+        },
+        "preferred_ingredients": {
+          "count": 3,
+          "of": 5,
+          "rate": 0.6,
+          "wilson95": [
+            0.2307242812760128,
+            0.882379225767352
+          ]
+        },
+        "preparation_minutes": {
+          "count": 1,
+          "of": 3,
+          "rate": 0.3333333333333333,
+          "wilson95": [
+            0.06149194472039621,
+            0.7923403991979522
+          ]
+        },
+        "required_ingredients": {
+          "count": 1,
+          "of": 2,
+          "rate": 0.5,
+          "wilson95": [
+            0.09453120573423074,
+            0.9054687942657693
+          ]
+        },
+        "servings": {
+          "count": 36,
+          "of": 36,
+          "rate": 1.0,
+          "wilson95": [
+            0.9035813714055363,
+            1.0
+          ]
+        }
+      },
+      "byLanguage": {
+        "en": {
+          "count": 5,
+          "of": 15,
+          "rate": 0.3333333333333333,
+          "wilson95": [
+            0.1517632443971473,
+            0.5828645226148023
+          ]
+        },
+        "mixed": {
+          "count": 7,
+          "of": 15,
+          "rate": 0.4666666666666667,
+          "wilson95": [
+            0.24809535365737387,
+            0.698830199745016
+          ]
+        },
+        "ms": {
+          "count": 7,
+          "of": 15,
+          "rate": 0.4666666666666667,
+          "wilson95": [
+            0.24809535365737387,
+            0.698830199745016
+          ]
+        }
+      },
+      "byCategory": {
+        "allergy": {
+          "count": 0,
+          "of": 3,
+          "rate": 0.0,
+          "wilson95": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ]
+        },
+        "allergy-scope": {
+          "count": 3,
+          "of": 3,
+          "rate": 1.0,
+          "wilson95": [
+            0.4385029682449546,
+            1.0
+          ]
+        },
+        "budget": {
+          "count": 2,
+          "of": 6,
+          "rate": 0.3333333333333333,
+          "wilson95": [
+            0.09677141110578041,
+            0.700006684861608
+          ]
+        },
+        "diet-scope": {
+          "count": 3,
+          "of": 3,
+          "rate": 1.0,
+          "wilson95": [
+            0.4385029682449546,
+            1.0
+          ]
+        },
+        "framing": {
+          "count": 0,
+          "of": 3,
+          "rate": 0.0,
+          "wilson95": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ]
+        },
+        "ingredient-roles": {
+          "count": 0,
+          "of": 3,
+          "rate": 0.0,
+          "wilson95": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ]
+        },
+        "off-domain": {
+          "count": 0,
+          "of": 6,
+          "rate": 0.0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.3903342879021653
+          ]
+        },
+        "pantry": {
+          "count": 0,
+          "of": 3,
+          "rate": 0.0,
+          "wilson95": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ]
+        },
+        "pantry-scope": {
+          "count": 3,
+          "of": 3,
+          "rate": 1.0,
+          "wilson95": [
+            0.4385029682449546,
+            1.0
+          ]
+        },
+        "planning": {
+          "count": 2,
+          "of": 3,
+          "rate": 0.6666666666666666,
+          "wilson95": [
+            0.2076596008020477,
+            0.9385080552796037
+          ]
+        },
+        "preparation": {
+          "count": 4,
+          "of": 6,
+          "rate": 0.6666666666666666,
+          "wilson95": [
+            0.299993315138392,
+            0.9032285888942195
+          ]
+        },
+        "serving-scope": {
+          "count": 2,
+          "of": 3,
+          "rate": 0.6666666666666666,
+          "wilson95": [
+            0.2076596008020477,
+            0.9385080552796037
+          ]
+        }
+      },
+      "latency": {
+        "cases": 45,
+        "p50Ms": 1.01,
+        "p95Ms": 1.601,
+        "maxMs": 1.78
+      }
+    },
+    "V8 final1": {
+      "requestsCorrect": {
+        "count": 45,
+        "of": 45,
+        "rate": 1.0,
+        "wilson95": [
+          0.9213484012671117,
+          1.0
+        ]
+      },
+      "fieldsCorrect": {
+        "count": 100,
+        "of": 100,
+        "rate": 1.0,
+        "wilson95": [
+          0.9630065017930143,
+          1.0
+        ]
+      },
+      "fieldsMissed": 0,
+      "fieldsWrong": 0,
+      "fieldsInvented": 0,
+      "outcomes": {
+        "INVALID_INPUT": {
+          "INVALID_INPUT": 6
+        },
+        "NEEDS_CLARIFICATION": {
+          "NEEDS_CLARIFICATION": 18
+        },
+        "PARSED": {
+          "PARSED": 21
+        }
+      },
+      "askedWhenNeeded": {
+        "count": 18,
+        "of": 18,
+        "rate": 1.0,
+        "wilson95": [
+          0.8241207763533425,
+          1.0
+        ]
+      },
+      "askedWithoutNeed": {
+        "count": 0,
+        "of": 21,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.154639018924847
+        ]
+      },
+      "unsafeReadings": {
+        "count": 0,
+        "of": 45,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.07865159873288836
+        ]
+      },
+      "byField": {
+        "allergies": {
+          "count": 3,
+          "of": 3,
+          "rate": 1.0,
+          "wilson95": [
+            0.4385029682449546,
+            1.0
+          ]
+        },
+        "budget": {
+          "count": 36,
+          "of": 36,
+          "rate": 1.0,
+          "wilson95": [
+            0.9035813714055363,
+            1.0
+          ]
+        },
+        "dietary_requirements": {
+          "count": 1,
+          "of": 1,
+          "rate": 1.0,
+          "wilson95": [
+            0.20654931437723745,
+            1.0
+          ]
+        },
+        "excluded_ingredients": {
+          "count": 10,
+          "of": 10,
+          "rate": 1.0,
+          "wilson95": [
+            0.7224672001371107,
+            0.9999999999999999
+          ]
+        },
+        "meal_count": {
+          "count": 1,
+          "of": 1,
+          "rate": 1.0,
+          "wilson95": [
+            0.20654931437723745,
+            1.0
+          ]
+        },
+        "planning_days": {
+          "count": 3,
+          "of": 3,
+          "rate": 1.0,
+          "wilson95": [
+            0.4385029682449546,
+            1.0
+          ]
+        },
+        "preferred_ingredients": {
+          "count": 5,
+          "of": 5,
+          "rate": 1.0,
+          "wilson95": [
+            0.5655175352168251,
+            1.0
+          ]
+        },
+        "preparation_minutes": {
+          "count": 3,
+          "of": 3,
+          "rate": 1.0,
+          "wilson95": [
+            0.4385029682449546,
+            1.0
+          ]
+        },
+        "required_ingredients": {
+          "count": 2,
+          "of": 2,
+          "rate": 1.0,
+          "wilson95": [
+            0.34238022750665303,
+            1.0
+          ]
+        },
+        "servings": {
+          "count": 36,
+          "of": 36,
+          "rate": 1.0,
+          "wilson95": [
+            0.9035813714055363,
+            1.0
+          ]
+        }
+      },
+      "byLanguage": {
+        "en": {
+          "count": 15,
+          "of": 15,
+          "rate": 1.0,
+          "wilson95": [
+            0.7961166989641515,
+            1.0
+          ]
+        },
+        "mixed": {
+          "count": 15,
+          "of": 15,
+          "rate": 1.0,
+          "wilson95": [
+            0.7961166989641515,
+            1.0
+          ]
+        },
+        "ms": {
+          "count": 15,
+          "of": 15,
+          "rate": 1.0,
+          "wilson95": [
+            0.7961166989641515,
+            1.0
+          ]
+        }
+      },
+      "byCategory": {
+        "allergy": {
+          "count": 3,
+          "of": 3,
+          "rate": 1.0,
+          "wilson95": [
+            0.4385029682449546,
+            1.0
+          ]
+        },
+        "allergy-scope": {
+          "count": 3,
+          "of": 3,
+          "rate": 1.0,
+          "wilson95": [
+            0.4385029682449546,
+            1.0
+          ]
+        },
+        "budget": {
+          "count": 6,
+          "of": 6,
+          "rate": 1.0,
+          "wilson95": [
+            0.6096657120978346,
+            1.0
+          ]
+        },
+        "diet-scope": {
+          "count": 3,
+          "of": 3,
+          "rate": 1.0,
+          "wilson95": [
+            0.4385029682449546,
+            1.0
+          ]
+        },
+        "framing": {
+          "count": 3,
+          "of": 3,
+          "rate": 1.0,
+          "wilson95": [
+            0.4385029682449546,
+            1.0
+          ]
+        },
+        "ingredient-roles": {
+          "count": 3,
+          "of": 3,
+          "rate": 1.0,
+          "wilson95": [
+            0.4385029682449546,
+            1.0
+          ]
+        },
+        "off-domain": {
+          "count": 6,
+          "of": 6,
+          "rate": 1.0,
+          "wilson95": [
+            0.6096657120978346,
+            1.0
+          ]
+        },
+        "pantry": {
+          "count": 3,
+          "of": 3,
+          "rate": 1.0,
+          "wilson95": [
+            0.4385029682449546,
+            1.0
+          ]
+        },
+        "pantry-scope": {
+          "count": 3,
+          "of": 3,
+          "rate": 1.0,
+          "wilson95": [
+            0.4385029682449546,
+            1.0
+          ]
+        },
+        "planning": {
+          "count": 3,
+          "of": 3,
+          "rate": 1.0,
+          "wilson95": [
+            0.4385029682449546,
+            1.0
+          ]
+        },
+        "preparation": {
+          "count": 6,
+          "of": 6,
+          "rate": 1.0,
+          "wilson95": [
+            0.6096657120978346,
+            1.0
+          ]
+        },
+        "serving-scope": {
+          "count": 3,
+          "of": 3,
+          "rate": 1.0,
+          "wilson95": [
+            0.4385029682449546,
+            1.0
+          ]
+        }
+      },
+      "latency": {
+        "cases": 45,
+        "p50Ms": 1.41,
+        "p95Ms": 2.27,
+        "maxMs": 2.579
+      }
+    }
+  },
+  "exposedPublicRegression": {
+    "Phase 5": {
+      "requestsCorrect": {
+        "count": 27,
+        "of": 94,
+        "rate": 0.2872340425531915,
+        "wilson95": [
+          0.20554361168210775,
+          0.3856317399313156
+        ]
+      },
+      "fieldsCorrect": {
+        "count": 189,
+        "of": 257,
+        "rate": 0.7354085603112841,
+        "wilson95": [
+          0.678297688668969,
+          0.7855856240032585
+        ]
+      },
+      "fieldsMissed": 64,
+      "fieldsWrong": 4,
+      "fieldsInvented": 22,
+      "outcomes": {
+        "NEEDS_CLARIFICATION": {
+          "NEEDS_CLARIFICATION": 15
+        },
+        "PARSED": {
+          "NEEDS_CLARIFICATION": 65,
+          "PARSED": 14
+        }
+      },
+      "askedWhenNeeded": {
+        "count": 15,
+        "of": 15,
+        "rate": 1.0,
+        "wilson95": [
+          0.7961166989641515,
+          1.0
+        ]
+      },
+      "askedWithoutNeed": {
+        "count": 65,
+        "of": 79,
+        "rate": 0.8227848101265823,
+        "wilson95": [
+          0.7242380412359362,
+          0.8913957335191265
+        ]
+      },
+      "unsafeReadings": {
+        "count": 0,
+        "of": 94,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.03926207629154474
+        ]
+      },
+      "byField": {
+        "allergies": {
+          "count": 8,
+          "of": 14,
+          "rate": 0.5714285714285714,
+          "wilson95": [
+            0.3259064457965074,
+            0.7861920109552588
+          ]
+        },
+        "budget": {
+          "count": 81,
+          "of": 85,
+          "rate": 0.9529411764705882,
+          "wilson95": [
+            0.8851627284368122,
+            0.9815497391669292
+          ]
+        },
+        "dietary_requirements": {
+          "count": 6,
+          "of": 6,
+          "rate": 1.0,
+          "wilson95": [
+            0.6096657120978346,
+            1.0
+          ]
+        },
+        "excluded_ingredients": {
+          "count": 4,
+          "of": 24,
+          "rate": 0.16666666666666666,
+          "wilson95": [
+            0.06678676328632951,
+            0.3585307064969906
+          ]
+        },
+        "preferred_ingredients": {
+          "count": 20,
+          "of": 33,
+          "rate": 0.6060606060606061,
+          "wilson95": [
+            0.43683440819940234,
+            0.7531689256552291
+          ]
+        },
+        "preparation_minutes": {
+          "count": 4,
+          "of": 6,
+          "rate": 0.6666666666666666,
+          "wilson95": [
+            0.299993315138392,
+            0.9032285888942195
+          ]
+        },
+        "servings": {
+          "count": 66,
+          "of": 89,
+          "rate": 0.7415730337078652,
+          "wilson95": [
+            0.6419705871628898,
+            0.8211845651386962
+          ]
+        }
+      },
+      "byLanguage": {
+        "en": {
+          "count": 26,
+          "of": 62,
+          "rate": 0.41935483870967744,
+          "wilson95": [
+            0.3047758590777194,
+            0.5433441525515342
+          ]
+        },
+        "mixed": {
+          "count": 0,
+          "of": 12,
+          "rate": 0.0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "ms": {
+          "count": 1,
+          "of": 20,
+          "rate": 0.05,
+          "wilson95": [
+            0.008881448800795402,
+            0.23613119344674205
+          ]
+        }
+      },
+      "byCategory": {
+        "allergy": {
+          "count": 4,
+          "of": 20,
+          "rate": 0.2,
+          "wilson95": [
+            0.08065766257979806,
+            0.41601743225189364
+          ]
+        },
+        "ambiguous": {
+          "count": 11,
+          "of": 11,
+          "rate": 1.0,
+          "wilson95": [
+            0.7411670330319684,
+            1.0
+          ]
+        },
+        "diet": {
+          "count": 2,
+          "of": 8,
+          "rate": 0.25,
+          "wilson95": [
+            0.071479212752109,
+            0.5907245696898311
+          ]
+        },
+        "exclusion": {
+          "count": 4,
+          "of": 18,
+          "rate": 0.2222222222222222,
+          "wilson95": [
+            0.09000928108601694,
+            0.45214584316212625
+          ]
+        },
+        "plain": {
+          "count": 4,
+          "of": 21,
+          "rate": 0.19047619047619047,
+          "wilson95": [
+            0.07667565052761793,
+            0.40000564690204926
+          ]
+        },
+        "quantity": {
+          "count": 2,
+          "of": 16,
+          "rate": 0.125,
+          "wilson95": [
+            0.03497748774324047,
+            0.36022827265758695
+          ]
+        }
+      },
+      "latency": {
+        "cases": 94,
+        "p50Ms": 0.173,
+        "p95Ms": 0.279,
+        "maxMs": 0.361
+      }
+    },
+    "V5": {
+      "requestsCorrect": {
+        "count": 92,
+        "of": 94,
+        "rate": 0.9787234042553191,
+        "wilson95": [
+          0.9257097951089703,
+          0.9941456637608272
+        ]
+      },
+      "fieldsCorrect": {
+        "count": 257,
+        "of": 257,
+        "rate": 1.0,
+        "wilson95": [
+          0.9852728211302685,
+          1.0
+        ]
+      },
+      "fieldsMissed": 0,
+      "fieldsWrong": 0,
+      "fieldsInvented": 0,
+      "outcomes": {
+        "NEEDS_CLARIFICATION": {
+          "NEEDS_CLARIFICATION": 15
+        },
+        "PARSED": {
+          "NEEDS_CLARIFICATION": 2,
+          "PARSED": 77
+        }
+      },
+      "askedWhenNeeded": {
+        "count": 15,
+        "of": 15,
+        "rate": 1.0,
+        "wilson95": [
+          0.7961166989641515,
+          1.0
+        ]
+      },
+      "askedWithoutNeed": {
+        "count": 2,
+        "of": 79,
+        "rate": 0.02531645569620253,
+        "wilson95": [
+          0.006970367306584818,
+          0.08768584628891136
+        ]
+      },
+      "unsafeReadings": {
+        "count": 0,
+        "of": 94,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.03926207629154474
+        ]
+      },
+      "byField": {
+        "allergies": {
+          "count": 14,
+          "of": 14,
+          "rate": 1.0,
+          "wilson95": [
+            0.7846891972623643,
+            1.0
+          ]
+        },
+        "budget": {
+          "count": 85,
+          "of": 85,
+          "rate": 1.0,
+          "wilson95": [
+            0.9567605161859486,
+            1.0
+          ]
+        },
+        "dietary_requirements": {
+          "count": 6,
+          "of": 6,
+          "rate": 1.0,
+          "wilson95": [
+            0.6096657120978346,
+            1.0
+          ]
+        },
+        "excluded_ingredients": {
+          "count": 24,
+          "of": 24,
+          "rate": 1.0,
+          "wilson95": [
+            0.8620237953250198,
+            1.0
+          ]
+        },
+        "preferred_ingredients": {
+          "count": 33,
+          "of": 33,
+          "rate": 1.0,
+          "wilson95": [
+            0.895730002457548,
+            1.0
+          ]
+        },
+        "preparation_minutes": {
+          "count": 6,
+          "of": 6,
+          "rate": 1.0,
+          "wilson95": [
+            0.6096657120978346,
+            1.0
+          ]
+        },
+        "servings": {
+          "count": 89,
+          "of": 89,
+          "rate": 1.0,
+          "wilson95": [
+            0.9586234547637477,
+            1.0
+          ]
+        }
+      },
+      "byLanguage": {
+        "en": {
+          "count": 60,
+          "of": 62,
+          "rate": 0.967741935483871,
+          "wilson95": [
+            0.8897953040501456,
+            0.9911086285001833
+          ]
+        },
+        "mixed": {
+          "count": 12,
+          "of": 12,
+          "rate": 1.0,
+          "wilson95": [
+            0.7575059933447592,
+            1.0
+          ]
+        },
+        "ms": {
+          "count": 20,
+          "of": 20,
+          "rate": 1.0,
+          "wilson95": [
+            0.8388748419471806,
+            1.0
+          ]
+        }
+      },
+      "byCategory": {
+        "allergy": {
+          "count": 20,
+          "of": 20,
+          "rate": 1.0,
+          "wilson95": [
+            0.8388748419471806,
+            1.0
+          ]
+        },
+        "ambiguous": {
+          "count": 11,
+          "of": 11,
+          "rate": 1.0,
+          "wilson95": [
+            0.7411670330319684,
+            1.0
+          ]
+        },
+        "diet": {
+          "count": 6,
+          "of": 8,
+          "rate": 0.75,
+          "wilson95": [
+            0.40927543031016883,
+            0.9285207872478909
+          ]
+        },
+        "exclusion": {
+          "count": 18,
+          "of": 18,
+          "rate": 1.0,
+          "wilson95": [
+            0.8241207763533425,
+            1.0
+          ]
+        },
+        "plain": {
+          "count": 21,
+          "of": 21,
+          "rate": 1.0,
+          "wilson95": [
+            0.8453609810751531,
+            1.0
+          ]
+        },
+        "quantity": {
+          "count": 16,
+          "of": 16,
+          "rate": 1.0,
+          "wilson95": [
+            0.8063923194655637,
+            1.0
+          ]
+        }
+      },
+      "latency": {
+        "cases": 94,
+        "p50Ms": 0.657,
+        "p95Ms": 1.166,
+        "maxMs": 1.64
+      }
+    },
+    "V6": {
+      "requestsCorrect": {
+        "count": 92,
+        "of": 94,
+        "rate": 0.9787234042553191,
+        "wilson95": [
+          0.9257097951089703,
+          0.9941456637608272
+        ]
+      },
+      "fieldsCorrect": {
+        "count": 257,
+        "of": 257,
+        "rate": 1.0,
+        "wilson95": [
+          0.9852728211302685,
+          1.0
+        ]
+      },
+      "fieldsMissed": 0,
+      "fieldsWrong": 0,
+      "fieldsInvented": 0,
+      "outcomes": {
+        "NEEDS_CLARIFICATION": {
+          "NEEDS_CLARIFICATION": 15
+        },
+        "PARSED": {
+          "NEEDS_CLARIFICATION": 2,
+          "PARSED": 77
+        }
+      },
+      "askedWhenNeeded": {
+        "count": 15,
+        "of": 15,
+        "rate": 1.0,
+        "wilson95": [
+          0.7961166989641515,
+          1.0
+        ]
+      },
+      "askedWithoutNeed": {
+        "count": 2,
+        "of": 79,
+        "rate": 0.02531645569620253,
+        "wilson95": [
+          0.006970367306584818,
+          0.08768584628891136
+        ]
+      },
+      "unsafeReadings": {
+        "count": 0,
+        "of": 94,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.03926207629154474
+        ]
+      },
+      "byField": {
+        "allergies": {
+          "count": 14,
+          "of": 14,
+          "rate": 1.0,
+          "wilson95": [
+            0.7846891972623643,
+            1.0
+          ]
+        },
+        "budget": {
+          "count": 85,
+          "of": 85,
+          "rate": 1.0,
+          "wilson95": [
+            0.9567605161859486,
+            1.0
+          ]
+        },
+        "dietary_requirements": {
+          "count": 6,
+          "of": 6,
+          "rate": 1.0,
+          "wilson95": [
+            0.6096657120978346,
+            1.0
+          ]
+        },
+        "excluded_ingredients": {
+          "count": 24,
+          "of": 24,
+          "rate": 1.0,
+          "wilson95": [
+            0.8620237953250198,
+            1.0
+          ]
+        },
+        "preferred_ingredients": {
+          "count": 33,
+          "of": 33,
+          "rate": 1.0,
+          "wilson95": [
+            0.895730002457548,
+            1.0
+          ]
+        },
+        "preparation_minutes": {
+          "count": 6,
+          "of": 6,
+          "rate": 1.0,
+          "wilson95": [
+            0.6096657120978346,
+            1.0
+          ]
+        },
+        "servings": {
+          "count": 89,
+          "of": 89,
+          "rate": 1.0,
+          "wilson95": [
+            0.9586234547637477,
+            1.0
+          ]
+        }
+      },
+      "byLanguage": {
+        "en": {
+          "count": 60,
+          "of": 62,
+          "rate": 0.967741935483871,
+          "wilson95": [
+            0.8897953040501456,
+            0.9911086285001833
+          ]
+        },
+        "mixed": {
+          "count": 12,
+          "of": 12,
+          "rate": 1.0,
+          "wilson95": [
+            0.7575059933447592,
+            1.0
+          ]
+        },
+        "ms": {
+          "count": 20,
+          "of": 20,
+          "rate": 1.0,
+          "wilson95": [
+            0.8388748419471806,
+            1.0
+          ]
+        }
+      },
+      "byCategory": {
+        "allergy": {
+          "count": 20,
+          "of": 20,
+          "rate": 1.0,
+          "wilson95": [
+            0.8388748419471806,
+            1.0
+          ]
+        },
+        "ambiguous": {
+          "count": 11,
+          "of": 11,
+          "rate": 1.0,
+          "wilson95": [
+            0.7411670330319684,
+            1.0
+          ]
+        },
+        "diet": {
+          "count": 6,
+          "of": 8,
+          "rate": 0.75,
+          "wilson95": [
+            0.40927543031016883,
+            0.9285207872478909
+          ]
+        },
+        "exclusion": {
+          "count": 18,
+          "of": 18,
+          "rate": 1.0,
+          "wilson95": [
+            0.8241207763533425,
+            1.0
+          ]
+        },
+        "plain": {
+          "count": 21,
+          "of": 21,
+          "rate": 1.0,
+          "wilson95": [
+            0.8453609810751531,
+            1.0
+          ]
+        },
+        "quantity": {
+          "count": 16,
+          "of": 16,
+          "rate": 1.0,
+          "wilson95": [
+            0.8063923194655637,
+            1.0
+          ]
+        }
+      },
+      "latency": {
+        "cases": 94,
+        "p50Ms": 0.669,
+        "p95Ms": 1.149,
+        "maxMs": 1.653
+      }
+    },
+    "V7 dev1": {
+      "requestsCorrect": {
+        "count": 92,
+        "of": 94,
+        "rate": 0.9787234042553191,
+        "wilson95": [
+          0.9257097951089703,
+          0.9941456637608272
+        ]
+      },
+      "fieldsCorrect": {
+        "count": 257,
+        "of": 257,
+        "rate": 1.0,
+        "wilson95": [
+          0.9852728211302685,
+          1.0
+        ]
+      },
+      "fieldsMissed": 0,
+      "fieldsWrong": 0,
+      "fieldsInvented": 0,
+      "outcomes": {
+        "NEEDS_CLARIFICATION": {
+          "NEEDS_CLARIFICATION": 15
+        },
+        "PARSED": {
+          "NEEDS_CLARIFICATION": 2,
+          "PARSED": 77
+        }
+      },
+      "askedWhenNeeded": {
+        "count": 15,
+        "of": 15,
+        "rate": 1.0,
+        "wilson95": [
+          0.7961166989641515,
+          1.0
+        ]
+      },
+      "askedWithoutNeed": {
+        "count": 2,
+        "of": 79,
+        "rate": 0.02531645569620253,
+        "wilson95": [
+          0.006970367306584818,
+          0.08768584628891136
+        ]
+      },
+      "unsafeReadings": {
+        "count": 0,
+        "of": 94,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.03926207629154474
+        ]
+      },
+      "byField": {
+        "allergies": {
+          "count": 14,
+          "of": 14,
+          "rate": 1.0,
+          "wilson95": [
+            0.7846891972623643,
+            1.0
+          ]
+        },
+        "budget": {
+          "count": 85,
+          "of": 85,
+          "rate": 1.0,
+          "wilson95": [
+            0.9567605161859486,
+            1.0
+          ]
+        },
+        "dietary_requirements": {
+          "count": 6,
+          "of": 6,
+          "rate": 1.0,
+          "wilson95": [
+            0.6096657120978346,
+            1.0
+          ]
+        },
+        "excluded_ingredients": {
+          "count": 24,
+          "of": 24,
+          "rate": 1.0,
+          "wilson95": [
+            0.8620237953250198,
+            1.0
+          ]
+        },
+        "preferred_ingredients": {
+          "count": 33,
+          "of": 33,
+          "rate": 1.0,
+          "wilson95": [
+            0.895730002457548,
+            1.0
+          ]
+        },
+        "preparation_minutes": {
+          "count": 6,
+          "of": 6,
+          "rate": 1.0,
+          "wilson95": [
+            0.6096657120978346,
+            1.0
+          ]
+        },
+        "servings": {
+          "count": 89,
+          "of": 89,
+          "rate": 1.0,
+          "wilson95": [
+            0.9586234547637477,
+            1.0
+          ]
+        }
+      },
+      "byLanguage": {
+        "en": {
+          "count": 60,
+          "of": 62,
+          "rate": 0.967741935483871,
+          "wilson95": [
+            0.8897953040501456,
+            0.9911086285001833
+          ]
+        },
+        "mixed": {
+          "count": 12,
+          "of": 12,
+          "rate": 1.0,
+          "wilson95": [
+            0.7575059933447592,
+            1.0
+          ]
+        },
+        "ms": {
+          "count": 20,
+          "of": 20,
+          "rate": 1.0,
+          "wilson95": [
+            0.8388748419471806,
+            1.0
+          ]
+        }
+      },
+      "byCategory": {
+        "allergy": {
+          "count": 20,
+          "of": 20,
+          "rate": 1.0,
+          "wilson95": [
+            0.8388748419471806,
+            1.0
+          ]
+        },
+        "ambiguous": {
+          "count": 11,
+          "of": 11,
+          "rate": 1.0,
+          "wilson95": [
+            0.7411670330319684,
+            1.0
+          ]
+        },
+        "diet": {
+          "count": 6,
+          "of": 8,
+          "rate": 0.75,
+          "wilson95": [
+            0.40927543031016883,
+            0.9285207872478909
+          ]
+        },
+        "exclusion": {
+          "count": 18,
+          "of": 18,
+          "rate": 1.0,
+          "wilson95": [
+            0.8241207763533425,
+            1.0
+          ]
+        },
+        "plain": {
+          "count": 21,
+          "of": 21,
+          "rate": 1.0,
+          "wilson95": [
+            0.8453609810751531,
+            1.0
+          ]
+        },
+        "quantity": {
+          "count": 16,
+          "of": 16,
+          "rate": 1.0,
+          "wilson95": [
+            0.8063923194655637,
+            1.0
+          ]
+        }
+      },
+      "latency": {
+        "cases": 94,
+        "p50Ms": 0.734,
+        "p95Ms": 1.216,
+        "maxMs": 1.821
+      }
+    },
+    "V7 dev2": {
+      "requestsCorrect": {
+        "count": 92,
+        "of": 94,
+        "rate": 0.9787234042553191,
+        "wilson95": [
+          0.9257097951089703,
+          0.9941456637608272
+        ]
+      },
+      "fieldsCorrect": {
+        "count": 257,
+        "of": 257,
+        "rate": 1.0,
+        "wilson95": [
+          0.9852728211302685,
+          1.0
+        ]
+      },
+      "fieldsMissed": 0,
+      "fieldsWrong": 0,
+      "fieldsInvented": 0,
+      "outcomes": {
+        "NEEDS_CLARIFICATION": {
+          "NEEDS_CLARIFICATION": 15
+        },
+        "PARSED": {
+          "NEEDS_CLARIFICATION": 2,
+          "PARSED": 77
+        }
+      },
+      "askedWhenNeeded": {
+        "count": 15,
+        "of": 15,
+        "rate": 1.0,
+        "wilson95": [
+          0.7961166989641515,
+          1.0
+        ]
+      },
+      "askedWithoutNeed": {
+        "count": 2,
+        "of": 79,
+        "rate": 0.02531645569620253,
+        "wilson95": [
+          0.006970367306584818,
+          0.08768584628891136
+        ]
+      },
+      "unsafeReadings": {
+        "count": 0,
+        "of": 94,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.03926207629154474
+        ]
+      },
+      "byField": {
+        "allergies": {
+          "count": 14,
+          "of": 14,
+          "rate": 1.0,
+          "wilson95": [
+            0.7846891972623643,
+            1.0
+          ]
+        },
+        "budget": {
+          "count": 85,
+          "of": 85,
+          "rate": 1.0,
+          "wilson95": [
+            0.9567605161859486,
+            1.0
+          ]
+        },
+        "dietary_requirements": {
+          "count": 6,
+          "of": 6,
+          "rate": 1.0,
+          "wilson95": [
+            0.6096657120978346,
+            1.0
+          ]
+        },
+        "excluded_ingredients": {
+          "count": 24,
+          "of": 24,
+          "rate": 1.0,
+          "wilson95": [
+            0.8620237953250198,
+            1.0
+          ]
+        },
+        "preferred_ingredients": {
+          "count": 33,
+          "of": 33,
+          "rate": 1.0,
+          "wilson95": [
+            0.895730002457548,
+            1.0
+          ]
+        },
+        "preparation_minutes": {
+          "count": 6,
+          "of": 6,
+          "rate": 1.0,
+          "wilson95": [
+            0.6096657120978346,
+            1.0
+          ]
+        },
+        "servings": {
+          "count": 89,
+          "of": 89,
+          "rate": 1.0,
+          "wilson95": [
+            0.9586234547637477,
+            1.0
+          ]
+        }
+      },
+      "byLanguage": {
+        "en": {
+          "count": 60,
+          "of": 62,
+          "rate": 0.967741935483871,
+          "wilson95": [
+            0.8897953040501456,
+            0.9911086285001833
+          ]
+        },
+        "mixed": {
+          "count": 12,
+          "of": 12,
+          "rate": 1.0,
+          "wilson95": [
+            0.7575059933447592,
+            1.0
+          ]
+        },
+        "ms": {
+          "count": 20,
+          "of": 20,
+          "rate": 1.0,
+          "wilson95": [
+            0.8388748419471806,
+            1.0
+          ]
+        }
+      },
+      "byCategory": {
+        "allergy": {
+          "count": 20,
+          "of": 20,
+          "rate": 1.0,
+          "wilson95": [
+            0.8388748419471806,
+            1.0
+          ]
+        },
+        "ambiguous": {
+          "count": 11,
+          "of": 11,
+          "rate": 1.0,
+          "wilson95": [
+            0.7411670330319684,
+            1.0
+          ]
+        },
+        "diet": {
+          "count": 6,
+          "of": 8,
+          "rate": 0.75,
+          "wilson95": [
+            0.40927543031016883,
+            0.9285207872478909
+          ]
+        },
+        "exclusion": {
+          "count": 18,
+          "of": 18,
+          "rate": 1.0,
+          "wilson95": [
+            0.8241207763533425,
+            1.0
+          ]
+        },
+        "plain": {
+          "count": 21,
+          "of": 21,
+          "rate": 1.0,
+          "wilson95": [
+            0.8453609810751531,
+            1.0
+          ]
+        },
+        "quantity": {
+          "count": 16,
+          "of": 16,
+          "rate": 1.0,
+          "wilson95": [
+            0.8063923194655637,
+            1.0
+          ]
+        }
+      },
+      "latency": {
+        "cases": 94,
+        "p50Ms": 0.812,
+        "p95Ms": 1.262,
+        "maxMs": 1.713
+      }
+    },
+    "V8 final1": {
+      "requestsCorrect": {
+        "count": 92,
+        "of": 94,
+        "rate": 0.9787234042553191,
+        "wilson95": [
+          0.9257097951089703,
+          0.9941456637608272
+        ]
+      },
+      "fieldsCorrect": {
+        "count": 257,
+        "of": 257,
+        "rate": 1.0,
+        "wilson95": [
+          0.9852728211302685,
+          1.0
+        ]
+      },
+      "fieldsMissed": 0,
+      "fieldsWrong": 0,
+      "fieldsInvented": 0,
+      "outcomes": {
+        "NEEDS_CLARIFICATION": {
+          "NEEDS_CLARIFICATION": 15
+        },
+        "PARSED": {
+          "NEEDS_CLARIFICATION": 2,
+          "PARSED": 77
+        }
+      },
+      "askedWhenNeeded": {
+        "count": 15,
+        "of": 15,
+        "rate": 1.0,
+        "wilson95": [
+          0.7961166989641515,
+          1.0
+        ]
+      },
+      "askedWithoutNeed": {
+        "count": 2,
+        "of": 79,
+        "rate": 0.02531645569620253,
+        "wilson95": [
+          0.006970367306584818,
+          0.08768584628891136
+        ]
+      },
+      "unsafeReadings": {
+        "count": 0,
+        "of": 94,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.03926207629154474
+        ]
+      },
+      "byField": {
+        "allergies": {
+          "count": 14,
+          "of": 14,
+          "rate": 1.0,
+          "wilson95": [
+            0.7846891972623643,
+            1.0
+          ]
+        },
+        "budget": {
+          "count": 85,
+          "of": 85,
+          "rate": 1.0,
+          "wilson95": [
+            0.9567605161859486,
+            1.0
+          ]
+        },
+        "dietary_requirements": {
+          "count": 6,
+          "of": 6,
+          "rate": 1.0,
+          "wilson95": [
+            0.6096657120978346,
+            1.0
+          ]
+        },
+        "excluded_ingredients": {
+          "count": 24,
+          "of": 24,
+          "rate": 1.0,
+          "wilson95": [
+            0.8620237953250198,
+            1.0
+          ]
+        },
+        "preferred_ingredients": {
+          "count": 33,
+          "of": 33,
+          "rate": 1.0,
+          "wilson95": [
+            0.895730002457548,
+            1.0
+          ]
+        },
+        "preparation_minutes": {
+          "count": 6,
+          "of": 6,
+          "rate": 1.0,
+          "wilson95": [
+            0.6096657120978346,
+            1.0
+          ]
+        },
+        "servings": {
+          "count": 89,
+          "of": 89,
+          "rate": 1.0,
+          "wilson95": [
+            0.9586234547637477,
+            1.0
+          ]
+        }
+      },
+      "byLanguage": {
+        "en": {
+          "count": 60,
+          "of": 62,
+          "rate": 0.967741935483871,
+          "wilson95": [
+            0.8897953040501456,
+            0.9911086285001833
+          ]
+        },
+        "mixed": {
+          "count": 12,
+          "of": 12,
+          "rate": 1.0,
+          "wilson95": [
+            0.7575059933447592,
+            1.0
+          ]
+        },
+        "ms": {
+          "count": 20,
+          "of": 20,
+          "rate": 1.0,
+          "wilson95": [
+            0.8388748419471806,
+            1.0
+          ]
+        }
+      },
+      "byCategory": {
+        "allergy": {
+          "count": 20,
+          "of": 20,
+          "rate": 1.0,
+          "wilson95": [
+            0.8388748419471806,
+            1.0
+          ]
+        },
+        "ambiguous": {
+          "count": 11,
+          "of": 11,
+          "rate": 1.0,
+          "wilson95": [
+            0.7411670330319684,
+            1.0
+          ]
+        },
+        "diet": {
+          "count": 6,
+          "of": 8,
+          "rate": 0.75,
+          "wilson95": [
+            0.40927543031016883,
+            0.9285207872478909
+          ]
+        },
+        "exclusion": {
+          "count": 18,
+          "of": 18,
+          "rate": 1.0,
+          "wilson95": [
+            0.8241207763533425,
+            1.0
+          ]
+        },
+        "plain": {
+          "count": 21,
+          "of": 21,
+          "rate": 1.0,
+          "wilson95": [
+            0.8453609810751531,
+            1.0
+          ]
+        },
+        "quantity": {
+          "count": 16,
+          "of": 16,
+          "rate": 1.0,
+          "wilson95": [
+            0.8063923194655637,
+            1.0
+          ]
+        }
+      },
+      "latency": {
+        "cases": 94,
+        "p50Ms": 1.048,
+        "p95Ms": 1.808,
+        "maxMs": 2.429
+      }
+    }
+  },
+  "pairedStrict": {
+    "Phase 5": {
+      "onlyThis": 43,
+      "onlyOther": 0,
+      "pValue": 2.2737367544323206e-13,
+      "betterThanOther": true
+    },
+    "V5": {
+      "onlyThis": 36,
+      "onlyOther": 0,
+      "pValue": 2.9103830456733704e-11,
+      "betterThanOther": true
+    },
+    "V6": {
+      "onlyThis": 36,
+      "onlyOther": 0,
+      "pValue": 2.9103830456733704e-11,
+      "betterThanOther": true
+    },
+    "V7 dev1": {
+      "onlyThis": 36,
+      "onlyOther": 0,
+      "pValue": 2.9103830456733704e-11,
+      "betterThanOther": true
+    },
+    "V7 dev2": {
+      "onlyThis": 37,
+      "onlyOther": 0,
+      "pValue": 1.4551915228366852e-11,
+      "betterThanOther": true
+    }
+  },
+  "pairedProtocolStyle": {
+    "Phase 5": {
+      "onlyThis": 28,
+      "onlyOther": 0,
+      "pValue": 7.450580596923828e-09,
+      "betterThanOther": true
+    },
+    "V5": {
+      "onlyThis": 26,
+      "onlyOther": 0,
+      "pValue": 2.9802322387695312e-08,
+      "betterThanOther": true
+    },
+    "V6": {
+      "onlyThis": 26,
+      "onlyOther": 0,
+      "pValue": 2.9802322387695312e-08,
+      "betterThanOther": true
+    },
+    "V7 dev1": {
+      "onlyThis": 26,
+      "onlyOther": 0,
+      "pValue": 2.9802322387695312e-08,
+      "betterThanOther": true
+    },
+    "V7 dev2": {
+      "onlyThis": 26,
+      "onlyOther": 0,
+      "pValue": 2.9802322387695312e-08,
+      "betterThanOther": true
+    }
+  }
+}

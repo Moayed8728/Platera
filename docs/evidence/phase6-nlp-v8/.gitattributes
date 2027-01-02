@@ -1,0 +1,4 @@
+# Preserve checksum-bound evaluation and package receipts.
+*.json -text whitespace=cr-at-eol
+*.csv -text whitespace=cr-at-eol
+SHA256SUMS -text whitespace=cr-at-eol

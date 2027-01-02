@@ -1,5 +1,9 @@
 # Phase 6 Cognitive engineering study guide
 
+The [final NLP recovery](../evaluation/phase6/NLP-FINAL-RECOVERY.md) covers
+V8's quantity scope, source-span provenance, safety checks, comparative
+development results and frozen reviewer package. V5 remains active.
+
 The [real-world readiness follow-up](../evaluation/phase6/REAL-WORLD-READINESS.md)
 adds a loopback browser lab, prototype-adapted matching, a cross-source DINOv2
 comparison, new V7 framing rules and human-localized off-domain controls.

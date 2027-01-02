@@ -155,7 +155,23 @@ class RecommendationResponse {
         'servings',
         'meal_types',
       }).isEmpty;
+
+  /// Java understood the request and searched, but found no meal it could
+  /// check. The code alone doesn't say so: it is also used when an allergy or
+  /// diet stopped the search, and then a higher budget must not be suggested.
+  bool get searchedWithoutMatch =>
+      clarifications.contains('AUTHORITATIVE_EVIDENCE_REQUIRED') &&
+      budget != null &&
+      servings != null &&
+      const {'UNPROVIDED', 'USER_STATED_NONE'}.contains(allergyStatement) &&
+      !understoodFields.contains('dietary_requirements');
 }
+
+/// Doesn't claim the budget is the cause: a product without checked details
+/// might have fitted.
+const searchedWithoutMatchMessage =
+    'PLATERA found no meal it could check for this. A higher budget may help. '
+    'Products without checked details were left out.';
 
 typedef MatchEvidence = ({
   String ingredientId,

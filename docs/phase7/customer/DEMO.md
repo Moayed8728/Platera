@@ -96,7 +96,6 @@ If the cart already holds another store's food, the app first asks about startin
 
 ## Avoid on stage
 
-- A very low budget such as RM 5. With the showcase stores loaded, the answer talks about missing information instead of the budget ([finding 2](AUDIT.md#open-findings)).
 - A plan without the same-day pickup time above ([finding 1](AUDIT.md#open-findings)).
 - Saying that the neural models or photo recognition are running. They are switched off.
 

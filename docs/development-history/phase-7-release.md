@@ -10,7 +10,7 @@ Prepare the release, the assessed report, the demo and the contribution evidence
 
 ## 2. Implemented features
 
-No new features. One customer defect fixed: a meal plan repaired after a price change can reach the cart again.
+No new features. Two customer defects fixed: a meal plan repaired after a price change can reach the cart again, and a very low budget gets a useful answer.
 
 ## 3. Technologies and concepts introduced
 
@@ -37,6 +37,7 @@ No training. 161 of 164 scripted customer journeys gave the original expected re
 | Problem | Solution |
 |---|---|
 | A repaired plan showed the old price and could not be added to the cart | Read the offers again |
+| A very low budget was answered with "not enough checked information" | The app now says there is no match and offers a higher budget. The server's reason code is unchanged |
 | A meal plan failed in the demo setup | It needs a pickup that ends within 6 hours. Recorded for Moayed; the demo guide works around it |
 
 ## 9. Failed approaches

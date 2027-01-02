@@ -72,10 +72,12 @@ None of these can cause a wrong charge or a double order.
 | # | Finding | Effect | Owner | Suggested fix |
 |---|---|---|---|---|
 | 1 | A meal plan uses only stores with a pickup that **ends within 6 hours** (`MealPlanController.java:99`) | With the showcase pickup times (12:00, 17:00, 19:00), no store qualifies from 19:00 until 07:00. The customer reads "No store has everything a meal needs" and nothing about pickup | Moayed | Let the customer choose the first day, or at least return a pickup reason |
-| 2 | With the showcase stores loaded, a RM 5 budget is answered with "doesn't have enough checked information" | Hides the real reason, the budget | Moayed | Report the budget reason when a checked basket exists but costs too much |
+| 2 | With the showcase stores loaded, a RM 5 budget is answered with the code for missing information, because one unidentified product anywhere makes the whole answer "unknown" (`ai-service/app/search.py`) | **Customer side fixed after the audit, see below.** The app still can't say that the budget is the certain cause | Moayed, optional | Add a separate reason when a checked basket exists but costs too much |
 | 3 | When a price changes, the cart lists the new price but keeps the old total until "Update cart" is tapped | Looks inconsistent. Checkout stays blocked, so it is safe | Omar Qaid | Show the new total beside the old one |
 | 4 | On the web, typing another address while the cart is open does not change the screen | Web only | Omar Qaid | After the release |
 | 5 | At 320 wide, "Conversations" breaks inside the word | Cosmetic, and only when memory is on | Omar Qaid | After the release |
+
+**Finding 2, app side:** when the request was understood and searched, the app now says "No match for RM 5.00 for 2", suggests a higher budget and offers a what-if. Requests stopped by an allergy or diet keep the old message and never get that advice. Checked with Flutter tests and the AI service's own code, not again on the full live stack.
 
 The times in finding 1 come from the code and the showcase data. One case was confirmed live: the plan failed with a pickup the next day and worked after a same-day pickup was added.
 

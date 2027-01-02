@@ -541,7 +541,7 @@ class _WhatIfScreenState extends ConsumerState<WhatIfScreen> {
           icon: Icons.alt_route,
           title: 'You asked for RM ${original.budget} for ${original.servings}',
           subtitle: before == null
-              ? 'Nothing in stock fits that'
+              ? 'No match for that'
               : 'Best match costs RM ${before.total}',
         ),
         const SizedBox(height: AppSpacing.medium),
@@ -596,10 +596,14 @@ class _WhatIfScreenState extends ConsumerState<WhatIfScreen> {
         icon: Icons.search_off,
         title: after.outcome == RecommendationOutcome.noFeasibleRecipe
             ? 'Still nothing fits'
+            : after.searchedWithoutMatch
+            ? 'Still no match'
             : 'That couldn\'t be checked',
         message: after.outcome == RecommendationOutcome.noFeasibleRecipe
             ? 'RM ${after.budget} for ${after.servings} isn\'t enough for '
                   'today\'s stock either.'
+            : after.searchedWithoutMatch
+            ? searchedWithoutMatchMessage
             : after.clarifications.map(clarificationMessage).join('\n'),
       );
     }

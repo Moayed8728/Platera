@@ -156,6 +156,16 @@ final planProvider = NotifierProvider<PlanController, PlanState?>(
   PlanController.new,
 );
 
+/// Reads these products again. Screens further down keep their offers alive, so
+/// without this a basket could show, and be refused over, an older price.
+void _refreshOffers(Ref ref, Iterable<BasketCandidate> baskets) {
+  for (final basket in baskets) {
+    for (final item in basket.items) {
+      ref.invalidate(currentOfferProvider(item.listingId));
+    }
+  }
+}
+
 class PlanController extends Notifier<PlanState?> {
   @override
   PlanState? build() {
@@ -170,6 +180,7 @@ class PlanController extends Notifier<PlanState?> {
     final result = await _repository.createPlan(request, snapshot);
     if (!_same(customer)) return;
     ref.invalidate(savedPlansProvider);
+    _refresh(result);
     state = PlanState(result, request: request);
   }
 
@@ -206,6 +217,7 @@ class PlanController extends Notifier<PlanState?> {
     final plan = state!.result.plan!;
     final snapshot = await _repository.planSnapshot();
     final checked = await _repository.revalidatePlan(plan, snapshot.id);
+    _refresh(checked);
     // The same plan with a fresh draft, which is the one to confirm now.
     if (checked.outcome == PlanOutcome.current && _same(customer)) {
       state = _current(checked);
@@ -216,7 +228,22 @@ class PlanController extends Notifier<PlanState?> {
   Future<PlanResult> whatIf(PlanChange change) async {
     final plan = state!.result.plan!;
     final snapshot = await _repository.planSnapshot();
-    return _repository.planAlternatives(plan, snapshot.id, change);
+    final changed = await _repository.planAlternatives(
+      plan,
+      snapshot.id,
+      change,
+    );
+    _refresh(changed);
+    return changed;
+  }
+
+  /// Java just read today's prices for these plans; show the same ones.
+  void _refresh(PlanResult result) {
+    if (!ref.mounted) return;
+    _refreshOffers(ref, [
+      ?state?.saved?.basket,
+      for (final draft in result.drafts) ?draft.basket,
+    ]);
   }
 
   Future<void> delete() async {
@@ -252,7 +279,10 @@ class BasketRequestController extends Notifier<BasketRequest?> {
     return null;
   }
 
-  void open(BasketRequest request) => state = request;
+  void open(BasketRequest request) {
+    _refreshOffers(ref, [request.basket]);
+    state = request;
+  }
 }
 
 /// The recommended basket beside current offers and the customer's own cart.

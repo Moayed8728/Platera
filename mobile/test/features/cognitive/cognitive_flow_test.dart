@@ -557,6 +557,17 @@ void main() {
   });
 
   group('basket', () {
+    testWidgets('the review reads prices again, not the match\'s copy', (
+      tester,
+    ) async {
+      final server = FakeCheckout();
+      await openAt(tester, '/customer/meals', server: server);
+      await ask(tester, 'I have RM20 and want dinner for two.');
+      server.catalog.prices[chicken] = '8.88';
+      await tapOn(tester, find.text('Review basket').first);
+      expect(find.textContaining('RM 8.88 each today'), findsWidgets);
+    });
+
     testWidgets('is confirmed by its quote, then checkout continues', (
       tester,
     ) async {
@@ -997,6 +1008,23 @@ void main() {
       expect(server.confirmed, hasLength(1));
       expect(container.read(planProvider)!.saved, isNotNull);
     });
+
+    testWidgets(
+      'a plan shows today\'s prices after a check and in the basket',
+      (tester) async {
+        final server = await cartWith(eggs);
+        await savedPlan(tester, TestCognitive(), server);
+        await tapOn(tester, find.textContaining('Shared basket'));
+        server.catalog.prices[chicken] = '8.88';
+        await tapOn(tester, find.text('Check for changes'));
+        expect(find.textContaining('RM 8.88 each today'), findsWidgets);
+
+        server.catalog.prices[chicken] = '8.44';
+        await tapOn(tester, find.text('Confirm and review basket'));
+        expect(find.textContaining('RM 8.44 each today'), findsWidgets);
+        expect(find.textContaining('RM 8.88 each today'), findsNothing);
+      },
+    );
 
     testWidgets('an expired plan price check leads back to the plan', (
       tester,

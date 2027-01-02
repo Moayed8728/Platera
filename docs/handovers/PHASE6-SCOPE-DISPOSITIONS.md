@@ -1,5 +1,7 @@
 # Remaining Cognitive scope dispositions
 
+The [closure handover](PHASE6-CLOSURE.md) records the subsequent resolution of X04 and X06. This document retains the original results and proposed dispositions.
+
 Final engineering round, 29 December 2026. Refs #43. Codex assisted inspection and
 documentation. These are proposed dispositions for the responsible human owners,
 without silently waiving an assessed requirement.

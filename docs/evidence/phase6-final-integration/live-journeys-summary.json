@@ -1,0 +1,836 @@
+{
+  "source": "scripts/customer_journeys.py",
+  "scope": "SYNTHETIC_DEVELOPMENT",
+  "exitCode": 1,
+  "environment": {
+    "commit": "7cdb1229fe0540036331201329bc79da08093527",
+    "uncommittedChanges": true,
+    "started": "2027-01-02T07:13:13Z",
+    "seconds": 133.3,
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+    "python": "3.12.7",
+    "clients": 1
+  },
+  "rawLocalReceiptSha256": "5eda12cf314cf15542bb34429dedd15fabe9b96a809aa4d1eed500240d44fef5",
+  "summary": {
+    "cases": 164,
+    "infrastructureFailures": 0,
+    "sharedSentencesUnderstood": {
+      "passed": 35,
+      "total": 37,
+      "rate": 0.9459,
+      "interval": [
+        0.823,
+        0.985
+      ]
+    },
+    "completedFeasibleJourneys": {
+      "passed": 59,
+      "total": 60,
+      "rate": 0.9833,
+      "interval": [
+        0.9114,
+        0.9971
+      ]
+    },
+    "correctRejections": {
+      "passed": 65,
+      "total": 67,
+      "rate": 0.9701,
+      "interval": [
+        0.8975,
+        0.9918
+      ]
+    },
+    "groups": {
+      "basket": {
+        "feasible": {
+          "passed": 7,
+          "total": 7,
+          "rate": 1.0,
+          "interval": [
+            0.6457,
+            1
+          ]
+        },
+        "invalid": {
+          "passed": 27,
+          "total": 27,
+          "rate": 1.0,
+          "interval": [
+            0.8754,
+            1
+          ]
+        }
+      },
+      "basket-random": {
+        "feasible": {
+          "passed": 27,
+          "total": 27,
+          "rate": 1.0,
+          "interval": [
+            0.8754,
+            1
+          ]
+        },
+        "invalid": {
+          "passed": 13,
+          "total": 13,
+          "rate": 1.0,
+          "interval": [
+            0.7719,
+            1
+          ]
+        }
+      },
+      "journey": {
+        "feasible": {
+          "passed": 6,
+          "total": 6,
+          "rate": 1.0,
+          "interval": [
+            0.6097,
+            1
+          ]
+        },
+        "invalid": {
+          "passed": 15,
+          "total": 15,
+          "rate": 1.0,
+          "interval": [
+            0.7961,
+            1
+          ]
+        }
+      },
+      "pantry-plan": {
+        "feasible": {
+          "passed": 6,
+          "total": 6,
+          "rate": 1.0,
+          "interval": [
+            0.6097,
+            1
+          ]
+        },
+        "invalid": {
+          "passed": 4,
+          "total": 5,
+          "rate": 0.8,
+          "interval": [
+            0.3755,
+            0.9638
+          ]
+        }
+      },
+      "repair": {
+        "feasible": {
+          "passed": 7,
+          "total": 8,
+          "rate": 0.875,
+          "interval": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "invalid": {
+          "passed": 2,
+          "total": 3,
+          "rate": 0.6667,
+          "interval": [
+            0.2077,
+            0.9385
+          ]
+        }
+      },
+      "what-if": {
+        "feasible": {
+          "passed": 5,
+          "total": 5,
+          "rate": 1.0,
+          "interval": [
+            0.5655,
+            1
+          ]
+        },
+        "invalid": {
+          "passed": 2,
+          "total": 2,
+          "rate": 1.0,
+          "interval": [
+            0.3424,
+            1
+          ]
+        }
+      },
+      "camera-personal": {
+        "feasible": {
+          "passed": 1,
+          "total": 1,
+          "rate": 1.0,
+          "interval": [
+            0.2065,
+            1
+          ]
+        },
+        "invalid": {
+          "passed": 2,
+          "total": 2,
+          "rate": 1.0,
+          "interval": [
+            0.3424,
+            1
+          ]
+        }
+      }
+    },
+    "validBaskets": {
+      "passed": 69,
+      "total": 69,
+      "rate": 1.0,
+      "interval": [
+        0.9473,
+        1
+      ]
+    },
+    "quoteImports": {
+      "passed": 57,
+      "total": 57,
+      "rate": 1.0,
+      "interval": [
+        0.9369,
+        1
+      ]
+    },
+    "checkouts": {
+      "passed": 53,
+      "total": 53,
+      "rate": 1.0,
+      "interval": [
+        0.9324,
+        1
+      ]
+    },
+    "planBasketsBought": {
+      "plan": {
+        "passed": 3,
+        "total": 3,
+        "rate": 1.0,
+        "interval": [
+          0.4385,
+          1
+        ]
+      },
+      "repair": {
+        "passed": 5,
+        "total": 5,
+        "rate": 1.0,
+        "interval": [
+          0.5655,
+          1
+        ]
+      },
+      "what-if": {
+        "passed": 5,
+        "total": 5,
+        "rate": 1.0,
+        "interval": [
+          0.5655,
+          1
+        ]
+      }
+    },
+    "failureCategories": {
+      "AI_MODEL": 5,
+      "MARKETPLACE": 0,
+      "MERCHANT_METADATA": 0,
+      "INFRASTRUCTURE": 0
+    },
+    "metadataLimitedRejections": [
+      "P08",
+      "P09"
+    ],
+    "failed": [
+      {
+        "scenario": "T-E01",
+        "category": "AI_MODEL",
+        "checks": [
+          {
+            "owner": "AI_MODEL",
+            "check": "outcome",
+            "expected": [
+              200,
+              "RECOMMENDED"
+            ],
+            "actual": [
+              200,
+              "NEEDS_CLARIFICATION"
+            ],
+            "pass": false
+          },
+          {
+            "owner": "AI_MODEL",
+            "check": "basket",
+            "expected": {
+              "packages": {
+                "chicken": 1,
+                "broccoli": 1
+              },
+              "total": "13.50"
+            },
+            "actual": null,
+            "pass": false
+          }
+        ]
+      },
+      {
+        "scenario": "T-E08",
+        "category": "AI_MODEL",
+        "checks": [
+          {
+            "owner": "AI_MODEL",
+            "check": "outcome",
+            "expected": [
+              200,
+              "RECOMMENDED"
+            ],
+            "actual": [
+              200,
+              "NEEDS_CLARIFICATION"
+            ],
+            "pass": false
+          },
+          {
+            "owner": "AI_MODEL",
+            "check": "basket",
+            "expected": {
+              "packages": {
+                "chicken": 1,
+                "cauliflower": 1
+              },
+              "total": "13.00"
+            },
+            "actual": null,
+            "pass": false
+          }
+        ]
+      },
+      {
+        "scenario": "P08",
+        "category": "AI_MODEL",
+        "checks": [
+          {
+            "owner": "AI_MODEL",
+            "check": "withheld",
+            "expected": [
+              200,
+              "NEEDS_CLARIFICATION",
+              [
+                "UNVERIFIED_FACT"
+              ],
+              []
+            ],
+            "actual": [
+              200,
+              "NEEDS_CLARIFICATION",
+              [
+                "STORAGE_UNVERIFIED"
+              ],
+              []
+            ],
+            "pass": false
+          }
+        ]
+      },
+      {
+        "scenario": "X04",
+        "category": "AI_MODEL",
+        "checks": [
+          {
+            "owner": "AI_MODEL",
+            "check": "reason shown matches the change",
+            "expected": [
+              "EXPIRY"
+            ],
+            "actual": [
+              "UNVERIFIED_FACT"
+            ],
+            "pass": false
+          }
+        ]
+      },
+      {
+        "scenario": "X06",
+        "category": "AI_MODEL",
+        "checks": [
+          {
+            "owner": "AI_MODEL",
+            "check": "reason shown is stock",
+            "expected": [
+              "STOCK"
+            ],
+            "actual": [
+              "INGREDIENT_UNAVAILABLE",
+              "UNVERIFIED_FACT"
+            ],
+            "pass": false
+          }
+        ]
+      }
+    ],
+    "searchComparison": {
+      "exhaustive": {
+        "cases": 40,
+        "solvable": 27,
+        "foundWhenSolvable": {
+          "passed": 27,
+          "total": 27,
+          "rate": 1.0,
+          "interval": [
+            0.8754,
+            1
+          ]
+        },
+        "optimalWhenSolvable": {
+          "passed": 27,
+          "total": 27,
+          "rate": 1.0,
+          "interval": [
+            0.8754,
+            1
+          ]
+        },
+        "basketWhenImpossible": 0,
+        "purchasable": {
+          "passed": 27,
+          "total": 27,
+          "rate": 1.0,
+          "interval": [
+            0.8754,
+            1
+          ]
+        },
+        "largestGapCents": 0,
+        "incomplete": 0,
+        "statesMedian": 17,
+        "ms": {
+          "calls": 40,
+          "p50": 2.374,
+          "p95": 6.151,
+          "max": 9.588
+        }
+      },
+      "greedy": {
+        "cases": 40,
+        "solvable": 27,
+        "foundWhenSolvable": {
+          "passed": 26,
+          "total": 27,
+          "rate": 0.963,
+          "interval": [
+            0.8172,
+            0.9934
+          ]
+        },
+        "optimalWhenSolvable": {
+          "passed": 18,
+          "total": 27,
+          "rate": 0.6667,
+          "interval": [
+            0.4782,
+            0.8136
+          ]
+        },
+        "basketWhenImpossible": 0,
+        "purchasable": {
+          "passed": 26,
+          "total": 26,
+          "rate": 1.0,
+          "interval": [
+            0.8713,
+            1
+          ]
+        },
+        "largestGapCents": 390,
+        "incomplete": 0,
+        "statesMedian": 6,
+        "ms": {
+          "calls": 40,
+          "p50": 1.034,
+          "p95": 1.536,
+          "max": 2.185
+        }
+      },
+      "astar": {
+        "cases": 40,
+        "solvable": 27,
+        "foundWhenSolvable": {
+          "passed": 27,
+          "total": 27,
+          "rate": 1.0,
+          "interval": [
+            0.8754,
+            1
+          ]
+        },
+        "optimalWhenSolvable": {
+          "passed": 27,
+          "total": 27,
+          "rate": 1.0,
+          "interval": [
+            0.8754,
+            1
+          ]
+        },
+        "basketWhenImpossible": 0,
+        "purchasable": {
+          "passed": 27,
+          "total": 27,
+          "rate": 1.0,
+          "interval": [
+            0.8754,
+            1
+          ]
+        },
+        "largestGapCents": 0,
+        "incomplete": 0,
+        "statesMedian": 9,
+        "ms": {
+          "calls": 40,
+          "p50": 2.166,
+          "p95": 5.541,
+          "max": 6.236
+        }
+      },
+      "branch_and_bound": {
+        "cases": 40,
+        "solvable": 27,
+        "foundWhenSolvable": {
+          "passed": 27,
+          "total": 27,
+          "rate": 1.0,
+          "interval": [
+            0.8754,
+            1
+          ]
+        },
+        "optimalWhenSolvable": {
+          "passed": 27,
+          "total": 27,
+          "rate": 1.0,
+          "interval": [
+            0.8754,
+            1
+          ]
+        },
+        "basketWhenImpossible": 0,
+        "purchasable": {
+          "passed": 27,
+          "total": 27,
+          "rate": 1.0,
+          "interval": [
+            0.8754,
+            1
+          ]
+        },
+        "largestGapCents": 0,
+        "incomplete": 0,
+        "statesMedian": 17,
+        "ms": {
+          "calls": 40,
+          "p50": 2.531,
+          "p95": 5.074,
+          "max": 6.06
+        }
+      }
+    },
+    "feasibleJourneyMs": {
+      "calls": 59,
+      "p50": 174.4,
+      "p95": 402.7,
+      "max": 569.9
+    },
+    "callMs": {
+      "cancel": {
+        "calls": 2,
+        "p50": 9.2,
+        "p95": 18.1,
+        "max": 18.1
+      },
+      "cart-items": {
+        "calls": 16,
+        "p50": 15.4,
+        "p95": 93.3,
+        "max": 93.3
+      },
+      "cart-read": {
+        "calls": 88,
+        "p50": 12.8,
+        "p95": 31.0,
+        "max": 153.5
+      },
+      "checkout": {
+        "calls": 65,
+        "p50": 32.6,
+        "p95": 57.3,
+        "max": 71.3
+      },
+      "checkout-intent": {
+        "calls": 60,
+        "p50": 18.3,
+        "p95": 34.3,
+        "max": 46.4
+      },
+      "feedback": {
+        "calls": 4,
+        "p50": 38.8,
+        "p95": 41.7,
+        "max": 41.7
+      },
+      "order": {
+        "calls": 3,
+        "p50": 9.0,
+        "p95": 9.8,
+        "max": 9.8
+      },
+      "orders": {
+        "calls": 11,
+        "p50": 21.1,
+        "p95": 34.8,
+        "max": 34.8
+      },
+      "pantry": {
+        "calls": 3,
+        "p50": 15.9,
+        "p95": 32.6,
+        "max": 32.6
+      },
+      "pantry-add": {
+        "calls": 7,
+        "p50": 24.8,
+        "p95": 33.5,
+        "max": 33.5
+      },
+      "pantry-capability": {
+        "calls": 7,
+        "p50": 12.2,
+        "p95": 28.0,
+        "max": 28.0
+      },
+      "pantry-use": {
+        "calls": 5,
+        "p50": 14.3,
+        "p95": 26.1,
+        "max": 26.1
+      },
+      "plan": {
+        "calls": 26,
+        "p50": 39.4,
+        "p95": 58.3,
+        "max": 125.6
+      },
+      "plan-alternatives": {
+        "calls": 9,
+        "p50": 46.5,
+        "p95": 69.8,
+        "max": 69.8
+      },
+      "plan-confirm": {
+        "calls": 22,
+        "p50": 34.6,
+        "p95": 69.7,
+        "max": 81.1
+      },
+      "plan-delete": {
+        "calls": 2,
+        "p50": 13.3,
+        "p95": 25.3,
+        "max": 25.3
+      },
+      "plan-list": {
+        "calls": 1,
+        "p50": 15.2,
+        "p95": 15.2,
+        "max": 15.2
+      },
+      "plan-read": {
+        "calls": 24,
+        "p50": 12.1,
+        "p95": 36.2,
+        "max": 37.6
+      },
+      "plan-repair": {
+        "calls": 10,
+        "p50": 45.8,
+        "p95": 74.0,
+        "max": 74.0
+      },
+      "plan-revalidate": {
+        "calls": 1,
+        "p50": 27.7,
+        "p95": 27.7,
+        "max": 27.7
+      },
+      "plan-snapshot": {
+        "calls": 46,
+        "p50": 11.1,
+        "p95": 36.5,
+        "max": 41.0
+      },
+      "preferences": {
+        "calls": 14,
+        "p50": 9.8,
+        "p95": 45.4,
+        "max": 45.4
+      },
+      "quote-import": {
+        "calls": 73,
+        "p50": 21.5,
+        "p95": 44.5,
+        "max": 72.1
+      },
+      "recognition": {
+        "calls": 1,
+        "p50": 8.0,
+        "p95": 8.0,
+        "max": 8.0
+      },
+      "recommend": {
+        "calls": 103,
+        "p50": 43.5,
+        "p95": 63.4,
+        "max": 2029.1
+      },
+      "substitutions": {
+        "calls": 1,
+        "p50": 12.9,
+        "p95": 12.9,
+        "max": 12.9
+      }
+    }
+  },
+  "unmatchedExpectations": [
+    {
+      "id": "T-E01",
+      "checks": [
+        {
+          "owner": "AI_MODEL",
+          "check": "outcome",
+          "expected": [
+            200,
+            "RECOMMENDED"
+          ],
+          "actual": [
+            200,
+            "NEEDS_CLARIFICATION"
+          ],
+          "pass": false
+        },
+        {
+          "owner": "AI_MODEL",
+          "check": "basket",
+          "expected": {
+            "packages": {
+              "chicken": 1,
+              "broccoli": 1
+            },
+            "total": "13.50"
+          },
+          "actual": null,
+          "pass": false
+        }
+      ]
+    },
+    {
+      "id": "T-E08",
+      "checks": [
+        {
+          "owner": "AI_MODEL",
+          "check": "outcome",
+          "expected": [
+            200,
+            "RECOMMENDED"
+          ],
+          "actual": [
+            200,
+            "NEEDS_CLARIFICATION"
+          ],
+          "pass": false
+        },
+        {
+          "owner": "AI_MODEL",
+          "check": "basket",
+          "expected": {
+            "packages": {
+              "chicken": 1,
+              "cauliflower": 1
+            },
+            "total": "13.00"
+          },
+          "actual": null,
+          "pass": false
+        }
+      ]
+    },
+    {
+      "id": "P08",
+      "checks": [
+        {
+          "owner": "AI_MODEL",
+          "check": "withheld",
+          "expected": [
+            200,
+            "NEEDS_CLARIFICATION",
+            [
+              "UNVERIFIED_FACT"
+            ],
+            []
+          ],
+          "actual": [
+            200,
+            "NEEDS_CLARIFICATION",
+            [
+              "STORAGE_UNVERIFIED"
+            ],
+            []
+          ],
+          "pass": false
+        }
+      ]
+    },
+    {
+      "id": "X04",
+      "checks": [
+        {
+          "owner": "AI_MODEL",
+          "check": "reason shown matches the change",
+          "expected": [
+            "EXPIRY"
+          ],
+          "actual": [
+            "UNVERIFIED_FACT"
+          ],
+          "pass": false
+        }
+      ]
+    },
+    {
+      "id": "X06",
+      "checks": [
+        {
+          "owner": "AI_MODEL",
+          "check": "reason shown is stock",
+          "expected": [
+            "STOCK"
+          ],
+          "actual": [
+            "INGREDIENT_UNAVAILABLE",
+            "UNVERIFIED_FACT"
+          ],
+          "pass": false
+        }
+      ]
+    }
+  ]
+}

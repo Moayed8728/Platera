@@ -1,0 +1,2 @@
+# Preserve checksum-bound integration receipts.
+*.json -text whitespace=cr-at-eol

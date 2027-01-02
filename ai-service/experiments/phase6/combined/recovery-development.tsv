@@ -1,0 +1,145 @@
+id	language	subset	decision	concept	text
+m01	en	description	MATCH	garlic	a mesh bag of whole raw garlic bulbs for the kitchen
+m02	en	description	MATCH	salmon	skin-on chilled salmon fillet from the fish counter
+m03	en	description	MATCH	smoked-salmon	thin slices of cold-smoked salmon, vacuum sealed
+m04	en	description	MATCH	cheddar	mature cheddar cut from a farmhouse block
+m05	en	description	MATCH	honey	unfiltered blossom honey from a small orchard
+m06	en	description	MATCH	olive-oil	ordinary olive oil for shallow frying
+m07	en	description	MATCH	wheat-flour	plain wheat flour for kneading bread dough
+m08	en	description	MATCH	penne	bronze-cut penne, dry pantry pasta
+m09	en	description	MATCH	canned-tomato	pantry can of whole peeled canned tomatoes
+m10	en	description	MATCH	eggplant	two firm purple eggplants from the produce stall
+m11	en	description	MATCH	potato	a paper sack of waxy cooking potatoes
+m12	en	description	MATCH	prawn	chilled shelled prawn meat at the seafood counter
+m13	en	description	MATCH	tofu	pressed firm tofu block meant for stir-frying
+m14	en	description	MATCH	tempeh	plain fermented soybean tempeh in a banana leaf
+m15	en	description	MATCH	baking-powder	double-acting baking powder for raising a sponge
+m16	en	description	MATCH	baking-soda	pure baking soda for the biscuit dough
+m17	en	description	MATCH	peanut-butter	creamy peanut butter from roasted peanuts
+m18	en	description	MATCH	chicken-breast	chilled chicken breast portions cut for grilling
+m19	en	description	MATCH	chicken-egg	ordinary free-range chicken eggs in a small tray
+m20	en	description	MATCH	canned-tuna	canned tuna chunks packed in spring water
+m21	en	description	MATCH	mozzarella	fresh mozzarella ball packed in brine
+m22	en	description	MATCH	cumin	pure cumin from the cooking spice drawer
+m23	en	description	MATCH	cashew	plain whole raw cashew nuts in a paper bag
+m24	en	description	MATCH	almond	blanched almonds from a bulk cooking bin
+m25	ms	description	MATCH	garlic	bawang putih mentah sebiji untuk tumis sayur
+m26	ms	description	MATCH	ground-ginger	serbuk halia tulen untuk masakan di rumah
+m27	ms	description	MATCH	wheat-flour	tepung gandum biasa untuk uli doh roti
+m28	ms	description	MATCH	coconut-milk	santan kelapa pekat untuk kuah rendang
+m29	ms	description	MATCH	white-rice	beras putih kering dalam kampit kecil
+m30	ms	description	MATCH	brown-rice	beras perang mentah untuk dimasak esok
+m31	ms	description	MATCH	chicken-thigh	peha ayam mentah dipotong untuk sup
+m32	ms	description	MATCH	chicken-egg	telur ayam segar daripada gerai pasar pagi
+m33	ms	description	MATCH	duck-egg	telur itik segar untuk buat kuih
+m34	ms	description	MATCH	shallot	bawang merah kecil untuk ditumis dalam kuali
+m35	ms	description	MATCH	eggplant	terung mentah untuk dibuat sambal di dapur
+m36	ms	description	MATCH	cornstarch	kanji jagung untuk memekatkan kuah masakan
+m37	mixed	description	MATCH	basmati-rice	beras basmati premium for nasi beriani
+m38	mixed	description	MATCH	jasmine-rice	beras wangi melati for steaming tonight
+m39	mixed	description	MATCH	tofu	firm tauhu block untuk goreng dalam kuali
+m40	mixed	description	MATCH	salmon	ikan salmon fresh portion untuk grill
+m41	mixed	description	MATCH	cheddar	block keju cheddar untuk baking hari ini
+m42	mixed	description	MATCH	turmeric-powder	serbuk kunyit pure untuk perap ayam
+m43	mixed	description	MATCH	canned-tomato	tomato dalam tin plain untuk sos pasta
+m44	mixed	description	MATCH	sesame-oil	minyak bijan cooking bottle untuk tumis
+m45	en	clear-identity	MATCH	garlic	my label says fresh garlic, for cooking
+m46	mixed	clear-identity	MATCH	salmon	raw salmon, also called ikan salmon
+m47	en	clear-identity	MATCH	garlic-powder	please use plain garlic powder, not garlic salt
+m48	ms	clear-identity	MATCH	light-soy-sauce	saya perlukan kicap cair untuk masak
+n01	en	carrier-product	NO_MATCH		garlic and herb table water with sparkling bubbles
+n02	en	carrier-product	NO_MATCH		chilled peach and honey drinking yoghurt bottle
+n03	en	carrier-product	NO_MATCH		salmon teriyaki takeaway bento with steamed rice
+n04	en	carrier-product	NO_MATCH		cheddar macaroni heat-and-serve lunch tray
+n05	en	carrier-product	NO_MATCH		firm tofu bibimbap with sauce and ready-cooked rice
+n06	en	carrier-product	NO_MATCH		peanut butter breakfast cereal clusters sealed for snacking
+n07	en	carrier-product	NO_MATCH		coconut milk iced coffee ready to drink
+n08	en	carrier-product	NO_MATCH		roast chicken thigh refrigerated meal kit with cooked wedges
+n09	en	carrier-product	NO_MATCH		chocolate sandwich bar with an almond paste filling
+n10	en	carrier-product	NO_MATCH		cornstarch-based baby talcum-free dusting powder
+n11	en	carrier-product	NO_MATCH		pepper and prawn crisps in a party multipack
+n12	en	carrier-product	NO_MATCH		algae oil softgel capsules with meals
+n13	en	carrier-product	NO_MATCH		fragrant basmati scent sachet for a wardrobe
+n14	en	carrier-product	NO_MATCH		garlic infused ceramic diffuser refill
+n15	en	carrier-product	NO_MATCH		cold-smoked salmon flavoured pet biscuits
+n16	en	carrier-product	NO_MATCH		liquid honey lip balm with a twist cap
+n17	en	carrier-product	NO_MATCH		seed and olive bath salt with essential oils
+n18	en	carrier-product	NO_MATCH		dijon mustard tablecloth colour sample
+n19	en	carrier-product	NO_MATCH		turmeric whitening face wash in a pump bottle
+n20	en	carrier-product	NO_MATCH		beef mince chew sticks for puppies
+n21	en	carrier-product	NO_MATCH		apple and honey scented cleaning wipes
+n22	en	carrier-product	NO_MATCH		protein shake made with chocolate and ground almonds
+n23	en	carrier-product	NO_MATCH		ready-cooked penne pasta salad with a dressing sachet
+n24	en	carrier-product	NO_MATCH		sesame oil dietary supplement liquid to take by dropper
+n25	ms	carrier-product	NO_MATCH		nasi ayam sejuk dalam bekas makan tengah hari
+n26	ms	carrier-product	NO_MATCH		minuman kopi sejuk dengan santan kelapa sedia diminum
+n27	ms	carrier-product	NO_MATCH		ubat sapu kulit dengan minyak bijan
+n28	ms	carrier-product	NO_MATCH		pelembap bibir madu dalam tiub kecil
+n29	ms	carrier-product	NO_MATCH		makanan kucing rasa ikan salmon salai
+n30	ms	carrier-product	NO_MATCH		bebola nasi tuna sedia dimakan sebagai snek
+n31	ms	carrier-product	NO_MATCH		syampu anti kelemumur perisa serbuk halia
+n32	ms	carrier-product	NO_MATCH		keropok ikan perisa bawang putih dalam paket
+n33	ms	carrier-product	NO_MATCH		losyen bayam dan madu untuk kulit
+n34	ms	carrier-product	NO_MATCH		telur ayam goreng siap makan dengan nasi
+n35	ms	carrier-product	NO_MATCH		sabun pencuci pinggan dengan ekstrak lemon dan garam
+n36	ms	carrier-product	NO_MATCH		ubat gigi herba rasa kulit kayu dan halia
+n37	mixed	carrier-product	NO_MATCH		serbuk kunyit face mask ready to rinse off
+n38	mixed	carrier-product	NO_MATCH		teh almond milk sedia minum flavoured bottle
+n39	mixed	carrier-product	NO_MATCH		prawn snack bites perisa telur masin
+n40	mixed	carrier-product	NO_MATCH		beras perang pudding cup ready to heat
+n41	mixed	carrier-product	NO_MATCH		chicken oil supplement kapsul untuk kucing
+n42	mixed	carrier-product	NO_MATCH		garlic hand cream dengan minyak kelapa
+n43	en	near-neighbour	NO_MATCH		frankincense aromatic resin tears for burning
+n44	en	near-neighbour	NO_MATCH		hydrated lime powder for building mortar
+n45	en	near-neighbour	NO_MATCH		dry rice hulls for garden soil drainage
+n46	en	near-neighbour	NO_MATCH		polymer granules sold as fake food sprinkles
+n47	en	near-neighbour	NO_MATCH		raw sugar cane fibre packaging sheet
+n48	en	near-neighbour	NO_MATCH		dried coffee grounds for compost
+a01	en	family	ASK		I need some rice, but what kind is it?
+a02	en	family	ASK		plain flour, the grain is unspecified
+a03	en	family	ASK		what sort of milk do you mean for this recipe?
+a04	en	family	ASK		eggs for making custard, species not specified
+a05	en	family	ASK		the cooking oil, which type?
+a06	en	family	ASK		i'm looking for cheese with no variety stated
+a07	en	family	ASK		what cut of chicken is this meant to be?
+a08	en	family	ASK		fresh meat, animal and cut not stated
+a09	en	family	ASK		noodles for cooking, no shape or type specified
+a10	en	family	ASK		plain pepper with no colour specified
+a11	en	family	ASK		which kind of beans should I buy?
+a12	en	family	ASK		i need some soy sauce, type not stated
+a13	ms	family	ASK		saya perlukan beras, jenisnya tidak dinyatakan
+a14	ms	family	ASK		Minyak masak, minyak apa yang dimaksudkan?
+a15	ms	family	ASK		susu segar tapi jenis apa?
+a16	ms	family	ASK		tepung biasa, jenis tidak pasti
+a17	ms	family	ASK		keju untuk masak, tiada jenis diberi
+a18	ms	family	ASK		telur untuk buat kuih, jenis belum pasti
+a19	ms	family	ASK		daging segar tanpa jenis yang dinyatakan
+a20	ms	family	ASK		kicap untuk tumis, kicap jenis apa?
+a21	ms	family	ASK		lada mana yang dimaksudkan untuk resipi ini?
+a22	mixed	family	ASK		plain tepung but the grain isn't specified
+a23	mixed	family	ASK		telur fresh, which kind should I get?
+a24	mixed	family	ASK		beras for tonight but no variety is listed
+a25	en	alternatives	ASK		should I get the plain white rice or brown rice for this?
+a26	en	alternatives	ASK		do you mean cold-smoked salmon or raw salmon?
+a27	en	alternatives	ASK		which one, wheat flour versus rice flour?
+a28	en	alternatives	ASK		I'm trying to choose between garlic powder and fresh garlic
+a29	en	alternatives	ASK		do I want whole almonds or cashew nuts for this dish?
+a30	en	alternatives	ASK		either baking soda or baking powder, but which?
+a31	en	alternatives	ASK		cheddar or mozzarella for the recipe, which should I use?
+a32	en	alternatives	ASK		which oil, olive oil or coconut oil?
+a33	en	alternatives	ASK		do you mean canned tomatoes or fresh tomatoes here?
+a34	en	alternatives	ASK		should I buy wheat flour or cornstarch for this sauce?
+a35	en	alternatives	ASK		what do they mean here, chicken breast or chicken thigh?
+a36	en	alternatives	ASK		is the pasta supposed to be penne or spaghetti?
+a37	ms	alternatives	ASK		patut saya beli beras basmati atau beras perang untuk resipi ini?
+a38	ms	alternatives	ASK		yang mana untuk menumis, minyak bijan atau minyak zaitun?
+a39	ms	alternatives	ASK		saya perlu pilih antara telur ayam dan telur itik
+a40	ms	alternatives	ASK		maksudnya ikan salmon atau salmon salai?
+a41	ms	alternatives	ASK		antara lada hitam dengan lada putih, yang mana patut dibeli?
+a42	ms	alternatives	ASK		untuk masakan ini patut guna tepung beras atau tepung gandum?
+a43	mixed	alternatives	ASK		bawang putih fresh or garlic powder untuk masak?
+a44	mixed	alternatives	ASK		dada ayam or chicken thigh, which cut?
+a45	mixed	alternatives	ASK		should I use serbuk penaik atau baking soda for this?
+a46	mixed	alternatives	ASK		keju cheddar versus mozzarella, yang mana sesuai?
+a47	mixed	alternatives	ASK		patut beli beras wangi melati or basmati rice?
+a48	mixed	alternatives	ASK		plain tauhu or tempeh, which one do you mean?

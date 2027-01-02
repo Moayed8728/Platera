@@ -8,6 +8,7 @@ import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
@@ -103,7 +104,7 @@ class MealPlanController {
         }
         var spec = new MealPlanWorkflow.Spec(input.days(), first, servings(input.servings()), money(input.budget()), restrictions);
         var proposal = workflow.propose(snapshot.id(), snapshot.expiry(), MealPlanWorkflow.Operation.PLAN, captured, spec, null, null);
-        if (proposal.draft() == null) return ok(failed(snapshot.id(), null, proposal));
+        if (proposal.draft() == null) return ok(failed(snapshot.id(), null, proposal, proposal.problems()));
         var saved = store.create(owner, proposal.draft());
         return ok(new Result(snapshot.id(), "DRAFT", identity(saved), List.of(draft(saved.selected())),
                 List.of(), null, null, null, null));
@@ -169,7 +170,11 @@ class MealPlanController {
         }
         var desiredPantry = change == null || change.includePantry() == null ? pantryIds(old)
                 : change.includePantry() ? null : Set.<UUID>of();
-        var captured = capture(owner, old, swap == null ? desiredPantry : null);
+        var priorPurchases = change == null && swap == null && old.basket() != null
+                ? old.basket().items().stream().map(MealPlanStore.Purchase::listingId).collect(Collectors.toSet())
+                : Set.<UUID>of();
+        var captured = facts.capture(owner, clock.instant(), old.firstMealAt(), swap == null ? desiredPantry : null,
+                priorPurchases);
         if (swap != null) {
             if (!Boolean.TRUE.equals(swap.confirmed()) || swap.recipeId() == null || swap.ingredientId() == null
                     || swap.replacementId() == null || swap.condition() == null) throw CognitiveRequest.invalid();
@@ -200,12 +205,13 @@ class MealPlanController {
         var spec = new MealPlanWorkflow.Spec(old.meals().size(), old.firstMealAt(), old.servings(), old.budget(), old.restrictions());
         var operation = change == null ? MealPlanWorkflow.Operation.REPAIR : MealPlanWorkflow.Operation.ALTERNATIVES;
         var proposed = workflow.propose(snapshot.id(), snapshot.expiry(), operation, captured, spec, old, change);
-        if (proposed.draft() == null) return failed(snapshot.id(), saved, proposed);
+        var problems = repairProblems(proposed.problems(), captured.unavailablePurchaseReasons());
+        if (proposed.draft() == null) return failed(snapshot.id(), saved, proposed, problems);
         var stored = store.propose(owner, id, version, proposed.draft());
         var catalog = captured.catalog();
         var withdrawn = old.consents().stream().anyMatch(consent -> !MealPlanWorkflow.current(consent, catalog));
         var reasons = change != null ? List.of("PREFERENCE_CHANGED")
-                : withdrawn ? List.of("UNVERIFIED_FACT") : reasons(proposed.problems(), "UNVERIFIED_FACT");
+                : withdrawn ? List.of("UNVERIFIED_FACT") : reasons(problems, "UNVERIFIED_FACT");
         var evidence = reasons.stream().map(reason -> new Evidence(RULE, reason, old.id())).toList();
         return new Result(snapshot.id(), "CHANGED", identity(saved), List.of(draft(stored)), reasons, old.id(), evidence,
                 new BeforeAfter(draft(old), draft(stored)), null);
@@ -225,11 +231,27 @@ class MealPlanController {
                 .map(MealPlanStore.Allocation::sourceId).collect(Collectors.toSet());
     }
 
-    private static Result failed(UUID snapshot, MealPlanStore.SavedPlan plan, MealPlanWorkflow.Proposal proposal) {
+    private static Result failed(UUID snapshot, MealPlanStore.SavedPlan plan, MealPlanWorkflow.Proposal proposal,
+                                 List<String> problems) {
         boolean impossible = proposal.outcome() == MealPlanWorkflow.Outcome.INFEASIBLE;
         return new Result(snapshot, impossible ? "INFEASIBLE" : "NEEDS_CLARIFICATION", plan == null ? null : identity(plan),
-                List.of(), reasons(proposal.problems(), "NO_VALIDATED_SCHEDULE"), null, null, null, null,
+                List.of(), reasons(problems, "NO_VALIDATED_SCHEDULE"), null, null, null, null,
                 proposal.minimumFeasibleCents() == null ? null : BigDecimal.valueOf(proposal.minimumFeasibleCents(), 2).toPlainString());
+    }
+
+    static List<String> repairProblems(List<String> problems, List<String> unavailablePurchases) {
+        if (unavailablePurchases.isEmpty() || !problems.contains("OFFER_UNAVAILABLE")) return problems;
+        boolean onlyConfirmedStock = unavailablePurchases.equals(List.of("OFFER_OR_STOCK_CHANGED"));
+        var explained = new ArrayList<String>();
+        for (var problem : problems) {
+            if (problem.equals("OFFER_UNAVAILABLE")) {
+                explained.addAll(unavailablePurchases);
+            } else if (!(onlyConfirmedStock && problem.equals("INGREDIENT_UNAVAILABLE"))) {
+                // Keep other evidence, including missing safety facts and incomplete search.
+                explained.add(problem);
+            }
+        }
+        return explained;
     }
 
     static List<String> reasons(List<String> problems, String defaultReason) {

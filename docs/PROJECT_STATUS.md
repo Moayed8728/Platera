@@ -1,5 +1,9 @@
 # Project status
 
+## Phase 6 Cognitive consolidation — 2 January 2027
+
+The [Phase 6 closure handover](handovers/PHASE6-CLOSURE.md) and [master study document](PHASE6-MASTER.md) record the integrated branch, the five frozen experimental candidates, the latest regression evidence and the remaining independent, device and release decisions for [#43](https://github.com/Moayed8728/Platera/issues/43). V5 and the approved fallbacks remain active. The earlier sections below are historical snapshots.
+
 ## Phase 6 language/context follow-up — 28 December 2026
 
 After merged PR #136, branch `feature/cognitive-phase6-language-context` adds a

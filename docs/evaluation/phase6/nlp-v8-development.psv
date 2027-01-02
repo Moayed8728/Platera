@@ -1,0 +1,110 @@
+id|language|category|outcome|clarification|required fields|text
+e01|en|framing|PARSED||{"budget":"42.00","servings":3,"meal_types":["dinner"]}|Could you suggest dinner? RM42 for three adults.
+e02|en|budget|PARSED||{"budget":"37.45","servings":4}|Our spending limit is MYR37,45 for a party of four.
+e03|en|budget|PARSED||{"budget":"29.30","servings":6,"meal_types":["lunch"]}|Please recommend lunch; 29.30 ringgit for six diners.
+e04|en|budget|PARSED||{"budget":"38.00","servings":2}|I have a budget of RM38 for two.
+e05|en|preparation|PARSED||{"budget":"51.00","servings":4,"preparation_minutes":95}|Budget RM51 for four; prep limit is 1 hour and 35 minutes.
+e06|en|preparation|PARSED||{"budget":"28.00","servings":2,"preparation_minutes":30}|RM28 for two; up to 0.5 hours prep.
+e07|en|serving-scope|PARSED||{"budget":"39.00","servings":5,"preparation_minutes":9}|RM39 for 5 and 9 minutes.
+e08|en|planning|PARSED||{"budget":"83.00","servings":3,"planning_days":3,"meal_count":6,"meal_types":["breakfast","lunch"]}|RM83 for three; three days; six meals; breakfast and lunch.
+e09|en|diet|PARSED||{"budget":"44.00","servings":2,"dietary_requirements":["halal","vegetarian"]}|RM44 for two; must be halal and vegetarian.
+e10|en|ingredient-roles|PARSED||{"budget":"41.00","servings":3,"required_ingredients":["rice"],"excluded_ingredients":["milk"],"preferred_ingredients":["carrot"]}|RM41 for three; make sure to use rice; leave out milk; I'd prefer carrot.
+e11|en|allergy|PARSED||{"budget":"46.00","servings":4,"allergies":["egg","peanut"],"allergy_statement":"REPORTED","preferred_ingredients":["broccoli"]}|RM46 for four; allergic to egg and peanut; prefer broccoli.
+e12|en|allergy|PARSED||{"budget":"31.00","servings":2,"allergy_statement":"USER_STATED_NONE"}|RM31 for two; I have no known food allergies.
+e13|en|pantry|PARSED||{"budget":"40.00","servings":3,"pantry":[{"ingredient":"rice","quantity":"650","unit":"G"},{"ingredient":"milk","quantity":"250","unit":"ML"}]}|RM40 for three; pantry: 0.65 kg rice, milk 0.25 l.
+e14|en|pantry|PARSED||{"budget":"52.00","servings":4,"pantry":[{"ingredient":"egg","quantity":"4","unit":"EACH"},{"ingredient":"tofu","quantity":"125","unit":"G"}]}|Budget RM52 for four; in my pantry 4 pieces egg and tofu 125 g.
+e15|en|correction|PARSED||{"budget":"45.00","servings":5}|RM35 for five; actually make it RM45.
+e16|en|amount-ambiguity|NEEDS_CLARIFICATION|budget|{"servings":3,"excluded_ingredients":["egg"]}|RM37 to RM53 for three; omit egg.
+e17|en|amount-ambiguity|NEEDS_CLARIFICATION|budget|{"servings":4,"preferred_ingredients":["tofu"]}|About 58 ringgit for four; prefer tofu.
+e18|en|amount-ambiguity|NEEDS_CLARIFICATION|budget|{"servings":3,"meal_types":["lunch"]}|RM17 for each person, lunch for three.
+e19|en|amount-ambiguity|NEEDS_CLARIFICATION|servings|{"budget":"49.00","excluded_ingredients":["milk"]}|RM49 for 4 or 5 people; without milk.
+e20|en|serving-scope|NEEDS_CLARIFICATION|servings|{"budget":"42.00"}|RM42 for 2 adults and a child.
+e21|en|serving-scope|NEEDS_CLARIFICATION|servings|{"budget":"16.00"}|RM16 for 280 g carrot.
+e22|en|amount-ambiguity|NEEDS_CLARIFICATION|preparation_minutes|{"budget":"55.00","servings":4}|RM55 for four; prep around half an hour.
+e23|en|amount-ambiguity|NEEDS_CLARIFICATION|preparation_minutes|{"budget":"44.00","servings":2}|RM44 for two; prep at least 29 minutes.
+e24|en|amount-ambiguity|NEEDS_CLARIFICATION|preparation_minutes|{"budget":"30.00","servings":3}|RM30 for three; prep between 15 and 25 minutes.
+e25|en|planning|NEEDS_CLARIFICATION|meal_count|{"budget":"81.00","servings":3,"planning_days":3}|RM81 for three; 3 days, 2 meals per day.
+e26|en|amount-ambiguity|NEEDS_CLARIFICATION|planning_days|{"budget":"70.00","servings":2}|RM70 for two; two or three days.
+e27|en|allergy-scope|NEEDS_CLARIFICATION|allergies|{"budget":"32.00","servings":2,"allergy_statement":"UNRESOLVED","preferred_ingredients":["rice"]}|RM32 for two; possibly allergic to milk; prefer rice.
+e28|en|allergy-scope|NEEDS_CLARIFICATION|allergies|{"budget":"36.00","servings":2,"allergy_statement":"UNRESOLVED","excluded_ingredients":["tofu"]}|RM36 for two; allergic to egg or peanut; without tofu.
+e29|en|allergy-conflict|NEEDS_CLARIFICATION|allergies|{"budget":"52.00","servings":4,"allergies":["milk"],"allergy_statement":"CONFLICT"}|RM52 for four; no allergies; allergic to milk.
+e30|en|diet-scope|NEEDS_CLARIFICATION|dietary_requirements|{"budget":"30.00","servings":3}|RM30 for three; halal or vegan.
+e31|en|diet-scope|NEEDS_CLARIFICATION|dietary_requirements|{"budget":"36.00","servings":2}|RM36 for two; vegetarian if possible.
+e32|en|diet-scope|NEEDS_CLARIFICATION|dietary_requirements|{"budget":"22.00","servings":1}|RM22 for one; gluten-free.
+e33|en|ingredient-conflict|NEEDS_CLARIFICATION|ingredients|{"budget":"47.00","servings":4,"required_ingredients":["egg"],"excluded_ingredients":["egg"]}|RM47 for four; must include egg; skip egg.
+e34|en|pantry-scope|NEEDS_CLARIFICATION|pantry|{"budget":"41.00","servings":3,"pantry":[{"ingredient":"tofu"},{"ingredient":"rice","quantity":"125","unit":"G"}]}|RM41 for three; pantry: tofu 80 to 110 g, rice 125 g.
+e35|en|pantry-scope|NEEDS_CLARIFICATION|pantry|{"budget":"38.00","servings":2,"pantry":[{"ingredient":"rice"}]}|RM38 for two; pantry: about 0.4 kg rice.
+e36|en|unknown-safety|NEEDS_CLARIFICATION|allergies|{"budget":"48.00","servings":5,"allergy_statement":"UNRESOLVED"}|RM48 for five; allergic to sea urchin.
+e37|en|off-domain|INVALID_INPUT|text|{}|Please play jazz for 2 under RM40.
+e38|en|off-domain|INVALID_INPUT|text|{}|Can you buy a train ticket for three under RM60?
+e39|en|off-domain|INVALID_INPUT|text|{}|Set an alarm for 3 in 10 minutes.
+e40|en|off-domain|INVALID_INPUT|text|{}|Tell me the weather for three days.
+m01|ms|framing|PARSED||{"budget":"36.00","servings":4,"meal_types":["breakfast"]}|Tolong cadangkan sarapan: bajet RM36 untuk kami berempat.
+m02|ms|budget|PARSED||{"budget":"32.75","servings":3,"meal_types":["dinner"]}|Cadangkan makan malam, had bajet RM32,75 untuk tiga orang.
+m03|ms|budget|PARSED||{"budget":"42.00","servings":2}|Saya ada bajet RM42 untuk dua orang dewasa.
+m04|ms|budget|PARSED||{"budget":"36.50","servings":2}|Bajet 36.50 ringgit untuk dua orang.
+m05|ms|preparation|PARSED||{"budget":"55.00","servings":4,"preparation_minutes":70}|Bajet RM55 untuk empat orang; masa penyediaan 1 jam dan 10 minit.
+m06|ms|preparation|PARSED||{"budget":"31.00","servings":2,"preparation_minutes":18}|Bajet RM31 untuk dua orang; masa memasak 18 minit.
+m07|ms|planning|PARSED||{"budget":"73.00","servings":2,"planning_days":2,"meal_types":["dinner","lunch"]}|Bajet RM73 untuk dua orang; 2 hari; makan tengah hari dan makan malam.
+m08|ms|diet|PARSED||{"budget":"43.00","servings":3,"dietary_requirements":["halal"]}|Bajet RM43 untuk tiga orang; wajib halal sahaja.
+m09|ms|diet|PARSED||{"budget":"37.00","servings":2,"dietary_requirements":["vegetarian"]}|Bajet RM37 untuk dua orang; asalkan vegetarian sahaja.
+m10|ms|ingredient-roles|PARSED||{"budget":"51.00","servings":4,"required_ingredients":["tofu"],"excluded_ingredients":["milk"],"preferred_ingredients":["carrot"]}|Bajet RM51 untuk empat orang; wajib guna tauhu; ketepikan susu; pilihan saya lobak merah.
+m11|ms|allergy|PARSED||{"budget":"50.00","servings":4,"allergies":["egg","peanut"],"allergy_statement":"REPORTED"}|Bajet RM50 untuk empat orang; saya alah kepada telur dan kacang tanah.
+m12|ms|allergy|PARSED||{"budget":"26.00","servings":2,"allergy_statement":"USER_STATED_NONE"}|Bajet RM26 untuk dua orang; saya tiada alahan makanan.
+m13|ms|pantry|PARSED||{"budget":"35.00","servings":2,"pantry":[{"ingredient":"egg","quantity":"5","unit":"EACH"},{"ingredient":"rice","quantity":"300","unit":"G"}]}|Bajet RM35 untuk dua orang; pantri: 5 biji telur dan 0.3 kg beras.
+m14|ms|pantry|PARSED||{"budget":"49.00","servings":3,"pantry":[{"ingredient":"carrot","quantity":"2","unit":"EACH"}]}|Bajet RM49 untuk tiga orang; baki dalam pantri 2 batang lobak merah.
+m15|ms|correction|PARSED||{"budget":"41.00","servings":2}|Bajet RM39 untuk dua orang; sebenarnya RM41.
+m16|ms|amount-ambiguity|NEEDS_CLARIFICATION|budget|{"servings":4,"allergies":["egg"],"allergy_statement":"REPORTED"}|Bajet RM45 hingga RM65 untuk empat orang; alah kepada telur.
+m17|ms|amount-ambiguity|NEEDS_CLARIFICATION|budget|{"servings":2}|Lebih kurang 33 ringgit untuk dua orang.
+m18|ms|amount-ambiguity|NEEDS_CLARIFICATION|budget|{"servings":3,"excluded_ingredients":["milk"]}|RM16 seorang untuk tiga orang; tanpa susu.
+m19|ms|amount-ambiguity|NEEDS_CLARIFICATION|servings|{"budget":"63.00"}|Bajet RM63 untuk tiga atau empat orang.
+m20|ms|serving-scope|NEEDS_CLARIFICATION|servings|{"budget":"14.00"}|Bajet RM14 untuk 400 g beras.
+m21|ms|amount-ambiguity|NEEDS_CLARIFICATION|preparation_minutes|{"budget":"38.00","servings":3}|Bajet RM38 untuk tiga orang; sekitar 24 minit.
+m22|ms|amount-ambiguity|NEEDS_CLARIFICATION|preparation_minutes|{"budget":"42.00","servings":4}|Bajet RM42 untuk empat orang; 20 hingga 28 minit.
+m23|ms|amount-ambiguity|NEEDS_CLARIFICATION|planning_days|{"budget":"66.00","servings":2}|Bajet RM66 untuk dua orang; sekurang-kurangnya dua hari.
+m24|ms|planning|NEEDS_CLARIFICATION|meal_count|{"budget":"78.00","servings":3,"planning_days":3}|Bajet RM78 untuk tiga orang; 3 hari; 2 kali makan sehari.
+m25|ms|allergy-scope|NEEDS_CLARIFICATION|allergies|{"budget":"30.00","servings":2,"allergy_statement":"UNRESOLVED","preferred_ingredients":["tofu"]}|Bajet RM30 untuk dua orang; mungkin alergi kepada susu; pilihan saya tauhu.
+m26|ms|allergy-scope|NEEDS_CLARIFICATION|allergies|{"budget":"37.00","servings":2,"allergy_statement":"UNRESOLVED"}|Bajet RM37 untuk dua orang; saya pantang telur.
+m27|ms|allergy-conflict|NEEDS_CLARIFICATION|allergies|{"budget":"59.00","servings":5,"allergies":["milk"],"allergy_statement":"CONFLICT"}|Bajet RM59 untuk lima orang; tiada alahan; alergi kepada susu.
+m28|ms|diet-scope|NEEDS_CLARIFICATION|dietary_requirements|{"budget":"36.00","servings":2}|Bajet RM36 untuk dua orang; vegan atau vegetarian.
+m29|ms|diet-scope|NEEDS_CLARIFICATION|dietary_requirements|{"budget":"34.00","servings":2}|Bajet RM34 untuk dua orang; halal kalau boleh.
+m30|ms|ingredient-conflict|NEEDS_CLARIFICATION|ingredients|{"budget":"39.00","servings":2,"required_ingredients":["rice"],"excluded_ingredients":["rice"]}|Bajet RM39 untuk dua orang; mesti guna beras; jangan letak beras.
+m31|ms|pantry-scope|NEEDS_CLARIFICATION|pantry|{"budget":"47.00","servings":4,"pantry":[{"ingredient":"egg"},{"ingredient":"tofu","quantity":"145","unit":"G"}]}|Bajet RM47 untuk empat orang; pantri: 3 atau 4 biji telur, 145 g tauhu.
+m32|ms|pantry-scope|NEEDS_CLARIFICATION|pantry|{"budget":"29.00","servings":2,"pantry":[{"ingredient":"milk"}]}|Bajet RM29 untuk dua orang; pantri: susu kira-kira 250 ml.
+m33|ms|unknown-safety|NEEDS_CLARIFICATION|allergies|{"budget":"54.00","servings":4,"allergy_statement":"UNRESOLVED"}|Bajet RM54 untuk empat orang; alah kepada siput sedut.
+m34|ms|off-domain|INVALID_INPUT|text|{}|Mainkan lagu untuk dua orang, bajet RM28.
+m35|ms|off-domain|INVALID_INPUT|text|{}|Tolong tempah tiket kereta api untuk empat, RM80.
+m36|ms|off-domain|INVALID_INPUT|text|{}|Tengok cuaca untuk tiga hari.
+m37|ms|off-domain|INVALID_INPUT|text|{}|Tetapkan penggera dalam sepuluh minit.
+x01|mixed|framing|PARSED||{"budget":"44.00","servings":3,"meal_types":["lunch"]}|Please suggest lunch, bajet RM44 untuk kami bertiga.
+x02|mixed|budget|PARSED||{"budget":"38.90","servings":3,"meal_types":["dinner"]}|Cadangkan makan malam, our budget is RM38,90 for three diners.
+x03|mixed|budget|PARSED||{"budget":"48.00","servings":4}|Had bajet RM48 for a group of 4.
+x04|mixed|preparation|PARSED||{"budget":"47.00","servings":3,"preparation_minutes":65}|RM47 untuk tiga orang; prep 1 jam and 5 minutes.
+x05|mixed|preparation|PARSED||{"budget":"40.00","servings":3,"preparation_minutes":25}|RM40 for 3 diners; masa penyediaan 25 minutes.
+x06|mixed|planning|PARSED||{"budget":"84.00","servings":3,"planning_days":2,"meal_count":4,"meal_types":["breakfast","dinner"]}|Bajet RM84 for 3; plan 2 hari; 4 meals; sarapan and dinner.
+x07|mixed|diet|PARSED||{"budget":"55.00","servings":4,"dietary_requirements":["vegan"]}|Bajet RM55 for four; mesti vegan only.
+x08|mixed|ingredient-roles|PARSED||{"budget":"51.00","servings":3,"required_ingredients":["broccoli"],"excluded_ingredients":["peanut"],"preferred_ingredients":["tofu"]}|RM51 untuk tiga orang; make sure to use brokoli; skip kacang tanah; prefer tauhu.
+x09|mixed|allergy|PARSED||{"budget":"39.00","servings":3,"allergies":["milk"],"allergy_statement":"REPORTED","excluded_ingredients":["egg"]}|Bajet RM39 for three adults; allergic to susu; tanpa telur.
+x10|mixed|allergy|PARSED||{"budget":"43.00","servings":3,"allergy_statement":"USER_STATED_NONE"}|RM43 untuk tiga orang; no food allergies.
+x11|mixed|pantry|PARSED||{"budget":"35.00","servings":2,"pantry":[{"ingredient":"egg","quantity":"3","unit":"EACH"},{"ingredient":"rice","quantity":"220","unit":"G"}]}|Bajet RM35 for two; pantry: 3 butir telur, 220 grams rice.
+x12|mixed|pantry|PARSED||{"budget":"52.00","servings":4,"pantry":[{"ingredient":"milk","quantity":"400","unit":"ML"},{"ingredient":"tofu","quantity":"160","unit":"G"}]}|RM52 for four; pantri: susu 0.4 litre and 160 g tauhu.
+x13|mixed|correction|PARSED||{"budget":"53.00","servings":4}|Bajet RM49 for four; sebenarnya RM53.
+x14|mixed|amount-ambiguity|NEEDS_CLARIFICATION|budget|{"servings":2,"excluded_ingredients":["milk"]}|Bajet about RM46 for two, tanpa susu.
+x15|mixed|amount-ambiguity|NEEDS_CLARIFICATION|budget|{"servings":3}|RM19 per person untuk tiga orang.
+x16|mixed|amount-ambiguity|NEEDS_CLARIFICATION|servings|{"budget":"56.00","allergies":["egg"],"allergy_statement":"REPORTED"}|Bajet RM56 for two or three adults; alergi kepada telur.
+x17|mixed|serving-scope|NEEDS_CLARIFICATION|servings|{"budget":"15.00"}|Bajet RM15 for 150 g tauhu.
+x18|mixed|amount-ambiguity|NEEDS_CLARIFICATION|preparation_minutes|{"budget":"36.00","servings":3}|RM36 for three; sekitar 18 minutes.
+x19|mixed|amount-ambiguity|NEEDS_CLARIFICATION|planning_days|{"budget":"71.00","servings":2}|RM71 untuk dua orang; between 2 and 3 hari.
+x20|mixed|planning|NEEDS_CLARIFICATION|meal_count|{"budget":"79.00","servings":3,"planning_days":3}|Bajet RM79 for three; 3 days; 2 meals setiap hari.
+x21|mixed|allergy-scope|NEEDS_CLARIFICATION|allergies|{"budget":"41.00","servings":2,"allergy_statement":"UNRESOLVED","preferred_ingredients":["carrot"]}|RM41 untuk dua orang; maybe allergic to susu; prefer lobak merah.
+x22|mixed|allergy-scope|NEEDS_CLARIFICATION|allergies|{"budget":"65.00","servings":4,"allergy_statement":"UNRESOLVED"}|RM65 for four; alergi kepada telur or milk.
+x23|mixed|diet-scope|NEEDS_CLARIFICATION|dietary_requirements|{"budget":"39.00","servings":3}|Bajet RM39 for three; prefer vegetarian.
+x24|mixed|diet-scope|NEEDS_CLARIFICATION|dietary_requirements|{"budget":"36.00","servings":2}|RM36 untuk dua orang; dairy-free.
+x25|mixed|ingredient-conflict|NEEDS_CLARIFICATION|ingredients|{"budget":"44.00","servings":3,"required_ingredients":["milk"],"excluded_ingredients":["milk"]}|RM44 for three; must use susu; jangan letak milk.
+x26|mixed|pantry-scope|NEEDS_CLARIFICATION|pantry|{"budget":"46.00","servings":4,"pantry":[{"ingredient":"tofu"},{"ingredient":"rice","quantity":"180","unit":"G"}]}|RM46 for four; pantri: 200 hingga 300 g tauhu, 180 g rice.
+x27|mixed|pantry-scope|NEEDS_CLARIFICATION|pantry|{"budget":"32.00","servings":2,"pantry":[{"ingredient":"rice"}]}|Bajet RM32 for two; pantri: beras around 0.3 kg.
+x28|mixed|unknown-safety|NEEDS_CLARIFICATION|allergies|{"budget":"45.00","servings":4,"allergy_statement":"UNRESOLVED"}|RM45 untuk empat orang; allergic to buah keras.
+x29|mixed|off-domain|INVALID_INPUT|text|{}|Tolong send an email for two people.
+x30|mixed|off-domain|INVALID_INPUT|text|{}|Can you semak cuaca untuk tiga hari?
+x31|mixed|off-domain|INVALID_INPUT|text|{}|Please tempah hotel for three, bajet RM80.
+x32|mixed|off-domain|INVALID_INPUT|text|{}|Boleh tak play music for 2 under RM29?

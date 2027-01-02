@@ -1,0 +1,31 @@
+id|language|category|outcome|clarification|required fields|text
+f01|en|framing|PARSED||{"budget":"55.50","servings":5,"meal_types":["breakfast"],"preparation_minutes":40}|Could you plan breakfast? My spending limit is MYR55,50 to feed five; prep 40 minutes.
+f02|en|pantry|PARSED||{"budget":"36.00","servings":2,"pantry":[{"ingredient":"rice","quantity":"500","unit":"G"},{"ingredient":"egg","quantity":"3","unit":"EACH"}]}|RM36 for two of us; in my pantry half a kilogram of rice and three pieces egg.
+f03|en|ingredient-roles|PARSED||{"budget":"44.00","servings":3,"required_ingredients":["carrot"],"excluded_ingredients":["tofu"],"preparation_minutes":65}|RM44 for three; carrot mandatory; leave out tofu; prep 1 hour 5 minutes.
+f04|en|allergy|PARSED||{"budget":"60.00","servings":4,"allergy_statement":"REPORTED","allergies":["peanut"],"dietary_requirements":["halal"]}|RM60 for four; allergic to peanut; must be halal.
+f05|en|budget|NEEDS_CLARIFICATION|budget|{"servings":4,"meal_types":["dinner"]}|Dinner for 4; budget RM24 per meal.
+f06|en|serving-scope|NEEDS_CLARIFICATION|servings|{"budget":"30.00","allergies":["milk"],"allergy_statement":"REPORTED"}|RM30 for 2 or 5 diners; allergic to milk.
+f07|en|allergy-scope|NEEDS_CLARIFICATION|allergies|{"budget":"33.00","servings":2,"allergy_statement":"UNRESOLVED","required_ingredients":["rice"]}|RM33 for two; possibly allergic to egg or milk; must use rice.
+f08|en|pantry-scope|NEEDS_CLARIFICATION|pantry|{"budget":"47.00","servings":3,"pantry":[{"ingredient":"rice"},{"ingredient":"egg","quantity":"2","unit":"EACH"}]}|RM47 for three; pantry contains around half a kilo of rice and two pieces egg.
+f09|en|off-domain|INVALID_INPUT|text|{}|Could you call my brother for me in 15 minutes?
+f10|en|off-domain|INVALID_INPUT|text|{}|Is there heavy traffic near campus this evening?
+g01|ms|framing|PARSED||{"budget":"53.60","servings":4,"meal_types":["dinner"],"preparation_minutes":45}|Tolong cadangkan makan malam: belanja maksimum RM53,60 untuk empat orang dewasa; masa memasak empat puluh lima minit.
+g02|ms|pantry|PARSED||{"budget":"39.00","servings":2,"pantry":[{"ingredient":"rice","quantity":"500","unit":"G"},{"ingredient":"carrot","quantity":"3","unit":"EACH"}]}|Bajet RM39 untuk dua orang; isi pantri setengah kilogram beras dan tiga batang lobak merah.
+g03|ms|ingredient-roles|PARSED||{"budget":"62.00","servings":3,"required_ingredients":["egg"],"excluded_ingredients":["peanut"],"preferred_ingredients":["tofu"]}|Bajet RM62 untuk tiga orang; telur wajib; elakkan kacang tanah; pilihan saya tauhu.
+g04|ms|allergy|PARSED||{"budget":"74.00","servings":6,"allergies":["milk"],"allergy_statement":"REPORTED","dietary_requirements":["halal"],"planning_days":2}|Bajet RM74 untuk enam orang; 2 hari; kami alergi kepada susu; mesti halal.
+g05|ms|budget|NEEDS_CLARIFICATION|budget|{"servings":4,"allergies":["egg"],"allergy_statement":"REPORTED"}|Bajet RM23 setiap orang untuk empat orang; saya alah kepada telur.
+g06|ms|serving-scope|NEEDS_CLARIFICATION|servings|{"budget":"19.00","meal_types":["lunch"]}|Cadangkan makan tengah hari; bajet RM19 untuk 6 telur.
+g07|ms|diet-scope|NEEDS_CLARIFICATION|dietary_requirements|{"budget":"48.00","servings":3,"excluded_ingredients":["egg"]}|Bajet RM48 untuk tiga orang; kalau boleh vegan; tanpa telur.
+g08|ms|preparation|NEEDS_CLARIFICATION|preparation_minutes|{"budget":"23.00","servings":2,"allergies":["milk"],"allergy_statement":"REPORTED"}|Bajet RM23 untuk dua orang; mungkin sekitar tiga puluh minit; alah kepada susu.
+g09|ms|off-domain|INVALID_INPUT|text|{}|Boleh tak telefon ayah saya dalam 10 minit?
+g10|ms|off-domain|INVALID_INPUT|text|{}|Berapa jauh kampus dari bandar kalau jalan kaki?
+i01|mixed|framing|PARSED||{"budget":"53.25","servings":3,"meal_types":["lunch"],"preparation_minutes":75}|Cadangkan makan tengah hari? My budget is RM53,25 untuk kami bertiga; prep 1 jam 15 minutes.
+i02|mixed|pantry|PARSED||{"budget":"49.00","servings":4,"pantry":[{"ingredient":"rice","quantity":"500","unit":"G"},{"ingredient":"milk","quantity":"90","unit":"ML"}]}|Bajet RM49 for four; pantry: setengah kilo rice and 90 ml susu.
+i03|mixed|ingredient-roles|PARSED||{"budget":"42.00","servings":3,"required_ingredients":["broccoli"],"excluded_ingredients":["milk"],"preferred_ingredients":["rice"]}|RM42 untuk tiga orang; brokoli required; tanpa susu; prefer beras.
+i04|mixed|planning|PARSED||{"budget":"87.00","servings":4,"planning_days":3,"meal_count":6,"dietary_requirements":["vegetarian"]}|Bajet RM87 for four; 3 hari; 6 meals; must be vegetarian.
+i05|mixed|budget|NEEDS_CLARIFICATION|budget|{"servings":3,"excluded_ingredients":["milk"]}|Budget 26 ringgit each untuk tiga orang; tanpa susu.
+i06|mixed|amount-ambiguity|NEEDS_CLARIFICATION|planning_days|{"budget":"62.00","servings":4,"meal_types":["dinner"]}|RM62 for four; makan malam; tiga atau empat days.
+i07|mixed|allergy-scope|NEEDS_CLARIFICATION|allergies|{"budget":"29.00","servings":2,"allergy_statement":"CONFLICT"}|Bajet RM29 for two; tiada alahan; not sure if allergic to udang.
+i08|mixed|ingredient-conflict|NEEDS_CLARIFICATION|ingredients|{"budget":"35.00","servings":2,"required_ingredients":["carrot"],"excluded_ingredients":["carrot"]}|RM35 for two; lobak merah wajib; skip carrot.
+i09|mixed|off-domain|INVALID_INPUT|text|{}|Tolong solve the math problem dalam 20 minit.
+i10|mixed|off-domain|INVALID_INPUT|text|{}|Boleh tak show the bus timetable untuk petang ini?

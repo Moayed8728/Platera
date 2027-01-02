@@ -17,4 +17,29 @@ class MealPlanReasonEvidenceTest {
         assertEquals(List.of("EXPIRY"), MealPlanController.reasons(List.of("EXPIRY_OR_STORAGE_CHANGED"), "UNVERIFIED_FACT"));
         assertEquals(List.of("BUDGET"), MealPlanController.reasons(List.of("BUDGET_EXCEEDED"), "UNVERIFIED_FACT"));
     }
+
+    @Test
+    void verifiedExpiryExplainsAReplacementForTheSavedPurchase() {
+        var evidence = MealPlanController.repairProblems(List.of("OFFER_UNAVAILABLE"),
+                List.of("EXPIRY_OR_STORAGE_CHANGED"));
+        assertEquals(List.of("EXPIRY"), MealPlanController.reasons(evidence, "UNVERIFIED_FACT"));
+    }
+
+    @Test
+    void verifiedStockExplainsMissingIngredientsAndRetainsIndependentSafetyEvidence() {
+        var evidence = MealPlanController.repairProblems(
+                List.of("OFFER_UNAVAILABLE", "INGREDIENT_UNAVAILABLE", "ALLERGEN_UNVERIFIED"),
+                List.of("OFFER_OR_STOCK_CHANGED"));
+        assertEquals(List.of("STOCK", "ALLERGEN_UNVERIFIED"), MealPlanController.reasons(evidence, "UNVERIFIED_FACT"));
+    }
+
+    @Test
+    void mixedEvidenceKeepsTheUnknownCauseAndNeverReinterpretsAnotherProblem() {
+        var evidence = MealPlanController.repairProblems(List.of("INGREDIENT_UNAVAILABLE", "OFFER_UNAVAILABLE"),
+                List.of("OFFER_OR_STOCK_CHANGED", "OFFER_UNAVAILABLE"));
+        assertEquals(List.of("INGREDIENT_UNAVAILABLE", "STOCK", "UNVERIFIED_FACT"),
+                MealPlanController.reasons(evidence, "UNVERIFIED_FACT"));
+        assertEquals(List.of("STORAGE_UNVERIFIED"), MealPlanController.repairProblems(List.of("STORAGE_UNVERIFIED"),
+                List.of("EXPIRY_OR_STORAGE_CHANGED")));
+    }
 }

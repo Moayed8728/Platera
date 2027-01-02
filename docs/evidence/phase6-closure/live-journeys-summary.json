@@ -1,0 +1,202 @@
+{
+  "evidence": "Automated developer-authored synthetic integration, no independent or human acceptance",
+  "baseCommit": "6ec29fc",
+  "source": "Closure Java changes applied in working tree when scored",
+  "driver": "scripts/customer_journeys.py",
+  "driverExitCode": 1,
+  "localFullReceiptSha256": "eaa142f0930b9cf6b3f8ca8f2cd2273bf2302fab6326e1cf944a46b47a1b6838",
+  "matchedExpectations": 161,
+  "cases": 164,
+  "infrastructureFailures": 0,
+  "sharedSentencesUnderstood": {
+    "passed": 35,
+    "total": 37,
+    "rate": 0.9459,
+    "interval": [
+      0.823,
+      0.985
+    ]
+  },
+  "validBaskets": {
+    "passed": 69,
+    "total": 69,
+    "rate": 1.0,
+    "interval": [
+      0.9473,
+      1
+    ]
+  },
+  "quoteImports": {
+    "passed": 57,
+    "total": 57,
+    "rate": 1.0,
+    "interval": [
+      0.9369,
+      1
+    ]
+  },
+  "checkouts": {
+    "passed": 53,
+    "total": 53,
+    "rate": 1.0,
+    "interval": [
+      0.9324,
+      1
+    ]
+  },
+  "planBasketsBought": {
+    "plan": {
+      "passed": 3,
+      "total": 3,
+      "rate": 1.0,
+      "interval": [
+        0.4385,
+        1
+      ]
+    },
+    "repair": {
+      "passed": 5,
+      "total": 5,
+      "rate": 1.0,
+      "interval": [
+        0.5655,
+        1
+      ]
+    },
+    "what-if": {
+      "passed": 5,
+      "total": 5,
+      "rate": 1.0,
+      "interval": [
+        0.5655,
+        1
+      ]
+    }
+  },
+  "feasibleJourneyMs": {
+    "calls": 60,
+    "p50": 187.7,
+    "p95": 363.2,
+    "max": 542.4
+  },
+  "resolved": {
+    "X04": {
+      "outcome": "COMPLETED",
+      "expectedReason": [
+        "EXPIRY"
+      ],
+      "observedReason": [
+        "EXPIRY"
+      ]
+    },
+    "X06": {
+      "outcome": "CORRECT_REJECTION",
+      "expectedReason": [
+        "STOCK"
+      ],
+      "observedReason": [
+        "STOCK"
+      ]
+    }
+  },
+  "originalExpectationDifferences": [
+    {
+      "scenario": "T-E01",
+      "category": "AI_MODEL",
+      "checks": [
+        {
+          "owner": "AI_MODEL",
+          "check": "outcome",
+          "expected": [
+            200,
+            "RECOMMENDED"
+          ],
+          "actual": [
+            200,
+            "NEEDS_CLARIFICATION"
+          ],
+          "pass": false
+        },
+        {
+          "owner": "AI_MODEL",
+          "check": "basket",
+          "expected": {
+            "packages": {
+              "chicken": 1,
+              "broccoli": 1
+            },
+            "total": "13.50"
+          },
+          "actual": null,
+          "pass": false
+        }
+      ]
+    },
+    {
+      "scenario": "T-E08",
+      "category": "AI_MODEL",
+      "checks": [
+        {
+          "owner": "AI_MODEL",
+          "check": "outcome",
+          "expected": [
+            200,
+            "RECOMMENDED"
+          ],
+          "actual": [
+            200,
+            "NEEDS_CLARIFICATION"
+          ],
+          "pass": false
+        },
+        {
+          "owner": "AI_MODEL",
+          "check": "basket",
+          "expected": {
+            "packages": {
+              "chicken": 1,
+              "cauliflower": 1
+            },
+            "total": "13.00"
+          },
+          "actual": null,
+          "pass": false
+        }
+      ]
+    },
+    {
+      "scenario": "P08",
+      "category": "AI_MODEL",
+      "checks": [
+        {
+          "owner": "AI_MODEL",
+          "check": "withheld",
+          "expected": [
+            200,
+            "NEEDS_CLARIFICATION",
+            [
+              "UNVERIFIED_FACT"
+            ],
+            []
+          ],
+          "actual": [
+            200,
+            "NEEDS_CLARIFICATION",
+            [
+              "STORAGE_UNVERIFIED"
+            ],
+            []
+          ],
+          "pass": false
+        }
+      ]
+    }
+  ],
+  "sameStackVerification": {
+    "flywayMigrations": {
+      "15": "success",
+      "16": "success"
+    },
+    "flutterLiveMemoryAndCheckout": "passed"
+  }
+}

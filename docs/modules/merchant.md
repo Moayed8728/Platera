@@ -51,3 +51,7 @@ Merchant operations from PR #106 and live Cognitive integration from PR #110 are
 ## Phase 5 evaluation
 
 The [Merchant evaluation handover](../handovers/PHASE5-MERCHANT-EVALUATION.md) documents versioned synthetic catalog snapshots, independent basket expectations, and PostgreSQL commerce measurements. Use the disposable evaluation environment and the fixed fixture clock for comparisons.
+
+## Phase 7 release evidence
+
+The [Merchant delivery packet](../phase7/merchant/README.md) records the final scoped audit, API and transaction architecture, demonstration runbook with screenshots, and assessed contribution evidence.

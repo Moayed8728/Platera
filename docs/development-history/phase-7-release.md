@@ -10,7 +10,7 @@ Prepare the release, the assessed report, the demo and the contribution evidence
 
 ## 2. Implemented features
 
-No new features. Two customer defects fixed: a meal plan repaired after a price change can reach the cart again, and a very low budget gets a useful answer.
+No new features. Customer fixes: a meal plan repaired after a price change can reach the cart again, a very low budget gets a useful answer, the cart shows the new total when prices change, and the plan message mentions the pickup rule.
 
 ## 3. Technologies and concepts introduced
 
@@ -46,7 +46,7 @@ Not recorded.
 
 ## 10. Commits, pull requests and issues
 
-Branch `feature/phase7-customer-delivery`. Issues [#44](https://github.com/Moayed8728/Platera/issues/44) and [#43](https://github.com/Moayed8728/Platera/issues/43), both open.
+[#172](https://github.com/Moayed8728/Platera/pull/172) (`7050267`, `c9e702e`), [#173](https://github.com/Moayed8728/Platera/pull/173) (`f5131cf`), and branch `fix/marketplace-phase7-finish`. Issues [#44](https://github.com/Moayed8728/Platera/issues/44) and [#43](https://github.com/Moayed8728/Platera/issues/43), both open.
 
 ## 11. Team contributions
 

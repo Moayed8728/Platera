@@ -1,6 +1,6 @@
 # Contribution evidence: Omar Qaid
 
-GitHub: [`Oshrjabi`](https://github.com/Oshrjabi). Git author name: `Boss.Omar`. Counted on `main` at `174fe1d`, before this branch. [Overview](README.md)
+GitHub: [`Oshrjabi`](https://github.com/Oshrjabi). Git author name: `Boss.Omar`. Counted on `main` at `174fe1d`, before Phase 7. [Overview](README.md)
 
 **Role:** customer marketplace and ordering, customer AI screens, shared Flutter design and navigation ([ownership](../../MODULE_OWNERSHIP.md)).
 
@@ -15,7 +15,7 @@ GitHub: [`Oshrjabi`](https://github.com/Oshrjabi). Git author name: `Boss.Omar`.
 | 4 | 9 | Customer AI screens and cart quotes (`44a3361`), live APIs (`cba3983`), photo privacy (`f3930ee`), label dates, request limits and saved swaps (`90fe88b`, `e6584b2`, `988f124`) | [#105](https://github.com/Moayed8728/Platera/pull/105), [#108](https://github.com/Moayed8728/Platera/pull/108), [#114](https://github.com/Moayed8728/Platera/pull/114), [#115](https://github.com/Moayed8728/Platera/pull/115), [#116](https://github.com/Moayed8728/Platera/pull/116) |
 | 5 | 6 | Customer journey evaluation (`29b4ec6`, `a7dfb19`), error codes (`599acf6`), review preparation | [#119](https://github.com/Moayed8728/Platera/pull/119), [#120](https://github.com/Moayed8728/Platera/pull/120), [#122](https://github.com/Moayed8728/Platera/pull/122), [#127](https://github.com/Moayed8728/Platera/pull/127) |
 | 6 | 16 | Start-up recovery and release signing (`3838fac`), tablets and discovery (`57e857f`), clearer plan answers (`7c23cfc`), conversation screens (`703c0e5`), development history (`f5dd1d9`) | [#133](https://github.com/Moayed8728/Platera/pull/133), [#134](https://github.com/Moayed8728/Platera/pull/134), [#135](https://github.com/Moayed8728/Platera/pull/135), [#140](https://github.com/Moayed8728/Platera/pull/140), [#142](https://github.com/Moayed8728/Platera/pull/142), [#145](https://github.com/Moayed8728/Platera/pull/145), [#146](https://github.com/Moayed8728/Platera/pull/146) |
-| 7 | This branch | Final audit, fix for repaired plans, demo and report material | None yet |
+| 7 | In progress | Final audit, fixes for repaired plans, low budgets and the cart total, demo and report material (`7050267`, `c9e702e`, `f5131cf`) | [#172](https://github.com/Moayed8728/Platera/pull/172), [#173](https://github.com/Moayed8728/Platera/pull/173) |
 
 Some Phase 4 commits changed Merchant and Cognitive code. Omar Qaid reported that Moayed had temporarily allowed this.
 

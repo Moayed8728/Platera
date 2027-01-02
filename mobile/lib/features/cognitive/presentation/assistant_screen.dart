@@ -530,9 +530,13 @@ class _Shortcuts extends ConsumerWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(
-                                title,
-                                style: Theme.of(context).textTheme.titleSmall,
+                              // Shrinks a long word instead of splitting it.
+                              FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  title,
+                                  style: Theme.of(context).textTheme.titleSmall,
+                                ),
                               ),
                               Text(
                                 detail,

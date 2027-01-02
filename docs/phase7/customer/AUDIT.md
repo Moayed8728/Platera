@@ -7,14 +7,15 @@ Run on 3 January 2027 from `main` at `174fe1d`, on throwaway Java, Python and Po
 | Check | Result |
 |---|---|
 | `flutter analyze` | No issues |
-| `flutter test`, after the fix | 229 passed, 1 skipped (the live test below) |
+| `flutter test`, after all fixes | 233 passed, 1 skipped (the live test below) |
+| Python service tests (`pytest`) | 530 passed |
 | Live conversation, match, cart and checkout test (`conversation_live_test.dart`, before the fix) | Passed |
 | `./mvnw test` | 467 run, 0 failed, 40 skipped because they need a database or the AI service |
 | The 7 classes with those skipped tests, run again with both | 52 run, 0 failed, 0 skipped |
 | `scripts/customer_journeys.py` | 161 of 164 as expected; see below |
 | `scripts/protected_data_check.py` | Passed |
 
-Not run: the Python tests and the protected model tests. No Java or Python code changed on this branch.
+Not run: the protected model tests. No Java or Python code changed on this branch.
 
 **Customer journeys** ([summary](../../evidence/phase7-customer-journeys-summary.json), run before the fix; they test the services, not the screens):
 
@@ -56,7 +57,7 @@ The three mismatches are T-E01, T-E08 and P08. Moayed accepted them on [#44](htt
 
 Screens: [shopping](../../evidence/mkt-phase7-shopping.jpg), [orders](../../evidence/mkt-phase7-orders.jpg), [assistant and plans](../../evidence/mkt-phase7-assistant.jpg), [account, errors and consent](../../evidence/mkt-phase7-account-errors.jpg).
 
-Two events happened once and could not be repeated: a layout overflow message in the console on the first page load, and a browser tab that stopped answering during a long session. Their causes are not known.
+Two odd events were followed up. The layout overflow message on the first page load comes from Chrome's phone emulation: the web page has no viewport tag, so the first frame is too narrow. It does not appear in a normal window and cannot affect the Android app. A browser tab that stopped answering during long scripted sessions is still unexplained; it was only seen with the test driver.
 
 ## Fixed: a repaired plan could not reach the cart
 
@@ -71,13 +72,13 @@ None of these can cause a wrong charge or a double order.
 
 | # | Finding | Effect | Owner | Suggested fix |
 |---|---|---|---|---|
-| 1 | A meal plan uses only stores with a pickup that **ends within 6 hours** (`MealPlanController.java:99`) | With the showcase pickup times (12:00, 17:00, 19:00), no store qualifies from 19:00 until 07:00. The customer reads "No store has everything a meal needs" and nothing about pickup | Moayed | Let the customer choose the first day, or at least return a pickup reason |
+| 1 | A meal plan uses only stores with a pickup that **ends within 6 hours** (`MealPlanController.java:99`) | With the showcase pickup times (12:00, 17:00, 19:00), no store qualifies from 19:00 until 07:00. The customer reads "No store has everything a meal needs" and nothing about pickup | Moayed | Let the customer choose the first day. **The app's message now mentions the 6-hour pickup rule** and suggests trying the next day |
 | 2 | With the showcase stores loaded, a RM 5 budget is answered with the code for missing information, because one unidentified product anywhere makes the whole answer "unknown" (`ai-service/app/search.py`) | **Customer side fixed after the audit, see below.** The app still can't say that the budget is the certain cause | Moayed, optional | Add a separate reason when a checked basket exists but costs too much |
-| 3 | When a price changes, the cart lists the new price but keeps the old total until "Update cart" is tapped | Looks inconsistent. Checkout stays blocked, so it is safe | Omar Qaid | Show the new total beside the old one |
+| 3 | When a price changed, the cart listed the new price but kept the old total until "Update cart" was tapped | **Fixed.** The cart shows "Total after updating"; seen live: RM 27.00 became RM 28.60 | Omar Qaid | None |
 | 4 | On the web, typing another address while the cart is open does not change the screen | Web only | Omar Qaid | After the release |
-| 5 | At 320 wide, "Conversations" breaks inside the word | Cosmetic, and only when memory is on | Omar Qaid | After the release |
+| 5 | At 320 wide, "Conversations" broke inside the word | **Fixed**, with a test | Omar Qaid | None |
 
-**Finding 2, app side:** when the request was understood and searched, the app now says "No match for RM 5.00 for 2", suggests a higher budget and offers a what-if. Requests stopped by an allergy or diet keep the old message and never get that advice. Checked with Flutter tests and the AI service's own code, not again on the full live stack.
+**Finding 2, app side:** when the request was understood and searched, the app now says "No match for RM 5.00 for 2", suggests a higher budget and offers a what-if. Requests stopped by an allergy or diet keep the old message and never get that advice. Seen on the live services with the showcase stores: RM 5 gave "No match", and the what-if with RM 25 found the RM 13.50 meal ([screens](../../evidence/mkt-phase7-finish.jpg)).
 
 The times in finding 1 come from the code and the showcase data. One case was confirmed live: the plan failed with a pickup the next day and worked after a same-day pickup was added.
 
@@ -88,8 +89,8 @@ The times in finding 1 come from the code and the showcase data. One case was co
 **Still needed before the release:**
 
 1. **Physical Android phone and tablet**, including camera permission and the reported tablet crash ([#43](https://github.com/Moayed8728/Platera/issues/43)).
-2. **Signed release APK and an HTTPS server address.** See [Android builds](../../ANDROID_RELEASE.md). The APK must be rebuilt, because this branch changes the app.
-3. **Independent human review** of this branch.
+2. **Signed release APK and an HTTPS server address.** See [Android builds](../../ANDROID_RELEASE.md). The APK must be rebuilt, because the app changed after the last build.
+3. **Independent human review** of the Phase 7 changes.
 4. **A decision from Moayed on finding 1.** The demo setup avoids it, but a real evening customer would meet it.
 
 ## Requirements

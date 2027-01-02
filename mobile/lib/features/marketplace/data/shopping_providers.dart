@@ -178,16 +178,19 @@ class CartDetails {
   bool get stockChanged =>
       lines.any((line) => line.unavailable || line.tooMany);
 
+  /// What "Update cart" would make the total, from the offers shown.
+  int get currentCents => lines.fold(
+    0,
+    (sum, line) => line.unavailable
+        ? sum
+        : sum +
+              moneyCents(line.listing!.discountedPrice) *
+                  (line.tooMany ? line.available : line.item.packages),
+  );
+
   /// The saved total no longer equals current prices.
   bool get priceChanged =>
-      !stockChanged &&
-      moneyCents(cart.total) !=
-          lines.fold<int>(
-            0,
-            (sum, line) =>
-                sum +
-                moneyCents(line.listing!.discountedPrice) * line.item.packages,
-          );
+      !stockChanged && moneyCents(cart.total) != currentCents;
   bool get needsUpdate => stockChanged || priceChanged;
   String? get storeId {
     for (final line in lines) {

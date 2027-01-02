@@ -260,6 +260,10 @@ void main() {
   });
 
   test('every reason Java can send has its own words', () {
+    expect(
+      planReason('INGREDIENT_UNAVAILABLE'),
+      contains('a pickup within 6 hours'),
+    );
     final unknown = planReason('SOMETHING_NEW');
     for (final code in [
       ...['BUDGET', 'STOCK', 'EXPIRY', 'UNVERIFIED_FACT', 'INPUT_REQUIRED'],

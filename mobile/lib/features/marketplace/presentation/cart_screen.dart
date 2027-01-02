@@ -110,7 +110,12 @@ class _CartScreenState extends ConsumerState<CartScreen> {
             onRemove: () => _run((cart) => cart.remove(line.item.listingId)),
           ),
         const SizedBox(height: AppSpacing.medium),
-        TotalRow(total: details.cart.total),
+        TotalRow(
+          label: details.needsUpdate ? 'Total after updating' : 'Total',
+          total: details.needsUpdate
+              ? moneyText(details.currentCents)
+              : details.cart.total,
+        ),
         const SizedBox(height: AppSpacing.medium),
         PrimaryActionButton(
           label: 'Choose pickup time',
@@ -134,15 +139,16 @@ class _CartScreenState extends ConsumerState<CartScreen> {
 }
 
 class TotalRow extends StatelessWidget {
-  const TotalRow({required this.total, super.key});
+  const TotalRow({required this.total, this.label = 'Total', super.key});
   final String total;
+  final String label;
 
   @override
   Widget build(BuildContext context) => MergeSemantics(
     child: Row(
       children: [
         Expanded(
-          child: Text('Total', style: Theme.of(context).textTheme.titleLarge),
+          child: Text(label, style: Theme.of(context).textTheme.titleLarge),
         ),
         const SizedBox(width: AppSpacing.medium),
         Expanded(

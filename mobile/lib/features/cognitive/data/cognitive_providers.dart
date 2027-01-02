@@ -485,7 +485,9 @@ String planReason(String code) => switch (code) {
   'BUDGET' => 'Today\'s food for this costs more than your budget.',
   'STOCK' => 'A product sold out or doesn\'t have enough packages left.',
   'INGREDIENT_UNAVAILABLE' =>
-    'No store has everything a meal needs with details PLATERA can check.',
+    'No store has everything a meal needs, with details PLATERA can check '
+        'and a pickup within 6 hours of planning. In the evening, try again '
+        'the next day.',
   'ALLERGEN_UNVERIFIED' =>
     'Some of the food has no checked allergen information.',
   'DIET_UNVERIFIED' => 'Some of the food has no checked diet information.',

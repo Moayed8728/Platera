@@ -1,0 +1,45 @@
+{
+  "scope": "Synthetic compatibility only",
+  "status": "PASS",
+  "lockSha256": "969b9fc7e4176b334da3bbc5629eedafb85036056ceceb0198c644470ad4eb56",
+  "matching": {
+    "ann": {
+      "decisionSequence": [
+        "NO_MATCH",
+        "ASK",
+        "NO_MATCH"
+      ],
+      "selectedPolicy": "context-global/regate",
+      "weightsSha256": "4fb56066fd2769bac8bca594dfb79989b2c12a48600ae141693dd499233db970"
+    },
+    "dnn": {
+      "decisionSequence": [
+        "NO_MATCH",
+        "ASK",
+        "NO_MATCH"
+      ],
+      "selectedPolicy": "context-global/regate",
+      "weightsSha256": "9ce790154eb00de7d5be36413b385713848987a632b217fce91fa7de70b9f71a"
+    }
+  },
+  "vision": {
+    "dino-adapted": {
+      "receiptSha256": "9cf085dc97bb2dcd448aa50581908bdb7b6c2f28573b0e2e0e6914f584e786aa",
+      "logitCount": 51,
+      "applicationClassCount": 6,
+      "syntheticImageAccepted": false
+    },
+    "efficientnet-b0": {
+      "receiptSha256": "203d9f37cce6e044d4913514cfae6944ed6698ba2fa2ca7f47fa0f81f8616a3e",
+      "logitCount": 51,
+      "applicationClassCount": 6,
+      "syntheticImageAccepted": false
+    }
+  },
+  "nlp": {
+    "candidate": "en-ms-grammar-v8-final1",
+    "releaseParser": "en-ms-grammar-v5-dev1",
+    "reviewerArchiveSha256": "33d7e917b26f22213e0320bfc382dfe59b797d53dc0ef26671d577ba5352ff0d",
+    "syntheticRequestOutcome": "PARSED"
+  }
+}

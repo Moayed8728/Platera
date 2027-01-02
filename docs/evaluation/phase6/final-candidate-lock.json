@@ -1,0 +1,35 @@
+{
+  "scope": "Frozen Phase 6 experimental candidates for independent review",
+  "status": "WITHHELD",
+  "releaseParser": "en-ms-grammar-v5-dev1",
+  "matching": {
+    "sourceCommit": "4a145055eb24dd47485fcd1db9718f3eaaaa6d47",
+    "bundleManifestSha256": "2b654a357bb6e3afa3e44aa1fb82d07f2762f5afbfd3dbc1b13a8e1f08555c47",
+    "recallPolicySha256": "f86766d0b98d4145d03dabedd7c0eed042237fdcb6f9555cc5d62d80b050aa35",
+    "contextReceiptSha256": "c4fabacc27a8c0bfa4079e605fe2bfcc782fbd5a28e23698284ea181c6bcf9b8",
+    "encoderWeightsSha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+    "models": {
+      "ann": {"selection": "context-global/regate", "weightsSha256": "4fb56066fd2769bac8bca594dfb79989b2c12a48600ae141693dd499233db970"},
+      "dnn": {"selection": "context-global/regate", "weightsSha256": "9ce790154eb00de7d5be36413b385713848987a632b217fce91fa7de70b9f71a"}
+    }
+  },
+  "vision": {
+    "dino-adapted": {
+      "receiptSha256": "9cf085dc97bb2dcd448aa50581908bdb7b6c2f28573b0e2e0e6914f584e786aa",
+      "weightsSha256": "8f2e545722acc29ad88676b5b83ab7a960d0411a2bf78a2cf5effb9963776f38",
+      "calibrationSha256": "807f6d0e1e468395b94b4918c15d82bbba743d8c108e079f79f64eca49d44c1b"
+    },
+    "efficientnet-b0": {
+      "receiptSha256": "203d9f37cce6e044d4913514cfae6944ed6698ba2fa2ca7f47fa0f81f8616a3e",
+      "weightsSha256": "230425787e3e25a0b75998cf62c627558a30b977ed52482599fa9dcf6e461be5",
+      "calibrationSha256": "fc9720d148194c69a098c5b11a66498983252bcc7fc799f90f2961f86db7c550"
+    }
+  },
+  "nlp": {
+    "candidate": "en-ms-grammar-v8-final1",
+    "sourceCommit": "6da09fc983b3005cbc20d3a688090c72c8b817bc",
+    "sourceSha256": "ad1941778b6306d914855499e93548a04409793782d5cc502d9cfc68bfe26190",
+    "manifestSha256": "b573c1d961ea61bb46197fcdc7c391a952267d4714f4056fd42bd21e02dbdde2",
+    "archiveSha256": "33d7e917b26f22213e0320bfc382dfe59b797d53dc0ef26671d577ba5352ff0d"
+  }
+}

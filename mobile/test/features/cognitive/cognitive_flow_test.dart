@@ -36,6 +36,7 @@ class TestCognitive extends SyntheticCognitiveRepository {
   final confirmed = <String>[];
   String? fail;
   Recognition? prediction;
+  RecommendationResponse? answer;
   Completer<void>? hold;
 
   @override
@@ -43,7 +44,7 @@ class TestCognitive extends SyntheticCognitiveRepository {
     requests.add(request);
     await hold?.future;
     if (fail case final code?) throw CognitiveFailure(code);
-    return super.recommend(request);
+    return answer ?? await super.recommend(request);
   }
 
   @override
@@ -429,6 +430,66 @@ void main() {
       cognitive.fail = null;
       await tapOn(tester, find.text('Try again'));
       expect(find.textContaining('2 matches'), findsOneWidget);
+    });
+
+    testWidgets('a low budget beside unchecked products can be raised', (
+      tester,
+    ) async {
+      // What live Java answers for RM5 when some listings aren't identified.
+      final cognitive = TestCognitive()
+        ..answer = RecommendationResponse.fromJson(const {
+          'outcome': 'NEEDS_CLARIFICATION',
+          'clarifications': ['AUTHORITATIVE_EVIDENCE_REQUIRED'],
+          'results': <dynamic>[],
+          'parsed': {
+            'allergyStatement': 'UNPROVIDED',
+            'budget': '5.00',
+            'servings': 2,
+            'observations': [
+              {'field': 'budget'},
+              {'field': 'servings'},
+            ],
+          },
+        });
+      await openAt(tester, '/customer/meals', cognitive: cognitive);
+      await ask(tester, 'RM5 for 2');
+      expect(find.text('No match for RM 5.00 for 2'), findsOneWidget);
+      expect(find.textContaining('A higher budget may help'), findsOneWidget);
+      expect(find.text('No meal can be checked yet'), findsNothing);
+      await tapOn(tester, find.text('Try a what-if'));
+      await tapOn(tester, find.text('RM10'));
+      await tapOn(tester, find.text('Check this change'));
+      expect(find.text('Still no match'), findsOneWidget);
+      cognitive.answer = null;
+      await tapOn(tester, find.text('RM25'));
+      await tapOn(tester, find.text('Check this change'));
+      expect(find.text('This works'), findsOneWidget);
+    });
+
+    test('an allergy or diet never gets the higher-budget advice', () {
+      RecommendationResponse answer(
+        String allergy, {
+        Set<String> fields = const {'budget', 'servings'},
+        String? budget = '5.00',
+      }) => RecommendationResponse(
+        RecommendationOutcome.needsClarification,
+        const [],
+        clarifications: const ['AUTHORITATIVE_EVIDENCE_REQUIRED'],
+        budget: budget,
+        servings: 2,
+        allergyStatement: allergy,
+        understoodFields: fields,
+      );
+      expect(answer('UNPROVIDED').searchedWithoutMatch, isTrue);
+      for (final stopped in [
+        answer('REPORTED'),
+        answer('UNRESOLVED'),
+        answer('CONFLICT'),
+        answer('UNPROVIDED', budget: null),
+        answer('UNPROVIDED', fields: const {'dietary_requirements'}),
+      ]) {
+        expect(stopped.searchedWithoutMatch, isFalse);
+      }
     });
 
     testWidgets('an infeasible request can try a what-if, then apply it', (

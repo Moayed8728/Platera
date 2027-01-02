@@ -604,6 +604,17 @@ class AssistantAnswer extends ConsumerWidget {
               ? () => context.push('/customer/meals/what-if')
               : null,
         );
+      case RecommendationOutcome.needsClarification
+          when response.searchedWithoutMatch:
+        return NoticeCard(
+          icon: Icons.search_off,
+          title: 'No match for $asked',
+          message: searchedWithoutMatchMessage,
+          actionLabel: canVary ? 'Try a what-if' : null,
+          onAction: canVary
+              ? () => context.push('/customer/meals/what-if')
+              : null,
+        );
       case RecommendationOutcome.needsClarification:
         final codes = response.clarifications;
         final (
